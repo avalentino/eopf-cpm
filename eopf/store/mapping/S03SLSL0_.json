@@ -75,7 +75,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -153,7 +152,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -231,7 +229,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -309,7 +306,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -387,7 +383,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -465,7 +460,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -543,7 +537,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -552,9 +545,8 @@
             }
         },
         {
-            "short_name": "coarse_time",
             "source_path": "ISPData.dat:(80,112,32)",
-            "target_path": "/coordinates/coarse_time",
+            "target_path": "coords:coarse_time",
             "item_format": "MemMap",
             "accessor_config": {
                 "primary_header_length_bytes": 6,
@@ -621,7 +613,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -630,9 +621,8 @@
             }
         },
         {
-            "short_name": "fine_time",
             "source_path": "ISPData.dat:(112,136,24)",
-            "target_path": "/coordinates/fine_time",
+            "target_path": "coords:fine_time",
             "item_format": "MemMap",
             "accessor_config": {
                 "primary_header_length_bytes": 6,
@@ -699,7 +689,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -777,7 +766,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -855,7 +843,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -935,7 +922,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -945,9 +931,8 @@
             }
         },
         {
-            "short_name": "gps_time_days",
             "source_path": "ISPAnnotation.dat:(144,176)",
-            "target_path": "/coordinates/gps_time_days",
+            "target_path": "coords:gps_time_days",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",
@@ -1011,7 +996,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -1020,9 +1004,8 @@
             }
         },
         {
-            "short_name": "gps_time_seconds",
             "source_path": "ISPAnnotation.dat:(176,208)",
-            "target_path": "/coordinates/gps_time_seconds",
+            "target_path": "coords:gps_time_seconds",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",
@@ -1086,7 +1069,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -1095,9 +1077,8 @@
             }
         },
         {
-            "short_name": "gps_time_microseconds",
             "source_path": "ISPAnnotation.dat:(208,240)",
-            "target_path": "/coordinates/gps_time_microseconds",
+            "target_path": "coords:gps_time_microseconds",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",
@@ -1161,7 +1142,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 },
                 "dimensions": [
@@ -1237,7 +1217,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 }
             }
@@ -1313,7 +1292,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 }
             }
@@ -1386,7 +1364,6 @@
                         2097152
                     ],
                     "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic",
-                    "short_name": "flags_in",
                     "dimensions": "rows_in columns_in"
                 }
             }

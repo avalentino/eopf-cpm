@@ -202,9 +202,8 @@
             }
         },
         {
-            "short_name": "coarse_time",
             "source_path": "ISPData.dat:(80,112,32)",
-            "target_path": "/coordinates/coarse_time",
+            "target_path": "coords:coarse_time",
             "item_format": "MemMap",
             "accessor_config": {
                 "primary_header_length_bytes": 6,
@@ -230,9 +229,8 @@
             }
         },
         {
-            "short_name": "fine_time",
             "source_path": "ISPData.dat:(112,136,24)",
-            "target_path": "/coordinates/fine_time",
+            "target_path": "coords:fine_time",
             "item_format": "MemMap",
             "accessor_config": {
                 "primary_header_length_bytes": 6,
@@ -345,9 +343,8 @@
             }
         },
         {
-            "short_name": "gps_time_days",
             "source_path": "ISPAnnotation.dat:(144,176)",
-            "target_path": "/coordinates/gps_time_days",
+            "target_path": "coords:gps_time_days",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",
@@ -370,9 +367,8 @@
             }
         },
         {
-            "short_name": "gps_time_seconds",
             "source_path": "ISPAnnotation.dat:(176,208)",
-            "target_path": "/coordinates/gps_time_seconds",
+            "target_path": "coords:gps_time_seconds",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",
@@ -395,9 +391,8 @@
             }
         },
         {
-            "short_name": "gps_time_microseconds",
             "source_path": "ISPAnnotation.dat:(208,240)",
-            "target_path": "/coordinates/gps_time_microseconds",
+            "target_path": "coords:gps_time_microseconds",
             "item_format": "FixedMemMap",
             "accessor_config": {
                 "target_type": "annotation_mapping/types/uint32",

@@ -6,9 +6,8 @@
     },
     "data_mapping": [
         {
-            "short_name": "polarisation",
             "source_path": "annotation/s1*.xml:adsHeader/polarisation",
-            "target_path": "/coordinates/images/polarisation",
+            "target_path": "coords:polarisation",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -17,7 +16,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mapping between sub_image and polarisation",
-                    "short_name": "polarisation",
                     "flag_meanings": [
                         "HH",
                         "HV",
@@ -39,9 +37,8 @@
             }
         },
         {
-            "short_name": "swath",
             "source_path": "annotation/s1*.xml:adsHeader/swath",
-            "target_path": "/coordinates/images/swath",
+            "target_path": "coords:swath",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -50,7 +47,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mapping between sub_image and swath",
-                    "short_name": "swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -100,9 +96,8 @@
             }
         },
         {
-            "short_name": "start_time",
             "source_path": "annotation/s1*.xml:adsHeader/startTime",
-            "target_path": "/coordinates/images/start_time",
+            "target_path": "coords:start_time",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -111,7 +106,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler start time of the output image",
-                    "short_name": "start_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -122,9 +116,8 @@
             }
         },
         {
-            "short_name": "stop_time",
             "source_path": "annotation/s1*.xml:adsHeader/stopTime",
-            "target_path": "/coordinates/images/stop_time",
+            "target_path": "coords:stop_time",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -133,7 +126,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler stop time of the output image",
-                    "short_name": "stop_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -144,9 +136,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_azimuth_time",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-            "target_path": "/coordinates/geolocation_grid/azimuth_time",
+            "target_path": "coords:geolocation_grid_azimuth_time",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -155,7 +146,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time to which grid point applies",
-                    "short_name": "geolocation_grid_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image points"
@@ -167,9 +157,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_slant_range_time",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-            "target_path": "/coordinates/geolocation_grid/slant_range_time",
+            "target_path": "coords:geolocation_grid_slant_range_time",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -178,7 +167,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time to grid point",
-                    "short_name": "geolocation_grid_slant_range_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -190,9 +178,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_line",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
-            "target_path": "/coordinates/geolocation_grid/line",
+            "target_path": "coords:geolocation_grid_line",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -201,7 +188,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference image measurement data set line to which this geolocation grid point applies",
-                    "short_name": "geolocation_grid_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image points"
                 },
@@ -212,9 +198,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_pixel",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
-            "target_path": "/coordinates/geolocation_grid/pixel",
+            "target_path": "coords:geolocation_grid_pixel",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -223,7 +208,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
-                    "short_name": "geolocation_grid_pixel",
                     "dtype": "<u4",
                     "dimensions": "sub_image points"
                 },
@@ -234,9 +218,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_latitude",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#latitude",
-            "target_path": "/coordinates/geolocation_grid/latitude",
+            "target_path": "coords:geolocation_grid_latitude",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -245,7 +228,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "geodetic latitude of grid point",
-                    "short_name": "geolocation_grid_latitude",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -257,9 +239,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_longitude",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#longitude",
-            "target_path": "/coordinates/geolocation_grid/longitude",
+            "target_path": "coords:geolocation_grid_longitude",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -268,7 +249,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "geodetic longitude of grid point",
-                    "short_name": "geolocation_grid_longitude",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -280,9 +260,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_height",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#height",
-            "target_path": "/coordinates/geolocation_grid/height",
+            "target_path": "coords:geolocation_grid_height",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -291,7 +270,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "height of the grid point above ellipsoid",
-                    "short_name": "geolocation_grid_height",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -303,9 +281,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_incidence_angle",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#incidenceAngle",
-            "target_path": "/coordinates/geolocation_grid/incidence_angle",
+            "target_path": "coords:geolocation_grid_incidence_angle",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -314,7 +291,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "incidence angle to grid point",
-                    "short_name": "geolocation_grid_incidence_angle",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -326,9 +302,8 @@
             }
         },
         {
-            "short_name": "geolocation_grid_elevation_angle",
             "source_path": "annotation/s1*.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#elevationAngle",
-            "target_path": "/coordinates/geolocation_grid/elevation_angle",
+            "target_path": "coords:geolocation_grid_elevation_angle",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -337,7 +312,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "elevation angle to grid point",
-                    "short_name": "geolocation_grid_elevation_angle",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -349,9 +323,8 @@
             }
         },
         {
-            "short_name": "terrain_height_azimuth_time",
             "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#azimuthTime",
-            "target_path": "/coordinates/terrain_height/azimuth_time",
+            "target_path": "coords:terrain_height_azimuth_time",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -360,7 +333,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "short_name": "terrain_height_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image points"
@@ -372,9 +344,8 @@
             }
         },
         {
-            "short_name": "terrain_height_value",
             "source_path": "annotation/s1*.xml:generalAnnotation/terrainHeightList/terrainHeight#value",
-            "target_path": "/coordinates/terrain_height/value",
+            "target_path": "coords:terrain_height_value",
             "item_format": "xmlmultifiles",
             "accessor_config": {
                 "source_order": "xml_mapping/source_order",
@@ -383,7 +354,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "average terrain height above ellipsoid, the value is the average height in the range direction for the given zero-doppler azimuth time",
-                    "short_name": "terrain_height_value",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -395,9 +365,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_azimuth_time",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#azimuthTime",
-            "target_path": "/coordinates/coordinate_conversion/azimuth_time",
+            "target_path": "coords:coord_conversion_azimuth_time",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -407,7 +376,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero-doppler azimuth time at which parameters apply",
-                    "short_name": "coord_conversion_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image points"
@@ -419,9 +387,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_slant_range_time",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#slantRangeTime",
-            "target_path": "/coordinates/coordinate_conversion/slant_range_time",
+            "target_path": "coords:coord_conversion_slant_range_time",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -431,7 +398,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time to first range sample",
-                    "short_name": "coord_conversion_slant_range_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -443,9 +409,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_sr0",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#sr0",
-            "target_path": "/coordinates/coordinate_conversion/sr0",
+            "target_path": "coords:coord_conversion_sr0",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -455,7 +420,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "slant range origin used for ground range calculation",
-                    "short_name": "coord_conversion_sr0",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -467,9 +431,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_srgr_coefficients",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#srgrCoefficients",
-            "target_path": "/coordinates/coordinate_conversion/srgr_coefficients",
+            "target_path": "coords:coord_conversion_srgr_coefficients",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -479,7 +442,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "coefficients to convert from slant range to ground range, ground range = g0 + g1(sr-sr0) + g2(sr-sr0)^2 + g3(sr-sr0)^3 + g4(sr-sr0)^4...+ gN(sr-sr0)^N where sr is the slant range distance to the desired pixel and N is the number of coefficients in the array minus one",
-                    "short_name": "coord_conversion_srgr_coefficients",
                     "dtype": "<f8",
                     "dimensions": "sub_image points srgr_coefficients_dim"
                 },
@@ -491,9 +453,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_gr0",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#gr0",
-            "target_path": "/coordinates/coordinate_conversion/gr0",
+            "target_path": "coords:coord_conversion_gr0",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -503,7 +464,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "ground range origin used for ground range calculation",
-                    "short_name": "coord_conversion_gr0",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image points"
@@ -515,9 +475,8 @@
             }
         },
         {
-            "short_name": "coord_conversion_grsr_coefficients",
             "source_path": "annotation/s1*.xml:coordinateConversion/coordinateConversionList/coordinateConversion#grsrCoefficients",
-            "target_path": "/coordinates/coordinate_conversion/grsr_coefficients",
+            "target_path": "coords:coord_conversion_grsr_coefficients",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -527,7 +486,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "coefficients to convert from ground range to slant range, slant range = s0 + s1(gr-gr0) + s2(gr-gr0)^2 + s3(gr-gr0)^3 + s4(gr-gr0)^4...+ sN(gr-gr0)^N where gr is the ground range distance to the desired pixel and N is the number of coefficients in the array minus one",
-                    "short_name": "coord_conversion_grsr_coefficients",
                     "dtype": "<f8",
                     "dimensions": "sub_image points grsr_coefficients_dim"
                 },
@@ -539,9 +497,8 @@
             }
         },
         {
-            "short_name": "swath_id",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swath",
-            "target_path": "/coordinates/swath_merge/swath_id",
+            "target_path": "coords:swath_id",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -551,7 +508,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath identifier for this data set, this element identifies the swath that applies to all data contained within this data set (the swath identifier EW is used for products in which the 5 EW swaths have been merged, and IW is used for products in which the 3 IW swaths have been merged)",
-                    "short_name": "swath_id",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -602,9 +558,8 @@
             }
         },
         {
-            "short_name": "swath_bounds_azimuth_time",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#azimuthTime",
-            "target_path": "/coordinates/swath_merge/azimuth_time",
+            "target_path": "coords:swath_bounds_azimuth_time",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -614,7 +569,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero-doppler azimuth time of first azimuth line",
-                    "short_name": "swath_bounds_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image swaths bounds"
@@ -627,9 +581,8 @@
             }
         },
         {
-            "short_name": "swath_bounds_first_azimuth_line",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstAzimuthLine",
-            "target_path": "/coordinates/swath_merge/first_azimuth_line",
+            "target_path": "coords:swath_bounds_first_azimuth_line",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -639,7 +592,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "first azimuth line of the swath boundary",
-                    "short_name": "swath_bounds_first_azimuth_line",
                     "units": "lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths bounds"
@@ -652,9 +604,8 @@
             }
         },
         {
-            "short_name": "swath_bounds_first_range_sample",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#firstRangeSample",
-            "target_path": "/coordinates/swath_merge/first_range_sample",
+            "target_path": "coords:swath_bounds_first_range_sample",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -664,7 +615,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "first range sample of the swath boundary",
-                    "short_name": "swath_bounds_first_range_sample",
                     "units": "samples",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths bounds"
@@ -677,9 +627,8 @@
             }
         },
         {
-            "short_name": "swath_bounds_last_azimuth_line",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastAzimuthLine",
-            "target_path": "/coordinates/swath_merge/last_azimuth_line",
+            "target_path": "coords:swath_bounds_last_azimuth_line",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -689,7 +638,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "last azimuth line of the swath boundary",
-                    "short_name": "swath_bounds_last_azimuth_line",
                     "units": "lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths bounds"
@@ -702,9 +650,8 @@
             }
         },
         {
-            "short_name": "swath_bounds_last_range_sample",
             "source_path": "annotation/s1*.xml:swathMerging/swathMergeList/swathMerge#swathBoundsList/swathBounds#lastRangeSample",
-            "target_path": "/coordinates/swath_merge/last_range_sample",
+            "target_path": "coords:swath_bounds_last_range_sample",
             "item_format": "xmlmultifiles",
             "is_optional": true,
             "accessor_config": {
@@ -714,7 +661,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "last range sample of the swath boundary",
-                    "short_name": "swath_bounds_last_range_sample",
                     "units": "samples",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths bounds"
@@ -738,7 +684,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "overall product quality index, this annotation is calculated from specific quality parameters and gives an overall quality value to the product",
-                    "short_name": "product_quality_index",
                     "dtype": "<u1",
                     "dimensions": "sub_image"
                 },
@@ -759,7 +704,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated mean of the input data for the i channel",
-                    "short_name": "i_input_data_mean",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -780,7 +724,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated mean of the input data for the q channel",
-                    "short_name": "q_input_data_mean",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -801,7 +744,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the mean of i and q input values are both within specified range of expected mean (x between x-threshold and x+threshold), true otherwise",
-                    "short_name": "input_data_mean_outside_nominal_range_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -822,7 +764,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated standard deviation of the input data for the i channel",
-                    "short_name": "i_input_data_std_dev",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -843,7 +784,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated standard deviation of the input data for the q channel",
-                    "short_name": "q_input_data_std_dev",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -864,7 +804,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the standard deviation values of i and q input values are both within specified range of expected standard deviation (x between x-threshold to x+threshold), true otherwise",
-                    "short_name": "input_data_std_outside_nominal_range_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -885,7 +824,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of downlink gaps detected in the input data",
-                    "short_name": "num_downlink_input_data_gaps",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -906,7 +844,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "significant downlink input data gap is defined as a contiguous block of N downlink missing lines (the value of N is predefined for each product); false if number of downlink input gaps is less than or equal to the threshold value, true if number of downlink input data gaps is more than the threshold value",
-                    "short_name": "downlink_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -927,7 +864,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of downlink missing lines detected in the input data, excluding data gaps (a downlink missing line is defined as any echo line physically absent from the input data file due to a downlink error)",
-                    "short_name": "num_downlink_input_missing_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -948,7 +884,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the percentage of downlink missing lines is less than or equal to the threshold value, true if the percentage of downlink missing lines is more than the threshold value",
-                    "short_name": "downlink_missing_lines_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -969,7 +904,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of instrument gaps detected in the input data",
-                    "short_name": "num_instrument_input_data_gaps",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -990,7 +924,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "significant instrument input data gap is defined as a contiguous block of N instrument missing lines (the value of N is predefined for each product); false if the number of instrument input gaps is less than or equal to the threshold value, true if number of instrument input data gaps is more than the threshold value",
-                    "short_name": "instrument_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1011,7 +944,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of instrument missing lines detected in the input data, excluding data gaps (an instrument missing line is defined as any echo line physically absent from the input data file due to a failure by the instrument to produce the expected echo line)",
-                    "short_name": "num_instrument_input_missing_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -1032,7 +964,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the percentage of instrument missing lines is less than or equal to the threshold value, true if the percentage of instrument missing lines is more than the threshold value",
-                    "short_name": "instrument_missing_lines_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1053,7 +984,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of gaps detected in the input data due to the SSB error flag being set",
-                    "short_name": "num_ssb_error_input_data_gaps",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -1074,7 +1004,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "significant SSB error input data gap is defined as a contiguous block of N lines in which the SSB error flag is set to true (the value of N is predefined for each product); false if the number of SSB error input gaps is less than or equal to the threshold value, true if number of SSB error input data gaps is more than the threshold value",
-                    "short_name": "ssb_error_gaps_in_input_data_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1095,7 +1024,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of SSB error missing lines detected in the input data, excluding data gaps (an SSB error missing line is defined as any echo line in which the SSB error flag is set to true)",
-                    "short_name": "num_ssb_error_input_missing_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -1116,7 +1044,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the percentage of SSB error missing lines is less than or equal to the threshold value, true if the percentage of SSB error missing lines is more than the threshold value",
-                    "short_name": "ssb_error_missing_lines_significant_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1137,7 +1064,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "chirp source used during process (nominal or extracted) (this value is a copy of the value from the processing information record)",
-                    "short_name": "chirp_source_used",
                     "dtype": "<u1",
                     "flag_meanings": [
                         "Nominal",
@@ -1166,7 +1092,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "power gain source used during process (model or extract) (this value is a copy of the value from the processing information record)",
-                    "short_name": "pg_source_used",
                     "dtype": "<u1",
                     "flag_meanings": [
                         "Extract",
@@ -1195,7 +1120,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "type of range replica function used (unextended, extended flat, extended tapered) (this value is a copy of the value from the processing options record)",
-                    "short_name": "rrf_spectrum_used",
                     "dtype": "<u1",
                     "flag_meanings": [
                         "Unextended",
@@ -1226,7 +1150,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if able to reconstruct at least one valid extracted chirp replica during process, true if unable to reconstruct any valid extracted replica during process (a replica is valid if it was successfully reconstructed and all quality measures were acceptable), if this flag is true then the processor uses the nominal range pulse and a nominal elevation beam scaling factor",
-                    "short_name": "replica_reconstruction_failed_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1247,7 +1170,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mean of all power gain product amplitude values",
-                    "short_name": "mean_pg_product_amplitude",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1268,7 +1190,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "standard deviation of all power gain product amplitude values",
-                    "short_name": "std_dev_pg_product_amplitude",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1289,7 +1210,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mean value of all power gain product phase values",
-                    "short_name": "mean_pg_product_phase",
                     "units": "radians",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -1311,7 +1231,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "standard deviation of all power gain product phase values",
-                    "short_name": "std_dev_pg_product_phase",
                     "units": "radians",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -1333,7 +1252,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the percentage of invalid relative and absolute pg products is below the configured threshold, true otherwise (if this flag is set to true then the values from the pg product model are used in place of the derived pg product values)",
-                    "short_name": "pg_product_derivation_failed_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1354,7 +1272,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if all parameters read from the downlinked data were valid, true if any downlink parameter is out of range and therefore a default value has been used",
-                    "short_name": "invalid_downlink_params_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1375,7 +1292,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i bias (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "i_bias",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1396,7 +1312,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if i bias falls within acceptable range, false otherwise",
-                    "short_name": "i_bias_significance_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1417,7 +1332,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated q bias (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "q_bias",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1438,7 +1352,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if q bias falls within acceptable range, false otherwise",
-                    "short_name": "q_bias_significance_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1459,7 +1372,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i/q gain imbalance (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "iq_gain_imbalance",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1480,7 +1392,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if i/q gain imbalance falls within acceptable range, false otherwise",
-                    "short_name": "iq_gain_significance_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1501,7 +1412,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i/q quadrature departure",
-                    "short_name": "iq_quadrature_departure",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1522,7 +1432,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if quadrature departure falls within acceptable range, false otherwise",
-                    "short_name": "iq_quadrature_departure_significance_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1543,7 +1452,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "doppler centroid estimation method used during process (both the doppler centroid calculated from orbit geometry and the one estimated from the raw data are annotated within the doppler data set; however, this parameter describes the actual method used during image processing) (this value is a copy of the value from the processing options record)",
-                    "short_name": "dc_method",
                     "dtype": "<u1",
                     "flag_meanings": [
                         "Data analysis",
@@ -1574,7 +1482,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the RMS error for the DCE method used for image process is less than the specified threshold, true if the RMS error is more than or equal to the specified threshold (if more than one doppler centroid estimation is performed, the flag is set if any RMS error is more than or equal to the threshold)",
-                    "short_name": "doppler_centroid_uncertain_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1595,7 +1502,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mean value of output data",
-                    "short_name": "output_data_mean",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1616,7 +1522,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "standard deviation of output data",
-                    "short_name": "output_data_std_dev",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
                 },
@@ -1637,7 +1542,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the mean of i and q output values for SLC image or mean of detected pixels for a detected product, are both within specified range from expected mean (x between x-threshold and x+threshold), true otherwise",
-                    "short_name": "output_data_mean_outside_nominal_range_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1658,7 +1562,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the std of i and q output values for SLC image or std of detected pixels for a detected product, are both within specified range from expected std (x between x-threshold and x+threshold), true otherwise",
-                    "short_name": "output_data_std_outside_nominal_range_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -1679,7 +1582,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath from which this downlink information data was extracted",
-                    "short_name": "downlink_info_swath",
                     "dtype": "<u1",
                     "flag_meanings": [
                         "IW",
@@ -1741,7 +1643,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which this set of downlink information applies",
-                    "short_name": "downlink_information_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image downlink_information_dim"
@@ -1764,7 +1665,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time of first line of input data",
-                    "short_name": "downlink_information_first_line_sensing_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image downlink_information_dim"
@@ -1787,7 +1687,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time of last line of input data",
-                    "short_name": "downlink_information_last_line_sensing_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image downlink_information_dim"
@@ -1810,7 +1709,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "pulse repetition frequency of the input raw data (this is the inverse of the pulse repetition interval extracted from the downlink information for this swath)",
-                    "short_name": "downlink_information_prf",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -1833,7 +1731,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the sync marker field",
-                    "short_name": "num_err_sync_marker",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1855,7 +1752,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the data take identifier field",
-                    "short_name": "num_err_data_take_id",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1877,7 +1773,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the event control code number field",
-                    "short_name": "num_err_ecc_number",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1899,7 +1794,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the test mode field",
-                    "short_name": "num_err_test_mode",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1921,7 +1815,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the receive channel identifier field",
-                    "short_name": "num_err_rx_channel_id",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1943,7 +1836,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the instrument configuration identifier field",
-                    "short_name": "num_err_instrument_config_id",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1965,7 +1857,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the space packet count field",
-                    "short_name": "num_err_packet_count",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -1987,7 +1878,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the pulse repetition interval count field",
-                    "short_name": "num_err_pri_count",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2009,7 +1899,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of packets in which the setting selector bus error flag is set to true",
-                    "short_name": "num_err_ssb_error_flag",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2031,7 +1920,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the block adaptative quantisation mode field",
-                    "short_name": "num_err_baq_mode",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2053,7 +1941,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the adaptative quantisation block length field",
-                    "short_name": "num_err_baq_block_length",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2075,7 +1962,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the range decimation field",
-                    "short_name": "num_err_range_decimation",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2097,7 +1983,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the receive gain field",
-                    "short_name": "num_err_rx_gain",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2119,7 +2004,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the transmit ramp rate field",
-                    "short_name": "num_err_tx_ramp_rate",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2141,7 +2025,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the transmit pulse start frequency field",
-                    "short_name": "num_err_tx_pulse_start_frequency",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2163,7 +2046,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the rank field",
-                    "short_name": "num_err_rank",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2185,7 +2067,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the pulse repetition interval code field",
-                    "short_name": "num_err_pri",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2207,7 +2088,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the sampling window start time field",
-                    "short_name": "num_err_swst",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2229,7 +2109,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the sampling window length field",
-                    "short_name": "num_err_swl",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2251,7 +2130,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the polarisation field",
-                    "short_name": "num_err_polarisation",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2273,7 +2151,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the temperature compensation field",
-                    "short_name": "num_err_temp_comp",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2295,7 +2172,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the elevation beam address field",
-                    "short_name": "num_err_elevation_beam_address",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2317,7 +2193,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the azimuth beam address field",
-                    "short_name": "num_err_azimuth_beam_address",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2339,7 +2214,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the synthetic antenna system test mode field",
-                    "short_name": "num_err_sas_test_mode",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2361,7 +2235,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the calibration operation type field",
-                    "short_name": "num_err_cal_type",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2383,7 +2256,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the calibration beam address field",
-                    "short_name": "num_err_calibration_beam_address",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2405,7 +2277,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the calibration mode field",
-                    "short_name": "num_err_cal_mode",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2427,7 +2298,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the transmit pulse number field",
-                    "short_name": "num_err_tx_pulse_number",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2449,7 +2319,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the signal type field",
-                    "short_name": "num_err_signal_type",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2471,7 +2340,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the swap flag field",
-                    "short_name": "num_err_swap_flag",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2493,7 +2361,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the swath number field",
-                    "short_name": "num_err_swath_number",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2515,7 +2382,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of errors detected in the number of quads field",
-                    "short_name": "num_err_number_of_quads",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2537,7 +2403,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "total number of errors detected in instrument source packet headers",
-                    "short_name": "num_isp_header_errors",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2559,7 +2424,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "pulse repetition interval",
-                    "short_name": "downlink_info_pri",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -2582,7 +2446,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of pulse repetition intervals between transmitted pulse and return echo",
-                    "short_name": "downlink_info_rank",
                     "dtype": "<u2",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2604,7 +2467,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "event control code number of the measurement or test mode",
-                    "short_name": "downlink_info_ecc_number",
                     "dtype": "<u2",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2626,7 +2488,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "receive channel identifier",
-                    "short_name": "downlink_info_rx_channel_id",
                     "dtype": "<u2",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2648,7 +2509,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "instrument configuration identifier",
-                    "short_name": "downlink_info_instrument_config_id",
                     "dtype": "<u2",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2670,7 +2530,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "applied value of the commandable receive attenuation in the receiver channel of the synthetic electronic system",
-                    "short_name": "downlink_info_rx_gain",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2692,7 +2551,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "transmit pulse length (this field is set to the nominal tx pulse length from the input AUX_INS data if it is more than zero and less than the tx pulse length extracted from the ISP headers; otherwise, this field is set to the tx pulse length extracted from the ISP headers)",
-                    "short_name": "downlink_info_tx_pulse_length",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -2715,7 +2573,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "starting frequency of the transmit pulse",
-                    "short_name": "downlink_info_tx_pulse_start_frequency",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -2738,7 +2595,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "linear frequency modulation rate at which the frequency changes over the pulse duration",
-                    "short_name": "downlink_info_tx_pulse_ramp_rate",
                     "units": "Hz/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -2761,7 +2617,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "SPPDU swath number identifier",
-                    "short_name": "downlink_info_swath_number",
                     "dtype": "<u1",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2783,7 +2638,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of sampling window start change",
-                    "short_name": "downlink_info_swst_azimuth_time",
                     "dtype": "<M8[us]",
                     "units": "UTC",
                     "dimensions": "sub_image downlink_information_dim swst_dim"
@@ -2807,7 +2661,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sampling window start time",
-                    "short_name": "downlink_info_swst_value",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim swst_dim"
@@ -2831,7 +2684,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of sampling window length change",
-                    "short_name": "downlink_info_swl_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image downlink_information_dim swl_dim"
@@ -2855,7 +2707,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sampling window length",
-                    "short_name": "downlink_info_swl_value",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim swl_dim"
@@ -2879,7 +2730,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "adaptive quantisation block length for all packets",
-                    "short_name": "data_format_baq_block_length",
                     "dtype": "<u1",
                     "dimensions": "sub_image downlink_information_dim"
                 },
@@ -2901,7 +2751,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "data format of echo packets",
-                    "short_name": "data_format_echo_format",
                     "flag_meanings": [
                         "Full 8 bit",
                         "Sm",
@@ -2953,7 +2802,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "data format of noise packets",
-                    "short_name": "data_format_noise_format",
                     "flag_meanings": [
                         "Full 8 bit",
                         "Sm",
@@ -3005,7 +2853,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "data format of calibration packets",
-                    "short_name": "data_format_calibration_format",
                     "flag_meanings": [
                         "Full 8 bit",
                         "Sm",
@@ -3057,7 +2904,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated mean bit rate of fdbaq decompression for the entire segment",
-                    "short_name": "data_format_mean_bit_rate",
                     "units": "Mbps",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -3080,7 +2926,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "filter bandwidth used to decimate the instrument signal data",
-                    "short_name": "decimation_filter_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -3103,7 +2948,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sampling frequency of the instrument signal data after decimation (this frequency is equivalent to the sampling frequency before decimation multiplied by the decimation ratio)",
-                    "short_name": "sampling_frequency_after_decimation",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image downlink_information_dim"
@@ -3126,7 +2970,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "length of the decimation filter",
-                    "short_name": "range_decimation_filter_length",
                     "units": "samples",
                     "dtype": "<u4",
                     "dimensions": "sub_image downlink_information_dim"
@@ -3149,7 +2992,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which the pointing status applies",
-                    "short_name": "pointing_status_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image downlink_information_dim pointing_status_dim"
@@ -3173,7 +3015,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "attitude and orbit control system operational mode",
-                    "short_name": "pointing_status_aocs_op_mode",
                     "flag_meanings": [
                         "No mode",
                         "Normal pointing mode",
@@ -3206,7 +3047,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false when the roll axis is nominally pointed and true when the roll axis is degraded",
-                    "short_name": "pointing_status_roll_error_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image downlink_information_dim pointing_status_dim"
                 },
@@ -3229,7 +3069,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false when the pitch axis is nominally pointed and true when the pitch axis is degraded",
-                    "short_name": "pointing_status_pitch_error_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image downlink_information_dim pointing_status_dim"
                 },
@@ -3252,7 +3091,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false when the yaw axis is nominally pointed and true when the yaw axis is degraded",
-                    "short_name": "pointing_status_yaw_error_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image downlink_information_dim pointing_status_dim"
                 },
@@ -3275,7 +3113,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which this analysis applies",
-                    "short_name": "raw_data_analysis_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image raw_data_analysis_dim"
@@ -3298,7 +3135,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i bias (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "raw_data_analysis_i_bias",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3320,7 +3156,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated q bias (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "raw_data_analysis_q_bias",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3342,7 +3177,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i/q quadrature departure",
-                    "short_name": "raw_data_analysis_iq_quadrature_departure",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3364,7 +3198,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "calculated i/q gain imbalance (this value is a copy of the value from the raw data analysis record)",
-                    "short_name": "raw_data_analysis_iq_gain_imbalance",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3386,7 +3219,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i bias upper bound",
-                    "short_name": "support_i_bias_upper_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3408,7 +3240,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i bias lower bound",
-                    "short_name": "support_i_bias_lower_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3430,7 +3261,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q bias upper bound",
-                    "short_name": "support_q_bias_upper_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3452,7 +3282,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q bias lower bound",
-                    "short_name": "support_q_bias_lower_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3474,7 +3303,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i/q gain upper bound",
-                    "short_name": "support_iq_gain_upper_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3496,7 +3324,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i/q gain lower bound",
-                    "short_name": "support_iq_gain_lower_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3517,7 +3344,6 @@
             },
             "parameters": {
                 "attributes": {
-                    "short_name": "support_iq_quadrature_departure_upper_bound",
                     "long_name": "i/q quadrature departure upper bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
@@ -3540,7 +3366,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i/q quadrature departure lower bound",
-                    "short_name": "support_iq_quadrature_departure_lower_bound",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3562,7 +3387,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i channel bias used for correction (may be different from the calculated bias)",
-                    "short_name": "support_i_bias_used_for_correction",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3584,7 +3408,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q channel bias used for correction (may be different from the calculated bias)",
-                    "short_name": "support_q_bias_used_for_correction",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3606,7 +3429,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i/q gain imbalance used for correction (may be different from the calculated gain)",
-                    "short_name": "support_iq_gain_imbalance_used_for_correction",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3628,7 +3450,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "i/q quadrature departure used for correction (may be different from the calculated quadrature departure)",
-                    "short_name": "support_iq_quadrature_departure_used_for_correction",
                     "dtype": "<f8",
                     "dimensions": "sub_image raw_data_analysis_dim"
                 },
@@ -3650,7 +3471,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath to which this replica information applies",
-                    "short_name": "replica_swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -3712,7 +3532,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which replica information applies",
-                    "short_name": "replica_information_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3736,7 +3555,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "3dB pulse width of chirp replica cross-correlation function between the reconstructed replica and the nominal replica",
-                    "short_name": "replica_information_cross_correlation_bandwidth",
                     "dtype": "<f4",
                     "units": "Hz",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3760,7 +3578,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "peak side lobe ratio of replica cross-correlation function between the reconstructed replica and the nominal replica",
-                    "short_name": "replica_information_cross_correlation_pslr",
                     "units": "dB",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3784,7 +3601,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "integrated side lobe ratio of cross-correlation function between the reconstructed replica and the nominal replica",
-                    "short_name": "replica_information_cross_correlation_islr",
                     "units": "dB",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3808,7 +3624,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "peak location of cross-correlation function between the reconstructed replica and the nominal replica",
-                    "short_name": "replica_information_cross_correlation_peak_location",
                     "units": "samples",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3832,7 +3647,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if a valid peak location was found in the cross-correlation between the nominal PG replica and this extracted PG replica, false otherwise",
-                    "short_name": "replica_information_reconstructed_replica_valid_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3855,7 +3669,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "amplitude of the power gain product derived from this replica (the amplitude value is:abs(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where abs() is the absolute value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 1.0)",
-                    "short_name": "replica_information_pg_product_amplitude",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3878,7 +3691,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "phase of the power gain product derived from this replica [radians] (the phase value is:arg(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where arg() is the phase value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 0.0)",
-                    "short_name": "replica_information_pg_product_phase",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3901,7 +3713,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "PG product amplitude value from the input PG product model",
-                    "short_name": "replica_information_model_pg_product_amplitude",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3924,7 +3735,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "PG product phase value from the input PG product model",
-                    "short_name": "replica_information_model_pg_product_phase",
                     "units": "radians",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -3948,7 +3758,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if |pgProductAmplitude - meanPgProductAmplitude| < pgAmpStdFractionThreshold * stdPgProductAmplitude and |pgProductPhase - meanPgProductPhase| < pgPhaseStdFractionThreshold * stdPgProductPhase, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
-                    "short_name": "replica_information_relative_pg_product_valid_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3971,7 +3780,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if |pgProductAmplitude - modelPgProductAmplitude| < maxPgAmpErrorThreshold and |pgProductPhase - modelPgProductPhase| < maxPgPhaseErrorThreshold, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
-                    "short_name": "replica_information_absolute_pg_product_valid_flag",
                     "dtype": "<b1",
                     "dimensions": "sub_image replica_information_dim replica_dim"
                 },
@@ -3994,7 +3802,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "internal time delay representing the calculated deviation of the location of this PG replica from the location of the transmitted pulse or nominal PG replica",
-                    "short_name": "replica_information_internal_time_delay",
                     "units": "s",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim replica_dim"
@@ -4018,7 +3825,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which reference replica applies",
-                    "short_name": "reference_replica_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image replica_information_dim"
@@ -4041,7 +3847,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "chirp source used for range compression",
-                    "short_name": "reference_replica_chirp_source",
                     "flag_meanings": [
                         "Nominal",
                         "Extracted"
@@ -4071,7 +3876,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "power gain source used during process",
-                    "short_name": "reference_replica_pg_source",
                     "flag_meanings": [
                         "Extract",
                         "Model"
@@ -4101,7 +3905,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference replica amplitude coefficients in single precision floating point values",
-                    "short_name": "reference_replica_amplitude_coefficients",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim amplitude_coef_dim"
                 },
@@ -4124,7 +3927,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference replica phase coefficients in single precision floating point values",
-                    "short_name": "reference_replica_phase_coefficients",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim phase_coef_dim"
                 },
@@ -4147,7 +3949,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "internal time delay representing the mean deviation of the replica location from the location of the transmitted pulse (if the pg source is model, then this value is filled with the time delay parameter from the AUX_INS file; if the pg source is extracted, then this value is filled with the mean internal time delay calculated across all valid extracted PG replicas reconstructed from the calibration pulses at 100 MHz bandwidth)",
-                    "short_name": "reference_replica_time_delay",
                     "units": "s",
                     "dtype": "<f4",
                     "dimensions": "sub_image replica_information_dim"
@@ -4170,7 +3971,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "complex gain to be applied to the range match filter to compensate for the amplitude and phase differences between the two channels in dual polarization data",
-                    "short_name": "reference_replica_gain",
                     "dtype": "<c4",
                     "dimensions": "sub_image replica_information_dim"
                 },
@@ -4192,7 +3992,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time to the mid-slant range of the first line of the image (when bi-static correction is performed, this is the time of the image of the ground; when bi-static correction is not performed, this is the time of the reception of the echo)",
-                    "short_name": "product_first_line_utc_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -4214,7 +4013,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time to the mid-slant range of the last line of the image (when bi-static correction is performed, this is the time of the image of the ground; when bi-static correction is not performed, this is the time of the reception of the echo)",
-                    "short_name": "product_last_line_utc_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -4236,7 +4034,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "ascending node crossing time before the start of the image",
-                    "short_name": "ascending_node_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -4258,7 +4055,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler reference time used for process (if the product is a slice product, this is the time of the first slice within a segment and all slices within the segment report the same time value; otherwise, this is the same as the product first line time)",
-                    "short_name": "image_anchor_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image"
@@ -4280,7 +4076,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "product composition indicator, where the valid values are: individual, for full non-sliced product; slice, for single slice of a larger product; assembled, for product combining multiple slices",
-                    "short_name": "image_product_composition",
                     "flag_meanings": [
                         "Individual",
                         "Slice",
@@ -4311,7 +4106,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time to first sample",
-                    "short_name": "image_slant_range_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -4333,7 +4127,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, the slice number is 0",
-                    "short_name": "image_slice_number",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -4355,7 +4148,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "if product composition type is slice, this is the number of the current slice within the multi-slice segment; if product composition type is individual or assembled, the slice number is 0",
-                    "short_name": "image_slice_number",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -4376,7 +4168,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "interpretation of the image pixels within the image measurement data set (detected or complex)",
-                    "short_name": "image_pixel_value",
                     "flag_meanings": [
                         "Complex",
                         "Detected"
@@ -4405,7 +4196,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "data type of output pixels within the image measurement data set",
-                    "short_name": "image_output_pixels",
                     "flag_meanings": [
                         "32 bit Float",
                         "16 bit Signed integer",
@@ -4438,7 +4228,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "pixel space between range samples",
-                    "short_name": "image_range_pixel_space",
                     "units": "m",
                     "dtype": "<f4",
                     "dimensions": "sub_image"
@@ -4460,7 +4249,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "nominal pixel space between range lines",
-                    "short_name": "image_azimuth_pixel_space",
                     "units": "m",
                     "dtype": "<f4",
                     "dimensions": "sub_image"
@@ -4482,7 +4270,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "time interval between azimuth lines of the output image",
-                    "short_name": "image_azimuth_time_interval",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -4504,7 +4291,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "azimuth line frequency of the output image (this is the inverse of the azimuth time interval)",
-                    "short_name": "image_azimuth_frequency",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -4526,7 +4312,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "total number of samples in the output image (image width)",
-                    "short_name": "image_number_of_samples",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -4547,7 +4332,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "total number of lines in the output image (image length)",
-                    "short_name": "image_number_of_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image"
                 },
@@ -4568,7 +4352,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "time difference between zero doppler time and acquisition time of output image lines",
-                    "short_name": "image_zerodop_minus_acq_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -4590,7 +4373,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "incidence angle at mid swath",
-                    "short_name": "image_mid_swath_incidence_angle",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -4612,7 +4394,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mean value of output data",
-                    "short_name": "image_output_data_mean",
                     "dtype": "<c4",
                     "dimensions": "sub_image"
                 },
@@ -4633,7 +4414,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "standard deviation of output data",
-                    "short_name": "image_output_data_stdev",
                     "dtype": "<c4",
                     "dimensions": "sub_image"
                 },
@@ -4655,7 +4435,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing start time of this slice (if this slice entry is the same as the slice number of the product, this sensing start time is the same as the first line sensing time for the current product)",
-                    "short_name": "slice_sensing_start_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image slice_dim"
@@ -4679,7 +4458,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing stop time of this slice (if this slice entry is the same as the slice number of the product, this sensing stop time is the same as the last line sensing time for the current product)",
-                    "short_name": "slice_sensing_stop_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image slice_dim"
@@ -4702,7 +4480,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if correction was done using default parameters, true if correction was done using raw data analysis",
-                    "short_name": "processing_info_raw_data_analysis_used",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4723,7 +4500,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if the orbit data came from an external file, false if the orbit data came from the downlink",
-                    "short_name": "processing_info_orbit_data_file_used",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4744,7 +4520,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if the attitude data came from an external file, false if the attitude data came from the downlink",
-                    "short_name": "processing_info_attitude_data_file_used",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4765,7 +4540,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the receive variation correction was not applied, true if the receive variation correction was applied",
-                    "short_name": "processing_info_rx_variation_correction_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4786,7 +4560,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if antenna elevation pattern correction was not applied, true if antenna elevation pattern correction was applied",
-                    "short_name": "processing_info_antenna_elevation_pattern_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4807,7 +4580,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if antenna azimuth pattern correction was not applied, true if antenna azimuth pattern correction was applied",
-                    "short_name": "processing_info_antenna_azimuth_pattern_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4828,7 +4600,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if antenna azimuth element pattern correction was not applied, true if antenna azimuth element pattern correction was applied",
-                    "short_name": "processing_info_antenna_azimuth_element_pattern_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4849,7 +4620,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "doppler centroid estimation method used during process (both the DC calculated from orbit geometry and the DC estimated from the raw data are annotated within the doppler data set; however, this parameter describes the actual DC method used during image process)",
-                    "short_name": "processing_info_dc_method",
                     "flag_meanings": [
                         "Data analysis",
                         "Orbit and attitude",
@@ -4880,7 +4650,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "type of input data used for doppler centroid estimation",
-                    "short_name": "processing_info_dc_input_data",
                     "flag_meanings": [
                         "Raw",
                         "Range compressed"
@@ -4909,7 +4678,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if range spreading loss compensation was not performed, true if range spreading loss compensation was performed",
-                    "short_name": "processing_info_range_spreading_loss_compensation_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4930,7 +4698,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if slant range to ground range conversion has not been performed, true if slant range to ground range conversion has been performed",
-                    "short_name": "processing_info_srgr_conversion_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4951,7 +4718,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if detection has not been performed, true if detection has been performed",
-                    "short_name": "processing_info_detection_performed",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4972,7 +4738,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if thermal noise correction has not been performed, true if thermal noise correction has been performed",
-                    "short_name": "processing_info_thermal_noise_correction_performed",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -4994,7 +4759,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "when to perform the RFI mitigation: always, never, based_on_noise_meas",
-                    "short_name": "processing_info_rfi_mitigation_performed",
                     "flag_meanings": [
                         "Never",
                         "Always",
@@ -5026,7 +4790,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "in which domain the RFI mitigation should be performed: time, frequency, time&frequency",
-                    "short_name": "processing_info_rfi_mitigation_domain",
                     "flag_meanings": [
                         "Time",
                         "Frequency",
@@ -5057,7 +4820,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "source of the reference replica: nominal or extracted",
-                    "short_name": "processing_info_chirp_source",
                     "flag_meanings": [
                         "Nominal",
                         "Extracted"
@@ -5086,7 +4848,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "power gain source used (model or extract)",
-                    "short_name": "processing_info_pg_source",
                     "flag_meanings": [
                         "Extract",
                         "Model"
@@ -5115,7 +4876,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "spectrum of range replica function used",
-                    "short_name": "processing_info_rrf_spectrum",
                     "flag_meanings": [
                         "Unextended",
                         "Extended FLat",
@@ -5147,7 +4907,6 @@
                 "attributes": {
                     "dtype": "|S128",
                     "dimensions": "sub_image",
-                    "short_name": "processing_info_lut_name",
                     "long_name": "name of the scaling look-up table applied to compensate for the range spreading loss (set to none if no scaling was applied)"
                 },
                 "dimensions": [
@@ -5167,7 +4926,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "range spreading loss reference slant range (the range spreading loss is compensated by amplitude scaling each range sample by 1/grsl(r) where grsl(r) = cuberoot(rref/r) and r = slant range of sample)",
-                    "short_name": "processing_info_reference_range",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -5190,7 +4948,6 @@
                 "attributes": {
                     "dtype": "|S128",
                     "dimensions": "sub_image",
-                    "short_name": "processing_info_ellipsoid_name",
                     "long_name": "name of the reference ellipsoid used when processing this product"
                 },
                 "dimensions": [
@@ -5210,7 +4967,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "semi-major axis of ellipsoid",
-                    "short_name": "processing_info_ellipsoid_semi_major_axis",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -5232,7 +4988,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "semi-minor axis of ellipsoid",
-                    "short_name": "processing_info_ellipsoid_semi_minor_axis",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -5254,7 +5009,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if bi-static delay correction was not applied, true if bi-static delay correction was applied",
-                    "short_name": "processing_info_bistatic_delay_correction_applied",
                     "dtype": "<b1",
                     "dimensions": "sub_image"
                 },
@@ -5275,7 +5029,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "name of the TOPS filter convention used (this field describes how the TOPS ramping/deramping filters are defined; if set to only_echo_lines then the filter is defined using only the echo lines in a burst; otherwise, if set to all_lines then the filter is defined using all the lines in a burst)",
-                    "short_name": "processing_info_tops_filter_convention",
                     "flag_meanings": [
                         "All Lines",
                         "Only Echo Lines"
@@ -5332,7 +5085,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "source of the attitude data used, set to ancillary if the attitude information is extracted from the sub-commutated ancillary data in the source packet headers, set to auxiliary if the attitude information is extracted from an input auxiliary file",
-                    "short_name": "processing_info_attitude_source",
                     "flag_meanings": [
                         "Ancillary",
                         "Auxiliary"
@@ -5361,7 +5113,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath to which this information applies",
-                    "short_name": "swath_proc_params_swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -5423,7 +5174,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "processor scaling factor (this value includes the input scaling factor and the range and azimuth oversampling factors from the auxiliary input and is applied multiplicatively to the image data)",
-                    "short_name": "swath_processor_scaling_factor",
                     "dtype": "<f4",
                     "dimensions": "sub_image swaths"
                 },
@@ -5445,7 +5195,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "name of the used weighting window type",
-                    "short_name": "range_processing_window_type",
                     "flag_meanings": [
                         "Kaiser",
                         "Hamming",
@@ -5477,7 +5226,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "value of the weighting window coefficient",
-                    "short_name": "range_processing_window_coefficient",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
                 },
@@ -5499,7 +5247,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "total available bandwidth",
-                    "short_name": "range_processing_total_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5522,7 +5269,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "used bandwidth",
-                    "short_name": "range_processing_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5545,7 +5291,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "used bandwidth for each look",
-                    "short_name": "range_processing_look_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5568,7 +5313,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of looks",
-                    "short_name": "range_processing_number_of_looks",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths"
                 },
@@ -5590,7 +5334,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "overlap between looks",
-                    "short_name": "range_processing_look_overlap",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5613,7 +5356,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "name of the used weighting window type",
-                    "short_name": "azimuth_processing_window_type",
                     "flag_meanings": [
                         "Kaiser",
                         "Hamming",
@@ -5645,7 +5387,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "value of the weighting window coefficient",
-                    "short_name": "azimuth_processing_window_coefficient",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
                 },
@@ -5667,7 +5408,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "total available bandwidth",
-                    "short_name": "azimuth_processing_total_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5690,7 +5430,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "used bandwidth",
-                    "short_name": "azimuth_processing_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5713,7 +5452,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "used bandwidth for each look",
-                    "short_name": "azimuth_processing_look_bandwidth",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5736,7 +5474,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of looks",
-                    "short_name": "azimuth_processing_number_of_looks",
                     "dtype": "<u4",
                     "dimensions": "sub_image swaths"
                 },
@@ -5758,7 +5495,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "overlap between looks",
-                    "short_name": "azimuth_processing_look_overlap",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image swaths"
@@ -5781,7 +5517,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "short_name": "input_dimensions_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image input_dim"
@@ -5804,7 +5539,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath to which this information applies",
-                    "short_name": "input_dimensions_swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -5866,7 +5600,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of input range samples for the image or slice",
-                    "short_name": "input_dimensions_number_of_input_samples",
                     "dtype": "<u4",
                     "dimensions": "sub_image input_dim"
                 },
@@ -5888,7 +5621,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of input range lines for the image or slice",
-                    "short_name": "input_dimensions_number_of_input_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image input_dim"
                 },
@@ -5910,7 +5642,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "type of rfi mitigation applied to the data set",
-                    "short_name": "rfi_mitigation_applied",
                     "flag_meanings": [
                         "None",
                         "Time",
@@ -5944,7 +5675,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sensing time of the noise sequence",
-                    "short_name": "rfi_detection_noise_sensing_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image rfi_noise_dim"
@@ -5968,7 +5698,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "true if rfi was detected in the noise sequence",
-                    "short_name": "noise_report_rfi_detected",
                     "dtype": "<b1",
                     "dimensions": "sub_image rfi_noise_dim"
                 },
@@ -5991,7 +5720,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "maximum value of the kl divergence statistic in the noise sequence",
-                    "short_name": "noise_report_max_kl_divergence",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_noise_dim"
                 },
@@ -6014,7 +5742,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "maximum value of the fisher z statistic in the noise sequence",
-                    "short_name": "noise_report_max_fisher_z",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_noise_dim"
                 },
@@ -6037,7 +5764,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "maximum power spectral density recorded in a frequency bin containing rfi (it is zero if no rfi was found)",
-                    "short_name": "noise_report_max_rfi_psd",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_noise_dim"
                 },
@@ -6060,7 +5786,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of the first line of the processing block",
-                    "short_name": "rfi_burst_report_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image rfi_burst_dim"
@@ -6083,7 +5808,6 @@
             },
             "parameters": {
                 "attributes": {
-                    "short_name": "rfi_burst_report_in_band_out_band_power_ratio",
                     "long_name": "ratio between in-band and out-of-band power of the burst",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
@@ -6107,7 +5831,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "percentage of level-0 lines affected by isolated rfi",
-                    "short_name": "rfi_report_percentage_affected_lines",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6130,7 +5853,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "average percentage of affected level-0 samples in the lines containing rfi",
-                    "short_name": "rfi_report_avg_percentage_affected_samples",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6153,7 +5875,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "maximum percentage of level-0 samples affected by rfi in the same line",
-                    "short_name": "rfi_report_max_percentage_affected_samples",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6176,7 +5897,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of sub-blocks in the current burst",
-                    "short_name": "rfi_burst_report_num_sub_blocks",
                     "dtype": "<u2",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6199,7 +5919,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of lines in each sub-block",
-                    "short_name": "rfi_burst_report_sub_block_size",
                     "dtype": "<u2",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6222,7 +5941,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "percentage of blocks affected by persistent rfi",
-                    "short_name": "burst_report_percentage_blocks_persistent_rfi",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6245,7 +5963,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "max percentage bandwidth affected by persistent rfi in a single block",
-                    "short_name": "burst_report_max_percentage_bw_affected_persistent_rfi",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6268,7 +5985,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "percentage of level-0 lines affected by isolated rfi",
-                    "short_name": "isolated_rfi_report_percentage_affected_lines",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6291,7 +6007,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "max percentage of bandwidth affected by isolated rfi in a single line",
-                    "short_name": "isolated_rfi_report_max_percentage_affected_bw",
                     "dtype": "<f4",
                     "dimensions": "sub_image rfi_burst_dim"
                 },
@@ -6312,7 +6027,6 @@
             },
             "parameters": {
                 "attributes": {
-                    "short_name": "absolute_calibration_constant",
                     "long_name": "swath dependent absolute calibration constant",
                     "dtype": "<f8",
                     "dimensions": "sub_image"
@@ -6334,7 +6048,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which calibration vector applies",
-                    "short_name": "calibration_vector_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image cal_dim"
@@ -6357,7 +6070,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "image line at which the calibration vector applies",
-                    "short_name": "calibration_vector_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image cal_dim"
                 },
@@ -6379,7 +6091,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
-                    "short_name": "calibration_vector_pixel",
                     "dtype": "<u4",
                     "dimensions": "sub_image cal_dim calibration_vector_dim"
                 },
@@ -6402,7 +6113,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "sigma nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
-                    "short_name": "calibration_vector_sigma_nought",
                     "dtype": "<f4",
                     "dimensions": "sub_image cal_dim calibration_vector_dim"
                 },
@@ -6425,7 +6135,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "beta nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
-                    "short_name": "calibration_vector_beta_nought",
                     "dtype": "<f4",
                     "dimensions": "sub_image cal_dim calibration_vector_dim"
                 },
@@ -6448,7 +6157,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "gamma calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
-                    "short_name": "calibration_vector_gamma",
                     "dtype": "<f4",
                     "dimensions": "sub_image cal_dim calibration_vector_dim"
                 },
@@ -6471,7 +6179,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "digital number calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
-                    "short_name": "calibration_vector_dn",
                     "dtype": "<f4",
                     "dimensions": "sub_image cal_dim calibration_vector_dim"
                 },
@@ -6494,7 +6201,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "short_name": "noise_range_vector_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image noise_range_dim"
@@ -6517,7 +6223,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled",
-                    "short_name": "noise_range_vector_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_range_dim"
                 },
@@ -6539,7 +6244,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                    "short_name": "noise_range_vector_pixel",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_range_dim noise_range_vector_dim"
                 },
@@ -6562,7 +6266,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                    "short_name": "noise_range_vector_lut",
                     "dtype": "<f4",
                     "dimensions": "sub_image noise_range_dim noise_range_vector_dim"
                 },
@@ -6585,7 +6288,6 @@
             },
             "parameters": {
                 "attributes": {
-                    "short_name": "noise_azimuth_vector_swath",
                     "long_name": "swath to which the noise vector applies",
                     "flag_meanings": [
                         "IW",
@@ -6649,7 +6351,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "first line at which the noise vector applies",
-                    "short_name": "noise_azimuth_vector_first_azimuth_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_azimuth_dim"
                 },
@@ -6672,7 +6373,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "last line at which the noise vector applies",
-                    "short_name": "noise_azimuth_vector_last_azimuth_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_azimuth_dim"
                 },
@@ -6695,7 +6395,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "first sample at which the noise vector applies",
-                    "short_name": "noise_azimuth_vector_first_range_sample",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_azimuth_dim"
                 },
@@ -6718,7 +6417,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "last sample at which the noise vector applies",
-                    "short_name": "noise_azimuth_vector_last_range_sample",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_azimuth_dim"
                 },
@@ -6741,7 +6439,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
-                    "short_name": "noise_azimuth_vector_line",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_azimuth_dim noise_azimuth_vector_dim"
                 },
@@ -6765,7 +6462,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                    "short_name": "noise_azimuth_vector_lut",
                     "dtype": "<f4",
                     "dimensions": "sub_image noise_azimuth_dim noise_azimuth_vector_dim"
                 },
@@ -6788,7 +6484,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "short_name": "orbit_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image orbit_dim"
@@ -6811,7 +6506,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference frame of the orbit state data",
-                    "short_name": "orbit_frame",
                     "flag_meanings": [
                         "Undefined",
                         "Galactic",
@@ -6867,7 +6561,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "x component of position vector",
-                    "short_name": "position_x",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -6890,7 +6583,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "y component of position vector",
-                    "short_name": "position_y",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -6913,7 +6605,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "z component of position vector",
-                    "short_name": "position_z",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -6936,7 +6627,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "x component of velocity vector",
-                    "short_name": "velocity_x",
                     "units": "m/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -6959,7 +6649,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "y component of velocity vector",
-                    "short_name": "velocity_y",
                     "units": "m/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -6982,7 +6671,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "z component of velocity vector",
-                    "short_name": "velocity_z",
                     "units": "m/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image orbit_dim"
@@ -7005,7 +6693,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "short_name": "attitude_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image attitude_dim"
@@ -7028,7 +6715,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "reference frame of the orbit state data",
-                    "short_name": "attitude_frame",
                     "flag_meanings": [
                         "Undefined",
                         "Galactic",
@@ -7083,7 +6769,6 @@
             },
             "parameters": {
                 "attributes": {
-                    "short_name": "attitude_q0",
                     "long_name": "q0 attitude quaternion as extracted from ancillary attitude data",
                     "dtype": "<f4",
                     "dimensions": "sub_image attitude_dim"
@@ -7106,7 +6791,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q1 attitude quaternion as extracted from ancillary attitude data",
-                    "short_name": "attitude_q1",
                     "dtype": "<f4",
                     "dimensions": "sub_image attitude_dim"
                 },
@@ -7128,7 +6812,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q2 attitude quaternion as extracted from ancillary attitude data",
-                    "short_name": "attitude_q2",
                     "dtype": "<f4",
                     "dimensions": "sub_image attitude_dim"
                 },
@@ -7150,7 +6833,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "q3 attitude quaternion as extracted from ancillary attitude data",
-                    "short_name": "attitude_q3",
                     "dtype": "<f4",
                     "dimensions": "sub_image attitude_dim"
                 },
@@ -7172,7 +6854,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "x component of angular velocity vector as extracted from ancillary attitude data",
-                    "short_name": "attitude_wx",
                     "units": "degrees/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7195,7 +6876,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "y component of angular velocity vector as extracted from ancillary attitude data",
-                    "short_name": "attitude_wy",
                     "units": "degrees/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7218,7 +6898,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "z component of angular velocity vector as extracted from ancillary attitude data",
-                    "short_name": "attitude_wz",
                     "units": "degrees/s",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7241,7 +6920,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "platform roll angle calculated from ancillary attitude data",
-                    "short_name": "attitude_roll",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7264,7 +6942,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "platform pitch angle calculated from ancillary attitude data",
-                    "short_name": "attitude_pitch",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7287,7 +6964,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "platform yaw angle calculated from ancillary attitude data",
-                    "short_name": "attitude_yaw",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image attitude_dim"
@@ -7310,7 +6986,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "short_name": "fm_rate_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image fm_rate_dim"
@@ -7333,7 +7008,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time origin for doppler centroid estimate",
-                    "short_name": "azimuth_fm_rate_t0",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image fm_rate_dim"
@@ -7356,7 +7030,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "azimuth FM rate coefficients array in order of c0 [Hz/s] c1 [Hz/s^2] c2 [Hz/s^3]",
-                    "short_name": "azimuth_fm_rate_polynomial",
                     "units": "Hz/s^3",
                     "dtype": "<f8",
                     "dimensions": "sub_image fm_rate_dim fm_rate_coefficients"
@@ -7380,7 +7053,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "short_name": "doppler_centroid_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image dc_estimate_dim"
@@ -7403,7 +7075,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time origin for doppler centroid estimate",
-                    "short_name": "doppler_centroid_t0",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image dc_estimate_dim"
@@ -7426,7 +7097,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "doppler centroid estimated from orbit, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
-                    "short_name": "doppler_centroid_geometry_polynomial",
                     "dtype": "<f4",
                     "dimensions": "sub_image dc_estimate_dim geometry_dc_coefficients"
                 },
@@ -7449,7 +7119,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "doppler centroid estimated from data, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
-                    "short_name": "doppler_centroid_data_polynomial",
                     "dtype": "<f4",
                     "dimensions": "sub_image dc_estimate_dim data_dc_coefficients"
                 },
@@ -7472,7 +7141,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "RMS error of the doppler centroid estimate (calculated as the average of the individual RMS residual errors between input fine doppler centroid estimates and the fitted polynomial; if the doppler centroid was not estimated from data, this is set to 0)",
-                    "short_name": "doppler_centroid_data_rms_error",
                     "dtype": "<f8",
                     "dimensions": "sub_image dc_estimate_dim"
                 },
@@ -7494,7 +7162,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "false if the RMS error is less than the acceptable threshold for the doppler centroid estimated from the data; true if the RMS error is more than or equal to the acceptable threshold",
-                    "short_name": "doppler_centroid_data_rms_error_above_threshold",
                     "dtype": "<b1",
                     "dimensions": "sub_image dc_estimate_dim"
                 },
@@ -7516,7 +7183,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "first zero doppler azimuth time of the block of signal data used for the fine DC estimates",
-                    "short_name": "fine_dce_azimuth_start_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image dc_estimate_dim"
@@ -7539,7 +7205,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "last zero doppler azimuth time of the block of signal data used for the fine DC estimates",
-                    "short_name": "fine_dce_azimuth_stop_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image dc_estimate_dim"
@@ -7562,7 +7227,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time to first sample",
-                    "short_name": "fine_dce_slant_range_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image dc_estimate_dim fine_dce_dim"
@@ -7586,7 +7250,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "fine doppler centroid frequency estimate",
-                    "short_name": "fine_dce_frequency",
                     "units": "Hz",
                     "dtype": "<f8",
                     "dimensions": "sub_image dc_estimate_dim fine_dce_dim"
@@ -7610,7 +7273,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath to which this antenna information applies",
-                    "short_name": "antenna_pattern_swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -7672,7 +7334,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "short_name": "antenna_pattern_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image antenna_pattern_dim"
@@ -7695,7 +7356,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "two-way slant range time to sample",
-                    "short_name": "antenna_pattern_slant_range_time",
                     "units": "s",
                     "dtype": "<f8",
                     "dimensions": "sub_image antenna_pattern_dim antenna_pattern_samples"
@@ -7719,7 +7379,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "elevation angle to grid point",
-                    "short_name": "antenna_pattern_elevation_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "dimensions": "sub_image antenna_pattern_dim antenna_pattern_samples"
@@ -7743,7 +7402,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "corresponding two-way antenna elevation pattern value for this point (this array contains the count attribute number of complex floating point values (i.e. one value per point in the antenna pattern), in the order I Q I Q I Q... and it contains the same number of values as the slant range time array)",
-                    "short_name": "antenna_pattern_elevation_pattern",
                     "dtype": "<c4",
                     "dimensions": "sub_image antenna_pattern_dim antenna_pattern_samples"
                 },
@@ -7766,7 +7424,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "incidence angle to grid point",
-                    "short_name": "antenna_pattern_incidence_angle",
                     "units": "degrees",
                     "dtype": "<f4",
                     "dimensions": "sub_image antenna_pattern_dim antenna_pattern_samples"
@@ -7790,7 +7447,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "mean terrain height in range for this antenna pattern (in metres above the ellipsoid) for the given zero-doppler azimuth time",
-                    "short_name": "antenna_pattern_terrain_height",
                     "units": "m",
                     "dtype": "<f8",
                     "dimensions": "sub_image antenna_pattern_dim"
@@ -7813,7 +7469,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "estimated roll angle for this antenna pattern",
-                    "short_name": "antenna_pattern_roll",
                     "units": "degrees",
                     "dtype": "<f8",
                     "dimensions": "sub_image antenna_pattern_dim"
@@ -7836,7 +7491,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "swath to which this noise information applies",
-                    "short_name": "noise_swath",
                     "flag_meanings": [
                         "IW",
                         "IW1",
@@ -7898,7 +7552,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "short_name": "noise_azimuth_time",
                     "units": "UTC",
                     "dtype": "<M8[us]",
                     "dimensions": "sub_image noise_dim"
@@ -7921,7 +7574,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "noise power correction factor",
-                    "short_name": "noise_power_correction_factor",
                     "dtype": "<f4",
                     "dimensions": "sub_image noise_dim"
                 },
@@ -7943,7 +7595,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "number of noise lines used to calculate the noise correction factor",
-                    "short_name": "number_of_noise_lines",
                     "dtype": "<u4",
                     "dimensions": "sub_image noise_dim"
                 },
@@ -7966,8 +7617,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD IW",
                     "dtype": "<u2",
-                    "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_iw"
+                    "dimensions": "sub_image azimuth range"
                 },
                 "dimensions": [
                     "sub_image",
@@ -7989,7 +7639,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "map of the polarisation dimension",
-                    "short_name": "iw_polarisation_map",
                     "flag_meanings": [
                         "HH",
                         "HV",
@@ -8023,8 +7672,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD EW",
                     "dtype": "<u2",
-                    "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_ew"
+                    "dimensions": "sub_image azimuth range"
                 },
                 "dimensions": [
                     "sub_image",
@@ -8046,7 +7694,6 @@
             "parameters": {
                 "attributes": {
                     "long_name": "map of the polarisation dimension",
-                    "short_name": "ew_polarisation_map",
                     "flag_meanings": [
                         "HH",
                         "HV",
@@ -8080,8 +7727,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD SM",
                     "dtype": "<u2",
-                    "dimensions": "sub_image azimuth range",
-                    "short_name": "grd_sm"
+                    "dimensions": "sub_image azimuth range"
                 },
                 "dimensions": [
                     "sub_image",
@@ -8103,8 +7749,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD WV1 beam",
                     "dtype": "<u2",
-                    "dimensions": "burst1 azimuth1 range1",
-                    "short_name": "grd_wv1"
+                    "dimensions": "burst1 azimuth1 range1"
                 },
                 "dimensions": [
                     "burst1",
@@ -8126,8 +7771,7 @@
                 "attributes": {
                     "long_name": "measurement data set for GRD WV2 beam",
                     "dtype": "<u2",
-                    "dimensions": "burst2 azimuth2 range2",
-                    "short_name": "grd_wv2"
+                    "dimensions": "burst2 azimuth2 range2"
                 },
                 "dimensions": [
                     "burst2",

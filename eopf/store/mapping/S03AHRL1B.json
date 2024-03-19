@@ -365,8 +365,7 @@
             }
         },
         {
-            "short_name": "burst_start_ind_sar_ku",
-            "target_path": "/coordinates/burst_start_ind",
+            "target_path": "coords:burst_start_ind_sar_ku",
             "source_path": "measurement_l1bs.nc:burst_start_ind_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -378,8 +377,7 @@
             }
         },
         {
-            "short_name": "burst_stop_ind_sar_ku",
-            "target_path": "/coordinates/burst_stop_ind",
+            "target_path": "coords:burst_stop_ind_sar_ku",
             "source_path": "measurement_l1bs.nc:burst_stop_ind_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -391,8 +389,7 @@
             }
         },
         {
-            "short_name": "lat_plrm",
-            "target_path": "/coordinates/location/plrm/lat",
+            "target_path": "coords:lat_plrm",
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -407,8 +404,7 @@
             }
         },
         {
-            "short_name": "lon_plrm",
-            "target_path": "/coordinates/location/plrm/lon",
+            "target_path": "coords:lon_plrm",
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -423,8 +419,7 @@
             }
         },
         {
-            "short_name": "lat_sar_ku",
-            "target_path": "/coordinates/location/sar_ku/lat",
+            "target_path": "coords:lat_sar_ku",
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -439,8 +434,7 @@
             }
         },
         {
-            "short_name": "lon_sar_ku",
-            "target_path": "/coordinates/location/sar_ku/lon",
+            "target_path": "coords:lon_sar_ku",
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -455,8 +449,7 @@
             }
         },
         {
-            "short_name": "meas_x_pos_sar_ku",
-            "target_path": "/coordinates/location/sar_ku/meas_x_pos",
+            "target_path": "coords:meas_x_pos_sar_ku",
             "source_path": "measurement_l1bs.nc:meas_x_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -468,8 +461,7 @@
             }
         },
         {
-            "short_name": "meas_y_pos_sar_ku",
-            "target_path": "/coordinates/location/sar_ku/meas_y_pos",
+            "target_path": "coords:meas_y_pos_sar_ku",
             "source_path": "measurement_l1bs.nc:meas_y_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -481,8 +473,7 @@
             }
         },
         {
-            "short_name": "meas_z_pos_sar_ku",
-            "target_path": "/coordinates/location/sar_ku/meas_z_pos",
+            "target_path": "coords:meas_z_pos_sar_ku",
             "source_path": "measurement_l1bs.nc:meas_z_pos_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -494,8 +485,7 @@
             }
         },
         {
-            "short_name": "time_plrm",
-            "target_path": "/coordinates/time/plrm/time",
+            "target_path": "coords:time_plrm",
             "source_path": "measurement_l1bs.nc:time_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -506,8 +496,7 @@
             }
         },
         {
-            "short_name": "utc_day_plrm",
-            "target_path": "/coordinates/time/plrm/utc_day",
+            "target_path": "coords:utc_day_plrm",
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -519,8 +508,7 @@
             }
         },
         {
-            "short_name": "utc_sec_plrm",
-            "target_path": "/coordinates/time/plrm/utc_sec",
+            "target_path": "coords:utc_sec_plrm",
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -532,8 +520,7 @@
             }
         },
         {
-            "short_name": "time_sar_ku",
-            "target_path": "/coordinates/time/sar_ku/time",
+            "target_path": "coords:time_sar_ku",
             "source_path": "measurement_l1bs.nc:time_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -544,8 +531,7 @@
             }
         },
         {
-            "short_name": "utc_day_sar_ku",
-            "target_path": "/coordinates/time/sar_ku/utc_day",
+            "target_path": "coords:utc_day_sar_ku",
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -557,8 +543,7 @@
             }
         },
         {
-            "short_name": "utc_sec_sar_ku",
-            "target_path": "/coordinates/time/sar_ku/utc_sec",
+            "target_path": "coords:utc_sec_sar_ku",
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {
@@ -1209,8 +1194,7 @@
             }
         },
         {
-            "short_name": "records_count_plrm",
-            "target_path": "/coordinates/time/plrm/records_count",
+            "target_path": "coords:records_count_plrm",
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_plrm",
             "item_format": "netcdf",
             "parameters": {
@@ -1223,8 +1207,7 @@
             }
         },
         {
-            "short_name": "records_count_sar_ku",
-            "target_path": "/coordinates/time/sar_ku/records_count",
+            "target_path": "coords:records_count_sar_ku",
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_sar_ku",
             "item_format": "netcdf",
             "parameters": {

@@ -9,8 +9,7 @@
     },
     "data_mapping": [
         {
-            "short_name": "rows",
-            "target_path": "/coordinates/image_grid/rows",
+            "target_path": "coords:rows",
             "source_path": "geo_coordinates.nc:rows",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -19,15 +18,13 @@
                 ],
                 "attributes": {
                     "long_name": "rows of images",
-                    "short_name": "rows",
                     "dimensions": "rows"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "columns",
-            "target_path": "/coordinates/image_grid/columns",
+            "target_path": "coords:columns",
             "source_path": "geo_coordinates.nc:columns",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -36,15 +33,13 @@
                 ],
                 "attributes": {
                     "long_name": "columns of images",
-                    "short_name": "columns",
                     "dimensions": "columns"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "tp_rows",
-            "target_path": "/coordinates/tiepoint_grid/tp_rows",
+            "target_path": "coords:tp_rows",
             "source_path": "tie_geo_coordinates.nc:tie_rows",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -53,15 +48,13 @@
                 ],
                 "attributes": {
                     "long_name": "rows of tie point grid",
-                    "short_name": "tp_rows",
                     "dimensions": "tp_rows"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "tp_columns",
-            "target_path": "/coordinates/tiepoint_grid/tp_columns",
+            "target_path": "coords:tp_columns",
             "source_path": "tie_geo_coordinates.nc:tie_columns",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -70,15 +63,13 @@
                 ],
                 "attributes": {
                     "long_name": "columns of tie point grid",
-                    "short_name": "tp_columns",
                     "dimensions": "tp_columns"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "latitude",
-            "target_path": "/coordinates/image_grid/latitude",
+            "target_path": "coords:latitude",
             "source_path": "geo_coordinates.nc:latitude",
             "item_format": "netcdf",
             "parameters": {
@@ -89,7 +80,6 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "DEM corrected latitude",
-                    "short_name": "latitude",
                     "dimensions": "rows columns",
                     "scale_factor": 1e-06,
                     "standard_name": "latitude",
@@ -102,8 +92,7 @@
             }
         },
         {
-            "short_name": "longitude",
-            "target_path": "/coordinates/image_grid/longitude",
+            "target_path": "coords:longitude",
             "source_path": "geo_coordinates.nc:longitude",
             "item_format": "netcdf",
             "parameters": {
@@ -114,7 +103,6 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "DEM corrected longitude",
-                    "short_name": "longitude",
                     "dimensions": "rows columns",
                     "scale_factor": 1e-06,
                     "standard_name": "longitude",
@@ -127,8 +115,7 @@
             }
         },
         {
-            "short_name": "detector_index",
-            "target_path": "/coordinates/image_grid/detector_index",
+            "target_path": "coords:detector_index",
             "source_path": "instrument_data.nc:detector_index",
             "item_format": "netcdf",
             "parameters": {
@@ -140,7 +127,6 @@
                     "fill_value": 9999,
                     "coordinates": "latitude longitude",
                     "long_name": "detector index for each pixel",
-                    "short_name": "detector_index",
                     "dimensions": "rows columns",
                     "dtype": "<u2",
                     "valid_max": 3699,
@@ -150,8 +136,7 @@
             }
         },
         {
-            "short_name": "row_time",
-            "target_path": "/coordinates/image_grid/row_time",
+            "target_path": "coords:row_time",
             "source_path": "time_coordinates.nc:time_stamp",
             "item_format": "netcdf",
             "parameters": {
@@ -163,7 +148,6 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "units": "microseconds",
-                    "short_name": "row_time",
                     "dimensions": "rows",
                     "dtype": "<u4"
                 },
@@ -171,8 +155,7 @@
             }
         },
         {
-            "short_name": "pressure_level",
-            "target_path": "/coordinates/tiepoint_grid/pressure_level",
+            "target_path": "coords:pressure_level",
             "source_path": "tie_meteo.nc:tie_pressure_levels",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -181,7 +164,6 @@
                 ],
                 "attributes": {
                     "long_name": "coordinates of the vertical temperature profile",
-                    "short_name": "pressure_level",
                     "dimensions": "pressure_level",
                     "dtype": "<u1"
                 },
@@ -189,8 +171,7 @@
             }
         },
         {
-            "short_name": "tp_latitude",
-            "target_path": "/coordinates/tiepoint_grid/tp_latitude",
+            "target_path": "coords:tp_latitude",
             "source_path": "tie_geo_coordinates.nc:latitude",
             "item_format": "netcdf",
             "parameters": {
@@ -207,7 +188,6 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "latitude of tie points",
-                    "short_name": "tp_latitude",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "standard_name": "latitude",
@@ -220,8 +200,7 @@
             }
         },
         {
-            "short_name": "tp_longitude",
-            "target_path": "/coordinates/tiepoint_grid/tp_longitude",
+            "target_path": "coords:tp_longitude",
             "source_path": "tie_geo_coordinates.nc:longitude",
             "item_format": "netcdf",
             "parameters": {
@@ -238,7 +217,6 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "longitude of tie points",
-                    "short_name": "tp_longitude",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "standard_name": "longitude",
@@ -265,7 +243,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "rectified reflectance for the band 10 on the current land pixel",
-                    "short_name": "rc681",
                     "dimensions": "rows columns",
                     "scale_factor": 1.5259255e-05,
                     "units": "mW.m-2.sr-1.nm-1",
@@ -289,7 +266,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "rectified reflectance for the band 17 on the current land pixel",
-                    "short_name": "rc865",
                     "dimensions": "rows columns",
                     "scale_factor": 1.5259255e-05,
                     "units": "mW.m-2.sr-1.nm-1",
@@ -313,7 +289,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
-                    "short_name": "gifapar",
                     "dimensions": "rows columns",
                     "scale_factor": 0.003937008,
                     "dtype": "<u1"
@@ -336,7 +311,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
-                    "short_name": "otci",
                     "dimensions": "rows columns",
                     "scale_factor": 0.025590552,
                     "dtype": "<u1"
@@ -359,7 +333,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "integrated water vapour column above the current pixel",
-                    "short_name": "iwv",
                     "dimensions": "rows columns",
                     "scale_factor": 0.29999998,
                     "units": "kg.m-2",
@@ -409,7 +382,6 @@
                     ],
                     "flag_meanings": "INVALID WATER LAND COASTLINE CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE INLAND_WATER TIDAL COSMETIC SUSPECT HISOLZEN SATURATED WV_FAIL GIFAPAR_FAIL OTCI_FAIL LRAYFAIL GIFAPAR_CLASS_BAD GIFAPAR_CLASS_WS GIFAPAR_CLASS_CSI GIFAPAR_CLASS_BRIGHT GIFAPAR_CLASS_INVAL_REC OTCI_BAD_IN OTCI_CLASS_CLSN",
                     "long_name": "classification, quality and science flags for land pixels",
-                    "short_name": "lqsf",
                     "dimensions": "rows columns",
                     "dtype": "<u4"
                 },
@@ -438,7 +410,6 @@
                     ],
                     "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag",
                     "long_name": "OLCI terrestrial vegetation index quality flags",
-                    "short_name": "otci_quality_flags",
                     "dimensions": "rows columns",
                     "dtype": "<u1"
                 },
@@ -460,7 +431,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
-                    "short_name": "otci_unc",
                     "dimensions": "rows columns",
                     "scale_factor": 0.025590552,
                     "dtype": "<u1"
@@ -483,7 +453,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "uncertainty estimate for the GIFAPAR of the current land pixel",
-                    "short_name": "gifapar_unc",
                     "dimensions": "rows columns",
                     "scale_factor": 0.003937008,
                     "dtype": "<u1"
@@ -506,7 +475,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
-                    "short_name": "rc681_unc",
                     "dimensions": "rows columns",
                     "scale_factor": 1.5259255e-05,
                     "units": "mW.m-2.sr-1.nm-1",
@@ -530,7 +498,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
-                    "short_name": "rc865_unc",
                     "dimensions": "rows columns",
                     "scale_factor": 1.5259255e-05,
                     "units": "mW.m-2.sr-1.nm-1",
@@ -554,7 +521,6 @@
                     "coordinates": "latitude longitude",
                     "add_offset": 0.0,
                     "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
-                    "short_name": "iwv_unc",
                     "dimensions": "rows columns",
                     "scale_factor": 0.29999998,
                     "units": "kg.m-2",
@@ -583,7 +549,6 @@
                     "fill_value": -2147483648,
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) azimuth angle",
-                    "short_name": "oaa",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "units": "degrees",
@@ -614,7 +579,6 @@
                     "fill_value": 4294967295,
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) zenith angle",
-                    "short_name": "oza",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "units": "degrees",
@@ -645,7 +609,6 @@
                     "fill_value": -2147483648,
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun azimuth angle",
-                    "short_name": "saa",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "units": "degrees",
@@ -676,7 +639,6 @@
                     "fill_value": 4294967295,
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun zenith angle",
-                    "short_name": "sza",
                     "dimensions": "tp_rows tp_columns",
                     "scale_factor": 1e-06,
                     "units": "degrees",
@@ -701,7 +663,6 @@
                     "fill_value": -32768,
                     "coordinates": "latitude longitude",
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
-                    "short_name": "altitude",
                     "dimensions": "rows columns",
                     "standard_name": "altitude",
                     "units": "m",
@@ -713,8 +674,7 @@
             }
         },
         {
-            "short_name": "wind_vector",
-            "target_path": "/coordinates/tiepoint_grid/wind_vector",
+            "target_path": "coords:wind_vector",
             "source_path": "tie_meteo.nc:wind_vectors",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -723,7 +683,6 @@
                 ],
                 "attributes": {
                     "long_name": "dimensions of horizontal wind vector",
-                    "short_name": "wind_vector",
                     "dimensions": "wind_vector",
                     "dtype": "<u1"
                 },
@@ -765,7 +724,6 @@
                     "coordinates": "pressure_level tp_latitude tp_longitude",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
-                    "short_name": "atmospheric_temperature_profile",
                     "dimensions": "pressure_level tp_rows tp_columns",
                     "units": "K",
                     "valid_max": 400.0,
@@ -809,7 +767,6 @@
                     "fill_value": 999,
                     "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
-                    "short_name": "horizontal_wind",
                     "dimensions": "wind_vector tp_rows tp_columns",
                     "units": "m.s-1",
                     "valid_max": 100.0,
@@ -840,7 +797,6 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
-                    "short_name": "humidity",
                     "dimensions": "tp_rows tp_columns",
                     "units": "%",
                     "valid_max": 100.0,
@@ -868,7 +824,6 @@
                     "fill_value": -1.0,
                     "long_name": "vector of reference pressure levels",
                     "standard_name": "air_pressure",
-                    "short_name": "reference_pressure_level",
                     "dimensions": "pressure_level",
                     "units": "hPa",
                     "dtype": "<f4",
@@ -899,7 +854,6 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
-                    "short_name": "sea_level_pressure",
                     "dimensions": "tp_rows tp_columns",
                     "units": "hPa",
                     "dtype": "<f4",
@@ -930,7 +884,6 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "total column water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
-                    "short_name": "total_columnar_water_vapour",
                     "dimensions": "tp_rows tp_columns",
                     "units": "kg.m-2",
                     "dtype": "<f4",
@@ -961,7 +914,6 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
-                    "short_name": "total_ozone",
                     "dimensions": "tp_rows tp_columns",
                     "units": "kg.m-2",
                     "dtype": "<f4",
@@ -972,8 +924,7 @@
             }
         },
         {
-            "short_name": "bands",
-            "target_path": "/coordinates/bands",
+            "target_path": "coords:bands",
             "source_path": "instrument_data.nc:bands",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -982,15 +933,13 @@
                 ],
                 "attributes": {
                     "long_name": "spectral bands",
-                    "short_name": "bands",
                     "dimensions": "bands"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "detectors",
-            "target_path": "/coordinates/detectors",
+            "target_path": "coords:detectors",
             "source_path": "instrument_data.nc:detectors",
             "item_format": "netcdf-dimension",
             "parameters": {
@@ -999,7 +948,6 @@
                 ],
                 "attributes": {
                     "long_name": "instrument detectors",
-                    "short_name": "detectors",
                     "dimensions": "detectors"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1018,7 +966,6 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
-                    "short_name": "fwhm",
                     "dimensions": "bands detectors",
                     "units": "nm",
                     "dtype": "<f4",
@@ -1041,7 +988,6 @@
                 "attributes": {
                     "fill_value": -128,
                     "long_name": "resampling along-track frame offset",
-                    "short_name": "frame_offset",
                     "dimensions": "rows columns",
                     "dtype": "<i1",
                     "valid_max": 15,
@@ -1063,7 +1009,6 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "long_name": "OLCI characterised central wavelength",
-                    "short_name": "lambda0",
                     "dimensions": "bands detectors",
                     "dtype": "<f4",
                     "units": "nm",
@@ -1085,7 +1030,6 @@
                 ],
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
-                    "short_name": "relative_spectral_covariance",
                     "dimensions": "bands bands",
                     "dtype": "<f4"
                 },
@@ -1105,7 +1049,6 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
-                    "short_name": "solar_flux",
                     "dimensions": "bands detectors",
                     "dtype": "<f4",
                     "units": "mW.m-2.nm-1",
@@ -1129,7 +1072,6 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
-                    "short_name": "solar_flux",
                     "dimensions": "bands detectors",
                     "dtype": "<f4",
                     "units": "mW.m-2.nm-1",
@@ -1152,7 +1094,6 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
-                    "short_name": "solar_flux",
                     "dimensions": "bands detectors",
                     "dtype": "<f4",
                     "units": "mW.m-2.nm-1",

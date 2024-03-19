@@ -490,7 +490,7 @@ class EOSafeStore2(EOProductStore):
                 return eov
 
             if self._is_coord(eov.dims, coord_dims):
-                coord_name = coord_description["short_name"]
+                _, coord_name = coord_description["target_path"].split(":")
                 coord = self._get_eo_obj(coord_description)
                 if coord is not None:
                     coords_dict[coord_name] = (coord.dims, coord.data)
@@ -644,26 +644,10 @@ class EOSafeStore2(EOProductStore):
         self._coords_list = list()
 
         for eo_obj_description in self._mapping["data_mapping"]:
-            if ":" in eo_obj_description["source_path"]:
-                file_path, _ = eo_obj_description["source_path"].split(":")
-            else:
-                file_path = eo_obj_description["source_path"]
-
-            # if self._mapping["recognition"]["product_type"] in [
-            #     "S02MSIL1C",
-            #     "S02MSIL2A",
-            #     "S01SSMOCN",
-            #     "S01SIWOCN",
-            #     "S01SIWSLC",
-            # ]:
-            #     file_path = self.url.find(file_path)[0].path
-            # else:
-            #     file_path = self.url.path + "/" + file_path
-
             target_path = eo_obj_description["target_path"]
             if target_path.startswith("attrs:"):
                 self._attrs_map[target_path] = eo_obj_description
-            elif "coordinates" in target_path:
+            elif target_path.startswith("coords:"):
                 self._coords_list.append(eo_obj_description)
             else:
                 self._data_map[target_path] = eo_obj_description

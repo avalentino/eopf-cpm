@@ -31,15 +31,19 @@ class EOGribAccessor(EOReadOnlyAccessor):
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"
 
-    def __init__(self, url: str | AnyPath) -> None:
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         # ~ url = os.path.expanduser(url)
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
     def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
         super().open(mode, **kwargs)
         # open is a class (constructor).
+        if "mask_apply" in kwargs:
+            kwargs.pop("mask_apply")
+        if "scale_apply" in kwargs:
+            kwargs.pop("scale_apply")
         local_path = self.url.get()
         self._ds = xr.open_dataset(local_path, engine="cfgrib", **kwargs)
         return self

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 from xarray.backends import zarr
 
 from eopf.common.constants import OpeningMode
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOObjectMultipleParentError,
     InvalidProductError,
@@ -44,6 +45,7 @@ class EOObject(EOAbstract):
         name: str,
         parent: "Optional[EOGroup]" = None,
         dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
     ) -> None:
         self._name: str = name
         self._parent: Optional["EOGroup"] = None
@@ -51,6 +53,13 @@ class EOObject(EOAbstract):
         self.assign_dims(dims=dims)
         # consider dirty at creation
         self._dirty = True
+        self._kwargs = kwargs
+        eopf_config = EOConfiguration()
+
+        if "mask_apply" not in kwargs:
+            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
+        if "scale_apply" not in kwargs:
+            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")

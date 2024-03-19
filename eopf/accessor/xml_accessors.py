@@ -189,7 +189,7 @@ class XMLAnglesAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("xmltp")
 class XMLTPAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._namespaces: dict[str, str] = {}
         self._xmltp_value: Any = {}
         self._xmltp_step: Any = {}
@@ -1040,7 +1040,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
     """
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._root: List[lxml.etree._ElementTree] = []
         self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
         if len(self.urls) == 0:

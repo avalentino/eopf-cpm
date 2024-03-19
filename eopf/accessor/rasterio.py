@@ -148,6 +148,10 @@ class EORasterIOAccessor(EOAccessor):
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
+        if "scale_apply" in kwargs:
+            kwargs.pop("scale_apply")
+        if "mask_apply" in kwargs:
+            kwargs.pop("mask_apply")
         if mode == OpeningMode.OPEN:
             if self.url.islocal():
                 self._ref = rioxarray.open_rasterio(self.url.path, **kwargs)
@@ -213,9 +217,9 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str, **kwargs: Any):
+    def __init__(self, url: str, *args: Any, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
-        super().__init__(url)
+        super().__init__(url,*args, **kwargs)
         self.urls: List[AnyPath] = [p for p in self.url.glob("")]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")

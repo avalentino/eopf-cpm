@@ -49,7 +49,7 @@ class EONetCDFAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
@@ -137,7 +137,7 @@ class EONetCDFAccessor(EOAccessor):
         return AnyPath(file_path).suffix in [".nc"]
 
     def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        sub_store: EOAccessor = EONetCDFAccessorNCpy(self.url)
+        sub_store: EOAccessor = EONetCDFAccessorNCpy(self.url, **kwargs)
         sub_store.open(mode, **kwargs)
         return sub_store
 
@@ -181,7 +181,7 @@ class EONetCDFAccessor(EOAccessor):
                 return self._open_with_netcdf4py(mode, **kwargs)
 
             zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
-            zarr_store_r = EOZarrAccessor(zarr_path_obj)
+            zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
             zarr_store_r.open(mode, consolidated=False, **kwargs)
         return zarr_store_r
 
@@ -204,7 +204,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._ds: Optional[Dataset] = None
 
     # docstr-coverage: inherited
@@ -217,7 +217,8 @@ class EONetCDFDimensionAccessor(EOAccessor):
 
         if key in self._ds.dimensions:
             dim = self._ds.dimensions[key]
-            eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)])
+
+            eov_dim = EOVariable(name=dim.name, data=[x for x in range(dim.size)], **self._kwargs)
             return eov_dim
         else:
             raise KeyError(f"{key} not found in {self.url.path}")
@@ -317,7 +318,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
         self.nc_attrs: Dict[str, Any] = dict()
@@ -461,7 +462,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._root: Optional[Dataset] = None
         self.compression: bool = True
         self.complevel: int = 4
@@ -481,7 +482,8 @@ class EONetCDFAccessorNCpy(EOAccessor):
         attrs = decode_all_attrs(obj.__dict__)
         if self.is_group(key):
             return EOGroup(attrs=attrs)
-        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions)
+
+        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
         # manually apply msk and scaling
         # is equivalent to netcdf default mask_and_scale behaviour.
         return raw_eovar

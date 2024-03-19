@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
@@ -42,6 +43,13 @@ class EOAccessor(MutableMapping[str, Any]):
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
         self._scale_and_mask = True
+        self._kwargs = kwargs
+        eopf_config = EOConfiguration()
+
+        if "mask_apply" not in kwargs:
+            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
+        if "scale_apply" not in kwargs:
+            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:

@@ -15,8 +15,8 @@ class SafeHierarchy(EOAccessor):
     SAFE_HIERARCHY_FORMAT = "SafeHierarchy"
 
     # docstr-coverage: inherited
-    def __init__(self) -> None:
-        super().__init__("")
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__("", **kwargs)
         self._optional_child_dict: dict[str, Optional[Callable[[], bool]]] = dict()
 
     def __iter__(self) -> Iterator[str]:

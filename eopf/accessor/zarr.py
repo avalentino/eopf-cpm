@@ -96,13 +96,13 @@ class EOZarrAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
         dask_kwargs: Optional[dict[str, Any]] = None,
         scale_apply: bool = True,
         mask_apply: bool = True,
-        chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the file in the given mode
@@ -143,16 +143,11 @@ class EOZarrAccessor(EOAccessor):
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
-            if all(
-                key in kwargs.keys()
-                for key in ["dask_compression", "dask_comp_level", "dask_shuffle"]
-            ):
+            if all(key in kwargs.keys() for key in ["dask_compression", "dask_comp_level", "dask_shuffle"]):
                 compressor_alg = kwargs.pop("dask_compression", self.default_alg)
                 compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
                 compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
-                custom_compressor = Blosc(
-                    cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle
-                )
+                custom_compressor = Blosc(cname=compressor_alg, clevel=compressor_level, shuffle=compressor_shuffle)
                 dask_kwargs["compressor"] = custom_compressor
         self._delayed_writing = delayed_writing
         self._zarr_kwargs = zarr_kwargs
@@ -176,9 +171,7 @@ class EOZarrAccessor(EOAccessor):
                 **self._zarr_kwargs,
             )
         else:
-            self._root = zarr.open(
-                store=self._zstore, mode=mode.value.file_opening_mode, **self._zarr_kwargs
-            )
+            self._root = zarr.open(store=self._zstore, mode=mode.value.file_opening_mode, **self._zarr_kwargs)
 
         return self
 
@@ -271,9 +264,7 @@ class EOZarrAccessor(EOAccessor):
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
             value.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
-            dask_array = da.asarray(
-                value.data, dtype=value.dtype
-            )  # .data is generally already a dask array.
+            dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if dask_array.size > 0:
                 self.write_attrs(key, value.attrs)
                 self._logger.debug(f"Creating delayed for set_item : {key} : {dask_array}")

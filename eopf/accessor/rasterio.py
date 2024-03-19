@@ -64,19 +64,13 @@ class EORasterIOAccessor(EOAccessor):
 
         if isinstance(node, xarray.core.coordinates.Coordinates):
             return EOGroup(
-                variables={
-                    key: EOVariable(data=value.variable.to_base_variable())
-                    for key, value in node.items()
-                },
+                variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.items()},
             )
 
         group = EOGroup()
         group["value"] = EOVariable(data=node.data)
         group["coordinates"] = EOGroup(
-            variables={
-                key: EOVariable(data=value.variable.to_base_variable())
-                for key, value in node.coords.items()
-            },
+            variables={key: EOVariable(data=value.variable.to_base_variable()) for key, value in node.coords.items()},
         )
         return group
 
@@ -103,9 +97,7 @@ class EORasterIOAccessor(EOAccessor):
 
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(
-                self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES"
-            )
+            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited
@@ -169,24 +161,18 @@ class EORasterIOAccessor(EOAccessor):
             self._chunk_sizes = True
         if mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(
-                    self.url.path, chunks=self._chunk_sizes, **kwargs_args
-                )
+                self._ref = rioxarray.open_rasterio(self.url.path, chunks=self._chunk_sizes, **kwargs_args)
             else:
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(
-                        fsh, chunks=self._chunk_sizes, **kwargs_args
-                    )
+                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)
         else:
             self._ref = True
         return self
 
     # docstr-coverage: inherited
-    def write_attrs(
-        self, group_path: str, attrs: MutableMapping[str, Any] = {}
-    ) -> None:  # pragma: no cover
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -194,9 +180,7 @@ class EORasterIOAccessor(EOAccessor):
     def guess_can_read(file_path: str) -> bool:
         return pathlib.Path(file_path).suffix in [".tiff", ".tif", ".jp2"]
 
-    def _select_node(
-        self, path: str
-    ) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
+    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
 
@@ -208,9 +192,7 @@ class EORasterIOAccessor(EOAccessor):
 
         if path in ["", "/"]:
             return self._ref
-        if (
-            isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)
-        ) and path in [
+        if (isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)) and path in [
             "value",
             "/value",
         ]:
@@ -337,9 +319,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted(
-                [matching_url for matching_url in self.urls if src_id in matching_url.path]
-            )
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
@@ -428,17 +408,11 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             curr_dir = self.urls[0].dirname()
             xml_file = curr_dir.glob(xml_url)[0] if curr_dir.glob(xml_url) else None
             if xml_file is None:
-                raise AccessorInvalidRequestError(
-                    f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}"
-                )
-            xpath_list = xml_utils.get_xpath_results(
-                xml_utils.parse_xml(str(xml_file)), xpath, namespaces={}
-            )
+                raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}")
+            xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(
-                f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}"
-            )
+            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}")
         return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":

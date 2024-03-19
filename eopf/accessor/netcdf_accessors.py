@@ -175,9 +175,7 @@ class EONetCDFAccessor(EOAccessor):
             # kerchunk convert the netcdf metadata into a zarr compatible mapping.
             # It's obviously read only.
             try:
-                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(
-                    open_file, self.url.path
-                ).translate()
+                zarr_compatible_data = kerchunk.hdf.SingleHdf5ToZarr(open_file, self.url.path).translate()
                 # remove prefix _nc4_non_coord_ automatiically appended by hdf5 library
                 # to keep the same key name
                 # see https://docs.unidata.ucar.edu/netcdf-c/current/file_format_specifications.html
@@ -354,14 +352,9 @@ class EONetCDFDAttrAccessor(EOAccessor):
         # loop over the attrs defined in the mapping
         for k in attrs_mapping:
             # identify just the paths that should be reconverd from netcdf files
-            if (
-                isinstance(attrs_mapping[k], str)
-                and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]
-            ):
+            if isinstance(attrs_mapping[k], str) and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]:
                 # check if any formatter is applied
-                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(
-                    attrs_mapping[k]
-                )
+                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
                 # retrieve the data
                 file, var = mapping_path.split(":")
                 file_path = self.url / file
@@ -588,9 +581,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             variable[:] = data
 
         else:
-            raise AccessorInvalidRequestError(
-                "Only EOGroup and EOVariable can be register_requested_parameter"
-            )
+            raise AccessorInvalidRequestError("Only EOGroup and EOVariable can be register_requested_parameter")
 
     # docstr-coverage: inherited
     def close(self) -> None:
@@ -643,9 +634,9 @@ class EONetCDFAccessorNCpy(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         mask_apply: bool = True,
         scale_apply: bool = True,
-        chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes)
@@ -669,9 +660,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self._scale_apply = scale_apply
         return self
 
-    def write_attrs(
-        self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int
-    ) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}, data_type: Any = int) -> None:
         """
         This method is used to update attributes in the store
 

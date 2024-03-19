@@ -132,13 +132,13 @@ class EOZarrStore(EOProductStore):
         # ~ self._sub_accessor = EOZarrAccessor(self.url)
         self._sub_accessor.open(
             mode,
+            chunk_sizes,
             consolidated,
             delayed_writing,
             zarr_kwargs,
             dask_kwargs,
             mask_and_scale,
             mask_and_scale,
-            chunk_sizes,
             **kwargs_args,
         )
         super().open()

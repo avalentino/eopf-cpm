@@ -1,9 +1,10 @@
 import datetime
 import re
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple
+from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Optional
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common.constants import OpeningMode
+from eopf.common.types_utils import Chunk
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 
@@ -97,6 +98,7 @@ class PathToAttrAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         storage_options: dict[str, Any] = {},
         **kwargs: Any,
     ) -> "EOAccessor":

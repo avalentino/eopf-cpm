@@ -8,7 +8,7 @@
         {
             "short_name": "length",
             "target_path": "/coordinates/length",
-            "source_path": "measurement/.*nc:length",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf-dimension",
             "parameters": {
                 "attributes": {
@@ -19,12 +19,13 @@
                 "dimensions": [
                     "length"
                 ]
-            }
+            },
+            "local_path": "length"
         },
         {
             "short_name": "rvl_swath",
             "target_path": "/coordinates/rvl_swath",
-            "source_path": "measurement/.*nc:rvlSwath",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf-dimension",
             "parameters": {
                 "attributes": {
@@ -35,12 +36,13 @@
                 "dimensions": [
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlSwath"
         },
         {
             "short_name": "osw_auxiliary_wind_direction",
             "target_path": "/conditions/osw/auxiliary_wind_direction",
-            "source_path": "measurement/.*nc:oswEcmwfWindDirection",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "is_optional": true,
             "parameters": {
@@ -56,12 +58,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswEcmwfWindDirection"
         },
         {
             "short_name": "osw_auxiliary_wind_speed",
             "target_path": "/conditions/osw/auxiliary_wind_speed",
-            "source_path": "measurement/.*nc:oswEcmwfWindSpeed",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "is_optional": true,
             "parameters": {
@@ -77,12 +80,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswEcmwfWindSpeed"
         },
         {
             "short_name": "osw_azimuth_size",
             "target_path": "/conditions/osw/azimuth_size",
-            "source_path": "measurement/.*nc:oswAziSize",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -97,12 +101,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswAziSize"
         },
         {
             "short_name": "osw_depth",
             "target_path": "/conditions/osw/depth",
-            "source_path": "measurement/.*nc:oswDepth",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -117,12 +122,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswDepth"
         },
         {
             "short_name": "osw_ground_range_size",
             "target_path": "/conditions/osw/ground_range_size",
-            "source_path": "measurement/.*nc:oswGroundRngSize",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -137,12 +143,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswGroundRngSize"
         },
         {
             "short_name": "osw_heading",
             "target_path": "/conditions/osw/heading",
-            "source_path": "measurement/.*nc:oswHeading",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -157,12 +164,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswHeading"
         },
         {
             "short_name": "osw_incidence_angle",
             "target_path": "/conditions/osw/incidence_angle",
-            "source_path": "measurement/.*nc:oswIncidenceAngle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -177,12 +185,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswIncidenceAngle"
         },
         {
             "short_name": "osw_land_coverage",
             "target_path": "/conditions/osw/land_coverage",
-            "source_path": "measurement/.*nc:oswLandCoverage",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -199,12 +208,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswLandCoverage"
         },
         {
             "short_name": "osw_land_flag",
             "target_path": "/conditions/osw/land_flag",
-            "source_path": "measurement/.*nc:oswLandFlag",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -220,12 +230,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswLandFlag"
         },
         {
             "short_name": "owi_auxiliary_wind_direction",
             "target_path": "/conditions/owi/auxiliary_wind_direction",
-            "source_path": "measurement/.*nc:owiEcmwfWindDirection",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -241,12 +252,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiEcmwfWindDirection"
         },
         {
             "short_name": "owi_auxiliary_wind_speed",
             "target_path": "/conditions/owi/auxiliary_wind_speed",
-            "source_path": "measurement/.*nc:owiEcmwfWindSpeed",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -262,12 +274,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiEcmwfWindSpeed"
         },
         {
             "short_name": "owi_elevation_angle",
             "target_path": "/conditions/owi/elevation_angle",
-            "source_path": "measurement/.*nc:owiElevationAngle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -282,12 +295,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiElevationAngle"
         },
         {
             "short_name": "owi_heading",
             "target_path": "/conditions/owi/heading",
-            "source_path": "measurement/.*nc:owiHeading",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -303,12 +317,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiHeading"
         },
         {
             "short_name": "owi_mask",
             "target_path": "/conditions/owi/mask",
-            "source_path": "measurement/.*nc:owiMask",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -326,12 +341,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiMask"
         },
         {
             "short_name": "rvl_azimuth_size",
             "target_path": "/conditions/rvl/azimuth_size",
-            "source_path": "measurement/.*nc:rvlAziSize",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -348,12 +364,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlAziSize"
         },
         {
             "short_name": "rvl_dc_geo",
             "target_path": "/conditions/rvl/dc_geo",
-            "source_path": "measurement/.*nc:rvlDcGeo",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -370,12 +387,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlDcGeo"
         },
         {
             "short_name": "rvl_dc_miss",
             "target_path": "/conditions/rvl/dc_miss",
-            "source_path": "measurement/.*nc:rvlDcMiss",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -392,12 +410,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlDcMiss"
         },
         {
             "short_name": "rvl_ground_range_size",
             "target_path": "/conditions/rvl/ground_range_size",
-            "source_path": "measurement/.*nc:rvlGroundRngSize",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -414,12 +433,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlGroundRngSize"
         },
         {
             "short_name": "rvl_heading",
             "target_path": "/conditions/rvl/heading",
-            "source_path": "measurement/.*nc:rvlHeading",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -436,12 +456,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlHeading"
         },
         {
             "short_name": "rvl_land_coverage",
             "target_path": "/conditions/rvl/land_coverage",
-            "source_path": "measurement/.*nc:rvlLandCoverage",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -459,12 +480,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlLandCoverage"
         },
         {
             "short_name": "rvl_land_flag",
             "target_path": "/conditions/rvl/land_flag",
-            "source_path": "measurement/.*nc:rvlLandFlag",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -481,12 +503,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlLandFlag"
         },
         {
             "short_name": "rvl_pitch",
             "target_path": "/conditions/rvl/pitch",
-            "source_path": "measurement/.*nc:rvlPitch",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -503,12 +526,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlPitch"
         },
         {
             "short_name": "rvl_incidence_angle",
             "target_path": "/conditions/rvl/incidence_angle",
-            "source_path": "measurement/.*nc:rvlIncidenceAngle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -525,12 +549,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlIncidenceAngle"
         },
         {
             "short_name": "rvl_roll",
             "target_path": "/conditions/rvl/roll",
-            "source_path": "measurement/.*nc:rvlRoll",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -547,12 +572,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlRoll"
         },
         {
             "short_name": "rvl_slant_range_time",
             "target_path": "/conditions/rvl/slant_range_time",
-            "source_path": "measurement/.*nc:rvlSlantRangeTime",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -569,12 +595,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlSlantRangeTime"
         },
         {
             "short_name": "rvl_stokes_drift_x",
             "target_path": "/conditions/rvl/stokes_drift_x",
-            "source_path": "measurement/.*nc:rvlUssX",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -591,12 +618,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlUssX"
         },
         {
             "short_name": "rvl_stokes_drift_y",
             "target_path": "/conditions/rvl/stokes_drift_y",
-            "source_path": "measurement/.*nc:rvlUssY",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -613,12 +641,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlUssY"
         },
         {
             "short_name": "rvl_sweep_angle",
             "target_path": "/conditions/rvl/sweep_angle",
-            "source_path": "measurement/.*nc:rvlSweepAngle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -635,12 +664,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlSweepAngle"
         },
         {
             "short_name": "rvl_yaw",
             "target_path": "/conditions/rvl/yaw",
-            "source_path": "measurement/.*nc:rvlYaw",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -657,12 +687,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlYaw"
         },
         {
             "short_name": "rvl_zerodoppler_time",
             "target_path": "/conditions/rvl/zerodoppler_time",
-            "source_path": "measurement/.*nc:rvlZeroDopplerTime",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -679,12 +710,13 @@
                     "length",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlZeroDopplerTime"
         },
         {
             "short_name": "osw_jx",
             "target_path": "/coordinates/osw_jx",
-            "source_path": "measurement/.*nc:oswJx",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -698,12 +730,13 @@
                 "dimensions": [
                     "osw_kx_bins"
                 ]
-            }
+            },
+            "local_path": "oswJx"
         },
         {
             "short_name": "osw_jy",
             "target_path": "/coordinates/osw_jy",
-            "source_path": "measurement/.*nc:oswJy",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -717,12 +750,13 @@
                 "dimensions": [
                     "osw_ky_bins"
                 ]
-            }
+            },
+            "local_path": "oswJy"
         },
         {
             "short_name": "osw_k",
             "target_path": "/coordinates/osw_k",
-            "source_path": "measurement/.*nc:oswK",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -735,12 +769,13 @@
                 "dimensions": [
                     "osw_wavenumber_bins"
                 ]
-            }
+            },
+            "local_path": "oswK"
         },
         {
             "short_name": "osw_kx",
             "target_path": "/coordinates/osw_kx",
-            "source_path": "measurement/.*nc:oswKx",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -754,12 +789,13 @@
                 "dimensions": [
                     "osw_kx_bins"
                 ]
-            }
+            },
+            "local_path": "oswKx"
         },
         {
             "short_name": "osw_ky",
             "target_path": "/coordinates/osw_ky",
-            "source_path": "measurement/.*nc:oswKy",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -773,12 +809,13 @@
                 "dimensions": [
                     "osw_ky_bins"
                 ]
-            }
+            },
+            "local_path": "oswKy"
         },
         {
             "short_name": "osw_phi",
             "target_path": "/coordinates/osw_phi",
-            "source_path": "measurement/.*nc:oswPhi",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -791,12 +828,13 @@
                 "dimensions": [
                     "osw_angular_bins"
                 ]
-            }
+            },
+            "local_path": "oswPhi"
         },
         {
             "short_name": "osw_latitude",
             "target_path": "/coordinates/osw_latitude",
-            "source_path": "measurement/.*nc:oswLat",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -811,12 +849,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswLat"
         },
         {
             "short_name": "osw_longitude",
             "target_path": "/coordinates/osw_longitude",
-            "source_path": "measurement/.*nc:oswLon",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -831,12 +870,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswLon"
         },
         {
             "short_name": "owi_incidence_angle",
             "target_path": "/coordinates/owi_incidence_angle",
-            "source_path": "measurement/.*nc:owiIncidenceAngle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -850,12 +890,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiIncidenceAngle"
         },
         {
             "short_name": "owi_latitude",
             "target_path": "/coordinates/owi_latitude",
-            "source_path": "measurement/.*nc:owiLat",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -870,12 +911,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiLat"
         },
         {
             "short_name": "owi_longitude",
             "target_path": "/coordinates/owi_longitude",
-            "source_path": "measurement/.*nc:owiLon",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -890,12 +932,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiLon"
         },
         {
             "short_name": "owi_polarisation_id",
             "target_path": "/coordinates/owi_polarisation_id",
-            "source_path": "measurement/.*nc:owiPolarisationName",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -909,12 +952,13 @@
                 "dimensions": [
                     "owi_polarisation_dim"
                 ]
-            }
+            },
+            "local_path": "owiPolarisationName"
         },
         {
             "short_name": "rvl_latitude",
             "target_path": "/coordinates/rvl_latitude",
-            "source_path": "measurement/.*nc:rvlLat",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -931,12 +975,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlLat"
         },
         {
             "short_name": "rvl_longitude",
             "target_path": "/coordinates/rvl_longitude",
-            "source_path": "measurement/.*nc:rvlLon",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -953,12 +998,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlLon"
         },
         {
             "short_name": "osw_ambiguity_factor",
             "target_path": "/measurements/osw/ambiguity_factor",
-            "source_path": "measurement/.*nc:oswAmbiFac",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -974,12 +1020,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswAmbiFac"
         },
         {
             "short_name": "osw_azimuth_cutoff",
             "target_path": "/measurements/osw/azimuth_cutoff",
-            "source_path": "measurement/.*nc:oswAzCutoff",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -994,12 +1041,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswAzCutoff"
         },
         {
             "short_name": "cartesian_spectra_imaginary",
             "target_path": "/measurements/osw/cartesian_spectra_imaginary",
-            "source_path": "measurement/.*nc:oswCartSpecIm",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "dimensions": [
@@ -1033,12 +1081,13 @@
                     "dtype": "<f4",
                     "dimensions": "osw_lag osw_ky_bins osw_kx_bins osw_az_dim osw_ra_dim"
                 }
-            }
+            },
+            "local_path": "oswCartSpecIm"
         },
         {
             "short_name": "cartesian_spectra_real",
             "target_path": "/measurements/osw/cartesian_spectra_real",
-            "source_path": "measurement/.*nc:oswCartSpecRe",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "dimensions": [
@@ -1072,12 +1121,13 @@
                     "dtype": "<f4",
                     "dimensions": "osw_lag osw_ky_bins osw_kx_bins osw_az_dim osw_ra_dim"
                 }
-            }
+            },
+            "local_path": "oswCartSpecRe"
         },
         {
             "short_name": "osw_hs",
             "target_path": "/measurements/osw/hs",
-            "source_path": "measurement/.*nc:oswHs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1093,12 +1143,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswHs"
         },
         {
             "short_name": "osw_hs_nv",
             "target_path": "/measurements/osw/hs_normalised_variance",
-            "source_path": "measurement/.*nc:oswHsNV",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1114,12 +1165,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswHsNV"
         },
         {
             "short_name": "osw_intensity",
             "target_path": "/measurements/osw/intensity",
-            "source_path": "measurement/.*nc:oswInten",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1134,12 +1186,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswInten"
         },
         {
             "short_name": "osw_kurtosis",
             "target_path": "/measurements/osw/kurtosis",
-            "source_path": "measurement/.*nc:oswKurt",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1154,12 +1207,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswKurt"
         },
         {
             "short_name": "osw_look_separation_time",
             "target_path": "/measurements/osw/look_separation_time",
-            "source_path": "measurement/.*nc:oswLookSeparationTime",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1174,12 +1228,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswLookSeparationTime"
         },
         {
             "short_name": "osw_non_linear_width",
             "target_path": "/measurements/osw/non_linear_width",
-            "source_path": "measurement/.*nc:oswNlWidth",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1194,12 +1249,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswNlWidth"
         },
         {
             "short_name": "osw_slc_nv",
             "target_path": "/measurements/osw/slc_normalised_variance",
-            "source_path": "measurement/.*nc:oswNv",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1214,12 +1270,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswNv"
         },
         {
             "short_name": "osw_nrcs",
             "target_path": "/measurements/osw/nrcs",
-            "source_path": "measurement/.*nc:oswNrcs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1234,12 +1291,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswNrcs"
         },
         {
             "short_name": "osw_noise_corrected_nrcs",
             "target_path": "/measurements/osw/noise_corrected_nrcs",
-            "source_path": "measurement/.*nc:oswNrcsNeszCorr",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "is_optional": true,
             "item_format": "netcdf",
             "parameters": {
@@ -1255,12 +1313,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswNrcsNeszCorr"
         },
         {
             "short_name": "osw_polar_spectrum",
             "target_path": "/measurements/osw/polar_spectrum",
-            "source_path": "measurement/.*nc:oswPolSpec",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1276,12 +1335,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswPolSpec"
         },
         {
             "short_name": "osw_polar_spectrum_nv",
             "target_path": "/measurements/osw/polar_spectrum_normalised_variance",
-            "source_path": "measurement/.*nc:oswPolSpecNV",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1297,12 +1357,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswPolSpecNV"
         },
         {
             "short_name": "osw_range_cutoff",
             "target_path": "/measurements/osw/range_cutoff",
-            "source_path": "measurement/.*nc:oswRaCutoff",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1317,12 +1378,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswRaCutoff"
         },
         {
             "short_name": "osw_skewness",
             "target_path": "/measurements/osw/skewness",
-            "source_path": "measurement/.*nc:oswSkew",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1337,12 +1399,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswSkew"
         },
         {
             "short_name": "osw_spec_res",
             "target_path": "/measurements/osw/spectrum_resolution",
-            "source_path": "measurement/.*nc:oswSpecRes",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1357,12 +1420,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswSpecRes"
         },
         {
             "short_name": "osw_total_hs",
             "target_path": "/measurements/osw/total_hs",
-            "source_path": "measurement/.*nc:oswTotalHs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1378,12 +1442,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswTotalHs"
         },
         {
             "short_name": "osw_wave_age",
             "target_path": "/measurements/osw/wave_age",
-            "source_path": "measurement/.*nc:oswWaveAge",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1398,12 +1463,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswWaveAge"
         },
         {
             "short_name": "osw_wave_direction",
             "target_path": "/measurements/osw/wave_direction",
-            "source_path": "measurement/.*nc:oswDirmet",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1419,12 +1485,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswDirmet"
         },
         {
             "short_name": "osw_wave_length",
             "target_path": "/measurements/osw/wave_length",
-            "source_path": "measurement/.*nc:oswWl",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1440,12 +1507,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswWl"
         },
         {
             "short_name": "osw_wind_direction",
             "target_path": "/measurements/osw/wind_direction",
-            "source_path": "measurement/.*nc:oswWindDirection",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1460,12 +1528,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswWindDirection"
         },
         {
             "short_name": "osw_wind_sea_hs",
             "target_path": "/measurements/osw/wind_sea_hs",
-            "source_path": "measurement/.*nc:oswWindSeaHs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1480,12 +1549,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswWindSeaHs"
         },
         {
             "short_name": "osw_wind_speed",
             "target_path": "/measurements/osw/wind_speed",
-            "source_path": "measurement/.*nc:oswWindSpeed",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1500,12 +1570,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswWindSpeed"
         },
         {
             "short_name": "owi_nesz",
             "target_path": "/measurements/owi/nesz",
-            "source_path": "measurement/.*nc:owiNesz",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1521,12 +1592,13 @@
                     "owi_ra_dim",
                     "owi_polarisation_dim"
                 ]
-            }
+            },
+            "local_path": "owiNesz"
         },
         {
             "short_name": "owi_nrcs",
             "target_path": "/measurements/owi/nrcs",
-            "source_path": "measurement/.*nc:owiNrcs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1542,12 +1614,13 @@
                     "owi_ra_dim",
                     "owi_polarisation_dim"
                 ]
-            }
+            },
+            "local_path": "owiNrcs"
         },
         {
             "short_name": "owi_noise_corrected_nrcs",
             "target_path": "/measurements/owi/noise_corrected_nrcs",
-            "source_path": "measurement/.*nc:owiNrcsNeszCorr",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1563,12 +1636,13 @@
                     "owi_ra_dim",
                     "owi_polarisation_dim"
                 ]
-            }
+            },
+            "local_path": "owiNrcsNeszCorr"
         },
         {
             "short_name": "owi_gmf_wind_nrcs",
             "target_path": "/measurements/owi/gmf_wind_nrcs",
-            "source_path": "measurement/.*nc:owiNrcsCmod",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1584,12 +1658,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiNrcsCmod"
         },
         {
             "short_name": "owi_wind_direction",
             "target_path": "/measurements/owi/wind_direction",
-            "source_path": "measurement/.*nc:owiWindDirection",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1606,12 +1681,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiWindDirection"
         },
         {
             "short_name": "owi_wind_speed",
             "target_path": "/measurements/owi/wind_speed",
-            "source_path": "measurement/.*nc:owiWindSpeed",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1628,12 +1704,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiWindSpeed"
         },
         {
             "short_name": "rvl_dc_obs",
             "target_path": "/measurements/rvl/dc_obs",
-            "source_path": "measurement/.*nc:rvlDcObs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1650,12 +1727,13 @@
                     "rvl_ra_dim",
                     "rvlSwath"
                 ]
-            }
+            },
+            "local_path": "rvlDcObs"
         },
         {
             "short_name": "rvl_nrcs",
             "target_path": "/measurements/rvl/nrcs",
-            "source_path": "measurement/.*nc:rvlNrcs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1672,12 +1750,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlNrcs"
         },
         {
             "short_name": "radial_velocity",
             "target_path": "/measurements/rvl/radial_velocity",
-            "source_path": "measurement/.*nc:rvlRadVel",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1694,12 +1773,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlRadVel"
         },
         {
             "short_name": "osw_dir_ambiguity",
             "target_path": "/quality/osw/dir_ambiguity",
-            "source_path": "measurement/.*nc:oswIconf",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1716,12 +1796,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswIconf"
         },
         {
             "short_name": "osw_partition_quality_flag",
             "target_path": "/quality/osw/partition_quality_flag",
-            "source_path": "measurement/.*nc:oswQualityFlagPartition",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1739,12 +1820,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswQualityFlagPartition"
         },
         {
             "short_name": "osw_quality_cross_spectra_imaginary",
             "target_path": "/quality/osw/quality_cross_spectra_imaginary_part",
-            "source_path": "measurement/.*nc:oswQualityCrossSpectraIm",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1760,12 +1842,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswQualityCrossSpectraIm"
         },
         {
             "short_name": "osw_quality_cross_spectra_real",
             "target_path": "/quality/osw/quality_cross_spectra_real_part",
-            "source_path": "measurement/.*nc:oswQualityCrossSpectraRe",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1781,12 +1864,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswQualityCrossSpectraRe"
         },
         {
             "short_name": "osw_quality_flag",
             "target_path": "/quality/osw/quality_flag",
-            "source_path": "measurement/.*nc:oswQualityFlag",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1804,12 +1888,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswQualityFlag"
         },
         {
             "short_name": "osw_snr",
             "target_path": "/quality/osw/snr",
-            "source_path": "measurement/.*nc:oswSnr",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1824,12 +1909,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswSnr"
         },
         {
             "short_name": "osw_total_hs_std",
             "target_path": "/quality/osw/total_hs_std",
-            "source_path": "measurement/.*nc:oswTotalHsStdev",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1845,12 +1931,13 @@
                     "osw_az_dim",
                     "osw_ra_dim"
                 ]
-            }
+            },
+            "local_path": "oswTotalHsStdev"
         },
         {
             "short_name": "owi_calibration_constant",
             "target_path": "/quality/owi/calibration_constant",
-            "source_path": "measurement/.*nc:owiCalConstObsi",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1863,12 +1950,13 @@
                 "dimensions": [
                     "owi_incidences"
                 ]
-            }
+            },
+            "local_path": "owiCalConstObsi"
         },
         {
             "short_name": "owi_calibration_incidence",
             "target_path": "/quality/owi/calibration_incidence",
-            "source_path": "measurement/.*nc:owiCalConstInci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1882,12 +1970,13 @@
                 "dimensions": [
                     "owi_incidences"
                 ]
-            }
+            },
+            "local_path": "owiCalConstInci"
         },
         {
             "short_name": "owi_inversion_quality",
             "target_path": "/quality/owi/inversion_quality",
-            "source_path": "measurement/.*nc:owiInversionQuality",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1905,12 +1994,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiInversionQuality"
         },
         {
             "short_name": "owi_bright_percentage",
             "target_path": "/quality/owi/bright_percentage",
-            "source_path": "measurement/.*nc:owiPBright",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1928,12 +2018,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiPBright"
         },
         {
             "short_name": "owi_wind_quality",
             "target_path": "/quality/owi/wind_quality",
-            "source_path": "measurement/.*nc:owiWindQuality",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1952,12 +2043,13 @@
                     "owi_az_dim",
                     "owi_ra_dim"
                 ]
-            }
+            },
+            "local_path": "owiWindQuality"
         },
         {
             "short_name": "rvl_dc_obs_confidence",
             "target_path": "/quality/rvl/dc_obs_confidence",
-            "source_path": "measurement/.*nc:rvlConfDcObs",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1974,12 +2066,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlConfDcObs"
         },
         {
             "short_name": "rvl_dc_obs_std",
             "target_path": "/quality/rvl/dc_obs_std",
-            "source_path": "measurement/.*nc:rvlDcObsStd",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -1996,12 +2089,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlDcObsStd"
         },
         {
             "short_name": "radial_velocity_std",
             "target_path": "/quality/rvl/radial_velocity_std",
-            "source_path": "measurement/.*nc:rvlRadVelStd",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -2018,12 +2112,13 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlRadVelStd"
         },
         {
             "short_name": "rvl_snr",
             "target_path": "/quality/rvl/snr",
-            "source_path": "measurement/.*nc:rvlSnr",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "item_format": "netcdf",
             "parameters": {
                 "attributes": {
@@ -2040,7 +2135,8 @@
                     "rvl_ra_dim",
                     "rvl_swath"
                 ]
-            }
+            },
+            "local_path": "rvlSnr"
         },
         {
             "short_name": "stac_discovery",

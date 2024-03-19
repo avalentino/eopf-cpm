@@ -217,7 +217,7 @@ def compute(*args: Any, **kwargs: Any) -> None:
         logger.info(f"Computing using client {id(client)}")
         fu = []
         for d in range(0, len(collection)):
-            fu.append(client.compute(collection[d], priority=10 * (len(collection) - d), fifo_timeout="0s", **kwargs))
+            fu.append(client.compute(collection[d], priority=10 * (len(collection) - d), **kwargs))
         for r in range(len(fu)):
             distributed.wait(fu[r])
             fu[r] = None

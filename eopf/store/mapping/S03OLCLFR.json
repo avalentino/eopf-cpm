@@ -996,15 +996,14 @@
             "item_format": "netcdf",
             "parameters": {
                 "dimensions": [
-                    "rows",
-                    "columns"
+                    "detectors"
                 ]
             },
             "attributes": {
-                "fill_value": -128,
+                "fill_value": -32768,
                 "long_name": "resampling along-track frame offset",
                 "short_name": "frame_offset",
-                "dimensions": "rows columns",
+                "dimensions": "detectors",
                 "dtype": "<i1",
                 "valid_max": 15,
                 "valid_min": -15

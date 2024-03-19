@@ -1125,6 +1125,7 @@ def test_cog(
     cog_name = cog_name.replace("zip", "cog")
     cog_name = cog_name.replace("SAFE", "cog")
     cog_name = cog_name.replace("SEN3", "cog")
+    cog_name = cog_name.replace("zarr", "cog")
     target_path = os.path.join(EMBEDED_TEST_DATA_FOLDER, "tmp", cog_name)
     target_store = EOCogStore(target_path)
 

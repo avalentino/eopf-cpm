@@ -74,6 +74,7 @@ def _load_chunk(
             data = buffer[offset_buffer : (offset_buffer + count_byte)]
             parameter[p] = (int.from_bytes(data, "big") >> shift) & mask
             offset_buffer += int(packet_length_bytes[p + sl.start])
+    del buffer
     return parameter
 
 

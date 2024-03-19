@@ -705,6 +705,7 @@ class XarrayStore(EOProductStore):
         self._mode: OpeningMode = OpeningMode.OPEN
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
+        self._eov_kwargs: dict[str, Any] = dict()
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -760,7 +761,12 @@ class XarrayStore(EOProductStore):
 
         try:
             ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
-            eo_obj: EOObject = EOVariable(name=var_name, data=ds[var_name], attrs=ds[var_name].attrs)
+            eo_obj: EOObject = EOVariable(
+                name=var_name,
+                data=ds[var_name],
+                attrs=ds[var_name].attrs,
+                **self._eov_kwargs,
+            )
             ds.close()
         except Exception as err:
             raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
@@ -824,6 +830,10 @@ class XarrayStore(EOProductStore):
             if "open_zarr_kwargs" in kwargs:
                 self._read_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
 
+            # get EOVariable kwargs
+            if "eov_kwargs" in kwargs:
+                self._eov_kwargs = kwargs.pop("eov_kwargs")
+
         elif mode in [OpeningMode.CREATE]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -856,6 +866,7 @@ class XarrayStore(EOProductStore):
         self._chunking = {}
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
+        self._eov_kwargs = {}
         if isinstance(self._eop, EOProduct):
             self._eop.close()
 
@@ -904,12 +915,6 @@ class XarrayStore(EOProductStore):
             eop_mapping_factory = EOMappingFactory()
             eop_kwargs = dict()
 
-        # get EOVariable kwargs
-        if "eov_kwargs" in kwargs:
-            eov_kwargs = kwargs.pop("eov_kwargs")
-        else:
-            eov_kwargs = dict()
-
         try:
             # read EOProduct attrs
             ds = open_zarr(self.url.path, **self._read_zarr_kwargs)
@@ -940,7 +945,7 @@ class XarrayStore(EOProductStore):
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = group_eopath / var_name
-                    self._eop.add_variable(var_eopath, ds[var_name], **eov_kwargs)
+                    self._eop.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
                 ds.close()
 
         except Exception as err:

@@ -391,6 +391,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self.attrs[VALID_MAX] = valid_max
         if fill_value is not None:
             self.attrs[FILL_VALUE] = fill_value
+            self._data.attrs["_FillValue"] = fill_value
 
         return self
 

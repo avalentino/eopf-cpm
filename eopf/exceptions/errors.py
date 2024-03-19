@@ -320,3 +320,12 @@ class MaskingError(TracingError):
 
 class ScalingError(TracingError):
     """When an error occurs during the scaling of an EOVariable"""
+
+
+# MappingFormatter errors
+class MappingFormatterError(Exception):
+    """Base MappingFormatter error"""
+
+
+class MissingArgumentsMappingFormatterError(Exception):
+    """Raised when arguments are missing for a specific Mapping Formatter"""

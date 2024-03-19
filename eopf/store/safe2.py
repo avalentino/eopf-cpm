@@ -107,13 +107,47 @@ class MappingFormatterFactory:
         return None
 
 
+@MappingFormatterFactory.register_formatter("find")
+class FindFormmater(AbstractMappingFormatter):
+    def format(**kwargs: Any) -> str:
+        from eopf.exceptions.errors import (
+            MappingFormatterError,
+            MissingArgumentsMappingFormatterError,
+        )
+
+        if "product_url" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("product_url missing")
+
+        if "pattern" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("pattern missing")
+
+        # retrieve necessary input
+        product_url: AnyPath = kwargs["product_url"]
+        pattern: str = kwargs["pattern"]
+
+        try:
+            # find all files matching the pattern
+            files: list[AnyPath] = product_url.find(pattern)
+            if len(files) == 0:
+                raise MappingFormatterError(f"No files under product {product_url} match pattern {pattern}")
+
+            # get relative path to the product url respective for the first file
+            # we do not need the entire path since the accessor will know the product_url also
+            file = files[0].relpath(product_url)
+            return file
+        except Exception as err:
+            raise MappingFormatterError(f"err")
+
+
 @MappingFormatterFactory.register_formatter("copy")
 class CopyFormmater(AbstractMappingFormatter):
-    def format(**kwargs: Any):
-        if "map" in kwargs:
-            return kwargs["map"]
+    def format(**kwargs: Any) -> dict[str, Any]:
+        from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
 
-        return None
+        if "map" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("map missing")
+
+        return kwargs["map"]
 
 
 @MappingFormatterFactory.register_formatter("unroll")
@@ -326,7 +360,10 @@ class EOPFMappingManager(EOMappingManager):
             # TBD add error
             return None
 
-        self._url = product_url
+        if isinstance(product_url, str):
+            self._url: AnyPath = AnyPath(product_url)
+        else:
+            self._url: AnyPath = product_url
 
         if isinstance(product_url, str):
             product_url = AnyPath(product_url)
@@ -513,10 +550,8 @@ class EOSafeStore2(EOProductStore):
         try:
             if accessor._status == AccessorStatus.CLOSE:
                 open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
-                accessor.open(**open_kwargs)
-
+            accessor.open(**open_kwargs)
             eo_obj = accessor[var_path]
-
             accessor.close()
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
@@ -614,16 +649,16 @@ class EOSafeStore2(EOProductStore):
             else:
                 file_path = eo_obj_description["source_path"]
 
-            if self._mapping["recognition"]["product_type"] in [
-                "S02MSIL1C",
-                "S02MSIL2A",
-                "S01SSMOCN",
-                "S01SIWOCN",
-                "S01SIWSLC",
-            ]:
-                file_path = self.url.find(file_path)[0].path
-            else:
-                file_path = self.url.path + "/" + file_path
+            # if self._mapping["recognition"]["product_type"] in [
+            #     "S02MSIL1C",
+            #     "S02MSIL2A",
+            #     "S01SSMOCN",
+            #     "S01SIWOCN",
+            #     "S01SIWSLC",
+            # ]:
+            #     file_path = self.url.find(file_path)[0].path
+            # else:
+            #     file_path = self.url.path + "/" + file_path
 
             target_path = eo_obj_description["target_path"]
             if target_path.startswith("attrs:"):

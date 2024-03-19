@@ -525,10 +525,6 @@ class EOSafeStore2(EOProductStore):
             else:
                 raise AccessorRetrieveError(f"{err}")
 
-        # TBD to be explicitly added in the mapping parameters
-        if isinstance(eo_obj, EOVariable) and "chunk_sizes" in self._mapping:
-            eo_obj_description["parameters"]["rechunk"] = self._mapping["chunk_sizes"]
-
         if "parameters" in eo_obj_description:
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
                 try:

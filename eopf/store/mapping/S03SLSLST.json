@@ -22,7 +22,8 @@
                     "long_name": "rows of meteo grid",
                     "short_name": "rows_tp",
                     "dimensions": "rows_tp"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -38,7 +39,8 @@
                     "long_name": "columns of meteo grid",
                     "short_name": "columns_tp",
                     "dimensions": "columns_tp"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -54,7 +56,8 @@
                     "long_name": "rows of image nadir view",
                     "short_name": "rows_in",
                     "dimensions": "rows_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -70,7 +73,8 @@
                     "long_name": "columns of image nadir view",
                     "short_name": "columns_in",
                     "dimensions": "columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -100,7 +104,8 @@
                     "dtype": "<f8",
                     "short_name": "x_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -130,7 +135,8 @@
                     "dtype": "<f8",
                     "short_name": "y_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -161,7 +167,8 @@
                     "dtype": "<f8",
                     "short_name": "elevation_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -192,7 +199,8 @@
                     "dtype": "<f8",
                     "short_name": "latitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -223,7 +231,8 @@
                     "dtype": "<f8",
                     "short_name": "longitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -248,7 +257,8 @@
                     "dimensions": "rows_tp columns_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -273,7 +283,8 @@
                     "dimensions": "rows_tp columns_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -301,7 +312,8 @@
                     "units": "degrees_north",
                     "valid_max": 90.0,
                     "valid_min": -90.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -329,7 +341,8 @@
                     "units": "degrees_east",
                     "valid_max": 180.0,
                     "valid_min": -180.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -345,7 +358,8 @@
                     "long_name": "columns of orphan nadir view",
                     "short_name": "orphan_pixels_in",
                     "dimensions": "orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -375,7 +389,8 @@
                     "valid_max": 1000000,
                     "valid_min": -500000,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -405,7 +420,8 @@
                     "valid_max": 100000000,
                     "valid_min": -1000000,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -436,7 +452,8 @@
                     "valid_max": 9000,
                     "valid_min": -450,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -467,7 +484,8 @@
                     "valid_max": 90000000,
                     "valid_min": -90000000,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -498,7 +516,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -541,7 +560,8 @@
                         32768
                     ],
                     "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -584,7 +604,8 @@
                         32768
                     ],
                     "flag_meanings": "coastline ocean tidal land inland_water unfilled spare spare cosmetic duplicate day twilight sun_glint snow summary_cloud summary_pointing"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -619,7 +640,8 @@
                         128
                     ],
                     "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -662,7 +684,8 @@
                         32768
                     ],
                     "flag_meanings": "visible 1.37_threshold 1.6_small_histogram 1.6_large_histogram 2.25_small_histogram 2.25_large_histogram 11_spatial_coherence 12_gross_cloud thin_cirrus medium_high fog_low_stratus 11_12_view_difference 3.7_11_view_difference thermal_histogram spare spare"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -705,7 +728,8 @@
                         32768
                     ],
                     "flag_meanings": "coastline ocean tidal land inland_water unfilled spare spare cosmetic duplicate day twilight sun_glint snow summary_cloud summary_pointing"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -740,7 +764,8 @@
                         128
                     ],
                     "flag_meanings": "FlipMirrorAbsoluteError FlipMirrorIntegratedError FlipMirrorRMSError ScanMirrorAbsoluteError ScanMirrorIntegratedError ScanMirrorRMSError ScanTimeError Platform_Mode"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -756,7 +781,8 @@
                     "long_name": "rows of solar nadir view",
                     "short_name": "rows_tn",
                     "dimensions": "rows_tn"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -772,7 +798,8 @@
                     "long_name": "columns of solar nadir view",
                     "short_name": "columns_tn",
                     "dimensions": "columns_tn"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -799,7 +826,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -825,7 +853,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -852,7 +881,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -879,7 +909,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -905,7 +936,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -932,7 +964,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -958,7 +991,8 @@
                     "dimensions": "rows_in columns_in",
                     "dtype": "<u1",
                     "coordinates": "latitude_in longitude_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -984,7 +1018,8 @@
                     "dimensions": "rows_in columns_in",
                     "dtype": "<u2",
                     "coordinates": "latitude_in longitude_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1010,7 +1045,8 @@
                     "dimensions": "rows_in columns_in",
                     "dtype": "<u2",
                     "coordinates": "latitude_in longitude_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1035,7 +1071,8 @@
                     "short_name": "detector_orphan_in",
                     "dimensions": "rows_in orphan_pixels_in",
                     "dtype": "<u1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1060,7 +1097,8 @@
                     "short_name": "pixel_orphan_in",
                     "dimensions": "rows_in orphan_pixel_in",
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1085,7 +1123,8 @@
                     "short_name": "scan_orphan_in",
                     "dimensions": "rows_in orphan_pixel_in",
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1115,7 +1154,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_atm",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1145,7 +1185,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_geo",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1175,7 +1216,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_sf",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1205,7 +1247,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_t",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1235,7 +1278,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_random",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1265,7 +1309,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_sys",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1295,7 +1340,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_atm_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1325,7 +1371,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_geo_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1355,7 +1402,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_sf_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1385,7 +1433,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_t_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1415,7 +1464,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_random_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1445,7 +1495,8 @@
                     "dtype": "<i2",
                     "short_name": "lst_uncertainty_sys_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1476,7 +1527,8 @@
                     "short_name": "ndvi",
                     "coordinates": "latitude_in longitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1508,7 +1560,8 @@
                     "short_name": "tcwv",
                     "coordinates": "latitude_in longitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1565,7 +1618,8 @@
                     "short_name": "biome",
                     "coordinates": "latitude_in longitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1589,7 +1643,8 @@
                     "dtype": "<i1",
                     "short_name": "validation",
                     "dimensions": "nval"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1620,7 +1675,8 @@
                     "short_name": "fraction",
                     "coordinates": "latitude_in longitude_in",
                     "dimensions": "rows_in columns_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1650,7 +1706,8 @@
                     "dtype": "<i2",
                     "short_name": "ndvi_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1681,7 +1738,8 @@
                     "dtype": "<i2",
                     "short_name": "tcwv_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1707,7 +1765,8 @@
                     "dtype": "<u1",
                     "short_name": "biome_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1737,7 +1796,8 @@
                     "dtype": "<i2",
                     "short_name": "fraction_orphan",
                     "dimensions": "rows_in orphan_pixels_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1757,7 +1817,8 @@
                     "dimensions": "t_series",
                     "dtype": "<M4[h]",
                     "units": "hours UTC"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1792,7 +1853,8 @@
                     "dimensions": "rows_tp columns_tp",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1831,7 +1893,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "K"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1859,7 +1922,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "N m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1887,7 +1951,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "W m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1915,7 +1980,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "N m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1950,7 +2016,8 @@
                     "dimensions": "rows_tp columns_tp",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1986,7 +2053,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "K"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2014,7 +2082,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "W m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2050,7 +2119,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "K"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2085,7 +2155,8 @@
                     "dimensions": "rows_tp columns_tp",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2121,7 +2192,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2157,7 +2229,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2185,7 +2258,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "W m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2205,7 +2279,8 @@
                     "dimensions": "p_atmos",
                     "dtype": "<u2",
                     "units": "hPa"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2243,7 +2318,8 @@
                     "coordinates": "p_atmos latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "kg/kg"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2279,7 +2355,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "hPa"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2317,7 +2394,8 @@
                     "coordinates": "p_atmos latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "K"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2356,7 +2434,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "K"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2384,7 +2463,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "W m-2 s"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2420,7 +2500,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "kg m-2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2456,7 +2537,8 @@
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "kg m-2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2494,7 +2576,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m s-1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2532,7 +2615,8 @@
                     "coordinates": "t_series latitude_tp longitude_tp",
                     "dtype": "<f4",
                     "units": "m s-1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2564,7 +2648,8 @@
                     "valid_max": 32767,
                     "valid_min": -32767,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2595,7 +2680,8 @@
                     "valid_max": 4000,
                     "valid_min": 0,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2634,7 +2720,8 @@
                     "dimensions": "rows_in columns_in",
                     "coordinates": "latitude_in longitude_in",
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2665,7 +2752,8 @@
                     "valid_max": 32767,
                     "valid_min": -32767,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2695,7 +2783,8 @@
                     "valid_max": 4000,
                     "valid_min": 0,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2733,7 +2822,8 @@
                     "short_name": "exception_orphan",
                     "dimensions": "rows_in orphan_pixels_in",
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2758,7 +2848,8 @@
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2783,7 +2874,8 @@
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2808,7 +2900,8 @@
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2833,7 +2926,8 @@
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2858,7 +2952,8 @@
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2883,7 +2978,8 @@
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2908,7 +3004,8 @@
                     "dimensions": "rows_io",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2933,7 +3030,8 @@
                     "dimensions": "rows_io",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2958,7 +3056,8 @@
                     "dtype": "<i8",
                     "short_name": "time_stamp_i",
                     "dimensions": "rows_in"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {

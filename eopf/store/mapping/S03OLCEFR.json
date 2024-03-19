@@ -21,7 +21,8 @@
                     "long_name": "rows of images",
                     "short_name": "rows",
                     "dimensions": "rows"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -37,7 +38,8 @@
                     "long_name": "columns of images",
                     "short_name": "columns",
                     "dimensions": "columns"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -53,7 +55,8 @@
                     "long_name": "rows of tie point grid",
                     "short_name": "tp_rows",
                     "dimensions": "tp_rows"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -69,7 +72,8 @@
                     "long_name": "columns of tie point grid",
                     "short_name": "tp_columns",
                     "dimensions": "tp_columns"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -85,7 +89,8 @@
                     "long_name": "spectral bands",
                     "short_name": "bands",
                     "dimensions": "bands"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -101,7 +106,8 @@
                     "long_name": "instrument detectors",
                     "short_name": "detectors",
                     "dimensions": "detectors"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -125,7 +131,8 @@
                     "valid_max": 90000000,
                     "valid_min": -90000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -149,7 +156,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -173,7 +181,8 @@
                     "valid_max": 9000,
                     "valid_min": -1000,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -193,7 +202,8 @@
                     "valid_max": 15,
                     "valid_min": -15,
                     "dtype": "<i1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -215,7 +225,8 @@
                     "dtype": "<u2",
                     "valid_max": 3699,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -235,7 +246,8 @@
                     "short_name": "row_time",
                     "dimensions": "rows",
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -251,7 +263,8 @@
                     "long_name": "coordinates of wind vector",
                     "short_name": "wind_vector",
                     "dimensions": "wind_vector"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -281,7 +294,8 @@
                     "valid_max": 90000000,
                     "valid_min": -90000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -298,7 +312,8 @@
                     "short_name": "pressure_level",
                     "dimensions": "pressure_level",
                     "dtype": "<u1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -315,7 +330,8 @@
                     "short_name": "removed_pixels",
                     "dimensions": "removed_pixels",
                     "dtype": "<u1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -345,7 +361,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -370,7 +387,8 @@
                     "valid_max": 90000000,
                     "valid_min": -90000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -395,7 +413,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<f8"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -420,7 +439,8 @@
                     "valid_max": 9000,
                     "valid_min": -1000,
                     "dtype": "<i2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -442,7 +462,8 @@
                     "valid_max": 15,
                     "valid_min": -15,
                     "dtype": "<i1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -465,7 +486,8 @@
                     "dtype": "<u2",
                     "valid_max": 3699,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -490,7 +512,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -515,7 +538,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -540,7 +564,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -565,7 +590,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -590,7 +616,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -615,7 +642,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -640,7 +668,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -665,7 +694,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -690,7 +720,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -715,7 +746,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -740,7 +772,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -765,7 +798,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -790,7 +824,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -815,7 +850,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -840,7 +876,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -865,7 +902,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -890,7 +928,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -915,7 +954,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -940,7 +980,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -965,7 +1006,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -990,7 +1032,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1016,7 +1059,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1042,7 +1086,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1068,7 +1113,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1094,7 +1140,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1120,7 +1167,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1146,7 +1194,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1172,7 +1221,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1198,7 +1248,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1224,7 +1275,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1250,7 +1302,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1276,7 +1329,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1302,7 +1356,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1328,7 +1383,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1354,7 +1410,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1380,7 +1437,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1406,7 +1464,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1432,7 +1491,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1458,7 +1518,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1484,7 +1545,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1510,7 +1572,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1536,7 +1599,8 @@
                     "valid_max": 65534,
                     "valid_min": 0,
                     "dtype": "<u2"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1571,7 +1635,8 @@
                     "short_name": "quality_flags",
                     "dimensions": "rows columns",
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1607,7 +1672,8 @@
                     "short_name": "orphan_quality_flags",
                     "dimensions": "rows removed_pixels",
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1633,7 +1699,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1659,7 +1726,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1685,7 +1753,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1711,7 +1780,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1737,7 +1807,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1763,7 +1834,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1789,7 +1861,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1815,7 +1888,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1841,7 +1915,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1867,7 +1942,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1893,7 +1969,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1919,7 +1996,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1945,7 +2023,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1971,7 +2050,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -1997,7 +2077,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2023,7 +2104,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2049,7 +2131,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2075,7 +2158,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2101,7 +2185,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2127,7 +2212,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2153,7 +2239,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2179,7 +2266,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2205,7 +2293,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2231,7 +2320,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2253,7 +2343,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2279,7 +2370,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2305,7 +2397,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2331,7 +2424,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2357,7 +2451,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2383,7 +2478,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2409,7 +2505,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2435,7 +2532,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2461,7 +2559,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2487,7 +2586,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2513,7 +2613,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2535,7 +2636,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2561,7 +2663,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2587,7 +2690,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2613,7 +2717,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2639,7 +2744,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2665,7 +2771,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2691,7 +2798,8 @@
                     "units": "lg(re mW.m-2.sr-1.nm-1)",
                     "valid_max": 254,
                     "valid_min": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2721,7 +2829,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<i4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2751,7 +2860,8 @@
                     "valid_max": 180000000,
                     "valid_min": 0,
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2781,7 +2891,8 @@
                     "valid_max": 180000000,
                     "valid_min": -180000000,
                     "dtype": "<i4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2811,7 +2922,8 @@
                     "valid_max": 180000000,
                     "valid_min": 0,
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2855,7 +2967,8 @@
                     "valid_max": 400.0,
                     "valid_min": 0.0,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2898,7 +3011,8 @@
                     "valid_max": 100.0,
                     "valid_min": -100.0,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2928,7 +3042,8 @@
                     "valid_max": 100.0,
                     "valid_min": 0.0,
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2956,7 +3071,8 @@
                     "dtype": "<f4",
                     "valid_max": 1500.0,
                     "valid_min": 0.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -2986,7 +3102,8 @@
                     "dtype": "<f4",
                     "valid_max": 1500.0,
                     "valid_min": 0.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3016,7 +3133,8 @@
                     "dtype": "<f4",
                     "valid_max": 100.0,
                     "valid_min": 0.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3046,7 +3164,8 @@
                     "dtype": "<f4",
                     "valid_max": 100.0,
                     "valid_min": 0.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3068,7 +3187,8 @@
                     "dtype": "<f4",
                     "valid_max": 650.0,
                     "valid_min": 0.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3090,7 +3210,8 @@
                     "units": "nm",
                     "valid_max": 1040.0,
                     "valid_min": 390.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3108,7 +3229,8 @@
                     "short_name": "relative_spectral_covariance",
                     "dimensions": "bands bands",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3130,7 +3252,8 @@
                     "units": "mW.m-2.nm-1",
                     "valid_max": 2500.0,
                     "valid_min": 500.0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3155,7 +3278,8 @@
                     "valid_max": 180000000,
                     "valid_min": 0,
                     "dtype": "<u4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -3173,7 +3297,8 @@
                     "short_name": "nb_removed_pixels",
                     "dimensions": "rows",
                     "dtype": "u1"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {

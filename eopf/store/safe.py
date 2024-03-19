@@ -383,6 +383,12 @@ class EOSafeStore(EOProductStore):
         for parameter_name, parameter_transformation in self._parameters_transformations:
             try:
                 if parameter_name in parameters:
+                    if parameter_name == "attributes":
+                        eo_obj._kwargs["mask_apply"] = True
+                        eo_obj._kwargs["scale_apply"] = True
+                    else:
+                        eo_obj._kwargs["mask_apply"] = False
+                        eo_obj._kwargs["scale_apply"] = False
                     eo_obj = parameter_transformation(eo_obj, parameters[parameter_name])
             except Exception as err:
                 raise EOStoreInvalidRequestError(
@@ -779,11 +785,14 @@ class SafeMappingManager:
         mapped_accessor: Optional[EOAccessor]
         accessor_id = f"{item_format}:{file_path}"
         self.LOGGER.debug(f"Accessor Id : {accessor_id}")
+        accessor_config["mask_apply"] = False
+        accessor_config["scale_apply"] = False
+
         if accessor_id not in self._accessor_map:
             self._accessor_map[accessor_id] = dict()
         try:
             if item_format == "SafeHierarchy":
-                mapped_accessor = SafeHierarchy()
+                mapped_accessor = SafeHierarchy(**accessor_config)
             else:
                 if self._path_obj.iscompressed():
                     accessor_file = self._uncompress_file(file_path)

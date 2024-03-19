@@ -19,7 +19,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -47,7 +47,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -75,7 +75,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -103,7 +103,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -131,7 +131,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -159,7 +159,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -187,7 +187,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -214,7 +214,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -241,7 +241,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -269,7 +269,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -297,7 +297,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -327,7 +327,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -352,7 +352,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -376,7 +376,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -400,7 +400,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -426,7 +426,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -452,7 +452,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,
@@ -475,7 +475,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
                     "flag_values": [
                         0,

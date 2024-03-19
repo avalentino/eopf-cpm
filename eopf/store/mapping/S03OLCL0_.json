@@ -19,7 +19,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -46,7 +46,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -73,7 +73,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -100,7 +100,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -127,7 +127,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -154,7 +154,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -181,7 +181,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -207,7 +207,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -233,7 +233,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -260,7 +260,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -287,7 +287,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -312,7 +312,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -336,7 +336,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -359,7 +359,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -382,7 +382,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -407,7 +407,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -432,7 +432,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",
@@ -454,7 +454,7 @@
             },
             "parameters": {
                 "attributes": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "units": "mW.m-2.nm-1",
                     "dimensions": "bands detectors",

@@ -233,12 +233,15 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if self.store is not None and self.store.status == StorageStatus.CLOSE:
             warnings.warn("store closed, it will be ignored in html repr")
 
+        from eopf.common.file_utils import AnyPath
+
         from .rendering import renderer
 
-        css_file_path = "eopf/product/templates/static/css/style.css"
+        cur_dir = AnyPath("")
+        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
 
-        with open(css_file_path, "r") as css_file:
-            css_content = css_file.read()
+        with css_file.open(mode="r") as css:
+            css_content = css.read()
 
         css_str = f"<style>{css_content}</style>\n"
         rendered_template = renderer("group.html", group=self, prettier=prettier)

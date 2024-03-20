@@ -19,14 +19,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "application process identification",
+                    "short_name": "pid",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -47,14 +42,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "packet category",
+                    "short_name": "pcat",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -75,14 +65,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "packet sequence count",
+                    "short_name": "packet_sequence_count",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -103,14 +88,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "packet data length",
+                    "short_name": "packet_data_length",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -131,14 +111,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "service packet type",
+                    "short_name": "service_packet_type",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -159,14 +134,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "service packet subtype",
+                    "short_name": "service_packet_subtype",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -187,14 +157,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "destination identification",
+                    "short_name": "destination_id",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -214,14 +179,8 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "coarse time",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -241,14 +200,8 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "fine time",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -269,14 +222,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "time status",
+                    "short_name": "time_status",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -297,20 +245,15 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
-                },
-                "dimensions": [
-                    "packet_number",
-                    "max_data_length"
-                ]
-            }
+                    "long_name": "user data packet",
+                    "short_name": "user_data",
+                    "dimensions": "packet_number max_data_length"
+                }
+            },
+            "dimensions": [
+                "packet_number",
+                "max_data_length"
+            ]
         },
         {
             "short_name": "fep",
@@ -323,14 +266,9 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "front end processor annotation data",
+                    "short_name": "fep",
+                    "dimensions": "packet_number fep_dim"
                 },
                 "dimensions": [
                     "packet_number",
@@ -348,14 +286,8 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "gps time days",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -372,14 +304,8 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "gps time seconds",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -396,14 +322,8 @@
             },
             "parameters": {
                 "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
+                    "long_name": "gps time microseconds",
+                    "dimensions": "packet_number"
                 },
                 "dimensions": [
                     "packet_number"
@@ -411,7 +331,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
@@ -419,23 +338,10 @@
                 "mapping": "stac_discovery",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
-                }
             }
         },
         {
-            "short_name": "other_metadata",
-            "target_path": "attrs:/:other_metadata1",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "",
             "item_format": "MemMapToAttrAccessor",
             "accessor_config": {
@@ -445,22 +351,9 @@
                 "packet_length_stop_position_bytes": 6,
                 "mapping": "other_metadata",
                 "types_mapping": "annotation_mapping/types"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
-                }
             }
         },
         {
-            "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata2",
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
@@ -468,18 +361,6 @@
                 "mapping": "other_metadata",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": 127,
-                    "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
-                    "flag_values": [
-                        0,
-                        1
-                    ],
-                    "flag_meanings": "valid invalid",
-                    "coordinates": "lon_01 lat_01"
-                }
             }
         }
     ],

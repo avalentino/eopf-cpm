@@ -63,3 +63,7 @@ class XarrayStoreWarning(Warning):
 
 class MappingMissingDimensionsWarning(Warning):
     """When an eo object description has missing dimensions"""
+
+
+class MissingMappingWarning(Warning):
+    """When a mapping is not found for a product"""

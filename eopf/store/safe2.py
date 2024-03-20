@@ -47,6 +47,7 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import (
     AlreadyClose,
     AlreadyOpen,
+    MissingMappingWarning,
     StoreNotOpen,
     XarrayStoreWarning,
 )
@@ -374,17 +375,17 @@ class EOPFMappingManager(EOMappingManager):
 
         if not product_url.exists():
             return None
-        try:
-            unparsed_map: dict[str, Any] = self._mapping_factory.get_mapping(
-                file_path=product_url.basename(),
-                product_type=product_type,
-            )
-        except Exception as e:
-            breakpoint()
+
+        unparsed_map: dict[str, Any] = self._mapping_factory.get_mapping(
+            file_path=product_url.basename(),
+            product_type=product_type,
+        )
+        if unparsed_map is not None:
+            self._map = unparsed_map
+            parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
+            return parsed_map
+        else:
             return None
-        self._map = unparsed_map
-        parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
-        return parsed_map
 
 
 @EOStoreFactory.register_store("safe2")

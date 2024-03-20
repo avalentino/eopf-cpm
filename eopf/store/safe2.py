@@ -137,7 +137,8 @@ class FindFormmater(AbstractMappingFormatter):
             file = files[0].relpath(product_url)
             return file
         except Exception as err:
-            raise MappingFormatterError(f"err")
+            breakpoint()
+            raise MappingFormatterError(f"{err}")
 
 
 @MappingFormatterFactory.register_formatter("copy")
@@ -581,7 +582,6 @@ class EOSafeStore2(EOProductStore):
                             eo_obj.unscale()
 
                 except Exception as err:
-                    breakpoint()
                     raise EOStoreInvalidRequestError(
                         f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
                     ) from err
@@ -817,7 +817,6 @@ class XarrayStore(EOProductStore):
         self._delayed_list: list[Delayed] = list()
         self._eop: Optional[EOProduct] = None
         self._mapping: Dict[str, Any] = {}
-        self._short_names_map: Dict[str, str] = {}
         self._delayed_writing: bool = True
         self._compressor: Any = None
         self._mode: OpeningMode = OpeningMode.OPEN
@@ -854,13 +853,6 @@ class XarrayStore(EOProductStore):
             )
             return EOVariable("")
 
-        if key.endswith("/"):
-            # with open only eov can be retrieved
-            pass
-
-        if key in self._short_names_map:
-            key = self._short_names_map[key]
-
         var_zarray_fspath = self.url / key / ".zarray"
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
@@ -895,7 +887,6 @@ class XarrayStore(EOProductStore):
         self,
         mode: OpeningMode = OpeningMode.OPEN,
         delayed_writing: bool = True,
-        mapping_manager: EOMappingManager = EOPFMappingManager(),
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
@@ -936,13 +927,6 @@ class XarrayStore(EOProductStore):
         if mode in [OpeningMode.OPEN]:
             # in order to use the short names we have to retrieve the mapping
             self._chunking = chunking
-            map = mapping_manager.get_map(self.url)
-            if map is not None:
-                self._mapping = map
-                for eo_obj_description in map["data_mapping"]:
-                    var_path = eo_obj_description["target_path"]
-                    if (not var_path.startswith("coords:")) and (not var_path.startswith("attrs:")):
-                        self._short_names_map[eo_obj_description["short_name"]] = var_path
 
             # get xarray open_zarr kwargs
             if "open_zarr_kwargs" in kwargs:
@@ -980,7 +964,6 @@ class XarrayStore(EOProductStore):
         self._is_loaded = False
         self._delayed_list = []
         self._mapping = {}
-        self._short_names_map = {}
         self._chunking = {}
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}

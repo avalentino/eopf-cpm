@@ -64,11 +64,19 @@ class EOObject(EOAbstract):
         dims: Iterable[str], optional
             dimensions to assign
         """
+        from xarray import DataArray
+
         if dims:
             self.attrs[DIMENSIONS_NAME] = dims
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
         self._dirty = True
+        if isinstance(self._data, DataArray):
+            current_dims = self._data.dims
+            new_dims_dict = dict()
+            for i in range(len(current_dims)):
+                new_dims_dict[current_dims[i]] = dims[i]
+            self._data.rename(new_dims_dict)
 
     def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
         """Set the name, product and relative_path attributes of this EObject.

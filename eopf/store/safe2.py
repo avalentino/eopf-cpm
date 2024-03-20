@@ -940,7 +940,7 @@ class XarrayStore(EOProductStore):
                 self._mapping = map
                 for eo_obj_description in map["data_mapping"]:
                     var_path = eo_obj_description["target_path"]
-                    if ("coordinates" not in var_path) and ("attrs:" not in var_path):
+                    if (not var_path.startswith("coords:")) and (not var_path.startswith("attrs:")):
                         self._short_names_map[eo_obj_description["short_name"]] = var_path
 
             # get xarray open_zarr kwargs

@@ -155,6 +155,11 @@ class UnrollFormmater(AbstractMappingFormatter):
     def format(**kwargs: Any) -> dict[str, Any]:
         import copy
 
+        from eopf.exceptions.errors import (
+            MappingFormatterError,
+            MissingArgumentsMappingFormatterError,
+        )
+
         def _recursive_replace(data_in: Any, replace_dict: dict[str, str]) -> Any:
             if isinstance(data_in, list):
                 for i in range(len(data_in)):
@@ -178,13 +183,13 @@ class UnrollFormmater(AbstractMappingFormatter):
             return data_in
 
         if "json_data_in" not in kwargs:
-            return None
-        else:
-            json_data_in = kwargs["json_data_in"]
+            raise MissingArgumentsMappingFormatterError("json_data_in missing")
+
         if "unroll_vars" not in kwargs:
-            return None
-        else:
-            unroll_vars = kwargs["unroll_vars"]
+            raise MissingArgumentsMappingFormatterError("unroll_vars missing")
+
+        json_data_in = kwargs["json_data_in"]
+        unroll_vars = kwargs["unroll_vars"]
 
         list_eoobj_descriptions: list[dict[str, Any]] = []
         list_vars_to_replace = list(unroll_vars.keys())
@@ -213,8 +218,7 @@ class UnrollFormmater(AbstractMappingFormatter):
                     list_eoobj_descriptions.append(variable_description)
 
         else:
-            # just 1d and 2d unrolls are supported at this point
-            return None
+            raise MappingFormatterError("just 1d and 2d unrolls are supported")
 
         return list_eoobj_descriptions
 

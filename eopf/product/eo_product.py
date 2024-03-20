@@ -63,8 +63,6 @@ class EOProduct(EOGroup):
     def __init__(
         self,
         name: str,
-        storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
@@ -98,21 +96,12 @@ class EOProduct(EOGroup):
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
         self._is_loaded = False
-        self._status = StorageStatus.CLOSE
-        if "storage" in kwargs:
+        self._status = StorageStatus.OPEN
+        if "storage" in kwargs or "storage_driver" in kwargs:
             warnings.warn(
-                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
+                "The EOProduct has no store attached ifrom version 2.0.0",
                 EOPFDeprecated,
             )
-        if storage_driver is not None:
-            if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url, mapping_factory=mapping_factory, **kwargs))
-            else:
-                raise StoreMissingAttr("Can't have a store driver without an associated url")
-        elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
 
     def __del__(self) -> None:
         self.close()
@@ -162,11 +151,6 @@ class EOProduct(EOGroup):
 
     def open(
         self,
-        *,
-        storage_driver: Optional[Type[EOProductStore]] = None,
-        url: Optional[str] = None,
-        mode: OpeningMode = OpeningMode.OPEN,
-        **kwargs: Any,
     ) -> "EOProduct":
         """Setup the store to be readable or writable
 
@@ -174,43 +158,19 @@ class EOProduct(EOGroup):
 
         Parameters
         ----------
-        storage_driver: EOProductStore or str, optional
-            the new store or a path url the target file system
-        url: str, optional
-            path to the product on filesystem
-        mode: str, optional
-            mode to open the store
         **kwargs: Any
-            extra kwargs to open the store
+            None
         """
-        if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
-            # We actually need to load the data references from the previous store
-            self.load()
 
-        if storage_driver is not None:
-            if url is not None:
-                self._url = url
-                self.__set_store(storage=storage_driver(url=url))
-            else:
-                raise StoreMissingAttr("Can't have a store driver without an associated url")
-        elif url is not None:
-            self._url = url
-            self.__set_store(storage=url)
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined to Open an EOProduct")
-        self.store.open(mode=mode, **kwargs)
-        if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            attributes = self.store[""].attrs
-            self.attrs.update(attributes)
-            if (
-                "stac_discovery" in attributes.keys()
-                and "properties" in attributes["stac_discovery"].keys()
-                and "eopf:type" in attributes["stac_discovery"]["properties"].keys()
-            ):
-                self.set_type(attributes["stac_discovery"]["properties"]["eopf:type"])
-            else:
-                self.set_type("")
-        self._mode = mode
+        if (
+            "stac_discovery" in self.attrs.keys()
+            and "properties" in self.attrs["stac_discovery"].keys()
+            and "eopf:type" in self.attrs["stac_discovery"]["properties"].keys()
+        ):
+            self.set_type(self.attrs["stac_discovery"]["properties"]["eopf:type"])
+        else:
+            self.set_type("")
+
         self._status = StorageStatus.OPEN
         return self
 
@@ -218,25 +178,10 @@ class EOProduct(EOGroup):
         return hasattr(self, "_status") and self._status == StorageStatus.OPEN
 
     def write(self) -> None:
-        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
-            if self.store is None:
-                raise StoreNotDefinedError("Store must be defined to write an EOProduct")
-            if self.store.status == StorageStatus.CLOSE:
-                raise StoreNotOpenError("Store must be open to write the EOProduct")
-            self.store.write_attrs("", attrs=self.attrs)
-            # then go for sub groups and sub variables
-            for name in self:
-                self[name].write()
-            # Do some finalization on store level in case of asynchrnuous stuff ( delayed)
-            self.store.write()
-            self._dirty = False
-        else:
-            warnings.warn("Can't write a product not in compatible mode")
+        pass
 
     def close(self) -> None:
         if self.is_open():
-            if self.store is not None and self.store.is_open():
-                self.store.close()
             self._status = StorageStatus.CLOSE
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":

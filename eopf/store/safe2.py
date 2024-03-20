@@ -1053,7 +1053,7 @@ class XarrayStore(EOProductStore):
             raise StoreLoadFailure(f"{err}")
 
         self._is_loaded = True
-        return self._eop
+        return self._eop.open()
 
     def _iter_groups(self) -> Iterator[str]:
         """

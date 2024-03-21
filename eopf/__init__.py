@@ -1,4 +1,5 @@
 """Earth Observation Platform Core Python Modules"""
+
 from .common import OpeningMode
 from .config import EOConfiguration
 from .logging import EOLogging

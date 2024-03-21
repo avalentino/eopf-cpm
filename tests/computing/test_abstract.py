@@ -23,22 +23,19 @@ class TestAbstractProcessStep(EOProcessingStep):
         *inputs: np.ndarray[Any, np.dtype[Any]],
         dtype: DTypeLike = float,
         **kwargs: Any,
-    ) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
-        ...
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
-        ...
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -47,15 +44,13 @@ class TestAbstractProcessor(EOProcessingUnit):
 class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 @pytest.fixture

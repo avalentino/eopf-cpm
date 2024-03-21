@@ -1,3 +1,4 @@
+import ast
 import json
 import os
 import pathlib
@@ -287,30 +288,40 @@ class EOCogStore(EOProductStore):
         if path.suffix in [".cog", ".tif"]:
             from eopf.product.eo_object import DIMENSIONS_NAME
 
-            with path.open() as file_input:
-                rio_ds = rasterio.open(file_input)
+            if path.islocal():
+                rio_ds = rasterio.open(path.path)
                 # Return rasterio dataset for .cog and .nc files.
                 rio_data = rioxarray.open_rasterio(
                     rio_ds,
                     lock=False,
                     chunks="auto",  # type: ignore[arg-type]  # rioxarray chunks value is mistyped
                 )
-                if isinstance(rio_data, list):
-                    raise NotImplementedError("There no implementation for list of Dataset")
-                data: xarray.DataArray
-                if isinstance(rio_data, xarray.Dataset):
-                    data = rio_data.to_array()
-                else:
-                    data = rio_data
-                # TODO: cog_info
-                cogeo_raw_attrs = rio_cogeo.cog_info(rio_ds.name)
-                cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
-                data.attrs = cogeo_attrs
-                data.attrs["scale_factor"] = cogeo_raw_attrs.Profile.Scales[0]
-                if len(data.attrs[DIMENSIONS_NAME]) == 2 and len(data.shape) == 3 and data.shape[0] == 1:
-                    data = data[0, :, :]
-                rio_data.close()
-                rio_ds.close()
+            else:
+                with path.open() as file_input:
+                    rio_ds = rasterio.open(file_input)
+                    # Return rasterio dataset for .cog and .nc files.
+                    rio_data = rioxarray.open_rasterio(
+                        rio_ds,
+                        lock=False,
+                        chunks="auto",  # type: ignore[arg-type]  # rioxarray chunks value is mistyped
+                    )
+            if isinstance(rio_data, list):
+                raise NotImplementedError("There no implementation for list of Dataset")
+            data: xarray.DataArray
+            if isinstance(rio_data, xarray.Dataset):
+                data = rio_data.to_array()
+            else:
+                data = rio_data
+            # TODO: cog_info
+            cogeo_raw_attrs = rio_cogeo.cog_info(rio_ds.name)
+            cogeo_attrs = decode_all_attrs(cogeo_raw_attrs.Tags["Image Metadata"])
+            data.attrs = cogeo_attrs
+            dimensions_tuple = ast.literal_eval(data.attrs[DIMENSIONS_NAME])
+            data.attrs["scale_factor"] = cogeo_raw_attrs.Profile.Scales[0]
+            if len(dimensions_tuple) == 2 and len(data.shape) == 3 and data.shape[0] == 1:
+                data = data[0, :, :]
+            rio_data.close()
+            rio_ds.close()
             return data
         elif path.suffix == ".nc":
             from eopf.product import EOVariable
@@ -504,9 +515,13 @@ class EOCogStore(EOProductStore):
         raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
 
         # write the COG file
-        with tif_path.open(mode="w") as file_obj:
-            raster.rio.to_raster(file_obj, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
+        if tif_path.islocal():
+            raster.rio.to_raster(tif_path.path, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
             raster.close()
+        else:
+            with tif_path.open(mode="wb") as file_obj:
+                raster.rio.to_raster(file_obj, lock=False, driver=self._driver, dtype=dtype, **self._cog_kwargs)
+                raster.close()
 
     def _cartesian_product(self, cp: List[List[int]], set_b: List[int]) -> List[List[int]]:
         """

@@ -12,7 +12,7 @@ from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors__memmap__packet_cache_size"
-PACKET_CACHE_SIZE_DEFAULT: int = 30000
+PACKET_CACHE_SIZE_DEFAULT: int = 1024
 
 EOConfiguration().register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
 
@@ -74,6 +74,7 @@ def _load_chunk(
             data = buffer[offset_buffer : (offset_buffer + count_byte)]
             parameter[p] = (int.from_bytes(data, "big") >> shift) & mask
             offset_buffer += int(packet_length_bytes[p + sl.start])
+    del buffer
     return parameter
 
 

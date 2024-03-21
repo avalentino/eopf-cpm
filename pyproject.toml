@@ -76,7 +76,7 @@ tests = [
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==6.1.0"
+    "flake8 ==7.0.0"
 ]
 typing = [
     "mypy ==1.7.0",
@@ -87,7 +87,7 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==22.12.0",
+    "black ==24.2.0",
     "isort ==5.12.0"
 ]
 security = [

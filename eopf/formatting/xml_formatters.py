@@ -87,9 +87,11 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 input = self.transform(
                     self.get_attr(child, "@name"),
                     self.get_attr(child, "@role"),
-                    child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)[0]
-                    if len(child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)) > 0
-                    else None,
+                    (
+                        child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)[0]
+                        if len(child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)) > 0
+                        else None
+                    ),
                     accu,
                 )
                 if input == "":

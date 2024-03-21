@@ -170,7 +170,7 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
     ...     output_path = <...>
     ...     conv_to_zarr(input_path, output_path)
     """
-    logger = EOLogging().get_logger("eopf.store.conveniences")
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
 
     def wrap_outer(fn: Callable[[Any, Any], Any]) -> Any:
         @wraps(fn)
@@ -200,10 +200,24 @@ def compute(*args: Any, **kwargs: Any) -> None:
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
     Otherwise, it falls back to dask.compute.
+    Blocking call until everything is done
     """
     # Check if a Dask client is already instantiated
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     try:
         client = get_client()
     except Exception:
         client = None
-    dask.compute(*args, **kwargs) if client is None else distributed.wait(client.compute(*args, **kwargs))
+
+    if client is None:
+        logger.info("Computing without client ")
+        dask.compute(collection, **kwargs)
+    else:
+        logger.info(f"Computing using client {id(client)}")
+        fu = []
+        for d in range(0, len(collection)):
+            fu.append(client.compute(collection[d], priority=10 * (len(collection) - d), **kwargs))
+        for r in range(len(fu)):
+            distributed.wait(fu[r])
+            fu[r] = None

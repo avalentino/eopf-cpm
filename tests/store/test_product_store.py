@@ -567,6 +567,7 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
     product = EOProduct("s3_test_product")
     with product.open(storage_driver=store, url=url):
         product.load()
+        product.compute()
         print(*product)
 
 

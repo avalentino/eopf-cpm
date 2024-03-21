@@ -3,6 +3,7 @@ import re
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 
@@ -89,6 +90,22 @@ class FilenameToVariableAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("path_to_attr")
 class PathToAttrAccessor(EOAccessor):
     """Return granule name of S2 L0 products"""
+
+    def __init__(self, url: str, **kwargs: Any):
+        super().__init__(url, **kwargs)
+
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        storage_options: dict[str, Any] = {},
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        super().open(mode, **kwargs)
+        return self
+
+    def close(self) -> None:
+        super().close()
+        self._fsmap = None
 
     def __getitem__(self, key: str) -> "EOObject":
         from eopf.product import EOGroup

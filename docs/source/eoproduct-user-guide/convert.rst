@@ -135,6 +135,7 @@ Parameters in the table above correspond to the parameters to provide to Blosc i
   (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
   `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
 
+
 Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_ to have the full list of possible values
 for each parameter.
 

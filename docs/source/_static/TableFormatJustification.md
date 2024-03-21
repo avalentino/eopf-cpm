@@ -78,7 +78,7 @@
          <td style="background-color:green">Compatible</td>
       </tr>
       <tr>
-         <td>Optimization for Cloud environment</td>
+         <td>Optimisation for Cloud environment</td>
          <td style="background-color:darkgreen">Native</td>
          <td style="background-color:darkorange">Legacy format upgrade</td>
       </tr>
@@ -89,12 +89,12 @@
       </tr>
       <tr>
          <td>Cluster processing</td>
-         <td style="background-color:darkgreen">Optimized</td>
+         <td style="background-color:darkgreen">Optimised</td>
          <td style="background-color:green">Available</td>
       </tr>
        <tr>
          <td>Sub-data extraction</td>
-         <td style="background-color:darkgreen">Optimized</td>
+         <td style="background-color:darkgreen">Optimised</td>
          <td style="background-color:green">Available</td>
       </tr>
       <tr>
@@ -103,7 +103,7 @@
          <td style="background-color:green">Native 2D limitation due to GeoTIFF specification</td>
       </tr>
        <tr>
-         <td>Optimization for Datacube or Datalake (I/O)</td>
+         <td>Optimisation for Datacube or Datalake (I/O)</td>
          <td style="background-color:darkgreen">YES</td>
          <td style="background-color:darkorange">NO</td>
       </tr>

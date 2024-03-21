@@ -414,7 +414,7 @@ class EOConfiguration:
 
     def requested_params_description(self) -> Dict[str, Any]:
         """
-        Export the list of requested params informations to dict
+        Export the list of requested params information to dict
         Parameters
         ----------
 

@@ -9,7 +9,7 @@ class ToImageSize(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_imageSize"
 
-    def format(self, input: Any) -> Any:
+    def _format(self, input: Any) -> Any:
         """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
@@ -32,7 +32,7 @@ class Text(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "Text"
 
-    def format(self, input: Any) -> Any:
+    def _format(self, input: Any) -> Any:
         """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 

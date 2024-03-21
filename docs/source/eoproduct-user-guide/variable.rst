@@ -42,7 +42,8 @@ these functions allow users to perform numerical operations directly with EOVari
     from eopf.product import EOVariable
     import numpy as np
 
-    variable = EOVariable(data=np.random.random_sample(size=(128,128)))
+    variable = EOVariable(data=np.random.random_sample(size=(128,128)), dims=("x","y"))
+    variable._data.assign_coords(x=range(0,128),y=range(0,128))
     variable *= 2
     variable += variable
     variable = variable / 1.2
@@ -109,11 +110,11 @@ Plotting an EOVariable
 :py:class:`~eopf.product.eo_variable.EOVariable` provide a :py:meth:`~eopf.product.eo_variable.EOVariable.plot` method,
 To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
-.. code-block:: python
+.. jupyter-execute::
 
     import matplotlib.pyplot as plt
 
-    (variable*256).plot()
+    (variable*256)._data.plot()
     plt.ylabel("y")
     plt.xlabel("x")
     plt.xlim(0, 128)

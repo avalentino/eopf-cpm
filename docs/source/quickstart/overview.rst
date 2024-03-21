@@ -139,7 +139,7 @@ Let's now see a typical workflow using these components (steps shown in red on t
 
 |
 
-Now that you have an overview of eopf-cpm main fatures let's install the tool and start to use it !
+Now that you have an overview of eopf-cpm main features let's install the tool and start to use it !
 
 
 .. |br| raw:: html

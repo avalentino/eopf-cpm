@@ -209,7 +209,7 @@ CDM Common Data Model
 
 CF Climate and Forecast
 
-COG Cloud Optimized GeoTIFF
+COG Cloud Optimised GeoTIFF
 
 eopf-cpm Core Python Modules
 
@@ -357,9 +357,9 @@ variables with individual data.
 The set of variables for certain product types is rather large and
 ranges up to 1000 for Sentinel data. Therefore, the EOPF model uses
 groups of variables and groups of groups to structure variables in a
-tree. 
+tree.
 
-Note that the introduction of groups does not change 
+Note that the introduction of groups does not change
 the possible data content that can be represented by a product type. It
 is rather a syntactic means to provide structure and to have simpler
 variable names.
@@ -380,7 +380,7 @@ determine the actual sizes of the variables. For the sake of homogenisation
 of the multidimensional variables, the last 2 dimensions are y and x whenever possible:
 e.g. rows, columns, polarisations becomes polarisations, rows, columns.
 
-When possible, the dimensions are defined and associated with coordinates. 
+When possible, the dimensions are defined and associated with coordinates.
 For example, in the S03OLCEFR product type,
 the measurement variable oa05_radiance has two dimensions rows and
 columns. There are associated coordinate variables latitude and longitude
@@ -541,9 +541,9 @@ It contains record structures or simple tabular data.
 ###############
 
 Default storage for EOPF product is ZARR.
-However, other formats can be optionnaly chosen 
+However, other formats can be optionnaly chosen
 in EOPF: SAFE, COG and NetCDF.
-More details on the different storages and comparisons 
+More details on the different storages and comparisons
 are available in the last chapter.
 
 ***********************************************
@@ -1110,7 +1110,7 @@ Section 4.5 explains how EOPF data products are represented in NetCDF4.
 4.1.3     Cloud-Optimised GeoTIFF (COG)
 ***************************************
 
-A Cloud Optimized GeoTIFF (COG) is a GeoTIFF file with an internal
+A Cloud Optimised GeoTIFF (COG) is a GeoTIFF file with an internal
 organization that enables clients issuing ​\ `HTTP GET range
 requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for just
 parts of a file [COG][COG-OGC]. COG files are tiled, which is the same
@@ -1949,9 +1949,9 @@ variables are variables that provide location information to other grid
 variables for shared dimensions. There can be subgroups if there are
 grids of different dimensions, in particular for an image grid and a
 tie-point grid. Rules are defined in section 5.1.2. Details are provided
-with the product type definitions in subsequent sections. The coordinates 
-is available in the mapping of the EOProduct type for the sake of 
-definition. However, in EOProduct in memory, the coordinates group does 
+with the product type definitions in subsequent sections. The coordinates
+is available in the mapping of the EOProduct type for the sake of
+definition. However, in EOProduct in memory, the coordinates group does
 not exist as the coordinates are present near the associated variables.
 
 ·       The measurements group shall contain variables for the sensed
@@ -1994,10 +1994,10 @@ The target implementation language is Python. The convention in Python
 
 The Climate and Forecast convention [CF] uses the concepts of dimensions
 and coordinate variables. EOPF follows this approach.
-In the EOPF product, the coordinates are near the variables in agreement 
-with the Xarray and NetCDF conventions. 
+In the EOPF product, the coordinates are near the variables in agreement
+with the Xarray and NetCDF conventions.
 This integration supports both Xarray and Unidata flavors of ZARR and the
-in-memory representation harmonizes with Xarray, 
+in-memory representation harmonizes with Xarray,
 facilitating data manipulation.
 
 Dimensions are the axes of the n-dimensional arrays of variables. A
@@ -2080,7 +2080,7 @@ be in different groups than the main measurements.
 ·       **Use top-level groups**, do not add
 top-level groups for applications. Example: the OCN product type
 contains three sets of variables for the “applications” owi, osw, and
-rvt. owi, osw and rvt shall be subgroups of measurements 
+rvt. owi, osw and rvt shall be subgroups of measurements
 though they do not share any of the coordinates.
 
 ·       Generally, suitable variable names shall be chosen, following
@@ -2136,7 +2136,7 @@ general and for individual product types.
 5.2     Groups of specific product types
 ########################################
 
-Details on groups and variables 
+Details on groups and variables
 for the different EOPF product types
 are available in :
 
@@ -2457,86 +2457,86 @@ An example (from OLCI L1 EFR product type) of a variable with its attributes is:
 6.5     Scaling and Masking
 ###########################
 
-**Packed Data** refers to the data array as it is stored in the ZARR file, 
+**Packed Data** refers to the data array as it is stored in the ZARR file,
 which may be in a packed representation to save space.
 
-**Unpacked Data** refers to the data array after it has been read 
+**Unpacked Data** refers to the data array after it has been read
 from the ZARR file and decoded into its original form.
 
-1.	**Scaling**: Scaling involves converting packed data values 
-to their corresponding unpacked (decoded) values by applying scaling factors. 
-Scaling factors are used to convert the packed integer or floating-point values 
-stored in the file to their actual physical units or meaningful values. 
-For example, if the data is stored as packed integers with a scale factor of 0.1, 
-unpacking would involve multiplying the packed integer values by 0.1 
+1.	**Scaling**: Scaling involves converting packed data values
+to their corresponding unpacked (decoded) values by applying scaling factors.
+Scaling factors are used to convert the packed integer or floating-point values
+stored in the file to their actual physical units or meaningful values.
+For example, if the data is stored as packed integers with a scale factor of 0.1,
+unpacking would involve multiplying the packed integer values by 0.1
 to obtain the actual values.
 
-2.	**Masking**: Masking involves applying a mask to the unpacked data 
-to identify and handle missing or invalid values. Masks are often specified 
-using variable attributes such as fill_value, valid_min, and valid_max. 
-These attributes define values that are considered missing or invalid, 
-and they are typically applied after scaling to identify 
+2.	**Masking**: Masking involves applying a mask to the unpacked data
+to identify and handle missing or invalid values. Masks are often specified
+using variable attributes such as fill_value, valid_min, and valid_max.
+These attributes define values that are considered missing or invalid,
+and they are typically applied after scaling to identify
 and handle such values in the unpacked data.
 
-So, the typical order of operations when unpacking data is scaling followed by masking. 
-This ensures that the packed data is first converted to its actual values 
+So, the typical order of operations when unpacking data is scaling followed by masking.
+This ensures that the packed data is first converted to its actual values
 using scaling factors before applying any masking to handle missing or invalid values.
 
-NB: In ZARR format, the fill_value and dtype in the .zarray file 
-of the zarr product are related to data inside the zarr, 
-they are not applicable to the unpacked data. 
+NB: In ZARR format, the fill_value and dtype in the .zarray file
+of the zarr product are related to data inside the zarr,
+they are not applicable to the unpacked data.
 https://zarr.readthedocs.io/en/stable/api/creation.html
-On the contrary, fill_value and dtype in the variable attributes 
-(in the .zattrs) apply to the unpacked data. 
+On the contrary, fill_value and dtype in the variable attributes
+(in the .zattrs) apply to the unpacked data.
 
-6.5.1     Scaling 
+6.5.1     Scaling
 *****************
 
 The scaling function uses the “scale_factor” and “add_offset” variable attributes.
 The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
-The scaling operation is automatically applied if scale_factor or add_offset is provided, 
-with the formula stored_values * scale_factor + add_offset. If add_offset is missing, 
+The scaling operation is automatically applied if scale_factor or add_offset is provided,
+with the formula stored_values * scale_factor + add_offset. If add_offset is missing,
 it is set to uint(0). If scale_factor is missing, it is set to uint(1).
 Note that the “dtype” variable attribute gives the data type of the unpacked variable.
 unpacked_value = packed_value * scale_factor + add_offset
-The type of the stored variable is the type of the packed data type, 
+The type of the stored variable is the type of the packed data type,
 typically byte or integer.
 
-The type of the scale_factor and add_offset attributes should be 
-the type of the unpacked data, typically float or double. 
-The dtype attribute helps define the data type of the unpacked data, 
+The type of the scale_factor and add_offset attributes should be
+the type of the unpacked data, typically float or double.
+The dtype attribute helps define the data type of the unpacked data,
 which is crucial for interpreting and working with the data correctly in Python.
 
-6.5.2     Masking 
+6.5.2     Masking
 *****************
 
-The valid_max and valid_min variable attributes apply to the unpacked (decoded) data. 
-These attributes are used to define the valid range of values for the variable 
+The valid_max and valid_min variable attributes apply to the unpacked (decoded) data.
+These attributes are used to define the valid range of values for the variable
 in question after it has been unpacked from the packed representation.
-When one reads the data in Python, the CPM automatically handles unpacking the data 
-according to the packing information stored in the map (if any). 
-After unpacking, the data is represented as EOPF variables 
-and the valid_max and valid_min attributes define 
+When one reads the data in Python, the CPM automatically handles unpacking the data
+according to the packing information stored in the map (if any).
+After unpacking, the data is represented as EOPF variables
+and the valid_max and valid_min attributes define
 the valid range for these unpacked values.
-The valid_max and valid_min attributes help define the valid range 
-of values for the unpacked data. These attributes are typically used 
-for quality control purposes to identify potentially erroneous 
+The valid_max and valid_min attributes help define the valid range
+of values for the unpacked data. These attributes are typically used
+for quality control purposes to identify potentially erroneous
 or out-of-range values in the data.
 
-The masking function uses the following variable attributes: 
-valid_min, valid_max, fill_value 
+The masking function uses the following variable attributes:
+valid_min, valid_max, fill_value
 
-The mask is automatically determined from the variable dtype and these attributes. 
+The mask is automatically determined from the variable dtype and these attributes.
 The mask is applicable only if at least one of the three attributes is provided.
-If the fill_value is provided, it is used; if not, 
+If the fill_value is provided, it is used; if not,
 the python numpy.ma default fill_value is used.
-The masking operation is automatically applied if at least 
+The masking operation is automatically applied if at least
 one of the three attributes is provided.
-The valid_min and valid_max are used only to select the unpacked valid/unvalid data, 
-so their dtype is identical to the dtype of the unpacked variable, 
+The valid_min and valid_max are used only to select the unpacked valid/unvalid data,
+so their dtype is identical to the dtype of the unpacked variable,
 provided in the variable attributes.
-The unpacked array values equal to fill_value are automatically masked by default. 
-The use of NaN is not allowed in EOPF products, for the sake of code reliability. 
+The unpacked array values equal to fill_value are automatically masked by default.
+The use of NaN is not allowed in EOPF products, for the sake of code reliability.
 The mask and unmask operations follow the dask.ma module.
 
 The fill_value must be of the same data type as the unpacked masked variable data.
@@ -2545,7 +2545,7 @@ The fill_value must be of the same data type as the unpacked masked variable dat
 6.6     Dimensions and Coordinates
 ##################################
 
-Variables represent gridded data. The n-dimensional grid is defined 
+Variables represent gridded data. The n-dimensional grid is defined
 by the dimensions of the variable.
 
 dimensions: columns = 4865 ; rows = 4091 ;

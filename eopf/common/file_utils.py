@@ -582,7 +582,7 @@ class AnyPath:
 
     def info(self) -> dict[str, Any]:
         """
-        Returns informations on this file/folder (has to exist)
+        Returns information on this file/folder (has to exist)
         """
 
         return self._fs.info(self._path)

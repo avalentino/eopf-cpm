@@ -93,10 +93,10 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 
 Let's try to understand the purpose of each of these attributes:
 
-- **recognition:** this attribute contains a dictionary with some information (such as a regexp) to recognize the right safe (legacy) product
+- **recognition:** this attribute contains a dictionary with some information (such as a regexp) to recognise the right safe (legacy) product
   to use with this ``json`` mapping.
 
-  Here is an exemple of such a dictionary:
+  Here is an example of such a dictionary:
 
   .. code-block:: json
 

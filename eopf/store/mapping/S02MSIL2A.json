@@ -2819,7 +2819,7 @@
                 "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
                 "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
                 "created": "n1:General_Info/Product_Info/GENERATION_TIME",
-                "platform": "n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME",
+                "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
                 "instrument": "Text(msi)",
                 "mission": "Text(Sentinel-2)",
                 "providers": [

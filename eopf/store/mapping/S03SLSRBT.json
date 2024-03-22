@@ -25418,19 +25418,9 @@
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": -9223372036854775808,
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "standard_name": "time",
-                    "dimensions": "rows_io",
-                    "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
-                }
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -25439,19 +25429,9 @@
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": -9223372036854775808,
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "standard_name": "time",
-                    "dimensions": "rows_io",
-                    "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
-                }
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -25460,17 +25440,7 @@
             "source_path": "",
             "item_format": "NcToAttr",
             "accessor_config": {
-                "mapping": "other_metadata"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": -9223372036854775808,
-                    "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "standard_name": "time",
-                    "dimensions": "rows_io",
-                    "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
-                }
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@"
             }
         }
     ],

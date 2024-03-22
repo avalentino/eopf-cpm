@@ -16,7 +16,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -41,7 +41,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -66,7 +66,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -91,7 +91,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/uint16"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -115,7 +115,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/uint16"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -140,7 +140,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/var_bytearray"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -166,7 +166,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/var_bytearray"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -191,7 +191,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -216,7 +216,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -241,7 +241,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/bool"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -266,7 +266,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/uint16"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -290,7 +290,7 @@
                     "ancillary_header_length_bytes": 20,
                     "packet_length_start_position_bytes": 10,
                     "packet_length_stop_position_bytes": 12,
-                    "target_type": "l0_mapping/types/uint16"
+                    "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
                 },
                 "parameters": {
                     "attributes": {
@@ -310,9 +310,9 @@
             "target_path": "attrs:/:stac_discovery",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             }
         },
         {
@@ -321,9 +321,9 @@
             "target_path": "attrs:/:other_metadata",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_DS_template_path]>'}#@"
             }
         },
         {
@@ -332,9 +332,9 @@
             "target_path": "attrs:/:stac_discovery2",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "inventory_namespaces",
-                "path_template": "MTD_Inventory_Metadata_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[inventory_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_Inventory_Metadata_template_path]>'}#@"
             }
         }
     ],

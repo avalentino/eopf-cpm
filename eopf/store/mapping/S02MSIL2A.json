@@ -127,9 +127,9 @@
             "item_format": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp_angles/step_y_angle",
-                "values_path": "xml_mapping/xmltp_angles/angle_values"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_y_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -150,9 +150,9 @@
             "item_format": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp_angles/step_x_angle",
-                "values_path": "xml_mapping/xmltp_angles/angle_values"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_x_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -173,7 +173,7 @@
             "item_format": "xmlangles",
             "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -209,7 +209,7 @@
             "item_format": "xmlangles",
             "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -2294,7 +2294,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2318,7 +2318,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2342,7 +2342,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -2367,7 +2367,7 @@
             "item_format": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -2392,7 +2392,7 @@
             "item_format": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -2414,7 +2414,7 @@
             "item_format": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "parameters": {
                 "dimensions": [
@@ -2782,9 +2782,9 @@
             "target_path": "attrs:/:other_metadata1",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "tile_namespaces",
-                "path_template": "MTD_TL_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_TL_template_path]>'}#@"
             }
         },
         {
@@ -2793,9 +2793,9 @@
             "target_path": "attrs:/:stac_discovery1",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "tile_namespaces",
-                "path_template": "MTD_TL_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_TL_template_path]>'}#@"
             }
         },
         {
@@ -2804,9 +2804,9 @@
             "target_path": "attrs:/:other_metadata2",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         },
         {
@@ -2815,9 +2815,9 @@
             "target_path": "attrs:/:stac_discovery2",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_DS_template_path]>'}#@"
             }
         },
         {
@@ -2826,9 +2826,9 @@
             "target_path": "attrs:/:other_metadata3",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_DS_template_path]>'}#@"
             }
         },
         {
@@ -2837,9 +2837,9 @@
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "product_namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -2848,9 +2848,9 @@
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -2859,9 +2859,9 @@
             "source_path": "MTD_MSIL2A.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         },
         {
@@ -2870,9 +2870,9 @@
             "source_path": "MTD_MSIL2A.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         }
     ],

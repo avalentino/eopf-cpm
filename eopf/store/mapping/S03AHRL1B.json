@@ -1278,9 +1278,9 @@
             "source_path": "xfdumanifest.xml",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             },
             "parameters": {
                 "attributes": {

@@ -526,7 +526,7 @@ class EOSafeStore2(EOProductStore):
         -------
         Optional["EOObject"]
         """
-        from eopf.exceptions.errors import AccessorRetrieveError
+        from eopf.exceptions.errors import AccessorOpenError, AccessorRetrieveError
 
         PATH_DELIMITER = ":"
 
@@ -540,8 +540,10 @@ class EOSafeStore2(EOProductStore):
         else:
             file_path = eo_obj_description["source_path"]
             var_path = ""
+
         product_file_path = self.url / file_path
 
+        # determine the accessor to be used
         try:
             accessor = self._accessor_factory.get_accessor(
                 file_path=product_file_path.path,
@@ -552,19 +554,28 @@ class EOSafeStore2(EOProductStore):
                 f'Accessor {eo_obj_description["item_format"]} can not be initialised: {err}',
             )
 
-        # open and retrieve data with the accessor
+        # open accessor
         try:
             if accessor._status == AccessorStatus.CLOSE:
-                open_kwargs = self._get_accessor_open_kwargs(eo_obj_description)
-            accessor.open(**open_kwargs)
+                if "accessor_config" in eo_obj_description:
+                    open_params = eo_obj_description["accessor_config"]
+                else:
+                    open_params = {}
+                accessor.open(**open_params)
+        except Exception as err:
+            raise AccessorOpenError(f"{err}")
+
+        # retrieve data via accessor __getitem__
+        try:
             eo_obj = accessor[var_path]
-            accessor.close()
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                 return None
             else:
                 raise AccessorRetrieveError(f"{err}")
+        finally:
+            accessor.close()
 
         if "parameters" in eo_obj_description:
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
@@ -587,24 +598,6 @@ class EOSafeStore2(EOProductStore):
                     ) from err
 
         return eo_obj
-
-    def _get_accessor_open_kwargs(self, eo_obj_description):
-        ### TBD This should be replaced in the future with the copy mapping formatter ####
-        open_kwargs = dict()
-        if "accessor_config" in eo_obj_description:
-            # TBD need to create a function to extract recursively information from the mapping
-            for k, v in eo_obj_description["accessor_config"].items():
-                if isinstance(v, str):
-                    keys = v.split("/")
-                    tmp = self._mapping
-                    while len(keys) > 0:
-                        cur_key = keys.pop(0)
-                        tmp = tmp[cur_key]
-                    open_kwargs[k] = tmp
-                else:
-                    open_kwargs[k] = v
-
-        return open_kwargs
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
         if key.startswith("attrs:"):

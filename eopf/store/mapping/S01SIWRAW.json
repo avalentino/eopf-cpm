@@ -16,7 +16,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -40,7 +40,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -64,7 +64,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -88,7 +88,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -112,7 +112,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -136,7 +136,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -160,7 +160,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -184,7 +184,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -207,7 +207,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -230,7 +230,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -253,7 +253,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -276,7 +276,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -299,7 +299,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -322,7 +322,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -345,7 +345,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -368,7 +368,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -391,7 +391,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -414,7 +414,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -437,7 +437,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -460,7 +460,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -483,7 +483,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -506,7 +506,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -529,7 +529,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -552,7 +552,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -576,7 +576,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -600,7 +600,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -624,7 +624,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -648,7 +648,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -672,7 +672,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -696,7 +696,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -720,7 +720,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -744,7 +744,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -768,7 +768,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bool"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -792,7 +792,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bool"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -816,7 +816,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bool"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -840,7 +840,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bool"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -864,7 +864,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -888,7 +888,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -912,7 +912,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -936,7 +936,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -960,7 +960,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -984,7 +984,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1008,7 +1008,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1032,7 +1032,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1056,7 +1056,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1080,7 +1080,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1104,7 +1104,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1128,7 +1128,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1152,7 +1152,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1176,7 +1176,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1200,7 +1200,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1224,7 +1224,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1248,7 +1248,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1272,7 +1272,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1296,7 +1296,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1320,7 +1320,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1344,7 +1344,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1368,7 +1368,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1392,7 +1392,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1416,7 +1416,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1440,7 +1440,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1464,7 +1464,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1488,7 +1488,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1512,7 +1512,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1536,7 +1536,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1560,7 +1560,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1584,7 +1584,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1608,7 +1608,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint8"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1632,7 +1632,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1656,7 +1656,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1680,7 +1680,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1704,7 +1704,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1728,7 +1728,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1752,7 +1752,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1776,7 +1776,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1800,7 +1800,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1824,7 +1824,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1848,7 +1848,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1872,7 +1872,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1896,7 +1896,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint32"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1920,7 +1920,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1943,7 +1943,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1966,7 +1966,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -1989,7 +1989,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2012,7 +2012,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2036,7 +2036,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2060,7 +2060,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2084,7 +2084,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/uint16"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2108,7 +2108,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/var_bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2135,7 +2135,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/var_bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2162,7 +2162,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/var_bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2185,7 +2185,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "l0_mapping/types/var_bytearray"
+                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/var_bytearray]>'}#@"
             },
             "parameters": {
                 "attributes": {
@@ -2207,7 +2207,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2230,7 +2230,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2253,7 +2253,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2276,7 +2276,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2299,7 +2299,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2322,7 +2322,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2345,7 +2345,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2368,7 +2368,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2391,7 +2391,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2414,7 +2414,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2437,7 +2437,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2460,7 +2460,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2483,7 +2483,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2506,7 +2506,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2529,7 +2529,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2552,7 +2552,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2575,7 +2575,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2598,7 +2598,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2621,7 +2621,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2644,7 +2644,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2667,7 +2667,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2689,7 +2689,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2711,7 +2711,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2733,7 +2733,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2756,7 +2756,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2779,7 +2779,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2802,7 +2802,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2825,7 +2825,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2848,7 +2848,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2871,7 +2871,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2894,7 +2894,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2913,7 +2913,7 @@
             "is_optional": true,
             "item_format": "FixedMemMap",
             "accessor_config": {
-                "target_type": "annotation_mapping/types/uint16",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint16]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2936,7 +2936,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2959,7 +2959,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -2982,7 +2982,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3001,7 +3001,7 @@
             "is_optional": true,
             "item_format": "FixedMemMap",
             "accessor_config": {
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3024,7 +3024,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3048,7 +3048,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3072,7 +3072,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3096,7 +3096,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3120,7 +3120,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3144,7 +3144,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3168,7 +3168,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3192,7 +3192,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3216,7 +3216,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/scalar_uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/scalar_uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3240,7 +3240,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/scalar_uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/scalar_uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3264,7 +3264,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/scalar_uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/scalar_uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3288,7 +3288,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/scalar_uint8",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/scalar_uint8]>'}#@",
                 "packet_length_bytes": 26
             },
             "parameters": {
@@ -3312,7 +3312,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3335,7 +3335,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3358,7 +3358,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3381,7 +3381,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3404,7 +3404,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3427,7 +3427,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3450,7 +3450,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3473,7 +3473,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3496,7 +3496,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3519,7 +3519,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3542,7 +3542,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3565,7 +3565,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3588,7 +3588,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3611,7 +3611,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3634,7 +3634,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3657,7 +3657,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3680,7 +3680,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3703,7 +3703,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3726,7 +3726,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3749,7 +3749,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3772,7 +3772,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3795,7 +3795,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint32",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint32]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3818,7 +3818,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/uint64",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/uint64]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3841,7 +3841,7 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "target_type": "annotation_mapping/types/bool",
+                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bool]>'}#@",
                 "packet_length_bytes": 36
             },
             "parameters": {
@@ -3863,8 +3863,8 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "mapping": "stac_discovery",
-                "types_mapping": "annotation_mapping/types"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "types_mapping": "@#copy{'map':'<SELF[annotation_mapping/types]>'}#@"
             }
         },
         {
@@ -3873,9 +3873,9 @@
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -3884,9 +3884,9 @@
             "source_path": "manifest.safe",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -3899,8 +3899,8 @@
                 "ancillary_header_length_bytes": 0,
                 "packet_length_start_position_bytes": 4,
                 "packet_length_stop_position_bytes": 6,
-                "mapping": "other_metadata",
-                "types_mapping": "l0_mapping/types"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "types_mapping": "@#copy{'map':'<SELF[l0_mapping/types]>'}#@"
             }
         }
     ],

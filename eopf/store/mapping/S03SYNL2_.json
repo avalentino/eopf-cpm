@@ -1829,20 +1829,9 @@
             "target_path": "attrs:/:stac_discovery",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": -1.0,
-                    "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
-                    "long_name": "total atmospheric column water vapour",
-                    "standard_name": "atmosphere_water_vapor_content",
-                    "units": "g.cm-2",
-                    "dtype": "<f4"
-                }
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -1851,20 +1840,9 @@
             "target_path": "attrs:/:other_metadata",
             "item_format": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "namespaces",
-                "path_template": "manifest_template_path"
-            },
-            "parameters": {
-                "attributes": {
-                    "fill_value": -1.0,
-                    "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
-                    "long_name": "total atmospheric column water vapour",
-                    "standard_name": "atmosphere_water_vapor_content",
-                    "units": "g.cm-2",
-                    "dtype": "<f4"
-                }
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         }
     ],

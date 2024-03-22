@@ -391,7 +391,7 @@ class EOPFMappingManager(EOMappingManager):
 
 @EOStoreFactory.register_store("safe2")
 class EOSafeStore2(EOProductStore):
-    DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
+    DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
@@ -404,7 +404,7 @@ class EOSafeStore2(EOProductStore):
             transformation_rechunk,
         ),  # rechunk should be after dimensions since it matches on the new dimensions
     ]
-    DEFAULT_REVERSE_PARAMETERS_TRANSFORMATIONS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
+    DEFAULT_REVERSE_TRANSFORMERS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
         ("transpose", transformation_transpose),
         ("expand_dims", transformation_expand_dims),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
@@ -483,9 +483,8 @@ class EOSafeStore2(EOProductStore):
         coords_dict = dict()
 
         for coord_description in self._coords_list:
-            # TBD, harmonisation, attributes should be under parameters not directly under the eoeo_obj_description
-
             if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
+                # TBD, harmonisation, attributes should be under transform not directly under the eoeo_obj_description
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
             elif "dimensions" in coord_description["transform"]["attributes"]:
                 coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
@@ -508,6 +507,43 @@ class EOSafeStore2(EOProductStore):
 
         return eov._init_similar(data_with_coord)
 
+    def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
+        """
+        Apply transformers to the EOVariables read by the accessors
+
+        Parameters
+        ----------
+        eo_obj_description: Dict[str, Any])
+            EOObject description from the mapping
+
+        Raises
+        -------
+        EOStoreInvalidRequestError
+
+        Returns
+        -------
+        EOObject
+        """
+
+        for transformer_name, transformer_parameters in self.DEFAULT_TRANSFORMERS_LIST:
+            try:
+                if transformer_name in eo_obj_description["transform"]:
+                    if (
+                        isinstance(eo_obj_description["transform"][transformer_name], dict)
+                        and "eopf" in eo_obj_description["transform"][transformer_name]
+                    ):
+                        transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
+                    else:
+                        transformation_parameters = eo_obj_description["transform"][transformer_name]
+                    eo_obj = transformer_parameters(eo_obj, transformation_parameters)
+
+            except Exception as err:
+                raise EOStoreInvalidRequestError(
+                    f"Applying parameter {transformer_name} on {eo_obj_description['short_name']} failed.",
+                ) from err
+
+        return eo_obj
+
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
         """
         Retrieve an EOObject based on mapping description of the EObject
@@ -519,7 +555,8 @@ class EOSafeStore2(EOProductStore):
 
         Raises
         -------
-        EOVariableAssignCoordsError
+        MappingAccessorNotFoundError
+        AccessorOpenError
         AccessorRetrieveError
 
         Returns
@@ -568,7 +605,7 @@ class EOSafeStore2(EOProductStore):
 
         # retrieve data via accessor __getitem__
         try:
-            eo_obj = accessor[var_path]
+            eo_obj: EOObject = accessor[var_path]
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -578,27 +615,11 @@ class EOSafeStore2(EOProductStore):
         finally:
             accessor.close()
 
+        # apply transformers in neccessary or return the object as read by the accessor
         if "transform" in eo_obj_description:
-            for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
-                try:
-                    if parameter_name in eo_obj_description["transform"]:
-                        if (
-                            isinstance(eo_obj_description["transform"][parameter_name], dict)
-                            and "eopf" in eo_obj_description["transform"][parameter_name]
-                        ):
-                            transformation_parameters = eo_obj_description["transform"][parameter_name]["eopf"]
-                        else:
-                            transformation_parameters = eo_obj_description["transform"][parameter_name]
-                        eo_obj = parameter_transformation(eo_obj, transformation_parameters)
-                        if parameter_name == "attributes" and isinstance(eo_obj, EOVariable):
-                            eo_obj.unscale()
-
-                except Exception as err:
-                    raise EOStoreInvalidRequestError(
-                        f"Applying parameter {parameter_name} on {eo_obj_description['short_name']} failed.",
-                    ) from err
-
-        return eo_obj
+            return self._apply_transformers(eo_obj_description, eo_obj)
+        else:
+            return eo_obj
 
     def __getitem__(self, key: str) -> Optional["EOObject"]:
         if key.startswith("attrs:"):

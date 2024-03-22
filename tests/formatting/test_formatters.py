@@ -19,6 +19,12 @@ from eopf.formatting.formatters_factory import EOFormatterFactory
         ("to_bool(true)", True),
         ("is_optional(machin)", "machin"),
         ("to_microm_from_nanom(100)", 100000),
+        ("to_str(machin)", "machin"),
+        ("to_str_lower(to_str(MACHIN))", "machin"),
+        ("to_int(to_float(1.23))", 1),
+        ("to_str(to_int(10))", "10"),
+        ("to_int(to_bool(true))", 1),
+        ("to_str(to_microm_from_nanom(100))", "100000.0"),
     ],
 )
 def test_basic_formatters(string: str, result: Any):
@@ -37,6 +43,9 @@ def test_basic_formatters(string: str, result: Any):
         ("to_float(machin)"),
         ("to_int(machin)"),
         ("to_microm_from_nanom(machin)"),
+        ("to_str(to_float(machin))"),
+        ("to_str(to_int(machin))"),
+        ("to_str(to_microm_from_nanom(machin))"),
     ],
 )
 def test_basic_formatters_errors(string: str):
@@ -44,9 +53,8 @@ def test_basic_formatters_errors(string: str):
     print(name)
     print(formatter)
     print(subpath)
-    if formatter:
-        with pytest.raises(FormattingError):
-            formatter.format(subpath)
+    with pytest.raises(FormattingError):
+        formatter.format(subpath)
 
 
 """

@@ -26,7 +26,7 @@ class ProcessVariablesStep(EOProcessingStep):
 
     def apply(self, sensor1: np.ndarray, sensor2: np.ndarray) -> np.ndarray:  # type: ignore
         """
-        Here we implement avery basic computation as an exemple: both sensor values are added together
+        Here we implement avery basic computation as an example: both sensor values are added together
         """
         result = sensor1 + sensor2
         return result

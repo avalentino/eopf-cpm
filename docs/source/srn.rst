@@ -75,7 +75,7 @@ Known problems or limitations
 
 In its current state, eopf-cpm has a few limitations:
 
-- It doesn't support all kinds of products. You can find the list of suppported products in the section
+- It doesn't support all kinds of products. You can find the list of supported products in the section
   :ref:`supported_formats`
 - eopf-cpm is successfully executed on Debian based system (Ubuntu,Debian...). Other OS might not be compatible.
   We tested on Windows and the pip repository doesn't offer all the required dependencies, some manual install

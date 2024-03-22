@@ -40,7 +40,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
         level: DEBUG
       # setup a basic logging configuration
       triggering__use_basic_logging: true
-      # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
+      # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
       dask__export_graphs: ./graphs/
@@ -217,11 +217,11 @@ general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
     Some triggering parameters are also available:
 
-    * **"triggering__use_basic_logging"** : setup a basic logging configuration, usefull if you don't have logging configuration files
+    * **"triggering__use_basic_logging"** : setup a basic logging configuration, useful if you don't have logging configuration files
     * **"triggering__validate_run"** : Activate the validation around the run method
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
-    * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed allong the software
-    * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of localCluster
+    * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed along the software
+    * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
 
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
@@ -271,7 +271,7 @@ dask_context
     (``optional``) configuration for :py:class:`~eopf.triggering.conf.dask_configuration.DaskContext`
 
     * **"cluster_type"**: type of dask cluster the should be used
-    * **"cluster_config"**: configuration to pass direclty to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
+    * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
     * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
     * **"performance_report_file"**: Dask performance report file to write to for ex 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
 
@@ -287,10 +287,10 @@ config:
 
 Here are a few points to bear in mind when editing your payload file:
 
-- If you use environment variable inside your triggrering file don't forget to set them.
+- If you use environment variable inside your triggering file don't forget to set them.
 - The input, adfs and output identifiers that you define in a step of your triggering workflow have to
   match the identifiers defined in the I/O, adfs and output_products sections.
-- The key that you define in the diferent outputs of your workflow must match the key from the output
+- The key that you define in the different outputs of your workflow must match the key from the output
   dictionary defined in your EOProcessing unit. For example, if your processing unit returns the
   following dictionary:
 

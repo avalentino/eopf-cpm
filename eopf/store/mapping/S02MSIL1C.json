@@ -16,8 +16,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
             "target_path": "coords:y_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_10m"
                 ],
@@ -34,8 +34,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
             "target_path": "coords:x_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_10m"
                 ],
@@ -52,8 +52,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
             "target_path": "coords:y_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_20m"
                 ],
@@ -70,8 +70,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
             "target_path": "coords:x_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_20m"
                 ],
@@ -88,8 +88,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
             "target_path": "coords:y_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_60m"
                 ],
@@ -106,8 +106,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
             "target_path": "coords:x_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_60m"
                 ],
@@ -125,13 +125,13 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "coords:y_a",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
-            "item_format": "xmltp",
+            "accessor_id": "xmltp",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
                 "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_y_angle]>'}#@",
                 "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "y_a"
                 ],
@@ -148,13 +148,13 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "coords:x_a",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
-            "item_format": "xmltp",
+            "accessor_id": "xmltp",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
                 "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_x_angle]>'}#@",
                 "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "x_a"
                 ],
@@ -170,12 +170,12 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "coords:band",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
@@ -206,12 +206,12 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "coords:detector",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "detector"
                 ],
@@ -229,8 +229,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "coords:latitude_meteo",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitudes of ECMWF grid",
@@ -248,8 +248,8 @@
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "coords:longitude_meteo",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitudes of ECMWF grid",
@@ -268,8 +268,8 @@
             "short_name": "b01_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
             "target_path": "/measurements/reflectances_60m/b01_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -297,8 +297,8 @@
             "short_name": "b02_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
             "target_path": "/measurements/reflectances_10m/b02_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -326,8 +326,8 @@
             "short_name": "b03_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B03.jp2'}#@",
             "target_path": "/measurements/reflectances_10m/b03_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -355,8 +355,8 @@
             "short_name": "b04_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B04.jp2'}#@",
             "target_path": "/measurements/reflectances_10m/b04_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -384,8 +384,8 @@
             "short_name": "b05_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b05_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -413,8 +413,8 @@
             "short_name": "b06_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B06.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b06_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -442,8 +442,8 @@
             "short_name": "b07_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B07.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b07_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -471,8 +471,8 @@
             "short_name": "b08_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B08.jp2'}#@",
             "target_path": "/measurements/reflectances_10m/b08_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -500,8 +500,8 @@
             "short_name": "b8a_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B8A.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b8a_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -529,8 +529,8 @@
             "short_name": "b09_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
             "target_path": "/measurements/reflectances_60m/b09_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -558,8 +558,8 @@
             "short_name": "b10_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B10.jp2'}#@",
             "target_path": "/measurements/reflectances_60m/b10_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -587,8 +587,8 @@
             "short_name": "b11_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B11.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b11_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -616,8 +616,8 @@
             "short_name": "b12_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B12.jp2'}#@",
             "target_path": "/measurements/reflectances_20m/b12_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -645,8 +645,8 @@
             "short_name": "msk_classif",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLASSI_B00.jp2'}#@",
             "target_path": "/conditions/msk_classif",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -672,8 +672,8 @@
             "short_name": "msk_quality_b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B01.jp2'}#@",
             "target_path": "/quality/msk_quality_b01",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -706,8 +706,8 @@
             "short_name": "msk_quality_b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B02.jp2'}#@",
             "target_path": "/quality/msk_quality_b02",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -740,8 +740,8 @@
             "short_name": "msk_quality_b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B03.jp2'}#@",
             "target_path": "/quality/msk_quality_b03",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -774,8 +774,8 @@
             "short_name": "msk_quality_b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B04.jp2'}#@",
             "target_path": "/quality/msk_quality_b04",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -808,8 +808,8 @@
             "short_name": "msk_quality_b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B05.jp2'}#@",
             "target_path": "/quality/msk_quality_b05",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -842,8 +842,8 @@
             "short_name": "msk_quality_b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B06.jp2'}#@",
             "target_path": "/quality/msk_quality_b06",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -876,8 +876,8 @@
             "short_name": "msk_quality_b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B07.jp2'}#@",
             "target_path": "/quality/msk_quality_b07",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -910,8 +910,8 @@
             "short_name": "msk_quality_b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B08.jp2'}#@",
             "target_path": "/quality/msk_quality_b08",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -944,8 +944,8 @@
             "short_name": "msk_quality_b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B8A.jp2'}#@",
             "target_path": "/quality/msk_quality_b8a",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -978,8 +978,8 @@
             "short_name": "msk_quality_b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B09.jp2'}#@",
             "target_path": "/quality/msk_quality_b09",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1012,8 +1012,8 @@
             "short_name": "msk_quality_b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B10.jp2'}#@",
             "target_path": "/quality/msk_quality_b10",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1046,8 +1046,8 @@
             "short_name": "msk_quality_b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B11.jp2'}#@",
             "target_path": "/quality/msk_quality_b11",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1080,8 +1080,8 @@
             "short_name": "msk_quality_b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B12.jp2'}#@",
             "target_path": "/quality/msk_quality_b12",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1114,8 +1114,8 @@
             "short_name": "msk_detfoo_b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B01.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b01",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1152,8 +1152,8 @@
             "short_name": "msk_detfoo_b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B02.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b02",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1190,8 +1190,8 @@
             "short_name": "msk_detfoo_b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B03.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b03",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1228,8 +1228,8 @@
             "short_name": "msk_detfoo_b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B04.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b04",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1266,8 +1266,8 @@
             "short_name": "msk_detfoo_b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B05.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b05",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1304,8 +1304,8 @@
             "short_name": "msk_detfoo_b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B06.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b06",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1342,8 +1342,8 @@
             "short_name": "msk_detfoo_b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B07.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b07",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1380,8 +1380,8 @@
             "short_name": "msk_detfoo_b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B08.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b08",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1418,8 +1418,8 @@
             "short_name": "msk_detfoo_b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B8A.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b8a",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1456,8 +1456,8 @@
             "short_name": "msk_detfoo_b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B09.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b09",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1494,8 +1494,8 @@
             "short_name": "msk_detfoo_b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B10.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b10",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1532,8 +1532,8 @@
             "short_name": "msk_detfoo_b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B11.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b11",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1570,8 +1570,8 @@
             "short_name": "msk_detfoo_b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B12.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b12",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1608,12 +1608,12 @@
             "short_name": "saa",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/saa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "long_name": "sun azimuth angle",
                     "dtype": "<f4",
@@ -1632,12 +1632,12 @@
             "short_name": "sza",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/sza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "long_name": "sun zenith angle",
                     "dtype": "<f4",
@@ -1656,12 +1656,12 @@
             "short_name": "vaa",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/vaa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band",
                     "detector",
@@ -1681,12 +1681,12 @@
             "short_name": "vza",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/vza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band",
                     "detector",
@@ -1706,12 +1706,12 @@
             "short_name": "mean_vaa",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_vaa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
@@ -1728,12 +1728,12 @@
             "short_name": "mean_vza",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_vza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
@@ -1750,8 +1750,8 @@
             "short_name": "tcwv",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/tcwv",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total column water vapour TCWV",
                     "dtype": "<f4",
@@ -1771,8 +1771,8 @@
             "short_name": "mslp",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/mslp",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "mean sea level pressure MSLP",
                     "dtype": "<f4",
@@ -1792,8 +1792,8 @@
             "short_name": "tco3",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/tco3",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total column ozone TCO3",
                     "dtype": "<f4",
@@ -1813,8 +1813,8 @@
             "short_name": "u10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/u10",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "units": "m/s",
                     "dtype": "<f4",
@@ -1834,8 +1834,8 @@
             "short_name": "v10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/v10",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "10m northward wind component",
                     "dtype": "<f4",
@@ -1855,8 +1855,8 @@
             "short_name": "rh",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/rh",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "relative humidity at surface pressure",
                     "dtype": "<f4",
@@ -1876,8 +1876,8 @@
             "short_name": "geopotential",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/geopotential",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "geopotential surface z",
                     "dtype": "<f4",
@@ -1897,8 +1897,8 @@
             "short_name": "aod469",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod469",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 469nm",
                     "dtype": "<f4",
@@ -1917,8 +1917,8 @@
             "short_name": "aod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -1937,8 +1937,8 @@
             "short_name": "aod670",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod670",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 670nm",
                     "dtype": "<f4",
@@ -1957,8 +1957,8 @@
             "short_name": "aod865",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod865",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 865nm",
                     "dtype": "<f4",
@@ -1977,8 +1977,8 @@
             "short_name": "aod1240",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod1240",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 1240nm",
                     "dtype": "<f4",
@@ -1997,8 +1997,8 @@
             "short_name": "bcaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/bcaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "black carbon aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -2017,8 +2017,8 @@
             "short_name": "duaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/duaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "dust aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -2037,8 +2037,8 @@
             "short_name": "omaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/omaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "organic matter aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -2057,8 +2057,8 @@
             "short_name": "ssaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/ssaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "sea salt aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -2077,8 +2077,8 @@
             "short_name": "suaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/suaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "sulphate aerosol optical thickness at 550nm",
                     "dtype": "<f4",
@@ -2097,7 +2097,7 @@
             "short_name": "stac_discovery",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "attrs:/:stac_discovery1",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
@@ -2108,7 +2108,7 @@
             "short_name": "other_metadata",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "attrs:/:other_metadata1",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
@@ -2119,7 +2119,7 @@
             "short_name": "stac_discovery",
             "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
             "target_path": "attrs:/:stac_discovery2",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
@@ -2130,7 +2130,7 @@
             "short_name": "other_metadata",
             "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
             "target_path": "attrs:/:other_metadata2",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
@@ -2141,7 +2141,7 @@
             "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery3",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
@@ -2152,7 +2152,7 @@
             "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata3",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
@@ -2163,7 +2163,7 @@
             "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery4",
             "source_path": "MTD_MSIL1C.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
@@ -2174,7 +2174,7 @@
             "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata4",
             "source_path": "MTD_MSIL1C.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",

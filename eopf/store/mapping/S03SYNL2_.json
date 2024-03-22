@@ -12,8 +12,8 @@
         {
             "target_path": "coords:rows",
             "source_path": "geolocation.nc:rows",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "rows"
                 ],
@@ -27,8 +27,8 @@
         {
             "target_path": "coords:columns",
             "source_path": "geolocation.nc:columns",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "columns"
                 ],
@@ -42,8 +42,8 @@
         {
             "target_path": "coords:olci_tp",
             "source_path": "tiepoints_olci.nc:olc_number_tp",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "olci_tp"
                 ],
@@ -57,8 +57,8 @@
         {
             "target_path": "coords:slstr_n_tp",
             "source_path": "tiepoints_slstr_n.nc:sln_number_tp",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "slstr_n_tp"
                 ],
@@ -72,8 +72,8 @@
         {
             "target_path": "coords:slstr_o_tp",
             "source_path": "tiepoints_slstr_o.nc:slo_number_tp",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "slstr_o_tp"
                 ],
@@ -87,8 +87,8 @@
         {
             "target_path": "coords:lat",
             "source_path": "geolocation.nc:lat",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -110,8 +110,8 @@
         {
             "target_path": "coords:lon",
             "source_path": "geolocation.nc:lon",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -133,8 +133,8 @@
         {
             "target_path": "coords:altitude",
             "source_path": "geolocation.nc:altitude",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -155,8 +155,8 @@
         {
             "target_path": "coords:olci_tp_latitude",
             "source_path": "tiepoints_olci.nc:OLC_TP_lat",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "latitude (WGS-84)",
@@ -174,8 +174,8 @@
         {
             "target_path": "coords:olci_tp_longitude",
             "source_path": "tiepoints_olci.nc:OLC_TP_lon",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "long_name": "longitude (WGS-84)",
@@ -193,8 +193,8 @@
         {
             "target_path": "coords:slstr_n_tp_latitude",
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lat",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_n_tp",
@@ -210,8 +210,8 @@
         {
             "target_path": "coords:slstr_n_tp_longitude",
             "source_path": "tiepoints_slstr_n.nc:SLN_TP_lon",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_n_tp",
@@ -227,8 +227,8 @@
         {
             "target_path": "coords:slstr_o_tp_latitude",
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lat",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_o_tp",
@@ -244,8 +244,8 @@
         {
             "target_path": "coords:slstr_o_tp_longitude",
             "source_path": "tiepoints_slstr_o.nc:SLO_TP_lon",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_o_tp",
@@ -261,8 +261,8 @@
         {
             "target_path": "coords:time",
             "source_path": "time.nc:Time",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -1,
                     "dimensions": "rows",
@@ -279,8 +279,8 @@
             "short_name": "sdr_oa01",
             "target_path": "/measurements/olci/sdr_oa01",
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -302,8 +302,8 @@
             "short_name": "sdr_oa02",
             "target_path": "/measurements/olci/sdr_oa02",
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -325,8 +325,8 @@
             "short_name": "sdr_oa03",
             "target_path": "/measurements/olci/sdr_oa03",
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -348,8 +348,8 @@
             "short_name": "sdr_oa04",
             "target_path": "/measurements/olci/sdr_oa04",
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -371,8 +371,8 @@
             "short_name": "sdr_oa05",
             "target_path": "/measurements/olci/sdr_oa05",
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -394,8 +394,8 @@
             "short_name": "sdr_oa06",
             "target_path": "/measurements/olci/sdr_oa06",
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -417,8 +417,8 @@
             "short_name": "sdr_oa07",
             "target_path": "/measurements/olci/sdr_oa07",
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -440,8 +440,8 @@
             "short_name": "sdr_oa08",
             "target_path": "/measurements/olci/sdr_oa08",
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -463,8 +463,8 @@
             "short_name": "sdr_oa09",
             "target_path": "/measurements/olci/sdr_oa09",
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -486,8 +486,8 @@
             "short_name": "sdr_oa10",
             "target_path": "/measurements/olci/sdr_oa10",
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -509,8 +509,8 @@
             "short_name": "sdr_oa11",
             "target_path": "/measurements/olci/sdr_oa11",
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -532,8 +532,8 @@
             "short_name": "sdr_oa12",
             "target_path": "/measurements/olci/sdr_oa12",
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -555,8 +555,8 @@
             "short_name": "sdr_oa16",
             "target_path": "/measurements/olci/sdr_oa16",
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -578,8 +578,8 @@
             "short_name": "sdr_oa17",
             "target_path": "/measurements/olci/sdr_oa17",
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -601,8 +601,8 @@
             "short_name": "sdr_oa18",
             "target_path": "/measurements/olci/sdr_oa18",
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -624,8 +624,8 @@
             "short_name": "sdr_oa21",
             "target_path": "/measurements/olci/sdr_oa21",
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -647,8 +647,8 @@
             "short_name": "sdr_s1n",
             "target_path": "/measurements/slstr_n/sdr_s1n",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -670,8 +670,8 @@
             "short_name": "sdr_s2n",
             "target_path": "/measurements/slstr_n/sdr_s2n",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -693,8 +693,8 @@
             "short_name": "sdr_s3n",
             "target_path": "/measurements/slstr_n/sdr_s3n",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -716,8 +716,8 @@
             "short_name": "sdr_s5n",
             "target_path": "/measurements/slstr_n/sdr_s5n",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -739,8 +739,8 @@
             "short_name": "sdr_s6n",
             "target_path": "/measurements/slstr_n/sdr_s6n",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -762,8 +762,8 @@
             "short_name": "sdr_s1o",
             "target_path": "/measurements/slstr_o/sdr_s1o",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -785,8 +785,8 @@
             "short_name": "sdr_s2o",
             "target_path": "/measurements/slstr_o/sdr_s2o",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -808,8 +808,8 @@
             "short_name": "sdr_s3o",
             "target_path": "/measurements/slstr_o/sdr_s3o",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -831,8 +831,8 @@
             "short_name": "sdr_s5o",
             "target_path": "/measurements/slstr_o/sdr_s5o",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -854,8 +854,8 @@
             "short_name": "sdr_s6o",
             "target_path": "/measurements/slstr_o/sdr_s6o",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "rows",
                     "columns"
@@ -877,8 +877,8 @@
             "short_name": "amin",
             "target_path": "/measurements/meteo/amin",
             "source_path": "Syn_AMIN.nc:AMIN",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 0,
                     "coordinates": "latitude longitude",
@@ -895,8 +895,8 @@
             "short_name": "aae550",
             "target_path": "/measurements/meteo/aae550",
             "source_path": "Syn_Angstrom_exp550.nc:A550",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 0,
                     "coordinates": "latitude longitude",
@@ -915,8 +915,8 @@
             "short_name": "aot550",
             "target_path": "/measurements/meteo/aot550",
             "source_path": "Syn_AOT550.nc:T550",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 33333,
                     "coordinates": "latitude longitude",
@@ -934,8 +934,8 @@
             "short_name": "cloud_flags",
             "target_path": "/quality/flags/cloud_flags",
             "source_path": "flags.nc:CLOUD_flags",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "dimensions": "rows columns",
@@ -956,8 +956,8 @@
             "short_name": "olci_flags",
             "target_path": "/quality/flags/olci_flags",
             "source_path": "flags.nc:OLC_flags",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "dimensions": "rows columns",
@@ -984,8 +984,8 @@
             "short_name": "slstr_n_flags",
             "target_path": "/quality/flags/slstr_n_flags",
             "source_path": "flags.nc:SLN_flags",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "dimensions": "rows columns",
@@ -1022,8 +1022,8 @@
             "short_name": "slstr_o_flags",
             "target_path": "/quality/flags/slstr_o_flags",
             "source_path": "flags.nc:SLO_flags",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "dimensions": "rows columns",
@@ -1060,8 +1060,8 @@
             "short_name": "syn_flags",
             "target_path": "/quality/flags/syn_flags",
             "source_path": "flags.nc:SYN_flags",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "coordinates": "latitude longitude",
                     "dimensions": "rows columns",
@@ -1094,8 +1094,8 @@
             "short_name": "sdr_oa01_err",
             "target_path": "/quality/uncertainties/sdr_oa01_err",
             "source_path": "Syn_Oa01_reflectance.nc:SDR_Oa01_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1113,8 +1113,8 @@
             "short_name": "sdr_oa02_err",
             "target_path": "/quality/uncertainties/sdr_oa02_err",
             "source_path": "Syn_Oa02_reflectance.nc:SDR_Oa02_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1132,8 +1132,8 @@
             "short_name": "sdr_oa03_err",
             "target_path": "/quality/uncertainties/sdr_oa03_err",
             "source_path": "Syn_Oa03_reflectance.nc:SDR_Oa03_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1151,8 +1151,8 @@
             "short_name": "sdr_oa04_err",
             "target_path": "/quality/uncertainties/sdr_oa04_err",
             "source_path": "Syn_Oa04_reflectance.nc:SDR_Oa04_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1170,8 +1170,8 @@
             "short_name": "sdr_oa05_err",
             "target_path": "/quality/uncertainties/sdr_oa05_err",
             "source_path": "Syn_Oa05_reflectance.nc:SDR_Oa05_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1189,8 +1189,8 @@
             "short_name": "sdr_oa06_err",
             "target_path": "/quality/uncertainties/sdr_oa06_err",
             "source_path": "Syn_Oa06_reflectance.nc:SDR_Oa06_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1208,8 +1208,8 @@
             "short_name": "sdr_oa07_err",
             "target_path": "/quality/uncertainties/sdr_oa07_err",
             "source_path": "Syn_Oa07_reflectance.nc:SDR_Oa07_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1227,8 +1227,8 @@
             "short_name": "sdr_oa08_err",
             "target_path": "/quality/uncertainties/sdr_oa08_err",
             "source_path": "Syn_Oa08_reflectance.nc:SDR_Oa08_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1246,8 +1246,8 @@
             "short_name": "sdr_oa09_err",
             "target_path": "/quality/uncertainties/sdr_oa09_err",
             "source_path": "Syn_Oa09_reflectance.nc:SDR_Oa09_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1265,8 +1265,8 @@
             "short_name": "sdr_oa10_err",
             "target_path": "/quality/uncertainties/sdr_oa10_err",
             "source_path": "Syn_Oa10_reflectance.nc:SDR_Oa10_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1284,8 +1284,8 @@
             "short_name": "sdr_oa11_err",
             "target_path": "/quality/uncertainties/sdr_oa11_err",
             "source_path": "Syn_Oa11_reflectance.nc:SDR_Oa11_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1303,8 +1303,8 @@
             "short_name": "sdr_oa12_err",
             "target_path": "/quality/uncertainties/sdr_oa12_err",
             "source_path": "Syn_Oa12_reflectance.nc:SDR_Oa12_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1322,8 +1322,8 @@
             "short_name": "sdr_oa16_err",
             "target_path": "/quality/uncertainties/sdr_oa16_err",
             "source_path": "Syn_Oa16_reflectance.nc:SDR_Oa16_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1341,8 +1341,8 @@
             "short_name": "sdr_oa17_err",
             "target_path": "/quality/uncertainties/sdr_oa17_err",
             "source_path": "Syn_Oa17_reflectance.nc:SDR_Oa17_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "long_name": "surface directional reflectance error estimate associated with OLCI channel 17 (865.0 nm)",
@@ -1360,8 +1360,8 @@
             "short_name": "sdr_oa18_err",
             "target_path": "/quality/uncertainties/sdr_oa18_err",
             "source_path": "Syn_Oa18_reflectance.nc:SDR_Oa18_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1379,8 +1379,8 @@
             "short_name": "sdr_oa21_err",
             "target_path": "/quality/uncertainties/sdr_oa21_err",
             "source_path": "Syn_Oa21_reflectance.nc:SDR_Oa21_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1398,8 +1398,8 @@
             "short_name": "sdr_s1n_err",
             "target_path": "/quality/uncertainties/sdr_s1n_err",
             "source_path": "Syn_S1N_reflectance.nc:SDR_S1N_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1417,8 +1417,8 @@
             "short_name": "sdr_s1o_err",
             "target_path": "/quality/uncertainties/sdr_s1o_err",
             "source_path": "Syn_S1O_reflectance.nc:SDR_S1O_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1436,8 +1436,8 @@
             "short_name": "sdr_s2n_err",
             "target_path": "/quality/uncertainties/sdr_s2n_err",
             "source_path": "Syn_S2N_reflectance.nc:SDR_S2N_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1455,8 +1455,8 @@
             "short_name": "sdr_s2o_err",
             "target_path": "/quality/uncertainties/sdr_s2o_err",
             "source_path": "Syn_S2O_reflectance.nc:SDR_S2O_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1474,8 +1474,8 @@
             "short_name": "sdr_s3n_err",
             "target_path": "/quality/uncertainties/sdr_s3n_err",
             "source_path": "Syn_S3N_reflectance.nc:SDR_S3N_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1493,8 +1493,8 @@
             "short_name": "sdr_s3o_err",
             "target_path": "/quality/uncertainties/sdr_s3o_err",
             "source_path": "Syn_S3O_reflectance.nc:SDR_S3O_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1512,8 +1512,8 @@
             "short_name": "sdr_s5n_err",
             "target_path": "/quality/uncertainties/sdr_s5n_err",
             "source_path": "Syn_S5N_reflectance.nc:SDR_S5N_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1531,8 +1531,8 @@
             "short_name": "sdr_s5o_err",
             "target_path": "/quality/uncertainties/sdr_s5o_err",
             "source_path": "Syn_S5O_reflectance.nc:SDR_S5O_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1550,8 +1550,8 @@
             "short_name": "sdr_s6n_err",
             "target_path": "/quality/uncertainties/sdr_s6n_err",
             "source_path": "Syn_S6N_reflectance.nc:SDR_S6N_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1569,8 +1569,8 @@
             "short_name": "sdr_s6o_err",
             "target_path": "/quality/uncertainties/sdr_s6o_err",
             "source_path": "Syn_S6O_reflectance.nc:SDR_S6O_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 10001,
                     "coordinates": "latitude longitude",
@@ -1588,8 +1588,8 @@
             "short_name": "aot550_err",
             "target_path": "/quality/uncertainties/aot550_err",
             "source_path": "Syn_AOT550.nc:T550_err",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": 33333,
                     "coordinates": "latitude longitude",
@@ -1607,8 +1607,8 @@
             "short_name": "saa",
             "target_path": "/conditions/geometry/saa",
             "source_path": "tiepoints_olci.nc:SAA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
@@ -1628,8 +1628,8 @@
             "short_name": "sza",
             "target_path": "/conditions/geometry/sza",
             "source_path": "tiepoints_olci.nc:SZA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
@@ -1649,8 +1649,8 @@
             "short_name": "olci_vaa",
             "target_path": "/conditions/geometry/olci_vaa",
             "source_path": "tiepoints_olci.nc:OLC_VAA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
@@ -1670,8 +1670,8 @@
             "short_name": "olci_vza",
             "target_path": "/conditions/geometry/olci_vza",
             "source_path": "tiepoints_olci.nc:OLC_VZA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
@@ -1691,8 +1691,8 @@
             "short_name": "slstr_n_vaa",
             "target_path": "/conditions/geometry/slstr_n_vaa",
             "source_path": "tiepoints_slstr_n.nc:SLN_VAA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_n_tp",
@@ -1711,8 +1711,8 @@
             "short_name": "slstr_n_vza",
             "target_path": "/conditions/geometry/slstr_n_vza",
             "source_path": "tiepoints_slstr_n.nc:SLN_VZA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_n_tp",
@@ -1731,8 +1731,8 @@
             "short_name": "slstr_o_vaa",
             "target_path": "/conditions/geometry/slstr_o_vaa",
             "source_path": "tiepoints_slstr_o.nc:SLO_VAA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_o_tp",
@@ -1751,8 +1751,8 @@
             "short_name": "slstr_o_vza",
             "target_path": "/conditions/geometry/slstr_o_vza",
             "source_path": "tiepoints_slstr_o.nc:SLO_VZA",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": "999",
                     "dimensions": "slstr_o_tp",
@@ -1771,8 +1771,8 @@
             "short_name": "air_pressure",
             "target_path": "/conditions/meteo/air_pressure",
             "source_path": "tiepoints_meteo.nc:air_pressure",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
@@ -1791,8 +1791,8 @@
             "short_name": "ozone",
             "target_path": "/conditions/meteo/ozone",
             "source_path": "tiepoints_meteo.nc:ozone",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
@@ -1809,8 +1809,8 @@
             "short_name": "water_vapour",
             "target_path": "/conditions/meteo/water_vapour",
             "source_path": "tiepoints_meteo.nc:water_vapour",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
@@ -1827,7 +1827,7 @@
             "short_name": "stac_discovery",
             "source_path": "xfdumanifest.xml",
             "target_path": "attrs:/:stac_discovery",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
@@ -1838,7 +1838,7 @@
             "short_name": "other_metadata",
             "source_path": "xfdumanifest.xml",
             "target_path": "attrs:/:other_metadata",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",

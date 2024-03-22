@@ -7,8 +7,8 @@
         {
             "target_path": "coords:num_20hz_meas_01_c",
             "source_path": "enhanced_measurement.nc:num_20hz_meas_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "number of 20Hz measurements in 1Hz C band",
@@ -20,8 +20,8 @@
         {
             "target_path": "coords:num_20hz_meas_01_ku",
             "source_path": "enhanced_measurement.nc:num_20hz_meas_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "number of 20Hz measurements in 1Hz Ku band",
@@ -34,8 +34,8 @@
             "short_name": "alt_20_c",
             "target_path": "/conditions/geometry/alt_20_c",
             "source_path": "enhanced_measurement.nc:alt_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "altitude of satellite at 20Hz C band",
@@ -52,8 +52,8 @@
             "short_name": "orb_alt_rate_20_c",
             "target_path": "/conditions/geometry/orb_alt_rate_20_c",
             "source_path": "enhanced_measurement.nc:orb_alt_rate_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "orbital altitude rate at 20Hz C band",
@@ -69,8 +69,8 @@
             "short_name": "alt_20_ku",
             "target_path": "/conditions/geometry/alt_20_ku",
             "source_path": "enhanced_measurement.nc:alt_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "altitude of the satellite at 20Hz Ku band",
@@ -87,8 +87,8 @@
             "short_name": "orb_alt_rate_20_ku",
             "target_path": "/conditions/geometry/orb_alt_rate_20_ku",
             "source_path": "enhanced_measurement.nc:orb_alt_rate_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "orbital altitude rate at 20Hz Ku band",
@@ -103,8 +103,8 @@
         {
             "target_path": "coords:time_01",
             "source_path": "enhanced_measurement.nc:time_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "UTC at 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
@@ -116,8 +116,8 @@
         {
             "target_path": "coords:utc_day_01",
             "source_path": "enhanced_measurement.nc:UTC_day_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "day UTC at 1Hz",
                     "units": "days since 2000-01-01 00:00:00.0"
@@ -127,8 +127,8 @@
         {
             "target_path": "coords:utc_sec_01",
             "source_path": "enhanced_measurement.nc:UTC_sec_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "second in the day UTC at 1Hz",
                     "units": "s"
@@ -138,8 +138,8 @@
         {
             "target_path": "coords:index_1hz_meas_20_c",
             "source_path": "enhanced_measurement.nc:index_1hz_meas_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "index of the 1Hz measurement in 20Hz C band",
@@ -151,8 +151,8 @@
         {
             "target_path": "coords:index_first_20hz_meas_01_c",
             "source_path": "enhanced_measurement.nc:index_first_20hz_meas_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "index of the first 20Hz measurement in 1Hz C band",
@@ -164,8 +164,8 @@
         {
             "target_path": "coords:time_20_c",
             "source_path": "enhanced_measurement.nc:time_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "UTC at 20Hz C band",
                     "units": "seconds since 2000-01-01 00:00:00.0",
@@ -177,8 +177,8 @@
         {
             "target_path": "coords:utc_day_20_c",
             "source_path": "enhanced_measurement.nc:UTC_day_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "day UTC at 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
@@ -188,8 +188,8 @@
         {
             "target_path": "coords:utc_time_1hz_20_c",
             "source_path": "enhanced_measurement.nc:UTC_time_1hz_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "UTC of the 1Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
@@ -200,8 +200,8 @@
         {
             "target_path": "coords:index_1hz_meas_20_ku",
             "source_path": "enhanced_measurement.nc:index_1hz_meas_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "index of the 1Hz measurement in 20Hz Ku band",
@@ -213,8 +213,8 @@
         {
             "target_path": "coords:index_first_20hz_meas_01_ku",
             "source_path": "enhanced_measurement.nc:index_first_20hz_meas_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "index of the first 20Hz measurement in 1Hz Ku band",
@@ -226,8 +226,8 @@
         {
             "target_path": "coords:time_20_ku",
             "source_path": "enhanced_measurement.nc:time_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "UTC for 20Hz Ku band",
                     "units": "seconds since 2000-01-01 00:00:00.0",
@@ -239,8 +239,8 @@
         {
             "target_path": "coords:utc_day_20_ku",
             "source_path": "enhanced_measurement.nc:UTC_day_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "day UTC for 20Hz Ku band",
                     "units": "days since 2000-01-01 00:00:00.0"
@@ -250,8 +250,8 @@
         {
             "target_path": "coords:utc_time_1hz_20_ku",
             "source_path": "enhanced_measurement.nc:UTC_time_1hz_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "UTC of the 1Hz measurement in Ku band",
                     "units": "seconds since 2000-01-01 00:00:00.0",
@@ -262,8 +262,8 @@
         {
             "target_path": "coords:lat_01",
             "source_path": "enhanced_measurement.nc:lat_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "latitude of the 1Hz measurement",
                     "units": "degrees_north",
@@ -278,8 +278,8 @@
         {
             "target_path": "coords:lon_01",
             "source_path": "enhanced_measurement.nc:lon_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "longitude of the 1Hz measurement",
                     "units": "degrees_east",
@@ -294,8 +294,8 @@
         {
             "target_path": "coords:lat_20_c",
             "source_path": "enhanced_measurement.nc:lat_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "latitude of 20Hz measurement in C band",
                     "units": "degrees_north",
@@ -310,8 +310,8 @@
         {
             "target_path": "coords:lon_20_c",
             "source_path": "enhanced_measurement.nc:lon_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "longitude of 20Hz measurement in C band",
                     "units": "degrees_east",
@@ -326,8 +326,8 @@
         {
             "target_path": "coords:lat_20_ku",
             "source_path": "enhanced_measurement.nc:lat_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "latitude of 20Hz measurement in Ku band",
                     "units": "degrees_north",
@@ -342,8 +342,8 @@
         {
             "target_path": "coords:lon_20_ku",
             "source_path": "enhanced_measurement.nc:lon_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "longitude of 20Hz measurement in Ku band",
                     "units": "degrees_east",
@@ -359,8 +359,8 @@
             "short_name": "agc_20_c",
             "target_path": "/measurements/tracker/c/agc_20",
             "source_path": "enhanced_measurement.nc:agc_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected AGC at 20Hz in C band",
@@ -376,8 +376,8 @@
             "short_name": "agc_qual_20_c",
             "target_path": "/measurements/tracker/c/agc_qual_20",
             "source_path": "enhanced_measurement.nc:agc_qual_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for AGC at 20Hz in C band",
@@ -394,8 +394,8 @@
             "short_name": "scale_factor_20_c",
             "target_path": "/measurements/tracker/c/scale_factor_20",
             "source_path": "enhanced_measurement.nc:scale_factor_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "scaling factor for backscatter coefficient evaluation at 20Hz in C band",
@@ -411,8 +411,8 @@
             "short_name": "tracker_range_20_c",
             "target_path": "/measurements/tracker/c/tracker_range_20",
             "source_path": "enhanced_measurement.nc:tracker_range_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected tracker range for 20Hz in C band",
@@ -428,8 +428,8 @@
             "short_name": "agc_20_ku",
             "target_path": "/measurements/tracker/ku/agc_20",
             "source_path": "enhanced_measurement.nc:agc_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected AGC at 20Hz in Ku band",
@@ -445,8 +445,8 @@
             "short_name": "agc_qual_20_ku",
             "target_path": "/measurements/tracker/ku/agc_qual_20",
             "source_path": "enhanced_measurement.nc:agc_qual_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for AGC at 20Hz in Ku band",
@@ -463,8 +463,8 @@
             "short_name": "h0_nav_dem_20_ku",
             "target_path": "/measurements/tracker/ku/h0_nav_dem_20",
             "source_path": "enhanced_measurement.nc:h0_nav_dem_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "altitude command H0 computed with navigation and DEM at 20Hz in Ku band",
@@ -477,8 +477,8 @@
             "short_name": "scale_factor_20_ku",
             "target_path": "/measurements/tracker/ku/scale_factor_20",
             "source_path": "enhanced_measurement.nc:scale_factor_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "scaling factor for backscatter coefficient evaluation at 20Hz in Ku band",
@@ -494,8 +494,8 @@
             "short_name": "tracker_range_20_ku",
             "target_path": "/measurements/tracker/ku/tracker_range_20",
             "source_path": "enhanced_measurement.nc:tracker_range_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected tracker range for 20Hz in Ku band",
@@ -511,8 +511,8 @@
             "short_name": "agc_20_plrm",
             "target_path": "/measurements/tracker/plrm/agc_20",
             "source_path": "enhanced_measurement.nc:agc_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected AGC at 20Hz PLRM Ku band",
@@ -528,8 +528,8 @@
             "short_name": "agc_qual_20_plrm",
             "target_path": "/measurements/tracker/plrm/agc_qual_20",
             "source_path": "enhanced_measurement.nc:agc_qual_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for AGC at 20Hz PLRM Ku band",
@@ -546,8 +546,8 @@
             "short_name": "scale_factor_20_plrm",
             "target_path": "/measurements/tracker/plrm/scale_factor_20",
             "source_path": "enhanced_measurement.nc:scale_factor_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "scaling factor for backscatter coefficient evaluation at 20Hz PLRM Ku band",
@@ -563,8 +563,8 @@
             "short_name": "tracker_range_20_plrm",
             "target_path": "/measurements/tracker/plrm/tracker_range_20",
             "source_path": "enhanced_measurement.nc:tracker_range_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected tracker range for 20Hz PLRM Ku band",
@@ -580,8 +580,8 @@
             "short_name": "amplitude_water_20_c",
             "target_path": "/measurements/retracking/c/amplitude_water_20",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Amplitude from water retracking (FFT power unit) at 20Hz C band",
@@ -597,8 +597,8 @@
             "short_name": "epoch_water_20_c",
             "target_path": "/measurements/retracking/c/epoch_water_20",
             "source_path": "enhanced_measurement.nc:epoch_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Epoch from water retracking at 20Hz C band",
@@ -614,8 +614,8 @@
             "short_name": "mqe_water_20_c",
             "target_path": "/measurements/retracking/c/mqe_water_20",
             "source_path": "enhanced_measurement.nc:mqe_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Mean quadratic error between waveform and model from water retracking at 20Hz C band",
@@ -631,8 +631,8 @@
             "short_name": "number_of_iterations_water_20_c",
             "target_path": "/measurements/retracking/c/number_of_iterations_water_20",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "Number of iterations from water retracking at 20Hz C band",
@@ -645,8 +645,8 @@
             "short_name": "range_water_20_c",
             "target_path": "/measurements/retracking/c/range_water_20",
             "source_path": "enhanced_measurement.nc:range_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected water altimeter range for 20Hz C band",
@@ -663,8 +663,8 @@
             "short_name": "range_water_numval_01_c",
             "target_path": "/measurements/retracking/c/range_water_numval_01",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water altimeter range for 1Hz C band",
@@ -677,8 +677,8 @@
             "short_name": "range_water_qual_20_c",
             "target_path": "/measurements/retracking/c/range_water_qual_20",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water altimeter range at 20Hz C band",
@@ -695,8 +695,8 @@
             "short_name": "range_water_rms_01_c",
             "target_path": "/measurements/retracking/c/range_water_rms_01",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water altimeter range for 1Hz C band",
@@ -712,8 +712,8 @@
             "short_name": "sig0_water_01_c",
             "target_path": "/measurements/retracking/c/sig0_water_01",
             "source_path": "enhanced_measurement.nc:sig0_water_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water backscatter coefficient at 1Hz C band",
@@ -731,8 +731,8 @@
             "short_name": "sig0_water_20_c",
             "target_path": "/measurements/retracking/c/sig0_water_20",
             "source_path": "enhanced_measurement.nc:sig0_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water backscatter coefficient at 20Hz C band",
@@ -750,8 +750,8 @@
             "short_name": "sig0_water_numval_01_c",
             "target_path": "/measurements/retracking/c/sig0_water_numval_01",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water backscatter coefficient for 1Hz C band",
@@ -764,8 +764,8 @@
             "short_name": "sig0_water_qual_01_c",
             "target_path": "/measurements/retracking/c/sig0_water_qual_01",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient for 1Hz C band",
@@ -781,8 +781,8 @@
             "short_name": "sig0_water_qual_20_c",
             "target_path": "/measurements/retracking/c/sig0_water_qual_20",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient for 20Hz C band",
@@ -799,8 +799,8 @@
             "short_name": "sig0_water_rms_01_c",
             "target_path": "/measurements/retracking/c/sig0_water_rms_01",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water backscatter coefficient for 1Hz C band",
@@ -816,8 +816,8 @@
             "short_name": "sigmac_water_20_c",
             "target_path": "/measurements/retracking/c/sigmac_water_20",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Composite Sigma from water retracking at 20Hz C band",
@@ -833,8 +833,8 @@
             "short_name": "swh_water_20_c",
             "target_path": "/measurements/retracking/c/swh_water_20",
             "source_path": "enhanced_measurement.nc:swh_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water significant wave height for 20Hz C band",
@@ -852,8 +852,8 @@
             "short_name": "swh_water_numval_01_c",
             "target_path": "/measurements/retracking/c/swh_water_numval_01",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water significant wave height at 1Hz C band",
@@ -866,8 +866,8 @@
             "short_name": "swh_water_qual_20_c",
             "target_path": "/measurements/retracking/c/swh_water_qual_20",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water significant wave height at 20Hz C band",
@@ -884,8 +884,8 @@
             "short_name": "swh_water_rms_01_c",
             "target_path": "/measurements/retracking/c/swh_water_rms_01",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water significant waveheight at 1Hz C band",
@@ -901,8 +901,8 @@
             "short_name": "thermal_noise_water_20_c",
             "target_path": "/measurements/retracking/c/thermal_noise_water_20",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Thermal noise from water retracking (FFT power unit) at 20Hz C band",
@@ -918,8 +918,8 @@
             "short_name": "interpolated_c_band_range_water_20_ku",
             "target_path": "/measurements/retracking/ku/interpolated_c_band_range_water_20",
             "source_path": "enhanced_measurement.nc:interpolated_c_band_range_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "C-band interpolated corrected water altimeter range at 20Hz Ku band",
@@ -936,8 +936,8 @@
             "short_name": "off_nadir_angle_wf_water_20_ku",
             "target_path": "/measurements/retracking/ku/off_nadir_angle_wf_water_20",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_wf_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "Square of the off-nadir angle computed from waveforms water retracking at 20Hz Ku band",
@@ -953,8 +953,8 @@
             "short_name": "amplitude_water_20_ku",
             "target_path": "/measurements/retracking/ku/amplitude_water_20",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Amplitude from water retracking (FFT power unit) at 20Hz Ku band",
@@ -970,8 +970,8 @@
             "short_name": "epoch_water_20_ku",
             "target_path": "/measurements/retracking/ku/epoch_water_20",
             "source_path": "enhanced_measurement.nc:epoch_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Epoch from water retracking at 20Hz Ku band",
@@ -987,8 +987,8 @@
             "short_name": "mqe_water_20_ku",
             "target_path": "/measurements/retracking/ku/mqe_water_20",
             "source_path": "enhanced_measurement.nc:mqe_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Mean quadratic error between waveform and model from water retracking at 20Hz Ku band",
@@ -1004,8 +1004,8 @@
             "short_name": "number_of_iterations_water_20_ku",
             "target_path": "/measurements/retracking/ku/number_of_iterations_water_20",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "Number of iterations from water retracking at 20Hz Ku band",
@@ -1018,8 +1018,8 @@
             "short_name": "range_water_20_ku",
             "target_path": "/measurements/retracking/ku/range_water_20",
             "source_path": "enhanced_measurement.nc:range_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected water altimeter range at 20Hz Ku band",
@@ -1036,8 +1036,8 @@
             "short_name": "range_water_numval_01_ku",
             "target_path": "/measurements/retracking/ku/range_water_numval_01",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water altimeter range at 1Hz Ku band",
@@ -1050,8 +1050,8 @@
             "short_name": "range_water_qual_20_ku",
             "target_path": "/measurements/retracking/ku/range_water_qual_20",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water altimeter range at 20Hz Ku band",
@@ -1068,8 +1068,8 @@
             "short_name": "range_water_rms_01_ku",
             "target_path": "/measurements/retracking/ku/range_water_rms_01",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water altimeter range at 1Hz Ku band",
@@ -1085,8 +1085,8 @@
             "short_name": "sig0_water_01_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_01",
             "source_path": "enhanced_measurement.nc:sig0_water_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water backscatter coefficient at 1Hz Ku band",
@@ -1104,8 +1104,8 @@
             "short_name": "sig0_water_20_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_20",
             "source_path": "enhanced_measurement.nc:sig0_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected 'water backscatter coefficient at 20Hz Ku band",
@@ -1123,8 +1123,8 @@
             "short_name": "sig0_water_numval_01_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_numval_01",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water backscatter coefficient at 1Hz Ku band",
@@ -1137,8 +1137,8 @@
             "short_name": "sig0_water_qual_01_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_qual_01",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient at 1Hz Ku band",
@@ -1154,8 +1154,8 @@
             "short_name": "sig0_water_qual_20_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_qual_20",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient at 20Hz Ku band",
@@ -1172,8 +1172,8 @@
             "short_name": "sig0_water_rms_01_ku",
             "target_path": "/measurements/retracking/ku/sig0_water_rms_01",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water backscatter coefficient at 1Hz Ku band",
@@ -1189,8 +1189,8 @@
             "short_name": "sigmac_water_20_ku",
             "target_path": "/measurements/retracking/ku/sigmac_water_20",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Composite Sigma from water retracking at 20Hz Ku band",
@@ -1206,8 +1206,8 @@
             "short_name": "swh_water_20_ku",
             "target_path": "/measurements/retracking/ku/swh_water_20",
             "source_path": "enhanced_measurement.nc:swh_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water significant wave height at 20Hz Ku band",
@@ -1225,8 +1225,8 @@
             "short_name": "swh_water_numval_01_ku",
             "target_path": "/measurements/retracking/ku/swh_water_numval_01",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water significant waveheight at 1Hz Ku band",
@@ -1239,8 +1239,8 @@
             "short_name": "swh_water_qual_20_ku",
             "target_path": "/measurements/retracking/ku/swh_water_qual_20",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water significant waveheight at 20 Hz Ku band",
@@ -1257,8 +1257,8 @@
             "short_name": "swh_water_rms_01_ku",
             "target_path": "/measurements/retracking/ku/swh_water_rms_01",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water significant waveheight at 1Hz Ku band",
@@ -1274,8 +1274,8 @@
             "short_name": "thermal_noise_water_20_ku",
             "target_path": "/measurements/retracking/ku/thermal_noise_water_20",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Thermal noise from water retracking (FFT power unit) at 20Hz Ku band",
@@ -1291,8 +1291,8 @@
             "short_name": "off_nadir_angle_wf_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/off_nadir_angle_wf_water_20",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_wf_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "Square of the off-nadir angle computed from waveforms in water retracking at 20Hz PLRM Ku band",
@@ -1308,8 +1308,8 @@
             "short_name": "amplitude_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/amplitude_water_20",
             "source_path": "enhanced_measurement.nc:amplitude_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Amplitude from water retracking (FFT power unit) at 20Hz PLRM Ku band",
@@ -1324,8 +1324,8 @@
             "short_name": "epoch_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/epoch_water_20",
             "source_path": "enhanced_measurement.nc:epoch_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Epoch from water retracking at 20Hz PLRM Ku band",
@@ -1341,8 +1341,8 @@
             "short_name": "mqe_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/mqe_water_20",
             "source_path": "enhanced_measurement.nc:mqe_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Mean quadratic error between waveform and model from water retracking at 20Hz PLRM Ku band",
@@ -1358,8 +1358,8 @@
             "short_name": "number_of_iterations_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/number_of_iterations_water_20",
             "source_path": "enhanced_measurement.nc:number_of_iterations_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "Number of iterations in water retracking at 20Hz PLRM Ku band",
@@ -1372,8 +1372,8 @@
             "short_name": "range_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/range_water_20",
             "source_path": "enhanced_measurement.nc:range_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected water altimeter range at 20Hz PLRM Ku band",
@@ -1390,8 +1390,8 @@
             "short_name": "range_water_numval_01_plrm",
             "target_path": "/measurements/retracking/plrm/range_water_numval_01",
             "source_path": "enhanced_measurement.nc:range_water_numval_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water altimeter range at 1Hz PLRM Ku band",
@@ -1404,8 +1404,8 @@
             "short_name": "range_water_qual_20_plrm",
             "target_path": "/measurements/retracking/plrm/range_water_qual_20",
             "source_path": "enhanced_measurement.nc:range_water_qual_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water altimeter range at 20 Hz PLRM Ku band",
@@ -1422,8 +1422,8 @@
             "short_name": "range_water_rms_01_plrm",
             "target_path": "/measurements/retracking/plrm/range_water_rms_01",
             "source_path": "enhanced_measurement.nc:range_water_rms_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water altimeter range at 1Hz PLRM Ku band",
@@ -1439,8 +1439,8 @@
             "short_name": "sig0_water_01_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_01",
             "source_path": "enhanced_measurement.nc:sig0_water_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water backscatter coefficient at 1Hz PLRM Ku band",
@@ -1458,8 +1458,8 @@
             "short_name": "sig0_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_20",
             "source_path": "enhanced_measurement.nc:sig0_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water backscatter coefficient at 20Hz PLRM Ku band",
@@ -1477,8 +1477,8 @@
             "short_name": "sig0_water_numval_01_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_numval_01",
             "source_path": "enhanced_measurement.nc:sig0_water_numval_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water backscatter coefficient at 1Hz PLRM Ku band",
@@ -1491,8 +1491,8 @@
             "short_name": "sig0_water_qual_01_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_qual_01",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient at 1Hz PLRM Ku band",
@@ -1508,8 +1508,8 @@
             "short_name": "sig0_water_qual_20_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_qual_20",
             "source_path": "enhanced_measurement.nc:sig0_water_qual_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water backscatter coefficient at 20Hz PLRM Ku band",
@@ -1526,8 +1526,8 @@
             "short_name": "sig0_water_rms_01_plrm",
             "target_path": "/measurements/retracking/plrm/sig0_water_rms_01",
             "source_path": "enhanced_measurement.nc:sig0_water_rms_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water backscatter coefficient at 1Hz PLRM Ku band",
@@ -1543,8 +1543,8 @@
             "short_name": "sigmac_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/sigmac_water_20",
             "source_path": "enhanced_measurement.nc:sigmac_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Composite Sigma from water retracking at 20Hz PLRM Ku band",
@@ -1559,8 +1559,8 @@
             "short_name": "swh_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/swh_water_20",
             "source_path": "enhanced_measurement.nc:swh_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected water significant wave height at 20Hz PLRM Ku band",
@@ -1578,8 +1578,8 @@
             "short_name": "swh_water_numval_01_plrm",
             "target_path": "/measurements/retracking/plrm/swh_water_numval_01",
             "source_path": "enhanced_measurement.nc:swh_water_numval_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the water significant wave height at 1Hz PLRM Ku band",
@@ -1592,8 +1592,8 @@
             "short_name": "swh_water_qual_20_plrm",
             "target_path": "/measurements/retracking/plrm/swh_water_qual_20",
             "source_path": "enhanced_measurement.nc:swh_water_qual_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "quality flag for the water significant wave height at 20Hz PLRM Ku band",
@@ -1610,8 +1610,8 @@
             "short_name": "swh_water_rms_01_plrm",
             "target_path": "/measurements/retracking/plrm/swh_water_rms_01",
             "source_path": "enhanced_measurement.nc:swh_water_rms_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the water significant wave height at 1Hz PLRM Ku band",
@@ -1627,8 +1627,8 @@
             "short_name": "thermal_noise_water_20_plrm",
             "target_path": "/measurements/retracking/plrm/thermal_noise_water_20",
             "source_path": "enhanced_measurement.nc:thermal_noise_water_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "Thermal noise from water retracking (FFT power unit) at 20Hz PLRM Ku band",
@@ -1644,8 +1644,8 @@
             "short_name": "elevation_ocog_20_ku",
             "target_path": "/measurements/retracking/ku/elevation_ocog_20",
             "source_path": "enhanced_measurement.nc:elevation_ocog_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected altimeter elevation from OCOG (ice-1) retracker at 20Hz Ku band",
@@ -1661,8 +1661,8 @@
             "short_name": "range_ocog_20_c",
             "target_path": "/measurements/retracking/c/range_ocog_20",
             "source_path": "enhanced_measurement.nc:range_ocog_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected OCOG altimeter range at 20Hz C band",
@@ -1678,8 +1678,8 @@
             "short_name": "range_ocog_20_ku",
             "target_path": "/measurements/retracking/ku/range_ocog_20",
             "source_path": "enhanced_measurement.nc:range_ocog_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected OCOG altimeter range at 20Hz Ku band",
@@ -1695,8 +1695,8 @@
             "short_name": "range_sea_ice_20_ku",
             "target_path": "/measurements/retracking/ku/range_sea_ice_20",
             "source_path": "enhanced_measurement.nc:range_sea_ice_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "corrected sea-ice altimeter range at 20Hz Ku band",
@@ -1712,8 +1712,8 @@
             "short_name": "sig0_sea_ice_sheet_20_ku",
             "target_path": "/measurements/retracking/ku/sig0_sea_ice_sheet_20",
             "source_path": "enhanced_measurement.nc:sig0_sea_ice_sheet_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected sea-ice backscatter coefficient at 20Hz Ku band",
@@ -1730,8 +1730,8 @@
             "short_name": "surf_type_class_20_ku",
             "target_path": "/measurements/retracking/ku/surf_type_class_20",
             "source_path": "enhanced_measurement.nc:surf_type_class_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "altimeter-derived ocean surface type classification at 20Hz Ku band",
@@ -1749,8 +1749,8 @@
             "short_name": "inv_bar_cor_01",
             "target_path": "/measurements/geocorrections/inv_bar_cor_01",
             "source_path": "enhanced_measurement.nc:inv_bar_cor_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "Inverted barometer height correction at 1Hz",
@@ -1769,8 +1769,8 @@
             "short_name": "mod_dry_tropo_cor_meas_altitude_01",
             "target_path": "/measurements/geocorrections/mod_dry_tropo_cor_meas_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_dry_tropo_cor_meas_altitude_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "model dry tropospheric correction at measurement altitude at 1Hz",
@@ -1789,8 +1789,8 @@
             "short_name": "mod_dry_tropo_cor_zero_altitude_01",
             "target_path": "/measurements/geocorrections/mod_dry_tropo_cor_zero_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_dry_tropo_cor_zero_altitude_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "model dry tropospheric correction at zero altitude at 1Hz",
@@ -1809,8 +1809,8 @@
             "short_name": "mod_wet_tropo_cor_meas_altitude_01",
             "target_path": "/measurements/geocorrections/mod_wet_tropo_cor_meas_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_wet_tropo_cor_meas_altitude_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "model wet tropospheric correction at measurement altitude at 1Hz",
@@ -1829,8 +1829,8 @@
             "short_name": "mod_wet_tropo_cor_zero_altitude_01",
             "target_path": "/measurements/geocorrections/mod_wet_tropo_cor_zero_altitude_01",
             "source_path": "enhanced_measurement.nc:mod_wet_tropo_cor_zero_altitude_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "model wet tropospheric correction at zero altitude at 1Hz",
@@ -1849,8 +1849,8 @@
             "short_name": "atm_cor_sig0_01_c",
             "target_path": "/measurements/geocorrections/c/atm_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz C band",
@@ -1865,8 +1865,8 @@
             "short_name": "sea_state_bias_01_c",
             "target_path": "/measurements/geocorrections/c/sea_state_bias_01",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "sea state bias correction at 1Hz C band",
@@ -1885,8 +1885,8 @@
             "short_name": "atm_cor_sig0_01_ku",
             "target_path": "/measurements/geocorrections/ku/atm_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz Ku band",
@@ -1901,8 +1901,8 @@
             "short_name": "comp_wet_tropo_cor_01_ku",
             "target_path": "/measurements/geocorrections/ku/comp_wet_tropo_cor_01",
             "source_path": "enhanced_measurement.nc:comp_wet_tropo_cor_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "composite wet tropospheric correction at 1Hz Ku band",
@@ -1919,8 +1919,8 @@
             "short_name": "iono_cor_alt_20_ku",
             "target_path": "/measurements/geocorrections/ku/iono_cor_alt_20",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter ionospheric correction at 20Hz Ku band",
@@ -1939,8 +1939,8 @@
             "short_name": "iono_cor_alt_filtered_01_ku",
             "target_path": "/measurements/geocorrections/ku/iono_cor_alt_filtered_01",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_filtered_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter ionospheric range filtered at 1Hz Ku Band",
@@ -1959,8 +1959,8 @@
             "short_name": "iono_cor_gim_01_ku",
             "target_path": "/measurements/geocorrections/ku/iono_cor_gim_01",
             "source_path": "enhanced_measurement.nc:iono_cor_gim_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "GIM ionospheric correction at 1Hz",
@@ -1978,8 +1978,8 @@
             "short_name": "rad_wet_tropo_cor_01_ku",
             "target_path": "/measurements/geocorrections/ku/rad_wet_tropo_cor_01",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer wet tropospheric correction at 1Hz Ku band",
@@ -1998,8 +1998,8 @@
             "short_name": "rad_wet_tropo_cor_sst_gam_01_ku",
             "target_path": "/measurements/geocorrections/ku/rad_wet_tropo_cor_sst_gam_01",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_sst_gam_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer and sst wet tropospheric correction at 1Hz Ku band",
@@ -2016,8 +2016,8 @@
             "short_name": "sea_state_bias_01_ku",
             "target_path": "/measurements/geocorrections/ku/sea_state_bias_01",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "sea state bias correction at 1Hz Ku band",
@@ -2036,8 +2036,8 @@
             "short_name": "atm_cor_sig0_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/atm_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:atm_cor_sig0_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "atmospheric attenuation correction on the backscatter coefficient at 1Hz PLRM Ku band",
@@ -2052,8 +2052,8 @@
             "short_name": "comp_wet_tropo_cor_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/comp_wet_tropo_cor_01",
             "source_path": "enhanced_measurement.nc:comp_wet_tropo_cor_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "composite wet tropospheric correction at 1Hz PLRM Ku band",
@@ -2070,8 +2070,8 @@
             "short_name": "iono_cor_alt_20_plrm",
             "target_path": "/measurements/geocorrections/plrm/iono_cor_alt_20",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter ionospheric correction at 20Hz PLRM Ku band",
@@ -2090,8 +2090,8 @@
             "short_name": "iono_cor_alt_filtered_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/iono_cor_alt_filtered_01",
             "source_path": "enhanced_measurement.nc:iono_cor_alt_filtered_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter ionospheric range filtered at 1Hz PLRM Ku Band",
@@ -2110,8 +2110,8 @@
             "short_name": "rad_wet_tropo_cor_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/rad_wet_tropo_cor_01",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer wet tropospheric correction at 1Hz PLRM Ku band",
@@ -2130,8 +2130,8 @@
             "short_name": "rad_wet_tropo_cor_sst_gam_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/rad_wet_tropo_cor_sst_gam_01",
             "source_path": "enhanced_measurement.nc:rad_wet_tropo_cor_sst_gam_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer and sst wet tropospheric correction at 1Hz PLRM Ku band",
@@ -2148,8 +2148,8 @@
             "short_name": "sea_state_bias_01_plrm",
             "target_path": "/measurements/geocorrections/plrm/sea_state_bias_01",
             "source_path": "enhanced_measurement.nc:sea_state_bias_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "sea state bias correction at 1Hz PLRM Ku band",
@@ -2168,8 +2168,8 @@
             "short_name": "echo_sample_ind",
             "target_path": "/conditions/altimeter/echo_sample_ind",
             "source_path": "enhanced_measurement.nc:echo_sample_ind",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "number of samples in the waveforms",
                     "units": "count",
@@ -2181,8 +2181,8 @@
             "short_name": "max_multi_stack_ind",
             "target_path": "/measurements/doppler/max_multi_stack_ind",
             "source_path": "enhanced_measurement.nc:max_multi_stack_ind",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "maximum number of multilook beams per stack",
                     "units": "count",
@@ -2194,8 +2194,8 @@
             "short_name": "beam_ang_stack_20_ku",
             "target_path": "/measurements/doppler/beam_ang_stack_20_ku",
             "source_path": "enhanced_measurement.nc:beam_ang_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "look angles in stack at 20Hz Ku band",
                     "comment": "These are looking angles and not beam angles. The useful values of the table are the first n_useful values where n_useful is the number of waveforms summed in stack (nb_stack_20_ku)"
@@ -2206,8 +2206,8 @@
             "short_name": "beam_form_20_ku",
             "target_path": "/measurements/doppler/beam_form_20_ku",
             "source_path": "enhanced_measurement.nc:beam_form_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 65535,
                     "long_name": "flag on beam formation quality in stack at 20Hz Ku band",
@@ -2223,8 +2223,8 @@
             "short_name": "kurt_stack_20_ku",
             "target_path": "/measurements/doppler/kurt_stack_20_ku",
             "source_path": "enhanced_measurement.nc:kurt_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "kurtosis of stack at 20Hz Ku band",
@@ -2240,8 +2240,8 @@
             "short_name": "max_loc_stack_20_ku",
             "target_path": "/measurements/doppler/max_loc_stack_20_ku",
             "source_path": "enhanced_measurement.nc:max_loc_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "location of the maximum power of stack at 20Hz Ku band",
@@ -2257,8 +2257,8 @@
             "short_name": "max_stack_20_ku",
             "target_path": "/measurements/doppler/max_stack_20_ku",
             "source_path": "enhanced_measurement.nc:max_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "maximum power of stack at 20Hz Ku band",
@@ -2271,8 +2271,8 @@
             "short_name": "rip_20_ku",
             "target_path": "/measurements/doppler/rip_20_ku",
             "source_path": "enhanced_measurement.nc:rip_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "range integrated power of stack at 20Hz Ku band",
@@ -2286,8 +2286,8 @@
             "short_name": "skew_stack_20_ku",
             "target_path": "/measurements/doppler/skew_stack_20_ku",
             "source_path": "enhanced_measurement.nc:skew_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "skewness of stack at 20Hz Ku band",
@@ -2303,8 +2303,8 @@
             "short_name": "stdev_stack_20_ku",
             "target_path": "/measurements/doppler/stdev_stack_20_ku",
             "source_path": "enhanced_measurement.nc:stdev_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "standard deviation of stack at 20Hz Ku band",
@@ -2320,8 +2320,8 @@
             "short_name": "wf_sample_ind",
             "target_path": "/conditions/altimeter/wf_sample_ind",
             "source_path": "enhanced_measurement.nc:wf_sample_ind",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "number of samples in I2+Q2 waveforms",
                     "units": "count",
@@ -2333,8 +2333,8 @@
             "short_name": "waveform_20_c",
             "target_path": "/measurements/waveforms/c/waveform_20",
             "source_path": "enhanced_measurement.nc:waveform_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "waveform samples (I2+Q2) at 20Hz C band",
@@ -2350,8 +2350,8 @@
             "short_name": "waveform_20_ku",
             "target_path": "/measurements/waveforms/ku/waveform_20",
             "source_path": "enhanced_measurement.nc:waveform_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "waveform samples (I2+Q2) at 20Hz Ku band",
@@ -2367,8 +2367,8 @@
             "short_name": "waveform_20_plrm",
             "target_path": "/measurements/waveforms/plrm/waveform_20",
             "source_path": "enhanced_measurement.nc:waveform_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "waveform samples (I2+Q2) at 20Hz PLRM Ku band",
@@ -2384,8 +2384,8 @@
             "short_name": "acq_stat_20_c",
             "target_path": "/quality/l1b/c/acq_stat_20",
             "source_path": "enhanced_measurement.nc:acq_stat_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration acquisition status at 20Hz C band",
@@ -2402,8 +2402,8 @@
             "short_name": "cl_gain_20_c",
             "target_path": "/quality/l1b/c/cl_gain_20",
             "source_path": "enhanced_measurement.nc:cl_gain_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration closed loop gain at 20Hz C band",
@@ -2420,8 +2420,8 @@
             "short_name": "dem_eeprom_20_c",
             "target_path": "/quality/l1b/c/dem_eeprom_20",
             "source_path": "enhanced_measurement.nc:dem_eeprom_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration DEM EEPROM read access at 20Hz C band",
@@ -2438,8 +2438,8 @@
             "short_name": "flag_man_plane_20_c",
             "target_path": "/quality/l1b/c/flag_man_plane_20",
             "source_path": "enhanced_measurement.nc:flag_man_plane_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre plane flag at 20Hz C band ",
@@ -2456,8 +2456,8 @@
             "short_name": "flag_man_pres_20_c",
             "target_path": "/quality/l1b/c/flag_man_pres_20",
             "source_path": "enhanced_measurement.nc:flag_man_pres_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre presence flag at 20Hz C band ",
@@ -2474,8 +2474,8 @@
             "short_name": "flag_man_thrust_20_c",
             "target_path": "/quality/l1b/c/flag_man_thrust_20",
             "source_path": "enhanced_measurement.nc:flag_man_thrust_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre thrust flag at 20Hz C band ",
@@ -2492,8 +2492,8 @@
             "short_name": "isp_time_status_20_c",
             "target_path": "/quality/l1b/c/isp_time_status_20",
             "source_path": "enhanced_measurement.nc:isp_time_status_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "ISP time status at 20Hz C band",
@@ -2510,8 +2510,8 @@
             "short_name": "loss_track_20_c",
             "target_path": "/quality/l1b/c/loss_track_20",
             "source_path": "enhanced_measurement.nc:loss_track_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "loss of track criterion at 20Hz C band",
@@ -2528,8 +2528,8 @@
             "short_name": "nav_bul_coarse_time_20_c",
             "target_path": "/quality/l1b/c/nav_bul_coarse_time_20",
             "source_path": "enhanced_measurement.nc:nav_bul_coarse_time_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "navigation bulletin coarse time at 20Hz C band",
@@ -2542,8 +2542,8 @@
             "short_name": "nav_bul_fine_time_20_c",
             "target_path": "/quality/l1b/c/nav_bul_fine_time_20",
             "source_path": "enhanced_measurement.nc:nav_bul_fine_time_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "navigation bulletin fine time at 20Hz C band",
@@ -2556,8 +2556,8 @@
             "short_name": "nav_bul_source_20_c",
             "target_path": "/quality/l1b/c/nav_bul_source_20",
             "source_path": "enhanced_measurement.nc:nav_bul_source_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "navigation bulletin source identifier at 20Hz C band",
@@ -2574,8 +2574,8 @@
             "short_name": "nav_bul_status_20_c",
             "target_path": "/quality/l1b/c/nav_bul_status_20",
             "source_path": "enhanced_measurement.nc:nav_bul_status_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "navigation bulletin status at 20Hz C band",
@@ -2592,8 +2592,8 @@
             "short_name": "oper_instr_20_c",
             "target_path": "/quality/l1b/c/oper_instr_20",
             "source_path": "enhanced_measurement.nc:oper_instr_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "operating instrument at 20Hz C band",
@@ -2610,8 +2610,8 @@
             "short_name": "seq_count_20_c",
             "target_path": "/quality/l1b/c/seq_count_20",
             "source_path": "enhanced_measurement.nc:seq_count_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 65535,
                     "long_name": "sequence count at 20Hz C band",
@@ -2624,8 +2624,8 @@
             "short_name": "weighting_20_c",
             "target_path": "/quality/l1b/c/weighting_20",
             "source_path": "enhanced_measurement.nc:weighting_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "altimeter configuration weighting function at 20Hz C band",
@@ -2642,8 +2642,8 @@
             "short_name": "nb_stack_20_ku",
             "target_path": "/quality/l1b/ku/nb_stack_20",
             "source_path": "enhanced_measurement.nc:nb_stack_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 65535,
                     "long_name": "number of waveforms summed in stack in SAR processing at 20Hz Ku band",
@@ -2656,8 +2656,8 @@
             "short_name": "acq_stat_20_ku",
             "target_path": "/quality/l1b/ku/acq_stat_20",
             "source_path": "enhanced_measurement.nc:acq_stat_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration acquisition status at 20Hz Ku band",
@@ -2674,8 +2674,8 @@
             "short_name": "cl_gain_20_ku",
             "target_path": "/quality/l1b/ku/cl_gain_20",
             "source_path": "enhanced_measurement.nc:cl_gain_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration closed loop gain at 20Hz Ku band",
@@ -2692,8 +2692,8 @@
             "short_name": "dem_eeprom_20_ku",
             "target_path": "/quality/l1b/ku/dem_eeprom_20",
             "source_path": "enhanced_measurement.nc:dem_eeprom_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "tracking configuration DEM EEPROM read access at 20Hz Ku band",
@@ -2710,8 +2710,8 @@
             "short_name": "flag_man_plane_20_ku",
             "target_path": "/quality/l1b/ku/flag_man_plane_20",
             "source_path": "enhanced_measurement.nc:flag_man_plane_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre plane flag at 20Hz Ku band ",
@@ -2728,8 +2728,8 @@
             "short_name": "flag_man_pres_20_ku",
             "target_path": "/quality/l1b/ku/flag_man_pres_20",
             "source_path": "enhanced_measurement.nc:flag_man_pres_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre presence flag at 20Hz Ku band ",
@@ -2746,8 +2746,8 @@
             "short_name": "flag_man_thrust_20_ku",
             "target_path": "/quality/l1b/ku/flag_man_thrust_20",
             "source_path": "enhanced_measurement.nc:flag_man_thrust_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "manoeuvre thrust flag at 20Hz Ku band ",
@@ -2764,8 +2764,8 @@
             "short_name": "isp_time_status_20_ku",
             "target_path": "/quality/l1b/ku/isp_time_status_20",
             "source_path": "enhanced_measurement.nc:isp_time_status_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "ISP time status at 20Hz Ku band",
@@ -2782,8 +2782,8 @@
             "short_name": "loss_track_20_ku",
             "target_path": "/quality/l1b/ku/loss_track_20",
             "source_path": "enhanced_measurement.nc:loss_track_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "loss of track criterion at 20Hz Ku band",
@@ -2800,8 +2800,8 @@
             "short_name": "nav_bul_coarse_time_20_ku",
             "target_path": "/quality/l1b/ku/nav_bul_coarse_time_20",
             "source_path": "enhanced_measurement.nc:nav_bul_coarse_time_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "navigation bulletin coarse time at 20Hz Ku band",
@@ -2814,8 +2814,8 @@
             "short_name": "nav_bul_fine_time_20_ku",
             "target_path": "/quality/l1b/ku/nav_bul_fine_time_20",
             "source_path": "enhanced_measurement.nc:nav_bul_fine_time_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 4294967295,
                     "long_name": "navigation bulletin fine time at 20Hz Ku band",
@@ -2828,8 +2828,8 @@
             "short_name": "nav_bul_source_20_ku",
             "target_path": "/quality/l1b/ku/nav_bul_source_20",
             "source_path": "enhanced_measurement.nc:nav_bul_source_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "navigation bulletin source identifier at 20Hz Ku band",
@@ -2846,8 +2846,8 @@
             "short_name": "nav_bul_status_20_ku",
             "target_path": "/quality/l1b/ku/nav_bul_status_20",
             "source_path": "enhanced_measurement.nc:nav_bul_status_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "navigation bulletin status at 20Hz Ku band",
@@ -2864,8 +2864,8 @@
             "short_name": "oper_instr_20_ku",
             "target_path": "/quality/l1b/ku/oper_instr_20",
             "source_path": "enhanced_measurement.nc:oper_instr_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "operating instrument at 20Hz Ku band",
@@ -2882,8 +2882,8 @@
             "short_name": "seq_count_20_ku",
             "target_path": "/quality/l1b/ku/seq_count_20",
             "source_path": "enhanced_measurement.nc:seq_count_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 65535,
                     "long_name": "sequence count at 20Hz Ku band",
@@ -2896,8 +2896,8 @@
             "short_name": "weighting_20_ku",
             "target_path": "/quality/l1b/ku/weighting_20",
             "source_path": "enhanced_measurement.nc:weighting_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "altimeter configuration weighting function at 20Hz Ku band",
@@ -2914,8 +2914,8 @@
             "short_name": "interp_flag_water_tide_sol1_01",
             "target_path": "/quality/l2/interp_flag_water_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:interp_flag_water_tide_sol1_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "ocean tide solution 1 interpolation flag at 1Hz",
@@ -2933,8 +2933,8 @@
             "short_name": "interp_flag_water_tide_sol2_01",
             "target_path": "/quality/l2/interp_flag_water_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:interp_flag_water_tide_sol2_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "ocean tide solution 2 interpolation flag at 1Hz",
@@ -2952,8 +2952,8 @@
             "short_name": "meteo_map_avail_01",
             "target_path": "/quality/l2/meteo_map_avail_01",
             "source_path": "enhanced_measurement.nc:meteo_map_avail_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "meteorological map availability at 1Hz",
@@ -2971,8 +2971,8 @@
             "short_name": "orbit_type_01",
             "target_path": "/quality/l2/orbit_type_01",
             "source_path": "enhanced_measurement.nc:orbit_type_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "orbit type flag at 1Hz Ku band",
@@ -2995,8 +2995,8 @@
             "short_name": "rad_along_track_avg_flag_01",
             "target_path": "/quality/l2/rad_along_track_avg_flag_01",
             "source_path": "enhanced_measurement.nc:rad_along_track_avg_flag_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "radiometer along-track averaging flag at 1Hz",
@@ -3014,8 +3014,8 @@
             "short_name": "tb_238_quality_flag_01",
             "target_path": "/quality/l2/tb_238_quality_flag_01",
             "source_path": "enhanced_measurement.nc:tb_238_quality_flag_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "quality flag of 23.8GHz main beam brightness temperature based on mean and standard deviation thresholds at 1Hz ",
                     "_FillValue": 127,
@@ -3031,8 +3031,8 @@
             "short_name": "tb_365_quality_flag_01",
             "target_path": "/quality/l2/tb_365_quality_flag_01",
             "source_path": "enhanced_measurement.nc:tb_365_quality_flag_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "quality flag of 36.5GHz main beam brightness temperature based on mean and standard deviation thresholds at 1Hz ",
                     "_FillValue": 127,
@@ -3048,8 +3048,8 @@
             "short_name": "climato_use_flag_01_ku",
             "target_path": "/quality/l2/ku/climato_use_flag_01",
             "source_path": "enhanced_measurement.nc:climato_use_flag_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "flag on the use of climatological values for the computation of sigma atmospheric attenuation at 1Hz Ku band ",
                     "_FillValue": 127,
@@ -3065,8 +3065,8 @@
             "short_name": "first_year_ice_class_01_ku",
             "target_path": "/quality/l2/ku/first_year_ice_class_01",
             "source_path": "enhanced_measurement.nc:first_year_ice_class_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "first-year ice class membership at 1Hz Ku band",
@@ -3082,8 +3082,8 @@
             "short_name": "instr_op_mode_20_ku",
             "target_path": "/quality/l2/ku/instr_op_mode_20",
             "source_path": "enhanced_measurement.nc:instr_op_mode_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "instrument operating mode at 20Hz Ku band",
@@ -3100,8 +3100,8 @@
             "short_name": "mode_id_20_ku",
             "target_path": "/quality/l2/ku/mode_id_20",
             "source_path": "enhanced_measurement.nc:mode_id_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "mode identifier at 20Hz Ku band",
@@ -3119,8 +3119,8 @@
             "short_name": "multi_year_ice_class_01_ku",
             "target_path": "/quality/l2/ku/multi_year_ice_class_01",
             "source_path": "enhanced_measurement.nc:multi_year_ice_class_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "multi-year ice class membership at 1Hz Ku band",
@@ -3136,8 +3136,8 @@
             "short_name": "open_sea_ice_flag_01_ku",
             "target_path": "/quality/l2/ku/open_sea_ice_flag_01",
             "source_path": "enhanced_measurement.nc:open_sea_ice_flag_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "open sea-ice flag at 1Hz Ku band",
@@ -3157,8 +3157,8 @@
             "short_name": "open_water_class_01_ku",
             "target_path": "/quality/l2/ku/open_water_class_01",
             "source_path": "enhanced_measurement.nc:open_water_class_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "open water class membership at 1Hz Ku band",
@@ -3174,8 +3174,8 @@
             "short_name": "peakiness_1_20_ku",
             "target_path": "/quality/l2/ku/peakiness_1_20",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "peakiness 1 at 20Hz Ku band",
@@ -3191,8 +3191,8 @@
             "short_name": "peakiness_2_20_ku",
             "target_path": "/quality/l2/ku/peakiness_2_20",
             "source_path": "enhanced_measurement.nc:peakiness_2_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "peakiness 2 at 20Hz Ku band",
@@ -3208,8 +3208,8 @@
             "short_name": "rain_flag_01_ku",
             "target_path": "/quality/l2/ku/rain_flag_01",
             "source_path": "enhanced_measurement.nc:rain_flag_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "altimeter rain flag at 1Hz Ku band",
@@ -3229,8 +3229,8 @@
             "short_name": "waveform_qual_ice_20_ku",
             "target_path": "/quality/l2/ku/waveform_qual_ice_20",
             "source_path": "enhanced_measurement.nc:waveform_qual_ice_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "ice waveform quality check status at 20Hz Ku band",
@@ -3251,8 +3251,8 @@
             "short_name": "wet_ice_class_01_ku",
             "target_path": "/quality/l2/ku/wet_ice_class_01",
             "source_path": "enhanced_measurement.nc:wet_ice_class_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "wet ice class membership at 1Hz Ku band",
@@ -3268,8 +3268,8 @@
             "short_name": "instr_op_mode_20_c",
             "target_path": "/quality/l2/c/instr_op_mode_20",
             "source_path": "enhanced_measurement.nc:instr_op_mode_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "instrument operating mode at 20Hz C band",
@@ -3286,8 +3286,8 @@
             "short_name": "mode_id_20_c",
             "target_path": "/quality/l2/c/mode_id_20",
             "source_path": "enhanced_measurement.nc:mode_id_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "mode identifier at 20Hz C band",
@@ -3305,8 +3305,8 @@
             "short_name": "peakiness_1_20_c",
             "target_path": "/quality/l2/c/peakiness_1_20",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "peakiness 1 at 20Hz C band",
@@ -3322,8 +3322,8 @@
             "short_name": "peakiness_2_20_c",
             "target_path": "/quality/l2/c/peakiness_2_20",
             "source_path": "enhanced_measurement.nc:peakiness_2_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "peakiness 2 at 20Hz C band",
@@ -3339,8 +3339,8 @@
             "short_name": "climato_use_flag_01_plrm",
             "target_path": "/quality/l2/plrm/climato_use_flag_01",
             "source_path": "enhanced_measurement.nc:climato_use_flag_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "Flag on the use of climatological values for the computation of sigma atmospheric attenuation at 1Hz PLRM Ku band ",
                     "_FillValue": 127,
@@ -3356,8 +3356,8 @@
             "short_name": "first_year_ice_class_01_plrm",
             "target_path": "/quality/l2/plrm/first_year_ice_class_01",
             "source_path": "enhanced_measurement.nc:first_year_ice_class_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "first-year ice class membership at 1Hz PLRM Ku band",
@@ -3373,8 +3373,8 @@
             "short_name": "multi_year_ice_class_01_plrm",
             "target_path": "/quality/l2/plrm/multi_year_ice_class_01",
             "source_path": "enhanced_measurement.nc:multi_year_ice_class_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "multi-year ice class membership at 1Hz PLRM Ku band",
@@ -3390,8 +3390,8 @@
             "short_name": "open_sea_ice_flag_01_plrm",
             "target_path": "/quality/l2/plrm/open_sea_ice_flag_01",
             "source_path": "enhanced_measurement.nc:open_sea_ice_flag_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "open sea-ice flag at 1Hz PLRM Ku band",
@@ -3411,8 +3411,8 @@
             "short_name": "open_water_class_01_plrm",
             "target_path": "/quality/l2/plrm/open_water_class_01",
             "source_path": "enhanced_measurement.nc:open_water_class_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "open water class membership at 1Hz PLRM Ku band",
@@ -3428,8 +3428,8 @@
             "short_name": "peakiness_1_20_plrm",
             "target_path": "/quality/l2/plrm/peakiness_1_20",
             "source_path": "enhanced_measurement.nc:peakiness_1_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "peakiness 1 at 20Hz PLRM Ku band",
@@ -3445,8 +3445,8 @@
             "short_name": "rain_flag_01_plrm",
             "target_path": "/quality/l2/plrm/rain_flag_01",
             "source_path": "enhanced_measurement.nc:rain_flag_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "altimeter rain flag at 1Hz PLRM Ku band",
@@ -3466,8 +3466,8 @@
             "short_name": "wet_ice_class_01_plrm",
             "target_path": "/quality/l2/plrm/wet_ice_class_01",
             "source_path": "enhanced_measurement.nc:wet_ice_class_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "wet ice class membership at 1Hz PLRM Ku band",
@@ -3483,8 +3483,8 @@
             "short_name": "cog_cor_01",
             "target_path": "/conditions/altimeter/cog_cor_01",
             "source_path": "enhanced_measurement.nc:cog_cor_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "distance antenna-COG correction on altimeter range at 1Hz",
@@ -3499,8 +3499,8 @@
             "short_name": "agc_cor_20_c",
             "target_path": "/conditions/altimeter/c/agc_cor_20",
             "source_path": "enhanced_measurement.nc:agc_cor_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "correction for instrumental errors on AGC at 20Hz C band",
@@ -3515,8 +3515,8 @@
             "short_name": "dop_cor_20_c",
             "target_path": "/conditions/altimeter/c/dop_cor_20",
             "source_path": "enhanced_measurement.nc:dop_cor_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "doppler correction on the altimeter range at 20Hz C band",
@@ -3532,8 +3532,8 @@
             "short_name": "int_path_cor_20_c",
             "target_path": "/conditions/altimeter/c/int_path_cor_20",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "internal path correction on the altimeter range at 20Hz C band",
@@ -3549,8 +3549,8 @@
             "short_name": "mod_instr_cor_range_01_c",
             "target_path": "/conditions/altimeter/c/mod_instr_cor_range_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the altimeter range at 1Hz C band",
@@ -3565,8 +3565,8 @@
             "short_name": "mod_instr_cor_sig0_01_c",
             "target_path": "/conditions/altimeter/c/mod_instr_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz C band",
@@ -3581,8 +3581,8 @@
             "short_name": "mod_instr_cor_swh_01_c",
             "target_path": "/conditions/altimeter/c/mod_instr_cor_swh_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the significant wave height at 1Hz C band",
@@ -3597,8 +3597,8 @@
             "short_name": "net_instr_cor_range_20_c",
             "target_path": "/conditions/altimeter/c/net_instr_cor_range_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "net instrumental correction on the altimeter range at 20Hz C band",
@@ -3614,8 +3614,8 @@
             "short_name": "net_instr_cor_sig0_20_c",
             "target_path": "/conditions/altimeter/c/net_instr_cor_sig0_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the backscatter coefficient at 20Hz C band",
@@ -3631,8 +3631,8 @@
             "short_name": "net_instr_cor_swh_20_c",
             "target_path": "/conditions/altimeter/c/net_instr_cor_swh_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the significant wave height at 20Hz C band",
@@ -3648,8 +3648,8 @@
             "short_name": "sig0_cal_20_c",
             "target_path": "/conditions/altimeter/c/sig0_cal_20",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "internal calibration correction on the backscatter coefficient at 20Hz C band",
@@ -3664,8 +3664,8 @@
             "short_name": "uso_cor_20_c",
             "target_path": "/conditions/altimeter/c/uso_cor_20",
             "source_path": "enhanced_measurement.nc:uso_cor_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "USO frequency drift correction at 20Hz C band",
@@ -3681,8 +3681,8 @@
             "short_name": "agc_cor_20_ku",
             "target_path": "/conditions/altimeter/ku/agc_cor_20",
             "source_path": "enhanced_measurement.nc:agc_cor_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "correction for instrumental errors on AGC at 20Hz Ku band",
@@ -3697,8 +3697,8 @@
             "short_name": "dop_cor_20_ku",
             "target_path": "/conditions/altimeter/ku/dop_cor_20",
             "source_path": "enhanced_measurement.nc:dop_cor_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "doppler correction on the altimeter range at 20Hz Ku band",
@@ -3714,8 +3714,8 @@
             "short_name": "int_path_cor_20_ku",
             "target_path": "/conditions/altimeter/ku/int_path_cor_20",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "internal path correction on the altimeter range at 20Hz Ku band",
@@ -3731,8 +3731,8 @@
             "short_name": "mod_instr_cor_range_01_ku",
             "target_path": "/conditions/altimeter/ku/mod_instr_cor_range_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the altimeter range at 1Hz Ku band",
@@ -3747,8 +3747,8 @@
             "short_name": "mod_instr_cor_sig0_01_ku",
             "target_path": "/conditions/altimeter/ku/mod_instr_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz Ku band",
@@ -3763,8 +3763,8 @@
             "short_name": "mod_instr_cor_swh_01_ku",
             "target_path": "/conditions/altimeter/ku/mod_instr_cor_swh_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the significant waveheight at 1Hz Ku band",
@@ -3779,8 +3779,8 @@
             "short_name": "net_instr_cor_range_20_ku",
             "target_path": "/conditions/altimeter/ku/net_instr_cor_range_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "net instrumental correction on the altimeter range at 20Hz Ku band",
@@ -3796,8 +3796,8 @@
             "short_name": "net_instr_cor_sig0_20_ku",
             "target_path": "/conditions/altimeter/ku/net_instr_cor_sig0_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the backscatter coefficient at 20Hz Ku band",
@@ -3813,8 +3813,8 @@
             "short_name": "net_instr_cor_swh_20_ku",
             "target_path": "/conditions/altimeter/ku/net_instr_cor_swh_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the significant wave height at 20Hz Ku band",
@@ -3830,8 +3830,8 @@
             "short_name": "sig0_cal_20_ku",
             "target_path": "/conditions/altimeter/ku/sig0_cal_20",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "internal calibration correction on the backscatter coefficient at 20Hz Ku band",
@@ -3846,8 +3846,8 @@
             "short_name": "uso_cor_20_ku",
             "target_path": "/conditions/altimeter/ku/uso_cor_20",
             "source_path": "enhanced_measurement.nc:uso_cor_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "USO frequency drift correction at 20Hz Ku band",
@@ -3863,8 +3863,8 @@
             "short_name": "agc_cor_20_plrm",
             "target_path": "/conditions/altimeter/plrm/agc_cor_20",
             "source_path": "enhanced_measurement.nc:agc_cor_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "correction for instrumental errors on AGC at 20Hz PLRM Ku band",
@@ -3879,8 +3879,8 @@
             "short_name": "dop_cor_20_plrm",
             "target_path": "/conditions/altimeter/plrm/dop_cor_20",
             "source_path": "enhanced_measurement.nc:dop_cor_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "doppler correction on the altimeter range at 20Hz PLRM Ku band",
@@ -3896,8 +3896,8 @@
             "short_name": "int_path_cor_20_plrm",
             "target_path": "/conditions/altimeter/plrm/int_path_cor_20",
             "source_path": "enhanced_measurement.nc:int_path_cor_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "internal path correction on the altimeter range at 20Hz PLRM Ku band",
@@ -3913,8 +3913,8 @@
             "short_name": "mod_instr_cor_range_01_plrm",
             "target_path": "/conditions/altimeter/plrm/mod_instr_cor_range_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_range_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the altimeter range at 1Hz PLRM Ku band",
@@ -3929,8 +3929,8 @@
             "short_name": "mod_instr_cor_sig0_01_plrm",
             "target_path": "/conditions/altimeter/plrm/mod_instr_cor_sig0_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_sig0_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the backscatter coefficient at 1Hz PLRM Ku band",
@@ -3945,8 +3945,8 @@
             "short_name": "mod_instr_cor_swh_01_plrm",
             "target_path": "/conditions/altimeter/plrm/mod_instr_cor_swh_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_swh_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the significant wave height at 1Hz PLRM Ku band",
@@ -3961,8 +3961,8 @@
             "short_name": "net_instr_cor_range_20_plrm",
             "target_path": "/conditions/altimeter/plrm/net_instr_cor_range_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_range_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "net instrumental correction on the altimeter range at 20Hz PLRM Ku band",
@@ -3978,8 +3978,8 @@
             "short_name": "net_instr_cor_sig0_20_plrm",
             "target_path": "/conditions/altimeter/plrm/net_instr_cor_sig0_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_sig0_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the backscatter coefficient at 20Hz PLRM Ku band",
@@ -3995,8 +3995,8 @@
             "short_name": "net_instr_cor_swh_20_plrm",
             "target_path": "/conditions/altimeter/plrm/net_instr_cor_swh_20",
             "source_path": "enhanced_measurement.nc:net_instr_cor_swh_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "net instrumental correction on the significant wave height at 20Hz PLRM Ku band",
@@ -4012,8 +4012,8 @@
             "short_name": "sig0_cal_20_plrm",
             "target_path": "/conditions/altimeter/plrm/sig0_cal_20",
             "source_path": "enhanced_measurement.nc:sig0_cal_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "internal calibration correction on the backscatter coefficient at 20Hz PLRM Ku band",
@@ -4028,8 +4028,8 @@
             "short_name": "tb_238_01",
             "target_path": "/conditions/radiometer/tb_238_01",
             "source_path": "enhanced_measurement.nc:tb_238_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "23.8GHz main beam brightness temperature at 1Hz",
@@ -4047,8 +4047,8 @@
             "short_name": "tb_238_std_01",
             "target_path": "/conditions/radiometer/tb_238_std_01",
             "source_path": "enhanced_measurement.nc:tb_238_std_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "standard deviation of 23.8GHz main beam brightness temperature at 1Hz",
                     "_FillValue": 32767,
@@ -4063,8 +4063,8 @@
             "short_name": "tb_365_01",
             "target_path": "/conditions/radiometer/tb_365_01",
             "source_path": "enhanced_measurement.nc:tb_365_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "36.5GHz main beam brightness temperature at 1Hz",
@@ -4082,8 +4082,8 @@
             "short_name": "tb_365_std_01",
             "target_path": "/conditions/radiometer/tb_365_std_01",
             "source_path": "enhanced_measurement.nc:tb_365_std_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "standard deviation of 36.5GHz main beam brightness temperature at 1Hz",
                     "_FillValue": 32767,
@@ -4098,8 +4098,8 @@
             "short_name": "rad_surf_type_01",
             "target_path": "/conditions/surface/rad_surf_type_01",
             "source_path": "enhanced_measurement.nc:rad_surf_type_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "radiometer derived surface type at 1Hz",
@@ -4115,8 +4115,8 @@
             "short_name": "angle_coast_20_ku",
             "target_path": "/conditions/surface/ku/angle_coast_20",
             "source_path": "enhanced_measurement.nc:angle_coast_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "angle to the coast at 20Hz Ku band",
@@ -4132,8 +4132,8 @@
             "short_name": "dist_coast_20_ku",
             "target_path": "/conditions/surface/ku/dist_coast_20",
             "source_path": "enhanced_measurement.nc:dist_coast_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "distance to the coast at 20Hz Ku band",
@@ -4145,8 +4145,8 @@
             "short_name": "sea_ice_concentration_20_ku",
             "target_path": "/conditions/surface/ku/sea_ice_concentration_20",
             "source_path": "enhanced_measurement.nc:sea_ice_concentration_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "sea-ice concentration at 20Hz Ku band",
@@ -4162,8 +4162,8 @@
             "short_name": "snow_depth_20_ku",
             "target_path": "/conditions/surface/ku/snow_depth_20",
             "source_path": "enhanced_measurement.nc:snow_depth_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "snow depth at 20Hz Ku band",
@@ -4178,8 +4178,8 @@
             "short_name": "surf_class_20_ku",
             "target_path": "/conditions/surface/ku/surf_class_20",
             "source_path": "enhanced_measurement.nc:surf_class_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "surface classification at 20Hz Ku band ",
                     "flag_values": [
@@ -4201,8 +4201,8 @@
             "short_name": "surf_type_20_ku",
             "target_path": "/conditions/surface/ku/surf_type_20",
             "source_path": "enhanced_measurement.nc:surf_type_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "surface type at 20Hz Ku band",
@@ -4220,8 +4220,8 @@
             "short_name": "surf_type_20_c",
             "target_path": "/conditions/surface/c/surf_type_20",
             "source_path": "enhanced_measurement.nc:surf_type_20_c",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "surface type at 20Hz C band",
@@ -4239,8 +4239,8 @@
             "short_name": "geoid_01",
             "target_path": "/conditions/surface/geoid_01",
             "source_path": "enhanced_measurement.nc:geoid_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "geoid height at 1Hz",
@@ -4259,8 +4259,8 @@
             "short_name": "load_tide_sol1_01",
             "target_path": "/conditions/surface/load_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:load_tide_sol1_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "load tide height for geocentric ocean tide (solution 1) at 1Hz",
@@ -4278,8 +4278,8 @@
             "short_name": "load_tide_sol2_01",
             "target_path": "/conditions/surface/load_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:load_tide_sol2_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "load tide height for geocentric ocean tide (solution 2) at 1Hz",
@@ -4297,8 +4297,8 @@
             "short_name": "ocean_tide_eq_01",
             "target_path": "/conditions/surface/ocean_tide_eq_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_eq_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "equilibrium long-period ocean tide height at 1Hz",
@@ -4316,8 +4316,8 @@
             "short_name": "ocean_tide_non_eq_01",
             "target_path": "/conditions/surface/ocean_tide_non_eq_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_non_eq_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "non-equilibrium long-period ocean tide height at 1Hz",
@@ -4336,8 +4336,8 @@
             "short_name": "ocean_tide_sol1_01",
             "target_path": "/conditions/surface/ocean_tide_sol1_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_sol1_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "geocentric ocean tide height (solution 1) at 1Hz",
@@ -4357,8 +4357,8 @@
             "short_name": "ocean_tide_sol2_01",
             "target_path": "/conditions/surface/ocean_tide_sol2_01",
             "source_path": "enhanced_measurement.nc:ocean_tide_sol2_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "geocentric ocean tide height (solution 2) at 1Hz",
@@ -4378,8 +4378,8 @@
             "short_name": "odle_01",
             "target_path": "/conditions/surface/odle_01",
             "source_path": "enhanced_measurement.nc:odle_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "ocean depth or land elevation at 1Hz",
@@ -4396,8 +4396,8 @@
             "short_name": "pole_tide_01",
             "target_path": "/conditions/surface/pole_tide_01",
             "source_path": "enhanced_measurement.nc:pole_tide_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "geocentric tide height at 1Hz",
@@ -4415,8 +4415,8 @@
             "short_name": "solid_earth_tide_01",
             "target_path": "/conditions/surface/solid_earth_tide_01",
             "source_path": "enhanced_measurement.nc:solid_earth_tide_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "solid earth tide height at 1Hz",
@@ -4434,8 +4434,8 @@
             "short_name": "wind_speed_mod_u_01",
             "target_path": "/conditions/meteo/wind_speed_mod_u_01",
             "source_path": "enhanced_measurement.nc:wind_speed_mod_u_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "U component of the model wind vector at 1Hz",
@@ -4455,8 +4455,8 @@
             "short_name": "wind_speed_mod_v_01",
             "target_path": "/conditions/meteo/wind_speed_mod_v_01",
             "source_path": "enhanced_measurement.nc:wind_speed_mod_v_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "V component of the model wind vector at 1Hz",
@@ -4476,8 +4476,8 @@
             "short_name": "rad_liquid_water_01_ku",
             "target_path": "/conditions/meteo/ku/rad_liquid_water_01",
             "source_path": "enhanced_measurement.nc:rad_liquid_water_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer liquid water content at 1Hz Ku band",
@@ -4496,8 +4496,8 @@
             "short_name": "rad_water_vapor_01_ku",
             "target_path": "/conditions/meteo/ku/rad_water_vapor_01",
             "source_path": "enhanced_measurement.nc:rad_water_vapor_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "radiometer water vapor content at 1Hz Ku band",
@@ -4516,8 +4516,8 @@
             "short_name": "rain_att_01_ku",
             "target_path": "/conditions/meteo/ku/rain_att_01",
             "source_path": "enhanced_measurement.nc:rain_att_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "rain attenuation at 1Hz Ku band",
@@ -4532,8 +4532,8 @@
             "short_name": "snow_density_20_ku",
             "target_path": "/conditions/meteo/ku/snow_density_20",
             "source_path": "enhanced_measurement.nc:snow_density_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "snow density at 20Hz Ku band",
@@ -4545,8 +4545,8 @@
             "short_name": "wind_speed_alt_01_ku",
             "target_path": "/conditions/meteo/ku/wind_speed_alt_01",
             "source_path": "enhanced_measurement.nc:wind_speed_alt_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter wind speed at 1Hz Ku band",
@@ -4563,8 +4563,8 @@
             "short_name": "rain_att_01_plrm",
             "target_path": "/conditions/meteo/plrm/rain_att_01",
             "source_path": "enhanced_measurement.nc:rain_att_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "rain attenuation at 1Hz PLRM Ku band",
@@ -4579,8 +4579,8 @@
             "short_name": "wind_speed_alt_01_plrm",
             "target_path": "/conditions/meteo/plrm/wind_speed_alt_01",
             "source_path": "enhanced_measurement.nc:wind_speed_alt_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "altimeter wind speed at 1Hz PLRM Ku band",
@@ -4597,8 +4597,8 @@
             "short_name": "off_nadir_pitch_angle_pf_01",
             "target_path": "/conditions/geometry/off_nadir_pitch_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_pitch_angle_pf_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "off nadir pitch angle derived from platform data at 1Hz",
@@ -4613,8 +4613,8 @@
             "short_name": "off_nadir_roll_angle_pf_01",
             "target_path": "/conditions/geometry/off_nadir_roll_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_roll_angle_pf_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "off nadir roll angle derived from platform data at 1Hz",
@@ -4629,8 +4629,8 @@
             "short_name": "off_nadir_yaw_angle_pf_01",
             "target_path": "/conditions/geometry/off_nadir_yaw_angle_pf_01",
             "source_path": "enhanced_measurement.nc:off_nadir_yaw_angle_pf_01",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 2147483647,
                     "long_name": "off nadir yaw angle derived from platform data at 1Hz",
@@ -4645,8 +4645,8 @@
             "short_name": "corrected_off_nadir_angle_wf_water_01_ku",
             "target_path": "/conditions/geometry/ku/corrected_off_nadir_angle_wf_water_01",
             "source_path": "enhanced_measurement.nc:corrected_off_nadir_angle_wf_water_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected square of the off nadir angle derived from waveforms at 1Hz Ku band",
@@ -4663,8 +4663,8 @@
             "short_name": "mod_instr_cor_off_nadir_angle_01_ku",
             "target_path": "/conditions/geometry/ku/mod_instr_cor_off_nadir_angle_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_off_nadir_angle_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the square of the off-nadir angle at 1Hz Ku band",
@@ -4679,8 +4679,8 @@
             "short_name": "off_nadir_angle_numval_01_ku",
             "target_path": "/conditions/geometry/ku/off_nadir_angle_numval_01",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_numval_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms at 1Hz Ku band",
@@ -4692,8 +4692,8 @@
             "short_name": "off_nadir_angle_rms_01_ku",
             "target_path": "/conditions/geometry/ku/off_nadir_angle_rms_01",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_rms_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the square of the off-nadir angle derived from waveforms at 1Hz Ku band",
@@ -4710,8 +4710,8 @@
             "short_name": "off_nadir_angle_used_20_ku",
             "target_path": "/conditions/geometry/ku/off_nadir_angle_used_20",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_used_20_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "flag indicating the use of the 20Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate",
@@ -4729,8 +4729,8 @@
             "short_name": "val_alt_off_nadir_angle_wf_water_01_ku",
             "target_path": "/conditions/geometry/ku/val_alt_off_nadir_angle_wf_water_01",
             "source_path": "enhanced_measurement.nc:val_alt_off_nadir_angle_wf_water_01_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz Ku band",
@@ -4747,8 +4747,8 @@
             "short_name": "corrected_off_nadir_angle_wf_water_01_plrm",
             "target_path": "/conditions/geometry/plrm/corrected_off_nadir_angle_wf_water_01",
             "source_path": "enhanced_measurement.nc:corrected_off_nadir_angle_wf_water_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "corrected square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4766,8 +4766,8 @@
             "short_name": "mod_instr_cor_off_nadir_angle_01_plrm",
             "target_path": "/conditions/geometry/plrm/mod_instr_cor_off_nadir_angle_01",
             "source_path": "enhanced_measurement.nc:mod_instr_cor_off_nadir_angle_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "modeled instrumental correction on the square of the off-nadir angle at 1Hz PLRM Ku band",
@@ -4782,8 +4782,8 @@
             "short_name": "off_nadir_angle_numval_01_plrm",
             "target_path": "/conditions/geometry/plrm/off_nadir_angle_numval_01",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_numval_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4795,8 +4795,8 @@
             "short_name": "off_nadir_angle_rms_01_plrm",
             "target_path": "/conditions/geometry/plrm/off_nadir_angle_rms_01",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_rms_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 32767,
                     "long_name": "RMS of the square of the off-nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4812,8 +4812,8 @@
             "short_name": "off_nadir_angle_used_20_plrm",
             "target_path": "/conditions/geometry/plrm/off_nadir_angle_used_20",
             "source_path": "enhanced_measurement.nc:off_nadir_angle_used_20_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "flag indicating the use of the 20Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate",
@@ -4830,8 +4830,8 @@
             "short_name": "val_alt_off_nadir_angle_wf_water_01_plrm",
             "target_path": "/conditions/geometry/plrm/val_alt_off_nadir_angle_wf_water_01",
             "source_path": "enhanced_measurement.nc:val_alt_off_nadir_angle_wf_water_01_plrm_ku",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4848,13 +4848,13 @@
             "short_name": "stac_discovery",
             "target_path": "",
             "source_path": "xfdumanifest.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "stac_discovery",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4871,13 +4871,13 @@
             "short_name": "conditions_metadata",
             "target_path": "",
             "source_path": "xfdumanifest.xml:conditions",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "other_metadata",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",
@@ -4894,13 +4894,13 @@
             "short_name": "processing_history",
             "target_path": "conditions",
             "source_path": "xfdumanifest.xml:conditions",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "processing_history",
                 "namespaces": "namespaces",
                 "path_template": "manifest_template_path"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "_FillValue": 127,
                     "long_name": "validity flag for the square of the off nadir angle derived from waveforms at 1Hz PLRM Ku band",

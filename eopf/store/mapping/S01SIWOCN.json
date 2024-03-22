@@ -8,8 +8,8 @@
         {
             "target_path": "coords:length",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "attributes": {
                     "long_name": "length",
                     "dimensions": "length"
@@ -23,8 +23,8 @@
         {
             "target_path": "coords:rvl_swath",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "attributes": {
                     "long_name": "rvl swath",
                     "dimensions": "rvl_swath"
@@ -39,9 +39,9 @@
             "short_name": "osw_auxiliary_wind_direction",
             "target_path": "/conditions/osw/auxiliary_wind_direction",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
+            "accessor_id": "netcdf",
             "is_optional": true,
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "ECMWF wind direction (meteorological convention = clockwise direction from where the wind comes respect to north)",
@@ -60,9 +60,9 @@
             "short_name": "osw_auxiliary_wind_speed",
             "target_path": "/conditions/osw/auxiliary_wind_speed",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
+            "accessor_id": "netcdf",
             "is_optional": true,
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "units": "m/s",
                     "long_name": "ECMWF wind speed",
@@ -81,8 +81,8 @@
             "short_name": "osw_azimuth_size",
             "target_path": "/conditions/osw/azimuth_size",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "azimuth size of the estimation area",
@@ -101,8 +101,8 @@
             "short_name": "osw_depth",
             "target_path": "/conditions/osw/depth",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "water depth from auxiliary data set",
@@ -121,8 +121,8 @@
             "short_name": "osw_ground_range_size",
             "target_path": "/conditions/osw/ground_range_size",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "ground range size of the estimation area",
@@ -141,8 +141,8 @@
             "short_name": "osw_heading",
             "target_path": "/conditions/osw/heading",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "local northing angle (azimuth from north)",
@@ -161,8 +161,8 @@
             "short_name": "osw_incidence_angle",
             "target_path": "/conditions/osw/incidence_angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "radar incidence angle to the center of the wave cell",
@@ -181,8 +181,8 @@
             "short_name": "osw_land_coverage",
             "target_path": "/conditions/osw/land_coverage",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "%",
                     "long_name": "percentage of land coverage within the cell",
@@ -203,8 +203,8 @@
             "short_name": "osw_land_flag",
             "target_path": "/conditions/osw/land_flag",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "land flag : true if presence of more than 10% of land coverage, false otherwise",
                     "flag_values": "[false true]",
@@ -224,8 +224,8 @@
             "short_name": "owi_auxiliary_wind_direction",
             "target_path": "/conditions/owi/auxiliary_wind_direction",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "ECMWF wind direction (meteorological convention = clockwise direction from where the wind comes respect to north)",
@@ -245,8 +245,8 @@
             "short_name": "owi_auxiliary_wind_speed",
             "target_path": "/conditions/owi/auxiliary_wind_speed",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m/s",
                     "long_name": "ECMWF wind speed",
@@ -266,8 +266,8 @@
             "short_name": "owi_elevation_angle",
             "target_path": "/conditions/owi/elevation_angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "radar elevation angle at wind cell center, this parameter is provided at each azimuth line in the wind cell grid",
@@ -286,8 +286,8 @@
             "short_name": "owi_heading",
             "target_path": "/conditions/owi/heading",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -307,8 +307,8 @@
             "short_name": "owi_mask",
             "target_path": "/conditions/owi/mask",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "mask of classification: set to 1 if land coverage > 10%, set to 2 if inside 10km-dilated ice edge area",
                     "valid_min": 0,
@@ -330,8 +330,8 @@
             "short_name": "rvl_azimuth_size",
             "target_path": "/conditions/rvl/azimuth_size",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -352,8 +352,8 @@
             "short_name": "rvl_dc_geo",
             "target_path": "/conditions/rvl/dc_geo",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "Hz",
@@ -374,8 +374,8 @@
             "short_name": "rvl_dc_miss",
             "target_path": "/conditions/rvl/dc_miss",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "Hz",
@@ -396,8 +396,8 @@
             "short_name": "rvl_ground_range_size",
             "target_path": "/conditions/rvl/ground_range_size",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -418,8 +418,8 @@
             "short_name": "rvl_heading",
             "target_path": "/conditions/rvl/heading",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -440,8 +440,8 @@
             "short_name": "rvl_land_coverage",
             "target_path": "/conditions/rvl/land_coverage",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "long_name": "percentage of land coverage within the cell",
@@ -463,8 +463,8 @@
             "short_name": "rvl_land_flag",
             "target_path": "/conditions/rvl/land_flag",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "land flag : true if presence of more than 10% of land coverage, false otherwise",
                     "flag_values": "[false true]",
@@ -485,8 +485,8 @@
             "short_name": "rvl_pitch",
             "target_path": "/conditions/rvl/pitch",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -507,8 +507,8 @@
             "short_name": "rvl_incidence_angle",
             "target_path": "/conditions/rvl/incidence_angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -529,8 +529,8 @@
             "short_name": "rvl_roll",
             "target_path": "/conditions/rvl/roll",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -551,8 +551,8 @@
             "short_name": "rvl_slant_range_time",
             "target_path": "/conditions/rvl/slant_range_time",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "s",
@@ -573,8 +573,8 @@
             "short_name": "rvl_stokes_drift_x",
             "target_path": "/conditions/rvl/stokes_drift_x",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/s",
@@ -595,8 +595,8 @@
             "short_name": "rvl_stokes_drift_y",
             "target_path": "/conditions/rvl/stokes_drift_y",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/s",
@@ -617,8 +617,8 @@
             "short_name": "rvl_sweep_angle",
             "target_path": "/conditions/rvl/sweep_angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -639,8 +639,8 @@
             "short_name": "rvl_yaw",
             "target_path": "/conditions/rvl/yaw",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -661,8 +661,8 @@
             "short_name": "rvl_zerodoppler_time",
             "target_path": "/conditions/rvl/zerodoppler_time",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -1,
                     "long_name": "zero doppler time at cell center",
@@ -682,8 +682,8 @@
         {
             "target_path": "coords:osw_jx",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/m",
@@ -700,8 +700,8 @@
         {
             "target_path": "coords:osw_jy",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/m",
@@ -718,8 +718,8 @@
         {
             "target_path": "coords:osw_k",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "rad/m",
                     "long_name": "array of logarithmically spaced wavenumbers for the ocean swell wave spectra",
@@ -735,8 +735,8 @@
         {
             "target_path": "coords:osw_kx",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/m",
@@ -753,8 +753,8 @@
         {
             "target_path": "coords:osw_ky",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/m",
@@ -771,8 +771,8 @@
         {
             "target_path": "coords:osw_phi",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "array of equidistantly spaced directional angles for the ocean swell wave spectra",
@@ -788,8 +788,8 @@
         {
             "target_path": "coords:osw_latitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees_north",
                     "long_name": "geodetic latitude at wave cell center",
@@ -807,8 +807,8 @@
         {
             "target_path": "coords:osw_longitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees_east",
                     "long_name": "geodetic longitude at wave cell center",
@@ -826,8 +826,8 @@
         {
             "target_path": "coords:owi_incidence_angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "radar incidence angle at wind cell center, this parameter is provided at each azimuth line in the wind cell grid",
@@ -844,8 +844,8 @@
         {
             "target_path": "coords:owi_latitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees_north",
                     "long_name": "geodetic latitude at wind cell center",
@@ -863,8 +863,8 @@
         {
             "target_path": "coords:owi_longitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees_east",
                     "long_name": "geodetic longitude at wind cell center",
@@ -882,8 +882,8 @@
         {
             "target_path": "coords:owi_polarisation_id",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "identifier of the receiving polarization in order to discriminate co and cross polarisations",
                     "flag_values": "[0 1 2 3 4 5]",
@@ -900,8 +900,8 @@
         {
             "target_path": "coords:rvl_latitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees_north",
@@ -921,8 +921,8 @@
         {
             "target_path": "coords:rvl_longitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees_east",
@@ -943,8 +943,8 @@
             "short_name": "osw_ambiguity_factor",
             "target_path": "/measurements/osw/ambiguity_factor",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "1",
@@ -964,8 +964,8 @@
             "short_name": "osw_azimuth_cutoff",
             "target_path": "/measurements/osw/azimuth_cutoff",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "azimuth cut-off wavelength, the shortest wavelength in the azimuth direction that is resolved in the swell wave spectra; the cut-off wavelength in the azimuth direction is computed from the imagette cross-spectra; the spectral resolution is derived from this parameter",
@@ -984,8 +984,8 @@
             "short_name": "cartesian_spectra_imaginary",
             "target_path": "/measurements/osw/cartesian_spectra_imaginary",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "osw_lag",
                     "osw_ky_bins",
@@ -1023,8 +1023,8 @@
             "short_name": "cartesian_spectra_real",
             "target_path": "/measurements/osw/cartesian_spectra_real",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "osw_lag",
                     "osw_ky_bins",
@@ -1062,8 +1062,8 @@
             "short_name": "osw_hs",
             "target_path": "/measurements/osw/hs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -1083,8 +1083,8 @@
             "short_name": "osw_hs_nv",
             "target_path": "/measurements/osw/hs_normalised_variance",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "1",
@@ -1104,8 +1104,8 @@
             "short_name": "osw_intensity",
             "target_path": "/measurements/osw/intensity",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "input SLC image intensity estimated within each wave cell",
@@ -1124,8 +1124,8 @@
             "short_name": "osw_kurtosis",
             "target_path": "/measurements/osw/kurtosis",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "kurtosis of the input SLC image estimated within each wave cell",
@@ -1144,8 +1144,8 @@
             "short_name": "osw_look_separation_time",
             "target_path": "/measurements/osw/look_separation_time",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "s",
                     "long_name": "separation time between inner and outer looks",
@@ -1164,8 +1164,8 @@
             "short_name": "osw_non_linear_width",
             "target_path": "/measurements/osw/non_linear_width",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "non-linear inverse spectral width describing non-linear spectral cut-off computed from the cross-spectra",
@@ -1184,8 +1184,8 @@
             "short_name": "osw_slc_nv",
             "target_path": "/measurements/osw/slc_normalised_variance",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "variance of the input SLC image normalized by the square of the mean intensity estimated within each wave cell.",
@@ -1204,8 +1204,8 @@
             "short_name": "osw_nrcs",
             "target_path": "/measurements/osw/nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "dB",
                     "long_name": "normalized radar cross section of the imagette, normalized to the area on ground",
@@ -1225,8 +1225,8 @@
             "target_path": "/measurements/osw/noise_corrected_nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "is_optional": true,
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "dB",
                     "long_name": "denoised normalized radar cross section",
@@ -1245,8 +1245,8 @@
             "short_name": "osw_polar_spectrum",
             "target_path": "/measurements/osw/polar_spectrum",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m^4",
                     "long_name": "two-dimensional representation of the ocean swell waveheight spectrum given on a log-polar grid of wavenumber [rad/m] and angle [degrees]",
@@ -1266,8 +1266,8 @@
             "short_name": "osw_polar_spectrum_nv",
             "target_path": "/measurements/osw/polar_spectrum_normalised_variance",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "two-dimensional representation of the normalized variance of the ocean swell waveheight spectrum given on a log-polar grid of wavenumber [rad/m] and angle [degrees], it is estimated as the wave spectra variance among the periodograms within the overall image and normalized by the mean wave spectrum",
@@ -1287,8 +1287,8 @@
             "short_name": "osw_range_cutoff",
             "target_path": "/measurements/osw/range_cutoff",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "range cut-off wavelength, the shortest wavelength in range direction that can be resolved in the swell wave spectra; it is computed from the slant range resolution (or range bandwidth) and the local incidence angle",
@@ -1307,8 +1307,8 @@
             "short_name": "osw_skewness",
             "target_path": "/measurements/osw/skewness",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "skewness of the input SLC image estimated within each wave cell",
@@ -1327,8 +1327,8 @@
             "short_name": "osw_spec_res",
             "target_path": "/measurements/osw/spectrum_resolution",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "azimuth cut-off wavelength as function of wave direction; the spectral resolution gives the shortest ocean wavelength that can be detected; this depends on the sea state and the wave direction relative to azimuth; the vector length is equal to the number of directional bins; in range, the theoretical limit is given by the range bandwidth, and does not depend on the sea state",
@@ -1347,8 +1347,8 @@
             "short_name": "osw_total_hs",
             "target_path": "/measurements/osw/total_hs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -1368,8 +1368,8 @@
             "short_name": "osw_wave_age",
             "target_path": "/measurements/osw/wave_age",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "1",
                     "long_name": "parameter that describes the state of development of the wind sea component of the wave spectra",
@@ -1388,8 +1388,8 @@
             "short_name": "osw_wave_direction",
             "target_path": "/measurements/osw/wave_direction",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -1409,8 +1409,8 @@
             "short_name": "osw_wave_length",
             "target_path": "/measurements/osw/wave_length",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -1430,8 +1430,8 @@
             "short_name": "osw_wind_direction",
             "target_path": "/measurements/osw/wind_direction",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "degrees",
                     "long_name": "wind direction (meteorological convention = clockwise direction from where the wind comes respect to North)",
@@ -1450,8 +1450,8 @@
             "short_name": "osw_wind_sea_hs",
             "target_path": "/measurements/osw/wind_sea_hs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m",
                     "long_name": "significant wave height for the wind sea part of the total wave height spectrum, computed from the wind speed and the inverse wave age",
@@ -1470,8 +1470,8 @@
             "short_name": "osw_wind_speed",
             "target_path": "/measurements/osw/wind_speed",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "m/s",
                     "long_name": "wind speed used for wave spectral retrieval (this value is derived from the NRCS)",
@@ -1490,8 +1490,8 @@
             "short_name": "owi_nesz",
             "target_path": "/measurements/owi/nesz",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m^2/m^2",
@@ -1511,8 +1511,8 @@
             "short_name": "owi_nrcs",
             "target_path": "/measurements/owi/nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m^2/m^2",
@@ -1532,8 +1532,8 @@
             "short_name": "owi_noise_corrected_nrcs",
             "target_path": "/measurements/owi/noise_corrected_nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m^2/m^2",
@@ -1553,8 +1553,8 @@
             "short_name": "owi_gmf_wind_nrcs",
             "target_path": "/measurements/owi/gmf_wind_nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m^2/m^2",
@@ -1574,8 +1574,8 @@
             "short_name": "owi_wind_direction",
             "target_path": "/measurements/owi/wind_direction",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -1596,8 +1596,8 @@
             "short_name": "owi_wind_speed",
             "target_path": "/measurements/owi/wind_speed",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/s",
@@ -1618,8 +1618,8 @@
             "short_name": "rvl_dc_obs",
             "target_path": "/measurements/rvl/dc_obs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "Hz",
@@ -1640,8 +1640,8 @@
             "short_name": "rvl_nrcs",
             "target_path": "/measurements/rvl/nrcs",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m^2/m^2",
@@ -1662,8 +1662,8 @@
             "short_name": "radial_velocity",
             "target_path": "/measurements/rvl/radial_velocity",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/s",
@@ -1684,8 +1684,8 @@
             "short_name": "osw_dir_ambiguity",
             "target_path": "/quality/osw/dir_ambiguity",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": false,
                     "long_name": "confidence flag for wave direction resolution, false if the wave direction is resolved and true if there is a 180-degree ambiguity in the wave direction",
@@ -1706,8 +1706,8 @@
             "short_name": "osw_partition_quality_flag",
             "target_path": "/quality/osw/partition_quality_flag",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "quality flag for the integral parameters of each partition",
                     "valid_min": 0,
@@ -1729,8 +1729,8 @@
             "short_name": "osw_quality_cross_spectra_imaginary",
             "target_path": "/quality/osw/quality_cross_spectra_imaginary_part",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "(m/rad)^2",
                     "long_name": "imaginary part of quality image cross spectra given on a log-polar grid of wavenumber [rad/m] and angle [degrees]",
@@ -1750,8 +1750,8 @@
             "short_name": "osw_quality_cross_spectra_real",
             "target_path": "/quality/osw/quality_cross_spectra_real_part",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "(m/rad)^2",
                     "long_name": "real part of quality image cross spectra given on a log-polar grid of wavenumber [rad/m] and angle [degrees]",
@@ -1771,8 +1771,8 @@
             "short_name": "osw_quality_flag",
             "target_path": "/quality/osw/quality_flag",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "final quality flag of the directional swell spectrum",
                     "valid_min": 0,
@@ -1794,8 +1794,8 @@
             "short_name": "osw_snr",
             "target_path": "/quality/osw/snr",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "units": "dB",
                     "long_name": "signal-to-noise ratio of cross spectra",
@@ -1814,8 +1814,8 @@
             "short_name": "osw_total_hs_std",
             "target_path": "/quality/osw/total_hs_std",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m",
@@ -1835,8 +1835,8 @@
             "short_name": "owi_calibration_constant",
             "target_path": "/quality/owi/calibration_constant",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "long_name": "geophysical calibration constant estimated from ECMWF and CMOD GMF",
@@ -1853,8 +1853,8 @@
             "short_name": "owi_calibration_incidence",
             "target_path": "/quality/owi/calibration_incidence",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "degrees",
@@ -1872,8 +1872,8 @@
             "short_name": "owi_inversion_quality",
             "target_path": "/quality/owi/inversion_quality",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "inversion quality flag for each wind cell",
                     "valid_min": 0,
@@ -1895,8 +1895,8 @@
             "short_name": "owi_bright_percentage",
             "target_path": "/quality/owi/bright_percentage",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "%",
@@ -1918,8 +1918,8 @@
             "short_name": "owi_wind_quality",
             "target_path": "/quality/owi/wind_quality",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -128,
                     "long_name": "wind quality flag for each wind cell; this flag takes into account the consistency between wind invertion, NRCS and Doppler",
@@ -1942,8 +1942,8 @@
             "short_name": "rvl_dc_obs_confidence",
             "target_path": "/quality/rvl/dc_obs_confidence",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "long_name": "confidence flag on estimated doppler centroid frequency; true is good confidence and false is bad confidence",
                     "flag_values": "[false true]",
@@ -1964,8 +1964,8 @@
             "short_name": "rvl_dc_obs_std",
             "target_path": "/quality/rvl/dc_obs_std",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "Hz",
@@ -1986,8 +1986,8 @@
             "short_name": "radial_velocity_std",
             "target_path": "/quality/rvl/radial_velocity_std",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "m/s",
@@ -2008,8 +2008,8 @@
             "short_name": "rvl_snr",
             "target_path": "/quality/rvl/snr",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "attributes": {
                     "fill_value": -999.0,
                     "units": "1",
@@ -2030,7 +2030,7 @@
             "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
@@ -2041,7 +2041,7 @@
             "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",

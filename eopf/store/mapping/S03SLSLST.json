@@ -12,8 +12,8 @@
         {
             "target_path": "coords:rows_tp",
             "source_path": "cartesian_tx.nc:rows",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "rows_tp"
                 ],
@@ -27,8 +27,8 @@
         {
             "target_path": "coords:columns_tp",
             "source_path": "cartesian_tx.nc:columns",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "columns_tp"
                 ],
@@ -42,8 +42,8 @@
         {
             "target_path": "coords:rows_in",
             "source_path": "cartesian_in.nc:rows",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "rows_in"
                 ],
@@ -57,8 +57,8 @@
         {
             "target_path": "coords:columns_in",
             "source_path": "cartesian_in.nc:columns",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "columns_in"
                 ],
@@ -72,8 +72,8 @@
         {
             "target_path": "coords:x_in",
             "source_path": "cartesian_in.nc:x_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -101,8 +101,8 @@
         {
             "target_path": "coords:y_in",
             "source_path": "cartesian_in.nc:y_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -131,8 +131,8 @@
             "short_name": "elevation_in",
             "target_path": "/conditions/geometry/elevation_in",
             "source_path": "geodetic_in.nc:elevation_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -161,8 +161,8 @@
         {
             "target_path": "coords:latitude_in",
             "source_path": "geodetic_in.nc:latitude_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -191,8 +191,8 @@
         {
             "target_path": "coords:longitude_in",
             "source_path": "geodetic_in.nc:longitude_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -221,8 +221,8 @@
         {
             "target_path": "coords:x_tp",
             "source_path": "cartesian_tx.nc:x_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tp",
@@ -245,8 +245,8 @@
         {
             "target_path": "coords:y_tp",
             "source_path": "cartesian_tx.nc:y_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tp",
@@ -269,8 +269,8 @@
         {
             "target_path": "coords:latitude_tp",
             "source_path": "geodetic_tx.nc:latitude_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tp",
@@ -296,8 +296,8 @@
         {
             "target_path": "coords:longitude_tp",
             "source_path": "geodetic_tx.nc:longitude_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tp",
@@ -323,8 +323,8 @@
         {
             "target_path": "coords:orphan_pixels_in",
             "source_path": "cartesian_in.nc:orphan_pixels",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "orphan_pixels_in"
                 ],
@@ -338,8 +338,8 @@
         {
             "target_path": "coords:x_orphan_in",
             "source_path": "cartesian_in.nc:x_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -367,8 +367,8 @@
         {
             "target_path": "coords:y_orphan_in",
             "source_path": "cartesian_in.nc:y_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -397,8 +397,8 @@
             "short_name": "elevation_orphan_in",
             "target_path": "/conditions/orphan/elevation_orphan_in",
             "source_path": "geodetic_in.nc:elevation_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -427,8 +427,8 @@
         {
             "target_path": "coords:latitude_orphan_in",
             "source_path": "geodetic_in.nc:latitude_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -457,8 +457,8 @@
         {
             "target_path": "coords:longitude_orphan_in",
             "source_path": "geodetic_in.nc:longitude_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -488,8 +488,8 @@
             "short_name": "cloud_in",
             "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -531,8 +531,8 @@
             "short_name": "confidence_in",
             "target_path": "/quality/inadir/confidence_in",
             "source_path": "flags_in.nc:confidence_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -574,8 +574,8 @@
             "short_name": "pointing_in",
             "target_path": "/quality/inadir/pointing_in",
             "source_path": "flags_in.nc:pointing_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -609,8 +609,8 @@
             "short_name": "cloud_orphan_in",
             "target_path": "/quality/orphan/cloud_orphan_in",
             "source_path": "flags_in.nc:cloud_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -652,8 +652,8 @@
             "short_name": "confidence_orphan_in",
             "target_path": "/quality/orphan/confidence_orphan_in",
             "source_path": "flags_in.nc:confidence_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -695,8 +695,8 @@
             "short_name": "pointing_orphan_in",
             "target_path": "/quality/orphan/pointing_orphan_in",
             "source_path": "flags_in.nc:pointing_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -729,8 +729,8 @@
         {
             "target_path": "coords:rows_tn",
             "source_path": "geometry_tn.nc:rows",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "rows_tn"
                 ],
@@ -744,8 +744,8 @@
         {
             "target_path": "coords:columns_tn",
             "source_path": "geometry_tn.nc:columns",
-            "item_format": "netcdf-dimension",
-            "parameters": {
+            "accessor_id": "netcdf-dimension",
+            "transform": {
                 "dimensions": [
                     "columns_tn"
                 ],
@@ -760,8 +760,8 @@
             "short_name": "sat_azimuth_tn",
             "target_path": "/conditions/geometry/sat_azimuth_tn",
             "source_path": "geometry_tn.nc:sat_azimuth_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -787,8 +787,8 @@
             "short_name": "sat_path_tn",
             "target_path": "/conditions/geometry/sat_path_tn",
             "source_path": "geometry_tn.nc:sat_path_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -813,8 +813,8 @@
             "short_name": "sat_zenith_tn",
             "target_path": "/conditions/geometry/sat_zenith_tn",
             "source_path": "geometry_tn.nc:sat_zenith_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -840,8 +840,8 @@
             "short_name": "solar_azimuth_tn",
             "target_path": "/conditions/geometry/solar_azimuth_tn",
             "source_path": "geometry_tn.nc:solar_azimuth_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -867,8 +867,8 @@
             "short_name": "solar_path_tn",
             "target_path": "/conditions/geometry/solar_path_tn",
             "source_path": "geometry_tn.nc:solar_path_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -893,8 +893,8 @@
             "short_name": "solar_zenith_tn",
             "target_path": "/conditions/geometry/solar_zenith_tn",
             "source_path": "geometry_tn.nc:solar_zenith_tn",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_tn",
@@ -920,8 +920,8 @@
             "short_name": "detector_in",
             "target_path": "/conditions/processing/detector_in",
             "source_path": "indices_in.nc:detector_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -946,8 +946,8 @@
             "short_name": "pixel_in",
             "target_path": "/conditions/processing/pixel_in",
             "source_path": "indices_in.nc:pixel_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -972,8 +972,8 @@
             "short_name": "scan_in",
             "target_path": "/conditions/processing/scan_in",
             "source_path": "indices_in.nc:scan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -998,8 +998,8 @@
             "short_name": "detector_orphan_in",
             "target_path": "/conditions/orphan/detector_orphan_in",
             "source_path": "indices_in.nc:detector_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1023,8 +1023,8 @@
             "short_name": "pixel_orphan_in",
             "target_path": "/conditions/orphan/pixel_orphan_in",
             "source_path": "indices_in.nc:pixel_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1048,8 +1048,8 @@
             "short_name": "scan_orphan_in",
             "target_path": "/conditions/orphan/scan_orphan_in",
             "source_path": "indices_in.nc:scan_orphan_in",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1073,8 +1073,8 @@
             "short_name": "lst_uncertainty_atm",
             "target_path": "/quality/inadir/lst_uncertainty_atm",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1103,8 +1103,8 @@
             "short_name": "lst_uncertainty_geo",
             "target_path": "/quality/inadir/lst_uncertainty_geo",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1133,8 +1133,8 @@
             "short_name": "lst_uncertainty_sf",
             "target_path": "/quality/inadir/lst_uncertainty_sf",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1163,8 +1163,8 @@
             "short_name": "lst_uncertainty_t",
             "target_path": "/quality/inadir/lst_uncertainty_t",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1193,8 +1193,8 @@
             "short_name": "lst_uncertainty_random",
             "target_path": "/quality/inadir/lst_uncertainty_random",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1223,8 +1223,8 @@
             "short_name": "lst_uncertainty_sys",
             "target_path": "/quality/inadir/lst_uncertainty_sys",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1253,8 +1253,8 @@
             "short_name": "lst_uncertainty_atm_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_atm_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1283,8 +1283,8 @@
             "short_name": "lst_uncertainty_geo_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_geo_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1313,8 +1313,8 @@
             "short_name": "lst_uncertainty_sf_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_sf_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1343,8 +1343,8 @@
             "short_name": "lst_uncertainty_t_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_t_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1373,8 +1373,8 @@
             "short_name": "lst_uncertainty_random_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_random_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1403,8 +1403,8 @@
             "short_name": "lst_uncertainty_sys_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_sys_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1433,8 +1433,8 @@
             "short_name": "ndvi",
             "target_path": "/conditions/auxiliary/ndvi",
             "source_path": "LST_ancillary_ds.nc:NDVI",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1464,8 +1464,8 @@
             "short_name": "tcwv",
             "target_path": "/conditions/ancillary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1496,8 +1496,8 @@
             "short_name": "biome",
             "target_path": "/conditions/ancillary/biome",
             "source_path": "LST_ancillary_ds.nc:biome",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1553,8 +1553,8 @@
             "short_name": "validation",
             "target_path": "/conditions/ancillary/validation",
             "source_path": "LST_ancillary_ds.nc:validation",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "nval"
                 ],
@@ -1577,8 +1577,8 @@
             "short_name": "fraction",
             "target_path": "/conditions/ancillary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1608,8 +1608,8 @@
             "short_name": "ndvi_orphan",
             "target_path": "/conditions/orphan/ndvi_orphan",
             "source_path": "LST_ancillary_ds.nc:NDVI_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1638,8 +1638,8 @@
             "short_name": "tcwv_orphan",
             "target_path": "/conditions/orphan/tcwv_orphan",
             "source_path": "LST_ancillary_ds.nc:TCWV_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1669,8 +1669,8 @@
             "short_name": "biome_orphan",
             "target_path": "/conditions/orphan/biome_orphan",
             "source_path": "LST_ancillary_ds.nc:biome_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1695,8 +1695,8 @@
             "short_name": "fraction_orphan",
             "target_path": "/conditions/orphan/fraction_orphan",
             "source_path": "LST_ancillary_ds.nc:fraction_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -1725,8 +1725,8 @@
             "short_name": "t_series",
             "target_path": "/conditions/meteo/t_series",
             "source_path": "met_tx.nc:t_series",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "t_series"
                 ],
@@ -1745,8 +1745,8 @@
             "short_name": "cloud_fraction_tp",
             "target_path": "/conditions/meteo/cloud_fraction_tp",
             "source_path": "met_tx.nc:cloud_fraction_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -1780,8 +1780,8 @@
             "short_name": "dew_point_tp",
             "target_path": "/conditions/meteo/dew_point_tp",
             "source_path": "met_tx.nc:dew_point_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0,
@@ -1819,8 +1819,8 @@
             "short_name": "east_west_stress_tp",
             "target_path": "/conditions/meteo/east_west_stress_tp",
             "source_path": "met_tx.nc:east_west_stress_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -1847,8 +1847,8 @@
             "short_name": "latent_heat_tp",
             "target_path": "/conditions/meteo/latent_heat_tp",
             "source_path": "met_tx.nc:latent_heat_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -1875,8 +1875,8 @@
             "short_name": "north_south_stress_tp",
             "target_path": "/conditions/meteo/north_south_stress_tp",
             "source_path": "met_tx.nc:north_south_stress_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -1903,8 +1903,8 @@
             "short_name": "sea_ice_fraction_tp",
             "target_path": "/conditions/meteo/sea_ice_fraction_tp",
             "source_path": "met_tx.nc:sea_ice_fraction_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -1938,8 +1938,8 @@
             "short_name": "sea_surface_temperature_tp",
             "target_path": "/conditions/meteo/sea_surface_temperature_tp",
             "source_path": "met_tx.nc:sea_surface_temperature_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -1974,8 +1974,8 @@
             "short_name": "sensible_heat_tp",
             "target_path": "/conditions/meteo/sensible_heat_tp",
             "source_path": "met_tx.nc:sensible_heat_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -2002,8 +2002,8 @@
             "short_name": "skin_temperature_tp",
             "target_path": "/conditions/meteo/skin_temperature_tp",
             "source_path": "met_tx.nc:skin_temperature_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2038,8 +2038,8 @@
             "short_name": "snow_albedo_tp",
             "target_path": "/conditions/meteo/snow_albedo_tp",
             "source_path": "met_tx.nc:snow_albedo_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2073,8 +2073,8 @@
             "short_name": "snow_depth_tx",
             "target_path": "/conditions/meteo/snow_depth_tx",
             "source_path": "met_tx.nc:snow_depth_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2109,8 +2109,8 @@
             "short_name": "soil_wetness_tp",
             "target_path": "/conditions/meteo/soil_wetness_tp",
             "source_path": "met_tx.nc:soil_wetness_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2145,8 +2145,8 @@
             "short_name": "solar_radiation_tp",
             "target_path": "/conditions/meteo/solar_radiation_tp",
             "source_path": "met_tx.nc:solar_radiation_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -2173,8 +2173,8 @@
             "short_name": "p_atmos",
             "target_path": "/conditions/meteo/p_atmos",
             "source_path": "met_tx.nc:p_atmos",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": [
                     "p_atmos"
                 ],
@@ -2193,8 +2193,8 @@
             "short_name": "specific_humidity_tp",
             "target_path": "/conditions/meteo/specific_humidity_tp",
             "source_path": "met_tx.nc:specific_humidity_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2231,8 +2231,8 @@
             "short_name": "surface_pressure_tp",
             "target_path": "/conditions/meteo/surface_pressure_tp",
             "source_path": "met_tx.nc:surface_pressure_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2267,8 +2267,8 @@
             "short_name": "temperature_profile_tp",
             "target_path": "/conditions/meteo/temperature_profile_tp",
             "source_path": "met_tx.nc:temperature_profile_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2305,8 +2305,8 @@
             "short_name": "temperature_tp",
             "target_path": "/conditions/meteo/temperature_tp",
             "source_path": "met_tx.nc:temperature_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0,
@@ -2344,8 +2344,8 @@
             "short_name": "thermal_radiation_tp",
             "target_path": "/conditions/meteo/thermal_radiation_tp",
             "source_path": "met_tx.nc:thermal_radiation_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "t_series",
@@ -2372,8 +2372,8 @@
             "short_name": "total_column_ozone_tp",
             "target_path": "/conditions/meteo/total_column_ozone_tp",
             "source_path": "met_tx.nc:total_column_ozone_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2408,8 +2408,8 @@
             "short_name": "total_column_water_vapour_tp",
             "target_path": "/conditions/meteo/total_column_water_vapour_tp",
             "source_path": "met_tx.nc:total_column_water_vapour_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         0
@@ -2444,8 +2444,8 @@
             "short_name": "u_wind_tp",
             "target_path": "/conditions/meteo/u_wind_tp",
             "source_path": "met_tx.nc:u_wind_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         1
@@ -2482,8 +2482,8 @@
             "short_name": "v_wind_tp",
             "target_path": "/conditions/meteo/v_wind_tp",
             "source_path": "met_tx.nc:v_wind_tx",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "squeeze": {
                     "axis": [
                         1
@@ -2520,8 +2520,8 @@
             "short_name": "lst_inadir",
             "target_path": "/measurements/lst_inadir",
             "source_path": "LST_in.nc:LST",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2552,8 +2552,8 @@
             "short_name": "lst_uncertainty",
             "target_path": "/quality/inadir/lst_uncertainty",
             "source_path": "LST_in.nc:LST_uncertainty",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2583,8 +2583,8 @@
             "short_name": "exception",
             "target_path": "/quality/inadir/exception",
             "source_path": "LST_in.nc:exception",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2622,8 +2622,8 @@
             "short_name": "lst_orphan",
             "target_path": "/measurements/lst_orphan",
             "source_path": "LST_in.nc:LST_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2653,8 +2653,8 @@
             "short_name": "lst_uncertainty_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_orphan",
             "source_path": "LST_in.nc:LST_uncertainty_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2683,8 +2683,8 @@
             "short_name": "exception_orphan",
             "target_path": "/quality/orphan/exception_orphan",
             "source_path": "LST_in.nc:exception_orphan",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in",
@@ -2721,8 +2721,8 @@
             "short_name": "nadir_first_scan_i",
             "target_path": "/conditions/time/nadir_first_scan_i",
             "source_path": "time_in.nc:Nadir_First_scan_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in"
@@ -2746,8 +2746,8 @@
             "short_name": "nadir_last_scan_i",
             "target_path": "/conditions/time/nadir_last_scan_i",
             "source_path": "time_in.nc:Nadir_Last_scan_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in"
@@ -2771,8 +2771,8 @@
             "short_name": "nadir_maximal_ts_i",
             "target_path": "/conditions/time/nadir_maximal_ts_i",
             "source_path": "time_in.nc:Nadir_Maximal_ts_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in"
@@ -2796,8 +2796,8 @@
             "short_name": "nadir_minimal_ts_i",
             "target_path": "/conditions/time/nadir_minimal_ts_i",
             "source_path": "time_in.nc:Nadir_Minimal_ts_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in"
@@ -2821,8 +2821,8 @@
             "short_name": "oblique_first_scan_i",
             "target_path": "/conditions/time/oblique_first_scan_i",
             "source_path": "time_in.nc:Oblique_First_scan_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_io"
@@ -2846,8 +2846,8 @@
             "short_name": "oblique_last_scan_i",
             "target_path": "/conditions/time/oblique_last_scan_i",
             "source_path": "time_in.nc:Oblique_Last_scan_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_io"
@@ -2871,8 +2871,8 @@
             "short_name": "oblique_maximal_ts_i",
             "target_path": "/conditions/time/oblique_maximal_ts_i",
             "source_path": "time_in.nc:Oblique_Maximal_ts_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_io"
@@ -2896,8 +2896,8 @@
             "short_name": "oblique_minimal_ts_i",
             "target_path": "/conditions/time/oblique_minimal_ts_i",
             "source_path": "time_in.nc:Oblique_Minimal_ts_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_io"
@@ -2921,8 +2921,8 @@
             "short_name": "time_stamp_i",
             "target_path": "/conditions/time/time_stamp_i",
             "source_path": "time_in.nc:time_stamp_i",
-            "item_format": "netcdf",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "rows_in"
@@ -2946,7 +2946,7 @@
             "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery",
             "source_path": "xfdumanifest.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
@@ -2957,7 +2957,7 @@
             "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata",
             "source_path": "xfdumanifest.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
@@ -2968,7 +2968,7 @@
             "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata2",
             "source_path": "",
-            "item_format": "NcToAttr",
+            "accessor_id": "NcToAttr",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@"
             }

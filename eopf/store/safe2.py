@@ -487,10 +487,10 @@ class EOSafeStore2(EOProductStore):
 
             if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
                 coord_dims = coord_description["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["parameters"]["attributes"]:
-                coord_dims = coord_description["parameters"]["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["parameters"]:
-                coord_dims = coord_description["parameters"]["dimensions"]
+            elif "dimensions" in coord_description["transform"]["attributes"]:
+                coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
+            elif "dimensions" in coord_description["transform"]:
+                coord_dims = coord_description["transform"]["dimensions"]
             else:
                 warn(f'{coord_description["source_path"]} is missing dimensions', MappingMissingDimensionsWarning)
                 return eov
@@ -547,11 +547,12 @@ class EOSafeStore2(EOProductStore):
         try:
             accessor = self._accessor_factory.get_accessor(
                 file_path=product_file_path.path,
-                item_format=eo_obj_description["item_format"],
+                accessor_id=eo_obj_description["accessor_id"],
             )
         except Exception as err:
+            breakpoint()
             raise MappingAccessorNotFoundError(
-                f'Accessor {eo_obj_description["item_format"]} can not be initialised: {err}',
+                f'Accessor {eo_obj_description["accessor_idaccessor_id"]} can not be initialised: {err}',
             )
 
         # open accessor
@@ -577,17 +578,17 @@ class EOSafeStore2(EOProductStore):
         finally:
             accessor.close()
 
-        if "parameters" in eo_obj_description:
+        if "transform" in eo_obj_description:
             for parameter_name, parameter_transformation in self.DEFAULT_PARAMETERS_TRANSFORMATIONS_LIST:
                 try:
-                    if parameter_name in eo_obj_description["parameters"]:
+                    if parameter_name in eo_obj_description["transform"]:
                         if (
-                            isinstance(eo_obj_description["parameters"][parameter_name], dict)
-                            and "eopf" in eo_obj_description["parameters"][parameter_name]
+                            isinstance(eo_obj_description["transform"][parameter_name], dict)
+                            and "eopf" in eo_obj_description["transform"][parameter_name]
                         ):
-                            transformation_parameters = eo_obj_description["parameters"][parameter_name]["eopf"]
+                            transformation_parameters = eo_obj_description["transform"][parameter_name]["eopf"]
                         else:
-                            transformation_parameters = eo_obj_description["parameters"][parameter_name]
+                            transformation_parameters = eo_obj_description["transform"][parameter_name]
                         eo_obj = parameter_transformation(eo_obj, transformation_parameters)
                         if parameter_name == "attributes" and isinstance(eo_obj, EOVariable):
                             eo_obj.unscale()

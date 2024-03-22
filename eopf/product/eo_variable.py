@@ -34,7 +34,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_group import EOGroup
 
 from eopf.config.config import EOConfiguration
-from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
+from eopf.exceptions.warnings import IgnoredAttribute, MaskingWarning, ScalingWarning
 
 # EOVar attr names
 VALID_MIN = "valid_min"
@@ -1032,7 +1032,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # pop the non valid attrs
         for k in attrs_to_pop:
             attrs.pop(k)
-
+        warn(
+            (
+                f"Ignored attribute{'s' if len(attrs_to_pop) > 1 else ''}: {', '.join(attrs_to_pop)}. "
+                f"Please use one of {', '.join(VALID_ATTRS)}"
+            ),
+            IgnoredAttribute,
+        )
         return attrs
 
 

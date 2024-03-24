@@ -67,3 +67,7 @@ class MappingMissingDimensionsWarning(Warning):
 
 class MissingMappingWarning(Warning):
     """When a mapping is not found for a product"""
+
+
+class IgnoredAttribute(Warning):
+    """When users provide non-official attributes to an EOVariable"""

@@ -6,7 +6,55 @@ EOPF-CPM changelog file
 All notable changes to the EOPF-CPM are documented in this file.
 
 
-# Milestone 1.5.2 - 16/02/2024
+# Future/unreleased milestones
+
+## Milestone 2.0.0 - Due date: 2024-04-01
+
+
+| id | state | title |
+|-----|-----|-----|
+| 397 | opened | EOVariable drop some attributes |
+| 396 | opened | coordinates management with DataArray and DataSet |
+| 390 | opened | Unable to retrieve products from S3 |
+| 388 | opened | Homogeneize accessor chunk parameters |
+| 387 | opened | Bad exception raised when missing coordinates group in mapping |
+| 380 | opened | Mask and scale is not using the information from the mapping, but the one from the legacy data |
+| 377 | opened | Incorrect Fill Value handling in the Zarr Store |
+| 372 | opened | Add EOPF container structure to wrap EOProducts |
+| 362 | opened | Managing cpm compatibility with Windows |
+| 360 | opened | Investigate compatibility with zarr version3.0 |
+| 359 | opened | EOPF remove coordinates group |
+| 358 | opened | Re-factor the EOSafeStore |
+| 346 | opened | Populate the EOVar short_name and dimensions attrs from already existing fields in the mappings |
+| 332 | opened | Fix integration tests |
+| 325 | opened | unzipping results to be homogeneous between zarr and cog |
+| 324 | opened | MappingMissingError when using S3 protocol |
+| 321 | opened | Ability to pass a custom JSON mapping when converting SAFE to ZARR |
+| 301 | opened | S2 L0 html representation can not be generated |
+| 299 | opened | S3 L0 ALT is failling integration tests due to history |
+| 198 | opened | size of created zarr is different from convert and from write |
+| 402 | closed | Unable to trigger the whole of a processing unit when it imports a processing step with a non-importable module |
+| 392 | closed | Unable to read Zarr EOProduct on S3: `botocore.exceptions.NoCredentialsError: Unable to locate credentials` |
+| 386 | closed | eopf.exceptions.errors.EOStoreProductAlreadyExistsError: Product ... already exists and open mode doesn't allow overwriting |
+| 371 | closed | Remove eopf.numerical |
+| 367 | closed | Remove add_variable and add_group to have only __set_item__ |
+| 365 | closed | Description for checking out a target branch is misleading |
+| 343 | closed | Increased conversion time to zarr for S3 L1 SLSTR and S3 L2 OLCI for version 1.5.0 |
+
+
+
+## Milestone 1.5.3 - Due date: Unknown
+
+
+| id | state | title |
+|-----|-----|-----|
+| 405 | opened | On main branch the zarr conversion produces zarrs with no data into variables |
+
+
+
+# Past releases
+
+## Milestone 1.5.2 - Release date: 16/02/2024
 
 
 | id | state | title |
@@ -21,7 +69,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# Milestone 1.5.1 - 11/02/2024
+## Milestone 1.5.1 - Release date: 11/02/2024
 
 
 | id | state | title |
@@ -47,7 +95,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# Milestone 1.5.0 - 09/01/2024
+## Milestone 1.5.0 - Release date: 09/01/2024
 
 
 | id | state | title |
@@ -75,7 +123,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# Milestone 1.4.0 - 16/11/2023
+## Milestone 1.4.0 - Release date: 16/11/2023
 
 
 | id | state | title |
@@ -101,8 +149,8 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# Milestone 1.3.0 - 21/09/2023
+## Milestone 1.3.0 - Release date: 21/09/2023
 
 
 
-# Milestone 1.1.0 - 13/02/2023
+## Milestone 1.1.0 - Release date: 13/02/2023

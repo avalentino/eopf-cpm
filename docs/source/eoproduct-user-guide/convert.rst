@@ -12,46 +12,100 @@ eopf-cpm provide a mechanism that allow users to convert legacy products to othe
 * :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products.
 * :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products.
 
-Converting a legacy product (safe format) into new Zarr format
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.. code-block:: python
+Converting a local legacy product (safe format) into new Zarr format
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+**Conversion of a product stored locally:**
+
+We provide below an example of a S3B_OL_2_LFR product conversion from safe to zarr format:
+
+.. jupyter-execute::
+
+    import os
+    import os.path as osp
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
     from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('path/to/safe')
-    zarr_store = EOZarrStore('path/to/zarr')
-    convert(safe_store, zarr_store)
+    from eopf.common.constants import OpeningMode
+
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+    # Add this parameter if you want to overwrite the output of the conversion if it already exists
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe)
+    zarr_store = EOZarrStore(path_to_zarr)
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
+
+|
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 
 In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
-Passing the structure to convert method is performed by ``source_kwargs`` and ``target_kwargs`` parameters, depending on usage.
+Passing the structure to convert method is performed by ``source_kwargs`` (if the source path is an s3 bucket) and
+``target_kwargs`` (if the target path is an s3 bucket) parameters, depending on usage.
 If both source / target interact with S3 bucket, both parameters must be filled as in example below.
 
-.. code-block:: python
+.. note::
 
-    S3_CONFIG = dict(key='public_key', secret='secret_key', client_kwargs=dict(endpoint_url='https://endpoint.com', region_name='region_name'))
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3:path/to/safe')
-    zarr_store = EOZarrStore('s3:path/to/zarr')
-    convert(safe_store, zarr_store, source_kwargs=S3_CONFIG, target_kwargs=S3_CONFIG)
+   If your source file is a zip file, you have to add the ``zip::`` prefix before your path, for example:
+
+   - For a local path, use: ``zip::/path/to/your/local/file.zip``
+   - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
+
+.. jupyter-execute::
+   :hide-code:
+
+    # Check that the environment variables are defined
+    s3_key  = os.environ.get('S3_KEY')
+    s3_secret = os.environ.get('S3_SECRET')
+    if s3_key is None or s3_secret is None:
+        raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
+
+.. jupyter-execute::
+
+    # EDIT WITH YOUR PATHS
+    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
+
+    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
+    S3_CONFIG = {
+        "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
+        "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
+        "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
+    }
+    # Add this parameter if you want to overwrite the output of the conversion if it already exists
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe, storage_options=S3_CONFIG)
+    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
+    zarr_store = EOZarrStore(path_to_zarr)
+    convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 
 **Use custom store parameters:**
 
 Aside from connection credentials, you can define custom parameters for stores that write product.
 
-.. code-block:: python
+.. jupyter-execute::
 
-    target_store_config = dict(dask_compression='algorithm', dask_comp_level='level', dask_shuffle='shuffle')
-    from eopf.store.safe import EOSafeStore
-    from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
-    safe_store = EOSafeStore('s3:path/to/safe')
-    zarr_store = EOZarrStore('s3:path/to/zarr')
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', 'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+
+    # ADD YOUR CUSTOM CONFIGURATION
+    target_store_config = dict(
+        mode=OpeningMode.CREATE_OVERWRITE,
+        dask_compression='algorithm',
+        dask_comp_level='level',
+        dask_shuffle='shuffle'
+        )
+
+    # Apply conversion
+    safe_store = EOSafeStore(path_to_safe)
+    zarr_store = EOZarrStore(path_to_zarr)
     convert(safe_store, zarr_store, target_kwargs=target_store_config)
 
 By default, eopf-cpm use the following configurations for writing stores:
@@ -80,6 +134,7 @@ Parameters in the table above correspond to the parameters to provide to Blosc i
 - **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganize input data in different ways
   (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
   `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
+
 
 Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_ to have the full list of possible values
 for each parameter.

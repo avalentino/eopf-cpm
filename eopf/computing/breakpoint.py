@@ -43,7 +43,7 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
     logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name, storage_driver=store_driver, url=storage).open(mode=OpeningMode.OPEN, **store_params)
+        return EOProduct(name).open(mode=OpeningMode.OPEN, storage_driver=store_driver, url=storage, **store_params)
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -73,7 +73,7 @@ def __write_product(
     store_driver = EOZarrStore
     with product.open(mode=mode, url=path, storage_driver=store_driver, **store_params):
         product.write()
-    return EOProduct(product.name, url=path, storage_driver=store_driver).open(mode=OpeningMode.OPEN, **store_params)
+    return EOProduct(product.name).open(mode=OpeningMode.OPEN, url=path, storage_driver=store_driver, **store_params)
 
 
 def eopf_breakpoint_decorator(

@@ -3,6 +3,7 @@ import os
 import numpy
 import pytest
 
+from eopf import EOConfiguration
 from eopf.accessor.memmap_accessors import (
     FixedMemMapAccessor,
     MemMapAccessor,
@@ -655,7 +656,10 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
 
 @pytest.mark.unit
-def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
+def test_s2memmap_open_uint16(dask_context, EMBEDED_TEST_DATA_FOLDER: str):
+    original_cache_size = EOConfiguration().get("accessors__memmap__packet_cache_size")
+    EOConfiguration().load_dict({"accessors__memmap__packet_cache_size": 10})
+
     memmap_accesssor = MultipleFilesMemMapAccessor(
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
@@ -668,12 +672,17 @@ def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     )
 
     memmap_accesssor.open(target_type="uint16")
-    numpy_array = memmap_accesssor[178:192:14].data.compute()
+    dask_array = memmap_accesssor[178:192:14].data
+    print(dask_array)
+    numpy_array = dask_array.compute()
+    print(numpy_array)
     # packet sequence count is from 0 to nb_packets
     assert numpy_array[0] == 0
     assert numpy_array[23] == 23
     assert numpy_array.shape[0] == 24
     memmap_accesssor.close()
+
+    EOConfiguration().load_dict({"accessors__memmap__packet_cache_size": original_cache_size})
 
 
 @pytest.mark.unit

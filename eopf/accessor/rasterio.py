@@ -1,4 +1,3 @@
-import glob
 import logging
 import os
 import pathlib
@@ -16,6 +15,7 @@ from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -47,8 +47,8 @@ class EORasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str) -> None:
-        super().__init__(url)
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
@@ -96,7 +96,7 @@ class EORasterIOAccessor(EOAccessor):
 
             da = xarray.DataArray(value._data)
             da.rio.set_spatial_dims(x_dim=value.dims[1], y_dim=value.dims[0])
-            da.rio.to_raster(self.url, lock=True, compute=True, QUALITY="100", REVERSIBLE="YES")
+            da.rio.to_raster(self.url.path, lock=False, compute=True, QUALITY="100", REVERSIBLE="YES")
             da.close()
 
     # do    cstr-coverage: inherited
@@ -148,8 +148,18 @@ class EORasterIOAccessor(EOAccessor):
         super().open(mode=mode)
         if "chunks" not in kwargs:
             kwargs["chunks"] = True
+        if "scale_apply" in kwargs:
+            kwargs.pop("scale_apply")
+        if "mask_apply" in kwargs:
+            kwargs.pop("mask_apply")
         if mode == OpeningMode.OPEN:
-            self._ref = rioxarray.open_rasterio(self.url, **kwargs)
+            if self.url.islocal():
+                self._ref = rioxarray.open_rasterio(self.url.path, **kwargs)
+            else:
+                # source: https://github.com/corteva/rioxarray/issues/440
+                # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
+                with self.url.open() as fsh:
+                    self._ref = rioxarray.open_rasterio(fsh, **kwargs)
         else:
             self._ref = True
         return self
@@ -207,12 +217,12 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str, **kwargs: Any):
+    def __init__(self, url: str, *args: Any, **kwargs: Any):
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
-        super().__init__(url)
-        self.urls: List[str] = [p for p in glob.iglob(url)]
+        super().__init__(url, *args, **kwargs)
+        self.urls: List[AnyPath] = [p for p in self.url.glob("")]
         if not self.urls:
-            raise FileNotFoundError(f"No file found in : {url} {self.urls}")
+            raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
@@ -297,7 +307,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url])
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
         self.urls = sorted_urls
 
     def __iter__(self) -> Iterator[str]:
@@ -349,7 +359,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     """
 
     def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+        super().__init__(url, **kwargs)
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 
@@ -378,12 +388,14 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
         xml_url, xpath = xml_xpath.split(":")
         try:
-            curr_dir = pathlib.Path(self.urls[0]).parent
-            xml_file = next(curr_dir.glob(xml_url))
+            curr_dir = self.urls[0].dirname()
+            xml_file = curr_dir.glob(xml_url)[0] if curr_dir.glob(xml_url) else None
+            if xml_file is None:
+                raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()}")
             xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0]} : {e}")
+            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}")
         return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":

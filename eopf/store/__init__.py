@@ -2,6 +2,7 @@
 
 All stores are based on the main abstract EOProductStore class.
 """
+
 from eopf.store.abstract import EOProductStore, EOReadOnlyStore, StorageStatus
 
 __all__ = [

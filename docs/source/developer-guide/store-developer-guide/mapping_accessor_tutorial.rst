@@ -210,7 +210,7 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
 To better understand the purpose of each parameter used in your mapping file, please refer to the
 :ref:`Mapping file structure <mapping_file_structure>` page.
 
-Once your mapping file is created, it has to be registered so that eopf-cpm can recognized it. As explained at the extend
+Once your mapping file is created, it has to be registered so that eopf-cpm can recognised it. As explained at the extend
 of the :ref:`Mapping file structure <mapping_file_structure>` page, there are two ways to do it. Here we use the second way:
 
 .. jupyter-execute::
@@ -224,10 +224,10 @@ of the :ref:`Mapping file structure <mapping_file_structure>` page, there are tw
 How to implement a new accessor ?
 =================================
 
-The first step to implement your accessor is to create a new class which unherits from the  :py:class:`~eopf.accessor.abstract.EOAccessor`
+The first step to implement your accessor is to create a new class which inherits from the  :py:class:`~eopf.accessor.abstract.EOAccessor`
 abstract class which represents an abstract accessor representation to access a specific data. In this case, you will have to implement
 the different methods of this class in your accessor.
-However, if you just want to create an accessor that will read some data, your class can instead unherits from
+However, if you just want to create an accessor that will read some data, your class can instead inherits from
 the :py:class:`~eopf.accessor.abstract.EOReadOnlyAccessor` (that's what we'll do in our example): in this case, you don't need to implement
 the :py:meth:`~eopf.accessor.abstract.EOReadOnlyAccessor.write_attrs` method.
 
@@ -372,17 +372,15 @@ a new EOProduct:
     # Create and then open a new EOProduct based on your mapping file and your custom accessor
     product = eopf.EOProduct(
     "test",
-    storage_driver=eopf.EOSafeStore,
-    url=url_to_safe_product,
     mapping_factory=my_mapping_factory,
     )
-    product.open()
+    product.open(storage_driver=eopf.EOSafeStore, url=url_to_safe_product,)
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
 EOSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
 
 After opening the product, we want to check if our accessor retrieved well the data and then if the EOSafeStore generated well
-the resulting EOProduct. Let's visualize the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
+the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
 
 .. jupyter-execute::
 

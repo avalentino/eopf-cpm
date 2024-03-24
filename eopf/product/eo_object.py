@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 
-from eopf.common import path_utils
 from eopf.common.constants import OpeningMode
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import (
     EOObjectMultipleParentError,
     InvalidProductError,
@@ -45,6 +45,7 @@ class EOObject(EOAbstract):
         name: str,
         parent: "Optional[EOGroup]" = None,
         dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
     ) -> None:
         self._name: str = name
         self._parent: Optional["EOGroup"] = None
@@ -52,6 +53,13 @@ class EOObject(EOAbstract):
         self.assign_dims(dims=dims)
         # consider dirty at creation
         self._dirty = True
+        self._kwargs = kwargs
+        eopf_config = EOConfiguration()
+
+        if "mask_apply" not in kwargs:
+            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
+        if "scale_apply" not in kwargs:
+            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
@@ -196,7 +204,7 @@ class EOObject(EOAbstract):
             OpeningMode.APPEND,
         ]:
             raise StoreNotOpenError("Store must be open and in correct mode to write")
-        self.store[path_utils.join_path(*self.relative_path, self.name, sep=self.store.sep)] = self
+        self.store[join_eo_path(*self.relative_path, self.name)] = self
 
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         for dim_index, dim_name in enumerate(dims):

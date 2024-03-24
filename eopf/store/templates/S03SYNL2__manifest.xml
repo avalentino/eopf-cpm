@@ -561,7 +561,7 @@
           <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="OrbitReference">
             <xmlData>
               <ns1:orbitReference>
-                <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
+                <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
                      <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
                      <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT['other_metadata']['absolute_pass_number'] }}</ns1:passNumber>
                      <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT['other_metadata']['relative_pass_number'] }}</ns1:relativePassNumber>
@@ -616,7 +616,7 @@
                      </ns1:facility>
                      <ns1:resource name="Product Data Format Specification - SYNERGY Level 1 and Level 2 Instrument Products S3IPF.PDS.006" role="Product Data Format Specification" version="1.11" />
                      <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7" />
-                     <ns1:resource name="S3A_SY_2_SYN____20220607T042804_20220607T051230_20220607T092017_2666_086_133______PS1_O_ST_002.SEN3" role="L2 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="2" start="2022-06-07T07:49:24.156944" stop="2022-06-07T10:50:08.259092">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['properties']['providers'][1]['name'] }}" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
+                     <ns1:resource name="S3A_SY_2_SYN____20220607T042804_20220607T051230_20220607T092017_2666_086_133______PS1_O_ST_002.SEN3" role="L2 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="2" start="2022-06-07T07:49:24.156944" stop="2022-06-07T10:50:08.259092">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
                               <ns1:software name="IPF-SY-2" version="06.22" />
                            </ns1:facility>
                            <ns1:resource name="AX___FRO_AX" role="Time Correlation File">Not Available</ns1:resource>

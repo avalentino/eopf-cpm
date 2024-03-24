@@ -20,14 +20,20 @@ class EOAccessorFactory:
         return inner_register
 
     @classmethod
-    def get_accessor(cls, file_path: str, accessor_id: Optional[str] = None, *args: Any, **kwargs: Any) -> EOAccessor:
+    def get_accessor(
+        cls,
+        file_path: str,
+        accessor_id: Optional[str] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Type[EOAccessor]:
         if accessor_id is not None:
             if accessor_id in cls.accessor_ids:
                 return cls.accessor_ids[accessor_id](file_path, *args, **kwargs)
             raise AccessorNotDefinedError(f"No registered accessor with format : {accessor_id}")
         for accessor_type in cls.accessor_types:
             if accessor_type.guess_can_read(file_path):
-                return accessor_type(file_path, *args, **kwargs)
+                return accessor_type
         raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod

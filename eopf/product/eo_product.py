@@ -16,6 +16,7 @@ import numpy as np
 
 from eopf.common import date_utils, path_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import (
     InvalidProductError,
     ProductNotLoaded,
@@ -89,7 +90,7 @@ class EOProduct(EOGroup):
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
         self._store: Optional[EOProductStore] = None
-        self._url: Optional[str] = None
+        self._url: Optional[AnyPath] = None
         self._mode: Optional[OpeningMode] = None
         self.__type = ""
         self._strict = strict
@@ -435,10 +436,11 @@ class EOProduct(EOGroup):
             variables = []
         return cast(EOProduct, super()._subset(region, reference, variables))
 
-    def __set_store(self, storage: Optional[Union[str, EOProductStore]] = None) -> None:
+    def __set_store(self, storage: Optional[Union[AnyPath, EOProductStore]] = None) -> None:
         from eopf.store.zarr import EOZarrStore
 
-        if isinstance(storage, str):
+        # We default to zarr
+        if isinstance(storage, AnyPath):
             self._store = EOZarrStore(storage)
         elif isinstance(storage, EOProductStore):
             self._store = storage

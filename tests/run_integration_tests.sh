@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -o pipefail
+
 if [[ ! -v TEST_DATA_FOLDER ]]; then
     echo "Do setup TEST_DATA_FOLDER ENV and retry";
     exit 1;
@@ -75,7 +77,8 @@ run_test() {
       fi
       if [ "${need_convert}" == "INVCONVERT" ]; then
           echo "InvConverting ${product_type} from ${target_store} to ${source_store}"
-          python convert4tests.py "${product_type}" "${target_store}" "${source_store}" | tee "${verbose_output_pre}"
+          echo "python convert4tests.py ${product_type} ${target_store} ${source_store} | tee ${verbose_output_pre}"
+	  python convert4tests.py "${product_type}" "${target_store}" "${source_store}" | tee "${verbose_output_pre}"
           ret=$?
           if [ $ret -ne 0 ]; then
             echo "Error while launching : python convert4tests.py ${product_type} ${target_store} ${source_store}" | tee -a "${verbose_output_pre}"
@@ -86,7 +89,8 @@ run_test() {
       fi
       if [ "${need_convert}" == "SAFECONVERT" ]; then
           echo "SafeConverting ${product_type} from safe to ${source_store}"
-          python convert4tests.py "${product_type}" "safe" "${source_store}" | tee "${verbose_output_pre}"
+          echo "python convert4tests.py ${product_type} safe ${source_store} | tee ${verbose_output_pre}"
+	  python convert4tests.py "${product_type}" "safe" "${source_store}" | tee "${verbose_output_pre}"
           ret=$?
           if [ $ret -ne 0 ]; then
             echo "Error while launching : python convert4tests.py ${product_type} safe ${source_store}" | tee -a "${verbose_output_pre}"
@@ -104,7 +108,7 @@ run_test() {
       fi
       if [ "$mode" == "CONVERT_ANY" ];then
           python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "${pytest_select}" > "${verbose_output}"
-      fig
+      fi
       if [ "$mode" == "CONVERT_SAFE" ];then
           python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "${pytest_select}" > "${verbose_output}"
       fi

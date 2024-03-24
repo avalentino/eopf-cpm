@@ -9,18 +9,15 @@ from eopf.exceptions.errors import XmlXpathError
 
 
 @overload
-def parse_xml(_arg1: TextIOWrapper) -> Any:
-    ...
+def parse_xml(_arg1: TextIOWrapper) -> Any: ...
 
 
 @overload
-def parse_xml(_arg1: TextIO) -> Any:
-    ...
+def parse_xml(_arg1: TextIO) -> Any: ...
 
 
 @overload
-def parse_xml(_arg1: str) -> Any:
-    ...
+def parse_xml(_arg1: str) -> Any: ...
 
 
 def parse_xml(path: str) -> Any:

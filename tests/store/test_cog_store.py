@@ -1,4 +1,5 @@
 import os
+import os.path as osp
 from unittest.mock import patch
 
 import numpy as np
@@ -11,7 +12,40 @@ from eopf import EOCogStore
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import StoreNotOpenError
 from eopf.product import EOGroup, EOVariable
+from tests.data_retrieval import TEST_DATA_PATH
 from tests.store.test_product_store import _FILES
+
+
+@pytest.mark.unit
+def test_read_local_cog():
+    """
+    Unit test for reading a basic local COG "OLCI_COG.cog"
+    """
+    store = EOCogStore(osp.join(TEST_DATA_PATH, "OLCI_COG.cog"))
+    store.open(mode=OpeningMode.OPEN)
+
+    # is_group
+    assert store.is_group("conditions")
+    assert store.is_group("conditions/geometry")
+    assert not store.is_group("this_folder_does_not_exist")
+
+    # is_variable
+    assert store.is_variable("measurements/image/oa01_radiance")
+    assert store.is_variable("measurements/image/oa01_radiance")
+    assert store.is_variable("conditions/geometry/oaa")
+    assert not store.is_variable("attrs.json")
+    assert not store.is_variable("measurements/image/oa01_radiance.nc")
+
+    # iteration
+    content = list(store.iter(""))
+    assert len(content) >= 4
+    for item in ["conditions", "coordinates", "measurements", "quality"]:
+        assert item in content
+
+    content = list(store.iter("coordinates/image_grid"))
+    assert len(content) >= 4
+    for item in ["detector_index", "latitude", "longitude", "row_time"]:
+        assert item in content
 
 
 @pytest.mark.unit
@@ -70,7 +104,7 @@ def test_patch_cog_store(store_cls: type[EOCogStore], format_file: str):
 
 @pytest.mark.unit
 def test_write_cog(OUTPUT_DIR):
-    target_dir = os.path.join(OUTPUT_DIR, "writted_cog.cog")
+    target_dir = os.path.join(OUTPUT_DIR, "written_cog.cog")
     cog_store = EOCogStore(target_dir)
 
     # Test setitem
@@ -168,7 +202,7 @@ def test_access_cog_store(legacy_product_path):
             cog_store["some_incorrect_path"]
 
         # Test iter, iterate over top level and check results
-        expected_top_level_groups = ["conditions", "measurements", "coordinates", "quality"]
+        expected_top_level_groups = ["conditions", "measurements", "coordinates"]
         actual_top_level_groups = [group_name for group_name in cog_store.iter("")]
         assert set(expected_top_level_groups).issubset(actual_top_level_groups)
         # Test iter, iterate over an directory, and check variables

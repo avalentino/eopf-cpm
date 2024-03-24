@@ -23,7 +23,7 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
     """
     # Dictionary with all issues per milestone
-    all_issues: Dict = {}
+    all_issues: Dict = {"released": {}, "unreleased": {}}
 
     # Connection
     # private token or personal token authentication (self-hosted GitLab instance)
@@ -38,30 +38,48 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
         for milestone in project.releases.list(get_all=True)
     ]
 
-    milestone_list = zip(
-        [milestone.attributes["name"] for milestone in project.releases.list(get_all=True)],
+    release_list = zip(
+        [release.attributes["name"] for release in project.releases.list(get_all=True)],
         datetime_list,
     )
+    # Get all active milestone
+    active_milestone_list = [x for x in project.milestones.list(get_all=True) if x.expired is False]
 
-    # Fill the json file with the information of each milestone
-    for milestone_info in list(milestone_list):
-        milestone_name, milestone_date = milestone_info[0], milestone_info[1]
-        closed_issues = project.issues.list(state="closed", milestone=milestone_name)
-        open_issues = project.issues.list(state="opened", milestone=milestone_name)
-        all_issues[milestone_name] = {
-            "release_date": milestone_date,
+    # Build a dictionary with the information of each release
+    for release_info in list(release_list):
+        release_name, release_date = release_info[0], release_info[1]
+        closed_issues = project.issues.list(state="closed", milestone=release_name)
+        open_issues = project.issues.list(state="opened", milestone=release_name)
+        all_issues["released"][release_name] = {
+            "release_date": release_date if release_date else "Unknown",
             "issues": [
                 {
                     "id": x.attributes["iid"],
                     "state": x.attributes["state"],
                     "title": x.attributes["title"],
                 }
-                for x in closed_issues + open_issues  # type: ignore
+                for x in open_issues + closed_issues  # type: ignore
+            ],
+        }
+
+    # Add information on unreleased milestones in the dictionary
+    for active_milestone_info in active_milestone_list:
+        milestone_name, milestone_date = active_milestone_info.title, active_milestone_info.due_date
+        closed_issues = project.issues.list(state="closed", milestone=milestone_name)
+        open_issues = project.issues.list(state="opened", milestone=milestone_name)
+        all_issues["unreleased"][milestone_name] = {
+            "due_date": milestone_date if milestone_date else "Unknown",
+            "issues": [
+                {
+                    "id": x.attributes["iid"],
+                    "state": x.attributes["state"],
+                    "title": x.attributes["title"],
+                }
+                for x in open_issues + closed_issues  # type: ignore
             ],
         }
 
     # Write the final dirctionary to a Python file
-    print("json path vaut: ", json_path)
     with open(json_path, "w") as fp:
         json.dump(all_issues, fp)
 
@@ -86,8 +104,18 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
         mdFile = MdUtils(file_name=markdown_path, title="EOPF-CPM changelog file")
         mdFile.new_paragraph("All notable changes to the EOPF-CPM are documented in this file. \n\n")
 
-        for milestone, content in issue_dict.items():
-            mdFile.new_header(level=1, title="Milestone " + milestone + " - " + content["release_date"])
+        # Construct section for unreleased milestones
+        mdFile.new_header(level=1, title="Future/unreleased milestones")
+        for milestone, content in issue_dict["unreleased"].items():
+            mdFile.new_header(level=2, title="Milestone " + milestone + " - Due date: " + content["due_date"])
+            if len(content["issues"]) != 0:
+                mdFile.new_paragraph(Tomark.table(content["issues"]))
+            mdFile.write("\n\n")
+
+        # Construct section for passed releases
+        mdFile.new_header(level=1, title="Past releases")
+        for milestone, content in issue_dict["released"].items():
+            mdFile.new_header(level=2, title="Milestone " + milestone + " - Release date: " + content["release_date"])
             if len(content["issues"]) != 0:
                 mdFile.new_paragraph(Tomark.table(content["issues"]))
             mdFile.write("\n\n")

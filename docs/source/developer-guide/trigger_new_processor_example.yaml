@@ -10,7 +10,7 @@ general_configuration: # Optional
     level: DEBUG
   # setup a basic logging configuration
   triggering__use_basic_logging: true
-  # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
+  # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
   ###dask__export_graphs: ./graphs/

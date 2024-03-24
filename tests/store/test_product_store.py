@@ -13,6 +13,7 @@ from hypothesis import strategies as st
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
@@ -117,9 +118,9 @@ def zarr_file(OUTPUT_DIR: str):
 
 @pytest.mark.unit
 def test_load_product_from_zarr(dask_context, zarr_file: str):
-    product = EOProduct("a_product", url=zarr_file)
+    product = EOProduct("a_product")
     print(f"store: {zarr_file}")
-    with product.open(mode=OpeningMode.OPEN):
+    with product.open(mode=OpeningMode.OPEN, url=zarr_file):
         product.load()
         assert product.attrs["top_level"]
         assert_contain(product, "coordinates", EOGroup)
@@ -225,7 +226,7 @@ def test_write_stores(dask_context, store: Type[EOProductStore], file, decoder_t
         store_instance["a_group/a_variable"] = EOVariable(data=[])
         store_instance["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["a"])
 
-    decoder = decoder_type(store_instance.url, mode=OpeningMode.OPEN.value.file_opening_mode)
+    decoder = decoder_type(file, mode=OpeningMode.OPEN.value.file_opening_mode)
     assert dict(decoder["a_group"].attrs) == {"description": "value"}
 
     assert decoder["a_group"] is not None
@@ -457,12 +458,16 @@ def test_convert(dask_context, read_write_stores):
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
+    product = init_product("a_product")
+    with product.open(
+        mode=OpeningMode.CREATE_OVERWRITE,
+        storage_driver=cls_read_store,
+        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
+    ):
         product.write()
     converted_store = convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
-    new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
-    with new_product.open(mode=OpeningMode.OPEN):
+    new_product = EOProduct("new_one")
+    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=converted_store.url):
         new_product["measurements"]
         new_product["coordinates"]
 
@@ -475,8 +480,12 @@ def test_convert_file(dask_context, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product", storage_driver=cls_read_store, url=_FILES[f"{_FORMAT[cls_read_store]}0"])
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE):
+    product = init_product("a_product")
+    with product.open(
+        mode=OpeningMode.CREATE_OVERWRITE,
+        storage_driver=cls_read_store,
+        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
+    ):
         product.write()
     print(product._url)
     if isinstance(cls_read_store, EONetCDFStore):
@@ -486,8 +495,8 @@ def test_convert_file(dask_context, read_write_stores):
         _FILES[f"{_FORMAT[cls_write_store]}1"],
         target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE},
     )
-    new_product = EOProduct("new_one", storage_driver=cls_write_store, url=converted_store.url)
-    with new_product.open(mode=OpeningMode.OPEN):
+    new_product = EOProduct("new_one")
+    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=converted_store.url):
         new_product["measurements"]
         new_product["coordinates"]
         new_product.measurements
@@ -539,7 +548,7 @@ def test_convert_file(dask_context, read_write_stores):
         (
             EOZarrStore,
             f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
-            dict(s3=S3_CONFIG_REAL),
+            S3_CONFIG_REAL,
         ),
         (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
         (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
@@ -547,16 +556,18 @@ def test_convert_file(dask_context, read_write_stores):
             EOSafeStore,
             f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
             + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
-            dict(s3=S3_CONFIG_REAL),
+            S3_CONFIG_REAL,
         ),
         # (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage_driver=store, url=path)
-    with product.open(storage_options=open_kwargs):
+    url = AnyPath(path, **dict(open_kwargs))
+    product = EOProduct("s3_test_product")
+    with product.open(storage_driver=store, url=url):
         product.load()
+        product.compute()
         print(*product)
 
 
@@ -606,9 +617,10 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
 )
 def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
-    product = EOProduct("s3_test_product", storage_driver=store, url=path)
+    url = AnyPath(path, **open_kwargs)
+    product = EOProduct("s3_test_product")
     with pytest.raises(FileNotFoundError):
-        with product.open(storage_options=open_kwargs):
+        with product.open(storage_driver=store, url=url):
             print(*product)
 
 
@@ -625,13 +637,15 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
     ],
 )
 def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
-    in_store = EOZarrStore(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip")
-    out_store = w_store(w_path)
+    in_path = AnyPath(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **S3_CONFIG_REAL)
+    in_store = EOZarrStore(in_path)
+    out_path = AnyPath(w_path, **w_kwargs)
+    out_store = w_store(out_path)
     convert(
         in_store,
         out_store,
-        dict(S3_CONFIG_REAL),
-        dict(storage_options=w_kwargs, mode=OpeningMode.APPEND),
+        dict(),
+        dict(mode=OpeningMode.APPEND),
     )
 
 
@@ -646,8 +660,8 @@ def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[
 )
 def test_iterate_variables_and_groups(store_cls, target: str, store_params):
     store = store_cls
-    product = EOProduct("opened_product", storage_driver=store, url=target)
-    with product.open(**store_params):
+    product = EOProduct("opened_product")
+    with product.open(**store_params, storage_driver=store, url=target):
         for item in product.walk():
             if isinstance(item, EOGroup):
                 # initial condition: nothing loaded

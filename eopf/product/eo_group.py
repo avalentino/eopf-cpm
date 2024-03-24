@@ -103,9 +103,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             sub_container[subkeys] = value
             return
 
-        # Don't allow object overwriting ?
-        if key in self:
-            warnings.warn(f"Object {key} already exist in {self.name}")
         if isinstance(value, EOGroup):
             self._add_local_group(key, value)
         else:

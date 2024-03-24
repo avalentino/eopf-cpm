@@ -124,7 +124,6 @@ class EORechunkingUnit(EOProcessingUnit):
 
 
 class EOConstantUnit(EOProcessingUnit):
-
     """Add a constant variable in the product"""
 
     def run(

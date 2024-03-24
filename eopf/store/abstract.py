@@ -6,6 +6,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
@@ -50,19 +51,28 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     @classmethod
     def create_product(
         cls,
-        url: str,
+        url: str | AnyPath,
         name: str,
         attrs: Optional[MutableMapping[str, Any]] = None,
         product_type: str = "",
         strict: bool = False,
+        **kwargs: Any,
     ) -> "EOProduct":
-        return EOProduct(name=name, storage_driver=cls, url=url, type=product_type, strict=strict, attrs=attrs)
+        return EOProduct(
+            name=name,
+            storage_driver=cls,
+            url=url,
+            type=product_type,
+            strict=strict,
+            attrs=attrs,
+            **kwargs,
+        )
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
-        self.url = url
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
-        if not self.is_valid_url(url):
+        if not self.is_valid_url(self.url):
             raise EOStoreInvalidPathError(
                 f"{url} is no a valid filename for store {self.__class__.__name__}"
                 f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
@@ -118,6 +128,24 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     def is_open(self) -> bool:
         return self._status == StorageStatus.OPEN
+
+    def check_is_opened(self) -> None:
+        """
+        Check if the store is opened. Raises an exception if not.
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        StoreNotOpenError
+            Trying to use a store before opening it.
+
+        See Also
+        --------
+        """
+        if self.status != StorageStatus.OPEN:
+            raise StoreNotOpenError("Store must be open before access to it")
 
     def write(self) -> None:
         """
@@ -256,7 +284,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self._status
 
     @staticmethod
-    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
+    def guess_can_read(file_path: str | AnyPath) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
@@ -272,7 +300,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return False
 
     @staticmethod
-    def is_valid_url(file_path: str) -> bool:
+    def is_valid_url(file_path: str | AnyPath) -> bool:
         """
         Test if it is a valid path to write a product
         Parameters

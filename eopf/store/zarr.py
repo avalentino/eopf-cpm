@@ -1,210 +1,528 @@
-from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
+from collections.abc import MutableMapping
+from pathlib import PurePosixPath
+from typing import Any, Dict, Iterator, Optional
+from warnings import warn
 
-import zarr
+from dask import delayed
+from dask.delayed import Delayed
+from numcodecs import Blosc
+from xarray import Dataset, open_zarr
 
-from eopf.accessor.abstract import EOAccessor
-from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
+from eopf.exceptions.errors import (
+    EOGroupReadError,
+    EOVariableReadError,
+    StoreInvalidMode,
+    StoreLoadFailure,
+    StoreWriteFailure,
+)
+from eopf.exceptions.warnings import AlreadyClose, AlreadyOpen, XarrayStoreWarning
+from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
+from ..product.eo_object import EOObject
+from .mapping_factory import EOMappingFactory
+
+# Warning : do not remove this is the factory registry mecanism
 
 
 @EOStoreFactory.register_store("zarr")
 class EOZarrStore(EOProductStore):
-    """Store representation to access to a Zarr EOProduct on the given URL.
 
-    Url can be used to access to S3 and/or zip files.
+    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+    DEFAULT_COMPRESSION_LEVEL = 3
+    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+    DEFAULT_COMPRESSOR = Blosc(
+        cname=DEFAULT_COMPRESSION_ALGORITHM,
+        clevel=DEFAULT_COMPRESSION_LEVEL,
+        shuffle=DEFAULT_SHUFFLE,
+    )
+    DEFAULT_ZARR_EXTENSION = ".zarr"
 
-    .. warning::
-        zip file on S3 is not available in writing mode.
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: dict[str, Any]) -> None:
+        """
+        Initializes the XarrayStore
 
-    Parameters
-    ----------
-    url: str
-        path url or the target store
+        Parameters
+        ----------
+        url: str|AnyPath
+            file system path to a product
+        args:
+            None
+        kwargs:
+            None
 
-    Attributes
-    ----------
-    url: str
-        url to the target store
+        Raises
+        -------
 
-    Examples
-    --------
-    >>> zarr_store = EOZarrStore("zip::s3://eopf_storage/S3A_OL_1_EFR___LN1_O_NT_002.zarr")
-    >>> product = EOProduct("OLCI Product", storage=zarr_store)
-    >>> with open_store(product, storage_options=storage_options):
-    ...    measurements = product["/measurements"]
-
-    Notes
-    -----
-    URL can be one of the following format:
-
-        * <path_to_my_file>
-        * s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-        * zip::s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-
-    Storage options is used to identify s3 storage:
-        >>> storage_options = dict(
-        ...     key="access_key",
-        ...     secret="secret_key",
-        ...     client_kwargs={
-        ...         "endpoint_url": "my_endpoint",
-        ...         "region_name": "region_name"
-        ...     }
-        ... )
-
-    See Also
-    -------
-    zarr.storage
-    """
-
-    URL_VALIDITY_DESCRIPTION = "Filename with .zarr or .zarr.zip"
-    PRODUCT_VALIDITY_DESCRIPTION = "Folder with .zarr extension or zip file with .zarr.zip extension"
-    EXTENSION = ".zarr"
-
-    # docstr-coverage: inherited
-    def __init__(self, url: str | AnyPath | zarr.storage.Store, *args: Any, **kwargs: Any) -> None:
-        accessor_input = None
-        if isinstance(url, zarr.storage.Store):
-            accessor_input = url
-            # use a placeholder as URL, to tell other functions that a store instance was passed
-            super().__init__("zarr.storage.Store", *args, **kwargs)
+        Returns
+        -------
+        """
+        if isinstance(url, str):
+            self.url: AnyPath = AnyPath(url, **kwargs)
         else:
-            super().__init__(url, *args, **kwargs)
-            accessor_input = self.url
+            self.url = url
+        self._status: StorageStatus = StorageStatus.CLOSE
+        self._is_loaded: bool = False
+        self._delayed_list: list[Delayed] = list()
+        self._eop: Optional[EOProduct] = None
+        self._mapping: Dict[str, Any] = {}
+        self._delayed_writing: bool = True
+        self._compressor: Any = None
+        self._mode: OpeningMode = OpeningMode.OPEN
+        self._read_zarr_kwargs: dict[str, Any] = dict()
+        self._write_zarr_kwargs: dict[str, Any] = dict()
+        self._eov_kwargs: dict[str, Any] = dict()
 
-        self._sub_accessor: EOZarrAccessor = EOZarrAccessor(accessor_input, *args, **kwargs)
-        # docstr-coverage: inherited
+    def __getitem__(self, key: str) -> "EOObject":
+        """
+        Retrieves an EOVariable
+
+        Parameters
+        ----------
+        key: str
+            a EOProduct path as str
+
+        Raises
+        -------
+        StoreNotOpenError
+        EOGroupReadError
+        EOVariableReadError
+
+        Returns
+        -------
+        EOObject
+        """
+        if self._status == StorageStatus.CLOSE:
+            raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return EOVariable("")
+
+        var_zarray_fspath = self.url / key / ".zarray"
+        var_eopath = PurePosixPath(key)
+        var_name = var_eopath.name
+        group_eopath = var_eopath.parent
+        group_fspath = self.url / str(group_eopath)
+
+        if not group_fspath.exists():
+            raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
+
+        if not var_zarray_fspath.exists():
+            warn(
+                "Only EOVariables can be retrieved",
+                XarrayStoreWarning,
+            )
+            return EOVariable("")
+
+        try:
+            ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
+            eo_obj: EOObject = EOVariable(
+                name=var_name,
+                data=ds[var_name],
+                attrs=ds[var_name].attrs,
+                **self._eov_kwargs,
+            )
+            ds.close()
+        except Exception as err:
+            raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
+
+        return eo_obj
 
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        consolidated: bool = True,
         delayed_writing: bool = True,
-        zarr_kwargs: Optional[dict[str, Any]] = None,
-        dask_kwargs: Optional[dict[str, Any]] = None,
-        mask_and_scale: bool = True,
+        chunking: Optional[dict[str, Any]] = None,
+        compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
     ) -> "EOProductStore":
-        """Open the store in the given mode
-
-        library specifics parameters :
-            - compressor : numcodecs compressor. ex : Blosc(cname="zstd", clevel=3, shuffle=Blosc.BITSHUFFLE)
+        """
+        Opens the store
 
         Parameters
         ----------
-        mode: OpeningMode, optional
-            mode to open the store
-        consolidated: bool
-            in reading mode, indicate if consolidate metadata file should be use or not
+        mode: OpeningMode
+            default OPEN
         delayed_writing: bool
-            writing should be made when closing or when setting an item
-        zarr_kwargs: dict
-            kwargs passed to the zarr library
-        dask_kwargs: dict
-            kwargs for dask
-        mask_and_scale: bool
-           toggle scaling and masking of read data.
-        **kwargs: Any
-            extra kwargs of open on library used.
-        """
-        if (
-            mode == OpeningMode.CREATE
-            and self.guess_can_read(self.url)
-            and not self.url.basename == "zarr.storage.Store"
-        ):
-            raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting",
-            )
+            default True
+        mapping_manager: EOMappingManager
+            default EOPFMappingManager
+        chunking: Optional[dict]
+            chunking to be used upon reading
+        compressor: ANY
+            default DEFAULT_COMPRESSOR
+        kwargs:
+            read_zarr_kwargs: Xarray open_zarr kwargs
+            write_zarr_kwargs: Xarray Dataset to_zarr kwargs
 
-        # ~ self._sub_accessor = EOZarrAccessor(self.url)
-        self._sub_accessor.open(mode, consolidated, delayed_writing, zarr_kwargs, dask_kwargs, mask_and_scale, **kwargs)
-        super().open()
+        Raises
+        -------
+        StoreInvalidMode
+
+        Returns
+        -------
+        EOProductStore
+        """
+        if self._status == StorageStatus.OPEN:
+            warn("Store was already opened", AlreadyOpen)
+            return self
+
+        self._mode = mode
+
+        if mode in [OpeningMode.OPEN]:
+            # in order to use the short names we have to retrieve the mapping
+            self._chunking = chunking
+
+            # get xarray open_zarr kwargs
+            if "open_zarr_kwargs" in kwargs:
+                self._read_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
+
+            # get EOVariable kwargs
+            if "eov_kwargs" in kwargs:
+                self._eov_kwargs = kwargs.pop("eov_kwargs")
+
+        elif mode in [OpeningMode.CREATE]:
+            self._delayed_writing = delayed_writing
+            self._compressor = compressor
+
+            # get xarray to_zarr kwargs
+            if "to_zarr_kwargs" in kwargs:
+                self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
+
+        else:
+            raise StoreInvalidMode(f"{mode}")
+
+        self._status = StorageStatus.OPEN
+
         return self
 
-    # docstr-coverage: inherited
     def close(self) -> None:
-        if self.status is StorageStatus.OPEN:
-            self.sub_accessor.close()
-            # ~ self._sub_accessor = None
-        super().close()
+        """
+        Closes the store
+        """
+        if self._status == StorageStatus.CLOSE:
+            warn("Store already closed", AlreadyClose)
 
-    # docstr-coverage: inherited
-    def is_group(self, path: str) -> bool:
-        return self.sub_accessor.is_group(path)
+        self._mode = OpeningMode.OPEN
+        self._compressor = None
+        self._delayed_writing = True
+        self._is_loaded = False
+        self._delayed_list = []
+        self._mapping = {}
+        self._chunking = {}
+        self._read_zarr_kwargs = {}
+        self._write_zarr_kwargs = {}
+        self._eov_kwargs = {}
+        if isinstance(self._eop, EOProduct):
+            self._eop.close()
 
-    # docstr-coverage: inherited
-    def is_variable(self, path: str) -> bool:
-        return self.sub_accessor.is_variable(path)
+        self._status = StorageStatus.CLOSE
 
-    # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        self.sub_accessor.write_attrs(group_path, attrs)
+    def load(self, name: str = "", **kwargs: Any) -> Optional[EOProduct]:
+        """
+        Creates and returns an EOProduct
 
-    def write(self) -> None:
-        self.sub_accessor.write()
+        Parameters
+        ----------
+        name: str
+            Name of the EOProduct
+        kwargs:
+            eop_kwargs: EOProduct init kwargs
+            eov_kwargs: EOVariable init kwargs
 
-    # docstr-coverage: inherited
-    def iter(self, path: str) -> Iterator[str]:
-        return self.sub_accessor.iter(path)
+        Raises
+        -------
+        StoreNotOpenError
+        StoreLoadFailure
 
-    def __getitem__(self, key: str) -> "EOObject":
-        return self.sub_accessor.__getitem__(key)
+        Returns
+        -------
+        Optional[EOProduct]
+        """
+        if self._status == StorageStatus.CLOSE:
+            raise StoreNotOpenError()
 
-    def __setitem__(self, key: str, value: "EOObject") -> None:
-        self.sub_accessor.__setitem__(key, value)
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return None
 
-    def __delitem__(self, key: str) -> None:
-        self.sub_accessor.__delitem__(key)
+        if self._is_loaded:
+            return self._eop
 
-    def __len__(self) -> int:
-        return len(self.sub_accessor)
+        # get EOProduct kwargs
+        if "eop_kwargs" in kwargs:
+            eop_kwargs = kwargs.pop("eop_kwargs")
+            if "mapping_factory" in eop_kwargs:
+                eop_mapping_factory = eop_kwargs["mapping_factory"]
+        else:
+            eop_mapping_factory = EOMappingFactory()
+            eop_kwargs = dict()
 
-    def __iter__(self) -> Iterator[str]:
-        return self.sub_accessor.__iter__()
+        try:
+            # read EOProduct attrs
+            ds = open_zarr(self.url.path, **self._read_zarr_kwargs)
+            eop_attrs = ds.attrs
+            ds.close()
+
+            # create EOProduct
+            if len(self._mapping) > 0:
+                type = self._mapping["recognition"]["product_type"]
+            else:
+                type = ""
+
+            # create EOProduct
+            self._eop = EOProduct(
+                name=name,
+                attrs=eop_attrs,
+                type=type,
+                mapping_factory=eop_mapping_factory,
+                **eop_kwargs,
+            )
+
+            # iterate over each group and add groups/eovariable
+            for group in self._iter_groups():
+                group_fspath = AnyPath(group)
+                ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
+                group_eopath = PurePosixPath(group_fspath.relpath(self.url))
+                self._eop.add_group(name=str(group_eopath), attrs=ds.attrs)
+                # iterate over all variables in dataset, including the coordinates
+                for var_name in ds:
+                    var_eopath = group_eopath / var_name
+                    self._eop.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
+                ds.close()
+
+        except Exception as err:
+            raise StoreLoadFailure(f"{err}")
+
+        self._is_loaded = True
+        return self._eop.open()
+
+    def _iter_groups(self) -> Iterator[str]:
+        """
+        Iterates over folders on disk and returns the paths to those representing groups as string
+
+        Returns
+        -------
+        Iterator[str]
+        """
+        for cur_path, _, files in self.url._fs.walk(self.url.path):
+            if cur_path != self.url.path:
+                if ".zgroup" in files:
+                    yield cur_path
+
+    def _write_eog(self, group_fspath: AnyPath, eo_obj: EOGroup | EOProduct) -> None:
+        """
+        Creates and returns an EOProduct
+
+        Parameters
+        ----------
+        group_fspath: Path
+            group path inside the product
+        eo_obj: EOObject
+            EOObject to be written
+
+        Raises
+        -------
+        StoreWriteFailure
+        """
+        data_vars: dict[str, Any] = dict()
+        coords_vars: dict[str, Any] = dict()
+
+        try:
+            # building data and coordinates dict
+            for var_name, var in eo_obj.variables:
+                data_vars[var_name] = var._data
+                for coord_name in var._data.coords:
+                    if coord_name not in coords_vars:
+                        coords_vars[str(coord_name)] = var._data.coords[str(coord_name)]
+
+            # create xarray dataset with data and coords
+            ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+            # create writing or delayed objects
+            encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
+            if self._delayed_writing:
+                delayed_zarr = delayed(
+                    ds.to_zarr(
+                        store=group_fspath.path,
+                        group=eo_obj.name,
+                        encoding=encoding,
+                        **self._write_zarr_kwargs,
+                    ),
+                )
+                self._delayed_list.append(delayed_zarr)
+            else:
+                ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding, **self._write_zarr_kwargs)
+            ds.close()
+        except Exception as err:
+            raise StoreWriteFailure(f"{err}")
+
+        # recursiverly write sub_groups
+        for _, sub_group in eo_obj.groups:
+            sub_group_path = group_fspath / eo_obj.name
+            self._write_eog(sub_group_path, sub_group)
+
+    def __setitem__(self, __key: str, __value: EOObject) -> None:
+        """
+        Writes and EOProduct/EOGroup to disk
+
+        Parameters
+        ----------
+        __key: str
+            group path inside the product
+        __value: EOObject
+            EOObject to be written
+
+        Raises
+        -------
+        StoreWriteFailure
+        """
+        if self._mode != OpeningMode.CREATE:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return
+
+        self._delayed_list = []
+        if isinstance(__value, EOProduct):
+            if __key == "":
+                product_name = __value.get_default_file_name_no_extension()
+                product_name_with_extension = product_name + self.DEFAULT_ZARR_EXTENSION
+                group_fspath: AnyPath = self.url / product_name_with_extension
+                group_fspath.mkdir()
+            else:
+                group_fspath = self.url
+            self._write_eog(group_fspath, __value)
+        elif isinstance(__value, EOGroup):
+            if __key != "":
+                group_fspath = self.url / __key
+            else:
+                group_fspath = self.url
+            self._write_eog(group_fspath, __value)
+        else:
+            warn("Only EOProducts and EOGroups can be written", XarrayStoreWarning)
+
+        if self._delayed_writing:
+            compute(self._delayed_list)
+            self._delayed_list = []
 
     @property
-    def sub_accessor(self) -> EOAccessor:
-        if self.status is StorageStatus.CLOSE or self._sub_accessor is None:
-            raise StoreNotOpenError("Store must be open before access to it")
-        return self._sub_accessor
+    def status(self) -> StorageStatus:
+        """
+        Retrieve the current status (open or close) of this store
 
-    def set_scale_and_mask(self, new_val: bool) -> None:
-        self.sub_accessor.scale_and_mask = new_val
+        Returns
+        -------
+        StorageStatus
+        """
+        return self._status
 
-    # docstr-coverage: inherited
-    @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
-        # Special case when directly providing a ZarrStore
-        if path_obj.basename == "zarr.storage.Store":
+    @property
+    def mode(self) -> OpeningMode:
+        """
+        Retrieve the current mode
+        Returns
+        -------
+        StorageStatus
+        """
+        return self._mode
+
+    def _zgroup_exists(self, path: str) -> bool:
+        """
+        Check if the path has a file .zgroup
+
+        Parameters
+        ----------
+        path: Path
+            path inside the product
+
+        Returns
+        -------
+        bool
+        """
+        zgroup_fspath: AnyPath = self.url / path / ".zgroup"
+        if zgroup_fspath.exists():
             return True
-        # special case when reading with kerchunk ( netcdfAccessor )
-        if path_obj.protocol == "reference":
-            return True
-        # normal case
-        if not path_obj.exists():
+        else:
             return False
-        if path_obj.suffix in [".zarr", ".zip"] and (path_obj / ".zattrs").exists():
-            return True
-        return False
 
-    @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
-        # Special case when directly providing a ZarrStore
-        if path_obj.basename == "zarr.storage.Store":
-            return True
-        # special case when reading with kerchunk ( netcdfAccessor )
-        if path_obj.protocol == "reference":
-            return True
+    def is_group(self, path: str) -> bool:
+        """
+        Check if the path coresponds to an EOGroup
 
-        return path_obj.suffixes is not None and ".zarr" in path_obj.suffixes and path_obj.suffix in [".zarr", ".zip"]
+        Parameters
+        ----------
+        path: Path
+            path inside the product
+
+        Returns
+        -------
+        bool
+        """
+        if self._status == StorageStatus.CLOSE:
+            raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return False
+
+        if self._zgroup_exists(path):
+            return True
+        else:
+            return False
+
+    def is_variable(self, path: str) -> bool:
+        """
+        Check if the path coresponds to an EOVariable
+
+        Parameters
+        ----------
+        path: Path
+            path inside the product
+
+        Returns
+        -------
+        bool
+        """
+        if self._status == StorageStatus.CLOSE:
+            raise StoreNotOpenError()
+
+        if self._mode != OpeningMode.OPEN:
+            warn(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+                XarrayStoreWarning,
+            )
+            return False
+
+        if not self._zgroup_exists(path):
+            return True
+        else:
+            return False
+
+    def iter(self, path: str = "") -> Iterator[str]:
+        """No functionality"""
+        yield ""
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        """No functionality"""
+        return super().write_attrs(group_path, attrs)
+
+    def __len__(self) -> int:
+        """No functionality"""
+        return super().__len__()

@@ -572,7 +572,7 @@ class AnyPath:
         out = self.copy()
         if out._path == self._fs.root_marker:
             return out
-        basename_length = len(self.basename)
+        basename_length = len(self.basename())
         dir_path = self._path[:-basename_length]
 
         out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker

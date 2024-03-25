@@ -30,10 +30,12 @@ class EOAccessorFactory:
         if accessor_id is not None:
             if accessor_id in cls.accessor_ids:
                 return cls.accessor_ids[accessor_id](file_path, *args, **kwargs)
+            breakpoint()
             raise AccessorNotDefinedError(f"No registered accessor with format : {accessor_id}")
         for accessor_type in cls.accessor_types:
             if accessor_type.guess_can_read(file_path):
                 return accessor_type
+        breakpoint()
         raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod

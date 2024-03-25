@@ -130,7 +130,7 @@ class FindFormmater(AbstractMappingFormatter):
             # find all files matching the pattern
             files: list[AnyPath] = product_url.find(pattern)
             if len(files) == 0:
-                raise MappingFormatterError(f"No files under product {product_url} match pattern {pattern}")
+                return "NO FILE/DIR MATCH"
 
             # get relative path to the product url respective for the first file
             # we do not need the entire path since the accessor will know the product_url also
@@ -150,6 +150,31 @@ class CopyFormmater(AbstractMappingFormatter):
             raise MissingArgumentsMappingFormatterError("map missing")
 
         return kwargs["map"]
+
+
+@MappingFormatterFactory.register_formatter("is_optional")
+class IsOptionalFormmater(AbstractMappingFormatter):
+    def format(**kwargs: Any) -> dict[str, Any]:
+        """
+        If a key is not present in the eo_obj_description or the value of the key is equal to value,
+        the eo_obj_description will not be added in the parsed map
+        """
+        from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
+
+        if "eo_obj_description" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("eo_obj_description missing")
+        eo_obj_description = kwargs["eo_obj_description"]
+
+        if "key" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("key missing")
+        key = kwargs["key"]
+
+        if "value" not in kwargs:
+            raise MissingArgumentsMappingFormatterError("value missing")
+        value = kwargs["value"]
+
+        if key in eo_obj_description and eo_obj_description[key] != value:
+            return eo_obj_description
 
 
 @MappingFormatterFactory.register_formatter("unroll")
@@ -503,6 +528,7 @@ class EOSafeStore2(EOProductStore):
         try:
             data_with_coord = eov._data.assign_coords(coords_dict)
         except Exception as err:
+            breakpoint()
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
         return eov._init_similar(data_with_coord)
@@ -580,26 +606,25 @@ class EOSafeStore2(EOProductStore):
 
         product_file_path = self.url / file_path
 
+        # retrieve accesor configurations as kwargs
+        # the safe store is not aware of the logic of the accessor
+        # hence it will pass the accessor kwargs both to the init and open functions
+        # the accessor implementation should extract the propper arguments
+        accessor_config: dict[str, Any] = dict()
+        if "accessor_config" in eo_obj_description:
+            accessor_config = eo_obj_description["accessor_config"]
+
         # determine the accessor to be used
-        try:
-            accessor = self._accessor_factory.get_accessor(
-                file_path=product_file_path.path,
-                accessor_id=eo_obj_description["accessor_id"],
-            )
-        except Exception as err:
-            breakpoint()
-            raise MappingAccessorNotFoundError(
-                f'Accessor {eo_obj_description["accessor_idaccessor_id"]} can not be initialised: {err}',
-            )
+        accessor = self._accessor_factory.get_accessor(
+            file_path=product_file_path.path,
+            accessor_id=eo_obj_description["accessor_id"],
+            **accessor_config,
+        )
 
         # open accessor
         try:
             if accessor._status == AccessorStatus.CLOSE:
-                if "accessor_config" in eo_obj_description:
-                    open_params = eo_obj_description["accessor_config"]
-                else:
-                    open_params = {}
-                accessor.open(**open_params)
+                accessor.open(**accessor_config)
         except Exception as err:
             raise AccessorOpenError(f"{err}")
 

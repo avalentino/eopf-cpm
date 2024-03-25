@@ -30,12 +30,6 @@ if TYPE_CHECKING:  # pragma: no cover
 class MemMapAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        if not self.url.exists():
-            # resolve regex, assuming the pattern is inside the basename only
-            file_regex = self.url.basename
-            existing_urls = self.url.dirname().find(file_regex)
-            if len(existing_urls) > 0:
-                self.url = existing_urls[0]
 
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
@@ -92,7 +86,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
+    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match
 
@@ -109,7 +103,9 @@ class MemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        from ast import literal_eval
 
+        key = slice(*literal_eval(key))
         offset_in_bits = key.start
         length_in_bits = key.step
 
@@ -344,6 +340,9 @@ class FixedMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        from ast import literal_eval
+
+        key = slice(*literal_eval(key))
         offset_in_bits = key.start
         length_in_bits = key.stop - offset_in_bits
 

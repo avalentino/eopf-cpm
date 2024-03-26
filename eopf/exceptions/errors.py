@@ -228,6 +228,10 @@ class AccessorInvalidMappingParameters(AccessorError):
     """Raised when parameters from mapping are invalid"""
 
 
+class AccessorInitError(AccessorError):
+    """Raised when an accessor can not be initialised"""
+
+
 class AccessorOpenError(AccessorError):
     """Raised when an accessor can not be opened"""
 

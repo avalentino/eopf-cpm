@@ -4,7 +4,6 @@ from warnings import warn
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreInvalidRequestError
 from eopf.product import EOProduct, EOVariable
@@ -198,7 +197,11 @@ class EOSafeStore(EOProductStore):
         -------
         Optional["EOObject"]
         """
-        from eopf.exceptions.errors import AccessorOpenError, AccessorRetrieveError
+        from eopf.exceptions.errors import (
+            AccessorInitError,
+            AccessorOpenError,
+            AccessorRetrieveError,
+        )
 
         PATH_DELIMITER = ":"
 
@@ -224,16 +227,20 @@ class EOSafeStore(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
 
         # determine the accessor to be used
-        accessor = self._accessor_factory.get_accessor(
+        accessor_class = self._accessor_factory.get_accessor_class(
             file_path=product_file_path.path,
             accessor_id=eo_obj_description["accessor_id"],
-            **accessor_config,
         )
+
+        # init the accessor
+        try:
+            accessor = accessor_class(product_file_path, **accessor_config)
+        except Exception as err:
+            raise AccessorInitError(f"{err}")
 
         # open accessor
         try:
-            if accessor._status == AccessorStatus.CLOSE:
-                accessor.open(**accessor_config)
+            accessor.open(**accessor_config)
         except Exception as err:
             raise AccessorOpenError(f"{err}")
 

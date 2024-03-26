@@ -369,7 +369,7 @@ def test_load_product(product):
 
     with patch.object(EmptyTestStore, "load", return_value=(init_product("test"))) as mock_method:
         st = EmptyTestStore(url="").open(mode=OpeningMode.CREATE)
-        product = st.load()
+        product = st.load()  # noqa: F841
 
     assert mock_method.call_count == 1
 

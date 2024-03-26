@@ -1,26 +1,12 @@
 import collections
 import datetime
 from numbers import Number
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Callable,
-    Dict,
-    Hashable,
-    List,
-    Mapping,
-    Optional,
-    Sequence,
-    Tuple,
-    Union,
-)
+from typing import TYPE_CHECKING, Any, Mapping, Optional, Sequence
 
-import dask.array as da
 import numpy as np
 import xarray
 
 from eopf.common import date_utils
-from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 
 RESTRICTED_ATTRS = ["_ARRAY_DIMENSIONS"]
@@ -206,18 +192,6 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
 
 
-def xarray_to_data_map_block(
-    func: Callable[[Any], Any],
-    data_array: xarray.DataArray,
-    *args: Any,
-    **kwargs: Any,
-) -> da.Array:
-    array = data_array.data
-    if isinstance(array, da.Array):
-        return da.map_blocks(func, array, *args, **kwargs)
-    return func(array, *args, **kwargs)
-
-
 def bbox_block(
     x_block: np.ndarray[Any, np.dtype[Any]],
     y_block: np.ndarray[Any, np.dtype[Any]],
@@ -283,172 +257,6 @@ def bbox_block(
         i_min = j_min = max_index
         i_max = j_max = min_index
     return np.array([i_min, j_min, i_max, j_max]).reshape((4, 1, 1))
-
-
-def transformation_astype(eo_obj: EOObject, parameter: str) -> EOObject:
-    """Apply a specific dtype to a scaled variable
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: str
-        A string representation of numpy dtype
-    """
-    from eopf.product import EOVariable
-
-    try:
-        scale_dtype = np.dtype(parameter)
-    except KeyError:
-        KeyError("Unknown dtype")
-
-    if isinstance(eo_obj, EOVariable):
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=eo_obj.data.astype(scale_dtype),
-            attrs=eo_obj.attrs,
-            dims=eo_obj.dims,
-            parent=eo_obj.parent,
-        )
-        return eov
-    else:
-        return eo_obj
-
-
-def transformation_expand_dims(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Expand dims of EOVariables data
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    if not isinstance(eo_obj, EOVariable):
-        raise TypeError("Only eovariable accepted")
-    if "axis" not in parameter or "dimensions" not in parameter:
-        raise KeyError("Missing parameters")
-    eov = EOVariable(
-        name=eo_obj.name,
-        data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
-        attrs=eo_obj.attrs,
-        dims=parameter["dimensions"],
-        parent=eo_obj.parent,
-    )
-    return eov
-
-
-def transformation_squeeze(eo_obj: EOObject, parameter: Dict[str, Any]) -> EOObject:
-    """Squeeze EOVariables data such that dims of value 1 are removed
-
-    Parameters
-    ----------
-    eo_obj: EOVariable
-
-    parameter: Union[int, Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    if not isinstance(eo_obj, EOVariable):
-        raise TypeError("Only eovariable accepted")
-    if "axis" not in parameter or "dimensions" not in parameter:
-        raise KeyError("Missing parameters")
-
-    eov = EOVariable(
-        name=eo_obj.name,
-        data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
-        attrs=eo_obj.attrs,
-        dims=parameter["dimensions"],
-        parent=eo_obj.parent,
-        **eo_obj._kwargs,
-    )
-    return eov
-
-
-def transformation_transpose(eo_obj: EOObject, parameter: Union[List[int], Tuple[int]]) -> EOObject:
-    """Transpose EOVariables data such that raster dims are the last one in the list of dims
-
-    Parameters
-    ----------
-    eo_obj: EOObject
-
-    parameter: Union[List[int], Tuple[int]]
-        A list or tuple of data dimensions
-    """
-    if not isinstance(eo_obj, EOVariable):
-        raise TypeError("Only eovariable accepted")
-
-    eov = EOVariable(
-        name=eo_obj.name,
-        data=da.transpose(eo_obj.data, axes=parameter),
-        dims=eo_obj.dims,
-        attrs=eo_obj.attrs,
-        parent=eo_obj.parent,
-        **eo_obj._kwargs,
-    )
-    return eov
-
-
-def transformation_dimensions(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Replace the object dimension with the list of dimensions parameter"""
-    if isinstance(parameter, str):
-        parameter = parameter.split(" ")
-    eo_obj.assign_dims(parameter)
-    return eo_obj
-
-
-def transformation_attributes(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.update_attrs(parameter)
-    return eo_obj
-
-
-def transformation_sub_array(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Index the array according to the parameter. If the parameter is a single index, the dimension is removed."""
-    if not isinstance(eo_obj, EOVariable):
-        raise TypeError("Only eovariable accepted")
-    return eo_obj.isel(parameter)
-
-
-def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> np.ndarray[Any, Any]:
-    result = np.packbits(array, *args, **kwargs)
-    return result.squeeze(axis=kwargs["axis"])
-
-
-def transformation_pack_bits(eo_obj: EOObject, parameter: Any) -> EOObject:
-    """Pack bit the parameter dimension of eo_obj."""
-
-    if not isinstance(eo_obj, EOVariable):
-        raise TypeError("Only eovariable accepted")
-    attrs = eo_obj.attrs
-    dims = list(eo_obj.dims)
-    if isinstance(parameter, str):
-        dim_key = parameter
-        dim_index = dims.index(parameter)
-    else:
-        dim_key = dims[parameter]
-        dim_index = parameter
-
-    kwargs = {"axis": dim_index, "drop_axis": dim_index, "bitorder": "little"}
-    # drop_axis is used by dask to estimate the new shape.
-    # axis and bitorder are packbits parameters.
-    data = xarray_to_data_map_block(_block_pack_bit, eo_obj._data, **kwargs)
-    dims.remove(dim_key)
-    return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
-
-
-def transformation_rechunk(eo_obj: EOObject, parameter: dict[str, Any]) -> "EOVariable":
-    """Pack bit the parameter dimension of eo_obj."""
-
-    if not isinstance(eo_obj, EOVariable):
-        return eo_obj
-
-    chunk_size_by_dim: dict[Hashable, int] = dict()
-    for dim, size in eo_obj.sizes.items():
-        if dim in parameter:
-            chunk_size_by_dim[dim] = parameter[str(dim)]
-
-    return eo_obj.chunk(chunk_size_by_dim)
 
 
 def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:

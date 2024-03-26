@@ -8,7 +8,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreInvalidRequestError
 from eopf.product import EOProduct, EOVariable
-from eopf.product.utils import (
+from eopf.product.utils.transformers_utils import (
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,

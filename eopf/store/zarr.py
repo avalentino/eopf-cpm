@@ -62,10 +62,8 @@ class EOZarrStore(EOProductStore):
         Returns
         -------
         """
-        if isinstance(url, str):
-            self.url: AnyPath = AnyPath(url, **kwargs)
-        else:
-            self.url = url
+
+        self.url: AnyPath = AnyPath.cast(url=url, kwargs=kwargs)
         self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
         self._delayed_list: list[Delayed] = list()
@@ -107,11 +105,11 @@ class EOZarrStore(EOProductStore):
             )
             return EOVariable("")
 
-        var_zarray_fspath = self.url / key / ".zarray"
+        var_zarray_fspath = self.url / key / ".zarray"  # type: ignore
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
         group_eopath = var_eopath.parent
-        group_fspath = self.url / str(group_eopath)
+        group_fspath: AnyPath = self.url / str(group_eopath)
 
         if not group_fspath.exists():
             raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
@@ -124,7 +122,7 @@ class EOZarrStore(EOProductStore):
             return EOVariable("")
 
         try:
-            ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
+            ds = open_zarr(group_fspath.to_zarr_store(), **self._read_zarr_kwargs)
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=ds[var_name],
@@ -270,7 +268,7 @@ class EOZarrStore(EOProductStore):
 
         try:
             # read EOProduct attrs
-            ds = open_zarr(self.url.path, **self._read_zarr_kwargs)
+            ds = open_zarr(self.url.to_zarr_store(), **self._read_zarr_kwargs)
             eop_attrs = ds.attrs
             ds.close()
 
@@ -290,9 +288,8 @@ class EOZarrStore(EOProductStore):
             )
 
             # iterate over each group and add groups/eovariable
-            for group in self._iter_groups():
-                group_fspath = AnyPath(group)
-                ds = open_zarr(group_fspath.path, **self._read_zarr_kwargs)
+            for group_fspath in self._iter_subgroups():
+                ds = open_zarr(group_fspath.to_zarr_store(), **self._read_zarr_kwargs)
                 group_eopath = PurePosixPath(group_fspath.relpath(self.url))
                 self._eop.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
@@ -307,18 +304,22 @@ class EOZarrStore(EOProductStore):
         self._is_loaded = True
         return self._eop
 
-    def _iter_groups(self) -> Iterator[str]:
+    def _iter_subgroups(self) -> list[AnyPath]:
         """
-        Iterates over folders on disk and returns the paths to those representing groups as string
+        Returns paths to all subgroups in a zarr
 
         Returns
         -------
-        Iterator[str]
+        list[str]
         """
-        for cur_path, _, files in self.url._fs.walk(self.url.path):
-            if cur_path != self.url.path:
-                if ".zgroup" in files:
-                    yield cur_path
+
+        zgroups_fspath: list[AnyPath] = self.url.find(".*zgroup")
+        groups_fspath: list[AnyPath] = []
+        for zg in zgroups_fspath:
+            groups_fspath.append(zg.dirname())
+
+        # the first path is the path of the product
+        return groups_fspath[1:]
 
     def _write_eog(self, group_fspath: AnyPath, eo_obj: EOGroup | EOProduct) -> None:
         """
@@ -451,7 +452,7 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        zgroup_fspath: AnyPath = self.url / path / ".zgroup"
+        zgroup_fspath: AnyPath = self.url / path / ".zgroup"  # type: ignore
         if zgroup_fspath.exists():
             return True
         else:

@@ -23,6 +23,7 @@ from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
+from .. import OpeningMode
 from ..product.eo_object import EOObject
 
 
@@ -66,10 +67,7 @@ class EOSafeStore(EOProductStore):
         Returns
         -------
         """
-        if isinstance(url, str):
-            self.url = AnyPath(url, **kwargs)
-        else:
-            self.url = url
+        self.url = AnyPath.cast(url, **kwargs)
         self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
 
@@ -286,7 +284,7 @@ class EOSafeStore(EOProductStore):
 
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         **kwargs: Any,
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
@@ -310,6 +308,8 @@ class EOSafeStore(EOProductStore):
                 self._short_names_map[eo_obj_description["short_name"]] = target_path
 
         self._is_open = True
+
+        return self
 
     def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
         """Function merging two list of eop attrs recursively.

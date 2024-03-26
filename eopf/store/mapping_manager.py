@@ -319,19 +319,15 @@ class EOPFMappingManager(EOMappingManager):
             # TBD add error
             return None
 
-        if isinstance(product_url, str):
-            self._url: AnyPath = AnyPath(product_url)
-        else:
-            self._url: AnyPath = product_url
+        self._url: AnyPath = AnyPath.cast(product_url)
 
-        if isinstance(product_url, str):
-            product_url = AnyPath(product_url)
+        product_url = AnyPath.cast(product_url)
 
         if not product_url.exists():
             return None
 
         unparsed_map: dict[str, Any] = self._mapping_factory.get_mapping(
-            file_path=product_url.basename(),
+            file_path=product_url.basename,
             product_type=product_type,
         )
         if unparsed_map is not None:

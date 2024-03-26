@@ -1,5 +1,4 @@
 import operator
-from typing import Optional
 
 import numpy as np
 import pytest
@@ -429,21 +428,19 @@ def indexable_eovar():
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "variable, region, variables, reference",
+    "variable, region, reference",
     [
-        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), None, lazy_fixture("indexable_eovar")),
-        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), lazy_fixture("indexable_eovar")),
         (
             lazy_fixture("indexable_eovar"),
             (3, 1, 10, 17),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             lazy_fixture("indexable_eovar"),
         ),
-        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), lazy_fixture("indexable_eovar")),
         (
             lazy_fixture("indexable_eovar"),
             (3, 1, 10, 17),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             lazy_fixture("indexable_eovar"),
         ),
     ],
@@ -451,10 +448,9 @@ def indexable_eovar():
 def test_indexing_and_filtering(
     variable: EOVariable,
     region: tuple[int, int, int, int],
-    variables: Optional[list[str]],
     reference: str,
 ):
-    x = variable.subset(region, variables=variables, reference=reference)
+    x = variable.subset(region, reference=reference)
     assert isinstance(x, EOVariable)
     start_x, end_x = region[0], region[0] + region[2]
     start_y, end_y = region[1], region[1] + region[3]

@@ -215,13 +215,8 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 )
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
-    store = EOSafeStore
-    product = EOProduct("my_product", type=sample_product_type)
     empty_product = EOProduct("empty_product")
-    with product.open(
-        storage_driver=store,
-        url=store_type,
-    ):
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         eoqcProcessor.run(inputs={"in": product}, update_attrs=True, write_report=False)
         eoqcProcessor.update_attributs(eoproduct=empty_product, qc_config=eoqcProcessor.qc_config)
         assert "quality" in empty_product
@@ -234,9 +229,7 @@ def test_create_quality_group(store_type, sample_config_path, sample_product_typ
     [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
 )
 def test_update_attribute(store_type, eoqcProcessor, update_attrs):
-    store = EOSafeStore
-    product = EOProduct("my_product")
-    with product.open(storage_driver=store, url=store_type):
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         eoqcProcessor.run(inputs={"in": product}, update_attrs=update_attrs, write_report=False)
         if update_attrs:
             assert product.quality.attrs != {}
@@ -251,10 +244,8 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
     [(lazy_fixture("S3_OL_1_ZIP"))],
 )
 def test_qc_exception(store_type, eoqcProcessor):
-    store = EOSafeStore
-    product = EOProduct("my_product")
     with (
-        product.open(storage_driver=store, url=store_type),
+        EOSafeStore(url=store_type).open().load("my_product") as product,
         mock.patch("eopf.qualitycontrol.eo_qc.EOQCValidRange.check", side_effect=Exception()),
         pytest.raises(Exception),
     ):
@@ -271,9 +262,7 @@ def test_qc_exception(store_type, eoqcProcessor):
     ],
 )
 def test_write_report(store_type, eoqcProcessor, write_report, report_path):
-    store = EOSafeStore
-    product = EOProduct("my_product")
-    with product.open(storage_driver=store, url=store_type):
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         if write_report and report_path is not None:
             eoqcProcessor.run(
                 inputs={"in": product},
@@ -339,7 +328,5 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     ],
 )
 def test_checks(product_name, test_check, result):
-    store = EOSafeStore
-    product = EOProduct("my_product")
-    with product.open(storage_driver=store, url=product_name):
+    with EOSafeStore(url=product_name).open().load() as product:
         assert test_check.check(product) == result

@@ -1,5 +1,5 @@
 import json
-from typing import Any, Iterator, MutableMapping, Optional, cast
+from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
 import numpy as np
@@ -9,12 +9,8 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
-from eopf.exceptions import (
-    EOObjectMultipleParentError,
-    InvalidProductError,
-    StoreNotDefinedError,
-    StoreNotOpenError,
-)
+from eopf.common.file_utils import AnyPath
+from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils import upsplit_eo_path
@@ -27,6 +23,9 @@ class EmptyTestStore(EOProductStore):
     """
     Act like an always empty store
     """
+
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        return init_product(name, **kwargs)
 
     def __iter__(self) -> Iterator[Any]:
         return iter()
@@ -58,16 +57,14 @@ class EmptyTestStore(EOProductStore):
         return super().write_attrs(group_path, attrs)
 
     @staticmethod
-    def is_valid_url(file_path: str) -> bool:
+    def is_valid_url(file_path: str | AnyPath) -> bool:
         return True
 
 
 @pytest.fixture
 def product() -> EOProduct:
-    product: EOProduct = init_product("product_name")
-    product._is_loaded = True
-    with product.open(mode=OpeningMode.CREATE, storage_driver=EmptyTestStore, url=""):
-        print(product.store)
+    with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
+        product: EOProduct = st.load("product_name")
         product["measurements/group1"] = EOGroup(
             "measurements/group1",
             dims=("c1", "c2", "group2"),
@@ -124,13 +121,6 @@ def test_empty_product():
 
 
 @pytest.mark.unit
-def test_product_store_is_valid():
-    product = EOProduct("a_product")
-    with pytest.raises(TypeError):
-        product.open(mode=OpeningMode.OPEN, storage_driver=1, url="")
-
-
-@pytest.mark.unit
 def test_browse_product(product):
     assert len(product.relative_path) == 0
     assert_contain(product, "group0", EOGroup)
@@ -145,14 +135,7 @@ def test_browse_product(product):
 
     assert len(product) == 3
 
-    with (
-        patch.object(EmptyTestStore, "iter", return_value=iter(["a", "b"])) as iter_method,
-        patch.object(EmptyTestStore, "__getitem__", return_value=EOGroup()),
-        product.open(mode=OpeningMode.OPEN, storage_driver=EmptyTestStore, url=""),
-    ):
-        assert sorted(["group0", "measurements", "coordinates", "a", "b"]) == sorted([i for i in product])
-        assert product.get("a") is not None
-    assert iter_method.call_count == 1
+    assert sorted(["group0", "measurements", "coordinates"]) == sorted([i for i in product])
 
     with pytest.raises(KeyError):
         assert_contain(product, "measurements/group2", EOGroup)
@@ -354,14 +337,6 @@ def test_delitem(product):
     with pytest.raises(KeyError):
         product["measurements/group1/group2"]
 
-    with (
-        patch.object(EmptyTestStore, "__delitem__", return_value=None) as del_method,
-        patch.object(EmptyTestStore, "__contains__", return_value=True) as in_method,
-    ):
-        del product["false_key"]
-        del_method.assert_called_once()
-        in_method.assert_called_once()
-
 
 @pytest.mark.unit
 def test_invalid_dataset():
@@ -373,66 +348,35 @@ def test_invalid_dataset():
 @pytest.mark.unit
 def test_create_product_on_memory():
     product = init_product("product_name")
-
-    with pytest.raises(StoreNotDefinedError):
-        product.open(mode=OpeningMode.CREATE)
-
-    with pytest.raises(StoreNotDefinedError):
-        product._store_key("a key")
-
-    with pytest.warns(UserWarning):
-        product.write()
-
-    assert product._store is None, "store must be None"
+    assert "measurements" in product
 
 
 @pytest.mark.unit
 def test_write_product(product):
-    with pytest.raises(StoreNotOpenError):
-        product.write()
 
     def print_key_val(key, value):
         print(key, value)
 
-    with (
-        patch.object(EmptyTestStore, "__setitem__", side_effect=print_key_val, return_value=None) as mock_method,
-        product.open(mode=OpeningMode.CREATE),
-    ):
-        product.write()
-
-    assert mock_method.call_count == 21
-    assert product._store is not None, "store must be register_requested_parameter"
-
-    product._store = None
-    with pytest.raises(StoreNotDefinedError):
-        product.write()
-    with pytest.raises(StoreNotDefinedError):
-        product.measurements.write()
+    with patch.object(EmptyTestStore, "__setitem__", side_effect=print_key_val, return_value=None) as mock_method:
+        st = EmptyTestStore(url="").open(mode=OpeningMode.CREATE)
+        st["default"] = product
+    # 1 setitem to write the whole product
+    assert mock_method.call_count == 1
 
 
 @pytest.mark.unit
 def test_load_product(product):
-    with pytest.raises(StoreNotOpenError):
-        product.load()
 
-    with (
-        patch.object(EmptyTestStore, "__getitem__", return_value=(EOGroup())) as mock_method,
-        product.open(mode=OpeningMode.OPEN),
-    ):
-        product.load()
+    with patch.object(EmptyTestStore, "load", return_value=(init_product("test"))) as mock_method:
+        st = EmptyTestStore(url="").open(mode=OpeningMode.CREATE)
+        product = st.load()
 
     assert mock_method.call_count == 1
-    assert product._store is not None, "store must be register_requested_parameter"
-
-    product._store = None
-    with pytest.raises(StoreNotDefinedError):
-        product.load()
 
 
 @pytest.mark.unit
 def test_product_must_have_mandatory_group():
     product = EOProduct("product_name")
-    assert product._store is None, "store must be None"
 
     with pytest.raises(InvalidProductError):
         product.validate()
@@ -632,6 +576,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
 
     product.set_type(type)
     for short_name, path in product.short_names.items():
+        print(f"Shortname : {short_name} {path}")
         if path in product:
             del product[short_name]
         assert short_name not in product
@@ -669,68 +614,54 @@ def indexable_geo_eoproduct():
     product = init_product("product")
     product["measurements/image"] = EOGroup()
     for i in map(lambda x: f"{x:02d}", range(20)):
-        product["measurements/image"][i] = EOVariable(i, data=np.random.sample(size=(20, 20)))
-    product.coordinates["lat"] = EOVariable("lat", data=range(20))
-    product.coordinates["lon"] = EOVariable("lon", data=range(20))
+        product["measurements/image"][i] = EOVariable(i, data=np.random.sample(size=(20, 20)), dims=("lat", "lon"))
+        product["measurements/image"][i].assign_coords(
+            lat=EOVariable("lat", data=range(20)),
+            lon=EOVariable("lon", data=range(20)),
+        )
     return product
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "container, region, geo_region, variables, reference",
+    "container, region, reference",
     [
         # Region
-        (lazy_fixture("indexable_eoproduct"), (0, 0, 10, 10), None, None, None),
-        (lazy_fixture("indexable_eoproduct"), (3, 3, 10, 17), None, None, None),
+        (lazy_fixture("indexable_eoproduct"), (0, 0, 10, 10), None),
+        (lazy_fixture("indexable_eoproduct"), (3, 3, 10, 17), None),
         (
             lazy_fixture("indexable_eoproduct"),
             (3, 1, 10, 17),
-            None,
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             "/measurements/image/01",
         ),
-        (lazy_fixture("indexable_eoproduct"), (3, 1, 10, 17), None, None, "/measurements/image/01"),
+        (lazy_fixture("indexable_eoproduct"), (3, 1, 10, 17), "/measurements/image/01"),
         (
             lazy_fixture("indexable_eoproduct"),
             (3, 1, 10, 17),
-            None,
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             None,
         ),
         # GeoRegion
-        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, None),
+        (lazy_fixture("indexable_geo_eoproduct"), (12, 12, 3, 3), None),
         (
             lazy_fixture("indexable_geo_eoproduct"),
-            None,
             (12, 12, 3, 3),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             "/measurements/image/01",
         ),
-        (lazy_fixture("indexable_geo_eoproduct"), None, (12, 12, 3, 3), None, "/measurements/image/01"),
+        (lazy_fixture("indexable_geo_eoproduct"), (12, 12, 3, 3), "/measurements/image/01"),
         (
             lazy_fixture("indexable_geo_eoproduct"),
-            None,
             (12, 12, 3, 3),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             None,
         ),
     ],
 )
-def test_indexing_and_filtering(
+def test_subset(
     container: EOGroup,
     region: Optional[tuple[int, int, int, int]],
-    geo_region: Optional[tuple[float, ...]],
-    variables: Optional[list[str]],
     reference: Optional[str],
 ):
     real_region = region
-    if geo_region:
-        if not reference:
-            ref = container._find_highest_resolution_variable(variables=variables)
-        else:
-            ref = container[reference]
-        real_region = container.determine_pixel_region(ref, geo_region)
-    x = container.subset(region=region, geo_region=geo_region, variables=variables, reference=reference)
+    x = container.subset(region=region, reference=reference)
     assert isinstance(x, EOProduct) and x.name == container.name
     start_x, end_x = real_region[0], real_region[0] + real_region[2]
     start_y, end_y = real_region[1], real_region[1] + real_region[3]
@@ -749,58 +680,6 @@ def test_indexing_and_filtering(
                     assert np.array_equal(container[v.path][start_x:end_x], v)
 
 
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "testdata_lat, testdata_lon, geo_region, expected",
-    [
-        (np.array([60, 58, 56, 54, 52, 50]), np.array([178, 179, 180, -179, -178]), (178.5, 53, 3, 4), (1, 2, 3, 2)),
-        (
-            np.tile(np.array([60, 58, 56, 54, 52, 50]), (5, 1)).T,
-            np.tile(np.array([178, 179, 180, -179, -178]), (6, 1)),
-            (178.5, 53, 3, 4),
-            (1, 2, 3, 2),
-        ),
-    ],
-)
-def test_determine_pixel_region(testdata_lat, testdata_lon, geo_region, expected):
-    product = EOProduct("dummy")
-    product["measurements"] = EOGroup("measurements")
-    product["coordinates"] = EOGroup("coordinates")
-    product.coordinates["lat"] = EOVariable("lat", testdata_lat, dims=testdata_lat.shape)
-    product.coordinates["lon"] = EOVariable("lon", testdata_lon, dims=testdata_lon.shape)
-    ref = product.measurements["refl_1"] = EOVariable(
-        "refl_1",
-        np.arange(6 * 5).reshape((6, 5)),
-        attrs={"coordinates": "lat lon"},
-        dims=(6, 5),
-    )
-    region = product.determine_pixel_region(ref, geo_region)
-    assert region == expected
-
-
-@pytest.mark.need_files
-@pytest.mark.integration
-@pytest.mark.parametrize(
-    "input_data, geo_region, expected",
-    [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.25, 0.3, 0.3), (2420, 2314, 110, 128))],
-)
-def test_determine_pixel_region_venice(input_data, geo_region, expected):
-    input_store = EOZarrStore(input_data)
-    input_product = EOProduct("indexable_product", input_store)
-    with input_product.open(storage_driver=input_store):
-        reference = input_product.measurements.image.oa01_radiance  # type: ignore
-        assert reference.attrs["coordinates"].endswith("latitude longitude")
-        assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
-        assert reference.dims == ("rows", "columns")
-        assert reference.dims == input_product.coordinates.get("/").image_grid.latitude.dims  # type: ignore
-        assert reference.dims == input_product.coordinates.get("/").image_grid.longitude.dims  # type: ignore
-        region = input_product.determine_pixel_region(
-            input_product.measurements.image.oa01_radiance,
-            geo_region,
-        )
-    assert region == expected
-
-
 @pytest.mark.need_files
 @pytest.mark.integration
 @pytest.mark.parametrize(
@@ -810,36 +689,9 @@ def test_determine_pixel_region_venice(input_data, geo_region, expected):
     ],
 )
 def test_subset_product(input_data, region):
-    input_store = EOZarrStore
-    with EOProduct("product").open(storage_driver=input_store, url=input_data) as input_product:
-        assert cast(EOVariable, input_product.measurements.image.oa01_radiance).has_higher_resolution(None)
+    with EOZarrStore(url=input_data).open().load() as input_product:
         output_product = input_product.subset(
             region,
-        )
-        assert isinstance(output_product, EOProduct)
-        assert output_product.name == input_product.name
-
-
-@pytest.mark.need_files
-@pytest.mark.integration
-@pytest.mark.parametrize("input_data, geo_region", [(lazy_fixture("S3_OL_1_ZARR"), (12.2, 45.5, 0.3, 0.3))])
-def test_subset_geo(input_data, geo_region):
-    """
-    Unit test that calls the subset processor prototype.
-    It verifies that the output is written (which pulls processing)
-    and that there are no exceptions raised.
-    """
-    input_store = EOZarrStore
-    with EOProduct("product").open(storage_driver=input_store, url=input_data) as input_product:
-        reference = cast(EOVariable, input_product.measurements.image.oa01_radiance)
-        assert reference.has_higher_resolution(None)
-        assert reference.attrs["coordinates"].endswith("latitude longitude")
-        assert reference.attrs["coordinates"].split(" ")[-2:] == ["latitude", "longitude"]
-        assert reference.dims == ("rows", "columns")
-        assert reference.dims == input_product.coordinates.get("/").image_grid.latitude.dims  # type: ignore
-        assert reference.dims == input_product.coordinates.get("/").image_grid.longitude.dims  # type: ignore
-        output_product = input_product.subset(
-            geo_region=geo_region,
         )
         assert isinstance(output_product, EOProduct)
         assert output_product.name == input_product.name

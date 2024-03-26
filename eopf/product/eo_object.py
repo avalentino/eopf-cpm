@@ -1,22 +1,16 @@
 import warnings
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Tuple, Union
 
 from xarray.backends import zarr
 
-from eopf.common.constants import OpeningMode
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import (
-    EOObjectMultipleParentError,
-    InvalidProductError,
-    StoreNotDefinedError,
-    StoreNotOpenError,
-)
+from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
 from eopf.product.utils import join_eo_path
-from eopf.store import EOProductStore, StorageStatus
 
 if TYPE_CHECKING:  # pragma: no cover
+
     from eopf.product.eo_group import EOGroup
     from eopf.product.eo_product import EOProduct
 
@@ -54,17 +48,17 @@ class EOObject(EOAbstract):
         # consider dirty at creation
         self._dirty = True
         self._kwargs = kwargs
-        eopf_config = EOConfiguration()
 
+        # Still needed ?
         if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
+            self._kwargs["mask_apply"] = EOConfiguration().get("product__mask_apply")
         if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
+            self._kwargs["scale_apply"] = EOConfiguration().get("product__scale_apply")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
 
-    def assign_dims(self, dims: Iterable[str]) -> None:
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
         """Assign dimension to this object
 
         Parameters
@@ -72,19 +66,12 @@ class EOObject(EOAbstract):
         dims: Iterable[str], optional
             dimensions to assign
         """
-        from xarray import DataArray
 
         if dims:
             self.attrs[DIMENSIONS_NAME] = dims
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
         self._dirty = True
-        if isinstance(self._data, DataArray):
-            current_dims = self._data.dims
-            new_dims_dict = dict()
-            for i in range(len(current_dims)):
-                new_dims_dict[current_dims[i]] = dims[i]
-            self._data.rename(new_dims_dict)
 
     def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
         """Set the name, product and relative_path attributes of this EObject.
@@ -187,24 +174,8 @@ class EOObject(EOAbstract):
         return rel_path
 
     # docstr-coverage: inherited
-    @property
-    def store(self) -> Optional[EOProductStore]:
-        return self.product.store if self.parent is not None else None
-
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         return self.attrs.update(attrs)
-
-    # docstr-coverage: inherited
-    def write(self) -> None:
-        if self.store is None:  # pragma: no cover
-            raise StoreNotDefinedError("Store must be defined to write")
-        if self.store.status == StorageStatus.CLOSE and self.store.mode not in [
-            OpeningMode.CREATE,
-            OpeningMode.UPDATE,
-            OpeningMode.APPEND,
-        ]:
-            raise StoreNotOpenError("Store must be open and in correct mode to write")
-        self.store[join_eo_path(*self.relative_path, self.name)] = self
 
     def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
         for dim_index, dim_name in enumerate(dims):

@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path, PurePath
 from tempfile import TemporaryDirectory
-from typing import Any, Optional, Self
+from typing import Any, Self
 
 import fsspec
 import s3fs
@@ -279,22 +279,6 @@ class AnyPath:
         return self._path
 
     @property
-    def root(self) -> Optional[Self]:
-        """
-        Get root instance (can be None)
-        """
-        return self._root
-
-    @property
-    def parent(self) -> str:
-        """
-        Return the parent
-        """
-        if self._path == self._fs.root_marker:
-            return self._path
-
-        return self._fs._parent(self._path)
-
     def basename(self) -> str:
         """
         Return the path basename
@@ -302,6 +286,21 @@ class AnyPath:
         if self._path == self._fs.root_marker:
             return self._path
         return self._path.split(self.sep)[-1]
+
+    def dirname(self) -> Self:
+        """
+        Returns the parent directory as a AnyPath instance
+        """
+
+        out = self.copy()
+        if out._path == self._fs.root_marker:
+            return out
+        basename_length = len(self.basename)
+        dir_path = self._path[:-basename_length]
+
+        out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker
+
+        return out
 
     @property
     def suffix(self) -> str:
@@ -340,6 +339,13 @@ class AnyPath:
         out._parent = self._parent
         out._tmp_dir = self._tmp_dir
         return out
+
+    def rm(self, recursive: bool = False) -> None:
+        """
+        Delete the file/folders underneath
+
+        """
+        self._fs.rm(self._path, recursive=recursive)
 
     def _join(self, *args: str) -> str:
         """
@@ -563,21 +569,6 @@ class AnyPath:
 
         obj = self.cast(other)
         return self._path == obj._path and self._fs == obj._fs
-
-    def dirname(self) -> Self:
-        """
-        Returns the parent directory as a AnyPath instance
-        """
-
-        out = self.copy()
-        if out._path == self._fs.root_marker:
-            return out
-        basename_length = len(self.basename())
-        dir_path = self._path[:-basename_length]
-
-        out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker
-
-        return out
 
     def __hash__(self) -> int:
         """

@@ -41,13 +41,6 @@
             </div>
         </li>
     {% endif %}
-    {% if "coordinates" in product %}
-        <li class="eopf-section-item">
-            {% with group=product.coordinates, class_name="coords", flag_for_svg=flag_for_svg %}
-                {% include "group.html" %}
-            {% endwith %}
-        </li>
-    {% endif %}
 
     {% for group_name, group in product.groups %}
         {% if group_name != "coordinates" %}

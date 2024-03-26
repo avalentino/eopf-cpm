@@ -1,13 +1,11 @@
 import re
 from abc import ABC
 from ast import literal_eval
-from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import (
     Any,
     Callable,
     Dict,
-    Generator,
     Iterator,
     List,
     MutableMapping,
@@ -23,39 +21,21 @@ from xarray import Dataset, open_zarr
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus, EOAccessor
-from eopf.accessor.safe_accessor import SafeHierarchy
-from eopf.common import env_utils, file_utils
-from eopf.common.constants import OpeningMode
+from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
-from eopf.daskconfig.dask_context_manager import ClusterType, DaskContext
 from eopf.daskconfig.dask_utils import compute
-from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import (
     EOGroupReadError,
-    EOSafeStoreInvalidPathError,
     EOStoreInvalidRequestError,
-    EOStoreProductAlreadyExistsError,
     EOVariableReadError,
-    MappingAccessorNotFoundError,
-    MappingConfigurationError,
     StoreInvalidMode,
     StoreLoadFailure,
     StoreNotOpenError,
     StoreWriteFailure,
 )
-from eopf.exceptions.warnings import (
-    AlreadyClose,
-    AlreadyOpen,
-    MissingMappingWarning,
-    StoreNotOpen,
-    XarrayStoreWarning,
-)
-from eopf.logging import EOLogging
+from eopf.exceptions.warnings import AlreadyClose, AlreadyOpen, XarrayStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils import (
-    join_eo_path_optional,
-    partition_eo_path,
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,
@@ -65,15 +45,11 @@ from eopf.product.utils import (
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
-    upsplit_eo_path,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
 from ..common.constants import OpeningMode
-from ..common.fsspec_utils import fs_match_path
-from ..common.functions_utils import nested_apply
-from ..common.path_utils import regex_path_append
 from ..product.eo_object import EOObject
 from .mapping_factory import EOMappingFactory
 
@@ -391,13 +367,9 @@ class EOPFMappingManager(EOMappingManager):
             # TBD add error
             return None
 
-        if isinstance(product_url, str):
-            self._url: AnyPath = AnyPath(product_url)
-        else:
-            self._url: AnyPath = product_url
+        self._url = AnyPath.cast(product_url)
 
-        if isinstance(product_url, str):
-            product_url = AnyPath(product_url)
+        product_url: AnyPath = AnyPath.cast(product_url)
 
         if not product_url.exists():
             return None
@@ -454,12 +426,14 @@ class EOSafeStore2(EOProductStore):
         Returns
         -------
         """
+
         if isinstance(url, str):
             self.url = AnyPath(url, **kwargs)
         else:
             self.url = url
         self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
+        self._eop: Optional["EOProduct"] = None
 
     def _is_coord(self, eov_dims: list[str], coord_dims: list[str]) -> bool:
         """
@@ -526,7 +500,7 @@ class EOSafeStore2(EOProductStore):
                     coords_dict[coord_name] = (coord.dims, coord.data)
 
         try:
-            data_with_coord = eov._data.assign_coords(coords_dict)
+            data_with_coord = eov.assign_coords(coords_dict)
         except Exception as err:
             breakpoint()
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
@@ -767,7 +741,7 @@ class EOSafeStore2(EOProductStore):
 
         return dict_a
 
-    def load(self, name: str = "", **kwargs) -> EOProduct:
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct:
         if not self._is_loaded:
             self.open()
 
@@ -1008,12 +982,10 @@ class XarrayStore(EOProductStore):
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
-        if isinstance(self._eop, EOProduct):
-            self._eop.close()
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> Optional[EOProduct]:
+    def load(self, name: str = "", **kwargs: Any) -> "EOProduct":
         """
         Creates and returns an EOProduct
 

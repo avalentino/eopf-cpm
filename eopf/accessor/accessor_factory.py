@@ -1,4 +1,4 @@
-from typing import Any, Callable, Optional, Type
+from typing import Callable, Optional, Type
 
 from eopf.accessor import EOAccessor
 from eopf.exceptions import AccessorNotDefinedError
@@ -20,22 +20,18 @@ class EOAccessorFactory:
         return inner_register
 
     @classmethod
-    def get_accessor(
+    def get_accessor_class(
         cls,
         file_path: str,
         accessor_id: Optional[str] = None,
-        *args: Any,
-        **kwargs: Any,
     ) -> Type[EOAccessor]:
         if accessor_id is not None:
             if accessor_id in cls.accessor_ids:
-                return cls.accessor_ids[accessor_id](file_path, *args, **kwargs)
-            breakpoint()
+                return cls.accessor_ids[accessor_id]
             raise AccessorNotDefinedError(f"No registered accessor with format : {accessor_id}")
         for accessor_type in cls.accessor_types:
             if accessor_type.guess_can_read(file_path):
                 return accessor_type
-        breakpoint()
         raise AccessorNotDefinedError(f"No registered accessor compatible with : {file_path}")
 
     @classmethod

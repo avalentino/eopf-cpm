@@ -3,7 +3,7 @@ import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -127,7 +127,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self
 
     def is_open(self) -> bool:
-        return self._status == StorageStatus.OPEN
+        return self.status == StorageStatus.OPEN
 
     def check_is_opened(self) -> None:
         """
@@ -144,26 +144,17 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         See Also
         --------
         """
-        if self.status != StorageStatus.OPEN:
+        if not self.is_open():
             raise StoreNotOpenError("Store must be open before access to it")
 
-    def write(self) -> None:
+    @abstractmethod
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         """
-        Write non synchronized subgroups, variables to the store
+        Load the entire EOProduct hierarchy.
+        Since all variables are dask lazy loaded elements this should be fast
 
-        the store must be opened to work
-
-        Parameters
-        ----------
-
-        Raises
-        ------
-        StoreNotOpenError
-            Trying to write in a closed store
-
-        See Also
-        --------
         """
+        ...
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
@@ -222,6 +213,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        ...
 
     @property
     def is_listable(self) -> bool:
@@ -252,6 +244,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        ...
 
     @property
     def is_writeable(self) -> bool:

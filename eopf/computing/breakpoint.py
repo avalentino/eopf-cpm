@@ -7,6 +7,7 @@ from typing import Any, Callable, Optional, Tuple, Union
 import fsspec
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
 
@@ -22,7 +23,7 @@ class BreakMode(enum.Enum):
     SKIP = "SKIP"
 
 
-def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
+def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[EOProduct]:
     """Try to retrieve a zarr product from storage information.
 
     If the product can't be reach, return None.
@@ -43,7 +44,7 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
     logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name).open(mode=OpeningMode.OPEN, storage_driver=store_driver, url=storage, **store_params)
+        return store_driver(url=storage, **store_params).open().load()
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -51,7 +52,7 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
 
 def __write_product(
     product: EOProduct,
-    path: str,
+    path: str | AnyPath,
     mode: OpeningMode = OpeningMode.CREATE,
     **store_params: Any,
 ) -> EOProduct:
@@ -71,9 +72,9 @@ def __write_product(
     EOProduct
     """
     store_driver = EOZarrStore
-    with product.open(mode=mode, url=path, storage_driver=store_driver, **store_params):
-        product.write()
-    return EOProduct(product.name).open(mode=OpeningMode.OPEN, url=path, storage_driver=store_driver, **store_params)
+    with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
+        st["default"] = product
+    return EOZarrStore(url=path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
 def eopf_breakpoint_decorator(

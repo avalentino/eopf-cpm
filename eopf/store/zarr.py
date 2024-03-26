@@ -222,8 +222,6 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
-        if isinstance(self._eop, EOProduct):
-            self._eop.close()
 
         self._status = StorageStatus.CLOSE
 
@@ -307,7 +305,7 @@ class EOZarrStore(EOProductStore):
             raise StoreLoadFailure(f"{err}")
 
         self._is_loaded = True
-        return self._eop.open()
+        return self._eop
 
     def _iter_groups(self) -> Iterator[str]:
         """

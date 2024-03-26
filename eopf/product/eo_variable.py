@@ -4,14 +4,13 @@ from typing import (
     Any,
     Callable,
     Hashable,
-    Iterable,
     Iterator,
     Literal,
     Mapping,
     MutableMapping,
     Optional,
+    Self,
     Union,
-    ValuesView,
     cast,
 )
 from warnings import warn
@@ -20,6 +19,7 @@ import numpy as np
 import xarray
 from dask import array as da
 from numpy.typing import DTypeLike
+from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.exceptions.errors import (
@@ -106,6 +106,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
     ):
+
         eopf_config = EOConfiguration()
         # modify the flags for mask and scale if they come from accessors (passed through kwargs)
         if "mask_apply" in kwargs:
@@ -137,7 +138,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             scale_factor = attrs.pop(SCALE_FACTOR, None)
             add_offset = attrs.pop(ADD_OFFSET, None)
 
-        from .eo_object import DIMENSIONS_NAME
+        from eopf.product.eo_object import DIMENSIONS_NAME
 
         existing_dims = attrs.pop(DIMENSIONS_NAME, None)  # ignore data.attrs as if it exists we prefer data.dims
         if isinstance(data, EOVariable):
@@ -197,7 +198,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dims = self.dims if len(data.shape) == len(self.dims) else tuple()
         return EOVariable(data=data, attrs=attrs, dims=dims)
 
-    def assign_dims(self, dims: Iterable[str]) -> None:
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
         dims = tuple(dims)
         if len(dims) != len(self._data.dims):
             raise EOVariableInvalidDimensionsError(
@@ -205,6 +206,18 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             )
         self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
         super().assign_dims(dims)
+        if isinstance(self._data, DataArray):
+            current_dims = self._data.dims
+            new_dims_dict = dict()
+            for i in range(len(current_dims)):
+                new_dims_dict[current_dims[i]] = dims[i]
+            self._data.rename(new_dims_dict)
+
+    def assign_coords(self, *args: Any, **kwargs: Any) -> None:
+        """
+        Shortcut to assign on the underlying xarray
+        """
+        self._data.assign_coords(*args, **kwargs)
 
     def astype(self, dtype: DTypeLike, **kwargs: Any) -> "EOVariable":
         # kwargs are ignored for the moment, however in the future
@@ -218,7 +231,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     # docstr-coverage: inherited
     @property
-    def coords(self) -> ValuesView[Any]:
+    def coords(self) -> Any:
         return self._data.coords
 
     @property
@@ -355,7 +368,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         valid_max: Optional[np.number[Any]] = None,
         fill_value: Optional[np.number[Any]] = None,
         mask_apply: Optional[bool] = None,
-    ) -> None:
+    ) -> Self:
         """
         Mask the data of the current EOVar
 
@@ -428,7 +441,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         add_offset: Optional[np.number[Any]] = None,
         scale_apply: Optional[bool] = None,
         target_dtype: Optional[np.dtype[Any]] = None,
-    ) -> None:
+    ) -> Self:
         """
         Scale the data of the current EOVar
 
@@ -517,7 +530,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         scale_apply: Optional[bool] = None,
         target_dtype: Optional[np.dtype[Any]] = None,
         remove_scale_attrs: bool = True,
-    ) -> None:
+    ) -> Self:
         """
         Un-scale the data of the current EOVar
 
@@ -877,19 +890,14 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         region: tuple[int, int, int, int],
         reference: Union[str, "EOVariable"] = "",
-        variables: Optional[list[str]] = None,
     ) -> "EOVariable":
         """
         Creates a spatial subset and/or band subset of this EOVariable.
-
-        Unless specified as parameter reference is the variable in measurements with the highest resolution.
 
         Parameters
         ----------
         region: tuple
             pixel region as string x,y,w,h, w,h positive
-        variables: list[str]
-            list of variable short names to include, optional
         reference: str
             short name of measurement variable to be used for the geometry, optional
 
@@ -903,9 +911,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         elif isinstance(reference, EOVariable):
             ref_var = reference
         else:
-            ref_var = self.find_highest_resolution_variable(variables=variables)
-            if ref_var is None:
-                raise EOVariableSubSetError("no 2-D measurements variable found as reference resolution")
+            ref_var = self
+
         dim_names = ref_var.attrs["_ARRAY_DIMENSIONS"]
         if self.sizes == ref_var.sizes:
             return self._subset_variable_x_and_y(region)
@@ -913,12 +920,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return self._subset_variable_x_or_y(region, dim_names)
         else:
             return self._init_similar(self.data)
-
-    def find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
-        return self.product._find_highest_resolution_variable(variables=variables)
-
-    def has_higher_resolution(self, ref: Optional["EOVariable"]) -> bool:
-        return ref is None or (max(self.sizes.values()) > max(ref.sizes.values()))
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update EOVar attrs and apply masking and scaling if necessary"""

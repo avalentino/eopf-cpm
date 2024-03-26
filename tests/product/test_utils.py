@@ -20,6 +20,8 @@ from eopf.product.utils import (
     encode_all_attrs,
     encode_attr,
     reverse_conv,
+)
+from eopf.product.utils.eoobj_utils import (
     transformation_attributes,
     transformation_dimensions,
     transformation_expand_dims,

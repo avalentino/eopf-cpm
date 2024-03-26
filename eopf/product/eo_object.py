@@ -1,17 +1,15 @@
-import warnings
-from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Tuple, Union
+from abc import ABC
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
 
 from xarray.backends import zarr
 
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
-from eopf.product.utils import join_eo_path
+from eopf.product.utils.eopath_utils import join_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
 
-    from eopf.product.eo_group import EOGroup
     from eopf.product.eo_product import EOProduct
 
 
@@ -19,10 +17,11 @@ if TYPE_CHECKING:  # pragma: no cover
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 
-class EOObject(EOAbstract):
+class EOObject(EOAbstract, ABC):
     """Abstract class implemented by EOGroup and EOVariable.
-    Provide local attributes, and both local and inherited coordinates_dict.
+    Provide local attribute.
     Implement product affiliation and path access.
+    Doesn't implement the attrs.
 
     Parameters
     ----------
@@ -37,16 +36,14 @@ class EOObject(EOAbstract):
     def __init__(
         self,
         name: str,
-        parent: "Optional[EOGroup]" = None,
+        parent: Optional[Self] = None,
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
     ) -> None:
         self._name: str = name
-        self._parent: Optional["EOGroup"] = None
+        self._parent: Optional[EOObject] = parent
         self._repath(name, parent)
         self.assign_dims(dims=dims)
-        # consider dirty at creation
-        self._dirty = True
         self._kwargs = kwargs
 
         # Still needed ?
@@ -71,9 +68,8 @@ class EOObject(EOAbstract):
             self.attrs[DIMENSIONS_NAME] = dims
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
-        self._dirty = True
 
-    def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
+    def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
         This method won't repath the object in a way that result in it being the child of multiple product,
         or at multiple path.
@@ -99,22 +95,6 @@ class EOObject(EOAbstract):
 
         self._name = name
         self._parent = parent
-        self._dirty = True
-
-    @property
-    def coordinates_dict(self) -> MappingProxyType[str, "EOObject"]:
-        """MappingProxyType[str, "EOObject"]: Coordinates defined by this object"""
-        if self.parent is None:
-            warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
-            return MappingProxyType({})
-        if "coordinates" in self.product:
-            coordinate_product_group = self.product["coordinates"]
-            # Product has no coordinates group ?
-            if coordinate_product_group is None:
-                return MappingProxyType({})
-            coords_list = coordinate_product_group._find_by_dim(self.dims)
-            return MappingProxyType({coord.path: coord for coord in coords_list})
-        return MappingProxyType({})
 
     @property
     def dims(self) -> tuple[str, ...]:
@@ -127,17 +107,14 @@ class EOObject(EOAbstract):
         return self._name
 
     @property
-    def dirty(self) -> bool:
+    def is_root(self) -> "bool":
         """
-        Get the dirty flag if the content was modified, usefull to know if we need to write it
-        Returns
-        -------
-        the dirty flag
+        Default to not being the root
         """
-        return self._dirty
+        return False
 
     @property
-    def parent(self) -> "Optional[EOGroup]":
+    def parent(self) -> Optional["EOObject"]:
         """
         Parent Container/Product of this object in it's Product.
 
@@ -158,6 +135,9 @@ class EOObject(EOAbstract):
     # docstr-coverage: inherited
     @property
     def product(self) -> "EOProduct":
+        """
+        go down to the trunk of the tree to get the product
+        """
         if self.parent is None:
             raise InvalidProductError("Undefined parent")
         return self.parent.product
@@ -167,7 +147,7 @@ class EOObject(EOAbstract):
     def relative_path(self) -> Iterable[str]:
         rel_path: list[str] = list()
         if self.parent is not None:
-            if self.parent._is_root:
+            if self.parent.is_root:
                 return ["/"]
             rel_path.extend(self.parent.relative_path)
             rel_path.append(self.parent.name)
@@ -176,14 +156,3 @@ class EOObject(EOAbstract):
     # docstr-coverage: inherited
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         return self.attrs.update(attrs)
-
-    def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
-        for dim_index, dim_name in enumerate(dims):
-            if dim_name in self.dims:
-                if shape:
-                    self_shape = getattr(self, "shape", None)
-                    self_dim_index = self.dims.index(dim_name)
-                    if not self_shape or shape[dim_index] != self_shape[self_dim_index]:
-                        continue
-                return [self]
-        return []

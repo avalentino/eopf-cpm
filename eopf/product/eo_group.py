@@ -1,21 +1,11 @@
 from collections.abc import MutableMapping
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Iterable,
-    Iterator,
-    List,
-    Optional,
-    Self,
-    Union,
-    cast,
-)
+from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Self, Union, cast
 from warnings import warn
 
 from eopf.exceptions.errors import EOGroupInvalidRequestError, EOProductError
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
-from eopf.product.utils import (
+from eopf.product.utils.eopath_utils import (
     downsplit_eo_path,
     is_absolute_eo_path,
     product_relative_path,
@@ -63,7 +53,39 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             self[var_name] = variables[var_name]
 
     def __getitem__(self, key: str) -> "EOObject":
-        return self._get_item(key)
+        """find and return eovariable or eogroup from the given key.
+
+        Parameters
+        ----------
+        key: str
+            name of the eovariable or eogroup
+
+        Returns
+        -------
+        EOObject
+        """
+
+        if is_absolute_eo_path(key):
+            return self.product[product_relative_path(self.path, key)]
+
+        key, subkey = downsplit_eo_path(key)
+
+        if subkey is None and key in self._variables:
+            return self._variables[key]
+
+        item: Optional["EOObject"] = None
+        if key not in self._groups:
+            raise KeyError(f"Invalid EOGroup item name {key}")
+        elif key in self._groups:
+            item = self._groups[key]
+
+        if subkey is not None:
+            if not isinstance(item, EOGroup):
+                raise KeyError(f"Item {key}/{subkey} is not a Group")
+            return item[subkey]
+        if item is None:
+            raise EOProductError("Item cannot be None !!!")
+        return item
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if key == "":
@@ -97,44 +119,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         yield from self._groups
         yield from self._variables
-
-    def _get_item(self, key: str) -> "EOObject":
-        """find and return eovariable or eogroup from the given key.
-
-        Parameters
-        ----------
-        key: str
-            name of the eovariable or eogroup
-
-        Returns
-        -------
-        EOObject
-        """
-
-        if is_absolute_eo_path(key):
-            return self.product._get_item(product_relative_path(self.path, key))
-
-        key, subkey = downsplit_eo_path(key)
-
-        if subkey is None and key in self._variables:
-            return self._variables[key]
-
-        item: Optional["EOObject"] = None
-        # Coords key is always ignored in group
-        if key == "coords":
-            return None
-        elif key not in self._groups:
-            raise KeyError(f"Invalid EOGroup item name {key}")
-        elif key in self._groups:
-            item = self._groups[key]
-
-        if subkey is not None:
-            if not isinstance(item, EOGroup):
-                raise KeyError(f"Item {key}/{subkey} is not a Group")
-            return item[subkey]
-        if item is None:
-            raise EOProductError("Item cannot be None !!!")
-        return item
 
     def __delitem__(self, key: str) -> None:
         if is_absolute_eo_path(key):
@@ -207,16 +191,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOGroup(self.name, attrs=attrs)
 
-    def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
-        var_found = super()._find_by_dim(dims, shape)
-        for path in self:
-            var_found += self[path]._find_by_dim(dims, shape)
-        return var_found
-
-    def __getattr__(self, attr: str) -> "EOObject":
+    def __getattr__(self, attr: str) -> Any:
         # this is due to ipython requestion attrs _ipython_canary_method_should_not_exist_
         if attr.startswith("_"):
-            return
+            return None
         if "short_names" not in attr:
             try:
                 return self[attr]
@@ -543,7 +521,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return [key for key in self.keys()]
 
     @property
-    def _is_root(self) -> "bool":
+    def is_root(self) -> "bool":
         return False
 
     @staticmethod

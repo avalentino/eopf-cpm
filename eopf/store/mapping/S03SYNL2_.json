@@ -1824,7 +1824,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "source_path": "xfdumanifest.xml",
             "target_path": "attrs:/:stac_discovery",
             "accessor_id": "xmlmetadata",
@@ -1835,7 +1834,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "source_path": "xfdumanifest.xml",
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",

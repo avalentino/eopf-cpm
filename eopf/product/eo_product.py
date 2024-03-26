@@ -10,7 +10,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
-from eopf.product.utils import is_absolute_eo_path, product_relative_path
+from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_factory import EOMappingFactory
 
@@ -260,11 +260,11 @@ class EOProduct(EOGroup):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOProduct(self.name, attrs=attrs)
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
-        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
-
     @property
-    def _is_root(self) -> "bool":
+    def is_root(self) -> "bool":
+        """
+        Is this object a root of the data tree ?
+        """
         return True
 
     def _repr_html_(self, prettier: bool = True) -> str:

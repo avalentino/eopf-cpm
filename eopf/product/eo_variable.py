@@ -213,11 +213,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 new_dims_dict[current_dims[i]] = dims[i]
             self._data.rename(new_dims_dict)
 
-    def assign_coords(self, *args: Any, **kwargs: Any) -> None:
+    def assign_coords(self, *args: Any, **kwargs: Any) -> "EOVariable":
         """
         Shortcut to assign on the underlying xarray
         """
         self._data.assign_coords(*args, **kwargs)
+        return self
 
     def astype(self, dtype: DTypeLike, **kwargs: Any) -> "EOVariable":
         # kwargs are ignored for the moment, however in the future

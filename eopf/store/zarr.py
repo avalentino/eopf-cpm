@@ -122,7 +122,7 @@ class EOZarrStore(EOProductStore):
             return EOVariable("")
 
         try:
-            ds = open_zarr(group_fspath.to_zarr_store(), **self._read_zarr_kwargs)
+            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=ds[var_name],
@@ -268,7 +268,7 @@ class EOZarrStore(EOProductStore):
 
         try:
             # read EOProduct attrs
-            ds = open_zarr(self.url.to_zarr_store(), **self._read_zarr_kwargs)
+            ds = open_zarr(self.url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
             eop_attrs = ds.attrs
             ds.close()
 
@@ -289,7 +289,7 @@ class EOZarrStore(EOProductStore):
 
             # iterate over each group and add groups/eovariable
             for group_fspath in self._iter_subgroups():
-                ds = open_zarr(group_fspath.to_zarr_store(), **self._read_zarr_kwargs)
+                ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
                 group_eopath = PurePosixPath(group_fspath.relpath(self.url))
                 self._eop.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates

@@ -4313,7 +4313,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery",
             "source_path": "",
             "accessor_id": "MemMapToAttrAccessor",
@@ -4327,7 +4326,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery2",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -4338,7 +4336,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -4349,7 +4346,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata2",
             "source_path": "",
             "accessor_id": "MemMapToAttrAccessor",

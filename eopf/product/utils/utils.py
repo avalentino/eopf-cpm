@@ -1,8 +1,7 @@
 import datetime
 from numbers import Number
-from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Mapping, Optional, Sequence
 
-import dask.array as da
 import numpy as np
 import xarray
 
@@ -189,18 +188,6 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
-
-
-def xarray_to_data_map_block(
-    func: Callable[[Any], Any],
-    data_array: xarray.DataArray,
-    *args: Any,
-    **kwargs: Any,
-) -> da.Array:
-    array = data_array.data
-    if isinstance(array, da.Array):
-        return da.map_blocks(func, array, *args, **kwargs)
-    return func(array, *args, **kwargs)
 
 
 def bbox_block(

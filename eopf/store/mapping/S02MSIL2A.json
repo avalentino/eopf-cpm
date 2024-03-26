@@ -2777,7 +2777,6 @@
             "local_path": "suaod550"
         },
         {
-            "short_name": "metadata",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "attrs:/:other_metadata1",
             "accessor_id": "xmlmetadata",
@@ -2788,7 +2787,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "attrs:/:stac_discovery1",
             "accessor_id": "xmlmetadata",
@@ -2799,7 +2797,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "source_path": "MTD_MSIL2A.xml",
             "target_path": "attrs:/:other_metadata2",
             "accessor_id": "xmlmetadata",
@@ -2810,7 +2807,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
             "target_path": "attrs:/:stac_discovery2",
             "accessor_id": "xmlmetadata",
@@ -2821,7 +2817,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
             "target_path": "attrs:/:other_metadata3",
             "accessor_id": "xmlmetadata",
@@ -2832,7 +2827,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery2",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -2843,7 +2837,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata4",
             "source_path": "manifest.safe",
             "accessor_id": "xmlmetadata",
@@ -2854,7 +2847,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "target_path": "attrs:/:stac_discovery3",
             "source_path": "MTD_MSIL2A.xml",
             "accessor_id": "xmlmetadata",
@@ -2865,7 +2857,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "target_path": "attrs:/:other_metadata5",
             "source_path": "MTD_MSIL2A.xml",
             "accessor_id": "xmlmetadata",

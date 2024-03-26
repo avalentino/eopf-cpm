@@ -6,7 +6,6 @@ from xarray.backends import zarr
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
-from eopf.product.utils.eopath_utils import join_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
 
@@ -130,7 +129,9 @@ class EOObject(EOAbstract, ABC):
         if self.parent is None:
             return self.name
         else:
-            return join_eo_path(self.parent.path, self.name)
+            from pathlib import PurePosixPath
+
+            return PurePosixPath(self.parent.path) / self.name
 
     # docstr-coverage: inherited
     @property

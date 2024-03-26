@@ -305,7 +305,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
             "target_path": "attrs:/:stac_discovery",
             "accessor_id": "xmlmetadata",
@@ -316,7 +315,6 @@
             }
         },
         {
-            "short_name": "other_metadata",
             "source_path": "S2*_*_MTD_L0__DS_*_*_*.xml",
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",
@@ -327,7 +325,6 @@
             }
         },
         {
-            "short_name": "stac_discovery",
             "source_path": "Inventory_Metadata.xml",
             "target_path": "attrs:/:stac_discovery2",
             "accessor_id": "xmlmetadata",

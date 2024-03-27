@@ -132,7 +132,7 @@ class EOSafeStore(EOProductStore):
                 _, coord_name = coord_description["target_path"].split(":")
                 coord = self._get_eo_obj(coord_description)
                 if coord is not None:
-                    coords_dict[coord_name] = (coord.dims, coord.data)
+                    coords_dict[coord_name] = (coord_dims, coord.data)
 
         try:
             data_with_coord = eov._data.assign_coords(coords_dict)

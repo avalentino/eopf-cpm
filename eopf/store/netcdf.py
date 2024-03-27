@@ -1,10 +1,11 @@
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.formatting.decorators import (
@@ -12,13 +13,14 @@ from eopf.formatting.decorators import (
     reverse_formatable_method,
     unformatable_method,
 )
-from eopf.product.utils import decode_all_attrs
+from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 from eopf.logging import EOLogging
 
@@ -42,6 +44,12 @@ class EONetCDFStore(EOProductStore):
     URL_VALIDITY_DESCRIPTION = "filename with .nc or .nc.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
     EXTENSION = ".nc"
+
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        """ "
+        Todo
+        """
+        return init_product()
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:

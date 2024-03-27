@@ -1,6 +1,5 @@
 import os
 from typing import (
-    TYPE_CHECKING,
     Any,
     Callable,
     Hashable,
@@ -22,18 +21,14 @@ from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOVariableInvalidDimensionsError,
     EOVariableSubSetError,
 )
+from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import EOObject
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_group import EOGroup
-
-from eopf.config.config import EOConfiguration
-from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
 
 # EOVar attr names
 VALID_MIN = "valid_min"
@@ -101,7 +96,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self,
         name: str = "",
         data: Optional[Any] = None,
-        parent: Optional["EOGroup"] = None,
+        parent: Optional["EOObject"] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
@@ -168,6 +163,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # in some cases, e.g. S1 L1, the dims can be a list written as a string
             dims = ast.literal_eval(dims)
         self._data: xarray.DataArray = xda_data
+
+        # test if the given parent is an EOGroup
+        from eopf.product.eo_group import EOGroup
+
+        if parent is not None and not isinstance(parent, EOGroup):
+            raise TypeError("Only eogroup accepted as parent of variable")
 
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
@@ -285,7 +286,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         return self._init_similar(self._data.compute(**kwargs))
 
-    def write(self) -> None:
+    def graph(self) -> None:
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = EOConfiguration().dask__export_graphs
             self.data.visualize(
@@ -294,7 +295,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                     self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
                 ),
             )
-        super().write()
 
     @property
     def data(self) -> Any:
@@ -888,7 +888,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def subset(
         self,
         region: tuple[int, int, int, int],
-        reference: Union[str, "EOVariable"] = "",
+        reference: Optional[Union[str, "EOVariable"]] = "",
     ) -> "EOVariable":
         """
         Creates a spatial subset and/or band subset of this EOVariable.

@@ -8,7 +8,6 @@ from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
 
 if TYPE_CHECKING:  # pragma: no cover
-
     from eopf.product.eo_product import EOProduct
 
 
@@ -131,7 +130,7 @@ class EOObject(EOAbstract, ABC):
         else:
             from pathlib import PurePosixPath
 
-            return PurePosixPath(self.parent.path) / self.name
+            return str(PurePosixPath(self.parent.path) / self.name)
 
     # docstr-coverage: inherited
     @property

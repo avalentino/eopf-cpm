@@ -11,21 +11,22 @@ import pytest
 from hypothesis import assume, given
 from numpy import uint16
 
-from eopf.product.eo_variable import EOVariable
-from eopf.product.utils import (
-    bbox_block,
-    convert_to_native,
+from eopf.common.geometry_utils import bbox_block
+from eopf.common.json_utils import (
     decode_all_attrs,
     decode_attr,
     encode_all_attrs,
     encode_attr,
-    reverse_conv,
 )
-from eopf.product.utils.eoobj_utils import (
+from eopf.common.type_utils import convert_to_native_python_type, reverse_conv
+from eopf.product.eo_variable import EOVariable
+from eopf.product.utils.transformers_utils import (
+    transformation_astype,
     transformation_attributes,
     transformation_dimensions,
     transformation_expand_dims,
     transformation_pack_bits,
+    transformation_rechunk,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
@@ -39,7 +40,7 @@ from tests.test_miscellaneous import numpy_value, value_with_type
     [([0, 1, 2], [0, 1, 2]), ((1, 2, 3), (1, 2, 3))],
 )
 def test_convert_to_native(obj, result):
-    assert convert_to_native(obj) == result
+    assert convert_to_native_python_type(obj) == result
 
 
 @pytest.mark.unit
@@ -70,7 +71,7 @@ def test_convert_to_native(obj, result):
 def test_conv_sequences(value_and_types: tuple[Any, type, type]):
     values, type_, container_type = value_and_types
     assume(inf not in values)
-    converted_list = convert_to_native(values)
+    converted_list = convert_to_native_python_type(values)
     assert isinstance(converted_list, container_type)
     # Check if size of converted value doesn't change
     assert len(converted_list) == len(values)
@@ -83,7 +84,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
         original = values
     for converted_value, value in zip(sorted(iterator), sorted(original)):
         assert isinstance(converted_value, type_)
-        conv_value = convert_to_native(value)
+        conv_value = convert_to_native_python_type(value)
         # check if converted values are the same or both are nan
         assert converted_value == conv_value or (converted_value != converted_value and conv_value != conv_value)
 
@@ -92,7 +93,7 @@ def test_conv_sequences(value_and_types: tuple[Any, type, type]):
 @pytest.mark.parametrize("EPSILON", [0.1])
 @given(value=numpy_value(xps.floating_dtypes(), allow_infinity=False, allow_nan=False))
 def test_epsilon_on_fp_conv(value, EPSILON):
-    converted_value = convert_to_native(value)
+    converted_value = convert_to_native_python_type(value)
     assert value - converted_value < EPSILON
     assert converted_value - value < EPSILON
 
@@ -116,7 +117,7 @@ def test_epsilon_on_fp_conv(value, EPSILON):
 )
 def test_conv(value_and_type):
     value, expected_type = value_and_type
-    converted_value = convert_to_native(value)
+    converted_value = convert_to_native_python_type(value)
     assert isinstance(converted_value, expected_type)
 
 
@@ -129,7 +130,7 @@ def test_conv(value_and_type):
 )
 def test_maxint_conv(sysmax, maxint):
     # Robustness
-    assert convert_to_native(sysmax) == maxint
+    assert convert_to_native_python_type(sysmax) == maxint
 
 
 @pytest.mark.unit
@@ -213,7 +214,7 @@ def test_decode_attr(attr: Any, result) -> Any:
     ],
 )
 def test_encode_all_attrs(attrs_map: Mapping[str, Any], data_type: Any, result):
-    assert encode_all_attrs(attrs_map, data_type) == result
+    assert encode_all_attrs(attrs_map) == result
 
 
 @pytest.mark.unit
@@ -267,6 +268,89 @@ def test_transformation_expand_dims(var, axis, dimensions):
     transformed = transformation_expand_dims(var, {"axis": axis, "dimensions": dimensions})
     assert transformed.dims == dimensions
     assert len(transformed.data.shape) == len(var.data.shape) + 1
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, dtypeout",
+    [
+        (EOVariable("test", data=da.from_array(np.zeros((5, 1)))), "float64"),
+    ],
+)
+def test_transformation_dtype(var, dtypeout):
+    transformed = transformation_astype(var, dtypeout)
+    assert transformed.data.dtype == np.dtype(dtypeout)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "var, outchunk, expected",
+    [
+        (
+            EOVariable("test", data=da.from_array(np.zeros((50, 20)), chunks=(5, 5))),
+            {"dim_0": 1, "dim_1": 1},
+            (
+                (
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                ),
+                (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+            ),
+        ),
+    ],
+)
+def test_transformation_rechunk(var, outchunk, expected):
+    transformed = transformation_rechunk(var, outchunk)
+    print(transformed.chunks)
+    assert transformed.chunks == expected
 
 
 @pytest.mark.unit

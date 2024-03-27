@@ -1,7 +1,7 @@
 import re
 from abc import ABC
 from ast import literal_eval
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 from typing import (
     Any,
     Callable,
@@ -35,7 +35,7 @@ from eopf.exceptions.errors import (
 )
 from eopf.exceptions.warnings import AlreadyClose, AlreadyOpen, XarrayStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
-from eopf.product.utils import (
+from eopf.product.utils.transformers_utils import (
     transformation_astype,
     transformation_attributes,
     transformation_dimensions,
@@ -369,13 +369,13 @@ class EOPFMappingManager(EOMappingManager):
 
         self._url = AnyPath.cast(product_url)
 
-        product_url: AnyPath = AnyPath.cast(product_url)
+        product_url = AnyPath.cast(product_url)
 
         if not product_url.exists():
             return None
 
         unparsed_map: dict[str, Any] = self._mapping_factory.get_mapping(
-            file_path=product_url.basename(),
+            file_path=product_url.basename,
             product_type=product_type,
         )
         if unparsed_map is not None:
@@ -505,7 +505,7 @@ class EOSafeStore2(EOProductStore):
             breakpoint()
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
-        return eov._init_similar(data_with_coord)
+        return eov._init_similar(data_with_coord._data)
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """
@@ -589,9 +589,11 @@ class EOSafeStore2(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
 
         # determine the accessor to be used
-        accessor = self._accessor_factory.get_accessor(
+        accessor = self._accessor_factory.get_accessor_class(
             file_path=product_file_path.path,
             accessor_id=eo_obj_description["accessor_id"],
+        )(
+            url=product_file_path,
             **accessor_config,
         )
 
@@ -649,7 +651,7 @@ class EOSafeStore2(EOProductStore):
 
     def open(
         self,
-        mode: str = "r",
+        mode: OpeningMode = OpeningMode.OPEN,
         **kwargs: Any,
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
@@ -673,6 +675,7 @@ class EOSafeStore2(EOProductStore):
                 self._short_names_map[eo_obj_description["short_name"]] = target_path
 
         self._is_open = True
+        return self
 
     def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
         """Function merging two list of eop attrs recursively.
@@ -742,7 +745,7 @@ class EOSafeStore2(EOProductStore):
         return dict_a
 
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct:
-        if not self._is_loaded:
+        if not self.is_open():
             self.open()
 
         attrs: Dict[str, Any] = dict()
@@ -878,7 +881,7 @@ class XarrayStore(EOProductStore):
 
         if not var_zarray_fspath.exists():
             warn(
-                f"Only EOVariables can be retrieved",
+                "Only EOVariables can be retrieved",
                 XarrayStoreWarning,
             )
             return EOVariable("")

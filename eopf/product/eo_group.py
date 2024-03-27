@@ -1,8 +1,8 @@
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Self, Union, cast
+from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.exceptions.errors import EOGroupInvalidRequestError, EOProductError
+from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.utils.eopath_utils import (
@@ -30,7 +30,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __init__(
         self,
         name: str = "",
-        parent: Optional[Self] = None,
+        parent: Optional["EOObject"] = None,
         variables: Optional[MutableMapping[str, "EOVariable"]] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
@@ -47,6 +47,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             for key in variables:
                 if not isinstance(key, str):
                     raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
+        if parent is not None and not isinstance(parent, EOGroup):
+            raise TypeError("Only eogroup accepted as parent of group")
         # Need to init the EOObject after attr sets
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
@@ -69,23 +71,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             return self.product[product_relative_path(self.path, key)]
 
         key, subkey = downsplit_eo_path(key)
-
+        # Key is a variable
         if subkey is None and key in self._variables:
             return self._variables[key]
-
-        item: Optional["EOObject"] = None
+        # Key might be a group
         if key not in self._groups:
             raise KeyError(f"Invalid EOGroup item name {key}")
-        elif key in self._groups:
-            item = self._groups[key]
-
+        item = self._groups[key]
+        # Sub group ?
         if subkey is not None:
             if not isinstance(item, EOGroup):
                 raise KeyError(f"Item {key}/{subkey} is not a Group")
             return item[subkey]
-        if item is None:
-            raise EOProductError("Item cannot be None !!!")
-        return item
+        else:
+            return item
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if key == "":
@@ -99,13 +98,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             if key in self._groups:
-                sub_container = self[key]
-                if not isinstance(sub_container, EOGroup):  # sub_container is a EOVariable
-                    raise KeyError(
-                        f"{key} refers to an EOVariable that doesn't support item "
-                        f"assignment with an EOObject ( xarray.DataArray)",
-                    )
-
+                sub_container = cast(EOGroup, self[key])
             else:
                 sub_container = self._add_local_group(key)
             sub_container[subkeys] = value
@@ -234,7 +227,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             raise EOGroupInvalidRequestError("group name can't be empty")
         group._repath(name, self)
 
-    def _add_local_group(self, name: str = "", group: Optional["EOGroup"] = None, **kwargs: Any) -> "EOGroup":
+    def _add_local_group(self, name: str, group: Optional["EOGroup"] = None, **kwargs: Any) -> "EOGroup":
         """Add a group local to the EOGroup. Does not support paths and recursively adding subgroups.
 
         Returns
@@ -269,7 +262,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
     def _add_local_variable(
         self,
-        name: str = "",
+        name: str,
         data: Optional[Any] = None,
         new_eo: bool = True,
         **kwargs: Any,
@@ -547,7 +540,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def subset(
         self,
         region: tuple[int, int, int, int],
-        reference: str = "",
+        reference: Optional[str] = "",
     ) -> "EOGroup":
         output = self._init_similar()
         retrieved_data: EOObject

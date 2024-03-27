@@ -188,7 +188,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE]:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
 
@@ -223,7 +223,7 @@ class EOZarrStore(EOProductStore):
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> Optional[EOProduct]:
+    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -248,13 +248,11 @@ class EOZarrStore(EOProductStore):
             raise StoreNotOpenError()
 
         if self._mode != OpeningMode.OPEN:
-            warn(
+            raise NotImplementedError(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                XarrayStoreWarning,
             )
-            return None
 
-        if self._is_loaded:
+        if self._is_loaded and self._eop is not None:
             return self._eop
 
         # get EOProduct kwargs

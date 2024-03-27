@@ -18,7 +18,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.product import EOVariable
 from eopf.product.eo_group import EOGroup
-from eopf.product.utils import downsplit_eo_path
+from eopf.product.utils.eopath_utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor.abstract import EOAccessor

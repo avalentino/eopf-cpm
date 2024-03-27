@@ -222,6 +222,8 @@ class EOProduct(EOGroup):
             if type not in ["", " ", "\x00"]:
                 try:
                     mapping = self._mapping_factory.get_mapping(product_type=type)
+                    if mapping is None:
+                        raise KeyError(f"No mapping found for type {type}")
                     for data_mapping in mapping["data_mapping"]:
                         if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
                             short_names[data_mapping["short_name"]] = data_mapping["target_path"]
@@ -293,6 +295,6 @@ class EOProduct(EOGroup):
     def subset(
         self,
         region: tuple[int, int, int, int],
-        reference: str = "",
+        reference: Optional[str] = "",
     ) -> "EOProduct":
         return cast(EOProduct, super().subset(region, reference))

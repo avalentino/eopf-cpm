@@ -1,5 +1,7 @@
 import operator
+from copy import copy
 
+import dask.array as da
 import numpy as np
 import pytest
 import xarray
@@ -466,3 +468,38 @@ def test_indexing_and_filtering(
             assert np.array_equal(variable[start_x:end_x], x)
         else:
             assert np.array_equal(variable[start_y:end_y], x)
+
+
+@pytest.fixture
+def scaled_mask_eovar():
+    return EOVariable(
+        "a_name",
+        data=da.random.random((20, 20), chunks=(3, 3)),
+        attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+    )
+
+
+@pytest.mark.unit
+def test_scale_unscale_variable(scaled_mask_eovar):
+    assert scaled_mask_eovar.is_scaled
+    assert scaled_mask_eovar.is_masked
+    original_data = copy(scaled_mask_eovar.data)
+    scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
+    scaled_mask_eovar.unscale()
+    assert not scaled_mask_eovar.is_scaled
+    assert np.allclose(original_data, scaled_mask_eovar.data * scale_factor, rtol=0.01)
+
+
+@pytest.mark.unit
+def test_chunk_variable(scaled_mask_eovar):
+    assert scaled_mask_eovar.chunks == ((3, 3, 3, 3, 3, 3, 2), (3, 3, 3, 3, 3, 3, 2))
+    assert scaled_mask_eovar.chunksizes == {"dim_0": (3, 3, 3, 3, 3, 3, 2), "dim_1": (3, 3, 3, 3, 3, 3, 2)}
+    scaled_mask_eovar.chunk((1, 1))
+    assert scaled_mask_eovar.chunks == (
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    )
+    assert scaled_mask_eovar.chunksizes == {
+        "dim_0": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        "dim_1": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    }

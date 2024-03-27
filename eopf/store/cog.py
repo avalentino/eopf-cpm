@@ -12,9 +12,10 @@ import xarray
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
+from eopf.product.conveniences import init_product
 from eopf.product.eo_object import DIMENSIONS_NAME
-from eopf.product.utils import decode_all_attrs, encode_all_attrs
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
@@ -22,6 +23,7 @@ from eopf.store.store_factory import EOStoreFactory
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product import EOVariable
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
@@ -30,6 +32,12 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        """ "
+        Todo
+        """
+        return init_product()
+
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
     EXTENSION = ".cog"

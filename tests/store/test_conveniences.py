@@ -20,15 +20,11 @@ def test_convert(dask_context, read_write_stores):
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product")
-    with product.open(
-        mode=OpeningMode.CREATE_OVERWRITE,
-        storage_driver=cls_read_store,
-        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
-    ):
-        product.write()
+    with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["default"] = product
     convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
-    new_product = EOProduct("new_one")
-    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=write_store.url):
+    with cls_write_store(url=write_store.url).open(mode=OpeningMode.OPEN) as st:
+        new_product = st.load("new_one")
         print(new_product._url)
         print(cls_read_store)
         print(cls_write_store)
@@ -48,15 +44,11 @@ def test_convert(dask_context, read_write_stores):
 )
 def test_create_already_exists(store, file):
     product = init_product("a_product")
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
-        product.write()
-    product = init_product("a_product")
+    with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["default"] = product
     with pytest.raises(EOStoreProductAlreadyExistsError):
-        with product.open(mode=OpeningMode.CREATE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
-            product.write()
-    product = init_product("a_product")
-    with product.open(mode=OpeningMode.CREATE_OVERWRITE, storage_driver=store, url=_FILES[f"{_FORMAT[store]}0"]):
-        product.write()
+        with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE) as st:
+            st["default"] = product
 
 
 # TODO : working in test_product_store but not here

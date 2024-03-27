@@ -6,9 +6,7 @@
 
 {% block icon %}
     {% if flag_for_svg %}
-        {% if class_name == "coords" %}
-            {% include "static/images/icons-svg-coords.svg" %}
-        {% elif class_name == "measurements" %}
+        {% if class_name == "measurements" %}
             {% include "static/images/icons-svg-measurement.svg" %}
         {% elif class_name == "info" %}
             {% include "static/images/icons-svg-info.svg" %}
@@ -43,12 +41,10 @@
     {% endif %}
 
     {% for group_name, group in product.groups %}
-        {% if group_name != "coordinates" %}
             <li class="eopf-section-item">
                 {% with group=group, class_name=group_name, flag_for_svg=flag_for_svg %}
                     {% include "group.html" %}
                 {% endwith %}
             </li>
-        {% endif %}
     {% endfor %}
 {% endblock %}

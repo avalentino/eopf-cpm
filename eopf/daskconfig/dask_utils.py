@@ -93,7 +93,7 @@ def remote_dask_cluster_decorator(config: dict[Any, Any]) -> Any:
     ... }
     ...
     >>> @remote_dask_cluster_decorator(dask_config)
-    >>> def convert_to_native():
+    >>> def convert_to_native_python_type():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

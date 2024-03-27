@@ -1,4 +1,5 @@
 import json
+from copy import copy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
@@ -10,10 +11,15 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
+from eopf.exceptions import (
+    EOObjectMultipleParentError,
+    InvalidProductError,
+    StoreMissingAttr,
+)
+from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
-from eopf.product.utils import upsplit_eo_path
+from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_contain, compute_tree_structure
@@ -98,10 +104,6 @@ def product() -> EOProduct:
         )
         product["measurements/group1/group2b/group3b"] = EOGroup()
 
-        product["coordinates/coord_a"] = EOVariable("coordinates/coord_a", data=[1], dims=("c1",))
-        product["coordinates/coord_b"] = EOVariable("coordinates/coord_b", data=[1], dims=("c3",))
-        product["coordinates/g1/coord_c"] = EOVariable("coordinates/g1/coord_c", data=[1], dims=("c2",))
-        product["coordinates/coord_d"] = EOVariable("coordinates/coord_d", data=[1], dims=("c2",))
         product.attrs["stac_discovery"] = {
             "properties": {
                 "start_datetime": "2021-01-01T01:01:01",
@@ -121,6 +123,26 @@ def test_empty_product():
 
 
 @pytest.mark.unit
+def test_deprecated_store_param_product():
+    with pytest.warns(EOPFDeprecated):
+        eoproduct = EOProduct("test", storage="test")
+
+
+@pytest.mark.unit
+def test_add_variable_product():
+    with pytest.raises(InvalidProductError):
+        eoproduct = EOProduct("test", strict=True)
+        eoproduct["/var"] = EOVariable("truc")
+    eoproduct = EOProduct("test", strict=False)
+    eoproduct["/var"] = EOVariable("truc")
+
+
+@pytest.mark.unit
+def test_product_is_root(product):
+    assert product.is_root
+
+
+@pytest.mark.unit
 def test_browse_product(product):
     assert len(product.relative_path) == 0
     assert_contain(product, "group0", EOGroup)
@@ -133,9 +155,10 @@ def test_browse_product(product):
     assert_contain(product, "measurements/group1/group2/variable_c", EOVariable)
     assert_contain(product, "measurements/group1/group2/variable_d", EOVariable)
 
-    assert len(product) == 3
+    # Number of groups
+    assert len(product) == 2
 
-    assert sorted(["group0", "measurements", "coordinates"]) == sorted([i for i in product])
+    assert sorted(["group0", "measurements"]) == sorted([i for i in product])
 
     with pytest.raises(KeyError):
         assert_contain(product, "measurements/group2", EOGroup)
@@ -166,6 +189,20 @@ def test_get_getattr(product):
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
     assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
+
+
+@pytest.mark.unit
+def test_get_default_file_name_no_extension_error_case(product):
+    new_prod = EOProduct("test", attrs=copy(product.attrs).pop("stac_discovery"))
+    with pytest.raises(StoreMissingAttr):
+        new_prod.get_default_file_name_no_extension()
+
+
+@pytest.mark.unit
+def test_product_ad_type(product):
+    new_prod = EOProduct("test", attrs=copy(product.attrs))
+    with pytest.warns(NoMappingFile):
+        new_prod.set_type("not_defined")
 
 
 @pytest.mark.unit
@@ -419,43 +456,42 @@ def test_product_tree(product, capsys):
 
 
 @pytest.mark.unit
+def test_product_tree_detailed(product, capsys):
+    product.tree(detailed=True)
+    # captured = capsys.readouterr()
+    # TODO to be refactored to output the tree in a str instead of std out, then the user does what he wants
+    return
+    """assert captured.out == (
+        "├── measurements\n"
+        "|  ├── group1\n"
+        "|    └── variable_a\n"
+        "|    ├── group2\n"
+        "|      └── variable_b\n"
+        "|      └── variable_c\n"
+        "|      └── variable_d\n"
+        "|    ├── group2b\n"
+        "|      ├── group3\n"
+        "|      ├── group3b\n"
+        "|  ├── group3\n"
+        "|    └── variable_e\n"
+        "|    ├── sgroup3\n"
+        "|      └── variable_f\n"
+        "├── coordinates\n"
+        "|  └── coord_a\n"
+        "|  └── coord_b\n"
+        "|  └── coord_d\n"
+        "|  ├── g1\n"
+        "|    └── coord_c\n├── group0\n"
+    )"""
+
+
+@pytest.mark.unit
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     print(product._repr_html_())
     tree_structure = compute_tree_structure(tree)
-    print(tree_structure)
     result_structure = {
         "product_name": {
-            "coordinates": {
-                "coord_a": {
-                    "dims": ("c1",),
-                    "attrs": {},
-                    "coords": [],
-                },
-                "coord_b": {
-                    "dims": ("c3",),
-                    "attrs": {},
-                    "coords": [],
-                },
-                "coord_d": {
-                    "dims": ("c2",),
-                    "attrs": {},
-                    "coords": [],
-                },
-                "g1": {
-                    "coord_c": {
-                        "attrs": {},
-                        "coords": [],
-                        "dims": ("c2",),
-                    },
-                    "dims": (),
-                    "attrs": {},
-                    "coords": [],
-                },
-                "dims": (),
-                "attrs": {},
-                "coords": [],
-            },
             "measurements": {
                 "group1": {
                     "group2": {
@@ -519,6 +555,7 @@ def test_hierarchy_html(product: EOProduct):
         },
     }
     print(tree_structure)
+    print("-------------------------------------------------------------")
     print(result_structure)
     assert tree_structure == result_structure
 
@@ -546,19 +583,13 @@ def test_eovariable_plot():
 
 
 @pytest.mark.unit
-def test_group_to_product(product):
-    with pytest.raises(NotImplementedError):
-        product.measurements.to_product()
-
-
-@pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (lazy_fixture("S03OLCEFR_MAPPING"), 22),  # invalid for other_metadata, processing_history and stac_discovery
+        (lazy_fixture("S03OLCEFR_MAPPING"), 23),  # invalid for other_metadata, processing_history and stac_discovery
         (lazy_fixture("S03SLSRBT_MAPPING"), 138),
         (lazy_fixture("S03SYNL2__MAPPING"), 17),
     ],

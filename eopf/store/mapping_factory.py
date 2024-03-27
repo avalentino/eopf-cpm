@@ -50,7 +50,11 @@ class EOMappingFactory:
                             self._register_mapping_internal(str(file))
         self._verify_mappings()
 
-    def get_mapping(self, file_path: Optional[str] = None, product_type: Optional[str] = None) -> dict[str, Any]:
+    def get_mapping(
+        self,
+        file_path: Optional[str] = None,
+        product_type: Optional[str] = None,
+    ) -> Optional[dict[str, Any]]:
         """
 
         :param file_path: file path if provided uses regex pattern matching to get the mapping

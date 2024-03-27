@@ -12,9 +12,9 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import convert_to_native
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -178,7 +178,7 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
-            self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
+            self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
 

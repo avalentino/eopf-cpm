@@ -84,6 +84,21 @@
             }
         },
         {
+            "target_path": "coords:bands2",
+            "source_path": "instrument_data.nc:bands",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "bands2"
+                ],
+                "attributes": {
+                    "long_name": "spectral bands",
+                    "dimensions": "bands2"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "target_path": "coords:detectors",
             "source_path": "instrument_data.nc:detectors",
             "accessor_id": "netcdf-dimension",
@@ -1662,34 +1677,6 @@
             }
         },
         {
-            "short_name": "reference_pressure_level",
-            "target_path": "/conditions/meteo/reference_pressure_level",
-            "source_path": "tie_meteo.nc:reference_pressure_level",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "pressure_level"
-                    ],
-                    "safe": [
-                        "tie_pressure_levels"
-                    ]
-                },
-                "attributes": {
-                    "_FillValue": -1.0,
-                    "coordinates": "tp_latitude tp_longitude",
-                    "standard_name": "air_pressure",
-                    "units": "hPa",
-                    "valid_max": 1500.0,
-                    "valid_min": 0.0,
-                    "long_name": "vector of reference pressure levels",
-                    "dimensions": "pressure_level",
-                    "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
             "short_name": "sea_level_pressure",
             "target_path": "/conditions/meteo/sea_level_pressure",
             "source_path": "tie_meteo.nc:sea_level_pressure",
@@ -1831,11 +1818,11 @@
             "transform": {
                 "dimensions": [
                     "bands",
-                    "bands"
+                    "bands2"
                 ],
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
-                    "dimensions": "bands bands",
+                    "dimensions": "bands bands2",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

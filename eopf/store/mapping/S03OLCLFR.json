@@ -807,33 +807,6 @@
             }
         },
         {
-            "short_name": "reference_pressure_level",
-            "target_path": "/conditions/meteo/reference_pressure_level",
-            "source_path": "tie_meteo.nc:reference_pressure_level",
-            "accessor_id": "netcdf",
-            "transform": {
-                "dimensions": {
-                    "eopf": [
-                        "presure_level"
-                    ],
-                    "safe": [
-                        "tie_pressure_levels"
-                    ]
-                },
-                "attributes": {
-                    "fill_value": -1.0,
-                    "long_name": "vector of reference pressure levels",
-                    "standard_name": "air_pressure",
-                    "dimensions": "pressure_level",
-                    "units": "hPa",
-                    "dtype": "<f4",
-                    "valid_max": 1500.0,
-                    "valid_min": 0.0
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
             "short_name": "sea_level_pressure",
             "target_path": "/conditions/meteo/sea_level_pressure",
             "source_path": "tie_meteo.nc:sea_level_pressure",
@@ -939,6 +912,21 @@
             }
         },
         {
+            "target_path": "coords:bands2",
+            "source_path": "instrument_data.nc:bands",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "bands2"
+                ],
+                "attributes": {
+                    "long_name": "spectral bands",
+                    "dimensions": "bands2"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "target_path": "coords:detectors",
             "source_path": "instrument_data.nc:detectors",
             "accessor_id": "netcdf-dimension",
@@ -1026,11 +1014,11 @@
             "transform": {
                 "dimensions": [
                     "bands",
-                    "bands"
+                    "bands2"
                 ],
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
-                    "dimensions": "bands bands",
+                    "dimensions": "bands bands2",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

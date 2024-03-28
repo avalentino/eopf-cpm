@@ -13,7 +13,6 @@ from eopf.formatting.decorators import (
     reverse_formatable_method,
     unformatable_method,
 )
-from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
 from eopf.store.store_factory import EOStoreFactory
@@ -49,7 +48,7 @@ class EONetCDFStore(EOProductStore):
         """ "
         Todo
         """
-        return init_product()
+        return EOProduct("")
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:

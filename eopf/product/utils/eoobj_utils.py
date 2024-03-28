@@ -2,6 +2,7 @@ import collections
 from typing import Any, Optional
 
 from eopf import EOGroup, EOVariable
+from eopf.product.eo_object import EOObject
 
 
 def copy_variable(source: EOVariable, target: "EOGroup", name: Optional[str] = None) -> EOVariable:
@@ -73,3 +74,16 @@ def copy_attrs(source: Any) -> Any:
         return [copy_attrs(i) for i in source]
     else:
         return source
+
+
+# since the __getitem__ of stores can not return None
+# one can use the NONE_EOV
+NONE_EOObj: EOObject = EOVariable(name="None")
+
+
+def is_None_EOObj(eov: EOObject) -> bool:
+    """EOVariable used as replacement for None"""
+    if eov.name == "None":
+        return True
+    else:
+        return False

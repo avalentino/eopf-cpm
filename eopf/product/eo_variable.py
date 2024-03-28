@@ -160,8 +160,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if isinstance(dims, str):
             import ast
 
-            # in some cases, e.g. S1 L1, the dims can be a list written as a string
-            dims = ast.literal_eval(dims)
+            # in some cases, the dims can be a string
+            if dims.startswith("["):
+                dims = ast.literal_eval(dims)
+            else:
+                dims = dims.split(" ")
         self._data: xarray.DataArray = xda_data
 
         # test if the given parent is an EOGroup
@@ -310,13 +313,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def chunk(
         self,
-        chunks: Union[
-            int,
-            Literal["auto"],
-            tuple[int, ...],
-            tuple[tuple[int, ...], ...],
-            Mapping[Any, Union[None, int, tuple[int, ...]]],
-        ] = {},
+        chunks: (
+            int
+            | Literal["auto"]
+            | tuple[int, ...]
+            | None
+            | Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None]
+        ) = {},
         name_prefix: str = "eopf-",
         token: Optional[str] = None,
         lock: bool = False,

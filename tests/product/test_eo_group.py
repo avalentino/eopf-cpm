@@ -69,7 +69,7 @@ def test_group_to_product(group):
 def test_group_bad_parent():
     # try to set a variable as parent
     with pytest.raises(TypeError):
-        group = EOGroup("", parent=EOVariable())
+        _ = EOGroup("", parent=EOVariable())
 
 
 @pytest.mark.unit
@@ -105,7 +105,7 @@ def test_group_bad_subvar_add(group):
 def test_group_bad_contains(group):
     # Contains with absolute path is not possible on group as it is not root
     with pytest.raises(KeyError):
-        test = "/truc/machin" in group
+        _ = "/truc/machin" in group
 
 
 @pytest.mark.unit

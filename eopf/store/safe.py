@@ -6,7 +6,9 @@ from warnings import warn
 from eopf.accessor import EOAccessorFactory
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreInvalidRequestError
+from eopf.exceptions.warnings import EOSafeStoreWarning
 from eopf.product import EOProduct, EOVariable
+from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
     transformation_astype,
     transformation_attributes,
@@ -19,7 +21,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFMappingManager
+from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from .. import OpeningMode
@@ -50,7 +52,7 @@ class EOSafeStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: Optional[EOPFMappingManager] = None,
+        mapping_manager: Optional[EOMappingManager] = None,
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -80,8 +82,9 @@ class EOSafeStore(EOProductStore):
             self.url = AnyPath.cast(self.url.get(recursive=True))
         self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
+        self._short_names_map: dict[str, str] = dict()
 
-    def _is_coord(self, eov_dims: list[str], coord_dims: list[str]) -> bool:
+    def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
         Determine if the current coordinate, give by coord_dims, is a coordinate for an EOVariable, given by eov_dims
 
@@ -142,7 +145,7 @@ class EOSafeStore(EOProductStore):
             if self._is_coord(eov.dims, coord_dims):
                 _, coord_name = coord_description["target_path"].split(":")
                 coord = self._get_eo_obj(coord_description)
-                if coord is not None:
+                if coord is not None and isinstance(coord, EOVariable):
                     coords_dict[coord_name] = (coord_dims, coord.data)
 
         try:
@@ -189,7 +192,7 @@ class EOSafeStore(EOProductStore):
 
         return eo_obj
 
-    def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Optional["EOObject"]:
+    def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> "EOObject":
         """
         Retrieve an EOObject based on mapping description of the EObject
 
@@ -206,7 +209,7 @@ class EOSafeStore(EOProductStore):
 
         Returns
         -------
-        Optional["EOObject"]
+        "EOObject"
         """
         from eopf.exceptions.errors import (
             AccessorInitError,
@@ -256,7 +259,7 @@ class EOSafeStore(EOProductStore):
         except Exception as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                return None
+                return NONE_EOObj
             else:
                 raise AccessorOpenError(f"{err}")
 
@@ -266,7 +269,7 @@ class EOSafeStore(EOProductStore):
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                return None
+                return NONE_EOObj
             else:
                 raise AccessorRetrieveError(f"{err}")
         finally:
@@ -278,12 +281,30 @@ class EOSafeStore(EOProductStore):
         else:
             return eo_obj
 
-    def __getitem__(self, key: str) -> Optional["EOObject"]:
+    def __getitem__(self, key: str) -> "EOObject":
+        """
+        Retrieve an EOObject based on mapping description of the EObject
+
+        Parameters
+        ----------
+        key: str
+
+        Raises
+        -------
+        MappingAccessorNotFoundError
+        AccessorOpenError
+        AccessorRetrieveError
+
+        Returns
+        -------
+        Optional["EOObject"]
+        """
         if key.startswith("attrs:"):
             # this is an attribute of the eop
             eo_obj_description = self._attrs_map[key]
             eo_obj = self._get_eo_obj(eo_obj_description)
-            return eo_obj.attrs
+            if not is_None_EOObj(eo_obj):
+                return eo_obj
 
         if not key.endswith("/"):
             if key in self._data_map or key in self._short_names_map:
@@ -296,14 +317,12 @@ class EOSafeStore(EOProductStore):
                         return self._eov_assign_coords(eo_obj)
                     else:
                         return eo_obj
-                else:
-                    return None
             else:
-                # TBD put a warning that the key is not known in the map
-                return None
+                warn(f"{key} does not exist", EOSafeStoreWarning)
         else:
-            # we do not support group get
-            return None
+            warn("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+
+        return NONE_EOObj
 
     def open(
         self,
@@ -312,13 +331,13 @@ class EOSafeStore(EOProductStore):
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
 
-        self._mapping = self._mapping_manager.get_map(self.url)
+        self._mapping, self._short_names_map = self._mapping_manager.get_map(self.url)
         if self._mapping is None:
             raise EOStoreInvalidRequestError(f"No mapping found for url : {self.url}")
         self._accessor_factory = EOAccessorFactory()
         self._attrs_map = dict()
         self._data_map = dict()
-        self._short_names_map = dict()
+
         self._coords_list = list()
 
         for eo_obj_description in self._mapping["data_mapping"]:
@@ -329,7 +348,6 @@ class EOSafeStore(EOProductStore):
                 self._coords_list.append(eo_obj_description)
             else:
                 self._data_map[target_path] = eo_obj_description
-                self._short_names_map[eo_obj_description["short_name"]] = target_path
 
         self._is_open = True
 
@@ -402,26 +420,36 @@ class EOSafeStore(EOProductStore):
 
         return dict_a
 
-    def load(self, name: str = "", **kwargs) -> EOProduct:
+    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
         if not self._is_loaded:
             self.open()
 
         attrs: Dict[str, Any] = dict()
         for key in self._attrs_map.keys():
-            cur_attr = self.__getitem__(key)
+            cur_attr = self.__getitem__(key).attrs
             _ = self._merge_dict_attrs(attrs, cur_attr)
+
+        # determine EOProduct type
+        if (
+            self._mapping is not None
+            and "recognition" in self._mapping
+            and "product_type" in self._mapping["recognition"]
+        ):
+            product_type = self._mapping["recognition"]["product_type"]
+        else:
+            product_type = ""
 
         self._eop = EOProduct(
             name=name,
             attrs=attrs,
-            type=self._mapping["recognition"]["product_type"],
+            type=product_type,
             mapping_factory=None,
             **kwargs,
         )
         for var_path in self.iter(""):
             if var_path not in self._eop:
                 eov = self.__getitem__(var_path)
-            if eov is not None:
+            if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                 self._eop.add_variable(
                     var_path,
                     eov._data,
@@ -434,15 +462,19 @@ class EOSafeStore(EOProductStore):
         return super().__len__()
 
     def is_group(self, path: str) -> bool:
-        return super().is_group(path)
+        """No functionality"""
+        return False
 
     def is_variable(self, path: str) -> bool:
-        return super().is_variable(path)
+        """No functionality"""
+        return False
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        """No functionality"""
         return super().write_attrs(group_path, attrs)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
+        """No functionality"""
         return super().__setitem__(__key, __value)
 
     def iter(self, path: str) -> Iterator[str]:
@@ -466,5 +498,14 @@ class EOSafeStore(EOProductStore):
         url: AnyPath = AnyPath.cast(url=file_path)
         if url.path.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
             return True
+        else:
+            # special case for Sentinel 2 L0
+            s2_l0_pattern = (
+                r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}"
+            )
+            from re import match
 
-        return False
+            if match(url.path, s2_l0_pattern):
+                return True
+            else:
+                return False

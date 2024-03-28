@@ -21,7 +21,9 @@ from eopf.exceptions.errors import (
 )
 from eopf.exceptions.warnings import AlreadyClose, AlreadyOpen, XarrayStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..product.eo_object import EOObject
@@ -44,7 +46,13 @@ class EOZarrStore(EOProductStore):
     )
     DEFAULT_ZARR_EXTENSION = ".zarr"
 
-    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        url: str | AnyPath,
+        mapping_manager: Optional[EOMappingManager] = None,
+        *args: Any,
+        **kwargs: dict[str, Any],
+    ) -> None:
         """
         Initializes the XarrayStore
 
@@ -75,6 +83,8 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
+        self._short_names_map: dict[str, str] = dict()
+        self._mapping_manager = EOPFMappingManager() if mapping_manager is None else mapping_manager
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -102,9 +112,13 @@ class EOZarrStore(EOProductStore):
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
                 XarrayStoreWarning,
             )
-            return EOVariable("")
+            return NONE_EOObj
 
-        var_zarray_fspath = self.url / key / ".zarray"  # type: ignore
+        # use short names
+        if key in self._short_names_map:
+            key = self._short_names_map[key]
+
+        var_zarray_fspath = self.url / key / ".zarray"
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
         group_eopath = var_eopath.parent
@@ -118,7 +132,7 @@ class EOZarrStore(EOProductStore):
                 "Only EOVariables can be retrieved",
                 XarrayStoreWarning,
             )
-            return EOVariable("")
+            return NONE_EOObj
 
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
@@ -130,7 +144,7 @@ class EOZarrStore(EOProductStore):
             )
             ds.close()
         except Exception as err:
-            raise EOVariableReadError(f"EOGroup {group_fspath.path} does not exist: {err}")
+            raise EOVariableReadError(f"{var_name} retrieve error: {err}")
 
         return eo_obj
 
@@ -151,8 +165,6 @@ class EOZarrStore(EOProductStore):
             default OPEN
         delayed_writing: bool
             default True
-        mapping_manager: EOMappingManager
-            default EOPFMappingManager
         chunking: Optional[dict]
             chunking to be used upon reading
         compressor: ANY
@@ -196,6 +208,8 @@ class EOZarrStore(EOProductStore):
             # get EOVariable kwargs
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
+
+            _, self._short_names_map = self._mapping_manager.get_map(self.url)
 
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._delayed_writing = delayed_writing
@@ -417,7 +431,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath: AnyPath = self.url / product_name_with_extension
                 group_fspath.mkdir()
             else:
-                group_fspath: AnyPath = self.url / __key
+                group_fspath = self.url / __key
                 group_fspath.mkdir()
             self._write_eog(group_fspath, __value)
         elif isinstance(__value, EOGroup):
@@ -446,7 +460,7 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        zgroup_fspath: AnyPath = self.url / path / ".zgroup"  # type: ignore
+        zgroup_fspath: AnyPath = self.url / path / ".zgroup"
         if zgroup_fspath.exists():
             return True
         else:
@@ -551,4 +565,3 @@ class EOZarrStore(EOProductStore):
             return True
 
         return path_obj.suffixes is not None and ".zarr" in path_obj.suffixes and path_obj.suffix in [".zarr", ".zip"]
-

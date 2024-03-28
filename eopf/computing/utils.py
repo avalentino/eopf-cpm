@@ -46,7 +46,6 @@ class EOExtractRoiUnit(EOProcessingUnit):
             containing the ROI processed
         """
         region: str = kwargs["region"]
-        type: str = kwargs["type"]
         ref_variable: Optional[str] = kwargs.get("ref_variable", None)
         import ast
 

@@ -71,3 +71,7 @@ class MissingMappingWarning(Warning):
 
 class IgnoredAttribute(Warning):
     """When users provide non-official attributes to an EOVariable"""
+
+
+class EOSafeStoreWarning(Warning):
+    """Warnings raised by the EOSafeStore"""

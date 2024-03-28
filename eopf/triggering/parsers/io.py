@@ -3,6 +3,7 @@ from abc import ABC
 from typing import Any, Optional, Type
 
 from eopf import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
@@ -42,7 +43,8 @@ class ProductStoreParser(EOTriggeringKeyParser, ABC):
         if store_type is not None:
             return EOStoreFactory.get_product_store_by_format(store_type)
         if path is not None:
-            return EOStoreFactory.get_product_store_by_file(path)
+            fspath: AnyPath = AnyPath.cast(path, kwargs=kwargs)
+            return EOStoreFactory.get_product_store_by_file(fspath)
         raise TriggeringConfigurationError("Either path or store_type requested")
 
 

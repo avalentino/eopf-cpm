@@ -56,7 +56,6 @@ class EOMappingFactory:
         product_type: Optional[str] = None,
     ) -> Optional[dict[str, Any]]:
         """
-
         :param file_path: file path if provided uses regex pattern matching to get the mapping
         :param product_type: if no path provided will try with the product type
         :return:
@@ -82,6 +81,7 @@ class EOMappingFactory:
                 return json_mapping_data
 
         warn(f"No registered mapping compatible with : {recognised}", MissingMappingWarning)
+        return None
 
     @staticmethod
     def guess_can_read(json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:

@@ -125,7 +125,7 @@ def test_empty_product():
 @pytest.mark.unit
 def test_deprecated_store_param_product():
     with pytest.warns(EOPFDeprecated):
-        eoproduct = EOProduct("test", storage="test")
+        _ = EOProduct("test", storage="test")
 
 
 @pytest.mark.unit

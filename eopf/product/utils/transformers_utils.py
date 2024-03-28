@@ -1,4 +1,4 @@
-from typing import Any, Callable, Dict, Hashable, List, Tuple, Union, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Callable, Dict, Hashable, List, Tuple, Union
 
 import dask.array as da
 import numpy as np

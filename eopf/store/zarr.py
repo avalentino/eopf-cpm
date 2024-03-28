@@ -27,10 +27,11 @@ from eopf.store.store_factory import EOStoreFactory
 from ..product.eo_object import EOObject
 from .mapping_factory import EOMappingFactory
 
+ZARR_PRODUCT_FORMAT = "zarr"
+
+
 # Warning : do not remove this is the factory registry mecanism
-
-
-@EOStoreFactory.register_store("zarr")
+@EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
 
     DEFAULT_COMPRESSION_ALGORITHM = "zstd"
@@ -401,7 +402,8 @@ class EOZarrStore(EOProductStore):
                 group_fspath: AnyPath = self.url / product_name_with_extension
                 group_fspath.mkdir()
             else:
-                group_fspath = self.url
+                group_fspath: AnyPath = self.url / __key
+                group_fspath.mkdir()
             self._write_eog(group_fspath, __value)
         elif isinstance(__value, EOGroup):
             if __key != "":
@@ -523,3 +525,23 @@ class EOZarrStore(EOProductStore):
     def __len__(self) -> int:
         """No functionality"""
         return super().__len__()
+
+    @staticmethod
+    def guess_can_read(file_path: str | AnyPath) -> bool:
+        """The given file path is readable or not by this store
+
+        Parameters
+        ----------
+        storage_options
+        file_path: str
+            File path to check
+
+        Returns
+        -------
+        bool
+        """
+        url: AnyPath = AnyPath.cast(url=file_path)
+        if url.path.endswith((".zarr", ".zarr.zip")):
+            return True
+
+        return False

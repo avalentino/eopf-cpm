@@ -1895,8 +1895,8 @@
                 "eopf:image_size": [
                     {
                         "name": "Text(FR)",
-                        "rows": "to_imageSize(Syn_Oa01_reflectance.nc:rows)",
-                        "columns": "to_imageSize(Syn_Oa01_reflectance.nc:columns)"
+                        "rows": "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
+                        "columns": "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)"
                     }
                 ],
                 "eopf:pixel_classification": [

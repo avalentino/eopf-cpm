@@ -448,3 +448,23 @@ class EOSafeStore(EOProductStore):
     def iter(self, path: str) -> Iterator[str]:
         for data_var in self._data_map:
             yield data_var
+
+    @staticmethod
+    def guess_can_read(file_path: str | AnyPath) -> bool:
+        """The given file path is readable or not by this store
+
+        Parameters
+        ----------
+        storage_options
+        file_path: str
+            File path to check
+
+        Returns
+        -------
+        bool
+        """
+        url: AnyPath = AnyPath.cast(url=file_path)
+        if url.path.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
+            return True
+
+        return False

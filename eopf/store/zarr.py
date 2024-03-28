@@ -354,7 +354,7 @@ class EOZarrStore(EOProductStore):
             if self._delayed_writing:
                 delayed_zarr = delayed(
                     ds.to_zarr(
-                        store=group_fspath.path,
+                        store=group_fspath.to_zarr_store(),
                         group=eo_obj.name,
                         encoding=encoding,
                         **self._write_zarr_kwargs,
@@ -362,7 +362,12 @@ class EOZarrStore(EOProductStore):
                 )
                 self._delayed_list.append(delayed_zarr)
             else:
-                ds.to_zarr(store=group_fspath.path, group=eo_obj.name, encoding=encoding, **self._write_zarr_kwargs)
+                ds.to_zarr(
+                    store=group_fspath.to_zarr_store(),
+                    group=eo_obj.name,
+                    encoding=encoding,
+                    **self._write_zarr_kwargs,
+                )
             ds.close()
         except Exception as err:
             raise StoreWriteFailure(f"{err}")

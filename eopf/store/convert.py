@@ -77,7 +77,6 @@ def convert(
         # and the name is automatically computed as per EOProduct rules
         output_dir = target_fspath
         product_name = ""
-        breakpoint()
         if output_dir.isdir():
             for format, store_class in EOStoreFactory.product_formats.items():
                 # iterate over each registed store and check if the target_format matches

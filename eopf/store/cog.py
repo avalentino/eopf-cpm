@@ -520,7 +520,7 @@ class EOCogStore(EOProductStore):
         raster.rio.set_spatial_dims(x_dim=x_dim, y_dim=y_dim, inplace=True)
 
         # break eovariable internals like dims.
-        raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
+        raster.attrs.update(encode_all_attrs(raster.attrs))
 
         # write the COG file
         if tif_path.islocal():

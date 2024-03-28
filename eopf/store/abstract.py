@@ -172,6 +172,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        self.check_is_opened()
 
     def close(self) -> None:
         """Close the store"""

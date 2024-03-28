@@ -2,7 +2,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from eopf import EONetCDFStore, EOProduct, EOZarrStore, convert
+from eopf import EONetCDFStore, EOZarrStore, convert
 from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.product.conveniences import init_product
@@ -43,7 +43,7 @@ def test_convert(dask_context, read_write_stores):
     ],
 )
 def test_create_already_exists(store, file):
-    product = init_product("a_product")
+    product = init_product("")
     with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["default"] = product
     with pytest.raises(EOStoreProductAlreadyExistsError):

@@ -202,8 +202,7 @@ Integration tests
     ],
 )
 def test_read_product(dask_context, input_path, key_paths):
-    product = EOProduct("my_product", storage_driver=EOSafeStore, url=input_path)
-    product.open()
+    product = EOSafeStore(url=input_path).open().load("my_product")
     assert isinstance(product.attrs, dict)
     for key_path in key_paths:
         eoval = product[key_path]
@@ -241,7 +240,7 @@ def test_read_product(dask_context, input_path, key_paths):
     ],
 )
 def test_load_product(dask_context, input_path):
-    product = EOProduct("my_product", storage_driver=EOSafeStore, url=input_path)
+    product = EOSafeStore(url=input_path).open().load("my_product")
     product.open()
     assert isinstance(product.attrs, dict)
     product.load()
@@ -403,9 +402,9 @@ def impl_test_convert_safe_mapping(
     max_optional_miss: int,
     OUTPUT_DIR: str,
     target_kwargs: dict = {},
-    mapping_factory=None,
+    mapping_manager=None,
 ):
-    source_store = EOSafeStore(input_path, mapping_factory=mapping_factory)
+    source_store = EOSafeStore(input_path, mapping_manager=mapping_manager)
     output_name = os.path.basename(input_path)
     # switch extension of output_name
     output_name, _ = os.path.splitext(output_name)
@@ -413,10 +412,9 @@ def impl_test_convert_safe_mapping(
     target_store = output_store(os.path.join(OUTPUT_DIR, output_name))
     print(os.path.join(OUTPUT_DIR, output_name))
     convert(source_store, target_store, target_kwargs=target_kwargs)
-    source_product = EOProduct("", mapping_factory=mapping_factory).open(storage_driver=EOSafeStore, url=input_path)
-    target_product = EOProduct("", mapping_factory=mapping_factory).open(
-        storage_driver=output_store,
-        url=os.path.join(OUTPUT_DIR, output_name),
+    source_product = EOSafeStore(url=input_path, mapping_manager=mapping_manager).open().load("")
+    target_product = (
+        output_store(url=os.path.join(OUTPUT_DIR, output_name), mapping_manager=mapping_manager).open().load("")
     )
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
@@ -436,35 +434,35 @@ def compare_values_in_stores(
         mappin_data = json.load(f)
         mappin_data = EOMappingFactory._unroll_mapping(mappin_data)
     optional_miss = 0
-    with source_product, target_product:
-        for item in mappin_data["data_mapping"]:
-            # TODO: should be removed after that misc was removed from mappings
-            if item["item_format"] == "misc":
-                continue
-            data_path = item["target_path"]
-            if data_path not in ["", "/"]:
-                try:
-                    source_object = source_product[data_path]
-                except KeyError as error:
-                    if not item.get("is_optional", False):
-                        raise error
-                    optional_miss += 1
-                    continue
-                target_object = target_product[data_path]
-            else:
-                source_object = source_product
-                target_object = target_product
-            assert type(source_object) is type(target_object)
 
-            if target_product != EOSafeStore or item["item_format"] not in read_only_format:
-                # 1.Not testing top level attributes
-                if item["item_format"] != "xmlmetadata":
-                    assert_eoobject_equal(
-                        source_object,
-                        target_object,
-                        compare_eop_attrs=compare_eop_attrs,
-                        check_history=check_history,
-                    )
+    for item in mappin_data["data_mapping"]:
+        # TODO: should be removed after that misc was removed from mappings
+        if item["item_format"] == "misc":
+            continue
+        data_path = item["target_path"]
+        if data_path not in ["", "/"]:
+            try:
+                source_object = source_product[data_path]
+            except KeyError as error:
+                if not item.get("is_optional", False):
+                    raise error
+                optional_miss += 1
+                continue
+            target_object = target_product[data_path]
+        else:
+            source_object = source_product
+            target_object = target_product
+        assert type(source_object) is type(target_object)
+
+        if target_product != EOSafeStore or item["item_format"] not in read_only_format:
+            # 1.Not testing top level attributes
+            if item["item_format"] != "xmlmetadata":
+                assert_eoobject_equal(
+                    source_object,
+                    target_object,
+                    compare_eop_attrs=compare_eop_attrs,
+                    check_history=check_history,
+                )
     assert max_optional_miss >= optional_miss
     del source_product
     del target_product
@@ -498,7 +496,7 @@ def test_compare_l0_products(
     output_store: type[EOProductStore],
     max_optional_miss: int,
     OUTPUT_DIR: str,
-    mapping_factory=None,
+    mapping_manager=None,
 ):
     """
     This test has the purpose of comparing legacy SAFE/SEN3 L0 products with their EOZarr converted
@@ -515,8 +513,8 @@ def test_compare_l0_products(
     output_name = os.path.join(TEST_DATA_PATH, output_name)
     assert os.path.exists(output_name)
 
-    source_product = EOProduct("", mapping_factory=mapping_factory).open(storage_driver=EOSafeStore, url=input_path)
-    target_product = EOProduct("", mapping_factory=mapping_factory).open(storage_driver=output_store, url=output_name)
+    source_product = EOSafeStore(url=input_path, mapping_manager=mapping_manager).open().load()
+    target_product = output_store(url=output_name, mapping_manager=mapping_manager).open().load()
 
     print(f"comparing {input_path} with {output_name}")
 
@@ -574,7 +572,7 @@ def test_eop_write(
     output_store: type[EOProductStore],
     max_optional_miss: int,
     OUTPUT_DIR: str,
-    mapping_factory=None,
+    mapping_manager=None,
 ):
     """
     This test has the purpose of comparing legacy SAFE/SEN3 products with their EOZarr, EONetCDF, EOCog
@@ -590,22 +588,18 @@ def test_eop_write(
     output_name = os.path.join(OUTPUT_DIR, output_name)
 
     # read an EOProduct and write the product in different stores
-    source_product = EOProduct("", mapping_factory=mapping_factory)
-    source_product.open(storage_driver=EOSafeStore, url=input_path)
-    source_product.load()
-    # No need to compute
-    # source_product.compute()
-    source_product.close()
 
-    with source_product.open(storage_driver=output_store, url=output_name, mode=OpeningMode.CREATE) as eop:
-        eop.write()
+    source_product = EOSafeStore(url=input_path, mapping_manager=mapping_manager).open().load()
+
+    with output_store(url=output_name).open(mode=OpeningMode.CREATE) as st:
+        st["default"] = source_product
 
     # check the product has been written
     assert os.path.exists(output_name)
 
     # compare the values of the products
-    source_product = EOProduct("", mapping_factory=mapping_factory).open(storage_driver=EOSafeStore, url=input_path)
-    target_product = EOProduct("", mapping_factory=mapping_factory).open(storage_driver=output_store, url=output_name)
+    source_product = EOSafeStore(url=input_path, mapping_manager=mapping_manager).open().load()
+    target_product = output_store(url=output_name, mapping_manager=mapping_manager).open().load()
 
     compare_values_in_stores(mapping_filename, source_product, target_product, max_optional_miss)
 

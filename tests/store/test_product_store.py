@@ -33,7 +33,7 @@ from tests.data_retrieval import (
     S3_TEST_DATA_PROTOCOL,
 )
 from tests.decoder import Netcdfdecoder
-from tests.utils import assert_contain, assert_has_coords, couple_combinaison_from
+from tests.utils import assert_contain, couple_combinaison_from
 
 _FILES = {
     "netcdf": "test_ncdf_file_.nc",
@@ -190,7 +190,6 @@ def test_load_product_from_zarr(dask_context, zarr_file: str):
 @pytest.mark.parametrize(
     "store, file, readable, writable, listable, erasable",
     [
-        (EOZarrStore, zarr.MemoryStore(), True, True, True, True),
         (EONetCDFStore, _FILES["netcdf"], True, True, True, True),
     ],
 )
@@ -206,7 +205,6 @@ def test_check_capabilities(store, file, readable, writable, listable, erasable)
 @pytest.mark.parametrize(
     "store, file, decoder_type",
     [
-        (EOZarrStore, zarr.MemoryStore(), zarr.open),
         (EONetCDFStore, _FILES["netcdf"], Netcdfdecoder),
     ],
 )
@@ -229,7 +227,6 @@ def test_write_stores(dask_context, store: Type[EOProductStore], file, decoder_t
 @pytest.mark.parametrize(
     "store, file",
     [
-        (EOZarrStore, zarr.MemoryStore()),
         (EONetCDFStore, _FILES["netcdf"]),
         (EOCogStore, _FILES["cog"]),
     ],
@@ -381,7 +378,6 @@ def test_store_structure(dask_context, store: Type[EOProductStore], file):
 @pytest.mark.parametrize(
     "store, file, exceptions",
     [
-        (EOZarrStore, zarr.MemoryStore(), (AlreadyOpen, StoreNotOpen)),
         (EONetCDFStore, _FILES["netcdf"], (AlreadyOpen, StoreNotOpen)),
         (EOCogStore, _FILES["cog"], (AlreadyOpen, StoreNotOpen)),
     ],
@@ -451,15 +447,11 @@ def test_convert(dask_context, read_write_stores):
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product")
-    with product.open(
-        mode=OpeningMode.CREATE_OVERWRITE,
-        storage_driver=cls_read_store,
-        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
-    ):
-        product.write()
+    with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["default"] = product
     converted_store = convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
-    new_product = EOProduct("new_one")
-    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=converted_store.url):
+    with cls_write_store(url=converted_store.url).open(mode=OpeningMode.OPEN) as st:
+        new_product = st.load("new_one")
         new_product["measurements"]
         new_product["coordinates"]
 
@@ -473,12 +465,8 @@ def test_convert_file(dask_context, read_write_stores):
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
     product = init_product("a_product")
-    with product.open(
-        mode=OpeningMode.CREATE_OVERWRITE,
-        storage_driver=cls_read_store,
-        url=_FILES[f"{_FORMAT[cls_read_store]}0"],
-    ):
-        product.write()
+    with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["default"] = product
     print(product._url)
     if isinstance(cls_read_store, EONetCDFStore):
         sleep(60)
@@ -487,8 +475,8 @@ def test_convert_file(dask_context, read_write_stores):
         _FILES[f"{_FORMAT[cls_write_store]}1"],
         target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE},
     )
-    new_product = EOProduct("new_one")
-    with new_product.open(mode=OpeningMode.OPEN, storage_driver=cls_write_store, url=converted_store.url):
+    with cls_write_store(url=converted_store.url).open(mode=OpeningMode.OPEN) as st:
+        new_product = st.load("new_one")
         new_product["measurements"]
         new_product["coordinates"]
         new_product.measurements

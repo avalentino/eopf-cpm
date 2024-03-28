@@ -113,7 +113,6 @@ class FindFormmater(AbstractMappingFormatter):
             file = files[0].relpath(product_url)
             return file
         except Exception as err:
-            breakpoint()
             raise MappingFormatterError(f"{err}")
 
 
@@ -502,7 +501,6 @@ class EOSafeStore2(EOProductStore):
         try:
             data_with_coord = eov.assign_coords(coords_dict)
         except Exception as err:
-            breakpoint()
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
         return eov._init_similar(data_with_coord._data)
@@ -602,7 +600,11 @@ class EOSafeStore2(EOProductStore):
             if accessor._status == AccessorStatus.CLOSE:
                 accessor.open(**accessor_config)
         except Exception as err:
-            raise AccessorOpenError(f"{err}")
+            # optional eo_obj should not be reported as missing
+            if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                return None
+            else:
+                raise AccessorOpenError(f"{err}")
 
         # retrieve data via accessor __getitem__
         try:

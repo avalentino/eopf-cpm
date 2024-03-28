@@ -1907,7 +1907,7 @@ variables. Groups help to structure these variables: An EO
 data product group is a set of variables or a set of groups.
 The top-level groups of such a nested hierarchy of groups and variables
 are parts of the EO product type. EOPF defines common top-level groups
-(coordinates, measurements, conditions, quality)
+(measurements, conditions, quality)
 for all Sentinel product types and specific group structures for
 individual Sentinel product types.
 

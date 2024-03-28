@@ -47,7 +47,7 @@ Thanks to this new structure, the re-engineered Sentinel level-0/1/2 products no
   Top-level EOGroups common to all Sentinel Level-0/1/2 EOProducts
 
 Each EOGroup either contains product type-specific sub-groups or product type-specific variables.
-What's more, coordinates associated to a variable are located inside this variable.
+What's more, coordinates associated to a given variable are located near this variable.
 
 Let's see what is the role of each of these three top-level groups:
 

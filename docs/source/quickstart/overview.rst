@@ -40,7 +40,7 @@ EOPF product (:py:class:`~eopf.product.eo_product.EOProduct`)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Generic class that defines a common and standardized architecture for
-all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (coordinates, measurements, conditions and quality) and
+all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (measurements, conditions and quality) and
 :py:class:`~eopf.product.eo_variable.EOVariable` that are used to store the various satellite data. This generic product representation
 is compatible with the UNIDATA CDM model. This class have many features including:
 

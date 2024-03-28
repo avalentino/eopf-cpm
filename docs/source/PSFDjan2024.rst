@@ -1383,8 +1383,8 @@ It is a standard zarr structure.
 ·       The name of the directory is <product-name>.zarr as defined in
 section 3.2, e.g. S03OLCEFR_20200101T101517_0179_A053_S8F1.zarr
 
-·       The top-level subdirectories are the EOPF groups
-coordinates, measurements, quality, and conditions. Leaf directories are
+·       The top-level subdirectories are the EOPF groups measurements, 
+quality, and conditions. Leaf directories are
 variables. In-between there may be sub-groups.
 
 ·       Group directories contain a .zgroup file.
@@ -1907,7 +1907,7 @@ variables. Groups help to structure these variables: An EO
 data product group is a set of variables or a set of groups.
 The top-level groups of such a nested hierarchy of groups and variables
 are parts of the EO product type. EOPF defines common top-level groups
-(coordinates, measurements, conditions, quality)
+(measurements, conditions, quality)
 for all Sentinel product types and specific group structures for
 individual Sentinel product types.
 

@@ -43,9 +43,9 @@ Create your first product
 
   .. jupyter-execute::
 
-     # Add mandatory groups to this empty product (measurements and coordinates)
+     # Add mandatory groups to this empty product
      # Create a top level common structure by adding
-     # measurements, coordinates, quality and conditions groups to our product
+     # measurements, quality and conditions groups to our product
      new_eoproduct['measurements'] = EOGroup() # Mandatory group
 
      # Set variables
@@ -57,10 +57,10 @@ Create your first product
          EOVariable(data = np.random.randint(0,65535,(1024,1024)))
 
      # Check if your new product is valid (it should be the case if it contains
-     # mandatory groups ``measurements`` and ``coordinates``)
+     # mandatory groups)
      new_eoproduct.is_valid()
 
-- To be valid, your product should at least contain groups ``measurements`` and ``coordinates``.
+- To be valid, your product should at least contain groups ``measurements``.
 
 - You can now access and navigate in the structure of your entire product:
 

@@ -23,8 +23,8 @@ It is providing features such as:
 You can find below the roadmap with incoming improvements of eopf-cpm:
 
 .. figure:: _static/roadmap_cpm.png
-    :width: 1000
-    :height: 600
+    :width: 1200
+    :height: 500
     :align: center
     :alt: eopf.product module
 

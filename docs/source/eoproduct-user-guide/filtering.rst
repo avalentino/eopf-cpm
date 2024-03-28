@@ -69,8 +69,7 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset` m
 
     for i in map(lambda x: f"{x:02d}", range(20)):
         product[f"measurements/image/{i}"] = EOVariable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
-    product.coordinates["lat"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
-    product.coordinates["lon"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
+        product[f"measurements/image/{i}"].assign_coords(rows=range(20), columns=range(20))
 
     product.subset(region=(0, 3, 11, 5))
 
@@ -78,10 +77,4 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset` m
 
 .. jupyter-execute::
 
-    product.subset(region=(0, 3, 11, 5), variables=[f"/measurements/image/{i:02d}" for i in range(0,10, 2)])
-
-| It is possible to give a geo region instead of a bbox region:
-
-.. jupyter-execute::
-
-    product.subset(geo_region=(12.2, 11.5, 0.3, 0.3))
+    product.subset(region=(0, 3, 11, 5))

@@ -527,7 +527,7 @@ class AnyPath:
         if self._tmp_dir is None:
             self._tmp_dir = TemporaryDirectory(prefix="eopf-")
 
-        self._fs.get(self._path, self._tmp_dir.name)
+        self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
 
         return self._tmp_dir.name + self.sep + self.basename
 

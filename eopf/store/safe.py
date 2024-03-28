@@ -47,7 +47,13 @@ class EOSafeStore(EOProductStore):
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
     ]
 
-    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        url: str | AnyPath,
+        mapping_manager: Optional[EOPFMappingManager] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> None:
         """
         Initializes the EOSafeStore
 
@@ -66,7 +72,12 @@ class EOSafeStore(EOProductStore):
         Returns
         -------
         """
-        self.url = AnyPath.cast(url, **kwargs)
+        self._mapping_manager = EOPFMappingManager() if mapping_manager is None else mapping_manager
+        self._mapping: Optional[dict[str, Any]] = None
+        self.url: AnyPath = AnyPath.cast(url, **kwargs)
+        if not self.url.islocal():
+            self._original_url = self.url  # The tmp_dir is kept by this instance, is deleted then garbage collect ...
+            self.url = AnyPath.cast(self.url.get(recursive=True))
         self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
 
@@ -227,6 +238,7 @@ class EOSafeStore(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
 
         # determine the accessor to be used
+        print(eo_obj_description)
         accessor_class = self._accessor_factory.get_accessor_class(
             file_path=product_file_path.path,
             accessor_id=eo_obj_description["accessor_id"],
@@ -242,7 +254,11 @@ class EOSafeStore(EOProductStore):
         try:
             accessor.open(**accessor_config)
         except Exception as err:
-            raise AccessorOpenError(f"{err}")
+            # optional eo_obj should not be reported as missing
+            if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                return None
+            else:
+                raise AccessorOpenError(f"{err}")
 
         # retrieve data via accessor __getitem__
         try:
@@ -296,8 +312,9 @@ class EOSafeStore(EOProductStore):
     ) -> "EOProductStore":
         # this part should be replaced by mapping finding
 
-        mapping_manager = EOPFMappingManager()
-        self._mapping = mapping_manager.get_map(self.url)
+        self._mapping = self._mapping_manager.get_map(self.url)
+        if self._mapping is None:
+            raise EOStoreInvalidRequestError(f"No mapping found for url : {self.url}")
         self._accessor_factory = EOAccessorFactory()
         self._attrs_map = dict()
         self._data_map = dict()

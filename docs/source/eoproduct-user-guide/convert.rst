@@ -67,7 +67,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 .. jupyter-execute::
 
     # EDIT WITH YOUR PATHS
-    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
+    path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.SEN3"
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
 
     # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
@@ -80,7 +80,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
     # Apply conversion
-    safe_store = EOSafeStore(path_to_safe, storage_options=S3_CONFIG)
+    safe_store = EOSafeStore(path_to_safe, **S3_CONFIG)
     # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
     zarr_store = EOZarrStore(path_to_zarr)
     convert(safe_store, zarr_store, target_kwargs=target_store_config)

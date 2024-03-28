@@ -4,20 +4,12 @@ from typing import TYPE_CHECKING, Any, MutableMapping, Optional, Type, Union
 
 from distributed import get_client
 
-import eopf.product as product
-import eopf.store as store
 from eopf import EOConfiguration, EOProduct
-from eopf.common import path_utils
-from eopf.common.constants import OpeningMode, ProductType
+from eopf.common.constants import OpeningMode
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.exceptions import MissingConfigurationParameterError
-from eopf.exceptions.errors import EOStoreException
 from eopf.logging import EOLogging
-from eopf.product.eo_variable import EOVariable
 from eopf.store import EOProductStore
-from eopf.store.cog import EOCogStore
-from eopf.store.l0_writers import L0Writers
-from eopf.store.safe import EOSafeStore
 from eopf.store.store_factory import EOStoreFactory
 
 EOConfiguration().register_requested_parameter("store__convert__use_multithreading", True, True)
@@ -76,7 +68,7 @@ def convert_file(
     output_extension: str = "zarr",
     source_kwargs: Optional[dict[str, Any]] = None,
     target_kwargs: Optional[dict[str, Any]] = None,
-) -> EOProductStore:
+) -> EOProduct:
     if target_kwargs is None:
         target_kwargs = {}
     if source_kwargs is None:
@@ -87,20 +79,17 @@ def convert_file(
     if target_filename == "":
         if base_dir == "":
             raise MissingConfigurationParameterError("Mandatory basepath if no output filename provided")
+
         output_filename = os.path.join(
             base_dir,
-            product.EOProduct(
-                "default",
-            )
-            .open(
-                url=source_filename,
-                storage_driver=source_store_driver,
-                **format_storage_options_kwargs(source_kwargs),
-            )
+            source_store_driver(url=source_filename)
+            .open(**format_storage_options_kwargs(source_kwargs))
+            .load()
             .get_default_file_name_no_extension()
             + "."
             + output_extension,
         )
+
     else:
         output_filename = target_filename
     # create target store based on extension
@@ -126,7 +115,7 @@ def convert(
     target: EOProductStore,
     source_kwargs: Optional[dict[str, Any]] = None,
     target_kwargs: Optional[dict[str, Any]] = None,
-) -> EOProductStore:
+) -> EOProduct:
     """Help to convert a source store format to another by
     writing everything in the target store.
 
@@ -162,95 +151,6 @@ def convert(
         source_kwargs = {}
     LOGGER = EOLogging().get_logger("eopf.store.convert")
 
-    def _pass_reconversion_attrs() -> None:
-        if isinstance(target, EOSafeStore) and target.product_type in [
-            ProductType.S02MSIL1C.name,
-            ProductType.S02MSIL2A.name,
-            ProductType.S01SSMOCN.name,
-            ProductType.S01SIWOCN.name,
-        ]:
-            # pass to mapping manager to handle regex urls
-            # TODO : ugly
-            target._mapping_manager._reconversion_attrs = source[""].attrs
-        elif isinstance(target, EOSafeStore) and target.product_type in [
-            ProductType.S03OLCL0_.name,
-            ProductType.S03SLSL0_.name,
-            ProductType.S03ALTL0_.name,
-            ProductType.S03MWRL0_.name,
-        ]:
-            # pass to the store so that it can pass it to the accessor
-            import numpy as np
-
-            if isinstance(source["conditions/packet_data_length"], EOVariable):
-                target._reconversion_attrs = np.asarray(source["conditions/packet_data_length"].data)
-
-    def _pass_cog_attrs() -> None:
-        if isinstance(source, EOSafeStore) and source.product_type in [
-            ProductType.S01SEWGRH.name,
-            ProductType.S01SIWGRH.name,
-            ProductType.S01SWVGRH.name,
-            ProductType.S01SSMGRH.name,
-            ProductType.S01SEWSLC.name,
-            ProductType.S01SIWSLC.name,
-            ProductType.S01SWVSLC.name,
-            ProductType.S01SSMSLC.name,
-        ]:
-            # for s1 l1 cog store needs the sub_image values
-            polarisation = {
-                "meanings": source["coordinates/images/polarisation"].attrs["flag_meanings"],
-                "values": source["coordinates/images/polarisation"].attrs["flag_values"],
-            }
-            target._reconversion_attrs = {"polarisation": polarisation}
-
-    def _convert(level: list[str]) -> None:
-        if len(level) == 1:
-            node_path = ""
-            target.write_attrs(node_path, source[node_path].attrs)
-            LOGGER.debug(f"Getting attributes: {source[node_path].attrs}")
-        else:
-            node_path = path_utils.join_path(*level, sep=source.sep)
-            LOGGER.debug(f"converting: {node_path} to {path_utils.join_path(*level, sep=target.sep)}")
-            target[path_utils.join_path(*level, sep=target.sep)] = source[node_path]
-        if source.is_group(node_path):
-            for sublevel in source.iter(path_utils.join_path(*level, sep=source.sep)):
-                _convert([*level, sublevel])
-
-    def _reconvert() -> None:
-        """Conversion from zarr to safe"""
-
-        # S1 L0 conversion
-        l0_prods = [
-            ProductType.S01SIWRAW.name,
-            ProductType.S01SEWRAW.name,
-            ProductType.S01SWVRAW.name,
-            ProductType.S01SSMRAW.name,
-            ProductType.S02MSIL0_.name,
-            ProductType.S03OLCL0_.name,
-            ProductType.S03SLSL0_.name,
-            ProductType.S03ALTL0_.name,
-            ProductType.S03MWRL0_.name,
-        ]
-        if isinstance(target, EOSafeStore) and target.product_type in l0_prods:
-            from eopf.product import EOProduct
-
-            source_eop = EOProduct("source_product")
-            source_eop.open(storage_driver=source.__class__, url=source.url)
-            source_eop.load()
-            if isinstance(target, EOSafeStore) and target.product_type in [
-                ProductType.S01SIWRAW.name,
-                ProductType.S01SEWRAW.name,
-                ProductType.S01SWVRAW.name,
-                ProductType.S01SSMRAW.name,
-            ]:
-                L0Writers.S1L0Writer(source_eop, target.url)
-            elif isinstance(target, EOSafeStore) and target.product_type in [ProductType.S02MSIL0_.name]:
-                raise EOStoreException("Product format not supported")
-                # L0Writers.S2L0Writer(source_eop, target.url)
-            else:
-                L0Writers.S3L0Writer(source_eop, target.url)
-        else:
-            _convert([""])
-
     source_kwargs.setdefault("mode", OpeningMode.OPEN)
     target_kwargs.setdefault("mode", OpeningMode.CREATE)
 
@@ -273,14 +173,6 @@ def convert(
             LOGGER = EOLogging().get_logger("eopf.store.conveniences")
             LOGGER.debug(f"Converting {source} to {target}")
             LOGGER.debug(f"Using dask context {dask_context_manager}")
-            if isinstance(target, store.safe.EOSafeStore):
-                # reconversion from zarr may need some additional attrs
-                _pass_reconversion_attrs()
-                _reconvert()
-            elif isinstance(source, EOSafeStore) and isinstance(target, EOCogStore):
-                # S1 L1 needs addionat attrs for conversion to cog format
-                _pass_cog_attrs()
-                _convert([""])
-            else:
-                _convert([""])
-    return target
+            product = source.load()
+            target["default"] = product
+            return product

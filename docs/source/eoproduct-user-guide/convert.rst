@@ -70,7 +70,7 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
     path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
 
-    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
+    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCKET
     S3_CONFIG = {
         "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
         "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY

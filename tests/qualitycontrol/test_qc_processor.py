@@ -16,7 +16,7 @@ from eopf.qualitycontrol.eo_qc import (
 )
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store.safe2 import EOSafeStore2
+from eopf.store.safe import EOSafeStore
 
 
 class QC01Unit(EOProcessingUnit):
@@ -221,7 +221,7 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
     empty_product = EOProduct("empty_product")
-    with EOSafeStore2(url=store_type).open().load("my_product") as product:
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         eoqcProcessor.run(inputs={"in": product}, update_attrs=True, write_report=False)
         eoqcProcessor.update_attributs(eoproduct=empty_product, qc_config=eoqcProcessor.qc_config)
         assert "quality" in empty_product
@@ -234,7 +234,7 @@ def test_create_quality_group(store_type, sample_config_path, sample_product_typ
     [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
 )
 def test_update_attribute(store_type, eoqcProcessor, update_attrs):
-    with EOSafeStore2(url=store_type).open().load("my_product") as product:
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         eoqcProcessor.run(inputs={"in": product}, update_attrs=update_attrs, write_report=False)
         if update_attrs:
             assert product.quality.attrs != {}
@@ -250,7 +250,7 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
 )
 def test_qc_exception(store_type, eoqcProcessor):
     with (
-        EOSafeStore2(url=store_type).open().load("my_product") as product,
+        EOSafeStore(url=store_type).open().load("my_product") as product,
         mock.patch("eopf.qualitycontrol.eo_qc.EOQCValidRange.check", side_effect=Exception()),
         pytest.raises(Exception),
     ):
@@ -267,7 +267,7 @@ def test_qc_exception(store_type, eoqcProcessor):
     ],
 )
 def test_write_report(store_type, eoqcProcessor, write_report, report_path):
-    with EOSafeStore2(url=store_type).open().load("my_product") as product:
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         if write_report and report_path is not None:
             eoqcProcessor.run(
                 inputs={"in": product},
@@ -305,7 +305,7 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     modified_check.message_if_failed = EOQCValidRange(**check_data("unvalid_valid_range"))
     # Change it in the config
     broken_eoqcProcessor.qc_config["crash_test"] = modified_check
-    with EOSafeStore2(url=store_type).open().load() as product:
+    with EOSafeStore(url=store_type).open().load() as product:
         with pytest.raises(Exception):
             broken_eoqcProcessor.run(
                 inputs={"in": product},
@@ -331,5 +331,5 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     ],
 )
 def test_checks(product_name, test_check, result):
-    with EOSafeStore2(url=product_name).open().load() as product:
+    with EOSafeStore(url=product_name).open().load() as product:
         assert test_check.check(product) == result

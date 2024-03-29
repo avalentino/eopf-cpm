@@ -43,10 +43,9 @@ class FakeClass:
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product")
-    with EOZarrStore(url=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr")).open(mode=OpeningMode.CREATE) as st:
-        st["default"] = fake_retrieve_product
-        url = st.url
-    return url
+    with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE) as st:
+        st["fake_retrieve_computing"] = fake_retrieve_product
+    return AnyPath.cast(OUTPUT_DIR) / "fake_retrieve_computing.zarr"
 
 
 @pytest.fixture
@@ -198,7 +197,7 @@ def test_breakpoint_on_class(wrapped_methods, expected_calls):
 
 @pytest.mark.unit
 def test_write_product(OUTPUT_DIR):
-    product = __write_product(EOProduct(""), os.path.join(OUTPUT_DIR, "product.zarr"))
+    product = __write_product(EOProduct(""), OUTPUT_DIR)
     assert file_utils.exists(os.path.join(OUTPUT_DIR, "product.zarr"))
     assert isinstance(product, EOProduct)
     AnyPath.cast(os.path.join(OUTPUT_DIR, "product.zarr")).rm(recursive=True)

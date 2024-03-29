@@ -72,9 +72,11 @@ def __write_product(
     EOProduct
     """
     store_driver = EOZarrStore
+
     with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
-        st["default"] = product
-    return EOZarrStore(url=path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
+        st["product"] = product
+    product_path = AnyPath.cast(path) / "product.zarr"
+    return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
 def eopf_breakpoint_decorator(

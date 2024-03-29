@@ -207,7 +207,7 @@ class EOZarrStore(EOProductStore):
 
         elif mode == OpeningMode.CREATE:
             # we do not support overwriting
-            if self.guess_can_read(self.url) and not self.url.basename == "zarr.storage.Store":
+            if self.guess_can_read(self.url) and self.url.basename == "zarr.storage.Store":
                 raise EOStoreProductAlreadyExistsError(
                     f"Product {self.url} already exists and open mode doesn't allow overwriting",
                 )
@@ -428,7 +428,8 @@ class EOZarrStore(EOProductStore):
                 group_fspath: AnyPath = self.url / product_name_with_extension
                 group_fspath.mkdir()
             else:
-                group_fspath = self.url / __key
+                product_name_with_extension = __key + self.DEFAULT_ZARR_EXTENSION
+                group_fspath = self.url / product_name_with_extension
                 group_fspath.mkdir()
             self._write_eog(group_fspath, __value)
         elif isinstance(__value, EOGroup):
@@ -577,4 +578,9 @@ class EOZarrStore(EOProductStore):
         if path_obj.protocol == "reference":
             return True
 
-        return EOProductStore.is_valid_url(path_obj)
+        if path_obj.exists() is True:
+            return True
+        elif path_obj.path.endswith(("zarr", "zarr.zip")):
+            return True
+        else:
+            return False

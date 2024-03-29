@@ -3,7 +3,6 @@ import importlib
 import re
 from pathlib import Path
 from typing import Any, Dict, Optional
-from warnings import warn
 
 from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
@@ -12,7 +11,6 @@ from eopf.exceptions import (
     MissingConfigurationParameterError,
 )
 from eopf.exceptions.errors import MissingArgumentError
-from eopf.exceptions.warnings import MissingMappingWarning
 from eopf.logging import EOLogging
 
 EOConfiguration().register_requested_parameter("mapping_folder", param_is_optional=True)
@@ -80,7 +78,6 @@ class EOMappingFactory:
                 self.LOGGER.debug(f"Found {json_mapping_path} for file {file_path} and product type {product_type}")
                 return json_mapping_data
 
-        warn(f"No registered mapping compatible with : {recognised}", MissingMappingWarning)
         return None
 
     @staticmethod

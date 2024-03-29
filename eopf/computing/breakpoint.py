@@ -114,10 +114,9 @@ def eopf_breakpoint_decorator(
     --------
     >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
-    >>> from eopf.product.conveniences import init_product
     >>> @eopf_breakpoint_decorator
     ... def my_function(groups: list[EOGroup]) -> dict[str,EOProduct]:
-    ...    product = init_product("new_product")
+    ...    product = EOProduct("new_product")
     ...    for group in groups:
     ...        product[group.name] = group
     ...    return {"out": product}
@@ -248,13 +247,12 @@ def eopf_class_breakpoint_decorator(
     >>> from eopf.computing import EOProcessingUnit
     >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
-    >>> from eopf.product.conveniences import init_product
     >>> @eopf_class_breakpoint_decorator
     ... class MyProcessingUnit(EOProcessingUnit):
     ...    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
     ...     outputs:  = {}
     ...     for inp in inputs.items():
-    ...         product = init_product("new_product")
+    ...         product = EOProduct("new_product")
     ...         for var_name, variable in inp[1].measurements:
     ...             product.measurements[var_name] = variable
     ...         outputs[inp[0]] = product

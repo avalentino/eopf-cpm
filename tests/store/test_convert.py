@@ -5,7 +5,7 @@ from hypothesis import strategies as st
 from eopf import EOZarrStore, convert
 from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
-from eopf.product.conveniences import init_product
+from eopf.product import EOProduct
 from tests.store.test_product_store import _FILES, _FORMAT
 from tests.utils import couple_combinaison_from
 
@@ -19,7 +19,7 @@ def test_convert(dask_context, read_write_stores):
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product")
+    product = EOProduct("a_product")
     with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["default"] = product
     convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
@@ -42,7 +42,7 @@ def test_convert(dask_context, read_write_stores):
     ],
 )
 def test_create_already_exists(store, file):
-    product = init_product("")
+    product = EOProduct("")
     with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["default"] = product
     with pytest.raises(EOStoreProductAlreadyExistsError):

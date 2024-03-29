@@ -37,7 +37,6 @@ class EOProduct(EOGroup):
 
     See Also
     --------
-    eopf.product.conveniences.init_product
     """
 
     MANDATORY_FIELD = ("measurements",)

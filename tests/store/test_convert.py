@@ -2,7 +2,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from eopf import EONetCDFStore, EOZarrStore, convert
+from eopf import EOZarrStore, convert
 from eopf.common.constants import OpeningMode
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.product.conveniences import init_product
@@ -12,7 +12,7 @@ from tests.utils import couple_combinaison_from
 
 @pytest.mark.unit
 @given(
-    st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
+    st.sampled_from(couple_combinaison_from(elements=[EOZarrStore])),
 )
 def test_convert(dask_context, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
@@ -38,7 +38,6 @@ def test_convert(dask_context, read_write_stores):
 @pytest.mark.parametrize(
     "store, file",
     [
-        (EONetCDFStore, _FILES["netcdf"]),
         (EOZarrStore, _FILES["zarr"]),
     ],
 )

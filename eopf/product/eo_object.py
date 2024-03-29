@@ -155,4 +155,5 @@ class EOObject(EOAbstract, ABC):
 
     # docstr-coverage: inherited
     def update_attrs(self, attrs: dict[str, Any]) -> None:
+        self.attrs = {}
         return self.attrs.update(attrs)

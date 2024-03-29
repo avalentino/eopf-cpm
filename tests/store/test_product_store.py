@@ -17,7 +17,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
-from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.conveniences import convert, convert_file
@@ -446,7 +445,7 @@ def test_convert(dask_context, read_write_stores):
     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
     write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product")
+    product = EOProduct("a_product")
     with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["default"] = product
     converted_store = convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
@@ -464,7 +463,7 @@ def test_convert_file(dask_context, read_write_stores):
     cls_read_store, cls_write_store = read_write_stores
     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
 
-    product = init_product("a_product")
+    product = EOProduct("a_product")
     with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["default"] = product
     print(product._url)

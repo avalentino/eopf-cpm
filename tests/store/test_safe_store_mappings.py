@@ -10,7 +10,7 @@ from eopf.product import EOProduct
 from eopf.product.eo_object import EOObject
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert
+from eopf.store.convert import convert
 from eopf.store.mapping_factory import EOMappingFactory
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore

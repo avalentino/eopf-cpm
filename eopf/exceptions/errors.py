@@ -182,12 +182,20 @@ class StoreInvalidMode(EOStoreException):
     """Raised when opening a store in an invalid mode"""
 
 
+class StoreOpenFailure(EOStoreException):
+    """Raised when a store fails to open"""
+
+
 class StoreLoadFailure(EOStoreException):
     """Raised when a store fails to load an EOProduct"""
 
 
 class StoreWriteFailure(EOStoreException):
     """Raised when a store fails to write an EOProduct"""
+
+
+class StoreReadFailure(EOStoreException):
+    """Raised when a product can not be read by Store"""
 
 
 """

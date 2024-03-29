@@ -17,9 +17,10 @@ from eopf.exceptions.errors import (
     EOVariableReadError,
     StoreInvalidMode,
     StoreLoadFailure,
+    StoreReadFailure,
     StoreWriteFailure,
 )
-from eopf.exceptions.warnings import AlreadyClose, AlreadyOpen, XarrayStoreWarning
+from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
@@ -49,7 +50,6 @@ class EOZarrStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: Optional[EOMappingManager] = None,
         *args: Any,
         **kwargs: dict[str, Any],
     ) -> None:
@@ -63,7 +63,7 @@ class EOZarrStore(EOProductStore):
         args:
             None
         kwargs:
-            None
+            storage_options: dict[Any, Any] parameters for AnyPath
 
         Raises
         -------
@@ -79,12 +79,11 @@ class EOZarrStore(EOProductStore):
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
         self._compressor: Any = None
-        self._mode: OpeningMode = OpeningMode.OPEN
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager = EOPFMappingManager() if mapping_manager is None else mapping_manager
+        self._mapping_manager: EOMappingManager = EOPFMappingManager()
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -110,7 +109,7 @@ class EOZarrStore(EOProductStore):
         if self._mode != OpeningMode.OPEN:
             warn(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                XarrayStoreWarning,
+                EOZarrStoreWarning,
             )
             return NONE_EOObj
 
@@ -130,7 +129,7 @@ class EOZarrStore(EOProductStore):
         if not var_zarray_fspath.exists():
             warn(
                 "Only EOVariables can be retrieved",
-                XarrayStoreWarning,
+                EOZarrStoreWarning,
             )
             return NONE_EOObj
 
@@ -151,6 +150,7 @@ class EOZarrStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        mapping_manager: Optional[type[EOMappingManager]] = None,
         delayed_writing: bool = True,
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -163,6 +163,8 @@ class EOZarrStore(EOProductStore):
         ----------
         mode: OpeningMode
             default OPEN
+        mapping_manager: EOMappingManager
+            mapping manager used to retrieve short names
         delayed_writing: bool
             default True
         chunking: Optional[dict]
@@ -172,6 +174,7 @@ class EOZarrStore(EOProductStore):
         kwargs:
             read_zarr_kwargs: Xarray open_zarr kwargs
             write_zarr_kwargs: Xarray Dataset to_zarr kwargs
+            eov_kwargs: EOVariable init kwargs
 
         Raises
         -------
@@ -181,24 +184,17 @@ class EOZarrStore(EOProductStore):
         -------
         EOProductStore
         """
-        if self._status == StorageStatus.OPEN:
-            warn("Store was already opened", AlreadyOpen)
-            return self
+        super().open(mode=mode, **kwargs)
 
-        if (
-            mode == OpeningMode.CREATE
-            and self.guess_can_read(self.url)
-            and not self.url.basename == "zarr.storage.Store"
-        ):
-            raise EOStoreProductAlreadyExistsError(
-                f"Product {self.url} already exists and open mode doesn't allow overwriting",
-            )
+        if mode == OpeningMode.OPEN:
+            if not self.guess_can_read(self.url):
+                raise StoreReadFailure(f"EOZarrStore can not read product at: {self.url}")
 
-        if mode in [OpeningMode.OPEN]:
-
-            if not self.url.exists():
-                raise FileNotFoundError(f"{self.url} is not found")
             # in order to use the short names we have to retrieve the mapping
+            if mapping_manager is not None:
+                self._mapping_manager = mapping_manager()
+            _, self._short_names_map = self._mapping_manager.get_map(self.url)
+
             self._chunking = chunking
 
             # get xarray open_zarr kwargs
@@ -209,9 +205,13 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-            _, self._short_names_map = self._mapping_manager.get_map(self.url)
+        elif mode == OpeningMode.CREATE:
+            # we do not support overwriting
+            if self.guess_can_read(self.url) and not self.url.basename == "zarr.storage.Store":
+                raise EOStoreProductAlreadyExistsError(
+                    f"Product {self.url} already exists and open mode doesn't allow overwriting",
+                )
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
 
@@ -220,8 +220,7 @@ class EOZarrStore(EOProductStore):
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
         else:
-            raise StoreInvalidMode(f"{mode}")
-        super().open(mode=mode, **kwargs)
+            raise StoreInvalidMode(f"EOZarrStore does not support mode: {mode}")
 
         return self
 
@@ -232,7 +231,6 @@ class EOZarrStore(EOProductStore):
         if self._status == StorageStatus.CLOSE:
             warn("Store already closed", AlreadyClose)
 
-        self._mode = OpeningMode.OPEN
         self._compressor = None
         self._delayed_writing = True
         self._is_loaded = False
@@ -255,16 +253,14 @@ class EOZarrStore(EOProductStore):
             Name of the EOProduct
         kwargs:
             eop_kwargs: EOProduct init kwargs
-            eov_kwargs: EOVariable init kwargs
 
         Raises
         -------
-        StoreNotOpenError
         StoreLoadFailure
 
         Returns
         -------
-        Optional[EOProduct]
+        EOProduct
         """
         self.check_is_opened()
 
@@ -273,7 +269,7 @@ class EOZarrStore(EOProductStore):
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
             )
 
-        if self._is_loaded and self._eop is not None:
+        if self._is_loaded is True and self._eop is not None:
             return self._eop
 
         # get EOProduct kwargs
@@ -319,8 +315,9 @@ class EOZarrStore(EOProductStore):
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
+        finally:
+            self._is_loaded = True
 
-        self._is_loaded = True
         return self._eop
 
     def _iter_subgroups(self) -> list[AnyPath]:
@@ -419,7 +416,7 @@ class EOZarrStore(EOProductStore):
         if self._mode != OpeningMode.CREATE:
             warn(
                 f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
-                XarrayStoreWarning,
+                EOZarrStoreWarning,
             )
             return
 
@@ -441,7 +438,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url
             self._write_eog(group_fspath, __value)
         else:
-            warn("Only EOProducts and EOGroups can be written", XarrayStoreWarning)
+            warn("Only EOProducts and EOGroups can be written", EOZarrStoreWarning)
 
         if self._delayed_writing:
             compute(self._delayed_list)
@@ -484,7 +481,7 @@ class EOZarrStore(EOProductStore):
         if self._mode != OpeningMode.OPEN:
             warn(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                XarrayStoreWarning,
+                EOZarrStoreWarning,
             )
             return False
 
@@ -511,7 +508,7 @@ class EOZarrStore(EOProductStore):
         if self._mode != OpeningMode.OPEN:
             warn(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                XarrayStoreWarning,
+                EOZarrStoreWarning,
             )
             return False
 
@@ -520,43 +517,59 @@ class EOZarrStore(EOProductStore):
         else:
             return False
 
+    # docstr-coverage: inherited
     def iter(self, path: str = "") -> Iterator[str]:
         self.check_is_opened()
         """No functionality"""
         yield ""
 
+    # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """No functionality"""
         return super().write_attrs(group_path, attrs)
 
+    # docstr-coverage: inherited
     def __len__(self) -> int:
         self.check_is_opened()
         """No functionality"""
         return super().__len__()
 
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
         ----------
-        storage_options
         file_path: str
             File path to check
+        kwargs:
+            storage_options: dict arguments for AnyPath
 
         Returns
         -------
         bool
         """
-        url: AnyPath = AnyPath.cast(url=file_path)
+        url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         if url.path.endswith((".zarr", ".zarr.zip")):
             return True
 
         return False
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        """
+        Test if the file_path exists
+
+        Parameters
+        ----------
+        file_path : path to test
+
+        Returns
+        -------
+        yes or not the path is a valid filename. Default all invalid
+
+        """
+        path_obj: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         # Special case when directly providing a ZarrStore
         if path_obj.basename == "zarr.storage.Store":
             return True
@@ -564,4 +577,4 @@ class EOZarrStore(EOProductStore):
         if path_obj.protocol == "reference":
             return True
 
-        return path_obj.suffixes is not None and ".zarr" in path_obj.suffixes and path_obj.suffix in [".zarr", ".zip"]
+        return EOProductStore.is_valid_url(path_obj)

@@ -278,7 +278,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self._status
 
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
@@ -294,9 +294,10 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return False
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """
-        Test if it is a valid path to write a product
+        Test if the file_path exists
+
         Parameters
         ----------
         file_path : path to test
@@ -306,7 +307,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         yes or not the path is a valid filename. Default all invalid
 
         """
-        return False
+        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
+        if file_fspath.exists():
+            return True
+        else:
+            return False
 
 
 class EOReadOnlyStore(EOProductStore, ABC):

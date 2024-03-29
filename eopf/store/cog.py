@@ -204,8 +204,8 @@ class EOCogStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        path_obj = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         if EOCogStore.is_valid_url(path_obj):
             if not path_obj.exists():
                 return False
@@ -221,8 +221,8 @@ class EOCogStore(EOProductStore):
         return True
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        path_obj = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return ".cog" in path_obj.suffixes and path_obj.suffix in [".cog", ".zip"]
 
     @staticmethod

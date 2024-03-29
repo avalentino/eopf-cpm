@@ -5,7 +5,14 @@ from warnings import warn
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import EOStoreInvalidRequestError
+from eopf.exceptions.errors import (
+    EOStoreInvalidRequestError,
+    MappingMissingError,
+    StoreInvalidMode,
+    StoreLoadFailure,
+    StoreOpenFailure,
+    StoreReadFailure,
+)
 from eopf.exceptions.warnings import EOSafeStoreWarning
 from eopf.product import EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
@@ -20,7 +27,8 @@ from eopf.product.utils.transformers_utils import (
     transformation_sub_array,
     transformation_transpose,
 )
-from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.abstract import EOProductStore
+from eopf.store.mapping_factory import EOMappingFactory
 from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
@@ -52,7 +60,6 @@ class EOSafeStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: Optional[EOMappingManager] = None,
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -66,7 +73,7 @@ class EOSafeStore(EOProductStore):
         args:
             None
         kwargs:
-            None
+            storage_options: dict[Any, Any] parameters for AnyPath
 
         Raises
         -------
@@ -74,15 +81,16 @@ class EOSafeStore(EOProductStore):
         Returns
         -------
         """
-        self._mapping_manager = EOPFMappingManager() if mapping_manager is None else mapping_manager
+        super().__init__(url, *args, **kwargs)
+
+        self._mapping_manager: EOMappingManager = EOPFMappingManager()
         self._mapping: Optional[dict[str, Any]] = None
-        self.url: AnyPath = AnyPath.cast(url, **kwargs)
-        if not self.url.islocal():
-            self._original_url = self.url  # The tmp_dir is kept by this instance, is deleted then garbage collect ...
-            self.url = AnyPath.cast(self.url.get(recursive=True))
-        self._status: StorageStatus = StorageStatus.CLOSE
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
+        self._attrs_map: dict[str, Any] = dict()
+        self._data_map: dict[str, Any] = dict()
+        self._coords_list: list[Any] = list()
+        self._eop: Optional[EOProduct] = None
 
     def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
@@ -327,29 +335,73 @@ class EOSafeStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        mapping_manager: Optional[type[EOMappingManager]] = None,
         **kwargs: Any,
     ) -> "EOProductStore":
-        # this part should be replaced by mapping finding
+        """
+        Creates any internal dictionaries needed depending on the mode
 
-        self._mapping, self._short_names_map = self._mapping_manager.get_map(self.url)
-        if self._mapping is None:
-            raise EOStoreInvalidRequestError(f"No mapping found for url : {self.url}")
+        Parameters
+        ----------
+        mode: OpeningMode
+            opening mode of the store
+        mapping_manager: Optional[type[EOMappingManager]]
+            manager used to acquire mapping
+        kwargs:
+            eov_kwargs: EOVariable init kwargs
+
+        Raises
+        -------
+        MappingMissingError
+        StoreInvalidMode
+
+        Returns
+        -------
+        EOProductStore
+        """
+        super().open(mode=mode, **kwargs)
         self._accessor_factory = EOAccessorFactory()
-        self._attrs_map = dict()
-        self._data_map = dict()
 
-        self._coords_list = list()
+        if mode == OpeningMode.OPEN:
+            if not self.guess_can_read(self.url):
+                raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
-        for eo_obj_description in self._mapping["data_mapping"]:
-            target_path = eo_obj_description["target_path"]
-            if target_path.startswith("attrs:"):
-                self._attrs_map[target_path] = eo_obj_description
-            elif target_path.startswith("coords:"):
-                self._coords_list.append(eo_obj_description)
-            else:
-                self._data_map[target_path] = eo_obj_description
+            # in order read the product we need the mapping
+            if mapping_manager is not None:
+                self._mapping_manager = mapping_manager()
+            self._mapping, self._short_names_map = self._mapping_manager.get_map(self.url)
 
-        self._is_open = True
+            if self._mapping is None:
+                raise MappingMissingError(f"No mapping found for url : {self.url}")
+
+            # get EOVariable kwargs
+            if "eov_kwargs" in kwargs:
+                self._eov_kwargs = kwargs.pop("eov_kwargs")
+
+            try:
+                # not all accessors are able to read from s3
+                # thus we download the product in a local tmp
+                if not self.url.islocal():
+                    self._original_url = (
+                        self.url
+                    )  # The tmp_dir is kept by this instance, is deleted then garbage collect ...
+                    self.url = AnyPath.cast(self.url.get(recursive=True))
+
+                # build internal data structures
+                for eo_obj_description in self._mapping["data_mapping"]:
+                    target_path = eo_obj_description["target_path"]
+                    if target_path.startswith("attrs:"):
+                        self._attrs_map[target_path] = eo_obj_description
+                    elif target_path.startswith("coords:"):
+                        self._coords_list.append(eo_obj_description)
+                    else:
+                        self._data_map[target_path] = eo_obj_description
+
+            except Exception as err:
+                raise StoreOpenFailure(f"{err}")
+
+        else:
+            raise StoreInvalidMode(f"EOSafeStore does not support mode: {mode}")
 
         return self
 
@@ -421,9 +473,40 @@ class EOSafeStore(EOProductStore):
         return dict_a
 
     def load(self, name: str = "", **kwargs: Any) -> EOProduct:
-        if not self._is_loaded:
-            self.open()
+        """
+        Creates and returns an EOProduct
 
+        Parameters
+        ----------
+        name: str
+            Name of the EOProduct
+        kwargs:
+            eop_kwargs: EOProduct init kwargs
+
+        Raises
+        -------
+        StoreLoadFailure
+
+        Returns
+        -------
+        EOProduct
+        """
+        self.check_is_opened()
+
+        # if the EOProduct has already been loaded
+        if self._is_loaded is True and self._eop is not None:
+            return self._eop
+
+        # get EOProduct kwargs
+        if "eop_kwargs" in kwargs:
+            eop_kwargs = kwargs.pop("eop_kwargs")
+            if "mapping_factory" in eop_kwargs:
+                eop_mapping_factory = eop_kwargs["mapping_factory"]
+        else:
+            eop_mapping_factory = EOMappingFactory()
+            eop_kwargs = dict()
+
+        # compute the EOP attrs
         attrs: Dict[str, Any] = dict()
         for key in self._attrs_map.keys():
             cur_attr = self.__getitem__(key).attrs
@@ -439,63 +522,81 @@ class EOSafeStore(EOProductStore):
         else:
             product_type = ""
 
-        self._eop = EOProduct(
-            name=name,
-            attrs=attrs,
-            type=product_type,
-            mapping_factory=None,
-            **kwargs,
-        )
-        for var_path in self.iter(""):
-            if var_path not in self._eop:
-                eov = self.__getitem__(var_path)
-            if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                self._eop.add_variable(
-                    var_path,
-                    eov._data,
-                )
+        try:
+            self._eop = EOProduct(
+                name=name,
+                attrs=attrs,
+                type=product_type,
+                mapping_factory=eop_mapping_factory,
+                **eop_kwargs,
+            )
 
-        self._is_loaded = True
+            # add each variable to the EOProduct
+            for var_path in self.iter(""):
+                if var_path not in self._eop:
+                    eov = self.__getitem__(var_path)
+                if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                    self._eop.add_variable(var_path, eov._data, **self._eov_kwargs)
+        except Exception as err:
+            raise StoreLoadFailure(f"{err}")
+        finally:
+            # mark product as beeing loaded
+            self._is_loaded = True
+
         return self._eop
 
+    # docstr-coverage: inherited
     def __len__(self) -> int:
+        """No functionality"""
         return super().__len__()
 
+    # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         """No functionality"""
         return False
 
+    # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         """No functionality"""
         return False
 
+    # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """No functionality"""
         return super().write_attrs(group_path, attrs)
 
+    # docstr-coverage: inherited
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """No functionality"""
         return super().__setitem__(__key, __value)
 
-    def iter(self, path: str) -> Iterator[str]:
+    def iter(self, _: str) -> Iterator[str]:
+        """
+        Iterates over the eo_obj descriptions (future EOVariable)
+
+        Returns
+        -------
+        Iterator[str]
+        """
         for data_var in self._data_map:
             yield data_var
 
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
         ----------
-        storage_options
         file_path: str
             File path to check
+        kwargs:
+            storage_options: dict arguments for AnyPath
 
         Returns
         -------
         bool
         """
-        url: AnyPath = AnyPath.cast(url=file_path)
+        url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         if url.path.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
             return True
         else:
@@ -509,3 +610,19 @@ class EOSafeStore(EOProductStore):
                 return True
             else:
                 return False
+
+    def close(self) -> None:
+        """
+        Closes the store
+        """
+        super().close()
+
+        self._is_loaded = False
+        self._mapping = {}
+        self._eov_kwargs = {}
+        self._mapping_manager = EOPFMappingManager()
+        self._short_names_map = {}
+        self._attrs_map = {}
+        self._data_map = {}
+        self._coords_list = []
+        self._eop = None

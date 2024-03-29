@@ -126,8 +126,8 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
-        tmp_path = AnyPath.cast(file_path)
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, kwargs=kwargs)
         if tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]:
             if tmp_path.suffix == ".zip":
                 if not tmp_path.isdir():
@@ -141,6 +141,6 @@ class EONetCDFStore(EOProductStore):
         return True
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        tmp_path = AnyPath.cast(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]

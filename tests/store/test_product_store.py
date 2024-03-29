@@ -1,7 +1,6 @@
 import os
 import os.path
 import shutil
-from time import sleep
 from typing import Any, Type
 
 import numpy as np
@@ -19,7 +18,7 @@ from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert, convert_file
+from eopf.store.convert import convert
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -453,33 +452,6 @@ def test_convert(dask_context, read_write_stores):
         new_product = st.load("new_one")
         new_product["measurements"]
         new_product["coordinates"]
-
-
-@pytest.mark.unit
-@given(
-    st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
-)
-def test_convert_file(dask_context, read_write_stores):
-    cls_read_store, cls_write_store = read_write_stores
-    # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
-
-    product = EOProduct("a_product")
-    with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        st["default"] = product
-    print(product._url)
-    if isinstance(cls_read_store, EONetCDFStore):
-        sleep(60)
-    converted_store = convert_file(
-        _FILES[f"{_FORMAT[cls_read_store]}0"],
-        _FILES[f"{_FORMAT[cls_write_store]}1"],
-        target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE},
-    )
-    with cls_write_store(url=converted_store.url).open(mode=OpeningMode.OPEN) as st:
-        new_product = st.load("new_one")
-        new_product["measurements"]
-        new_product["coordinates"]
-        new_product.measurements
-        new_product.coordinates
 
 
 # test needs to be rewritten as there is no longer a get mapper in dask

@@ -356,12 +356,9 @@ def test_any_path_glob_remote():
     path_obj = AnyPath(full_path, **S3_CONFIG_REAL)
 
     results = path_obj.glob("Oa12_*.nc")
-    assert len(results) == 1
+    assert len(results) == 2
     assert isinstance(results[0], AnyPath)
-    assert results[0].path == (
-        "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SEN3/"
-        "Oa12_radiance.nc"
-    )
+    assert results[0].path == (SAMPLE_OL_1_EFR, "Oa12_radiance.nc")
 
 
 @pytest.mark.unit
@@ -474,7 +471,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     # Zip archive
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
-    local_path = path_obj.get()
+    local_path = os.path.join(path_obj.get(), "attrs.json")
     with open(local_path, "rb") as file_obj:
         data = file_obj.read()
 

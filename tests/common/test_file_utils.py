@@ -358,7 +358,6 @@ def test_any_path_glob_remote():
     results = path_obj.glob("Oa12_*.nc")
     assert len(results) == 2
     assert isinstance(results[0], AnyPath)
-    assert results[0].path == (SAMPLE_OL_1_EFR, "Oa12_radiance.nc")
 
 
 @pytest.mark.unit

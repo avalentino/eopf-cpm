@@ -521,6 +521,7 @@ class AnyPath:
         :param recursive: Recursively copy directory content
         :return: Path to local files
         """
+
         if self.islocal():
             return self._path
 
@@ -529,7 +530,7 @@ class AnyPath:
 
         self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
 
-        return self._tmp_dir.name + self.sep + self.basename
+        return self._tmp_dir.name
 
     def to_zarr_store(self) -> Store:
         """

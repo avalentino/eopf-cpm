@@ -1,5 +1,6 @@
 import warnings
-from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, cast
+from types import TracebackType
+from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
 
 # TODO replace by something in compute or common utils
 import numpy as np
@@ -297,3 +298,14 @@ class EOProduct(EOGroup):
         reference: Optional[str] = "",
     ) -> "EOProduct":
         return cast(EOProduct, super().subset(region, reference))
+
+    def __enter__(self) -> "EOProduct":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        self._status = StorageStatus.CLOSE

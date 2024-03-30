@@ -216,7 +216,7 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, sample_product_type",
-    [((lazy_fixture("S3_OL_1_ZIP")), "S03OLCEFR")],
+    [((lazy_fixture("S3_OL_1")), "S03OLCEFR")],
 )
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
@@ -231,7 +231,7 @@ def test_create_quality_group(store_type, sample_config_path, sample_product_typ
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, update_attrs",
-    [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
+    [(lazy_fixture("S3_OL_1"), True), (lazy_fixture("S3_OL_1"), False)],
 )
 def test_update_attribute(store_type, eoqcProcessor, update_attrs):
     with EOSafeStore(url=store_type).open().load("my_product") as product:
@@ -246,7 +246,7 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type",
-    [(lazy_fixture("S3_OL_1_ZIP"))],
+    [(lazy_fixture("S3_OL_1"))],
 )
 def test_qc_exception(store_type, eoqcProcessor):
     with (
@@ -262,8 +262,8 @@ def test_qc_exception(store_type, eoqcProcessor):
 @pytest.mark.parametrize(
     "store_type, write_report, report_path",
     [
-        (lazy_fixture("S3_OL_1_ZIP"), True, lazy_fixture("OUTPUT_DIR")),
-        (lazy_fixture("S3_OL_1_ZIP"), True, None),
+        (lazy_fixture("S3_OL_1"), True, lazy_fixture("OUTPUT_DIR")),
+        (lazy_fixture("S3_OL_1"), True, None),
     ],
 )
 def test_write_report(store_type, eoqcProcessor, write_report, report_path):
@@ -294,7 +294,7 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, report_path",
-    [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("OUTPUT_DIR"))],
+    [(lazy_fixture("S3_OL_1"), lazy_fixture("OUTPUT_DIR"))],
 )
 def test_error_writing_report(store_type, report_path, sample_config_path):
     # Initialisation of a qcprocessor with a configuration
@@ -323,11 +323,11 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 @pytest.mark.parametrize(
     "product_name, test_check, result",
     [
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("valid_valid_range")), True),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("valid_formula")), True),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("unvalid_formula")), False),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("security_issue_formula")), False),
+        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("valid_valid_range")), True),
+        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("valid_formula")), True),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("unvalid_formula")), False),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("security_issue_formula")), False),
     ],
 )
 def test_checks(product_name, test_check, result):

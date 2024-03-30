@@ -91,6 +91,7 @@ class EOSafeStore(EOProductStore):
         self._data_map: dict[str, Any] = dict()
         self._coords_list: list[Any] = list()
         self._eop: Optional[EOProduct] = None
+        self._eov_kwargs: dict[str, Any] = dict()
 
     def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
@@ -195,7 +196,7 @@ class EOSafeStore(EOProductStore):
 
             except Exception as err:
                 raise EOStoreInvalidRequestError(
-                    f"Applying parameter {transformer_name} on {eo_obj_description['short_name']} failed.",
+                    f"Applying parameter {transformer_name} on {eo_obj_description} failed.",
                 ) from err
 
         return eo_obj
@@ -376,7 +377,7 @@ class EOSafeStore(EOProductStore):
 
             # get EOVariable kwargs
             if "eov_kwargs" in kwargs:
-                self._eov_kwargs = kwargs.pop("eov_kwargs")
+                self._eov_kwargs = kwargs.pop("eov_kwargs", {})
 
             try:
                 # not all accessors are able to read from s3

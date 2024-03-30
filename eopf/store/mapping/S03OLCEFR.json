@@ -189,11 +189,12 @@
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
-                    "rows columns"
+                    "rows",
+                    "columns"
                 ],
                 "attributes": {
                     "fill_value": -128,
-                    "dimensions": "detectors",
+                    "dimensions": "rows columns",
                     "long_name": "resampling along-track frame offset",
                     "valid_max": 15,
                     "valid_min": -15,

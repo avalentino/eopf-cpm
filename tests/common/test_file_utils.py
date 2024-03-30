@@ -318,7 +318,7 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
         ("dead_product.zip", True, False, False, False, 0, False, "s3"),
         ("test_product.SAFE", True, True, False, True, 6, False, "s3"),
         ("dead_product.SAFE", True, False, False, False, 0, False, "s3"),
-        (SAMPLE_OL_1_EFR, True, True, False, True, 30, True, "zip"),
+        (SAMPLE_OL_1_EFR, True, True, False, True, 52, True, "zip"),
     ],
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )

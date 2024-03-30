@@ -77,10 +77,10 @@ def test_selection(dask_context, variable):
 @pytest.mark.parametrize(
     "data, dims, exception_type",
     [
-        (np.array([[1, 2], [3, 4]]), "a", ValueError),
+        (np.array([[1, 2], [3, 4]]), "a", EOVariableInvalidDimensionsError),
         (np.array([[1, 2], [3, 4]]), ("a",), EOVariableInvalidDimensionsError),
         (np.array([[1, 2], [3, 4]]), ("a", "b", "c"), EOVariableInvalidDimensionsError),
-        (None, "a", ValueError),
+        (None, "a", EOVariableInvalidDimensionsError),
         (None, ("a",), EOVariableInvalidDimensionsError),
         (None, ("a", "b"), EOVariableInvalidDimensionsError),
         (None, ("a", "b", "c"), EOVariableInvalidDimensionsError),

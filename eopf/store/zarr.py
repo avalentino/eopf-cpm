@@ -205,12 +205,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode == OpeningMode.CREATE:
-            # we do not support overwriting
-            if self.guess_can_read(self.url) and self.url.basename == "zarr.storage.Store":
-                raise EOStoreProductAlreadyExistsError(
-                    f"Product {self.url} already exists and open mode doesn't allow overwriting",
-                )
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
 
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -314,6 +309,7 @@ class EOZarrStore(EOProductStore):
                 ds.close()
 
         except Exception as err:
+            breakpoint()
             raise StoreLoadFailure(f"{err}")
         finally:
             self._is_loaded = True
@@ -413,7 +409,7 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode != OpeningMode.CREATE:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             warn(
                 f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
@@ -426,10 +422,31 @@ class EOZarrStore(EOProductStore):
                 product_name = __value.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.DEFAULT_ZARR_EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
+
+                if (
+                    self._mode == OpeningMode.CREATE
+                    and self.guess_can_read(self.url)
+                    and self.url.basename == "zarr.storage.Store"
+                ):
+                    raise EOStoreProductAlreadyExistsError(
+                        f"Product {self.url} already exists and open mode doesn't allow overwriting",
+                    )
+                if group_fspath.exists():
+                    group_fspath.rm(recursive=True)
                 group_fspath.mkdir()
             else:
                 product_name_with_extension = __key + self.DEFAULT_ZARR_EXTENSION
                 group_fspath = self.url / product_name_with_extension
+                if (
+                    self._mode == OpeningMode.CREATE
+                    and self.guess_can_read(self.url)
+                    and self.url.basename == "zarr.storage.Store"
+                ):
+                    raise EOStoreProductAlreadyExistsError(
+                        f"Product {self.url} already exists and open mode doesn't allow overwriting",
+                    )
+                if group_fspath.exists():
+                    group_fspath.rm(recursive=True)
                 group_fspath.mkdir()
             self._write_eog(group_fspath, __value)
         elif isinstance(__value, EOGroup):

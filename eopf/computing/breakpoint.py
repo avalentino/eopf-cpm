@@ -53,7 +53,7 @@ def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[
 def __write_product(
     product: EOProduct,
     path: str | AnyPath,
-    mode: OpeningMode = OpeningMode.CREATE,
+    mode: OpeningMode = OpeningMode.CREATE_OVERWRITE,
     **store_params: Any,
 ) -> EOProduct:
     """Write a product in zarr.

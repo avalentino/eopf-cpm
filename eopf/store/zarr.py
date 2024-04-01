@@ -424,8 +424,9 @@ class EOZarrStore(EOProductStore):
 
                 if self._mode == OpeningMode.CREATE:
                     if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                        breakpoint()
                         raise EOStoreProductAlreadyExistsError(
-                            f"Product {self.url} already exists and {self._mode} mode doesn't allow overwriting",
+                            f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )
                 if group_fspath.exists():
                     group_fspath.rm(recursive=True)
@@ -435,8 +436,9 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url / product_name_with_extension
                 if self._mode == OpeningMode.CREATE:
                     if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                        breakpoint()
                         raise EOStoreProductAlreadyExistsError(
-                            f"Product {self.url} already exists and {self._mode} mode doesn't allow overwriting",
+                            f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )
                 if group_fspath.exists():
                     group_fspath.rm(recursive=True)

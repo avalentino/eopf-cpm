@@ -43,7 +43,7 @@ class FakeClass:
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product")
-    with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE) as st:
+    with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["fake_retrieve_computing"] = fake_retrieve_product
     return AnyPath.cast(OUTPUT_DIR) / "fake_retrieve_computing.zarr"
 

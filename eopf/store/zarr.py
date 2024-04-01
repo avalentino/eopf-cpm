@@ -424,7 +424,6 @@ class EOZarrStore(EOProductStore):
 
                 if self._mode == OpeningMode.CREATE:
                     if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
-                        breakpoint()
                         raise EOStoreProductAlreadyExistsError(
                             f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )
@@ -436,7 +435,6 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url / product_name_with_extension
                 if self._mode == OpeningMode.CREATE:
                     if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
-                        breakpoint()
                         raise EOStoreProductAlreadyExistsError(
                             f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )

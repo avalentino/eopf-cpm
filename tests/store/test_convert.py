@@ -1,75 +1,56 @@
 import pytest
-from hypothesis import given
-from hypothesis import strategies as st
+from pytest_lazyfixture import lazy_fixture
 
-from eopf import EOZarrStore, convert
+from eopf import EOSafeStore, EOZarrStore, convert
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
-from eopf.product import EOProduct
-from tests.store.test_product_store import _FILES, _FORMAT
-from tests.utils import couple_combinaison_from
 
 
 @pytest.mark.unit
-@given(
-    st.sampled_from(couple_combinaison_from(elements=[EOZarrStore])),
-)
-def test_convert(dask_context, read_write_stores):
-    cls_read_store, cls_write_store = read_write_stores
-    read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
-    write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
-
-    product = EOProduct("a_product")
-    with cls_read_store(url=_FILES[f"{_FORMAT[cls_read_store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        st["default"] = product
-    convert(read_store, write_store, target_kwargs={"mode": OpeningMode.CREATE_OVERWRITE})
-    with cls_write_store(url=write_store.url).open(mode=OpeningMode.OPEN) as st:
-        new_product = st.load("new_one")
-        print(new_product._url)
-        print(cls_read_store)
-        print(cls_write_store)
-        new_product["measurements"]
-        new_product["coordinates"]
-        new_product.measurements
-        new_product.coordinates
-
-
-@pytest.mark.unit
+@pytest.mark.need_files
 @pytest.mark.parametrize(
-    "store, file",
+    "input_path",
     [
-        (EOZarrStore, _FILES["zarr"]),
+        (lazy_fixture("S3_OL_1")),
     ],
 )
-def test_create_already_exists(store, file):
-    product = EOProduct("")
-    with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        st["default"] = product
+def test_convert(
+    input_path: str,
+    OUTPUT_DIR: str,
+):
+    convert(input_path, OUTPUT_DIR)
+    products = AnyPath.cast(OUTPUT_DIR).glob("S03OLCEFR*")
+    assert len(products) > 0
+    measurements = products[0].glob("measurements")
+    assert len(measurements) == 1
+    products[0].rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.need_files
+@pytest.mark.parametrize(
+    "input_path",
+    [
+        (lazy_fixture("S3_OL_1")),
+    ],
+)
+def test_create_already_exists(
+    input_path: str,
+    OUTPUT_DIR: str,
+):
+    read_store = EOSafeStore(input_path)
+    read_store.open()
+    eop = read_store.load()
+    read_store.close()
+    write_store = EOZarrStore(OUTPUT_DIR)
+    write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
+    write_store["sample_product"] = eop
+    write_store.close()
+    product = AnyPath.cast(OUTPUT_DIR) / "sample_product.zarr"
+    assert product.exists() is True
+    write_store = EOZarrStore(OUTPUT_DIR)
+    write_store.open(mode=OpeningMode.CREATE)
     with pytest.raises(EOStoreProductAlreadyExistsError):
-        with store(url=_FILES[f"{_FORMAT[store]}0"]).open(mode=OpeningMode.CREATE) as st:
-            st["default"] = product
-
-
-# TODO : working in test_product_store but not here
-# @pytest.mark.unit
-# @given(
-#     st.sampled_from(couple_combinaison_from(elements=[EOZarrStore, EONetCDFStore])),
-# )
-# def test_convert_file(dask_context, read_write_stores):
-#     cls_read_store, cls_write_store = read_write_stores
-#     read_store = cls_read_store(_FILES[f"{_FORMAT[cls_read_store]}0"])
-#     print(_FILES[f"{_FORMAT[cls_read_store]}0"])
-#     print(_FILES[f"{_FORMAT[cls_write_store]}0"])
-#     # write_store = cls_write_store(_FILES[f"{_FORMAT[cls_write_store]}1"])
-#
-#     product = init_product("a_product", storage=read_store)
-#     with product.open(mode="w"):
-#         product.write()
-#     convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}0"])
-#     # new_product = EOProduct(
-#     #    "new_one",
-#     #    storage=convert_file(_FILES[f"{_FORMAT[cls_read_store]}0"], _FILES[f"{_FORMAT[cls_write_store]}1"]),
-#     # )
-#     # with new_product.open(mode="r"):
-#     #    new_product["measurements"]
-#     #    new_product["coordinates"]
+        write_store["sample_product"] = eop
+    product.rm(recursive=True)

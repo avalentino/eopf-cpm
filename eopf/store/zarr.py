@@ -309,7 +309,6 @@ class EOZarrStore(EOProductStore):
                 ds.close()
 
         except Exception as err:
-            breakpoint()
             raise StoreLoadFailure(f"{err}")
         finally:
             self._is_loaded = True
@@ -423,28 +422,22 @@ class EOZarrStore(EOProductStore):
                 product_name_with_extension = product_name + self.DEFAULT_ZARR_EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
 
-                if (
-                    self._mode == OpeningMode.CREATE
-                    and self.guess_can_read(self.url)
-                    and self.url.basename == "zarr.storage.Store"
-                ):
-                    raise EOStoreProductAlreadyExistsError(
-                        f"Product {self.url} already exists and open mode doesn't allow overwriting",
-                    )
+                if self._mode == OpeningMode.CREATE:
+                    if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                        raise EOStoreProductAlreadyExistsError(
+                            f"Product {self.url} already exists and open mode doesn't allow overwriting",
+                        )
                 if group_fspath.exists():
                     group_fspath.rm(recursive=True)
                 group_fspath.mkdir()
             else:
                 product_name_with_extension = __key + self.DEFAULT_ZARR_EXTENSION
                 group_fspath = self.url / product_name_with_extension
-                if (
-                    self._mode == OpeningMode.CREATE
-                    and self.guess_can_read(self.url)
-                    and self.url.basename == "zarr.storage.Store"
-                ):
-                    raise EOStoreProductAlreadyExistsError(
-                        f"Product {self.url} already exists and open mode doesn't allow overwriting",
-                    )
+                if self._mode == OpeningMode.CREATE:
+                    if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                        raise EOStoreProductAlreadyExistsError(
+                            f"Product {self.url} already exists and open mode doesn't allow overwriting",
+                        )
                 if group_fspath.exists():
                     group_fspath.rm(recursive=True)
                 group_fspath.mkdir()

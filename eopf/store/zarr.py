@@ -187,6 +187,7 @@ class EOZarrStore(EOProductStore):
         super().open(mode=mode, **kwargs)
 
         if mode == OpeningMode.OPEN:
+
             if not self.guess_can_read(self.url):
                 raise StoreReadFailure(f"EOZarrStore can not read product at: {self.url}")
 
@@ -589,8 +590,6 @@ class EOZarrStore(EOProductStore):
             return True
 
         if path_obj.exists() is True:
-            return True
-        elif path_obj.path.endswith(("zarr", "zarr.zip")):
             return True
         else:
             return False

@@ -308,6 +308,8 @@ class EOSafeStore(EOProductStore):
         -------
         Optional["EOObject"]
         """
+        self.check_is_opened()
+
         if key.startswith("attrs:"):
             # this is an attribute of the eop
             eo_obj_description = self._attrs_map[key]
@@ -364,6 +366,9 @@ class EOSafeStore(EOProductStore):
         self._accessor_factory = EOAccessorFactory()
 
         if mode == OpeningMode.OPEN:
+            if not self.url.exists():
+                raise FileNotFoundError("{self.url} does not exist")
+
             if not self.guess_can_read(self.url):
                 raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
@@ -553,12 +558,14 @@ class EOSafeStore(EOProductStore):
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
+        self.check_is_opened()
         """No functionality"""
         return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         """No functionality"""
+        self.check_is_opened()
         return False
 
     # docstr-coverage: inherited
@@ -579,6 +586,7 @@ class EOSafeStore(EOProductStore):
         -------
         Iterator[str]
         """
+        self.check_is_opened()
         for data_var in self._data_map:
             yield data_var
 

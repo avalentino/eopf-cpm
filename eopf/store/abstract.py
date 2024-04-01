@@ -145,7 +145,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         --------
         """
         if not self.is_open():
-            raise StoreNotOpenError("Store must be open before access to it")
+            raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":

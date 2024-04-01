@@ -116,7 +116,11 @@ class EORunner(ABC):
                     else:
                         path = os.path.join(output_io_param["path"], eoproduct.name)
                 # This will write the product
-                output_store = store(url=path).open(mode=output_io_param["opening_mode"], **storage_options)
+                # TBD see where the mode comes from, it should be CREATE_OVERWRITE
+                # output_store = store(url=path).open(mode=output_io_param["opening_mode"], **storage_options)
+                from eopf.common.constants import OpeningMode
+
+                output_store = store(url=path).open(mode=OpeningMode.CREATE_OVERWRITE, **storage_options)
                 output_store["test"] = eoproduct
                 logger.info(f"Writing eoproduct {eoproduct.name} to {path} with params {storage_options}")
             logger.info("Computation finished and output products written !")

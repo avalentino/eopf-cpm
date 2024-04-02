@@ -41,6 +41,9 @@ def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[
     None or EOProduct
     """
     store_driver = EOZarrStore
+
+    storage = AnyPath.cast(storage, **store_params.get("storage_options", {}))
+
     logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
@@ -72,6 +75,8 @@ def __write_product(
     EOProduct
     """
     store_driver = EOZarrStore
+
+    path = AnyPath.cast(path, **store_params.get("storage_options", {}))
 
     with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
         st["product"] = product

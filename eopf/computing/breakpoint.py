@@ -77,7 +77,8 @@ def __write_product(
     store_driver = EOZarrStore
 
     path = AnyPath.cast(path, **store_params.get("storage_options", {}))
-
+    if not path.exists():
+        path.mkdir()
     with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
         st["product"] = product
     product_path = AnyPath.cast(path) / "product.zarr"

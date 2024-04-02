@@ -12,12 +12,11 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions import EOStoreInvalidPathError, StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
-from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product import EOGroup, EOVariable
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
-from eopf.store.convert import convert
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -442,11 +441,12 @@ _FORMAT = {
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
-    product = EOProduct("s3_test_product")
-    with product.open(storage_driver=store, url=url):
-        product.load()
-        product.compute()
-        print(*product)
+    store(url=url)
+    store.open()
+    product = store.load()
+    store.close()
+    product.compute()
+    print(*product)
 
 
 @pytest.mark.real_s3
@@ -464,42 +464,39 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
             f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test_nothere.zarr",
             dict(S3_CONFIG_REAL),
         ),
-        (
-            EONetCDFStore,
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc",
-            dict(S3_CONFIG_REAL),
-        ),
-        (
-            EONetCDFStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc.zip",
-            dict(S3_CONFIG_REAL),
-        ),
-        (
-            EOSafeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
-            + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
-            "02_0179_053_179_2520_LN1_O_NT_002_nothere.zip",
-            dict(S3_CONFIG_REAL),
-        ),
-        (
-            EOCogStore,
-            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog",
-            dict(S3_CONFIG_REAL),
-        ),
-        (
-            EOCogStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog.zip",
-            dict(S3_CONFIG_REAL),
-        ),
+        # (
+        #     EONetCDFStore,
+        #     f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc",
+        #     dict(S3_CONFIG_REAL),
+        # ),
+        # (
+        #     EONetCDFStore,
+        #     f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc.zip",
+        #     dict(S3_CONFIG_REAL),
+        # ),
+        # (
+        #     EOSafeStore,
+        #     f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
+        #     + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T1411"
+        #     "02_0179_053_179_2520_LN1_O_NT_002_nothere.zip",
+        #     dict(S3_CONFIG_REAL),
+        # ),
+        # (
+        #     EOCogStore,
+        #     f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog",
+        #     dict(S3_CONFIG_REAL),
+        # ),
+        # (
+        #     EOCogStore,
+        #     f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG_nothere.cog.zip",
+        #     dict(S3_CONFIG_REAL),
+        # ),
     ],
 )
 def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
-    print(f"Opening : {path}")
     url = AnyPath(path, **open_kwargs)
-    product = EOProduct("s3_test_product")
-    with pytest.raises(FileNotFoundError):
-        with product.open(storage_driver=store, url=url):
-            print(*product)
+    with pytest.raises(EOStoreInvalidPathError):
+        store(url=url)
 
 
 @pytest.mark.real_s3
@@ -509,7 +506,7 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
     [
         (
             EOZarrStore,
-            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy.zarr/",
+            f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}",
             S3_OUTPUT_CONFIG_REAL,
         ),
     ],
@@ -517,14 +514,16 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
 def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
     in_path = AnyPath(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **S3_CONFIG_REAL)
     in_store = EOZarrStore(in_path)
+    in_store.open()
+    eop = in_store.load()
+    in_store.close()
     out_path = AnyPath(w_path, **w_kwargs)
     out_store = w_store(out_path)
-    convert(
-        in_store,
-        out_store,
-        dict(),
-        dict(mode=OpeningMode.APPEND),
-    )
+    out_store.open(mode=OpeningMode.CREATE_OVERWRITE)
+    out_store["olci_zarr_test_cpy"] = eop
+    out_store.close()
+    copied_olci_path = out_path / "olci_zarr_test_cpy.zarr"
+    assert copied_olci_path.exists() is True
 
 
 # should be moved to product

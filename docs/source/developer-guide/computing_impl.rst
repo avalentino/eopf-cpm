@@ -148,11 +148,11 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       # Write an EOProduct in zarr format
       # Edit url with an existing path
       # Edit the opening mode
-      with EOZarrStore(url= osp.join(PATH_TO_WRITE_PRODUCT, "new_zarr_product.zarr")).open(
+      with EOZarrStore(url= PATH_TO_WRITE_PRODUCT).open(
           mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
       ) as st:
           # Actually write the product to the store
-          st["default"] = new_eoproduct
+          st["new_zarr_product"] = new_eoproduct
           # The store is automatically closed as it is a context manager
           # but one can manually use st.close()
 

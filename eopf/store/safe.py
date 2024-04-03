@@ -30,9 +30,10 @@ from eopf.product.utils.transformers_utils import (
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-from .mapping_factory import EOPFMappingFactory
+
 from .. import OpeningMode
 from ..product.eo_object import EOObject
+from .mapping_factory import EOPFMappingFactory
 
 
 @EOStoreFactory.register_store("safe")

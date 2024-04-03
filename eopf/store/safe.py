@@ -28,8 +28,8 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_factory import EOPFMappingFactory
-from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
+from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from .. import OpeningMode
@@ -83,7 +83,7 @@ class EOSafeStore(EOProductStore):
         """
         super().__init__(url, *args, **kwargs)
 
-        self._mapping_manager: EOMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
@@ -337,7 +337,7 @@ class EOSafeStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: Optional[type[EOMappingManager]] = None,
+        mapping_manager: Optional[type[EOPFAbstractMappingManager]] = None,
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -347,7 +347,7 @@ class EOSafeStore(EOProductStore):
         ----------
         mode: OpeningMode
             opening mode of the store
-        mapping_manager: Optional[type[EOMappingManager]]
+        mapping_manager: Optional[type[EOPFAbstractMappingManager]]
             manager used to acquire mapping
         kwargs:
             eov_kwargs: EOVariable init kwargs

@@ -24,7 +24,7 @@ from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..product.eo_object import EOObject
@@ -83,7 +83,7 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -150,7 +150,7 @@ class EOZarrStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: Optional[type[EOMappingManager]] = None,
+        mapping_manager: Optional[type[EOPFAbstractMappingManager]] = None,
         delayed_writing: bool = True,
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -163,7 +163,7 @@ class EOZarrStore(EOProductStore):
         ----------
         mode: OpeningMode
             default OPEN
-        mapping_manager: EOMappingManager
+        mapping_manager: EOPFAbstractMappingManager
             mapping manager used to retrieve short names
         delayed_writing: bool
             default True

@@ -63,11 +63,13 @@ I/O:
     type: filename
     store_type: zarr
     store_params: {}
+    opening_mode: "CREATE_OVERWRITE"
   - id: outputs
     path: "./finals/"
     type: folder
     store_type: zarr
     store_params: {}
+    opening_mode: "CREATE_OVERWRITE"
   adfs:
     - id: DEM
       path: DEM.zar

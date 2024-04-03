@@ -9,7 +9,7 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store import EOProductStore
-from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_eoobject_equal
@@ -77,7 +77,7 @@ def test_convert_test_mapping(
     dask_context,
     input_path: str,
     product_type: str,
-    mapping_manager: type[EOMappingManager],
+    mapping_manager: type[EOPFAbstractMappingManager],
     input_store: type[EOProductStore],
     output_store: type[EOProductStore],
     max_optional_miss: int,

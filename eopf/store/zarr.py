@@ -277,7 +277,7 @@ class EOZarrStore(EOProductStore):
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_factory = eop_kwargs["mapping_factory"]
         else:
-            eop_mapping_factory = EOPFMappingFactory()
+            eop_mapping_factory = EOPFMappingFactory
             eop_kwargs = dict()
 
         try:

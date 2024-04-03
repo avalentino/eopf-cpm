@@ -158,7 +158,7 @@ Open an existing product
 
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     )as st:
+     ) as st:
          new_eoproduct = st.load(input_product_id)
          # You can now read and use you product
          new_eoproduct.tree()

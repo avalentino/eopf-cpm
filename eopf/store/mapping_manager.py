@@ -190,7 +190,6 @@ class EOPFAbstractMappingManager(ABC):
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
-        mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory(),
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]: ...
 
@@ -202,10 +201,11 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self) -> None:
+    def __init__(self, mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory()) -> None:
         self._url: Optional[AnyPath] = None
         self._type: Optional[str] = ""
         self._mapping_formatter_factory = MappingFormatterFactory
+        self._mapping_factory = mapping_factory
 
     def _parse_formatter_parameters(
         self,
@@ -342,7 +342,6 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
-        mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory(),
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]:
         """
@@ -354,8 +353,6 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             path to the product
         product_type: Optional[str] = None
             the type of the product
-        mapping_factory: EOPFAbstractMappingFactory
-            factory used to retrieve the raw mapping
 
         Returns
         -------
@@ -371,7 +368,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         # get the unparsed map from the factory
         try:
-            unparsed_map: dict[str, Any] | None = mapping_factory.get_mapping(
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
                 file_path=product_name,
                 product_type=self._type,
             )

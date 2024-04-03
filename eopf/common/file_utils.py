@@ -517,7 +517,7 @@ class AnyPath:
     def get(self, recursive: bool = False) -> str:
         """
         Copy files to local storage (if needed) and return a Posix path
-
+        Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files
         """
@@ -525,12 +525,19 @@ class AnyPath:
         if self.islocal():
             return self._path
 
+        if not self.exists():
+            raise FileNotFoundError(f"Can't get the file  {self._path} as it doesn't exists")
+
         if self._tmp_dir is None:
             self._tmp_dir = TemporaryDirectory(prefix="eopf-")
 
         self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
 
-        return self._tmp_dir.name
+        if self.iscompressed():
+            # If the file is compressed the get will uncompress it in this folder
+            return self._tmp_dir.name
+        else:
+            return os.path.join(self._tmp_dir.name, self.basename)
 
     def to_zarr_store(self) -> Store:
         """

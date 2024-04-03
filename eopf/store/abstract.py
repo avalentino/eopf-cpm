@@ -69,12 +69,15 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         )
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        print(type(url))
         self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+        print(type(self.url))
+        print(type(self.url._fs))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         if not self.is_valid_url(self.url):
             raise EOStoreInvalidPathError(
-                f"{url} is no a valid filename for store {self.__class__.__name__}"
+                f"{str(self.url)} is no a valid filename for store {self.__class__.__name__}"
                 f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
             )
 
@@ -308,6 +311,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         """
         file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
+        print(f"file_fspath: {file_fspath} {type(file_fspath)} {type(file_fspath._fs)} ")
         if file_fspath.exists():
             return True
         else:

@@ -24,7 +24,7 @@ Before starting , let's define all necessary imports and input paths:
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
     from eopf.product.eo_variable import EOVariable
-    from eopf.store.mapping_factory import EOMappingFactory
+    from eopf.store.mapping_factory import EOPFMappingFactory
     from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.accessor import EOAccessor, EOAccessorFactory
     from eopf.common.constants import OpeningMode
@@ -214,7 +214,7 @@ of the :ref:`Mapping file structure <mapping_file_structure>` page, there are tw
 .. jupyter-execute::
 
     path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
-    my_mapping_factory = EOMappingFactory()
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(path_to_mapping_file)
 
     my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)

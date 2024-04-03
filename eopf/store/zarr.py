@@ -49,6 +49,7 @@ class EOZarrStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         *args: Any,
         **kwargs: dict[str, Any],
     ) -> None:
@@ -59,6 +60,8 @@ class EOZarrStore(EOProductStore):
         ----------
         url: str|AnyPath
             file system path to a product
+        mapping_manager: EOPFAbstractMappingManager
+           mapping manager used to retrieve short names
         args:
             None
         kwargs:
@@ -82,7 +85,7 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -149,7 +152,6 @@ class EOZarrStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         delayed_writing: bool = True,
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -162,8 +164,7 @@ class EOZarrStore(EOProductStore):
         ----------
         mode: OpeningMode
             default OPEN
-        mapping_manager: EOPFAbstractMappingManager
-            mapping manager used to retrieve short names
+
         delayed_writing: bool
             default True
         chunking: Optional[dict]
@@ -184,7 +185,6 @@ class EOZarrStore(EOProductStore):
         EOProductStore
         """
         super().open(mode=mode, **kwargs)
-        self._mapping_manager = mapping_manager
         if mode == OpeningMode.OPEN:
 
             if not self.guess_can_read(self.url):

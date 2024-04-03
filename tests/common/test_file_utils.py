@@ -67,6 +67,22 @@ def test_file_exists_s3(url, result):
 
 
 @pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, result",
+    [
+        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
+        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+    ],
+    ids=["real_file", "real_dir"],
+)
+def test_any_path_get_s3(url, result):
+    path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
+    local_path = path_obj.get(recursive=True)
+    assert AnyPath.cast(local_path).exists() == result
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "prefix, path, exists, isfile, isdir, size, iscompressed, protocol",
     [
@@ -457,7 +473,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     Unit test for AnyPath.get()
     """
 
-    # Directory
+    # Local file will not call get()
     full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)
 
@@ -467,16 +483,23 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     with open(full_path, "rb") as file_obj:
         ref_data = file_obj.read()
 
-    # Zip archive
+    # Zip archive a file
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
-    local_path = os.path.join(path_obj.get(), "attrs.json")
+    local_path = path_obj.get()
     with open(local_path, "rb") as file_obj:
         data = file_obj.read()
 
     ref_data = ref_data.rstrip(b"\n")
 
     assert data == ref_data
+
+    # Zip archive full
+    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
+    path_obj = AnyPath(full_path)
+    local_path = path_obj.get(recursive=True)
+    print(local_path)
+    print(AnyPath.cast(local_path).glob("*"))
 
     # Missing file in Zip archive
     path_obj = AnyPath(full_path) / "this_file_doesnt_exist.txt"

@@ -59,6 +59,7 @@ class EOSafeStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -82,7 +83,7 @@ class EOSafeStore(EOProductStore):
         """
         super().__init__(url, *args, **kwargs)
 
-        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
@@ -336,7 +337,6 @@ class EOSafeStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -362,7 +362,6 @@ class EOSafeStore(EOProductStore):
         """
         super().open(mode=mode, **kwargs)
         self._accessor_factory = EOAccessorFactory()
-        self._mapping_manager = mapping_manager
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")

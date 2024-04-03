@@ -337,18 +337,33 @@ class EOPFMappingManager(EOMappingManager):
         product_type: Optional[str] = None,
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
+        """
+        Retrieve the map and parse it
+
+        Parameters
+        ----------
+        product_url : Optional[Union[AnyPath, str]]
+            path to the product
+        product_type: Optional[str] = None
+            the type of the product
+
+        Returns
+        -------
+        tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]
+
+        """
         if product_url is None and product_type is None:
             return None, None
 
-        self._url: AnyPath = AnyPath.cast(product_url, kwargs=kwargs)
+        # retrieve the product name from the path
+        product_name = None
+        if product_url is not None:
+            self._url: AnyPath = AnyPath.cast(product_url, kwargs=kwargs)
+            product_name = self._url.basename
 
-        product_url = AnyPath.cast(product_url)
-
-        if not product_url.exists():
-            return None, None
-
+        # get the unparsed map from the factory
         unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
-            file_path=product_url.basename,
+            file_path=product_name,
             product_type=product_type,
         )
         if unparsed_map is not None:

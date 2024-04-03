@@ -488,6 +488,7 @@ class EOSafeStore(EOProductStore):
             Name of the EOProduct
         kwargs:
             eop_kwargs: EOProduct init kwargs
+            open_kwargs: kwargs for the open function, if open is not called previously
 
         Raises
         -------
@@ -497,7 +498,9 @@ class EOSafeStore(EOProductStore):
         -------
         EOProduct
         """
-        self.check_is_opened()
+        if not self.is_open():
+            open_kwargs = kwargs.get("open_kwargs", {})
+            self.open(mode=OpeningMode.OPEN, **open_kwargs)
 
         # if the EOProduct has already been loaded
         if self._is_loaded is True and self._eop is not None:

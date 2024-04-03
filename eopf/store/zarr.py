@@ -45,7 +45,7 @@ class EOZarrStore(EOProductStore):
         clevel=DEFAULT_COMPRESSION_LEVEL,
         shuffle=DEFAULT_SHUFFLE,
     )
-    DEFAULT_ZARR_EXTENSION = ".zarr"
+    EXTENSION = ".zarr"
 
     def __init__(
         self,
@@ -249,6 +249,7 @@ class EOZarrStore(EOProductStore):
             Name of the EOProduct
         kwargs:
             eop_kwargs: EOProduct init kwargs
+            open_kwargs: kwargs for the open function, if open is not called previously
 
         Raises
         -------
@@ -258,7 +259,9 @@ class EOZarrStore(EOProductStore):
         -------
         EOProduct
         """
-        self.check_is_opened()
+        if not self.is_open():
+            open_kwargs = kwargs.get("open_kwargs", {})
+            self.open(mode=OpeningMode.OPEN, **open_kwargs)
 
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError(
@@ -420,7 +423,7 @@ class EOZarrStore(EOProductStore):
         if isinstance(__value, EOProduct):
             if __key == "":
                 product_name = __value.get_default_file_name_no_extension()
-                product_name_with_extension = product_name + self.DEFAULT_ZARR_EXTENSION
+                product_name_with_extension = product_name + self.EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
 
                 if self._mode == OpeningMode.CREATE:
@@ -432,7 +435,7 @@ class EOZarrStore(EOProductStore):
                     group_fspath.rm(recursive=True)
                 group_fspath.mkdir()
             else:
-                product_name_with_extension = __key + self.DEFAULT_ZARR_EXTENSION
+                product_name_with_extension = __key + self.EXTENSION
                 group_fspath = self.url / product_name_with_extension
                 if self._mode == OpeningMode.CREATE:
                     if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":

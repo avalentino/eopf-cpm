@@ -17,7 +17,7 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     StoreMissingAttr,
 )
-from eopf.exceptions.warnings import EOPFDeprecated
+from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
@@ -202,7 +202,7 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.unit
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
-    with pytest.raises(MappingMissingError):
+    with pytest.warns(NoMappingFile):
         new_prod.set_type("not_defined")
 
 

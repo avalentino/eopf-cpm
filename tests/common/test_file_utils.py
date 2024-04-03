@@ -486,8 +486,9 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     # Zip archive a file
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
-    local_path = path_obj.get()
-    with open(local_path, "rb") as file_obj:
+    local_path_dir = path_obj.get()
+    local_path_file = osp.join(local_path_dir, "attrs.json")
+    with open(local_path_file, "rb") as file_obj:
         data = file_obj.read()
 
     ref_data = ref_data.rstrip(b"\n")
@@ -503,7 +504,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
 
     # Missing file in Zip archive
     path_obj = AnyPath(full_path) / "this_file_doesnt_exist.txt"
-    with pytest.raises(KeyError):
+    with pytest.raises(FileNotFoundError):
         local_path = path_obj.get()
 
 

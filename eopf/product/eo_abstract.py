@@ -1,15 +1,15 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Iterable, Optional
+from typing import TYPE_CHECKING, Any, Iterable, TypeVar
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
-    from eopf.store import EOProductStore
+
+T = TypeVar("T", bound="EOAbstract")
 
 
 class EOAbstract(ABC):  # pragma: no cover
     """Interface implemented by all EO class (EOProduct, EOGroup, EOVariable) and
     their parents (EOGroup, EOObject).
-    Declare product affiliation and path access.
 
     Notes
     -----
@@ -20,6 +20,11 @@ class EOAbstract(ABC):  # pragma: no cover
     @abstractmethod
     def attrs(self) -> dict[str, Any]:
         """dict[str, Any]: Dictionary of this EOObject attributes."""
+
+    @property
+    @abstractmethod
+    def dims(self) -> tuple[str, ...]:
+        """tuple[str, ...]: dimensions"""
 
     @property
     @abstractmethod
@@ -45,46 +50,17 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
+    def is_root(self) -> "bool":
+        """
+        Define if the element is a root of the data tree
+        """
+
+    @property
+    @abstractmethod
     def relative_path(self) -> Iterable[str]:
         """Iterable[str]: Relative path of this object.
         It's the register_requested_parameter of the names of this object parents (Product name as '/')."""
 
-    @property
-    @abstractmethod
-    def store(self) -> Optional["EOProductStore"]:
-        """EOProductStore or None: The store associated to its product
-        or None if there is no store
-
-        Raises
-        ------
-        InvalidProductError
-            If this object doesn't have a (valid) product.
-        """
-
     @abstractmethod
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         """Update self.attrs"""
-
-    @abstractmethod
-    def write(self) -> None:
-        """Write non synchronized subgroups, variables to the store
-
-        the store must be opened to work
-
-        Parameters
-        ----------
-        erase: bool, optional
-            if the data already exist, there should be erase or not
-
-        Raises
-        ------
-        StoreNotDefinedError
-            Trying to write without a store
-        StoreNotOpenError
-            Trying to write in a closed store
-
-        See Also
-        --------
-        EOProduct.open
-        EOProduct.load_file
-        """

@@ -108,7 +108,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       from eopf.logging import EOLogging
 
       from eopf.computing.abstract import EOProcessingStep
-      from eopf.product.utils.utils import copy_variable
+      from eopf.product.utils.eoobj_utils import copy_variable
 
 - Now, create a new :py:class:`~eopf.product.eo_product.EOProduct`:
 
@@ -148,15 +148,13 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       # Write an EOProduct in zarr format
       # Edit url with an existing path
       # Edit the opening mode
-      with new_eoproduct.open(
-          storage_driver=EOZarrStore,
-          url= osp.join(PATH_TO_WRITE_PRODUCT, "new_zarr_product.zarr"),
+      with EOZarrStore(url= PATH_TO_WRITE_PRODUCT).open(
           mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
-      ):
+      ) as st:
           # Actually write the product to the store
-          new_eoproduct.write()
-          # The product is automatically closed as it is a context manager
-          # but one can manually use new_eoproduct.close()
+          st["new_zarr_product"] = new_eoproduct
+          # The store is automatically closed as it is a context manager
+          # but one can manually use st.close()
 
 
 Create the structure of the processor

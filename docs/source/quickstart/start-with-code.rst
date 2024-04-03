@@ -131,15 +131,13 @@ Write your new product on disk (zarr format)
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
-    with new_eoproduct.open(
-        storage_driver=EOZarrStore,
-        url= osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr"),
+    with EOZarrStore(url=osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr")).open(
         mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
-    ):
+    ) as st:
         # Actually write the product to the store
-        new_eoproduct.write()
-        # the product will be automatically closed as it is a context manager
-        # but you can manually use new_eoproduct.close()
+        st["default"] = new_eoproduct
+        # the store will be automatically closed as it is a context manager
+        # but you can manually use st.close()
 
 
 Open an existing product
@@ -158,12 +156,10 @@ Open an existing product
      input_product_id = "new_product" # select a name for your product
      input_dir = osp.join(PATH_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
 
-     with EOProduct(name=input_product_id).open(
-         storage_driver=EOZarrStore,
-         url=input_dir,
+     with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
-     ) as new_eoproduct:
-
+     ) as st:
+         new_eoproduct = st.load(input_product_id)
          # You can now read and use you product
          new_eoproduct.tree()
 

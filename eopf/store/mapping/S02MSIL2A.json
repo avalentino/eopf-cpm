@@ -14,177 +14,173 @@
     },
     "data_mapping": [
         {
-            "short_name": "y_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/y",
-            "target_path": "/coordinates/image_grid_10m/y_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
+            "target_path": "coords:y_10m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_10m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 10m in meters from up-left pixel",
-                    "short_name": "y_10m",
                     "dimensions": "y_10m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/y"
         },
         {
-            "short_name": "x_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:coordinates/x",
-            "target_path": "/coordinates/image_grid_10m/x_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
+            "target_path": "coords:x_10m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_10m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 10m in meters from up-left pixel",
-                    "short_name": "x_10m",
                     "dimensions": "x_10m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/x"
         },
         {
-            "short_name": "y_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:coordinates/y",
-            "target_path": "/coordinates/image_grid_20m/y_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
+            "target_path": "coords:y_20m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_20m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 20m in meters from up-left pixel",
-                    "short_name": "y_20m",
                     "dimensions": "y_20m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/y"
         },
         {
-            "short_name": "x_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:coordinates/x",
-            "target_path": "/coordinates/image_grid_20m/x_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
+            "target_path": "coords:x_20m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_20m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 20m in meters from up-left pixel",
-                    "short_name": "x_20m",
                     "dimensions": "x_20m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/x"
         },
         {
-            "short_name": "y_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:coordinates/y",
-            "target_path": "/coordinates/image_grid_60m/y_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
+            "target_path": "coords:y_60m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "y_60m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of the image at 60m in meters from up-left pixel",
-                    "short_name": "y_60m",
                     "dimensions": "y_60m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/y"
         },
         {
-            "short_name": "x_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:coordinates/x",
-            "target_path": "/coordinates/image_grid_60m/x_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
+            "target_path": "coords:x_60m",
+            "accessor_id": "jp2",
+            "transform": {
                 "dimensions": [
                     "x_60m"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of the image at 60m in meters from up-left pixel",
-                    "short_name": "x_60m",
                     "dimensions": "x_60m",
                     "dtype": "<f4"
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/x"
         },
         {
-            "short_name": "y_a",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/angles_grid/y_a",
-            "item_format": "xmltp",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:y_a",
+            "accessor_id": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp_angles/step_y_angle",
-                "values_path": "xml_mapping/xmltp_angles/angle_values"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_y_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "y_a"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "short_name": "y_a",
                     "dimensions": "y_a",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "x_a",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/angles_grid/x_a",
-            "item_format": "xmltp",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:x_a",
+            "accessor_id": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace",
-                "step_path": "xml_mapping/xmltp_angles/step_x_angle",
-                "values_path": "xml_mapping/xmltp_angles/angle_values"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_x_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "x_a"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "short_name": "x_a",
                     "dimensions": "x_a",
                     "dtype": "<f4"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "band",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/band",
-            "item_format": "xmlangles",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:band",
+            "accessor_id": "xmlangles",
             "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
                 "attributes": {
                     "long_name": "spectral band number",
-                    "short_name": "band",
                     "dimensions": "band",
                     "dtype": "<u1",
                     "flag_values": [
@@ -203,77 +199,77 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "detector",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "/coordinates/detector",
-            "item_format": "xmlangles",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:detector",
+            "accessor_id": "xmlangles",
             "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "detector"
                 ],
                 "attributes": {
                     "long_name": "detector module number",
-                    "short_name": "detector",
                     "dimensions": "detector",
                     "dtype": "<u1",
                     "valid_min": 1,
                     "valid_max": 12,
                     "fill_value": 0
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "latitude_meteo",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/latitude",
-            "target_path": "/coordinates/meteo_grid/latitude_meteo",
-            "item_format": "grib",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
+            "target_path": "coords:latitude_meteo",
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitudes of ECMWF grid",
-                    "short_name": "latitude_meteo",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo",
                     "units": "degrees_north"
                 },
                 "dimensions": [
                     "latitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/latitude"
         },
         {
-            "short_name": "longitude_meteo",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:coordinates/longitude",
-            "target_path": "/coordinates/meteo_grid/longitude_meteo",
-            "item_format": "grib",
-            "parameters": {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
+            "target_path": "coords:longitude_meteo",
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitudes of ECMWF grid",
-                    "short_name": "longitude_meteo",
                     "dtype": "<f4",
                     "dimensions": "longitude_meteo",
                     "units": "degrees_east"
                 },
                 "dimensions": [
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "coordinates/longitude"
         },
         {
             "short_name": "b01_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B01_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B01_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b01_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -283,7 +279,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
-                    "short_name": "b01_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -293,15 +288,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b02_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B02_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B02_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b02_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -311,7 +308,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "short_name": "b02_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -321,15 +317,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b03_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B03_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B03_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b03_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -339,7 +337,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "short_name": "b03_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -349,15 +346,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b04_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B04_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B04_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b04_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -367,7 +366,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "short_name": "b04_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -377,15 +375,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b05_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B05_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B05_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b05_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -395,7 +395,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
-                    "short_name": "b05_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -405,15 +404,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b06_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B06_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B06_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b06_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -423,7 +424,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
-                    "short_name": "b06_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -433,15 +433,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b07_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B07_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B07_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b07_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -451,7 +453,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
-                    "short_name": "b07_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -461,15 +462,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b8a_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B8A_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B8A_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b8a_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -479,7 +482,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 842 nm",
-                    "short_name": "b8a_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -489,15 +491,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b09_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B09_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b09_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -507,7 +511,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 09 940 nm",
-                    "short_name": "b09_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -517,15 +520,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b11_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B11_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B11_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b11_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -535,7 +540,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
-                    "short_name": "b11_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -545,15 +549,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b12_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*B12_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B12_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/b12_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -563,7 +569,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
-                    "short_name": "b12_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -573,15 +578,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "aot_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*AOT_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*AOT_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/aot_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -591,7 +598,6 @@
                 ],
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map (at 550nm)",
-                    "short_name": "aot_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -600,15 +606,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "wvc_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*WVP_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*WVP_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/wvc_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -618,7 +626,6 @@
                 ],
                 "attributes": {
                     "long_name": "Water Vapour Content map at 60m",
-                    "short_name": "wvc_60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -628,15 +635,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "scl_60m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R60m/.*SCL_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*SCL_60m.jp2'}#@",
             "target_path": "/measurements/rasters_60m/scl_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -646,7 +655,6 @@
                 ],
                 "attributes": {
                     "long_name": "scene classification map",
-                    "short_name": "scl_60m",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -655,15 +663,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b01_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B01_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B01_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b01_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -673,7 +683,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
-                    "short_name": "b01_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -683,15 +692,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b02_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B02_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B02_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b02_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -701,7 +712,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "short_name": "b02_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -711,15 +721,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b03_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B03_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B03_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b03_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -729,7 +741,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "short_name": "b03_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -739,15 +750,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b04_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B04_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B04_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b04_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -757,7 +770,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "short_name": "b04_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -767,15 +779,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b05_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B05_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b05_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -785,7 +799,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
-                    "short_name": "b05_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -795,15 +808,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b06_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B06_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B06_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b06_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -813,7 +828,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
-                    "short_name": "b06_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -823,15 +837,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b07_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B07_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B07_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b07_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -841,7 +857,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
-                    "short_name": "b07_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -851,15 +866,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b8a_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B8A_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B8A_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b8a_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -869,7 +886,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 865 nm",
-                    "short_name": "b8a_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -879,15 +895,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b11_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B11_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B11_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b11_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -897,7 +915,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
-                    "short_name": "b11_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -907,15 +924,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b12_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*B12_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B12_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/b12_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -925,7 +944,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
-                    "short_name": "b12_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -935,15 +953,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "aot_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*AOT_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*AOT_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/aot_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -953,7 +973,6 @@
                 ],
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map at 20m (for 550nm)",
-                    "short_name": "aot_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -962,15 +981,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "wvc_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*WVP_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*WVP_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/wvc_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -980,7 +1001,6 @@
                 ],
                 "attributes": {
                     "long_name": "Water Vapour Content map at 20m",
-                    "short_name": "wvc_20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -990,15 +1010,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "scl_20m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R20m/.*SCL_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*SCL_20m.jp2'}#@",
             "target_path": "/measurements/rasters_20m/scl_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1008,7 +1030,6 @@
                 ],
                 "attributes": {
                     "long_name": "scene classification map at 20m",
-                    "short_name": "scl_20m",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -1017,15 +1038,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "aot_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*AOT_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*AOT_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/aot_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1035,7 +1058,6 @@
                 ],
                 "attributes": {
                     "long_name": "Aerosol Optical Thickness map at 10m (for 550nm) resampled from 20m AOT map",
-                    "short_name": "aot_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1044,15 +1066,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "wvc_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*WVP_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*WVP_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/wvc_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1062,7 +1086,6 @@
                 ],
                 "attributes": {
                     "long_name": "Water Vapour Content map at 10m",
-                    "short_name": "wvc_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1072,15 +1095,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b08_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B08_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B08_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/b08_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1090,7 +1115,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 08 842 nm",
-                    "short_name": "b08_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1100,15 +1124,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b04_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B04_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B04_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/b04_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1118,7 +1144,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
-                    "short_name": "b04_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1128,15 +1153,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b03_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B03_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B03_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/b03_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1146,7 +1173,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "short_name": "b03_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1156,15 +1182,17 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "b02_10m",
-            "source_path": "GRANULE/[^/]*/IMG_DATA/R10m/.*B02_10m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
             "target_path": "/measurements/rasters_10m/b02_10m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
@@ -1174,7 +1202,6 @@
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
-                    "short_name": "b02_10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m",
@@ -1184,21 +1211,22 @@
                     "add_offset": 0,
                     "valid_min": 1,
                     "valid_max": 65535
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_snow_20m",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_SNWPRB_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_SNWPRB_20m.jp2'}#@",
             "target_path": "/conditions/msk_snow_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
                 "attributes": {
                     "long_name": "snow probability mask at 20m",
-                    "short_name": "msk_snow_20m",
                     "dtype": "<f4",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -1210,21 +1238,22 @@
                 "dimensions": [
                     "y_20m",
                     "x_20m"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_snow_60m",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_SNWPRB_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_SNWPRB_60m.jp2'}#@",
             "target_path": "/conditions/msk_snow_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
                 "attributes": {
                     "long_name": "snow probability mask at 60m",
-                    "short_name": "msk_snow_60m",
                     "dtype": "<f4",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -1236,21 +1265,22 @@
                 "dimensions": [
                     "y_60m",
                     "x_60m"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_cloud_20m",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLDPRB_20m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_20m.jp2'}#@",
             "target_path": "/conditions/msk_cloud_20m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
                 "attributes": {
                     "long_name": "cloud probability mask at 20m",
-                    "short_name": "msk_cloud_20m",
                     "dtype": "<f4",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m",
@@ -1262,21 +1292,22 @@
                 "dimensions": [
                     "y_20m",
                     "x_20m"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_cloud_60m",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLDPRB_60m.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_60m.jp2'}#@",
             "target_path": "/conditions/msk_cloud_60m",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
                 "attributes": {
                     "long_name": "cloud probability mask at 60m",
-                    "short_name": "msk_cloud_60m",
                     "dtype": "<f4",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m",
@@ -1288,15 +1319,17 @@
                 "dimensions": [
                     "y_60m",
                     "x_60m"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_classif",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_CLASSI_B00.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLASSI_B00.jp2'}#@",
             "target_path": "/conditions/msk_classif",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1305,7 +1338,6 @@
                     ],
                     "flag_meanings": "opaque cirrus snow_ice",
                     "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_classif",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -1314,15 +1346,17 @@
                     "y_60m",
                     "x_60m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b01",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B01.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B01.jp2'}#@",
             "target_path": "/quality/msk_quality_b01",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1338,7 +1372,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b01",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -1347,15 +1380,17 @@
                     "y_60m",
                     "x_60m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b02",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B02.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B02.jp2'}#@",
             "target_path": "/quality/msk_quality_b02",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1371,7 +1406,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b02",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1380,15 +1414,17 @@
                     "y_10m",
                     "x_10m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b03",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B03.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B03.jp2'}#@",
             "target_path": "/quality/msk_quality_b03",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1404,7 +1440,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b03",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1413,15 +1448,17 @@
                     "y_10m",
                     "x_10m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b04",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B04.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B04.jp2'}#@",
             "target_path": "/quality/msk_quality_b04",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1437,7 +1474,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b04",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1446,15 +1482,17 @@
                     "y_10m",
                     "x_10m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b05",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B05.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B05.jp2'}#@",
             "target_path": "/quality/msk_quality_b05",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1470,7 +1508,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b05",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1479,15 +1516,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b06",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B06.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B06.jp2'}#@",
             "target_path": "/quality/msk_quality_b06",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1503,7 +1542,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b06",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1512,15 +1550,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b07",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B07.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B07.jp2'}#@",
             "target_path": "/quality/msk_quality_b07",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1536,7 +1576,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b07",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1545,15 +1584,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b08",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B08.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B08.jp2'}#@",
             "target_path": "/quality/msk_quality_b08",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1569,7 +1610,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b08",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1578,15 +1618,17 @@
                     "y_10m",
                     "x_10m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b8a",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B8A.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B8A.jp2'}#@",
             "target_path": "/quality/msk_quality_b8a",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1602,7 +1644,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b8a",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1611,15 +1652,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b09",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B09.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B09.jp2'}#@",
             "target_path": "/quality/msk_quality_b09",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1635,7 +1678,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b09",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -1644,15 +1686,17 @@
                     "y_60m",
                     "x_60m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b10",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B10.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B10.jp2'}#@",
             "target_path": "/quality/msk_quality_b10",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1668,7 +1712,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b10",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -1677,15 +1720,17 @@
                     "y_60m",
                     "x_60m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b11",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B11.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B11.jp2'}#@",
             "target_path": "/quality/msk_quality_b11",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1701,7 +1746,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b11",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1710,15 +1754,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_quality_b12",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_QUALIT_B12.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B12.jp2'}#@",
             "target_path": "/quality/msk_quality_b12",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_masks": [
                         1,
@@ -1734,7 +1780,6 @@
                     ],
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_quality_b12",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1743,15 +1788,17 @@
                     "y_20m",
                     "x_20m"
                 ],
-                "pack_bits": 0
-            }
+                "pack_bits": 0,
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b01",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B01.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B01.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b01",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1769,7 +1816,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b01",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -1780,15 +1826,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b02",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B02.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B02.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b02",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1806,7 +1854,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b02",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1817,15 +1864,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b03",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B03.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B03.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b03",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1843,7 +1892,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b03",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1854,15 +1902,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b04",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B04.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B04.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b04",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1880,7 +1930,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b04",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -1891,15 +1940,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b05",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B05.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B05.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b05",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1917,7 +1968,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b05",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1928,15 +1978,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b06",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B06.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B06.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b06",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1954,7 +2006,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b06",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -1965,15 +2016,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b07",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B07.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B07.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b07",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -1991,7 +2044,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b07",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -2002,15 +2054,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b08",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B08.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B08.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b08",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2028,7 +2082,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b08",
                     "dtype": "<u1",
                     "dimensions": "y_10m x_10m",
                     "coordinates": "y_10m x_10m"
@@ -2039,15 +2092,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b8a",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B8A.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B8A.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b8a",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2065,7 +2120,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b8a",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -2076,15 +2130,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b09",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B09.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B09.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b09",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2102,7 +2158,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b09",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -2113,15 +2168,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b10",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B10.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B10.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b10",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2139,7 +2196,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b10",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
                     "coordinates": "y_60m x_60m"
@@ -2150,15 +2206,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b11",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B11.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B11.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b11",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2176,7 +2234,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b01",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -2187,15 +2244,17 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "msk_detfoo_b12",
-            "source_path": "GRANULE/[^/]*/QI_DATA/MSK_DETFOO_B12.jp2:value",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B12.jp2'}#@",
             "target_path": "/conditions/msk_detfoo_b12",
-            "item_format": "jp2",
-            "parameters": {
+            "accessor_id": "jp2",
+            "transform": {
                 "attributes": {
                     "flag_values": [
                         1,
@@ -2213,7 +2272,6 @@
                     ],
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
-                    "short_name": "msk_detfoo_b12",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
                     "coordinates": "y_20m x_20m"
@@ -2224,22 +2282,23 @@
                 ],
                 "sub_array": {
                     "dim_0": 0
-                }
-            }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
         },
         {
             "short_name": "saa",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/saa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "long_name": "sun azimuth angle",
-                    "short_name": "saa",
                     "dtype": "<f4",
                     "dimensions": "y_a x_a",
                     "coordinates": "y_a x_a",
@@ -2248,22 +2307,22 @@
                 "dimensions": [
                     "y_a",
                     "x_a"
-                ]
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "sza",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/sza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "attributes": {
                     "long_name": "sun zenith angle",
-                    "short_name": "sza",
                     "dtype": "<f4",
                     "dimensions": "y_a x_a",
                     "coordinates": "y_a x_a",
@@ -2272,19 +2331,20 @@
                 "dimensions": [
                     "y_a",
                     "x_a"
-                ]
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "vaa",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/vaa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band",
                     "detector",
@@ -2293,23 +2353,23 @@
                 ],
                 "attributes": {
                     "long_name": "incidence azimuth angle",
-                    "short_name": "vaa",
                     "dtype": "<f4",
                     "dimensions": "band detector y_a x_a",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "vza",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/vza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band",
                     "detector",
@@ -2318,66 +2378,65 @@
                 ],
                 "attributes": {
                     "long_name": "incidence zenith angle",
-                    "short_name": "vza",
                     "dtype": "<f4",
                     "dimensions": "band detector y_a x_a",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "mean_vaa",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_vaa",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence azimuth angle",
-                    "short_name": "mean_vaa",
                     "dtype": "<f4",
                     "dimensions": "band",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "mean_vza",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_vza",
-            "item_format": "xmlangles",
+            "accessor_id": "xmlangles",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
-                "namespace": "xml_mapping/namespace"
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "parameters": {
+            "transform": {
                 "dimensions": [
                     "band"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence zenith angle",
-                    "short_name": "mean_vza",
                     "dtype": "<f4",
                     "dimensions": "band",
                     "units": "degrees"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
             "short_name": "tcwv",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/tcwv",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total column water vapour TCWV",
-                    "short_name": "tcwv",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2386,18 +2445,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "tcwv"
         },
         {
             "short_name": "mslp",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:msl",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/mslp",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "mean sea level pressure MSLP",
-                    "short_name": "mslp",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2406,18 +2466,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "msl"
         },
         {
             "short_name": "tco3",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tco3",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/tco3",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total column ozone TCO3",
-                    "short_name": "tco3",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2426,18 +2487,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "tco3"
         },
         {
             "short_name": "u10",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:u10",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/u10",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "units": "m/s",
-                    "short_name": "u10",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2446,18 +2508,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "u10"
         },
         {
             "short_name": "v10",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:v10",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/v10",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "10m northward wind component",
-                    "short_name": "v10",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2466,18 +2529,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "v10"
         },
         {
             "short_name": "rh",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:r",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
             "target_path": "/conditions/meteo/rh",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "relative humidity at surface pressure",
-                    "short_name": "rh",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2486,18 +2550,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "r"
         },
         {
             "short_name": "geopotential",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:z",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/geopotential",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "geopotential surface z",
-                    "short_name": "geopotential",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo",
@@ -2506,18 +2571,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "z"
         },
         {
             "short_name": "aod469",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod469",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod469",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 469nm",
-                    "short_name": "aod469",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2525,18 +2591,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "aod469"
         },
         {
             "short_name": "aod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 550nm",
-                    "short_name": "aod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2544,18 +2611,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "aod550"
         },
         {
             "short_name": "aod670",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod670",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod670",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 670nm",
-                    "short_name": "aod670",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2563,18 +2631,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "aod670"
         },
         {
             "short_name": "aod865",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod865",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod865",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 865nm",
-                    "short_name": "aod865",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2582,18 +2651,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "aod865"
         },
         {
             "short_name": "aod1240",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:aod1240",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/aod1240",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 1240nm",
-                    "short_name": "aod1240",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2601,18 +2671,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "aod1240"
         },
         {
             "short_name": "bcaod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:bcaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/bcaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "black carbon aerosol optical thickness at 550nm",
-                    "short_name": "bcaod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2620,18 +2691,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "bcaod550"
         },
         {
             "short_name": "duaod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:duaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/duaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "dust aerosol optical thickness at 550nm",
-                    "short_name": "duaod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2639,18 +2711,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "duaod550"
         },
         {
             "short_name": "omaod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:omaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/omaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "organic matter aerosol optical thickness at 550nm",
-                    "short_name": "omaod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2658,18 +2731,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "omaod550"
         },
         {
             "short_name": "ssaod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:ssaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/ssaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "sea salt aerosol optical thickness at 550nm",
-                    "short_name": "ssaod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2677,18 +2751,19 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "ssaod550"
         },
         {
             "short_name": "suaod550",
-            "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_CAMSFO:suaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
             "target_path": "/conditions/meteo/suaod550",
-            "item_format": "grib",
-            "parameters": {
+            "accessor_id": "grib",
+            "transform": {
                 "attributes": {
                     "long_name": "sulphate aerosol optical thickness at 550nm",
-                    "short_name": "suaod550",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
                     "coordinates": "latitude_meteo longitude_meteo"
@@ -2696,106 +2771,99 @@
                 "dimensions": [
                     "latitude_meteo",
                     "longitude_meteo"
-                ]
-            }
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "suaod550"
         },
         {
-            "short_name": "metadata",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "attrs:/:other_metadata1",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "tile_namespaces",
-                "path_template": "MTD_TL_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_TL_template_path]>'}#@"
             }
         },
         {
-            "short_name": "stac_discovery",
-            "source_path": "GRANULE/[^/]*/MTD_TL.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "attrs:/:stac_discovery1",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "tile_namespaces",
-                "path_template": "MTD_TL_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[tile_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_TL_template_path]>'}#@"
             }
         },
         {
-            "short_name": "other_metadata",
             "source_path": "MTD_MSIL2A.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
+            "target_path": "attrs:/:other_metadata2",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         },
         {
-            "short_name": "stac_discovery",
-            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
+            "target_path": "attrs:/:stac_discovery2",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_DS_template_path]>'}#@"
             }
         },
         {
-            "short_name": "other_metadata",
-            "source_path": "/DATASTRIP/[^/]*/MTD_DS.xml",
-            "target_path": "",
-            "item_format": "xmlmetadata",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/MTD_DS.xml'}#@",
+            "target_path": "attrs:/:other_metadata3",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "datastrip_namespaces",
-                "path_template": "MTD_DS_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[datastrip_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_DS_template_path]>'}#@"
             }
         },
         {
-            "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery2",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "product_namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
-            "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata4",
             "source_path": "manifest.safe",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "manifest_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
-            "short_name": "stac_discovery",
-            "target_path": "",
+            "target_path": "attrs:/:stac_discovery3",
             "source_path": "MTD_MSIL2A.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "stac_discovery",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         },
         {
-            "short_name": "other_metadata",
-            "target_path": "",
+            "target_path": "attrs:/:other_metadata5",
             "source_path": "MTD_MSIL2A.xml",
-            "item_format": "xmlmetadata",
+            "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "other_metadata",
-                "namespaces": "product_namespaces",
-                "path_template": "MTD_MSIL2A_template_path"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
         }
     ],

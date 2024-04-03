@@ -12,9 +12,9 @@ import xarray
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
 from eopf.product.eo_object import DIMENSIONS_NAME
-from eopf.product.utils import decode_all_attrs, encode_all_attrs
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
@@ -22,6 +22,7 @@ from eopf.store.store_factory import EOStoreFactory
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product import EOVariable
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
@@ -30,6 +31,12 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        """ "
+        Todo
+        """
+        return EOProduct("")
+
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
     EXTENSION = ".cog"
@@ -197,8 +204,8 @@ class EOCogStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        path_obj = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         if EOCogStore.is_valid_url(path_obj):
             if not path_obj.exists():
                 return False
@@ -214,8 +221,8 @@ class EOCogStore(EOProductStore):
         return True
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        path_obj = AnyPath.cast(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        path_obj = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return ".cog" in path_obj.suffixes and path_obj.suffix in [".cog", ".zip"]
 
     @staticmethod
@@ -512,7 +519,7 @@ class EOCogStore(EOProductStore):
         raster.rio.set_spatial_dims(x_dim=x_dim, y_dim=y_dim, inplace=True)
 
         # break eovariable internals like dims.
-        raster.attrs.update(encode_all_attrs(raster.attrs, raster.dtype))
+        raster.attrs.update(encode_all_attrs(raster.attrs))
 
         # write the COG file
         if tif_path.islocal():

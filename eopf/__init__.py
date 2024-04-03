@@ -5,7 +5,7 @@ from .config import EOConfiguration
 from .logging import EOLogging
 from .product import EOGroup, EOProduct, EOVariable
 from .store.cog import EOCogStore
-from .store.conveniences import convert, convert_file, create_product
+from .store.convert import convert
 from .store.netcdf import EONetCDFStore
 from .store.safe import EOSafeStore
 from .store.zarr import EOZarrStore
@@ -26,4 +26,4 @@ __all__ = [
     "EOLogging",
     "OpeningMode",
 ]
-__version__ = "1.5.2"
+__version__ = "2.0.0"

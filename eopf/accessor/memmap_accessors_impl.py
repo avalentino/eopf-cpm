@@ -142,6 +142,7 @@ class MultipleFileMemMap:
             # FIXME : how to handle back conversion with multiple files
             self._packet_offset_bytes = np.insert(np.cumsum(self._packet_length_bytes[0:-1]), 0, 0, axis=0)
             self._buffer = np.zeros(self._size, dtype="uint8")
+            self._to_be_saved = True
 
     def load_buffer_infos(self) -> None:
         if self._loaded:
@@ -193,12 +194,13 @@ class MultipleFileMemMap:
         self._loaded = True
 
     def save_buffer(self) -> None:
-        try:
-            # FIXME : how to handle back conversion with multiple files
-            with self.urls[0].open("wb") as f:
-                self._buffer.tofile(f)
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
+        if self.need_save:
+            try:
+                # FIXME : how to handle back conversion with multiple files
+                with self.urls[0].open("wb") as f:
+                    self._buffer.tofile(f)
+            except IOError as e:
+                raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
 
     def _parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         if not self._loaded:
@@ -523,6 +525,7 @@ class FixedMemMap(MultipleFileMemMap):
             for i in range(self._n_packets):
                 self._packet_offset_bytes[i] = i * self.fixed_packet_length_bytes
             self._buffer = np.zeros(self._size, dtype="uint8")
+            self._to_be_saved = True
 
     def load_buffer_infos(self) -> None:
         if self._loaded:

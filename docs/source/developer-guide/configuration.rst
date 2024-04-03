@@ -92,7 +92,7 @@ chosen configuration parameters. There are several ways to do it:
    One can create one or several new configuration file(s) and register it/them into the configuration module with the
    :py:meth:`~eopf.config.config.EOConfiguration.load_file` method.
 
-   For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, is provided a 
+   For example in the  `S2-MSI-L1 prototype  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_, is provided a
    basic configuration file (``eopf_conf/conf_s2_msi_basic.toml``, which is equivalent to the default configuration file) to define all common
    parameters for an eopf-cpm application (e.g. general parameters on the application, logging, scaling and masking,...) and an expert/technical configuration file
    (``eopf_conf/conf_s2_msi_expert.toml``) to define all technical parameters which are specific to the implemented processors or products (for example in the Sentinel-2 prototype, are defined technical spectral band parameters ``band_name``,

@@ -39,14 +39,14 @@ the product and create an EOProduct with these data. For now, the store has to b
 
 | **External product opening**
 
-.. jupyter-execute::
+.. code-block:: python:
 
     # The first thing to do is importing the Store
     from eopf.store.safe import EOSafeStore
     from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
-    eoproduct_l1c = EOProduct("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837", storage_driver=EOSafeStore, url=input_product)
+    eoproduct_l1c = EOSafeStore( url=input_product).open().load("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837")
     eoproduct_l1c
 
 
@@ -63,7 +63,7 @@ The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from 
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
    # Open the Safe product
-   with EOProduct(input_product_id).open(storage_driver=EOSafeStore, url=path_to_product, mode=OpeningMode.OPEN) as input_product:
+   with EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id) as input_product:
     # Use your product inside the "with" statement
     input_product
 
@@ -145,9 +145,7 @@ Dask uses chunks of data to split the workload among workers. The chunksize is t
 
 | **EOVariable coordinates**
 
-The group coordinates has a specificity:  all of its variables can be associated to the other EOProduct variables as coordinates,
-which allows a fast indexing and alignment based on the labels. This link is done automatically by checking the names of the dimension
-(dims) argument.
+EOVariable coordinates are directly tied to the underlying xarray dataset. You can manually assign the coords using assign_coords
 
 .. jupyter-execute::
 
@@ -158,14 +156,9 @@ which allows a fast indexing and alignment based on the labels. This link is don
     lat = np.linspace(0, 70, ny)
     lon, lat = np.meshgrid(lon, lat)
 
-    olci_l1['coordinates/image_grid/latitude'] = EOVariable('latitude',data=lat,dims=('rows','columns')) # dimensions names are the same as for oa01_radiance
-    olci_l1['coordinates/image_grid/longitude'] = EOVariable('longitude',data=lon,dims=('rows','columns'))
-    # check if lat/lon coordinates are now linked to the oa01_radiance variable
-    print(f"oa01_radiance.coordinates_dict :\n\t {oa01_radiance.coordinates_dict}" )
     # create a new variable with the same shape as oa01_radiance but with different dimensions names
     olci_l1["measurements/image/oa02_radiance"] = EOVariable("oa02_radiance", data = data, attrs = attrs)
     oa02_radiance = olci_l1["measurements/image/oa02_radiance"]
-    print(f"\noa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
     # check it by exploring the olci_l1 product tree
     olci_l1
 
@@ -175,8 +168,6 @@ which allows a fast indexing and alignment based on the labels. This link is don
 
     #let's assign the right dimensions names to the oa02_radiance variable
     oa02_radiance.assign_dims(('rows','columns'))
-    #check if lat/lon are now becoming coordinates of oa02_radiance
-    print(f"oa02_radiance.coordinates_dict :\n\t {oa02_radiance.coordinates_dict}" )
 
 
 

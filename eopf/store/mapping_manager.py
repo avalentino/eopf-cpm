@@ -4,6 +4,7 @@ from ast import literal_eval
 from typing import Any, Callable, Optional, Type, Union
 
 from eopf.common.file_utils import AnyPath
+from eopf.exceptions.errors import MappingMissingError
 from eopf.store.mapping_factory import EOMappingFactory, EOPFMappingFactory
 
 
@@ -357,10 +358,14 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             product_name = self._url.basename
 
         # get the unparsed map from the factory
-        unparsed_map: dict[str, Any] | None = mapping_factory.get_mapping(
-            file_path=product_name,
-            product_type=product_type,
-        )
+        try:
+            unparsed_map: dict[str, Any] | None = mapping_factory().get_mapping(
+                file_path=product_name,
+                product_type=product_type,
+            )
+        except MappingMissingError:
+            unparsed_map = None
+
         if unparsed_map is not None:
             self._map = unparsed_map
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map)

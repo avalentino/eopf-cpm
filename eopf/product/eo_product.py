@@ -7,6 +7,7 @@ import numpy as np
 
 from eopf.common import date_utils
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
+from eopf.exceptions.errors import MappingMissingError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -225,7 +226,7 @@ class EOProduct(EOGroup):
                     for data_mapping in mapping["data_mapping"]:
                         if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
                             short_names[data_mapping["short_name"]] = data_mapping["target_path"]
-                except KeyError:
+                except (KeyError, MappingMissingError):
                     warnings.warn(NoMappingFile(f"No mapping for {type}"))
         self.__short_names = short_names
 

@@ -357,7 +357,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             product_name = self._url.basename
 
         # get the unparsed map from the factory
-        unparsed_map: dict[str, Any] | None = mapping_factory().get_mapping(
+        unparsed_map: dict[str, Any] | None = mapping_factory.get_mapping(
             file_path=product_name,
             product_type=product_type,
         )

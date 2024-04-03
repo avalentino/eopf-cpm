@@ -11,12 +11,13 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import (
+from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
+    MappingMissingError,
     StoreMissingAttr,
 )
-from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.exceptions.warnings import EOPFDeprecated
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
@@ -201,7 +202,7 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.unit
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
-    with pytest.warns(NoMappingFile):
+    with pytest.raises(MappingMissingError):
         new_prod.set_type("not_defined")
 
 

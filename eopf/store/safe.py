@@ -28,7 +28,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
@@ -374,7 +374,7 @@ class EOSafeStore(EOProductStore):
             # in order read the product we need the mapping
             if mapping_manager is not None:
                 self._mapping_manager = mapping_manager()
-            self._mapping, self._short_names_map = self._mapping_manager.get_map(self.url)
+            self._mapping, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
 
             if self._mapping is None:
                 raise MappingMissingError(f"No mapping found for url : {self.url}")
@@ -511,7 +511,7 @@ class EOSafeStore(EOProductStore):
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_factory = eop_kwargs["mapping_factory"]
         else:
-            eop_mapping_factory = EOMappingFactory()
+            eop_mapping_factory = EOPFMappingFactory()
             eop_kwargs = dict()
 
         # compute the EOP attrs

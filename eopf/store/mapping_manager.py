@@ -4,7 +4,7 @@ from ast import literal_eval
 from typing import Any, Callable, Optional, Type, Union
 
 from eopf.common.file_utils import AnyPath
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_factory import EOMappingFactory, EOPFMappingFactory
 
 
 class AbstractMappingFormatter(ABC):
@@ -185,7 +185,7 @@ class UnrollFormmater(AbstractMappingFormatter):
 class EOMappingManager(ABC):
 
     @abstractmethod
-    def get_map(self, *args: Any, **kwargs: Any) -> Any:
+    def parse_mapping(self, *args: Any, **kwargs: Any) -> Any:
         pass
 
 
@@ -196,12 +196,7 @@ class EOPFMappingManager(EOMappingManager):
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self, mapping_factory: Optional[EOMappingFactory] = None):
-        if mapping_factory is None:
-            self._mapping_factory = EOMappingFactory(default_mappings=True)
-        else:
-            self._mapping_factory = mapping_factory
-
+    def __init__(self, mapping_factory: type[EOMappingFactory] = EOPFMappingFactory):
         self._mapping_formatter_factory = MappingFormatterFactory
 
     def _parse_formatter_parameters(
@@ -331,10 +326,11 @@ class EOPFMappingManager(EOMappingManager):
 
         return short_names
 
-    def get_map(
+    def parse_mapping(
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
+        mapping_factory: type[EOMappingFactory] = EOPFMappingFactory,
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
         """
@@ -346,15 +342,14 @@ class EOPFMappingManager(EOMappingManager):
             path to the product
         product_type: Optional[str] = None
             the type of the product
+        mapping_factory: type[EOMappingFactory]
+            factory used to retrieve the raw mapping
 
         Returns
         -------
         tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]
 
         """
-        if product_url is None and product_type is None:
-            return None, None
-
         # retrieve the product name from the path
         product_name = None
         if product_url is not None:
@@ -362,7 +357,7 @@ class EOPFMappingManager(EOMappingManager):
             product_name = self._url.basename
 
         # get the unparsed map from the factory
-        unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
+        unparsed_map: dict[str, Any] | None = mapping_factory().get_mapping(
             file_path=product_name,
             product_type=product_type,
         )

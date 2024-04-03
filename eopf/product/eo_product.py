@@ -13,7 +13,7 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_factory import EOMappingFactory, EOPFMappingFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -49,7 +49,7 @@ class EOProduct(EOGroup):
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
-        mapping_factory: Optional[EOMappingFactory] = None,
+        mapping_factory: type[EOMappingFactory] = EOPFMappingFactory,
         **kwargs: Any,
     ) -> None:
         """
@@ -66,9 +66,7 @@ class EOProduct(EOGroup):
         kwargs
         """
         self._logger = EOLogging().get_logger("eopf.product.eoproduct")
-        if mapping_factory is None:
-            mapping_factory = EOMappingFactory(default_mappings=True)
-        self._mapping_factory = mapping_factory
+        self._mapping_factory = mapping_factory()
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
         self.__type = ""

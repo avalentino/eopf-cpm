@@ -28,7 +28,7 @@ from eopf.store.mapping_manager import EOMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..product.eo_object import EOObject
-from .mapping_factory import EOMappingFactory
+from .mapping_factory import EOPFMappingFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
 
@@ -194,7 +194,7 @@ class EOZarrStore(EOProductStore):
             # in order to use the short names we have to retrieve the mapping
             if mapping_manager is not None:
                 self._mapping_manager = mapping_manager()
-            _, self._short_names_map = self._mapping_manager.get_map(self.url)
+            _, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
 
             self._chunking = chunking
 
@@ -277,7 +277,7 @@ class EOZarrStore(EOProductStore):
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_factory = eop_kwargs["mapping_factory"]
         else:
-            eop_mapping_factory = EOMappingFactory()
+            eop_mapping_factory = EOPFMappingFactory()
             eop_kwargs = dict()
 
         try:

@@ -24,7 +24,7 @@ from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..product.eo_object import EOObject
@@ -83,7 +83,7 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOAbstractMappingManager = EOPFMappingManager
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -150,7 +150,7 @@ class EOZarrStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: Optional[type[EOPFAbstractMappingManager]] = None,
+        mapping_manager: type[EOAbstractMappingManager] = EOPFMappingManager,
         delayed_writing: bool = True,
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -192,8 +192,6 @@ class EOZarrStore(EOProductStore):
                 raise StoreReadFailure(f"EOZarrStore can not read product at: {self.url}")
 
             # in order to use the short names we have to retrieve the mapping
-            if mapping_manager is not None:
-                self._mapping_manager = mapping_manager()
             _, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
 
             self._chunking = chunking

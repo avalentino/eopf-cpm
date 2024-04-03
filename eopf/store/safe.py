@@ -28,7 +28,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from .. import OpeningMode
@@ -83,7 +83,7 @@ class EOSafeStore(EOProductStore):
         """
         super().__init__(url, *args, **kwargs)
 
-        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOAbstractMappingManager = EOPFMappingManager()
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
@@ -337,7 +337,7 @@ class EOSafeStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: Optional[type[EOPFAbstractMappingManager]] = None,
+        mapping_manager: type[EOAbstractMappingManager] = EOPFMappingManager,
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -372,8 +372,6 @@ class EOSafeStore(EOProductStore):
                 raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
             # in order read the product we need the mapping
-            if mapping_manager is not None:
-                self._mapping_manager = mapping_manager()
             self._mapping, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
 
             if self._mapping is None:

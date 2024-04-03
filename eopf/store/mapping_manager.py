@@ -183,21 +183,21 @@ class UnrollFormmater(AbstractMappingFormatter):
         return list_eoobj_descriptions
 
 
-class EOPFAbstractMappingManager(ABC):
+class EOAbstractMappingManager(ABC):
 
     @abstractmethod
     def parse_mapping(self, *args: Any, **kwargs: Any) -> Any:
         pass
 
 
-class EOPFMappingManager(EOPFAbstractMappingManager):
+class EOPFMappingManager(EOAbstractMappingManager):
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
     CURRENT_MAPPING_REFERENCE = r"^<SELF\[(.*)\]>$"
     CURRENT_KEY_VALUE_REFERENCE = r"^<VALUE>$"
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self, mapping_factory: type[EOMappingFactory] = EOPFMappingFactory):
+    def __init__(self):
         self._mapping_formatter_factory = MappingFormatterFactory
 
     def _parse_formatter_parameters(

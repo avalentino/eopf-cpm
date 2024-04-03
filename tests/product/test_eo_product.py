@@ -21,6 +21,7 @@ from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
+from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.utils import assert_contain, compute_tree_structure
 
@@ -69,50 +70,53 @@ class EmptyTestStore(EOProductStore):
 
 @pytest.fixture
 def product() -> EOProduct:
-    with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
-        product: EOProduct = st.load("product_name")
-        product["measurements/group1"] = EOGroup(
-            "measurements/group1",
-            dims=("c1", "c2", "group2"),
-        )
-        product["group0"] = EOGroup("group0")
-        product.set_type("S02MSIL1C")
-        product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+    with patch.object(FindFormatter, "format", return_value="test"):
+        with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-        product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
-        product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
-            "/measurements/group1/group2/variable_c",
-            np.array([[1, 2, 3], [4, 5, 6]]),
-            dims=("c1", "c2"),
-        )
-        product.measurements.group1.group2.assign_dims(["c1"])
+            product: EOProduct = st.load("product_name")
 
-        product.measurements["group3/variable_e"] = EOVariable(
-            "group3/variable_e",
-            attrs={"long_name": "some long name"},
-        )
-        product.measurements["group3/sgroup3/variable_f"] = EOVariable("group3/sgroup3/variable_f")
+            product["measurements/group1"] = EOGroup(
+                "measurements/group1",
+                dims=("c1", "c2", "group2"),
+            )
+            product["group0"] = EOGroup("group0")
+            product.set_type("S02MSIL1C", url=AnyPath.cast("test"))
+            product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
 
-        product["measurements/group1/group2/variable_d"] = EOVariable(
-            "measurements/group1/group2/variable_d",
-            [[1, 2, 3, 4], [5, 7, 4, 8]],
-        )
+            product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+            product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+                "/measurements/group1/group2/variable_c",
+                np.array([[1, 2, 3], [4, 5, 6]]),
+                dims=("c1", "c2"),
+            )
+            product.measurements.group1.group2.assign_dims(["c1"])
 
-        product["measurements"]["group1"]["group2b"] = EOGroup()
-        product.measurements["group1"]["/measurements/group1/group2b/group3"] = EOGroup(
-            "/measurements/group1/group2b/group3",
-        )
-        product["measurements/group1/group2b/group3b"] = EOGroup()
+            product.measurements["group3/variable_e"] = EOVariable(
+                "group3/variable_e",
+                attrs={"long_name": "some long name"},
+            )
+            product.measurements["group3/sgroup3/variable_f"] = EOVariable("group3/sgroup3/variable_f")
 
-        product.attrs["stac_discovery"] = {
-            "properties": {
-                "start_datetime": "2021-01-01T01:01:01",
-                "end_datetime": "2021-01-01T01:01:01",
-                "platform": "S2B",
-                "sat:relative_orbit": 128,
-                "eopf:timeline": "NR",
-            },
-        }
+            product["measurements/group1/group2/variable_d"] = EOVariable(
+                "measurements/group1/group2/variable_d",
+                [[1, 2, 3, 4], [5, 7, 4, 8]],
+            )
+
+            product["measurements"]["group1"]["group2b"] = EOGroup()
+            product.measurements["group1"]["/measurements/group1/group2b/group3"] = EOGroup(
+                "/measurements/group1/group2b/group3",
+            )
+            product["measurements/group1/group2b/group3b"] = EOGroup()
+
+            product.attrs["stac_discovery"] = {
+                "properties": {
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            }
     return product
 
 
@@ -171,6 +175,7 @@ def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
     product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    print(product.short_names)
     assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
     with pytest.raises(AttributeError):
         product.b01_xm

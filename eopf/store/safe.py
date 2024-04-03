@@ -28,12 +28,11 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_manager import EOAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from .. import OpeningMode
 from ..product.eo_object import EOObject
-from .mapping_factory import EOPFMappingFactory
 
 
 @EOStoreFactory.register_store("safe")
@@ -83,7 +82,7 @@ class EOSafeStore(EOProductStore):
         """
         super().__init__(url, *args, **kwargs)
 
-        self._mapping_manager: EOAbstractMappingManager = EOPFMappingManager()
+        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
@@ -337,7 +336,7 @@ class EOSafeStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: type[EOAbstractMappingManager] = EOPFMappingManager,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -363,7 +362,7 @@ class EOSafeStore(EOProductStore):
         """
         super().open(mode=mode, **kwargs)
         self._accessor_factory = EOAccessorFactory()
-
+        self._mapping_manager = mapping_manager
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
@@ -372,7 +371,8 @@ class EOSafeStore(EOProductStore):
                 raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
             # in order read the product we need the mapping
-            self._mapping, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
+            self._mapping, short_names_map = self._mapping_manager.parse_mapping(self.url)
+            self._short_names_map = short_names_map if short_names_map is not None else dict()
 
             if self._mapping is None:
                 raise MappingMissingError(f"No mapping found for url : {self.url}")
@@ -503,14 +503,13 @@ class EOSafeStore(EOProductStore):
         if self._is_loaded is True and self._eop is not None:
             return self._eop
 
+        eop_mapping_manager = self._mapping_manager
+        eop_kwargs = dict()
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
-                eop_mapping_factory = eop_kwargs["mapping_factory"]
-        else:
-            eop_mapping_factory = EOPFMappingFactory
-            eop_kwargs = dict()
+                eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # compute the EOP attrs
         attrs: Dict[str, Any] = dict()
@@ -533,7 +532,7 @@ class EOSafeStore(EOProductStore):
                 name=name,
                 attrs=attrs,
                 type=product_type,
-                mapping_factory=eop_mapping_factory,
+                mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
 

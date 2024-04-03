@@ -4,8 +4,8 @@ from ast import literal_eval
 from typing import Any, Callable, Optional, Type, Union
 
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import MappingMissingError
-from eopf.store.mapping_factory import EOMappingFactory, EOPFMappingFactory
+from eopf.exceptions.errors import MappingConfigurationError, MappingMissingError
+from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
 
 
 class AbstractMappingFormatter(ABC):
@@ -41,7 +41,7 @@ class MappingFormatterFactory:
 
 
 @MappingFormatterFactory.register_formatter("find")
-class FindFormmater(AbstractMappingFormatter):
+class FindFormatter(AbstractMappingFormatter):
     def format(self, **kwargs: Any) -> str:
         from eopf.exceptions.errors import (
             MappingFormatterError,
@@ -183,21 +183,28 @@ class UnrollFormmater(AbstractMappingFormatter):
         return list_eoobj_descriptions
 
 
-class EOAbstractMappingManager(ABC):
+class EOPFAbstractMappingManager(ABC):
 
     @abstractmethod
-    def parse_mapping(self, *args: Any, **kwargs: Any) -> Any:
-        pass
+    def parse_mapping(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+        mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory(),
+        **kwargs: Any,
+    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]: ...
 
 
-class EOPFMappingManager(EOAbstractMappingManager):
+class EOPFMappingManager(EOPFAbstractMappingManager):
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
     CURRENT_MAPPING_REFERENCE = r"^<SELF\[(.*)\]>$"
     CURRENT_KEY_VALUE_REFERENCE = r"^<VALUE>$"
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self):
+    def __init__(self) -> None:
+        self._url: Optional[AnyPath] = None
+        self._type: Optional[str] = ""
         self._mapping_formatter_factory = MappingFormatterFactory
 
     def _parse_formatter_parameters(
@@ -230,6 +237,10 @@ class EOPFMappingManager(EOAbstractMappingManager):
             # get the value of the key identified as formmater
             match = re.match(self.CURRENT_PRODUCT_REFERENCE, v)
             if match:
+                if self._url is None:
+                    raise MappingConfigurationError(
+                        f"Url is requested with this mapping to apply formatters : {self._type}",
+                    )
                 formatter_parameters[k] = self._url
 
         return formatter_parameters
@@ -331,9 +342,9 @@ class EOPFMappingManager(EOAbstractMappingManager):
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
-        mapping_factory: type[EOMappingFactory] = EOPFMappingFactory,
+        mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory(),
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]:
+    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]:
         """
         Retrieve the map and parse it
 
@@ -343,7 +354,7 @@ class EOPFMappingManager(EOAbstractMappingManager):
             path to the product
         product_type: Optional[str] = None
             the type of the product
-        mapping_factory: type[EOMappingFactory]
+        mapping_factory: EOPFAbstractMappingFactory
             factory used to retrieve the raw mapping
 
         Returns
@@ -351,17 +362,18 @@ class EOPFMappingManager(EOAbstractMappingManager):
         tuple[Optional[dict[str, Any]], Optional[dict[str, Any]]]
 
         """
+        self._type = product_type
         # retrieve the product name from the path
         product_name = None
         if product_url is not None:
-            self._url: AnyPath = AnyPath.cast(product_url, kwargs=kwargs)
+            self._url = AnyPath.cast(product_url, kwargs=kwargs)
             product_name = self._url.basename
 
         # get the unparsed map from the factory
         try:
-            unparsed_map: dict[str, Any] | None = mapping_factory().get_mapping(
+            unparsed_map: dict[str, Any] | None = mapping_factory.get_mapping(
                 file_path=product_name,
-                product_type=product_type,
+                product_type=self._type,
             )
         except MappingMissingError:
             unparsed_map = None

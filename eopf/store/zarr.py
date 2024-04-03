@@ -24,11 +24,10 @@ from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
-from eopf.store.mapping_manager import EOAbstractMappingManager, EOPFMappingManager
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..product.eo_object import EOObject
-from .mapping_factory import EOPFMappingFactory
 
 ZARR_PRODUCT_FORMAT = "zarr"
 
@@ -83,7 +82,7 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOAbstractMappingManager = EOPFMappingManager
+        self._mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager()
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -150,7 +149,7 @@ class EOZarrStore(EOProductStore):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
-        mapping_manager: type[EOAbstractMappingManager] = EOPFMappingManager,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         delayed_writing: bool = True,
         chunking: Optional[dict[str, Any]] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -185,14 +184,15 @@ class EOZarrStore(EOProductStore):
         EOProductStore
         """
         super().open(mode=mode, **kwargs)
-
+        self._mapping_manager = mapping_manager
         if mode == OpeningMode.OPEN:
 
             if not self.guess_can_read(self.url):
                 raise StoreReadFailure(f"EOZarrStore can not read product at: {self.url}")
 
             # in order to use the short names we have to retrieve the mapping
-            _, self._short_names_map = self._mapping_manager.parse_mapping(self.url)
+            _, short_names_map = self._mapping_manager.parse_mapping(self.url)
+            self._short_names_map = short_names_map if short_names_map is not None else dict()
 
             self._chunking = chunking
 
@@ -269,14 +269,13 @@ class EOZarrStore(EOProductStore):
         if self._is_loaded is True and self._eop is not None:
             return self._eop
 
+        eop_mapping_manager = self._mapping_manager
+        eop_kwargs = dict()
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
-                eop_mapping_factory = eop_kwargs["mapping_factory"]
-        else:
-            eop_mapping_factory = EOPFMappingFactory
-            eop_kwargs = dict()
+                eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         try:
             # read EOProduct attrs
@@ -295,7 +294,7 @@ class EOZarrStore(EOProductStore):
                 name=name,
                 attrs=eop_attrs,
                 type=type,
-                mapping_factory=eop_mapping_factory,
+                mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
 

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type,
 import numpy as np
 
 from eopf.common import date_utils
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import MappingMissingError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
@@ -14,7 +15,7 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
-from eopf.store.mapping_factory import EOMappingFactory, EOPFMappingFactory
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -50,7 +51,7 @@ class EOProduct(EOGroup):
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
-        mapping_factory: type[EOMappingFactory] = EOPFMappingFactory,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         **kwargs: Any,
     ) -> None:
         """
@@ -66,11 +67,11 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
+        self.product_type: Optional[str] = type
         self._logger = EOLogging().get_logger("eopf.product.eoproduct")
-        self._mapping_factory = mapping_factory()
+        self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
-        self.__type = ""
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
@@ -141,6 +142,8 @@ class EOProduct(EOGroup):
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
         # get the product type
+        if self.product_type is None:
+            raise StoreMissingAttr("Missing product type")
         product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -214,21 +217,17 @@ class EOProduct(EOGroup):
     def relative_path(self) -> Iterable[str]:
         return []
 
-    def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
-        self.product_type: str = type
+    def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+        self.product_type = type
         if short_names is None:
-            short_names = dict()
             if type not in ["", " ", "\x00"]:
                 try:
-                    mapping = self._mapping_factory.get_mapping(product_type=type)
+                    mapping, short_names = self._mapping_manager.parse_mapping(product_type=type, product_url=url)
                     if mapping is None:
                         raise KeyError(f"No mapping found for type {type}")
-                    for data_mapping in mapping["data_mapping"]:
-                        if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
-                            short_names[data_mapping["short_name"]] = data_mapping["target_path"]
                 except (KeyError, MappingMissingError):
                     warnings.warn(NoMappingFile(f"No mapping for {type}"))
-        self.__short_names = short_names
+        self.__short_names = short_names if short_names is not None else dict()
 
     @property
     def short_names(self) -> dict[str, str]:

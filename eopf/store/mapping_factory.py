@@ -16,7 +16,7 @@ from eopf.logging import EOLogging
 EOConfiguration().register_requested_parameter("mapping_folder", param_is_optional=True)
 
 
-class EOMappingFactory(ABC):
+class EOPFAbstractMappingFactory(ABC):
 
     @abstractmethod
     def get_mapping(self, *args: Any, **kwargs: Any) -> Any:
@@ -27,7 +27,7 @@ class EOMappingFactory(ABC):
         pass
 
 
-class EOPFMappingFactory(EOMappingFactory):
+class EOPFMappingFactory(EOPFAbstractMappingFactory):
     FILENAME_RECO = "filename_pattern"
     TYPE_RECO = "product_type"
     RECO = "recognition"
@@ -74,12 +74,12 @@ class EOPFMappingFactory(EOMappingFactory):
         MissingArgumentError if no file_name or product type provided
         MappingMissingError if not mapping is found
         """
-        if file_path:
-            recognised = file_path
-            reco = self.FILENAME_RECO
-        elif product_type:
+        if product_type:
             recognised = product_type
             reco = self.TYPE_RECO
+        elif file_path:
+            recognised = file_path
+            reco = self.FILENAME_RECO
         else:
             raise MissingArgumentError("Must provide either file_path or product_type.")
 

@@ -14,7 +14,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
-    MappingMissingError,
     StoreMissingAttr,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile

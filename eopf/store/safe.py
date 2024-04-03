@@ -250,7 +250,6 @@ class EOSafeStore(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
 
         # determine the accessor to be used
-        print(eo_obj_description)
         accessor_class = self._accessor_factory.get_accessor_class(
             file_path=product_file_path.path,
             accessor_id=eo_obj_description["accessor_id"],

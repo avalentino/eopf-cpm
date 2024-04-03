@@ -368,7 +368,6 @@ class EOZarrStore(EOProductStore):
 
             # create writing or delayed objects
             encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
-            print(group_fspath.path)
             if self._delayed_writing:
                 delayed_zarr = delayed(
                     ds.to_zarr(

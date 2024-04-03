@@ -28,10 +28,9 @@ from eopf.product.utils.transformers_utils import (
     transformation_transpose,
 )
 from eopf.store.abstract import EOProductStore
-from eopf.store.mapping_factory import EOMappingFactory
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-
+from .mapping_factory import EOPFMappingFactory
 from .. import OpeningMode
 from ..product.eo_object import EOObject
 

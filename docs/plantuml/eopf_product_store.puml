@@ -18,8 +18,6 @@ package eopf.product.storage
         dir_path(self[, path]): return the current path
         is_group(self, path): check if the given path is a group
         is_variable(self, path): check if the given path is a variable
-        add_group(self, name[, relative_path]): add a group a the given path from the root
-        add_variables(self, name, dataset[, relative_path]): add variables at the given path from the root
         iter(self, path): iter over the given path
 
         __ Field Member __

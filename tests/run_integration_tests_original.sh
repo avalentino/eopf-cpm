@@ -9,7 +9,7 @@ function cleanup {
     #echo "Finished cleaning up";
 }
 
- Prerequisites
+# Prerequisites
 
 if [[ ! -v TEST_DATA_FOLDER ]]; then
     echo "Do setup TEST_DATA_FOLDER ENV and retry";
@@ -642,7 +642,105 @@ cleanup
 
 ## S3 L1
 
-### S3 L1 OL
+## S3 L1 OL
+
+#### ERR
+
+#### S3 L1 OL safe to zarr
+product_type=S3OLCERR
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "S3OLCERR_ZIP and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 OL safe to cog
+product_type=S3OLCERR
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "EOSafeStore and S3OLCERR_ZIP" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L0 OL safe to nc
+product_type=S3OLCERR
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "S3OLCERR_ZIP and net" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### S3 L1 OL zarr to safe
+product_type=S3OLCERR
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${target_store} to ${source_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3OLCERR_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L1 OL zarr to nc
+product_type=S3OLCERR
+source_store=zarr
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "safe" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3OLCERR_ZARR and nc" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L1 OL zarr to cog
+product_type=S3OLCERR
+source_store=zarr
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "safe" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "EOZarrStore and S3OLCERR_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+## S3 L1 OL eop to zarr
+product_type=S3OLCERR
+source_store=eop
+target_store=zarr
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "S3OLCERR_ZIP and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+## S3 L1 OL eop to nc
+product_type=S3OLCERR
+source_store=eop
+target_store=nc
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "S3OLCERR_ZIP and nc" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+#### EFR
 
 #### S3 L1 OL safe to zarr
 product_type=S3_L1_OL
@@ -1028,6 +1126,104 @@ target_store=nc
 echo "Running test for ${product_type} from ${source_store} to ${target_store}"
 verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
 python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "S3_OL_1_ZIP and nc" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+
+## S3 L2 SL
+
+### S3 L2 SL safe to zarr
+product_type=S3SLSFRP
+source_store=safe
+target_store=zarr
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "S3SLSFRP_ZIP and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL safe to cog
+product_type=S3SLSFRP
+source_store=safe
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "EOSafeStore and S3SLSFRP_ZIP" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL safe to nc
+product_type=S3SLSFRP
+source_store=safe
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "S3SLSFRP_ZIP and net" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL zarr to safe
+product_type=S3SLSFRP
+source_store=zarr
+target_store=safe
+verbose_output="${results_folder}/${product_type}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "${target_store}" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3SLSFRP_ZARR and EOSafeStore" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+
+### S3 L2 SL zarr to nc
+product_type=S3SLSFRP
+source_store=zarr
+target_store=nc
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "safe" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "S3SLSFRP_ZARR and nc" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL zarr to cog
+product_type=S3SLSFRP
+source_store=zarr
+target_store=cog
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+echo "Running prerequisites for ${product_type}"
+python convert4tests.py "${product_type}" "safe" "${source_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "EOZarrStore and S3SLSFRP_ZARR" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL eop to zarr
+product_type=S3SLSFRP
+source_store=eop
+target_store=zarr
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "S3SLSFRP_ZIP and zarr" > "${verbose_output}"
+echo "See verbose output at ${verbose_output}"
+tail -1 "${verbose_output}"
+cleanup
+
+### S3 L2 SL eop to nc
+product_type=S3SLSFRP
+source_store=eop
+target_store=nc
+echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "S3SLSFRP_ZIP and nc" > "${verbose_output}"
 echo "See verbose output at ${verbose_output}"
 tail -1 "${verbose_output}"
 cleanup

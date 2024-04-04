@@ -13,6 +13,7 @@ from eopf.accessor.netcdf_accessors import (
 from eopf.common.constants import OpeningMode
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 
 """
@@ -78,7 +79,7 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
     finally:
         netcdf_accessor.close()
 
@@ -157,7 +158,7 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
         assert not netcdf_accessor.is_group("")
         assert netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
         with pytest.raises(KeyError):
             netcdf_accessor["machin"]
     finally:
@@ -190,7 +191,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
 
 
 """
@@ -222,7 +223,7 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
 
     netcdf_accessor.open(mapping=mapping)
     val = netcdf_accessor[""]
-    print(val)
+    assert isinstance(val, EOGroup)
     try:
         for g in val.attrs.keys():
             assert values[g] == val.attrs[g]
@@ -232,7 +233,7 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
 
     finally:
         netcdf_accessor.close()
@@ -258,7 +259,7 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         netcdf_accessor.close()
     with pytest.raises(AccessorNotOpenError):
         for g in netcdf_accessor[""]:
-            print(g)
+            assert isinstance(g, str)
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):
@@ -304,9 +305,9 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
         for g in netcdf_accessor.iter(""):
-            print(g)
+            assert isinstance(g, str)
         with pytest.raises(KeyError):
             netcdf_accessor["machin"]
     finally:

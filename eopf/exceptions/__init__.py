@@ -1,4 +1,5 @@
 """Provide generic Exceptions and Warnings for eopf modules"""
+
 from .errors import (
     AccessorNotDefinedError,
     AccessorNotOpenError,

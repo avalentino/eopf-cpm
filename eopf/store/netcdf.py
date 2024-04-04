@@ -1,11 +1,11 @@
-import pathlib
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
-from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.formatting.decorators import (
@@ -13,13 +13,13 @@ from eopf.formatting.decorators import (
     reverse_formatable_method,
     unformatable_method,
 )
-from eopf.product.utils import decode_all_attrs
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 from eopf.logging import EOLogging
 
@@ -42,13 +42,21 @@ class EONetCDFStore(EOProductStore):
 
     URL_VALIDITY_DESCRIPTION = "filename with .nc or .nc.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
+    EXTENSION = ".nc"
+
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        """ "
+        Todo
+        """
+        return EOProduct("")
 
     # docstr-coverage: inherited
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url=url, *args, **kwargs)
         # Define the whole module LOGGER, sub logger of eopf.store
         self.LOGGER = EOLogging().get_logger("eopf.store.netcdf")
         self._sub_accessor: Optional[EONetCDFAccessor] = None
+        self._path_obj = None
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -118,19 +126,14 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str, storage_options: Optional[dict[str, Any]] = None) -> bool:
-        tmp_path: pathlib.Path = pathlib.Path(file_path)
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, kwargs=kwargs)
         if tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]:
-            dict_storage = dict()
-            if storage_options:
-                dict_storage = storage_options
-            if not file_utils.exists(file_path, **dict_storage):
-                return False
             if tmp_path.suffix == ".zip":
-                if not file_utils.is_file(file_path, **dict_storage):
+                if not tmp_path.isdir():
                     return False
             else:
-                if not file_utils.is_file(file_path, **dict_storage):
+                if not tmp_path.isfile():
                     return False
         else:
             return False
@@ -138,6 +141,6 @@ class EONetCDFStore(EOProductStore):
         return True
 
     @staticmethod
-    def is_valid_url(file_path: str) -> bool:
-        tmp_path: pathlib.Path = pathlib.Path(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]

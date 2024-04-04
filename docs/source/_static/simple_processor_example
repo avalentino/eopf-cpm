@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" modified="2024-02-08T17:44:05.819Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36" etag="tkZnW2YEm-bZKq1-H3Yj" version="23.1.2" type="device">
+  <diagram name="Page-1" id="OYLPX2CiiIGPrCoYtfRO">
+    <mxGraphModel dx="649" dy="350" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="158" y="250" width="272" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-2" value="Input EOProduct" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="60" y="295" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="170" y="270" width="113" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-4" value="&lt;b&gt;Processing unit 1&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="178" y="270" width="105" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-5" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="YlG-KIEKNAIZ36JT7sqt-3" target="YlG-KIEKNAIZ36JT7sqt-12" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="283" y="311" as="sourcePoint" />
+            <mxPoint x="302" y="311" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-6" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" target="YlG-KIEKNAIZ36JT7sqt-3" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="130" y="315" as="sourcePoint" />
+            <mxPoint x="170" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-7" value="Data rechunking" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="196" y="305" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-8" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="YlG-KIEKNAIZ36JT7sqt-12" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="424" y="309.79999999999995" as="sourcePoint" />
+            <mxPoint x="450" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-9" value="Output EOProduct" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="450.5" y="300" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-10" value="Processor" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="167.25" y="249.99999999999997" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-11" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="302" y="270" width="118" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-12" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="YlG-KIEKNAIZ36JT7sqt-11" vertex="1">
+          <mxGeometry width="115.79439252336448" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-13" value="&lt;b&gt;Processing unit 2&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="YlG-KIEKNAIZ36JT7sqt-11" vertex="1">
+          <mxGeometry x="2.205607476635514" width="115.79439252336448" height="33.75" as="geometry" />
+        </mxCell>
+        <mxCell id="YlG-KIEKNAIZ36JT7sqt-14" value="&lt;b&gt;Processing step&lt;br&gt;&lt;/b&gt;Sum of two EOVariables" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="YlG-KIEKNAIZ36JT7sqt-11" vertex="1">
+          <mxGeometry x="10.58" y="28.75" width="98.7" height="56.25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" modified="2024-03-22T17:55:06.726Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" etag="eKz8qzyWjdXJoKC-WS_Z" version="24.0.7" type="device">
+  <diagram name="Page-1" id="ICaw8Oo1s5gabibDMAP9">
+    <mxGraphModel dx="2234" dy="1161" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="iAAErG5fwlbVdLds4So8-1" value="" style="curved=1;endArrow=classic;html=1;rounded=0;strokeWidth=7;fillColor=#dae8fc;strokeColor=#6c8ebf;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-260" y="250" as="sourcePoint" />
+            <mxPoint x="500" y="-230" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="340" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-2" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="-248" y="243" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-3" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="-109" y="239" width="15" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-4" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="22.5" y="217" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-5" value="" style="endArrow=none;html=1;rounded=0;exitX=0.66;exitY=-0.004;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-240.79999999999995" y="301.408" as="sourcePoint" />
+            <mxPoint x="-241" y="258" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-6" value="&lt;ul style=&quot;font-size: 15px;&quot;&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial; font-family: Calibri, sans-serif;&quot;&gt;Draft definition of the S1/S2/S3 L0 and S2/S3 optical L1/L2 product structure and format&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Read S2 and S3 SAFE products&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Convert the S2 and S3 products from SAFE to Zarr&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Create a new product, group or variable that corresponds to a subset of the original product&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Definition of EOPF STAC extension&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Remove Coordinates group&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="-500" y="301" width="652" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-7" value="&lt;div style=&quot;text-align: start; font-size: 15px;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot; face=&quot;Calibri, sans-serif&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Definition of a container of EOProducts&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot; face=&quot;Calibri, sans-serif&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;EOProduct lazy loading&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot; face=&quot;Calibri, sans-serif&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPM compatibility with Windows&lt;/span&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="-310" y="114" width="311" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-8" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-101" y="238" as="sourcePoint" />
+            <mxPoint x="-101" y="181" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-9" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;May 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-123" y="251" width="79" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-10" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;June 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="39" y="227" width="86.5" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-11" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="97" y="194" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-12" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;July 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="115" y="197" width="81" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-13" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;October 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="299" y="90" width="119" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-14" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="282" y="94" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-15" value="&lt;div style=&quot;text-align: start; font-size: 15px;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Draft definition of the S1 L1/L2 product structure and format&lt;/span&gt;&lt;br&gt;&lt;/li&gt;&lt;li&gt;Final definition of the S1/S2/S3 L0 and S2/S3 optical L1/L2 product structure and format&lt;/li&gt;&lt;li&gt;Read S1 SAFE products&lt;/li&gt;&lt;li&gt;Convert the S1 products from SAFE to Zarr&lt;/li&gt;&lt;li&gt;Synergic use of optical and radar data&lt;/li&gt;&lt;li&gt;Self-description of S1/S2/S3 processors API&lt;/li&gt;&lt;li&gt;Enable the copy of EOProduct&lt;/li&gt;&lt;li&gt;EOProduct loading from s3 file system&lt;/li&gt;&lt;li&gt;Request workflow description in CLI&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="167" y="277" width="627" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-16" value="" style="endArrow=none;html=1;rounded=1;exitX=0.021;exitY=0.017;exitDx=0;exitDy=0;exitPerimeter=0;curved=0;entryX=0.458;entryY=1.062;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="iAAErG5fwlbVdLds4So8-15" target="iAAErG5fwlbVdLds4So8-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="30.358000000000175" y="283.0139999999999" as="sourcePoint" />
+            <mxPoint x="-10" y="240" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="260" />
+              <mxPoint x="30" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-17" value="&lt;div style=&quot;text-align: start; font-size: 15px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;span style=&quot;font-family: Calibri, sans-serif; background-color: initial;&quot;&gt;Management of COG and NetCDF format&amp;nbsp;&lt;/span&gt;for storing and converting EOProducts&lt;/li&gt;&lt;li style=&quot;&quot;&gt;S1 / S2/ S3 L0 processors V1&lt;/li&gt;&lt;li style=&quot;&quot;&gt;S2 and S3 L1/L2 optical processors V1&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="-310" y="20" width="580" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-18" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="104.57" y="193" as="sourcePoint" />
+            <mxPoint x="105" y="90" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-19" value="&lt;div style=&quot;text-align: start; font-size: 15px;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-family: Calibri, sans-serif; font-size: 14.6667px;&quot;&gt;Backward Conversion from EOPF to SAFE&lt;/span&gt;&lt;br&gt;&lt;/li&gt;&lt;li&gt;Final definition of the S1 L1/L2 product structure and format&lt;/li&gt;&lt;li&gt;S1 / S2/ S3 L0 processors Vf&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="230" y="154" width="440" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-20" value="" style="endArrow=none;html=1;rounded=0;exitX=0.138;exitY=0.005;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="iAAErG5fwlbVdLds4So8-19">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="290" y="130" as="sourcePoint" />
+            <mxPoint x="290.64" y="108" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-21" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot; color=&quot;#000912&quot;&gt;April 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-240" y="254" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-22" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;November 2024&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="345" y="47" width="135" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-23" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="326" y="53" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-24" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;January 2025&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="419" y="-46" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-25" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="402" y="-40" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-26" value="&lt;b&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;April 2025&lt;/font&gt;&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="485" y="-169" width="84" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-27" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#FF6666;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="-164" width="16" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-28" value="&lt;div style=&quot;text-align: start;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;S1 L1/L2 processors V1&lt;/font&gt;&lt;br&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="135" y="-26" width="203" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-29" value="" style="endArrow=none;html=1;rounded=0;entryX=0.977;entryY=1.048;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="iAAErG5fwlbVdLds4So8-28">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="333.36" y="52" as="sourcePoint" />
+            <mxPoint x="333" y="39" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-30" value="&lt;div style=&quot;text-align: start;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;S2 and S3 L1/L2 optical processors Vf&lt;/font&gt;&lt;br&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="120" y="-100" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-31" value="" style="endArrow=none;html=1;rounded=0;exitX=0.907;exitY=1.069;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="408.376" y="-67.92999999999995" as="sourcePoint" />
+            <mxPoint x="409" y="-40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-32" value="&lt;div style=&quot;text-align: start;&quot;&gt;&lt;ul&gt;&lt;li&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;S1 L1/L2 processors Vf&lt;/font&gt;&lt;br&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;strokeColor=default;" vertex="1" parent="1">
+          <mxGeometry x="270" y="-210" width="204" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-33" value="" style="endArrow=none;html=1;rounded=0;exitX=0.976;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.337;entryY=-0.023;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="iAAErG5fwlbVdLds4So8-32">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="469.952" y="-179.44000000000003" as="sourcePoint" />
+            <mxPoint x="470.3920000000003" y="-164.32199999999995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iAAErG5fwlbVdLds4So8-34" value="&lt;font color=&quot;#6c8ebf&quot; style=&quot;font-size: 40px;&quot;&gt;&lt;b&gt;DPR ROADMAP&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font size=&quot;1&quot; color=&quot;#6c8ebf&quot; style=&quot;&quot;&gt;&lt;b style=&quot;font-size: 30px;&quot;&gt;Incoming improvements&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;strokeWidth=20;" vertex="1" parent="1">
+          <mxGeometry x="-500" y="-220" width="472.5" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

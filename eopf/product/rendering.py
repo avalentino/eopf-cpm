@@ -6,7 +6,7 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader
 
-from eopf.product.utils import convert_to_native
+from eopf.common.type_utils import convert_to_native_python_type
 
 
 def renderer(template_name: str, **parameters: Any) -> str:
@@ -31,7 +31,7 @@ def renderer(template_name: str, **parameters: Any) -> str:
         printable_dict = copy.deepcopy(value)
         [printable_dict.pop(attr, None) for attr in value.keys() if attr.startswith("_")]
         # printable_dict.pop("_ARRAY_DIMENSIONS", None)
-        return pprint.pformat(convert_to_native(printable_dict), indent=4)
+        return pprint.pformat(convert_to_native_python_type(printable_dict), indent=4)
 
     dir_path = Path(__file__).resolve().parent
     file_loader = FileSystemLoader(os.path.join(dir_path, "templates"))

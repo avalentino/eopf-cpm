@@ -144,7 +144,9 @@ def transformation_pack_bits(eo_obj: "EOObject", parameter: Any) -> EOVariable:
     if not isinstance(eo_obj, EOVariable):
         raise TypeError("Only eovariable accepted")
     attrs = eo_obj.attrs
-    dims = list(eo_obj.dims)
+    dims: list[str] = []
+    for dim in eo_obj._data.dims:
+        dims.append(str(dim))
     if isinstance(parameter, str):
         dim_key = parameter
         dim_index = dims.index(parameter)

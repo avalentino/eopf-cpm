@@ -1,6 +1,7 @@
 import operator
-from typing import Optional
+from copy import copy
 
+import dask.array as da
 import numpy as np
 import pytest
 import xarray
@@ -76,10 +77,10 @@ def test_selection(dask_context, variable):
 @pytest.mark.parametrize(
     "data, dims, exception_type",
     [
-        (np.array([[1, 2], [3, 4]]), "a", ValueError),
+        (np.array([[1, 2], [3, 4]]), "a", EOVariableInvalidDimensionsError),
         (np.array([[1, 2], [3, 4]]), ("a",), EOVariableInvalidDimensionsError),
         (np.array([[1, 2], [3, 4]]), ("a", "b", "c"), EOVariableInvalidDimensionsError),
-        (None, "a", ValueError),
+        (None, "a", EOVariableInvalidDimensionsError),
         (None, ("a",), EOVariableInvalidDimensionsError),
         (None, ("a", "b"), EOVariableInvalidDimensionsError),
         (None, ("a", "b", "c"), EOVariableInvalidDimensionsError),
@@ -429,21 +430,19 @@ def indexable_eovar():
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "variable, region, variables, reference",
+    "variable, region, reference",
     [
-        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), None, lazy_fixture("indexable_eovar")),
-        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (0, 0, 10, 10), lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 3, 10, 17), lazy_fixture("indexable_eovar")),
         (
             lazy_fixture("indexable_eovar"),
             (3, 1, 10, 17),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             lazy_fixture("indexable_eovar"),
         ),
-        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), None, lazy_fixture("indexable_eovar")),
+        (lazy_fixture("indexable_eovar"), (3, 1, 10, 17), lazy_fixture("indexable_eovar")),
         (
             lazy_fixture("indexable_eovar"),
             (3, 1, 10, 17),
-            list(map(lambda x: f"/measurements/image/{x:02d}", range(0, 20, 3))),
             lazy_fixture("indexable_eovar"),
         ),
     ],
@@ -451,10 +450,9 @@ def indexable_eovar():
 def test_indexing_and_filtering(
     variable: EOVariable,
     region: tuple[int, int, int, int],
-    variables: Optional[list[str]],
     reference: str,
 ):
-    x = variable.subset(region, variables=variables, reference=reference)
+    x = variable.subset(region, reference=reference)
     assert isinstance(x, EOVariable)
     start_x, end_x = region[0], region[0] + region[2]
     start_y, end_y = region[1], region[1] + region[3]
@@ -470,3 +468,38 @@ def test_indexing_and_filtering(
             assert np.array_equal(variable[start_x:end_x], x)
         else:
             assert np.array_equal(variable[start_y:end_y], x)
+
+
+@pytest.fixture
+def scaled_mask_eovar():
+    return EOVariable(
+        "a_name",
+        data=da.random.random((20, 20), chunks=(3, 3)),
+        attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+    )
+
+
+@pytest.mark.unit
+def test_scale_unscale_variable(scaled_mask_eovar):
+    assert scaled_mask_eovar.is_scaled
+    assert scaled_mask_eovar.is_masked
+    original_data = copy(scaled_mask_eovar.data)
+    scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
+    scaled_mask_eovar.unscale()
+    assert not scaled_mask_eovar.is_scaled
+    assert np.allclose(original_data, scaled_mask_eovar.data * scale_factor, rtol=0.01)
+
+
+@pytest.mark.unit
+def test_chunk_variable(scaled_mask_eovar):
+    assert scaled_mask_eovar.chunks == ((3, 3, 3, 3, 3, 3, 2), (3, 3, 3, 3, 3, 3, 2))
+    assert scaled_mask_eovar.chunksizes == {"dim_0": (3, 3, 3, 3, 3, 3, 2), "dim_1": (3, 3, 3, 3, 3, 3, 2)}
+    scaled_mask_eovar.chunk((1, 1))
+    assert scaled_mask_eovar.chunks == (
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    )
+    assert scaled_mask_eovar.chunksizes == {
+        "dim_0": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+        "dim_1": (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+    }

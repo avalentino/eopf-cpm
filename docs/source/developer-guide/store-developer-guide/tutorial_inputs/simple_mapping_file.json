@@ -12,8 +12,8 @@
             "short_name": "total_ozone",
             "target_path": "/conditions/meteo/total_ozone",
             "source_path": "tie_meteo.nc:total_ozone",
-            "item_format": "simple_netcdf_accessor",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "tp_rows",
@@ -23,27 +23,26 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                }
-            },
-            "attributes": {
-                "fill_value": -1.0,
-                "coordinates": "tp_latitude tp_longitude",
-                "long_name": "total columnar ozone content",
-                "standard_name": "atmosphere_mass_content_of_ozone",
-                "short_name": "total_ozone",
-                "dimensions": "tp_rows tp_columns",
-                "units": "kg.m-2",
-                "dtype": "<f4",
-                "valid_max": 100.0,
-                "valid_min": 0.0
+                },
+                "attributes": {
+                    "fill_value": -1.0,
+                    "coordinates": "tp_latitude tp_longitude",
+                    "long_name": "total columnar ozone content",
+                    "standard_name": "atmosphere_mass_content_of_ozone",
+                    "dimensions": "tp_rows tp_columns",
+                    "units": "kg.m-2",
+                    "dtype": "<f4",
+                    "valid_max": 100.0,
+                    "valid_min": 0.0
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "tp_latitude",
-            "target_path": "/coordinates/tiepoint_subgrid/tp_latitude",
+            "target_path": "coords:tp_latitude",
             "source_path": "tie_geo_coordinates.nc:latitude",
-            "item_format": "simple_netcdf_accessor",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "tp_rows",
@@ -53,27 +52,26 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "latitude of tie points",
-                "short_name": "tp_latitude",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "standard_name": "latitude",
-                "units": "degrees_north",
-                "valid_max": 90000000,
-                "valid_min": -90000000,
-                "dtype": "<i8"
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "latitude of tie points",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_max": 90000000,
+                    "valid_min": -90000000,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
-            "short_name": "tp_longitude",
-            "target_path": "/coordinates/tiepoint_subgrid/tp_longitude",
+            "target_path": "coords:tp_longitude",
             "source_path": "tie_geo_coordinates.nc:longitude",
-            "item_format": "simple_netcdf_accessor",
-            "parameters": {
+            "accessor_id": "netcdf",
+            "transform": {
                 "dimensions": {
                     "eopf": [
                         "tp_rows",
@@ -83,19 +81,19 @@
                         "tie_rows",
                         "tie_columns"
                     ]
-                }
-            },
-            "attributes": {
-                "fill_value": -2147483648,
-                "long_name": "longitude of tie points",
-                "short_name": "tp_longitude",
-                "dimensions": "tp_rows tp_columns",
-                "scale_factor": 1e-06,
-                "standard_name": "longitude",
-                "units": "degrees_east",
-                "valid_max": 180000000,
-                "valid_min": -180000000,
-                "dtype": "<i8"
+                },
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "longitude of tie points",
+                    "dimensions": "tp_rows tp_columns",
+                    "scale_factor": 1e-06,
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000,
+                    "dtype": "<f8"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         }
     ],

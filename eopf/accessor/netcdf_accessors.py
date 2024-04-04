@@ -11,6 +11,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,
@@ -25,7 +26,6 @@ from eopf.formatting.decorators import (
 )
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
-from eopf.product.utils import decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -645,7 +645,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         current_node = self._select_node(group_path)
 
-        conv_attr = encode_all_attrs(attrs, data_type)
+        conv_attr = encode_all_attrs(attrs)
         current_node.setncatts(conv_attr)
 
     def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:

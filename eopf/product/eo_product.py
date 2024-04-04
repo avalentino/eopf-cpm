@@ -1,39 +1,24 @@
 import warnings
 from types import TracebackType
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Iterable,
-    MutableMapping,
-    Optional,
-    Type,
-    Union,
-    cast,
-)
+from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
 
 # TODO replace by something in compute or common utils
 import numpy as np
 
-from eopf.common import date_utils, path_utils
-from eopf.common.constants import OpeningMode
+from eopf.common import date_utils
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import (
-    InvalidProductError,
-    ProductNotLoaded,
-    StoreMissingAttr,
-    StoreNotDefinedError,
-    StoreNotOpenError,
-)
+from eopf.exceptions import InvalidProductError, StoreMissingAttr
+from eopf.exceptions.errors import MappingMissingError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
-from eopf.product.utils import is_absolute_eo_path, product_relative_path
-from eopf.store import EOProductStore, StorageStatus
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
+from eopf.store import StorageStatus
+from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
-    from .eo_object import EOObject
+    from eopf.product.eo_object import EOObject
 
 
 class EOProduct(EOGroup):
@@ -55,10 +40,9 @@ class EOProduct(EOGroup):
 
     See Also
     --------
-    eopf.product.conveniences.init_product
     """
 
-    MANDATORY_FIELD = ("measurements", "coordinates")
+    MANDATORY_FIELD = ("measurements",)
     _TYPE_ATTR_STR = "product_type"
 
     def __init__(
@@ -67,7 +51,7 @@ class EOProduct(EOGroup):
         attrs: Optional[MutableMapping[str, Any]] = None,
         type: str = "",
         strict: bool = False,
-        mapping_factory: Optional[EOMappingFactory] = None,
+        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         **kwargs: Any,
     ) -> None:
         """
@@ -83,24 +67,20 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
+        self.product_type: Optional[str] = type
         self._logger = EOLogging().get_logger("eopf.product.eoproduct")
-        if mapping_factory is None:
-            mapping_factory = EOMappingFactory(default_mappings=True)
-        self._mapping_factory = mapping_factory
+        self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs)
         self._name: str = name
-        self._store: Optional[EOProductStore] = None
-        self._url: Optional[AnyPath] = None
-        self._mode: Optional[OpeningMode] = None
-        self.__type = ""
         self._strict = strict
         self.__short_names: dict[str, str] = dict()
         self.set_type(type)
-        self._is_loaded = False
-        self._status = StorageStatus.CLOSE
-
-    def __del__(self) -> None:
-        self.close()
+        self._status = StorageStatus.OPEN
+        if "storage" in kwargs or "storage_driver" in kwargs:
+            warnings.warn(
+                "The EOProduct has no store attached since version 2.0.0",
+                EOPFDeprecated,
+            )
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
@@ -116,17 +96,6 @@ class EOProduct(EOGroup):
         else:
             super().__delitem__(key)
         self._dirty = True
-
-    def __enter__(self) -> "EOProduct":
-        return self
-
-    def __exit__(
-        self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        self.close()
 
     def __getitem__(self, key: str) -> "EOObject":
         # Support short name to path conversion
@@ -144,98 +113,6 @@ class EOProduct(EOGroup):
 
     def __str__(self) -> str:
         return self.__repr__()
-
-    def open(
-        self,
-        *,
-        storage_driver: Optional[Type[EOProductStore]] = None,
-        url: str | AnyPath | None = None,
-        mode: OpeningMode = OpeningMode.OPEN,
-        **kwargs: Any,
-    ) -> "EOProduct":
-        """Setup the store to be readable or writable
-
-        if storage is given, the store is override by the new one.
-
-        Parameters
-        ----------
-        storage_driver: EOProductStore or str, optional
-            the new store or a path url the target file system
-        url: str, optional
-            path to the product on filesystem
-        mode: str, optional
-            mode to open the store
-        **kwargs: Any
-            extra kwargs to open the store
-        """
-        if "storage" in kwargs:
-            warnings.warn(
-                "The EOProduct uses storage_driver instead of storage starting from version 1.4.0",
-                EOPFDeprecated,
-            )
-
-        if self._status == StorageStatus.OPEN and self.store and mode is not OpeningMode.OPEN:
-            # We actually need to load the data references from the previous store
-            self.load()
-
-        if storage_driver is not None:
-            if url is not None:
-                self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
-                self.__set_store(storage=storage_driver(url=self._url, mapping_factory=self._mapping_factory))
-            else:
-                raise StoreMissingAttr("Can't have a store driver without an associated url")
-        elif url is not None:
-            self._url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
-            self.__set_store(storage=self._url)
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined to Open an EOProduct")
-        self.store.open(mode=mode, **kwargs)
-        if mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            attributes = self.store[""].attrs
-            self.attrs.update(attributes)
-            if (
-                "stac_discovery" in attributes.keys()
-                and "properties" in attributes["stac_discovery"].keys()
-                and "eopf:type" in attributes["stac_discovery"]["properties"].keys()
-            ):
-                self.set_type(attributes["stac_discovery"]["properties"]["eopf:type"])
-            else:
-                self.set_type("")
-        if not self._strict and mode in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            if "coordinates" not in self:
-                warnings.warn("No coordinate group in product read. Implicitly added.")
-                self["coordinates"] = EOGroup()
-            else:
-                # TODO : load_file all coordinates
-                self["coordinates"]
-        self._mode = mode
-        self._status = StorageStatus.OPEN
-        return self
-
-    def is_open(self) -> bool:
-        return hasattr(self, "_status") and self._status == StorageStatus.OPEN
-
-    def write(self) -> None:
-        if self._mode in [OpeningMode.UPDATE, OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
-            if self.store is None:
-                raise StoreNotDefinedError("Store must be defined to write an EOProduct")
-            if self.store.status == StorageStatus.CLOSE:
-                raise StoreNotOpenError("Store must be open to write the EOProduct")
-            self.store.write_attrs("", attrs=self.attrs)
-            # then go for sub groups and sub variables
-            for name in self:
-                self[name].write()
-            # Do some finalization on store level in case of asynchrnuous stuff ( delayed)
-            self.store.write()
-            self._dirty = False
-        else:
-            warnings.warn("Can't write a product not in compatible mode")
-
-    def close(self) -> None:
-        if self.is_open():
-            if self.store is not None and self.store.is_open():
-                self.store.close()
-            self._status = StorageStatus.CLOSE
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         key = self.short_names.get(name, name)
@@ -265,6 +142,8 @@ class EOProduct(EOGroup):
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
         # get the product type
+        if self.product_type is None:
+            raise StoreMissingAttr("Missing product type")
         product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -306,47 +185,6 @@ class EOProduct(EOGroup):
         )
         return filename
 
-    def compute(self) -> None:
-        """Ensures that all eovariables are computed"""
-
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined")
-        if self.store.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open")
-        if not self._is_loaded:
-            raise ProductNotLoaded("Product must be loaded, to ensure all variables have been discovered")
-
-        attr_needed = ["sep", "iter", "is_group"]
-        for attr in attr_needed:
-            try:
-                getattr(self.store, attr)
-            except AttributeError:
-                raise StoreMissingAttr(f"Store {self.store} is missing attribute: {attr}")
-
-        def _recursive_load(level: list[str]) -> None:
-            if len(level) == 1:
-                node_path = ""
-            else:
-                node_path = path_utils.join_path(*level, sep=self.store.sep)  # type: ignore
-            if self.store.is_group(node_path):  # type: ignore
-                # load_file each sublevel
-                for sublevel in self.store.iter(path_utils.join_path(*level, sep=self.store.sep)):  # type: ignore
-                    _recursive_load([*level, sublevel])
-            else:
-                # call compute of each eovariable
-                original_eo_object = self[node_path]
-                if isinstance(original_eo_object, EOVariable):
-                    self._logger.debug(
-                        f"Starting compute on {node_path} : {original_eo_object.shape} {original_eo_object.dtype}",
-                    )
-                    self[node_path] = original_eo_object.compute()
-                    self._logger.debug(
-                        f"Compute on {node_path} done:"
-                        f" {self[node_path].data.nbytes * 1.0 / (1024*1024)} MB storage",  # type: ignore
-                    )
-
-        _recursive_load([""])
-
     def is_valid(self) -> bool:
         """Check if the product is a valid eopf product
 
@@ -358,22 +196,6 @@ class EOProduct(EOGroup):
         --------
         EOProduct.validate"""
         return all(key in self for key in self.MANDATORY_FIELD)
-
-    # docstr-coverage: inherited
-    def load(self) -> None:
-        """
-        Load all the variable in memory
-        Need a store
-        Returns
-        -------
-
-        """
-        if self.store is None:
-            raise StoreNotDefinedError("Store must be defined")
-        if self.store.status == StorageStatus.CLOSE:
-            raise StoreNotOpenError("Store must be open")
-        self._is_loaded = True
-        return super().load()
 
     # docstr-coverage: inherited
     @property
@@ -395,28 +217,21 @@ class EOProduct(EOGroup):
     def relative_path(self) -> Iterable[str]:
         return []
 
-    def set_type(self, type: str, short_names: Optional[dict[str, str]] = None) -> None:
-        self.product_type: str = type
+    def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+        self.product_type = type
         if short_names is None:
-            short_names = dict()
             if type not in ["", " ", "\x00"]:
                 try:
-                    mapping = self._mapping_factory.get_mapping(product_type=type)
-                    for data_mapping in mapping["data_mapping"]:
-                        if "short_name" in data_mapping and data_mapping.get("target_path", "") not in ["", "/"]:
-                            short_names[data_mapping["short_name"]] = data_mapping["target_path"]
-                except KeyError:
+                    mapping, short_names = self._mapping_manager.parse_mapping(product_type=type, product_url=url)
+                    if mapping is None:
+                        raise KeyError(f"No mapping found for type {type}")
+                except (KeyError, MappingMissingError):
                     warnings.warn(NoMappingFile(f"No mapping for {type}"))
-        self.__short_names = short_names
+        self.__short_names = short_names if short_names is not None else dict()
 
     @property
     def short_names(self) -> dict[str, str]:
         return self.__short_names
-
-    # docstr-coverage: inherited
-    @property
-    def store(self) -> Optional[EOProductStore]:
-        return self._store
 
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one
@@ -445,11 +260,11 @@ class EOProduct(EOGroup):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOProduct(self.name, attrs=attrs)
 
-    def _find_highest_resolution_variable(self, variables: Optional[list[str]] = None) -> Optional["EOVariable"]:
-        return cast(EOGroup, self.measurements)._find_highest_resolution_variable(variables)
-
     @property
-    def _is_root(self) -> "bool":
+    def is_root(self) -> "bool":
+        """
+        Is this object a root of the data tree ?
+        """
         return True
 
     def _repr_html_(self, prettier: bool = True) -> str:
@@ -460,15 +275,14 @@ class EOProduct(EOGroup):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        if self.store is not None and self.store.status == StorageStatus.CLOSE:
-            warnings.warn("store closed, it will be ignored in html repr")
-
+        from eopf.common.file_utils import AnyPath
         from eopf.product.rendering import renderer
 
-        css_file_path = "eopf/product/templates/static/css/style.css"
+        cur_dir = AnyPath("")
+        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
 
-        with open(css_file_path, "r") as css_file:
-            css_content = css_file.read()
+        with css_file.open(mode="r") as css:
+            css_content = css.read()
 
         css_str = f"<style>{css_content}</style>\n"
         rendered_template = renderer("product.html", product=self, prettier=prettier)
@@ -476,23 +290,20 @@ class EOProduct(EOGroup):
 
         return final_str
 
-    def _subset(
+    def subset(
         self,
         region: tuple[int, int, int, int],
-        reference: str = "",
-        variables: Optional[list[str]] = None,
+        reference: Optional[str] = "",
     ) -> "EOProduct":
-        if variables is None:
-            variables = []
-        return cast(EOProduct, super()._subset(region, reference, variables))
+        return cast(EOProduct, super().subset(region, reference))
 
-    def __set_store(self, storage: Optional[Union[AnyPath, EOProductStore]] = None) -> None:
-        from eopf.store.zarr import EOZarrStore
+    def __enter__(self) -> "EOProduct":
+        return self
 
-        # We default to zarr
-        if isinstance(storage, AnyPath):
-            self._store = EOZarrStore(storage)
-        elif isinstance(storage, EOProductStore):
-            self._store = storage
-        elif storage is not None:
-            raise TypeError(f"{type(storage)} can't be used to instantiate EOProductStore.")
+    def __exit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_value: Optional[BaseException],
+        traceback: Optional[TracebackType],
+    ) -> None:
+        self._status = StorageStatus.CLOSE

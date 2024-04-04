@@ -287,6 +287,21 @@ class AnyPath:
             return self._path
         return self._path.split(self.sep)[-1]
 
+    def dirname(self) -> Self:
+        """
+        Returns the parent directory as a AnyPath instance
+        """
+
+        out = self.copy()
+        if out._path == self._fs.root_marker:
+            return out
+        basename_length = len(self.basename)
+        dir_path = self._path[:-basename_length]
+
+        out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker
+
+        return out
+
     @property
     def suffix(self) -> str:
         """
@@ -324,6 +339,13 @@ class AnyPath:
         out._parent = self._parent
         out._tmp_dir = self._tmp_dir
         return out
+
+    def rm(self, recursive: bool = False) -> None:
+        """
+        Delete the file/folders underneath
+
+        """
+        self._fs.rm(self._path, recursive=recursive)
 
     def _join(self, *args: str) -> str:
         """
@@ -495,19 +517,27 @@ class AnyPath:
     def get(self, recursive: bool = False) -> str:
         """
         Copy files to local storage (if needed) and return a Posix path
-
+        Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files
         """
+
         if self.islocal():
             return self._path
+
+        if not self.exists():
+            raise FileNotFoundError(f"Can't get the file  {self._path} as it doesn't exists")
 
         if self._tmp_dir is None:
             self._tmp_dir = TemporaryDirectory(prefix="eopf-")
 
-        self._fs.get(self._path, self._tmp_dir.name)
+        self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
 
-        return self._tmp_dir.name + self.sep + self.basename
+        if self.iscompressed():
+            # If the file is compressed the get will uncompress it in this folder
+            return self._tmp_dir.name
+        else:
+            return os.path.join(self._tmp_dir.name, self.basename)
 
     def to_zarr_store(self) -> Store:
         """
@@ -547,21 +577,6 @@ class AnyPath:
 
         obj = self.cast(other)
         return self._path == obj._path and self._fs == obj._fs
-
-    def dirname(self) -> Self:
-        """
-        Returns the parent directory as a AnyPath instance
-        """
-
-        out = self.copy()
-        if out._path == self._fs.root_marker:
-            return out
-        basename_length = len(self.basename)
-        dir_path = self._path[:-basename_length]
-
-        out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker
-
-        return out
 
     def __hash__(self) -> int:
         """

@@ -12,7 +12,7 @@ from eopf.logging import EOLogging
 # EOPF libraries
 from eopf.product.eo_product import EOGroup, EOProduct
 from eopf.product.eo_variable import EOVariable
-from eopf.product.utils.utils import copy_variable
+from eopf.product.utils.eoobj_utils import copy_variable
 
 # The first thing to do is importing the desired Store
 from eopf.store.zarr import EOZarrStore

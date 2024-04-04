@@ -46,22 +46,14 @@ class EOExtractRoiUnit(EOProcessingUnit):
             containing the ROI processed
         """
         region: str = kwargs["region"]
-        type: str = kwargs["type"]
         ref_variable: Optional[str] = kwargs.get("ref_variable", None)
         import ast
 
         # return the ROI
-
-        if type == "slice":
-            return {
-                key: eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
-                for key, eoproduct in inputs.items()
-            }
-        else:
-            return {
-                key: eoproduct.subset(geo_region=ast.literal_eval(region), reference=ref_variable)
-                for key, eoproduct in inputs.items()
-            }
+        return {
+            key: eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+            for key, eoproduct in inputs.items()
+        }
 
 
 class EORechunkingUnit(EOProcessingUnit):

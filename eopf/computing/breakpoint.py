@@ -7,6 +7,7 @@ from typing import Any, Callable, Optional, Tuple, Union
 import fsspec
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
 
@@ -22,7 +23,7 @@ class BreakMode(enum.Enum):
     SKIP = "SKIP"
 
 
-def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]:
+def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[EOProduct]:
     """Try to retrieve a zarr product from storage information.
 
     If the product can't be reach, return None.
@@ -40,10 +41,13 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
     None or EOProduct
     """
     store_driver = EOZarrStore
+
+    storage = AnyPath.cast(storage, **store_params.get("storage_options", {}))
+
     logger = logging.getLogger("eopf.breakpoint")
     _, name = fsspec.core.split_protocol(storage)
     try:
-        return EOProduct(name).open(mode=OpeningMode.OPEN, storage_driver=store_driver, url=storage, **store_params)
+        return store_driver(url=storage, **store_params).open().load()
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -51,8 +55,8 @@ def __retrieve_product(storage: str, **store_params: Any) -> Optional[EOProduct]
 
 def __write_product(
     product: EOProduct,
-    path: str,
-    mode: OpeningMode = OpeningMode.CREATE,
+    path: str | AnyPath,
+    mode: OpeningMode = OpeningMode.CREATE_OVERWRITE,
     **store_params: Any,
 ) -> EOProduct:
     """Write a product in zarr.
@@ -71,9 +75,14 @@ def __write_product(
     EOProduct
     """
     store_driver = EOZarrStore
-    with product.open(mode=mode, url=path, storage_driver=store_driver, **store_params):
-        product.write()
-    return EOProduct(product.name).open(mode=OpeningMode.OPEN, url=path, storage_driver=store_driver, **store_params)
+
+    path = AnyPath.cast(path, **store_params.get("storage_options", {}))
+    if not path.exists():
+        path.mkdir()
+    with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
+        st["product"] = product
+    product_path = AnyPath.cast(path) / "product.zarr"
+    return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
 def eopf_breakpoint_decorator(
@@ -113,10 +122,9 @@ def eopf_breakpoint_decorator(
     --------
     >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
-    >>> from eopf.product.conveniences import init_product
     >>> @eopf_breakpoint_decorator
     ... def my_function(groups: list[EOGroup]) -> dict[str,EOProduct]:
-    ...    product = init_product("new_product")
+    ...    product = EOProduct("new_product")
     ...    for group in groups:
     ...        product[group.name] = group
     ...    return {"out": product}
@@ -247,13 +255,12 @@ def eopf_class_breakpoint_decorator(
     >>> from eopf.computing import EOProcessingUnit
     >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
     >>> from eopf.product import EOGroup, EOProduct
-    >>> from eopf.product.conveniences import init_product
     >>> @eopf_class_breakpoint_decorator
     ... class MyProcessingUnit(EOProcessingUnit):
     ...    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
     ...     outputs:  = {}
     ...     for inp in inputs.items():
-    ...         product = init_product("new_product")
+    ...         product = EOProduct("new_product")
     ...         for var_name, variable in inp[1].measurements:
     ...             product.measurements[var_name] = variable
     ...         outputs[inp[0]] = product

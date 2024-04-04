@@ -6,9 +6,7 @@
 
 {% block icon %}
     {% if flag_for_svg %}
-        {% if class_name == "coords" %}
-            {% include "static/images/icons-svg-coords.svg" %}
-        {% elif class_name == "measurements" %}
+        {% if class_name == "measurements" %}
             {% include "static/images/icons-svg-measurement.svg" %}
         {% elif class_name == "info" %}
             {% include "static/images/icons-svg-info.svg" %}

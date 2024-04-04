@@ -1,3 +1,4 @@
+import copy
 import os
 from typing import (
     Any,
@@ -993,6 +994,23 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def __repr__(self) -> str:
         return str(self)
+
+    def __copy__(self) -> "EOObject":
+        cls = type(self)
+        new_instance = cls.__new__(cls)
+        new_instance.__dict__.update(self.__dict__)
+        return new_instance
+
+    def __deepcopy__(self, memo: dict[int, Any]):
+        new_var = EOVariable(
+            self.name,
+            copy.deepcopy(self.data),
+            # parent=copy.deepcopy(self.parent), # TODO ? -> automatically generated ?
+            attrs=copy.deepcopy(self.attrs),
+            dims=copy.deepcopy(self.dims),
+        )
+        memo[id(self)] = new_var
+        return new_var
 
     def _repr_html_(self) -> str:
         """Returns the html representation of the current variable displaying the tree."""

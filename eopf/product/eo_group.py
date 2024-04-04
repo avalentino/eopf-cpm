@@ -1,3 +1,5 @@
+import copy
+import inspect
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
 from warnings import warn
@@ -53,6 +55,53 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
+
+    def __copy__(self) -> "EOObject":
+        cls = type(self)
+        # cls_signature = inspect.signature(cls.__init__)
+        # init_args = {k: getattr(self, k) for k in cls_signature.parameters if k != "self"}
+        # return cls(**init_args)
+        # self.load()
+        new_instance = cls.__new__(cls)
+        new_instance.__dict__.update(self.__dict__)
+        return new_instance
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+        cls = type(self)
+        cls_signature = inspect.signature(cls.__init__)
+        init_args = {k: getattr(self, k, None) for k in cls_signature.parameters if k != "self"}
+        # TODO : ugly. Actually type does not have a setter.
+        if "type" in init_args:
+            init_args["type"] = init_args["type"] or self.product_type
+        if "mapping_manager" in init_args:
+            # TODO: deep copy self._mapping_manager _pickle.PicklingError: logger cannot be pickled
+            init_args["mapping_manager"] = init_args["mapping_manager"] or self._mapping_manager
+        # TODO : ugly, TypeError "dataset parameters must be a MutableMapping"
+        if "variables" in init_args:
+            init_args["variables"] = {name: eovar for name, eovar in init_args["variables"]}
+
+        new_instance = cls(**init_args)
+        for elem in self.walk():
+            elem_path = elem.path
+            if issubclass(type(self), type(elem)):
+                parent = None
+                # TODO : elem.parent.path != "/" should be better.
+                # if elem.parent.path != "/" and elem.parent.path in new_instance:
+                path = elem.parent.path
+                if path != "/" and new_instance[path]:
+                    parent = new_instance[path]
+                new_instance[elem_path] = EOGroup(elem.name, parent, None, elem.attrs, elem.dims)
+                # The current solution is half working as self.groups and self.variables are empty.
+                # One way to fill these is to use _add_local_group && _add_local_variable which can't be done due to
+                # parents behavior.
+                # new_instance._add_local_group(elem_path.split("/")[-1],
+                # EOGroup(elem.name, parent, None, elem.attrs, elem.dims))
+                continue
+            new_eovar = copy.deepcopy(elem)
+            new_instance[elem_path] = new_eovar
+            # new_instance._add_local_variable(elem_path, new_eovar)
+        memo[id(self)] = new_instance
+        return new_instance
 
     def __getitem__(self, key: str) -> "EOObject":
         """find and return eovariable or eogroup from the given key.

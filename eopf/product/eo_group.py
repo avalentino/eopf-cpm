@@ -67,6 +67,33 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return new_instance
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+        def remove_leading_char(in_str: str, char: str = "/") -> str:
+            """
+            Remove leading specified character(s) from a string.
+
+            Parameters
+            ----------
+            in_str : str
+                The input string from which leading character(s) need to be removed.
+            char : str, optional
+                The specified character(s) to be removed from the beginning of the string.
+                Default is '/'.
+
+            Returns
+            -------
+            str
+                The modified string with leading specified character(s) removed.
+
+            Examples
+            --------
+            >>> remove_leading_char("//example/path", "/")
+            'example/path'
+
+            """
+            while in_str.startswith(char):
+                in_str = in_str[1:]
+            return in_str
+
         cls = type(self)
         cls_signature = inspect.signature(cls.__init__)
         init_args = {k: getattr(self, k, None) for k in cls_signature.parameters if k != "self"}
@@ -79,27 +106,16 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         # TODO : ugly, TypeError "dataset parameters must be a MutableMapping"
         if "variables" in init_args:
             init_args["variables"] = {name: eovar for name, eovar in init_args["variables"]}
-
+        if "parent" in init_args:
+            init_args["parent"] = None
         new_instance = cls(**init_args)
         for elem in self.walk():
-            elem_path = elem.path
+            elem_path = remove_leading_char(elem.path, "/")
             if issubclass(type(self), type(elem)):
-                parent = None
-                # TODO : elem.parent.path != "/" should be better.
-                # if elem.parent.path != "/" and elem.parent.path in new_instance:
-                path = elem.parent.path
-                if path != "/" and new_instance[path]:
-                    parent = new_instance[path]
-                new_instance[elem_path] = EOGroup(elem.name, parent, None, elem.attrs, elem.dims)
-                # The current solution is half working as self.groups and self.variables are empty.
-                # One way to fill these is to use _add_local_group && _add_local_variable which can't be done due to
-                # parents behavior.
-                # new_instance._add_local_group(elem_path.split("/")[-1],
-                # EOGroup(elem.name, parent, None, elem.attrs, elem.dims))
+                new_instance[elem_path] = EOGroup(elem.name, None, None, elem.attrs, elem.dims)
                 continue
             new_eovar = copy.deepcopy(elem)
             new_instance[elem_path] = new_eovar
-            # new_instance._add_local_variable(elem_path, new_eovar)
         memo[id(self)] = new_instance
         return new_instance
 

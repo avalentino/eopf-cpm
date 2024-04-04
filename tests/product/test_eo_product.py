@@ -1,5 +1,5 @@
 import json
-from copy import copy
+from copy import copy, deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
@@ -23,7 +23,7 @@ from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
-from tests.utils import assert_contain, compute_tree_structure
+from tests.utils import assert_contain, assert_eoobject_equal, compute_tree_structure
 
 
 class EmptyTestStore(EOProductStore):
@@ -144,6 +144,27 @@ def test_add_variable_product():
 @pytest.mark.unit
 def test_product_is_root(product):
     assert product.is_root
+
+
+@pytest.mark.unit
+def test_copy_product(product):
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert len(product.relative_path) == 0
+
+    product_cp = copy(product)
+    assert product_cp is not product
+    assert_eoobject_equal(product, product_cp)
+    for item, item_cp in zip(product.walk(), product_cp.walk()):
+        assert item is item_cp
+        assert_eoobject_equal(item, item_cp)
+
+    product_dcp = deepcopy(product)
+    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert_eoobject_equal(product, product_dcp)
+    for item, item_cp in zip(product.walk(), product_dcp.walk()):
+        assert item is not item_cp
+        assert_eoobject_equal(item, item_cp)
 
 
 @pytest.mark.unit

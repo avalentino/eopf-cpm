@@ -40,14 +40,48 @@
         </li>
     {% endif %}
 
+    {% if obj.coords %}
+        <li class="eopf-section-item">
+            <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{unique_id}}_coords" hidden checked>
+            <label for="{{ obj|string }}_{{unique_id}}_coords" class="eopf-section-summary eopf-header" >
+                {% if flag_for_svg %}
+                    {% include "static/images/icons-svg-coords.svg" %}
+                {% endif %}
+                Coordinates
+            </label>
+            <div class='eopf-section-details'>
+                <dl class='eopf-attrs'>
+                    {% with coordinates=obj.coordinates_dict %}
+                        {% for name, value in coordinates.items() %}
+                            <dt>
+                                <span>{{name}}</span>
+                            </dt>
+                            <dd>{{value}}</dd>
+                        {% endfor %}
+                    {% endwith %}
+                </dl>
+            </div>
+        </li>
+    {% endif %}
+
+    <div class="eopf-obj-type-title">Subgroups</div>
+
+    {% set ns = namespace (count_groups = 0, count_variables = 0) %}
+
     {% for sgroup_name, sgroup in obj.groups %}
         <li class="eopf-section-item">
             {% with group=sgroup, class_name=sgroup_name, flag_for_svg=flag_for_svg %}
                 {% include "group.html" %}
             {% endwith %}
         </li>
+        {% set ns.count_groups = loop.index %}
     {% endfor %}
 
+    {% if ns.count_groups == 0 %}
+        <div class="eopf-obj-type">None</div>
+    {% endif %}
+
+    <div class="eopf-obj-type-title">Variables</div>
 
     {% for _, variable in obj.variables %}
         <li class="eopf-section-item">
@@ -55,6 +89,17 @@
             {% include "variable.html" %}
         {% endwith %}
         </li>
+        {% set ns.count_variables = loop.index %}
     {% endfor %}
+
+    {% if ns.count_variables == 0 %}
+        <div class="eopf-obj-type">None</div>
+    {% endif %}
+
+    {% if obj.data %}
+        {% with current_data = obj.data._repr_html_().replace("xarray.Dataset", '<div class="eopf-obj-type-title-dataset">Dataset</div>') %}
+            {{ current_data|safe }}
+        {% endwith %}
+    {% endif %}
 
 {% endblock %}

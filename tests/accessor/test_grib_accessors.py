@@ -95,6 +95,13 @@ def test_grib_store_get_item(
     grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
     with open_accessor(grib_store, indexpath=""):
         assert grib_store[eo_path].shape == shape
+        print(
+            dict(
+                (key, value.strip() if isinstance(value, str) else value)
+                for key, value in grib_store[eo_path].attrs.items()
+            ),
+        )
+        print(attrs)
         assert (
             dict(
                 (key, value.strip() if isinstance(value, str) else value)

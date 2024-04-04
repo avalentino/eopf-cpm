@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -o pipefail
+
 if [[ ! -v TEST_DATA_FOLDER ]]; then
     echo "Do setup TEST_DATA_FOLDER ENV and retry";
     exit 1;
@@ -7,12 +9,12 @@ fi
 
 
 function cleanup {
-    #echo "Cleaning up";
+    echo "Cleaning up";
     (cd $TEST_DATA_FOLDER; ls | egrep "*\.zarr" | xargs -r rm -r;)
     (cd $TEST_DATA_FOLDER; ls | egrep "*\.cog" | xargs -r rm -r;)
     (cd $TEST_DATA_FOLDER; ls | egrep "*\.nc" | xargs -r rm -r;)
     (cd $TEST_DATA_FOLDER; cd tmp; ls | xargs -r rm -r;)
-    #echo "Finished cleaning up";
+    echo "Finished cleaning up";
 }
 
 
@@ -25,94 +27,104 @@ fi
 run_test() {
 
     if [ $# -lt 6 ];then
-	echo "run_test product_type source_store target_store need_convert mode pytest_select"
-	echo "need_convert: prerequired conversion"
-	echo "              CONVERT - convert from source to target"
-	echo "              NOCONVERT - no pre-convert before test"
-	echo "              INVCONVERT - convert from target to source"
-	echo "              SAFECONVERT - convert from safe to source"
-	echo "mode:         Testing mode"
-	echo "              COMPARE_L0 - compare two L0s"
-	echo "              COMPARE - compare two product"
-	echo "              CONVERT_ANY - convert from source to target"
-	echo "              CONVERT_SAFE - convert from safe to target"
-	echo "              COG - convert from source to cog"
-	echo "              SUBSET - extract a subset"
-	echo "              EOP_WRITE - write an eop product"
-	echo "pytest select:  pytest selection pattern"
-	return 1
+	      echo "run_test product_type source_store target_store need_convert mode pytest_select"
+	      echo "need_convert: prerequired conversion"
+	      echo "              CONVERT - convert from source to target"
+	      echo "              NOCONVERT - no pre-convert before test"
+	      echo "              INVCONVERT - convert from target to source"
+        echo "              SAFECONVERT - convert from safe to source"
+        echo "mode:         Testing mode"
+        echo "              COMPARE_L0 - compare two L0s"
+        echo "              COMPARE - compare two product"
+        echo "              CONVERT_ANY - convert from source to target"
+        echo "              CONVERT_SAFE - convert from safe to target"
+        echo "              COG - convert from source to cog"
+        echo "              SUBSET - extract a subset"
+        echo "              EOP_WRITE - write an eop product"
+        echo "pytest select:  pytest selection pattern"
+        return 1
     fi
 
     product_type=$1
     source_store=$2
     target_store=$3
     agglomerated="${product_type}_${source_store}_${target_store}"
-    if [ "${agglomerated#"$SELECTOR"}" != "${agglomerated}" -o "$SELECTOR" == "ANY" ]; then
-	need_convert=$4
-	mode=$5
-	pytest_select=$6
-	verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
-	verbose_output_pre="${results_folder}/${product_type}_${source_store}_${target_store}_pre"
-	if [ -e "${verbose_output}" ];then
-	    rm ${verbose_output}
-	fi
-	if [ -e "${verbose_output_pre}" ];then
-	    rm ${verbose_output_pre}
-	fi
+    if [ "${agglomerated#"$SELECTOR"}" != "${agglomerated}" ] || [ "$SELECTOR" == "ANY" ]; then
+      need_convert=$4
+      mode=$5
+      pytest_select=$6
+      verbose_output="${results_folder}/${product_type}_${source_store}_${target_store}"
+      verbose_output_pre="${results_folder}/${product_type}_${source_store}_${target_store}_pre"
+      if [ -e "${verbose_output}" ];then
+          rm ${verbose_output}
+      fi
+      if [ -e "${verbose_output_pre}" ];then
+          rm ${verbose_output_pre}
+      fi
 
-	echo "Running test for ${product_type} from ${source_store} to ${target_store}"
-	if [ "${need_convert}" == "CONVERT" ]; then
-	    python convert4tests.py "${product_type}" "${source_store}" "${target_store}" | tee "${verbose_output_pre}"
-	    ret=$?
-	    if [ $ret -ne 0 ]; then
-		echo "Error while launching : python convert4tests.py ${product_type} ${source_store} ${target_store}" | tee -a "${verbose_output_pre}"
-		cleanup
-		return 1
-	    fi
-	fi
-	if [ "${need_convert}" == "INVCONVERT" ]; then
-	    python convert4tests.py "${product_type}" "${target_store}" "${source_store}" | tee "${verbose_output_pre}"
-	    ret=$?
-	    if [ $ret -ne 0 ]; then
-		echo "Error while launching : python convert4tests.py ${product_type} ${target_store} ${source_store}" | tee -a "${verbose_output_pre}"
-		cleanup
-		return 1
-	    fi
-	fi
-	if [ "${need_convert}" == "SAFECONVERT" ]; then
-	    python convert4tests.py "${product_type}" "safe" "${source_store}" | tee "${verbose_output_pre}"
-	    ret=$?
-	    if [ $ret -ne 0 ]; then
-		echo "Error while launching : python convert4tests.py ${product_type} safe ${source_store}" | tee -a "${verbose_output_pre}"
-		cleanup
-		return 1
-	    fi
-	fi
-	if [ "$mode" == "COMPARE_L0" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_compare_l0_products -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "COMPARE" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_compare_products -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "CONVERT_ANY" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "CONVERT_SAFE" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "COG" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "SUBSET" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_subset_of_product -k "${pytest_select}" > "${verbose_output}"
-	fi
-	if [ "$mode" == "EOP_WRITE" ];then
-	    python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "${pytest_select}" > "${verbose_output}"
-	fi
+      echo "Running test for ${product_type} from ${source_store} to ${target_store}"
+      if [ "${need_convert}" == "CONVERT" ]; then
+          echo "Converting ${product_type} from ${source_store} to ${target_store}"
+          echo "python convert4tests.py ${product_type} ${source_store} ${target_store} | tee ${verbose_output_pre}"
+          python convert4tests.py "${product_type}" "${source_store}" "${target_store}" | tee "${verbose_output_pre}"
+          ret=$?
+          if [ $ret -ne 0 ]; then
+            echo "Error while launching : python convert4tests.py ${product_type} ${source_store} ${target_store}" | tee -a "${verbose_output_pre}"
+            cleanup
+            return 1
+          fi
+          echo "Done converting"
+      fi
+      if [ "${need_convert}" == "INVCONVERT" ]; then
+          echo "InvConverting ${product_type} from ${target_store} to ${source_store}"
+          echo "python convert4tests.py ${product_type} ${target_store} ${source_store} | tee ${verbose_output_pre}"
+	  python convert4tests.py "${product_type}" "${target_store}" "${source_store}" | tee "${verbose_output_pre}"
+          ret=$?
+          if [ $ret -ne 0 ]; then
+            echo "Error while launching : python convert4tests.py ${product_type} ${target_store} ${source_store}" | tee -a "${verbose_output_pre}"
+            cleanup
+            return 1
+          fi
+          echo "Done back converting"
+      fi
+      if [ "${need_convert}" == "SAFECONVERT" ]; then
+          echo "SafeConverting ${product_type} from safe to ${source_store}"
+          echo "python convert4tests.py ${product_type} safe ${source_store} | tee ${verbose_output_pre}"
+	  python convert4tests.py "${product_type}" "safe" "${source_store}" | tee "${verbose_output_pre}"
+          ret=$?
+          if [ $ret -ne 0 ]; then
+            echo "Error while launching : python convert4tests.py ${product_type} safe ${source_store}" | tee -a "${verbose_output_pre}"
+            cleanup
+            return 1
+          fi
+          echo "Done safe converting"
+      fi
+      echo "Starting tests"
+      if [ "$mode" == "COMPARE_L0" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_compare_l0_products -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "COMPARE" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_compare_products -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "CONVERT_ANY" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_convert_any_mapping -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "CONVERT_SAFE" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_convert_safe_mapping -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "COG" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_cog -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "SUBSET" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_subset_of_product -k "${pytest_select}" > "${verbose_output}"
+      fi
+      if [ "$mode" == "EOP_WRITE" ];then
+          python -m pytest -v store/test_safe_store_mappings.py::test_eop_write -k "${pytest_select}" > "${verbose_output}"
+      fi
 
-	echo "See verbose output at ${verbose_output}"
-	tail -1 "${verbose_output}"
-	cleanup
+      echo "See verbose output at ${verbose_output}"
+      tail -1 "${verbose_output}"
+      cleanup
     fi
 }
 

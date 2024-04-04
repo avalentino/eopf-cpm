@@ -8,6 +8,8 @@ import xarray
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import not_none
 from eopf.exceptions import AccessorNotOpenError
 from eopf.formatting.decorators import formatable_method, unformatable_method
 from eopf.product.eo_object import EOObject
@@ -33,18 +35,15 @@ class FromAttributesToVariableAccessor(EOAccessor):
         index to extract on the attribute sequence
     """
 
-    store: Optional[EOProductStore] = None
-
     # docstr-coverage: inherited
-    def __init__(self, url: str, *args: Any, **kwargs: Any):
-        super().__init__(url, args, kwargs)
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
+        super().__init__(url, *args, **kwargs)
         self.index: Optional[Any] = None
-
+        self.store: Optional[EOProductStore] = None
         self.attr_name: Optional[str] = None
 
     @property
     def status(self) -> AccessorStatus:
-
         return (
             (AccessorStatus.CLOSE if self.store.status == StorageStatus.CLOSE else AccessorStatus.OPEN)
             if self.store is not None
@@ -90,6 +89,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     @formatable_method()
     def __getitem__(self, key: str) -> EOObject:
+        self.check_is_opened()
         data = self._extract_data(key)
         return EOVariable(data=data)
 
@@ -97,16 +97,16 @@ class FromAttributesToVariableAccessor(EOAccessor):
     def __setitem__(self, key: str, value: EOObject) -> None:
         from eopf.product import EOGroup
 
-        if self.store is None:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
+        store = not_none(self.store)
 
         if not isinstance(value, EOVariable):
             raise NotImplementedError()
 
-        if key not in self.store:
-            self.store[key] = EOGroup()
+        if key not in store:
+            store[key] = EOGroup()
         base_: Union[list[xarray.DataArray], xarray.DataArray]
-        if self.attr_name not in self.store[key].attrs:
+        if self.attr_name not in store[key].attrs:
             if self.index is not None:
                 base_ = [value._data]
             else:
@@ -118,7 +118,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
             else:
                 data = value._data
 
-            tmp = [self.store[key].attrs[self.attr_name]]
+            tmp = [store[key].attrs[self.attr_name]]
             try:
                 tmp.append(*data)
             except TypeError:
@@ -126,27 +126,24 @@ class FromAttributesToVariableAccessor(EOAccessor):
                 tmp.append(data)
             base_ = tmp
         if self.attr_name is not None:
-            self.store.write_attrs(key, {self.attr_name: base_})
+            store.write_attrs(key, {self.attr_name: base_})
 
     def __iter__(self) -> Iterator[str]:
-        if self.store is None:
-            raise AccessorNotOpenError()
-        return iter(self.store)
+        self.check_is_opened()
+        return iter(not_none(self.store))
 
     # docstr-coverage: inherited
     @unformatable_method()
     def is_group(self, path: str) -> bool:
         # to have an harmonized behavior with is_variable
-        if self.store is None:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         return False
 
     # docstr-coverage: inherited
     @unformatable_method()
     def is_variable(self, path: str) -> bool:
-        if self.store is None:
-            raise AccessorNotOpenError()
-        return path in self.store
+        self.check_is_opened()
+        return path in not_none(self.store)
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...) -> None:
@@ -155,14 +152,12 @@ class FromAttributesToVariableAccessor(EOAccessor):
     # docstr-coverage: inherited
     @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
-        if self.store is None:
-            raise AccessorNotOpenError()
-        return self.store.iter(path)
+        self.check_is_opened()
+        return not_none(self.store).iter(path)
 
     def __len__(self) -> int:
-        if self.store is None:
-            raise AccessorNotOpenError()
-        return len(self.store)
+        self.check_is_opened()
+        return len(not_none(self.store))
 
     def _extract_data(self, key: str) -> list[Any]:
         """Retrieve data from the attribute of the element at the given key.
@@ -176,9 +171,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         -------
         list of data
         """
-        if self.store is None:
-            raise AccessorNotOpenError()
-        item = self.store[key]
+        item = not_none(self.store)[key]
         if self.attr_name is not None:
             data = item.attrs[self.attr_name]
         if self.index is not None:
@@ -212,13 +205,13 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
         list of value corresponding to flag meaning
     """
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any):
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
         super().__init__(url, args, kwargs)
         self.flag_values: Optional[list[int]] = None
         self.flag_meanings: Optional[list[str]] = None
-        self.index: Optional[Any] = None
-        self.store: Optional[EOProductStore] = None
-        self.attr_name: Optional[str] = None
+        # ~ self.index: Optional[Any] = None
+        # ~ self.store: Optional[EOProductStore] = None
+        # ~ self.attr_name: Optional[str] = None
 
     def open(
         self,

@@ -1,6 +1,4 @@
-import glob
 from datetime import datetime
-from pathlib import Path
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -11,7 +9,6 @@ from typing import (
     MutableMapping,
     Optional,
     Sequence,
-    TextIO,
     Tuple,
     Union,
 )
@@ -23,16 +20,13 @@ import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import not_none
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
-from eopf.exceptions.errors import (
-    AccessorNotOpenError,
-    MissingArgumentError,
-    XmlXpathError,
-)
+from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
@@ -48,8 +42,8 @@ from eopf.logging.log import EOLogging
 
 @EOAccessorFactory.register_accessor("xmlangles")
 class XMLAnglesAccessor(EOAccessor):
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
         self._namespaces: dict[str, str] = {}
         self._root = None
 
@@ -58,12 +52,19 @@ class XMLAnglesAccessor(EOAccessor):
             raise NotImplementedError()
         super().open()
 
+        if not self.url.isfile():
+            raise FileNotFoundError(f"Can't find file at {self.url}")
+
         # Recover configuration
-        self._root = xml_utils.parse_xml(self.url)
-        try:
-            self._namespaces = kwargs["namespace"]
-        except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+        with self.url.open() as xml_fobj:
+            try:
+                self._root = xml_utils.parse_xml(xml_fobj)
+            except Exception as e:
+                raise XmlParsingError(f"Exception while parsing xml: {e}")
+        if "namespace" not in kwargs:
+            raise TypeError("Missing configuration parameter: 'namespace'")
+        self._namespaces = kwargs["namespace"]
+
         return self
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -86,8 +87,7 @@ class XMLAnglesAccessor(EOAccessor):
         from eopf.formatting import EOFormatterFactory
         from eopf.product import EOVariable
 
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
 
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
@@ -114,7 +114,7 @@ class XMLAnglesAccessor(EOAccessor):
             detectors_set = set()
             bands_set = set()
             max_shape: Any = (-1, -1)
-            # Recover informations about each element in xpath's output (bandId, detectorId, data)
+            # Recover information about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
                 parent_node = element.getparent().getparent().attrib
@@ -139,14 +139,12 @@ class XMLAnglesAccessor(EOAccessor):
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         yield from ()
 
     def __len__(self) -> int:
         """Has no functionality within this accessor"""
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
@@ -155,8 +153,7 @@ class XMLAnglesAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         _, _, xpath = EOFormatterFactory().get_formatter(path)
         if xpath.endswith("Values_List"):
             return False
@@ -169,8 +166,7 @@ class XMLAnglesAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         _, _, xpath = EOFormatterFactory().get_formatter(path)
         if not xpath.endswith("Values_List"):
             return False
@@ -183,8 +179,7 @@ class XMLAnglesAccessor(EOAccessor):
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -193,8 +188,8 @@ class XMLAnglesAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("xmltp")
 class XMLTPAccessor(EOAccessor):
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
         self._namespaces: dict[str, str] = {}
         self._xmltp_value: Any = {}
         self._xmltp_step: Any = {}
@@ -210,7 +205,10 @@ class XMLTPAccessor(EOAccessor):
                 self._namespaces = kwargs["namespace"]
             except KeyError as e:
                 raise MissingArgumentError(f"Missing configuration parameter: {e}")
-            self._root = xml_utils.parse_xml(self.url)
+            if not self.url.isfile():
+                raise FileNotFoundError(f"Can't find file {self.url}")
+            with self.url.open() as xml_fobj:
+                self._root = xml_utils.parse_xml(xml_fobj)
             super().open()
         else:
             # do nothing
@@ -264,8 +262,8 @@ class XMLTPAccessor(EOAccessor):
         """
         from eopf.product import EOVariable
 
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
+
         filtered: Optional[str] = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, key, namespaces=self._namespaces),
         )
@@ -275,14 +273,12 @@ class XMLTPAccessor(EOAccessor):
         return EOVariable(name=key, data=self._get_tie_points_data(key))
 
     def __iter__(self) -> Iterator[str]:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         raise NotImplementedError()
 
     def __len__(self) -> int:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
         """Has no functionality within this store"""
+        self.check_is_opened()
         return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
@@ -291,14 +287,14 @@ class XMLTPAccessor(EOAccessor):
         pass
 
     def is_group(self, path: str) -> bool:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
+
         # xmlTP accessor only returns variables
         return False
 
     def is_variable(self, path: str) -> bool:
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
+
         filtered: Optional[str] = xml_utils.filter_pos_list(
             xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces),
         )
@@ -308,8 +304,7 @@ class XMLTPAccessor(EOAccessor):
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
-        if self.status != AccessorStatus.OPEN:
-            raise AccessorNotOpenError()
+        self.check_is_opened()
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -320,12 +315,11 @@ class XMLTPAccessor(EOAccessor):
 class XMLManifestAccessor(EOAccessor):
     KEYS = ["CF", "OM_EOP"]
 
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__(url)
-        self.url = next(glob.iglob(url), url)
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        super().__init__(url, *args, **kwargs)
+        self.url = self.url.glob("")[0] if self.url.glob("") else self.url
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
-        self._xml_fobj: Optional[TextIO] = None
         self._product_name = str()
         self._pattern_writer: Optional[PatternWriter] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
@@ -364,12 +358,12 @@ class XMLManifestAccessor(EOAccessor):
 
         # open the manifest xml
         super().open(mode=mode)
-        self._xml_fobj = open(self.url, mode="r")
+        if not self.url.isfile():
+            raise FileNotFoundError(f"Can't find file at {self.url}")
         return self
 
     def close(self) -> None:
         super().close()
-        self._xml_fobj = None
         if self._pattern_writer is not None:
             self._pattern_writer.close()
             pass
@@ -387,8 +381,7 @@ class XMLManifestAccessor(EOAccessor):
         ----------
         The CF an OM_EOP dictionary as attributes of a EOGroup: MutableMapping[str, Any]:
         """
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
 
         if self._parsed_xml is None:
             self._parse_xml()
@@ -608,8 +601,8 @@ class XMLManifestAccessor(EOAccessor):
         # parse the input string for relative file path
         # and wanted dims, perform checks on them
         rel_file_path, wanted_dims = path_and_dims.split(":")
-        file_path = (Path(self.url).parent / rel_file_path).resolve()
-        if not file_path.is_file():
+        file_path = self.url.dirname() / rel_file_path
+        if not file_path.isfile():
             raise XmlManifestNetCDFError(f"NetCDF file {file_path} does NOT exist")
         if len(wanted_dims) < 1:
             raise XmlManifestNetCDFError("No dimensions are required")
@@ -619,7 +612,7 @@ class XMLManifestAccessor(EOAccessor):
 
         # open netcdf file and read the dims and shape of fist var
         try:
-            ncs = EONetCDFAccessor(str(file_path))
+            ncs = EONetCDFAccessor(file_path)
             ncs.open()
             var = ncs[list(ncs.iter("/"))[0]]
             if isinstance(var, EOVariable):
@@ -672,7 +665,7 @@ class XMLManifestAccessor(EOAccessor):
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
                         self._product_name,
-                        self.url,
+                        self.url.path,
                     ),
                 )
             if formatter_name == text_formatter_name:
@@ -733,8 +726,7 @@ class XMLManifestAccessor(EOAccessor):
         Iterator[str]:
             An iterator over self.KEYS
         """
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         return iter([])
 
     def _parse_xml(self) -> None:
@@ -747,13 +739,13 @@ class XMLManifestAccessor(EOAccessor):
         XmlParsingError
             Any error while parsing the xml
         """
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
 
-        try:
-            self._parsed_xml = xml_utils.parse_xml(self._xml_fobj)
-        except Exception as e:
-            raise XmlParsingError(f"Exception while computing xfdu dom: {e}")
+        with self.url.open() as xml_fobj:
+            try:
+                self._parsed_xml = xml_utils.parse_xml(xml_fobj)
+            except Exception as e:
+                raise XmlParsingError(f"Exception while computing xfdu dom: {e}")
 
     def __len__(self) -> int:
         """Has no functionality within this store"""
@@ -763,25 +755,21 @@ class XMLManifestAccessor(EOAccessor):
         self.write_attrs(key, value.attrs)
 
     def is_group(self, path: str) -> bool:
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         return True
 
     def is_variable(self, path: str) -> bool:
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         return False
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
-        if self._xml_fobj is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         yield from ()
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
-        if self._pattern_writer is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        self._pattern_writer[group_path] = attrs
+        self.check_is_opened()
+        not_none(self._pattern_writer)[group_path] = attrs
 
 
 class PatternWriter:
@@ -791,15 +779,14 @@ class PatternWriter:
 
     """
 
-    _singleton_by_url: WeakValueDictionary[str, "PatternWriter"] = WeakValueDictionary()
+    _singleton_by_url: WeakValueDictionary[AnyPath, "PatternWriter"] = WeakValueDictionary()
 
-    def __init__(self, url: str, templates_path: str, template_name: str):
+    def __init__(self, url: AnyPath, templates_path: str, template_name: str):
         env = Environment(loader=FileSystemLoader(templates_path), autoescape=True)
         self._template = env.get_template(template_name)
         self._url = url
         self._context_data: dict[str, dict[str, Any]] = dict()  # dict of attributes by group path
         self._ref_count: int = 1
-        self._buitin_open = open
 
     def __del__(self) -> None:
         if self._ref_count != 0:
@@ -821,11 +808,16 @@ class PatternWriter:
         """Write the file. Automatically called when all writers on an url are closed or deleted."""
         output = self._template.render(self._context_data)
 
-        with self._buitin_open(self._url, "w") as f:
+        with self._url.open(mode="w") as f:
             f.write(output)
 
     @classmethod
-    def sync_writer(cls: type["PatternWriter"], url: str, templates_path: str, template_name: str) -> "PatternWriter":
+    def sync_writer(
+        cls: type["PatternWriter"],
+        url: AnyPath,
+        templates_path: str,
+        template_name: str,
+    ) -> "PatternWriter":
         """Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
             Writing different patterns on one url is not supported.
         Parameters
@@ -1047,10 +1039,10 @@ class XMLMultipleFilesAccessor(EOAccessor):
         url to the target accessor
     """
 
-    def __init__(self, url: str, **kwargs: Any) -> None:
-        super().__init__("")
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
         self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[str] = [p for p in glob.iglob(url)]
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
         if len(self.urls) == 0:
             raise FileNotFoundError(f"No files found in {url}")
         self._source_order: List[str] = []
@@ -1079,7 +1071,10 @@ class XMLMultipleFilesAccessor(EOAccessor):
             raise TypeError(f"Missing configuration parameter: {e}")
 
         self._sort_source_urls()
-        self._root = [xml_utils.parse_xml(url) for url in self.urls]
+        self._root = []
+        for url in self.urls:
+            with url.open() as xml_fobj:
+                self._root.append(xml_utils.parse_xml(xml_fobj))
         return self
 
     def _sort_source_urls(self) -> None:
@@ -1088,7 +1083,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         """
         sorted_urls = []
         for src_id in self._source_order:
-            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url])
+            sorted_urls += sorted([matching_url for matching_url in self.urls if src_id in matching_url.path])
         self.urls = sorted_urls
 
     def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:

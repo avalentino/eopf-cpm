@@ -1,6 +1,6 @@
 {
     "quality_checks": {
-       "processing_units": [
+        "processing_units": [
             {
                 "check_id": "QC_Absolute_Orbit",
                 "check_version": "0.0.1",
@@ -13,7 +13,8 @@
                 "aux_data": [],
                 "message_if_passed": "Check pass",
                 "message_if_failed": "Check fail"
-            },{
+            },
+            {
                 "check_id": "QC_Relative_orbit",
                 "check_version": "0.0.1",
                 "module": "eopf.qualitycontrol.configs.common_qc.qc_relative_orbit",
@@ -25,7 +26,8 @@
                 "aux_data": [],
                 "message_if_passed": "Check pass",
                 "message_if_failed": "Check fail"
-            },{
+            },
+            {
                 "check_id": "QC_Sensing_Time",
                 "check_version": "0.0.1",
                 "module": "eopf.qualitycontrol.configs.common_qc.qc_sensing_time",
@@ -34,7 +36,8 @@
                 "aux_data": [],
                 "message_if_passed": "Check pass",
                 "message_if_failed": "Check fail"
-            },{
+            },
+            {
                 "check_id": "QC_Product_Valid",
                 "check_version": "0.0.1",
                 "module": "eopf.qualitycontrol.configs.common_qc.qc_product_valid",

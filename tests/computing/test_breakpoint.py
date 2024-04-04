@@ -4,15 +4,18 @@ from unittest import mock
 
 import pytest
 
+from eopf import EOZarrStore
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.computing import eopf_breakpoint_decorator, eopf_class_breakpoint_decorator
-from eopf.computing.breakpoint import BreakMode, _retrieve_product, _write_product
+from eopf.computing.breakpoint import BreakMode, __retrieve_product, __write_product
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 
 
 def fake_write(*args, **kwargs):
-    return "writed"
+    return "writen"
 
 
 def fake_retrieve(*args, **kwargs):
@@ -20,7 +23,7 @@ def fake_retrieve(*args, **kwargs):
 
 
 def fake_func(*args, **kwargs):
-    return "produced"
+    return {"out": "produced"}
 
 
 class FakeClass:
@@ -39,11 +42,10 @@ class FakeClass:
 
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
-    fake_retrieve_product = init_product("product", url=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"))
-    with fake_retrieve_product.open(mode=OpeningMode.CREATE):
-        fake_retrieve_product.write()
-        url = fake_retrieve_product.store.url
-    return url
+    fake_retrieve_product = init_product("product")
+    with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["fake_retrieve_computing"] = fake_retrieve_product
+    return AnyPath.cast(OUTPUT_DIR) / "fake_retrieve_computing.zarr"
 
 
 @pytest.fixture
@@ -56,56 +58,68 @@ def fake_url():
     "allowed_mode, breakpoint_params, expected_data, expected_exception",
     [
         (
-            [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-            {"break_mode": BreakMode.RETRIEVE, "storage": "fake_storage", "store_params": {}},
-            "retrieved",
+            (BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP),
+            {
+                "break_mode": BreakMode.RETRIEVE,
+                "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}},
+            },
+            {"out": "retrieved"},
             [],
         ),
         (
-            [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-            {"break_mode": BreakMode.FORCE_WRITE, "storage": "fake_storage", "store_params": {}},
-            "writed",
+            (BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP),
+            {
+                "break_mode": BreakMode.FORCE_WRITE,
+                "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}},
+            },
+            {"out": "writen"},
             [],
         ),
         (
-            [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-            {"break_mode": BreakMode.SKIP, "storage": "fake_storage", "store_params": {}},
-            "produced",
+            (BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP),
+            {"break_mode": BreakMode.SKIP, "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}}},
+            {"out": "produced"},
             [],
         ),
         (
-            [],
-            {"break_mode": BreakMode.SKIP, "storage": "fake_storage", "store_params": {}},
-            "produced",
-            [],
-        ),
-        (
-            [],
-            {"break_mode": BreakMode.FORCE_WRITE, "storage": "fake_storage", "store_params": {}},
-            "produced",
+            (),
+            {"break_mode": BreakMode.SKIP, "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}}},
+            {"out": "produced"},
             [],
         ),
         (
-            [],
-            {"break_mode": BreakMode.RETRIEVE, "storage": "fake_storage", "store_params": {}},
-            "produced",
-            [],
-        ),
-        (
-            [BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP],
-            {"break_mode": BreakMode.RETRIEVE, "storage": "", "store_params": {}},
-            "produced",
+            (),
+            {
+                "break_mode": BreakMode.FORCE_WRITE,
+                "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}},
+            },
+            {"out": "produced"},
             [],
         ),
         (
+            (),
+            {
+                "break_mode": BreakMode.RETRIEVE,
+                "storage_dict": {"out": {"storage": "fake_storage", "store_params": {}}},
+            },
+            {"out": "produced"},
             [],
-            {"break_mode": "fake_mode", "storage": "", "store_params": {}},
+        ),
+        (
+            (BreakMode.FORCE_WRITE, BreakMode.RETRIEVE, BreakMode.SKIP),
+            {"break_mode": BreakMode.RETRIEVE, "storage_dict": {"out": {"storage": "", "store_params": {}}}},
+            {"out": "retrieved"},
+            [],
+        ),
+        (
+            (),
+            {"break_mode": "fake_mode", "storage_dict": {"out": {"storage": "", "store_params": {}}}},
             "",
-            [(ValueError, "Invalid value given for break_mode: .*")],
+            [(ValueError, ".* is not a valid BreakMode")],
         ),
         (
-            [],
-            {"break_mode": 1, "storage": "", "store_params": {}},
+            (),
+            {"break_mode": 1, "storage_dict": {"out": {"storage": "", "store_params": {}}}},
             "",
             [(TypeError, "Unrecognized break_mode .* should be an instance of BreakMode but is .*")],
         ),
@@ -134,7 +148,7 @@ def test_breakpoint_on_func(allowed_mode, breakpoint_params, expected_data, expe
         if (
             breakpoint_params["break_mode"] == BreakMode.RETRIEVE
             and BreakMode.RETRIEVE in allowed_mode
-            and breakpoint_params["storage"]
+            and breakpoint_params["storage_dict"]
         ):
             with mock.patch("tests.computing.test_breakpoint.fake_retrieve", return_value=None):
                 wrapper = eopf_breakpoint_decorator(
@@ -151,7 +165,7 @@ def test_breakpoint_on_func(allowed_mode, breakpoint_params, expected_data, expe
 @pytest.mark.parametrize(
     "wrapped_methods, expected_calls",
     [
-        ([], 3),
+        ([], 0),
         (["run"], 1),
         (["other"], 1),
         (["run", "other"], 2),
@@ -178,32 +192,22 @@ def test_breakpoint_on_class(wrapped_methods, expected_calls):
                     FakeClass,
                 )
             WrappedClass()
-        assert f.call_count == expected_calls
+            assert f.call_count == expected_calls
 
 
 @pytest.mark.unit
-def test_write_product():
-    with (
-        mock.patch("eopf.product.eo_product.EOProduct.open") as open_product,
-        mock.patch("eopf.product.eo_product.EOProduct.write", return_value=None) as write_product,
-    ):
-        _write_product(EOProduct(""), "product.zarr")
-    assert open_product.call_count == 2
-    assert all(
-        ("mode", mode) in kwargs
-        for mode, kwargs in zip(
-            [OpeningMode.CREATE, OpeningMode.OPEN],
-            [c.kwargs.items() for c in open_product.call_args_list],
-        )
-    )
-    assert write_product.call_count == 1
+def test_write_product(OUTPUT_DIR):
+    product = __write_product(EOProduct(""), OUTPUT_DIR)
+    assert file_utils.exists(os.path.join(OUTPUT_DIR, "product.zarr"))
+    assert isinstance(product, EOProduct)
+    AnyPath.cast(os.path.join(OUTPUT_DIR, "product.zarr")).rm(recursive=True)
 
 
 @pytest.mark.unit
 def test_retrieve_product(fake_retrieve_product, fake_url):
-    product = _retrieve_product(storage=fake_retrieve_product)
+    product = __retrieve_product(storage=fake_retrieve_product)
+    print(type(product))
     assert isinstance(product, EOProduct)
-    assert product.store.url == fake_retrieve_product
 
-    product = _retrieve_product(fake_url)
+    product = __retrieve_product(fake_url)
     assert product is None

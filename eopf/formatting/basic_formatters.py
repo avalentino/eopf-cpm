@@ -14,7 +14,7 @@ class ToStr(EOAbstractFormatter):
     name = "to_str"
 
     # docstr-coverage: inherited
-    def format(self, input: Any) -> str:
+    def _format(self, input: Any) -> str:
         """Convert input to string
 
         Parameters
@@ -37,13 +37,43 @@ class ToStr(EOAbstractFormatter):
             raise FormattingError(f"{e}")
 
 
+class ToLowerStr(EOAbstractFormatter):
+    """Formatter for string conversion to lowercase"""
+
+    # docstr-coverage: inherited
+    name = "to_str_lower"
+
+    # docstr-coverage: inherited
+    def _format(self, input: Any) -> str:
+        """Convert input to string
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        str:
+            String representation of the input
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return str(input).lower()
+        except Exception as e:
+            raise FormattingError(f"{e}")
+
+
 class ToFloat(EOAbstractFormatter):
     """Formatter for float conversion"""
 
     # docstr-coverage: inherited
     name = "to_float"
 
-    def format(self, input: Any) -> float:
+    def _format(self, input: Any) -> float:
         """Convert input to float
 
         Parameters
@@ -72,7 +102,7 @@ class ToInt(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_int"
 
-    def format(self, input: Any) -> Union[int, float]:
+    def _format(self, input: Any) -> Union[int, float]:
         """Convert input to int
 
         Parameters
@@ -103,7 +133,7 @@ class ToBool(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_bool"
 
-    def format(self, input: Any) -> bool:
+    def _format(self, input: Any) -> bool:
         """Convert input to boolean
 
         Parameters
@@ -129,7 +159,7 @@ class ToBool(EOAbstractFormatter):
 class IsOptional(EOAbstractFormatter):
     name = "is_optional"
 
-    def format(self, input: Any) -> Any:
+    def _format(self, input: Any) -> Any:
         """Silent formatter, used only for parsing the path
         logic is present in stac_mapper method of XMLManifestAccessor
 
@@ -155,7 +185,7 @@ class ToNanom(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_microm_from_nanom"
 
-    def format(self, input: Any) -> float:
+    def _format(self, input: Any) -> float:
         """Convert input to float
 
         Parameters

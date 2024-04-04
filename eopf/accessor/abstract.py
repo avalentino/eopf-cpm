@@ -6,6 +6,8 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
 
@@ -31,16 +33,23 @@ class EOAccessor(MutableMapping[str, Any]):
     ----------
     """
 
-    item_format = "default"
+    accessor_id = "default"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
-        self.url = url
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
         self._scale_and_mask = True
+        self._kwargs = kwargs
+        eopf_config = EOConfiguration()
+
+        if "mask_apply" not in kwargs:
+            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
+        if "scale_apply" not in kwargs:
+            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
@@ -243,10 +252,28 @@ class EOAccessor(MutableMapping[str, Any]):
     def strip_config(conf: dict[str, Any]) -> dict[str, Any]:
         """
         Remove from this config any elements that can be handled at access time
-        for exemple the target_type in meme_map can be modified at access time
+        for example the target_type in meme_map can be modified at access time
 
         """
         return conf
+
+    def check_is_opened(self) -> None:
+        """
+        Check if the accessor is opened. Raises an exception if not.
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        StoreNotOpenError
+            Trying to use an accessor before opening it.
+
+        See Also
+        --------
+        """
+        if self.status is not AccessorStatus.OPEN:
+            raise AccessorNotOpenError("Accessor must be opened before using it")
 
 
 class EOReadOnlyAccessor(EOAccessor):

@@ -1,23 +1,13 @@
-import warnings
-from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Iterable, Optional, Tuple, Union
+from abc import ABC
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
 
 from xarray.backends import zarr
 
-from eopf.common import path_utils
-from eopf.common.constants import OpeningMode
-from eopf.exceptions import (
-    EOObjectMultipleParentError,
-    InvalidProductError,
-    StoreNotDefinedError,
-    StoreNotOpenError,
-)
+from eopf.config.config import EOConfiguration
+from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
-from eopf.product.utils import join_eo_path
-from eopf.store import EOProductStore, StorageStatus
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_group import EOGroup
     from eopf.product.eo_product import EOProduct
 
 
@@ -25,10 +15,11 @@ if TYPE_CHECKING:  # pragma: no cover
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 
-class EOObject(EOAbstract):
+class EOObject(EOAbstract, ABC):
     """Abstract class implemented by EOGroup and EOVariable.
-    Provide local attributes, and both local and inherited coordinates.
+    Provide local attribute.
     Implement product affiliation and path access.
+    Doesn't implement the attrs.
 
     Parameters
     ----------
@@ -43,20 +34,26 @@ class EOObject(EOAbstract):
     def __init__(
         self,
         name: str,
-        parent: "Optional[EOGroup]" = None,
+        parent: Optional[Self] = None,
         dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
     ) -> None:
         self._name: str = name
-        self._parent: Optional["EOGroup"] = None
+        self._parent: Optional[EOObject] = parent
         self._repath(name, parent)
         self.assign_dims(dims=dims)
-        # consider dirty at creation
-        self._dirty = True
+        self._kwargs = kwargs
+
+        # Still needed ?
+        if "mask_apply" not in kwargs:
+            self._kwargs["mask_apply"] = EOConfiguration().get("product__mask_apply")
+        if "scale_apply" not in kwargs:
+            self._kwargs["scale_apply"] = EOConfiguration().get("product__scale_apply")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
 
-    def assign_dims(self, dims: Iterable[str]) -> None:
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
         """Assign dimension to this object
 
         Parameters
@@ -64,13 +61,13 @@ class EOObject(EOAbstract):
         dims: Iterable[str], optional
             dimensions to assign
         """
+
         if dims:
             self.attrs[DIMENSIONS_NAME] = dims
         elif not dims and DIMENSIONS_NAME in self.attrs:
             del self.attrs[DIMENSIONS_NAME]
-        self._dirty = True
 
-    def _repath(self, name: str, parent: "Optional[EOGroup]") -> None:
+    def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
         This method won't repath the object in a way that result in it being the child of multiple product,
         or at multiple path.
@@ -96,20 +93,6 @@ class EOObject(EOAbstract):
 
         self._name = name
         self._parent = parent
-        self._dirty = True
-
-    @property
-    def coordinates(self) -> MappingProxyType[str, "EOObject"]:
-        """MappingProxyType[str, "EOObject"]: Coordinates defined by this object"""
-        if self.parent is None:
-            warnings.warn("Coordinates can't be retrieved from an EOObject outside an EOProduct")
-            return MappingProxyType({})
-        coords_group = self.product.coordinates.get("/")
-        # Product has no coordinates group ?
-        if coords_group is None:
-            return MappingProxyType({})
-        coords_list = coords_group._find_by_dim(self.dims)
-        return MappingProxyType({coord.path: coord for coord in coords_list})
 
     @property
     def dims(self) -> tuple[str, ...]:
@@ -122,17 +105,14 @@ class EOObject(EOAbstract):
         return self._name
 
     @property
-    def dirty(self) -> bool:
+    def is_root(self) -> "bool":
         """
-        Get the dirty flag if the content was modified, usefull to know if we need to write it
-        Returns
-        -------
-        the dirty flag
+        Default to not being the root
         """
-        return self._dirty
+        return False
 
     @property
-    def parent(self) -> "Optional[EOGroup]":
+    def parent(self) -> Optional["EOObject"]:
         """
         Parent Container/Product of this object in it's Product.
 
@@ -148,11 +128,16 @@ class EOObject(EOAbstract):
         if self.parent is None:
             return self.name
         else:
-            return join_eo_path(self.parent.path, self.name)
+            from pathlib import PurePosixPath
+
+            return str(PurePosixPath(self.parent.path) / self.name)
 
     # docstr-coverage: inherited
     @property
     def product(self) -> "EOProduct":
+        """
+        go down to the trunk of the tree to get the product
+        """
         if self.parent is None:
             raise InvalidProductError("Undefined parent")
         return self.parent.product
@@ -162,39 +147,25 @@ class EOObject(EOAbstract):
     def relative_path(self) -> Iterable[str]:
         rel_path: list[str] = list()
         if self.parent is not None:
-            if self.parent._is_root:
+            if self.parent.is_root:
                 return ["/"]
             rel_path.extend(self.parent.relative_path)
             rel_path.append(self.parent.name)
         return rel_path
 
     # docstr-coverage: inherited
-    @property
-    def store(self) -> Optional[EOProductStore]:
-        return self.product.store if self.parent is not None else None
-
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         return self.attrs.update(attrs)
 
-    # docstr-coverage: inherited
-    def write(self) -> None:
-        if self.store is None:  # pragma: no cover
-            raise StoreNotDefinedError("Store must be defined to write")
-        if self.store.status == StorageStatus.CLOSE and self.store.mode not in [
-            OpeningMode.CREATE,
-            OpeningMode.UPDATE,
-            OpeningMode.APPEND,
-        ]:
-            raise StoreNotOpenError("Store must be open and in correct mode to write")
-        self.store[path_utils.join_path(*self.relative_path, self.name, sep=self.store.sep)] = self
+    def replace_attrs(self, attrs: dict[str, Any]) -> None:
+        """
+        Replace attrs with new attrs
 
-    def _find_by_dim(self, dims: Iterable[str], shape: Optional[tuple[int, ...]] = None) -> list["EOObject"]:
-        for dim_index, dim_name in enumerate(dims):
-            if dim_name in self.dims:
-                if shape:
-                    self_shape = getattr(self, "shape", None)
-                    self_dim_index = self.dims.index(dim_name)
-                    if not self_shape or shape[dim_index] != self_shape[self_dim_index]:
-                        continue
-                return [self]
-        return []
+        Parameters
+        ----------
+        attrs: dict[str, Any]
+            new attrs to replace the current ones
+
+        """
+        self.attrs.clear()
+        return self.attrs.update(attrs)

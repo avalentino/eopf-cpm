@@ -1,0 +1,95 @@
+# Triggering payload example
+# Any tag with #Optional can be absent from the payload
+#
+---
+# > general configuration will populate the EOConfiguration dictionary,
+# The priority policy of parameters is this one :
+# config_files > general_configuration > env variables starting with EOPF_
+general_configuration: # Optional
+  logging:
+    level: DEBUG
+  # setup a basic logging configuration
+  triggering__use_basic_logging: true
+  # Wait before stopping the dask cluster, useful for LocalCluster to access the dashboard before exit
+  triggering__wait_before_exit: 90
+  # Export the dask graph for variables at writing time
+  ###dask__export_graphs: ./graphs/
+# > breakpoints: activate intermediate data dump
+# see eopf.computing.breakpoint
+# WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
+# FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
+# RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
+
+# > worflow : define the processing unit orchestration workflow
+# the workflow should describe an acyclic graph
+workflow:
+- name: new_processor
+  # Activate or not this unit, if not actived its outputs will not be available
+  active : true # Optional
+  # python module to import from
+  module: simple_processor_module.simple_processor_example
+  # python class to import from the module
+  processing_unit: MyNewProcessor
+  # input products IDs
+  inputs: # Optional
+    # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
+    l1: new_product # Here, the "l1" key must match the key of the input dictionary of the processing unit
+  # Input auxiliary files
+   # outputs : Optional , will write the designated outputs using the I/O output Id
+  outputs: # Optional
+    # "processing_unit_output_name" : "I/O output id"
+    l1_sum_data: output # Here, the "l1b" key must match the key of the output dictionary of the processing unit
+
+# > I/O section describe all I/O parameters
+I/O:
+  # input products descriptions and access parameters
+  input_products:
+  - id: new_product
+    path: $EOPF_ROOT/docs/build/new_zarr_product.zarr # EDIT THIS PATH
+    store_type: zarr
+    store_params:
+    # storage options directly in the payload ( not recommended )
+      storage_options :
+        key : <key>
+        secret : <secret>
+        client_kwargs :
+          endpoint_url : <url>
+          region_name : <region>
+  # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
+  # Outputs descriptors
+  output_products:
+  - id: output
+    path: $EOPF_ROOT/docs/build/new_processor_output.zarr # EDIT THIS PATH
+    # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
+    type: filename
+    # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
+    opening_mode: "CREATE_OVERWRITE"
+    # The store type to use
+    store_type: zarr
+    # Any access parameters
+    store_params: {}
+  - id: outputs
+    path: "./finals/"
+    opening_mode: "CREATE_OVERWRITE"
+    type: folder
+    store_type: zarr
+    store_params: {}
+# > dask_context : Dask context configuration, see eopf.daskconfig.dask_context_manager
+dask_context: # Optional
+  # on of ClusterType
+  cluster_type: local
+  # All these parameters will be directly given to the dask cluster constructor for example LocalCluster
+  cluster_config:
+    n_workers : 6
+    threads_per_worker : 1
+  # All these parameters will be directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
+  client_config: {}
+  # Activate the dask performance report file writing in this file
+  performance_report_file: report.html
+# > logging : Any logging file(s) to load to the EOLogging facility
+logging: # Optional
+  - "$EOPF_ROOT/docs/source/quickstart/demo/logging_conf/logging_proto_s2_msi.json" # EXPORT THE ENVIRONMENT VARIABLE
+# > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
+config: # Optional
+  - "$EOPF_ROOT/docs/source/quickstart/demo/conf_s2_msi_expert.toml"
+# > secret : Any secret files to be loaded in the secrets dictionary of EOConfiguration

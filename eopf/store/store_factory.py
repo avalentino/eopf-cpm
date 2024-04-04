@@ -1,5 +1,6 @@
 from typing import Any, Callable, Optional, Type
 
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.store import EOProductStore
 
@@ -21,7 +22,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_store_by_file(
         cls,
-        file_path: str,
+        file_path: AnyPath,
         storage_options: Optional[dict[str, Any]] = None,
     ) -> Type[EOProductStore]:
         """
@@ -35,7 +36,7 @@ class EOStoreFactory:
 
         """
         for store_type in cls.product_formats.values():
-            if store_type.guess_can_read(file_path, storage_options):
+            if store_type.guess_can_read(file_path):
                 return store_type
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
 

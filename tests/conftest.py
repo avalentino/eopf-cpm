@@ -1,32 +1,36 @@
-import json
 import os
-import shutil
 from datetime import timedelta
 
-import dask.distributed
+import dask.config
 import pytest
-
-# import required dask fixtures :
-# dask_solomulti require client.
-# client require loop and cluster_fixture.
-from distributed.utils_test import (  # noqa # pylint: disable=unused-import
-    cleanup,
-    client,
-    cluster_fixture,
-    loop,
-)
+import yaml
 from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import init_from_eo_configuration
 
-from .data_retrieval import EMBEDED_TEST_DATA_PATH, MAPPING_PATH, TEST_DATA_PATH
+from .data_retrieval import (
+    EMBEDED_TEST_DATA_PATH,
+    MAPPING_PATH,
+    S3_CONFIG_REAL,
+    S3_OUTPUT_CONFIG_REAL,
+    S3_OUTPUT_TEST_DATA_PATH,
+    S3_OUTPUT_TEST_DATA_PROTOCOL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+    TEST_DATA_PATH,
+)
 from .utils import glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#
+PARENT_DATA_PATH = os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), ".."))
+TRIGGER_TEMPLATE_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "triggering", "example", "trigger.yaml")
+
+os.environ["EOPF_ROOT"] = os.path.join(PARENT_DATA_PATH, "eopf")
+os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
 
 
 def pytest_addoption(parser):
@@ -67,8 +71,10 @@ def INPUT_DIR():
 def OUTPUT_DIR(tmp_path):
     """Path to the folder where the output data should be written"""
     if output_folder := os.environ.get("TEST_OUTPUT_FOLDER"):
+        if not os.path.exists(output_folder):
+            os.makedirs(output_folder)
         yield output_folder
-        shutil.rmtree(output_folder)
+        # shutil.rmtree(output_folder)
     else:
         yield tmp_path
 
@@ -91,149 +97,161 @@ def EMBEDED_TEST_DATA_FOLDER():
 
 
 @pytest.fixture(scope="session")
-def S1_L1_GRD_MAPPING(MAPPING_FOLDER: str):
+def S01SIWGRH_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_L1_GRH_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWGRH.json")
 
 
 @pytest.fixture(scope="session")
-def S1_L1_SLC_MAPPING(MAPPING_FOLDER: str):
+def S01SIWSLC_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_L1_SLC_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWSLC.json")
 
 
 @pytest.fixture(scope="session")
-def S1_L0_IW_MAPPING(MAPPING_FOLDER: str):
+def S01SIWRAW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW IW Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SIWRAW_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWRAW.json")
 
 
 @pytest.fixture(scope="session")
-def S1_L0_SM_MAPPING(MAPPING_FOLDER: str):
+def S01SSMRAW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW SM Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SSMRAW_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SSMRAW.json")
 
 
 @pytest.fixture(scope="session")
-def S1_L0_EW_MAPPING(MAPPING_FOLDER: str):
+def S01SEWRAW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW EW Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SEWRAW_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SEWRAW.json")
 
 
 @pytest.fixture(scope="session")
-def S1_L0_WV_MAPPING(MAPPING_FOLDER: str):
+def S01SWVRAW_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 RAW WV Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1SWVRAW_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SWVRAW.json")
 
 
 @pytest.fixture(scope="session")
-def S1_IW_OCN_MAPPING(MAPPING_FOLDER: str):
+def S01SIWOCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN IW 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_OCN_IW_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SIWOCN.json")
 
 
 @pytest.fixture(scope="session")
-def S1_SM_OCN_MAPPING(MAPPING_FOLDER: str):
+def S01SSMOCN_MAPPING(MAPPING_FOLDER: str):
     """Path to a S1 OCN SM 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S1_OCN_SM_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S01SSMOCN.json")
 
 
 @pytest.fixture(scope="session")
-def S2_L0_MAPPING(MAPPING_FOLDER: str):
+def S02MSIL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 Level 0 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2_L0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL0_.json")
 
 
 @pytest.fixture(scope="session")
-def S2_MSIL1C_MAPPING(MAPPING_FOLDER: str):
+def S02MSIL1C_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL1C mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2_MSIL1C_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL1C.json")
 
 
 @pytest.fixture(scope="session")
-def S2_MSIL2A_MAPPING(MAPPING_FOLDER: str):
-    """Path to a S2 MSIL1C mapping"""
-    return os.path.join(MAPPING_FOLDER, "S2_MSIL2A_mapping.json")
+def S02MSIL2A_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S2 MSIL2A mapping"""
+    return os.path.join(MAPPING_FOLDER, "S02MSIL2A.json")
 
 
 @pytest.fixture(scope="session")
-def S3_L0_OL_MAPPING(MAPPING_FOLDER: str):
+def S03OLCL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_OLC__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3OLCL0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCL0_.json")
 
 
 @pytest.fixture(scope="session")
-def S3_L0_SL_MAPPING(MAPPING_FOLDER: str):
+def S03SLSL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_SLS_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3SLSL0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSL0_.json")
 
 
 @pytest.fixture(scope="session")
-def S3_L0_MW_MAPPING(MAPPING_FOLDER: str):
+def S03MWRL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 LEVEL 0 mapping"""
     print("\nS3_L0_MW__MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3MWRL0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03MWRL0_.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SR_0_MAPPING(MAPPING_FOLDER: str):
+def S03ALTL0__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR  0 mapping"""
     print("\nS3_L0_ALT_MAPPING = ")
 
-    return os.path.join(MAPPING_FOLDER, "S3ALTL0_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03ALTL0_.json")
 
 
 @pytest.fixture(scope="session")
-def S3_OL_1_MAPPING(MAPPING_FOLDER: str):
+def S03OLCERR_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 OL LEVEL 1 ERR mapping"""
+    return os.path.join(MAPPING_FOLDER, "S03OLCERR.json")
+
+
+@pytest.fixture(scope="session")
+def S03OLCEFR_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCEFR.json")
 
 
 @pytest.fixture(scope="session")
-def S3_OL_2_MAPPING(MAPPING_FOLDER: str):
+def S03OLCLFR_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_2_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCLFR.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SL_1_RBT_MAPPING(MAPPING_FOLDER: str):
+def S03SLSRBT_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 1 RBT mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SL_1_RBT_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSRBT.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SL_2_LST_MAPPING(MAPPING_FOLDER: str):
+def S3SLSFRP_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S3 SL 2 FRP mapping"""
+    return os.path.join(MAPPING_FOLDER, "S03SLSFRP.json")
+
+
+@pytest.fixture(scope="session")
+def S03SLSLST_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SL 2 LST mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SL_2_LST_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03SLSLST.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SY_2_SYN_MAPPING(MAPPING_FOLDER: str):
+def S03SYNL2__MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SY 2 SYN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SY_2_SYN_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03SYNL2_.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SR_1_SRA_MAPPING(MAPPING_FOLDER: str):
+def S03AHRL1B_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 1 SRA mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SR_1_SRA_BS_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03AHRL1B.json")
 
 
 @pytest.fixture(scope="session")
-def S3_SR_2_LAN_HY_MAPPING(MAPPING_FOLDER: str):
+def S03AHRL2H_MAPPING(MAPPING_FOLDER: str):
     """Path to a S3 SR 2 LAN mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_SRA_HY_L2H_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03AHRL2H.json")
 
 
 @pytest.fixture
 def TEST_MAPPING(MAPPING_FOLDER: str):
     """Path to the S3 OL LEVEL 1 mapping"""
-    return os.path.join(MAPPING_FOLDER, "S3_OL_1_mapping.json")
+    return os.path.join(MAPPING_FOLDER, "S03OLCEFR.json")
 
 
 # ----------------------------------#
@@ -513,13 +531,27 @@ def S2_MSIL2A_ZARR_ZIP(request):
 
 
 # ############# S3 ##############
-@glob_fixture("S3*_OL_1_E*R*[!.zarr][!.SAFE].zip", protocols=["zip"])
+
+
+@glob_fixture("S3*_OL_1_ERR*.SEN3")
+def S3OLCERR(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_ERR*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3OLCERR_ZIP(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_EFR*[!.zarr][!.SAFE].zip", protocols=["zip"])
 def S3_OL_1_ZIP(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
 
 
-@glob_fixture("S3*_OL_1_E*R*.SEN3")
+@glob_fixture("S3*_OL_1_EFR*.SEN3")
 def S3_OL_1(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
@@ -546,6 +578,18 @@ def S3_SL_1_RBT(request):
 @glob_fixture("S3*_SL_1_RBT*[!.zarr][!.SAFE].zip", protocols=["zip"])
 def S3_SL_1_RBT_ZIP(request):
     """"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_2_FRP*.SEN3")
+def S3SLSFRP(request):
+    """Path to a S3 SL 2 LST product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_2_FRP*[!.zarr][!.SAFE].zip", protocols=["zip"])
+def S3SLSFRP_ZIP(request):
+    """Path to a S3 SL 2 LST product"""
     return request.param
 
 
@@ -660,7 +704,13 @@ def S3_OL_0_ZARR(request):
     return request.param
 
 
-@glob_fixture("S3*_OL_1_E*R*.zarr")
+@glob_fixture("S3*_OL_1_ERR*.zarr")
+def S3OLCERR_ZARR(request):
+    """Path to a S3 OL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_OL_1_EFR*.zarr")
 def S3_OL_1_ZARR(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
@@ -699,6 +749,18 @@ def S3_SL_1_ZARR(request):
 @glob_fixture("S3*_SL_1_RBT*.zarr.zip")
 def S3_SL_1_ZARR_ZIP(request):
     """Path to a S3 SL LEVEL 1 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_2_FRP*.zarr")
+def S3SLSFRP_ZARR(request):
+    """Path to a S3 SL LEVEL 2 product"""
+    return request.param
+
+
+@glob_fixture("S3*_SL_2_FRP*.zarr.zip")
+def S3SLSFRP_ZARR_ZIP(request):
+    """Path to a S3 SL LEVEL 2 product"""
     return request.param
 
 
@@ -751,12 +813,6 @@ def tree(EMBEDED_TEST_DATA_FOLDER: str):
 # ----------------------------------#
 
 
-@pytest.fixture
-def dask_client_all(request):
-    """Run the test once with and without dask distributed."""
-    return request.getfixturevalue("client")
-
-
 # Compatibility between function level fixture (like dask_client_all) and hypothesis.
 # Note that function level fixture are estimated one for all hypothesis.
 # If the function level fixture is parametized, it loop over the fixture, each sub fixture being estimated once
@@ -783,62 +839,105 @@ settings.load_profile("function_fixture_fast")
 
 
 @pytest.fixture
-def TRIGGER_JSON_FILE_FILLED(dask_client_all, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR, S3_OL_1):
-    trigger_filename = "trigger.json"
+def TRIGGER_YAML_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
+):
+    trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
-        data = json.load(f)
-    data["I/O"]["inputs_products"][0]["path"] = S3_OL_1
-    data["I/O"]["output_product"]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_product"]["path"])
-    if dask_client_all:
-        data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
-    else:
-        data["dask_context"] = {}
+        data = yaml.safe_load(f)
+    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
-    with open(os.path.join(OUTPUT_DIR, trigger_filename), mode="w") as f:
-        json.dump(data, f)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
 
     return output_name
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
+def TRIGGER_YAML_S3_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["I/O"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
+    data["I/O"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
+    data["I/O"]["input_products"][0]["store_type"] = "zarr"
+    data["I/O"]["output_products"][0][
+        "path"
+    ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
+    data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
+    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, "triggers3.yaml")
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_TEMPLATE():
+    return TRIGGER_TEMPLATE_PATH
+
+
+@pytest.fixture(scope="module")
 def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture(autouse=True, scope="module")
 def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
-    conf.register_requested_parameter("logging_folder", FOLDER_WITH_LOGGING_CONFIGS)
-    conf.register_requested_parameter("logging_level", "DEBUG")
-    conf.register_requested_parameter("qualitycontrol_folder", os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"))
+    conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
+    conf.register_requested_parameter("logging__level", "DEBUG")
+    conf.register_requested_parameter(
+        "qualitycontrol__folder",
+        os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    )
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()
     eo_logging.get_logger("eopf")
 
+    print(f"Available conf : {conf.param_list_available}")
+
     yield
 
-    conf.clear_loaded_configurations()
+    conf.reset()
     eo_logging.reset()
+    print("Finished log and conf setup")
 
 
 @pytest.fixture(scope="module")
-def dask_context(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-    try:
-        if dask.distributed.default_client() is not None:
-            dask.distributed.default_client().close()
-    except Exception:
-        pass
-
-    with init_from_eo_configuration():
-        yield
+def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+    with init_from_eo_configuration() as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)

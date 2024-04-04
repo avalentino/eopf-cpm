@@ -1,4 +1,3 @@
-import os
 from typing import Any, Type
 from unittest import mock
 
@@ -11,50 +10,47 @@ from pytest_lazyfixture import lazy_fixture
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
+from eopf.product.eo_variable import EOVariable
 
 from ..utils import assert_is_subeocontainer
-
-
-@pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
 
 
 class TestAbstractProcessStep(EOProcessingStep):
     __test__ = False
 
     def apply(
-        self, *inputs: np.ndarray[Any, np.dtype[Any]], dtype: DTypeLike = float, **kwargs: Any
-    ) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+        self,
+        *inputs: np.ndarray[Any, np.dtype[Any]],
+        dtype: DTypeLike = float,
+        **kwargs: Any,
+    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
-        ...
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, product: EOProduct, **kwargs: Any) -> EOProduct:
-        ...
+    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
+
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        return []
 
 
 class TestAbstractBlockProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
-    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]:
-        ...
+    def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 @pytest.fixture
@@ -73,21 +69,21 @@ def variable_paths():
 def fake_product(variable_paths):
     product = EOProduct("fake_product")
     for path in variable_paths:
-        product.add_variable(path, data=np.array([15]))
+        product[path] = EOVariable(path, data=np.array([15]))
     return product
 
 
 @pytest.fixture
 def output_expected_product(variable_paths):
     product = EOProduct("expected_product")
-    product.add_variable("/measurements/variable", np.array([15]) * len(variable_paths))
+    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
     return product
 
 
 @pytest.fixture
 def valide_output_expected_product(variable_paths):
     product = init_product("expected_product")
-    product.add_variable("/measurements/variable", np.array([15]) * len(variable_paths))
+    product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
     return product
 
 
@@ -159,7 +155,11 @@ def test_maps_processing_step(
     with mock.patch(f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply") as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
-            processing_step.apply, *dasks_arrays, dtype=float, meta=np.array((), dtype=float), **kwargs
+            processing_step.apply,
+            *dasks_arrays,
+            dtype=float,
+            meta=np.array((), dtype=float),
+            **kwargs,
         ).compute()
     assert isinstance(ret_val, np.ndarray)
     assert all(isinstance(i, np.ndarray) for i in mock_func.call_args.args)
@@ -197,9 +197,11 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     )
     assert processing_unit.identifier == expected_id
     with mock.patch(f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run") as mock_run:
-        processing_unit.run(product, **kwargs)
-    mock_run.assert_called_once_with(product, **kwargs)
-    assert all(isinstance(p, EOProduct) for p in mock_run.call_args.args)
+        processing_unit.run({"in": product}, **kwargs)
+    mock_run.assert_called_once_with({"in": product}, **kwargs)
+    assert all(
+        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+    )
     assert kwargs == mock_run.call_args.kwargs
 
 
@@ -246,13 +248,15 @@ def test_abstract_processor(
     with (
         mock.patch(
             f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
-            return_value=expected_product,
+            return_value={"out": expected_product},
         ) as mock_run,
     ):
-        p = processing_unit.run_validating(product, **kwargs)
-    mock_run.assert_called_once_with(product, **kwargs)
-    assert all(isinstance(p, EOProduct) for p in mock_run.call_args.args)
+        p = processing_unit.run_validating({"in": product}, **kwargs)
+    mock_run.assert_called_once_with({"in": product}, **kwargs)
+    print(mock_run.call_args.args)
+    assert all(
+        (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
+    )
     assert kwargs == mock_run.call_args.kwargs
-
-    assert_is_subeocontainer(p, expected_product)
-    assert_is_subeocontainer(expected_product, p)
+    all(assert_is_subeocontainer(i, expected_product) for i in p.values())
+    all(assert_is_subeocontainer(expected_product, i) for i in p.values())

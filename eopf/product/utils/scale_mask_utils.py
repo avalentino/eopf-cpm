@@ -61,7 +61,7 @@ def scale_array(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scalling/offseting
+        force dtype after scaling/offseting
 
     Returns
     -------
@@ -104,7 +104,7 @@ def scale_val(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scalling/offseting
+        force dtype after scaling/offseting
 
     Returns
     -------
@@ -147,7 +147,7 @@ def unscale_array(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dnp.dtype[Any]]
-        force dtype after un-scalling/un-offseting
+        force dtype after un-scaling/un-offseting
 
     Returns
     -------
@@ -190,7 +190,7 @@ def unscale_val(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scalling/offseting
+        force dtype after scaling/offseting
 
     Returns
     -------

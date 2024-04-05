@@ -23,7 +23,12 @@ from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
-from tests.utils import assert_contain, assert_eoobject_equal, compute_tree_structure
+from tests.utils import (
+    assert_contain,
+    assert_eogroups_distinct_equal,
+    assert_eoobject_equal,
+    compute_tree_structure,
+)
 
 
 class EmptyTestStore(EOProductStore):
@@ -167,6 +172,15 @@ def test_copy_product(product):
     for item, item_cp in zip(product.walk(), product_dcp.walk()):
         assert item is not item_cp
         assert_eoobject_equal(item, item_cp)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("in_product", [product()])
+def test_relocate_group(in_product):
+    with pytest.raises(EOObjectMultipleParentError):
+        in_product["/measurements/somewhere"] = in_product["/measurements/group1"]
+    in_product["/measurements/somewhere"] = deepcopy(in_product["/measurements/group1"])
+    assert_eogroups_distinct_equal(in_product["/measurements/group1"], in_product["/measurements/somewhere"])
 
 
 @pytest.mark.unit

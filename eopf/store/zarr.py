@@ -21,6 +21,7 @@ from eopf.exceptions.errors import (
     StoreWriteFailure,
 )
 from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
+from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
@@ -86,6 +87,7 @@ class EOZarrStore(EOProductStore):
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
         self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
+        self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -349,6 +351,8 @@ class EOZarrStore(EOProductStore):
         -------
         StoreWriteFailure
         """
+
+        self.LOGGER.info(f"Writing {group_fspath}")
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
 
@@ -387,8 +391,8 @@ class EOZarrStore(EOProductStore):
             raise StoreWriteFailure(f"{err}")
 
         # recursiverly write sub_groups
-        for _, sub_group in eo_obj.groups:
-            sub_group_path = group_fspath / eo_obj.name
+        for sub_group_name, sub_group in eo_obj.groups:
+            sub_group_path = group_fspath / sub_group_name
             self._write_eog(sub_group_path, sub_group)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
@@ -423,7 +427,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath: AnyPath = self.url / product_name_with_extension
 
                 if self._mode == OpeningMode.CREATE:
-                    if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                    if group_fspath.exists():
                         raise EOStoreProductAlreadyExistsError(
                             f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )
@@ -434,7 +438,7 @@ class EOZarrStore(EOProductStore):
                 product_name_with_extension = __key + self.EXTENSION
                 group_fspath = self.url / product_name_with_extension
                 if self._mode == OpeningMode.CREATE:
-                    if self.guess_can_read(group_fspath) or group_fspath.basename == "zarr.storage.Store":
+                    if group_fspath.exists():
                         raise EOStoreProductAlreadyExistsError(
                             f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                         )

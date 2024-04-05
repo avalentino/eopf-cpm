@@ -109,6 +109,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if "parent" in init_args:
             init_args["parent"] = None
         new_instance = cls(**init_args)
+
+        # TODO deepcopy attrs and dims, currently no setters
+        # self.attrs = copy.deepcopy(self.attrs)
+        # self.dims = copy.deepcopy(self.dims)
         root_char = "/"
         if type(self) is EOGroup:
             root_char = self.path

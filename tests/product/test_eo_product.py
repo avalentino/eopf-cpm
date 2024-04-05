@@ -142,11 +142,13 @@ def test_add_variable_product():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_product_is_root(product):
     assert product.is_root
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_copy_product(product):
     product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
     assert len(product.relative_path) == 0
@@ -168,6 +170,7 @@ def test_copy_product(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_browse_product(product):
     assert len(product.relative_path) == 0
     assert_contain(product, "group0", EOGroup)
@@ -192,6 +195,7 @@ def test_browse_product(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
@@ -212,12 +216,14 @@ def test_get_getattr(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
     assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_get_default_file_name_no_extension_error_case(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs).pop("stac_discovery"))
     with pytest.raises(StoreMissingAttr):
@@ -225,6 +231,7 @@ def test_get_default_file_name_no_extension_error_case(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
     with pytest.warns(NoMappingFile):
@@ -232,6 +239,7 @@ def test_product_ad_type(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_invalids_add(product):
     with pytest.raises(KeyError):
         product[""] = EOVariable("")
@@ -240,6 +248,7 @@ def test_invalids_add(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_deprecated_add(product):
     product.add_variable("measurements/group1/group2/variable_foo")
     product["measurements/group1/group2"].add_variable("variable_bar")
@@ -253,6 +262,7 @@ def test_deprecated_add(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_coordinates(product):
     # TODO test the correct coordinate on variables
     return
@@ -264,6 +274,7 @@ def test_coordinates(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_attributes(product):
     test_dict = {"a": 344, "b/c": None, "b": EOGroup}
     attr = product["measurements"].attrs
@@ -276,6 +287,7 @@ def test_attributes(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_setitem(product):
     with pytest.raises(TypeError):
         EOGroup("group1b", None, variables=["a", "b"])
@@ -331,6 +343,7 @@ def test_setitem(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_multipleparent_setitem(product):
     product_bis = EOProduct("fake")
     with pytest.raises(EOObjectMultipleParentError):
@@ -363,6 +376,7 @@ def test_multipleparent_setitem(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_delitem(product):
     del product["group0"]
     with pytest.raises(KeyError):
@@ -414,6 +428,7 @@ def test_create_product_on_memory():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_write_product(product):
 
     def print_key_val(key, value):
@@ -427,6 +442,7 @@ def test_write_product(product):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_load_product(product):
 
     with patch.object(EmptyTestStore, "load", return_value=(init_product("test"))) as mock_method:
@@ -452,6 +468,7 @@ def test_product_must_have_mandatory_group():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_product_tree(product, capsys):
     product.tree()
     # captured = capsys.readouterr()
@@ -482,6 +499,7 @@ def test_product_tree(product, capsys):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_product_tree_detailed(product, capsys):
     product.tree(detailed=True)
     # captured = capsys.readouterr()
@@ -512,6 +530,7 @@ def test_product_tree_detailed(product, capsys):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_hierarchy_html(product: EOProduct):
     tree = etree.HTML(product._repr_html_())
     print(product._repr_html_())
@@ -610,14 +629,26 @@ def test_eovariable_plot():
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "mapping_filename, expected_invalid",
+    "product, mapping_filename, expected_invalid",
     [
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
-        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (lazy_fixture("S03OLCEFR_MAPPING"), 23),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
+        (product(), lazy_fixture("S02MSIL1C_MAPPING"), 20),
+        (
+            product(),
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+        (product(), lazy_fixture("S03SLSRBT_MAPPING"), 138),
+        (product(), lazy_fixture("S03SYNL2__MAPPING"), 17),
+        (deepcopy(product()), lazy_fixture("S02MSIL1C_MAPPING"), 20),
+        (
+            deepcopy(product()),
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+        (deepcopy(product()), lazy_fixture("S03SLSRBT_MAPPING"), 138),
+        (deepcopy(product()), lazy_fixture("S03SYNL2__MAPPING"), 17),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):

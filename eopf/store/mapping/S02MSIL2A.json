@@ -281,7 +281,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -310,7 +309,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -339,7 +337,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -368,7 +365,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -397,7 +393,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -426,7 +421,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -455,7 +449,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -484,7 +477,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 842 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -513,7 +505,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 09 940 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -542,7 +533,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -571,7 +561,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -600,7 +589,6 @@
                     "long_name": "Aerosol Optical Thickness map (at 550nm)",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "add_offset": 0,
@@ -628,7 +616,6 @@
                     "long_name": "Water Vapour Content map at 60m",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "cm",
                     "fill_value": 0,
                     "scale_factor": 0.001,
@@ -657,7 +644,6 @@
                     "long_name": "scene classification map",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "fill_value": 0,
                     "scale_factor": 1,
                     "add_offset": 0,
@@ -685,7 +671,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -714,7 +699,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -743,7 +727,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -772,7 +755,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -801,7 +783,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -830,7 +811,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -859,7 +839,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -888,7 +867,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 8A 865 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -917,7 +895,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -946,7 +923,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -975,7 +951,6 @@
                     "long_name": "Aerosol Optical Thickness map at 20m (for 550nm)",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "add_offset": 0,
@@ -1003,7 +978,6 @@
                     "long_name": "Water Vapour Content map at 20m",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "cm",
                     "fill_value": 0,
                     "scale_factor": 0.001,
@@ -1032,7 +1006,6 @@
                     "long_name": "scene classification map at 20m",
                     "dtype": "<u1",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "fill_value": 0,
                     "scale_factor": 1,
                     "add_offset": 0,
@@ -1060,7 +1033,6 @@
                     "long_name": "Aerosol Optical Thickness map at 10m (for 550nm) resampled from 20m AOT map",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
                     "fill_value": 0,
                     "scale_factor": 0.001,
                     "add_offset": 0,
@@ -1088,7 +1060,6 @@
                     "long_name": "Water Vapour Content map at 10m",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
                     "units": "cm",
                     "fill_value": 0,
                     "scale_factor": 0.001,
@@ -1117,7 +1088,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 08 842 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -1146,36 +1116,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": 0,
-                    "valid_min": 1,
-                    "valid_max": 65535
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "value"
-        },
-        {
-            "short_name": "b03_10m",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B03_10m.jp2'}#@",
-            "target_path": "/measurements/rasters_10m/b03_10m",
-            "accessor_id": "jp2",
-            "transform": {
-                "sub_array": {
-                    "dim_0": 0
-                },
-                "dimensions": [
-                    "y_10m",
-                    "x_10m"
-                ],
-                "attributes": {
-                    "long_name": "BOA reflectance from MSI acquisition at spectral band 03 560 nm",
-                    "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -1204,7 +1144,6 @@
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m",
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
@@ -1229,7 +1168,6 @@
                     "long_name": "snow probability mask at 20m",
                     "dtype": "<f4",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
                     "valid_max": 100,
@@ -1256,7 +1194,6 @@
                     "long_name": "snow probability mask at 60m",
                     "dtype": "<f4",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
                     "valid_max": 100,
@@ -1283,7 +1220,6 @@
                     "long_name": "cloud probability mask at 20m",
                     "dtype": "<f4",
                     "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m",
                     "units": "percentage",
                     "valid_min": 0,
                     "valid_max": 100,
@@ -1310,7 +1246,6 @@
                     "long_name": "cloud probability mask at 60m",
                     "dtype": "<f4",
                     "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m",
                     "units": "percentage",
                     "valid_min": 0,
                     "valid_max": 100,
@@ -1339,8 +1274,7 @@
                     "flag_meanings": "opaque cirrus snow_ice",
                     "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1373,8 +1307,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1407,8 +1340,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1441,8 +1373,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1475,8 +1406,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1509,8 +1439,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1543,8 +1472,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1577,8 +1505,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1611,8 +1538,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1645,8 +1571,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1679,8 +1604,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1713,8 +1637,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1747,8 +1670,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1781,8 +1703,7 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -1817,8 +1738,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -1855,8 +1775,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1893,8 +1812,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1931,8 +1849,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -1969,8 +1886,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2007,8 +1923,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2045,8 +1960,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2083,8 +1997,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m",
-                    "coordinates": "y_10m x_10m"
+                    "dimensions": "y_10m x_10m"
                 },
                 "dimensions": [
                     "y_10m",
@@ -2121,8 +2034,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2159,8 +2071,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -2197,8 +2108,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m",
-                    "coordinates": "y_60m x_60m"
+                    "dimensions": "y_60m x_60m"
                 },
                 "dimensions": [
                     "y_60m",
@@ -2235,8 +2145,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2273,8 +2182,7 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m",
-                    "coordinates": "y_20m x_20m"
+                    "dimensions": "y_20m x_20m"
                 },
                 "dimensions": [
                     "y_20m",
@@ -2301,7 +2209,6 @@
                     "long_name": "sun azimuth angle",
                     "dtype": "<f4",
                     "dimensions": "y_a x_a",
-                    "coordinates": "y_a x_a",
                     "units": "degrees"
                 },
                 "dimensions": [
@@ -2325,7 +2232,6 @@
                     "long_name": "sun zenith angle",
                     "dtype": "<f4",
                     "dimensions": "y_a x_a",
-                    "coordinates": "y_a x_a",
                     "units": "degrees"
                 },
                 "dimensions": [
@@ -2439,7 +2345,6 @@
                     "long_name": "total column water vapour TCWV",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "kg/m2"
                 },
                 "dimensions": [
@@ -2460,7 +2365,6 @@
                     "long_name": "mean sea level pressure MSLP",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "hPa"
                 },
                 "dimensions": [
@@ -2481,7 +2385,6 @@
                     "long_name": "total column ozone TCO3",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "kg/m2"
                 },
                 "dimensions": [
@@ -2502,7 +2405,6 @@
                     "units": "m/s",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "long_name": "10m eastward wind component"
                 },
                 "dimensions": [
@@ -2523,7 +2425,6 @@
                     "long_name": "10m northward wind component",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "m/s"
                 },
                 "dimensions": [
@@ -2544,7 +2445,6 @@
                     "long_name": "relative humidity at surface pressure",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "%"
                 },
                 "dimensions": [
@@ -2565,7 +2465,6 @@
                     "long_name": "geopotential surface z",
                     "dtype": "<f4",
                     "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo",
                     "units": "m2/s2"
                 },
                 "dimensions": [
@@ -2585,8 +2484,7 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 469nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2605,8 +2503,7 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2625,8 +2522,7 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 670nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2645,8 +2541,7 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 865nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2665,8 +2560,7 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 1240nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2685,8 +2579,7 @@
                 "attributes": {
                     "long_name": "black carbon aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2705,8 +2598,7 @@
                 "attributes": {
                     "long_name": "dust aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2725,8 +2617,7 @@
                 "attributes": {
                     "long_name": "organic matter aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2745,8 +2636,7 @@
                 "attributes": {
                     "long_name": "sea salt aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",
@@ -2765,8 +2655,7 @@
                 "attributes": {
                     "long_name": "sulphate aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
-                    "coordinates": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude_meteo longitude_meteo"
                 },
                 "dimensions": [
                     "latitude_meteo",

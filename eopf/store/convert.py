@@ -114,6 +114,8 @@ def convert(
         eop: EOProduct = source_store.load()
         source_store.close()
 
+        LOGGER.info(f"EOproduct {eop} succesfully loaded, starting to write")
+
         # when writing the eop the data should be kept as on disk
         if "eov_kwargs" not in target_store_kwargs:
             source_store_kwargs["source_store_kwargs"] = {"scale_apply": False, "mask_apply": False}
@@ -123,3 +125,5 @@ def convert(
         target_store.open(mode=OpeningMode.CREATE_OVERWRITE)
         target_store[product_name] = eop
         target_store.close()
+
+        LOGGER.info("Conversion finished")

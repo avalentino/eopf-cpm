@@ -108,6 +108,44 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
+def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
+    """
+    Compare two `EOGroup` objects for equality, without checking names.
+
+    Parameters
+    ----------
+    group1 : EOGroup
+        The first EOGroup object to compare.
+    group2 : EOGroup
+        The second EOGroup object to compare.
+
+    Raises
+    ------
+    AssertionError
+        If the groups have the same id or if their sizes mismatch.
+        If their variables are differents
+
+    Examples
+    --------
+    >>> group1 = EOGroup(...)
+    >>> group2 = EOGroup(...)
+    >>> assert_eogroups_distinct_equal(group1, group2)
+
+    """
+    assert group1 is not group2, "groups id are the same"
+    assert len(group1) == len(group2), "group's size mismatch"
+    assert group1.attrs is not group2.attrs, "attributes id are the same"
+    # TODO: {'_ARRAY_DIMENSIONS': ['c1']} vs {'_ARRAY_DIMENSIONS': ('c1',)}
+    # assert group1.attrs == group2.attrs, f"attributes mismatch : {group1.attrs} vs {group2.attrs}"
+    # TODO: deepcopy dims
+    # assert group1.dims is not group2.dims, f"dims id are the same {group1.name} {group2.name}"
+    assert group1.dims == group2.dims, f"dims mismatch : {group1.dims} vs {group2.dims}"
+    for (_, sub_v1), (_, sub_v2) in zip(list(group1.variables), list(group2.variables)):
+        assert_eovariable_equal(sub_v1, sub_v2)
+    for (_, sub_g1), (_, sub_g2) in zip(list(group1.groups), list(group2.groups)):
+        assert_eogroups_distinct_equal(sub_g1, sub_g2)
+
+
 def assert_eoobject_equal(
     obj1: "EOObject",
     obj2: "EOObject",
@@ -158,8 +196,12 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
     from eopf.product.eo_variable import SCALE_FACTOR
 
-    source_data = variable1.data.compute()
-    target_data = variable2.data.compute()
+    source_data = variable1.data
+    target_data = variable2.data
+    if isinstance(source_data, dask.array.Array):
+        source_data = source_data.compute()
+    if isinstance(target_data, dask.array.Array):
+        target_data = target_data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
     if SCALE_FACTOR in variable1.attrs:

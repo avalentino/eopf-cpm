@@ -609,11 +609,11 @@ class EOSafeStore(EOProductStore):
         else:
             # special case for Sentinel 2 L0
             s2_l0_pattern = (
-                r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}"
+                r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
             )
             from re import match
 
-            if match(url.path, s2_l0_pattern):
+            if match(s2_l0_pattern, url.basename):
                 return True
             else:
                 return False

@@ -111,9 +111,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         new_instance = cls(**init_args)
         root_char = "/"
         if type(self) is EOGroup:
-            root_char = self.name + root_char
+            root_char = self.name
         for elem in self.walk():
             elem_path = remove_leading_char(elem.path, root_char)
+            elem_path = remove_leading_char(elem_path, "/")
             if issubclass(type(self), type(elem)):
                 new_instance[elem_path] = EOGroup(
                     elem.name,

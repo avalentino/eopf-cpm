@@ -67,7 +67,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return new_instance
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
-        def remove_leading_char(in_str: str, char: str = "/") -> str:
+        def remove_leading_char(in_str: str, chars: str = "/") -> str:
             """
             Remove leading specified character(s) from a string.
 
@@ -75,7 +75,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             ----------
             in_str : str
                 The input string from which leading character(s) need to be removed.
-            char : str, optional
+            chars : str, optional
                 The specified character(s) to be removed from the beginning of the string.
                 Default is '/'.
 
@@ -90,8 +90,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             'example/path'
 
             """
-            while in_str.startswith(char):
-                in_str = in_str[1:]
+            while in_str.startswith(chars):
+                in_str = in_str[len(chars) :]
             return in_str
 
         cls = type(self)
@@ -109,8 +109,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if "parent" in init_args:
             init_args["parent"] = None
         new_instance = cls(**init_args)
+        root_char = "/"
+        if type(self) is EOGroup:
+            root_char = self.name + root_char
         for elem in self.walk():
-            elem_path = remove_leading_char(elem.path, "/")
+            elem_path = remove_leading_char(elem.path, root_char)
             if issubclass(type(self), type(elem)):
                 new_instance[elem_path] = EOGroup(
                     elem.name,

@@ -112,7 +112,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for elem in self.walk():
             elem_path = remove_leading_char(elem.path, "/")
             if issubclass(type(self), type(elem)):
-                new_instance[elem_path] = EOGroup(elem.name, None, None, elem.attrs, elem.dims)
+                new_instance[elem_path] = EOGroup(
+                    elem.name,
+                    None,
+                    None,
+                    copy.deepcopy(elem.attrs),
+                    copy.deepcopy(elem.dims),
+                )
                 continue
             new_eovar = copy.deepcopy(elem)
             new_instance[elem_path] = new_eovar

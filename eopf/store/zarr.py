@@ -373,7 +373,6 @@ class EOZarrStore(EOProductStore):
                 delayed_zarr = delayed(
                     ds.to_zarr(
                         store=group_fspath.to_zarr_store(),
-                        group=eo_obj.name,
                         encoding=encoding,
                         **self._write_zarr_kwargs,
                     ),
@@ -382,7 +381,6 @@ class EOZarrStore(EOProductStore):
             else:
                 ds.to_zarr(
                     store=group_fspath.to_zarr_store(),
-                    group=eo_obj.name,
                     encoding=encoding,
                     **self._write_zarr_kwargs,
                 )

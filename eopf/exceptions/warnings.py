@@ -14,6 +14,10 @@ class IgnoredConfigurationParameter(Warning):
     """When a parameter in conf is ignored because reserved"""
 
 
+class AlreadyRegisteredConfigurationParameter(Warning):
+    """When a parameter in conf have already been registered"""
+
+
 class NoLoggingConfigurationFile(Warning):
     """When the preset/given logging configuration file does not contain any .conf or yaml file"""
 
@@ -48,3 +52,26 @@ class MaskingWarning(Warning):
 
 class ScalingWarning(Warning):
     """When an warning is issued during the scaling of an EOVariable"""
+
+
+class EOZarrStoreWarning(Warning):
+    """When an warning is issued during the scaling of an EOVariable"""
+
+
+# Mapping warnings
+
+
+class MappingMissingDimensionsWarning(Warning):
+    """When an eo object description has missing dimensions"""
+
+
+class MissingMappingWarning(Warning):
+    """When a mapping is not found for a product"""
+
+
+class IgnoredAttribute(Warning):
+    """When users provide non-official attributes to an EOVariable"""
+
+
+class EOSafeStoreWarning(Warning):
+    """Warnings raised by the EOSafeStore"""

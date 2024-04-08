@@ -179,7 +179,7 @@ def local_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @local_progress
-    >>> def convert_to_native():
+    >>> def convert_to_native_python_type():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)
@@ -213,7 +213,7 @@ def distributed_progress(fn: Callable[[Any, Any], Any]) -> Any:
     Examples
     --------
     >>> @distributed_progress
-    >>> def convert_to_native():
+    >>> def convert_to_native_python_type():
     ...     safe_store = EOSafeStore("data/olci.SEN3")
     ...     nc_store = EONetCDFStore("data/olci.nc")
     ...     convert(safe_store, nc_store)

@@ -1,27 +1,87 @@
 import ctypes
 import warnings
-from pathlib import Path
-from typing import Any, List, Optional
+from typing import Any, List, Optional, Sequence
 
 import dask
 import dask.array as da
 import numpy as np
 
-from eopf.common import file_utils
+from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 
 PACKET_CACHE_SIZE_PARAM_NAME: str = "accessors__memmap__packet_cache_size"
-PACKET_CACHE_SIZE_DEFAULT: int = 30000
+PACKET_CACHE_SIZE_DEFAULT: int = 1024
 
 EOConfiguration().register_requested_parameter(PACKET_CACHE_SIZE_PARAM_NAME, PACKET_CACHE_SIZE_DEFAULT, True)
+
+
+def _load_packets(
+    url: AnyPath,
+    sl: slice,
+    packet_length_bytes: List[Any],
+    packet_offset_bytes: List[Any],
+    dtype: Any = np.dtype("B"),
+) -> Any:
+    """
+    load_file those packets
+    """
+    with url.open("rb") as f:
+        offset_in_file_bytes = packet_offset_bytes[sl.start]
+        length_to_load_bytes = int(np.sum(packet_length_bytes[sl.start : sl.stop]))
+        return np.fromfile(f, dtype=dtype, count=length_to_load_bytes, offset=offset_in_file_bytes)
+
+
+def _load_chunk(
+    buffer: Any,
+    start_byte: int,
+    count_byte: int,
+    sl: slice,
+    shape: tuple[int],
+    output_type: Any,
+    packet_length_bytes: List[Any],
+    mask: Optional[Any],
+    shift: Optional[Any],
+) -> Any:
+    nb_packets = sl.stop - sl.start
+    if len(shape) > 1:
+        parameter = np.zeros(
+            (nb_packets, shape[1]),
+            dtype=output_type,
+        )
+    else:
+        parameter = np.zeros(
+            nb_packets,
+            dtype=output_type,
+        )
+
+    offset_buffer = start_byte
+    if count_byte < 0:
+        for p in range(nb_packets):
+            end_byte = int(packet_length_bytes[p + sl.start])
+            count_byte = end_byte - start_byte
+            parameter[p, 0:count_byte] = buffer[offset_buffer : (offset_buffer + count_byte)]
+            offset_buffer += int(packet_length_bytes[p + sl.start])
+    elif mask is None:
+        for p in range(nb_packets):
+            # fmt: off
+            parameter[p,] = buffer[offset_buffer: (offset_buffer + count_byte)]
+            # fmt: on
+            offset_buffer += int(packet_length_bytes[p + sl.start])
+    elif shift is not None:
+        for p in range(nb_packets):
+            data = buffer[offset_buffer : (offset_buffer + count_byte)]
+            parameter[p] = (int.from_bytes(data, "big") >> shift) & mask
+            offset_buffer += int(packet_length_bytes[p + sl.start])
+    del buffer
+    return parameter
 
 
 class MultipleFileMemMap:
     def __init__(
         self,
-        urls: list[str],
+        urls: Sequence[str | AnyPath],
         primary_header_length_bytes: int,
         ancillary_header_length_bytes: int,
         packet_length_start_position_bytes: int,
@@ -46,11 +106,11 @@ class MultipleFileMemMap:
         self._loaded: bool = False
         self._to_be_saved: bool = False
         self._n_packets: int = 0
-        self._n_packets_per_file: dict[str, int] = {}
+        self._n_packets_per_file: dict[AnyPath, int] = {}
         self._buffer: Any = None
-        self._packet_length_per_file_bytes: dict[str, Any] = {}
-        self._packet_offset_per_file_bytes: dict[str, Any] = {}
-        self.urls = urls
+        self._packet_length_per_file_bytes: dict[AnyPath, Any] = {}
+        self._packet_offset_per_file_bytes: dict[AnyPath, Any] = {}
+        self.urls: list[AnyPath] = [AnyPath.cast(url) for url in urls]
         self._incr_step: int = 10000
         self._ancillary_header_bytes = ancillary_header_length_bytes
         self._primary_header_bytes = primary_header_length_bytes
@@ -82,16 +142,17 @@ class MultipleFileMemMap:
             # FIXME : how to handle back conversion with multiple files
             self._packet_offset_bytes = np.insert(np.cumsum(self._packet_length_bytes[0:-1]), 0, 0, axis=0)
             self._buffer = np.zeros(self._size, dtype="uint8")
+            self._to_be_saved = True
 
-    def load_buffer(self) -> None:
+    def load_buffer_infos(self) -> None:
         if self._loaded:
             return
 
         for url in self.urls:
-            if not file_utils.exists(url):
+            if not url.exists():
                 raise FileNotFoundError(f"{url} not found")
             try:
-                with self._builtin_open(url, "rb") as f:
+                with url.open("rb") as f:
                     self._buffer = np.fromfile(f, np.dtype("B"))
             except IOError as e:
                 raise IOError(f"Error While Opening {url}, {e}!")
@@ -132,71 +193,21 @@ class MultipleFileMemMap:
         # Mark as loaded
         self._loaded = True
 
-    def _load_packets(self, url: str, sl: slice, dtype: Any = np.dtype("B")) -> Any:
-        """
-        load_file those packets
-        """
-        with open(url, "rb") as f:
-            offset_in_file_bytes = self._packet_offset_per_file_bytes[url][sl.start]
-            length_to_load_bytes = int(np.sum(self._packet_length_per_file_bytes[url][sl.start : sl.stop]))
-            return np.fromfile(f, dtype=dtype, count=length_to_load_bytes, offset=offset_in_file_bytes)
-
-    def _load_chunk(
-        self,
-        url: str,
-        start_byte: int,
-        count_byte: int,
-        sl: slice,
-        shape: tuple[int],
-        output_type: Any,
-        mask: Optional[Any],
-        shift: Optional[Any],
-    ) -> Any:
-        nb_packets = sl.stop - sl.start
-        if len(shape) > 1:
-            parameter = np.zeros(
-                (nb_packets, shape[1]),
-                dtype=output_type,
-            )
-        else:
-            parameter = np.zeros(
-                nb_packets,
-                dtype=output_type,
-            )
-        buffer = self._load_packets(url, sl, dtype=np.dtype("B"))
-        offset_buffer = start_byte
-        if count_byte < 0:
-            for p in range(nb_packets):
-                end_byte = int(self._packet_length_per_file_bytes[url][p + sl.start])
-                count_byte = end_byte - start_byte
-                parameter[p, 0:count_byte] = buffer[offset_buffer : (offset_buffer + count_byte)]
-                offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
-        elif mask is None:
-            for p in range(nb_packets):
-                # fmt: off
-                parameter[p,] = buffer[offset_buffer : (offset_buffer + count_byte)]
-                # fmt: on
-                offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
-        elif shift is not None:
-            for p in range(nb_packets):
-                data = buffer[offset_buffer : (offset_buffer + count_byte)]
-                parameter[p] = (int.from_bytes(data, "big") >> shift) & mask
-                offset_buffer += int(self._packet_length_per_file_bytes[url][p + sl.start])
-        return parameter
-
     def save_buffer(self) -> None:
-        try:
-            # FIXME : how to handle back conversion with multiple files
-            with self._builtin_open(self.urls[0], "wb") as f:
-                self._buffer.tofile(f)
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
+        if self.need_save:
+            try:
+                # FIXME : how to handle back conversion with multiple files
+                with self.urls[0].open("wb") as f:
+                    self._buffer.tofile(f)
+            except IOError as e:
+                raise IOError(f"Error While Opening {self.urls[0]}, {e}!")
 
-    def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+    def _parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         if not self._loaded:
-            self.load_buffer()
+            self.load_buffer_infos()
         chunks: List[Any] = []
-        loader = dask.delayed(self._load_chunk)
+        chunk_delayed_loader = dask.delayed(_load_chunk)
+        buffer_delayed_loader = dask.delayed(_load_packets)
         nb_packet_cache: int = EOConfiguration().__getattr__(PACKET_CACHE_SIZE_PARAM_NAME)
         if output_type == "var_bytearray":
             start_byte = int(offset_in_bits // 8)
@@ -213,14 +224,22 @@ class MultipleFileMemMap:
                 output_packets = int(self._n_packets_per_file[url])
                 while k < output_packets:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                    buffer = buffer_delayed_loader(
+                        url,
+                        slice(k, k + nb_packet_loaded),
+                        self._packet_length_per_file_bytes[url],
+                        self._packet_offset_per_file_bytes[url],
+                        dtype=np.dtype("B"),
+                    )
                     chunk = da.from_delayed(
-                        loader(
-                            url,
+                        chunk_delayed_loader(
+                            buffer,
                             start_byte,
                             -1,
                             slice(k, k + nb_packet_loaded),
                             shape,
                             dtype,
+                            self._packet_length_per_file_bytes[url],
                             None,
                             None,
                         ),
@@ -230,7 +249,7 @@ class MultipleFileMemMap:
                     chunks.append(chunk)
                     k += nb_packet_loaded
                 k_global += int(self._n_packets_per_file[url])
-            return da.concatenate(chunks, axis=0)
+            return da.concatenate(chunks)
 
         elif output_type == "bytearray":
             start_byte = offset_in_bits // 8
@@ -244,14 +263,22 @@ class MultipleFileMemMap:
                 output_packets = int(self._n_packets_per_file[url])
                 while k < output_packets:
                     nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                    buffer = buffer_delayed_loader(
+                        url,
+                        slice(k, k + nb_packet_loaded),
+                        self._packet_length_per_file_bytes[url],
+                        self._packet_offset_per_file_bytes[url],
+                        dtype=np.dtype("B"),
+                    )
                     chunk = da.from_delayed(
-                        loader(
-                            url,
+                        chunk_delayed_loader(
+                            buffer,
                             start_byte,
                             count_byte,
                             slice(k, k + nb_packet_loaded),
                             shape,
                             dtype,
+                            self._packet_length_per_file_bytes[url],
                             None,
                             None,
                         ),
@@ -275,7 +302,7 @@ class MultipleFileMemMap:
                 offset = start_byte
                 count_byte = end_byte - start_byte
 
-                with open(self.urls[0], "rb") as f:
+                with self.urls[0].open("rb") as f:
                     data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
                     parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
                 return da.from_array(parameter)
@@ -292,19 +319,27 @@ class MultipleFileMemMap:
             k_global = 0
             for url in self.urls:
                 offset = start_byte
-                with open(url, "rb") as f:
+                with url.open("rb") as f:
                     k = 0
                     output_packets = int(self._n_packets_per_file[url])
                     while k < output_packets:
                         nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                        buffer = buffer_delayed_loader(
+                            url,
+                            slice(k, k + nb_packet_loaded),
+                            self._packet_length_per_file_bytes[url],
+                            self._packet_offset_per_file_bytes[url],
+                            dtype=np.dtype("B"),
+                        )
                         chunk = da.from_delayed(
-                            loader(
-                                url,
+                            chunk_delayed_loader(
+                                buffer,
                                 start_byte,
                                 count_byte,
                                 slice(k, k + nb_packet_loaded),
                                 shape_one,
                                 output_type,
+                                self._packet_length_per_file_bytes[url],
                                 mask,
                                 shift,
                             ),
@@ -440,14 +475,14 @@ class MultipleFileMemMap:
 class MemMap(MultipleFileMemMap):
     def __init__(
         self,
-        url: str,
+        url: str | AnyPath,
         primary_header_length_bytes: int,
         ancillary_header_length_bytes: int,
         packet_length_start_position_bytes: int,
         packet_length_stop_position_bytes: int,
     ):
         super().__init__(
-            [url],
+            [AnyPath.cast(url)],
             primary_header_length_bytes,
             ancillary_header_length_bytes,
             packet_length_start_position_bytes,
@@ -455,17 +490,17 @@ class MemMap(MultipleFileMemMap):
         )
         if hasattr(self, "url"):
             return
-        self.url = url
+        self.url: AnyPath = AnyPath.cast(url)
 
 
 class FixedMemMap(MultipleFileMemMap):
     def __init__(
         self,
-        url: str,
+        url: str | AnyPath,
         fixed_packet_length_bytes: int,
     ):
         super().__init__(
-            [url],
+            [AnyPath.cast(url)],
             0,
             0,
             0,
@@ -474,7 +509,7 @@ class FixedMemMap(MultipleFileMemMap):
         self._size: Optional[int] = None
         if hasattr(self, "url"):
             return
-        self.url = url
+        self.url: AnyPath = AnyPath.cast(url)
         self.fixed_packet_length_bytes: int = fixed_packet_length_bytes
 
     def build_buffer(self, packet_number: int) -> None:
@@ -490,13 +525,14 @@ class FixedMemMap(MultipleFileMemMap):
             for i in range(self._n_packets):
                 self._packet_offset_bytes[i] = i * self.fixed_packet_length_bytes
             self._buffer = np.zeros(self._size, dtype="uint8")
+            self._to_be_saved = True
 
-    def load_buffer(self) -> None:
+    def load_buffer_infos(self) -> None:
         if self._loaded:
             return
 
         try:
-            self._size = Path(self.url).stat().st_size
+            self._size = int(self.url.info()["size"])
         except IOError as e:
             raise IOError(f"Error While Opening {self.url}, {e}!")
 

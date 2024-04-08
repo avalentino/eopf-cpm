@@ -5,7 +5,7 @@
             "handlers": [
                 "console"
             ],
-            "level": "INFO",
+            "level": "DEBUG",
             "propagate": 0
         }
     },
@@ -20,12 +20,12 @@
     "handlers": {
         "file": {
             "class": "logging.NullHandler",
-            "level": "INFO",
+            "level": "DEBUG",
             "formatter": "file"
         },
         "console": {
             "class": "logging.StreamHandler",
-            "level": "INFO",
+            "level": "DEBUG",
             "formatter": "console"
         }
     }

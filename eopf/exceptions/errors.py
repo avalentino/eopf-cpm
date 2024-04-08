@@ -22,11 +22,11 @@ class InvalidConfigurationError(Exception):
 
 
 class NetcdfIncompatibilityError(Exception):
-    """Raised when a request is incompatible with the netcdf format/libs"""
+    """Raised when a request is incompatible with the netcdf format or library"""
 
 
 class XmlParsingError(Exception):
-    """Raised when xml have different structure has expected"""
+    """Raised when xml has a non-expected structure"""
 
 
 class XmlXpathError(Exception):
@@ -34,7 +34,7 @@ class XmlXpathError(Exception):
 
 
 class JSONParsingError(Exception):
-    """Raised when json have a non valid structure"""
+    """Raised when json have a non-valid structure"""
 
 
 class FormattingError(Exception):
@@ -42,11 +42,11 @@ class FormattingError(Exception):
 
 
 class FormattingDecoratorMissingUri(Exception):
-    """When the decorated function does not contain an argument path, url or key"""
+    """When the decorated function is missing an argument path, url or key"""
 
 
 class XmlManifestNetCDFError(Exception):
-    """When trying to compile the manifest from NetCDF data (s3)"""
+    """When trying to compile the manifest from NetCDF data (Sentinel-3)"""
 
 
 class DaskProfilerError(Exception):
@@ -58,13 +58,10 @@ class SingleThreadProfilerError(Exception):
 
 
 class EOPathError(Exception):
-    """Raised by any eopath error handling"""
+    """Raised by any eopath problem"""
 
 
-"""
-
-EOProduct exceptions
-"""
+# EOProduct exceptions
 
 
 class EOProductError(Exception):
@@ -72,19 +69,27 @@ class EOProductError(Exception):
 
 
 class EOGroupExistError(EOProductError):
-    """Raised by `EOGroup` when you redefine an existing key"""
+    """Raised by EOGroup when one redefines an existing key"""
 
 
 class EOGroupResolutionError(EOProductError):
-    """Raised by EOGroup when an issue with resolution occurs"""
+    """Raised by EOGroup in case of resolution problem"""
 
 
 class EOGroupInvalidRequestError(EOProductError):
-    """When a bad request have been done in eogroup"""
+    """When a bad request has been done in eogroup"""
+
+
+class EOGroupReadError(EOProductError):
+    """Raised when group can not be read from disk"""
+
+
+class EOVariableReadError(EOProductError):
+    """Raised when variable dcan not be read from disk"""
 
 
 class EOVariableSubSetError(EOProductError):
-    """Raised by EOVariable when an error occurs when doing subsetting"""
+    """Raised by EOVariable when an error occurs in subsetting"""
 
 
 class EOVariableInvalidDimensionsError(EOProductError):
@@ -92,20 +97,20 @@ class EOVariableInvalidDimensionsError(EOProductError):
 
 
 class EOVariableAssignCoordsError(EOProductError):
-    """Raised when an coords could not be assign to ane EOVar"""
+    """Raised when a coordinate could not be assigned to an EOVariable"""
 
 
 class EOObjectMultipleParentError(EOProductError):
     """Raised by `EOObject` with already register_requested_parameter parent and
-    manipulate them in context with an other one"""
+    manipulated in context with an other parent"""
 
 
 class InvalidProductError(EOProductError):
-    """Raised when trying to manipulate a product without valid requirements"""
+    """Raised when trying to manipulate a product without valid requirement"""
 
 
 class ProductNotLoaded(EOProductError):
-    """Raised when compute is called on an EOProduct that was not loaded"""
+    """Raised when compute is called on an EOProduct that is not loaded"""
 
 
 class ProductAlreadyOpened(EOProductError):
@@ -122,19 +127,19 @@ class EOStoreException(Exception):
 
 
 class EOStoreInvalidRequestError(EOStoreException):
-    """When a bad request have been done in an eo store"""
+    """When a bad request has been done in an eostore"""
 
 
 class EOStoreAlreadyOpenRequestError(EOStoreException):
-    """When a bad request have been done in an eo store"""
+    """When opening an already opened eostore"""
 
 
 class EOStoreInvalidPathError(EOStoreException):
-    """When a bad path have been register_requested_parameter in an eo store"""
+    """When a wrong path has been register_requested_parameter in an eostore"""
 
 
 class EOStoreProductAlreadyExistsError(EOStoreException):
-    """When a bad path have been register_requested_parameter in an eo store"""
+    """When creating an already existing eostore"""
 
 
 class MappingAccessorNotFoundError(EOStoreException):
@@ -142,7 +147,7 @@ class MappingAccessorNotFoundError(EOStoreException):
 
 
 class MappingMissingError(EOStoreException):
-    """Raised when no mapping have been found for a product type"""
+    """Raised when no mapping has been found for a product type"""
 
 
 class MappingConfigurationError(EOStoreException):
@@ -150,11 +155,11 @@ class MappingConfigurationError(EOStoreException):
 
 
 class EOSafeStoreInvalidPathError(EOStoreException):
-    """Raised when a requested path doesn't exists in the store"""
+    """Raised when a requested path does not exist in the store"""
 
 
 class EOCogStoreInvalidPathError(EOStoreException):
-    """Raise when a invalid path to a group/variable is requested"""
+    """Raise when an invalid path to a group/variable is requested"""
 
 
 class EOStoreFactoryNoRegisteredStoreError(EOStoreException):
@@ -166,11 +171,31 @@ class StoreNotDefinedError(EOStoreException):
 
 
 class StoreNotOpenError(EOStoreException):
-    """Raised when access to a closed store"""
+    """Raised when trying to access a closed store"""
 
 
 class StoreMissingAttr(EOStoreException):
     """Raised when a store does not have defined an attribute"""
+
+
+class StoreInvalidMode(EOStoreException):
+    """Raised when opening a store in an invalid mode"""
+
+
+class StoreOpenFailure(EOStoreException):
+    """Raised when a store fails to open"""
+
+
+class StoreLoadFailure(EOStoreException):
+    """Raised when a store fails to load an EOProduct"""
+
+
+class StoreWriteFailure(EOStoreException):
+    """Raised when a store fails to write an EOProduct"""
+
+
+class StoreReadFailure(EOStoreException):
+    """Raised when a product can not be read by Store"""
 
 
 """
@@ -188,19 +213,19 @@ class AccessorNotDefinedError(AccessorError):
 
 
 class AccessorNotOpenError(AccessorError):
-    """Raised when access to a closed accessor"""
+    """Raised when trying to access a closed accessor"""
 
 
 class AccessorInvalidRequestError(AccessorError):
-    """Raised when an invalid request is done on an accessor for example non existing path"""
+    """Raised when an invalid request is done on an accessor, for example with a non-existing path"""
 
 
 class AccessorInvalidPathError(EOStoreException):
-    """When a bad path have been register_requested_parameter in an eo accessor"""
+    """When a wrong path has been register_requested_parameter in an eoaccessor"""
 
 
 class AccessorRetrieveError(AccessorError):
-    """Raised when retrieving the data via the accessor is failing"""
+    """Raised when retrieval of data via the accessor is failing"""
 
 
 class AccessorInvalidMode(AccessorError):
@@ -211,13 +236,21 @@ class AccessorInvalidMappingParameters(AccessorError):
     """Raised when parameters from mapping are invalid"""
 
 
+class AccessorInitError(AccessorError):
+    """Raised when an accessor can not be initialised"""
+
+
+class AccessorOpenError(AccessorError):
+    """Raised when an accessor can not be opened"""
+
+
 """
 Logging Exceptions
 """
 
 
 class LoggingError(Exception):
-    """ " Parent exception for all logging exceptions"""
+    """Parent exception for all logging exceptions"""
 
 
 class LoggingConfigurationDirDoesNotExist(LoggingError):
@@ -247,15 +280,15 @@ QualityControl Exceptions
 
 
 class EOQCError(Exception):
-    """Parent class of Quality control Exceptions"""
+    """Parent class of Quality Control Exceptions"""
 
 
 class EOQCConfigFactoryNoDefaultConfiguration(EOQCError):
-    """When their is no default configuration for the given product type"""
+    """When there is no default configuration for the given product type"""
 
 
 class EOQCConfigFactoryAlreadyDefaultConfiguration(EOQCError):
-    """When their is already a default configuration for the given product type"""
+    """When there is already a default configuration for the given product type"""
 
 
 """
@@ -269,11 +302,15 @@ class TriggeringError(Exception):
 
 
 class TriggeringConfigurationError(TriggeringError):
-    """When Trigger configuration file is miss prepare"""
+    """When triggering configuration file is wrong"""
 
 
 class TriggeringInternalError(TriggeringError):
-    """Raised when an internal error occurs in triggering"""
+    """Raised when a triggering internal error occurs"""
+
+
+class TriggerInvalidWorkflow(TriggeringError):
+    """Raised when an error occurs in the workflow"""
 
 
 """
@@ -286,16 +323,25 @@ class TracingError(Exception):
 
 
 class ProgressConfigurationError(TracingError):
-    """When Progress configuration was not register_requested_parameter"""
+    """When progress configuration is not register_requested_parameter"""
 
 
 class ProgressStepProgress(TracingError):
-    """When the sum of each progress step is not sum _max_progress"""
+    """When the sum of each progress step is not sum_max_progress"""
 
 
 class MaskingError(TracingError):
-    """When an error is issued during the masking of an EOVariable"""
+    """When an error occurs during the masking of an EOVariable"""
 
 
 class ScalingError(TracingError):
-    """When an error is issued during the scaling of an EOVariable"""
+    """When an error occurs during the scaling of an EOVariable"""
+
+
+# MappingFormatter errors
+class MappingFormatterError(Exception):
+    """Base MappingFormatter error"""
+
+
+class MissingArgumentsMappingFormatterError(Exception):
+    """Raised when arguments are missing for a specific Mapping Formatter"""

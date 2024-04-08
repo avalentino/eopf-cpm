@@ -39,6 +39,7 @@ class EOFormatterFactory(object):
                 ToBool,
                 ToFloat,
                 ToInt,
+                ToLowerStr,
                 ToNanom,
                 ToStr,
             )
@@ -56,6 +57,7 @@ class EOFormatterFactory(object):
             )
 
             self.register_formatter(ToStr)
+            self.register_formatter(ToLowerStr)
             self.register_formatter(ToFloat)
             self.register_formatter(ToNanom)
             self.register_formatter(ToBool)
@@ -110,6 +112,7 @@ class EOFormatterFactory(object):
             A tuple containing the formatter name, the formatting method and
             a the path (without the formatter name)
         """
+        from eopf.formatting.basic_formatters import IsOptional
 
         # try to get a string representation of the path
         try:
@@ -127,12 +130,23 @@ class EOFormatterFactory(object):
             prefix = m[1]
             formatter_name = m[2]
             inner_path = m[3]
+            # nested formatting ?
+            m_inner = regex.match(inner_path)
+            # IsOptional won't parse nested formatters, for the user to handle it
+            if m_inner and formatter_name != IsOptional.name:
+                nested_name, nested_formatter, nested_path = (
+                    EOFormatterFactory().get_formatter(prefix + inner_path)
+                    if prefix
+                    else EOFormatterFactory().get_formatter(inner_path)
+                )
+                if nested_name is not IsOptional.name:
+                    return formatter_name, self._formatters[formatter_name](nested_formatter), nested_path
 
-            if prefix:
-                return formatter_name, self._formatters[formatter_name](), prefix + inner_path
-            else:
-                return formatter_name, self._formatters[formatter_name](), inner_path
-
+            return (
+                (formatter_name, self._formatters[formatter_name](), prefix + inner_path)
+                if prefix
+                else (formatter_name, self._formatters[formatter_name](), inner_path)
+            )
         else:
             # no formatter pattern found
             return None, None, path

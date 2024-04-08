@@ -113,7 +113,11 @@ To ensure that our code follows the coding guide lines, we use:
 Typing
 ======
 
-To check that our python code is well typed, we use `mypy`_, with the configuration provide in the ``.mypy.ini`` file.
+Please find a few guidelines for typing:
+- If you can't use a precise type for some reason, use keyword ``Any``
+- Try to limit the use of keyword ``ignore`` (use it only if it is necessary and if no other types can be used)
+
+To check that your python code is well typed, use `mypy`_, with the configuration provided in the ``.mypy.ini`` file.
 
 Documentation
 =============

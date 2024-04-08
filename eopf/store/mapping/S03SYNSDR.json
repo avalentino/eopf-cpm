@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_SYN.*SEN3|S03SYNL2_.*",
-        "product_type": "S03SYNL2_",
+        "filename_pattern": "S3._SY_2_SYN.*SEN3|S03SYNSDR.*",
+        "product_type": "S03SYNSDR",
         "version": "TODO"
     },
     "chunk_sizes": {
@@ -1883,7 +1883,7 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S03SYNL2_)",
+                "eopf:type": "Text(S03SYNSDR)",
                 "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
                 "eopf:baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
@@ -2113,7 +2113,7 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S03SYNL2__manifest.xml"
+        "template_name": "S03SYNSDR_manifest.xml"
     },
     "namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",

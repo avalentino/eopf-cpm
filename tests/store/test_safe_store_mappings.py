@@ -40,7 +40,7 @@ def safe_mapping(EMBEDED_TEST_DATA_FOLDER):
         lazy_fixture("S03SLSRBT_MAPPING"),
         lazy_fixture("S3SLSFRP_MAPPING"),
         lazy_fixture("S03SLSLST_MAPPING"),
-        lazy_fixture("S03SYNL2__MAPPING"),
+        lazy_fixture("S03SYNSDR_MAPPING"),
         lazy_fixture("S03AHRL1B_MAPPING"),
         lazy_fixture("S03AHRL2H_MAPPING"),
     ],

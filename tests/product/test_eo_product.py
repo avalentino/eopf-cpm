@@ -596,7 +596,7 @@ def test_eovariable_plot():
         (lazy_fixture("S02MSIL1C_MAPPING"), 20),
         (lazy_fixture("S03OLCEFR_MAPPING"), 23),  # invalid for other_metadata, processing_history and stac_discovery
         (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNL2__MAPPING"), 17),
+        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):

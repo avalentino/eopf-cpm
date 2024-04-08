@@ -135,7 +135,7 @@ Write your new product on disk (zarr format)
         mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
     ) as st:
         # Actually write the product to the store
-        st["default"] = new_eoproduct
+        st["new_zarr_product"] = new_eoproduct
         # the store will be automatically closed as it is a context manager
         # but you can manually use st.close()
 

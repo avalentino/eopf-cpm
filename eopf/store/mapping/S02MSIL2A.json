@@ -284,7 +284,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -312,7 +312,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -340,7 +340,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -368,7 +368,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -396,7 +396,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -424,7 +424,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -452,7 +452,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -480,7 +480,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -508,7 +508,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -536,7 +536,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -564,7 +564,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -674,7 +674,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -702,7 +702,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -730,7 +730,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -758,7 +758,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -786,7 +786,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -814,7 +814,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -842,7 +842,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -870,7 +870,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -898,7 +898,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -926,7 +926,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -1091,7 +1091,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -1119,7 +1119,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },
@@ -1147,7 +1147,7 @@
                     "units": "digital_counts",
                     "fill_value": 0,
                     "scale_factor": 0.0001,
-                    "add_offset": 0,
+                    "add_offset": -0.1,
                     "valid_min": 1,
                     "valid_max": 65535
                 },

@@ -172,7 +172,7 @@ class EOProduct(EOGroup):
         timeline_tag = "X"
         if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h"]:
+        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
         elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"

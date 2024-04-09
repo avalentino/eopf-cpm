@@ -1,3 +1,4 @@
+import copy
 import warnings
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
@@ -85,7 +86,7 @@ class EOProduct(EOGroup):
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             self.name,
-            self.attrs,
+            copy.deepcopy(self.attrs),
             self.product_type if self.product_type is not None else "",
             self._strict,
             self._mapping_manager,

@@ -68,7 +68,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
         eo_vars = dict(self.variables)
-        new_instance = EOGroup(self.name, None, eo_vars, self.attrs, self.dims)
+        new_instance = EOGroup(self.name, None, eo_vars, copy.deepcopy(self.attrs), copy.deepcopy(self.dims))
         root_char = self.path
         self.copy_tree(new_instance, root_char)
         memo[id(self)] = new_instance

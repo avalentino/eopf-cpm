@@ -97,13 +97,13 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         cls = type(self)
         cls_signature = inspect.signature(cls.__init__)
         init_args = {k: getattr(self, k, None) for k in cls_signature.parameters if k != "self"}
-        # TODO : ugly. Actually type does not have a setter.
+        # TODO : type does not have a setter.
         if "type" in init_args:
             init_args["type"] = init_args["type"] or self.product_type
         if "mapping_manager" in init_args:
             # TODO: deep copy self._mapping_manager _pickle.PicklingError: logger cannot be pickled
             init_args["mapping_manager"] = init_args["mapping_manager"] or self._mapping_manager
-        # TODO : ugly, TypeError "dataset parameters must be a MutableMapping"
+        # TODO : TypeError "dataset parameters must be a MutableMapping"
         if "variables" in init_args:
             init_args["variables"] = {name: eovar for name, eovar in init_args["variables"]}
         if "parent" in init_args:

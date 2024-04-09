@@ -82,11 +82,11 @@ class EOProduct(EOGroup):
                 EOPFDeprecated,
             )
 
-    def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             self.name,
             self.attrs,
-            self.product_type,
+            self.product_type if self.product_type is not None else "",
             self._strict,
             self._mapping_manager,
         )

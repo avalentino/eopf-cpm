@@ -73,7 +73,6 @@ class EmptyTestStore(EOProductStore):
         return True
 
 
-@pytest.fixture
 def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
@@ -654,7 +653,7 @@ def test_eovariable_plot():
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
         (product(), lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (product(), lazy_fixture("S03SYNL2__MAPPING"), 17),
+        (product(), lazy_fixture("S03SYNSDR_MAPPING"), 17),
         (deepcopy(product()), lazy_fixture("S02MSIL1C_MAPPING"), 20),
         (
             deepcopy(product()),
@@ -662,7 +661,7 @@ def test_eovariable_plot():
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
         (deepcopy(product()), lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (deepcopy(product()), lazy_fixture("S03SYNL2__MAPPING"), 17),
+        (deepcopy(product()), lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):

@@ -1,5 +1,4 @@
 import copy
-import inspect
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
 from warnings import warn
@@ -11,6 +10,7 @@ from eopf.product.utils.eopath_utils import (
     downsplit_eo_path,
     is_absolute_eo_path,
     product_relative_path,
+    remove_leading_char,
 )
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -67,60 +67,41 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return new_instance
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
-        def remove_leading_char(in_str: str, chars: str = "/") -> str:
-            """
-            Remove leading specified character(s) from a string.
+        eo_vars = dict(self.variables)
+        new_instance = EOGroup(self.name, None, eo_vars, self.attrs, self.dims)
+        root_char = self.path
+        self.copy_tree(new_instance, root_char)
+        memo[id(self)] = new_instance
+        return new_instance
 
-            Parameters
-            ----------
-            in_str : str
-                The input string from which leading character(s) need to be removed.
-            chars : str, optional
-                The specified character(s) to be removed from the beginning of the string.
-                Default is '/'.
+    def copy_tree(self, eo_obj: "EOGroup", root_char: str = "/") -> None:
+        """
+        Recursively copy the elements of the EOGroup instance to another EOGroup object.
 
-            Returns
-            -------
-            str
-                The modified string with leading specified character(s) removed.
+        Parameters
+        ----------
+        eo_obj : EOGroup
+            The EOGroup object to which the elements will be copied.
+        root_char : str, optional
+            The character to remove from the beginning of paths.
+            Default is '/'.
 
-            Examples
-            --------
-            >>> remove_leading_char("//example/path", "/")
-            'example/path'
+        Returns
+        -------
+        None
 
-            """
-            while in_str.startswith(chars):
-                in_str = in_str[len(chars) :]
-            return in_str
-
-        cls = type(self)
-        cls_signature = inspect.signature(cls.__init__)
-        init_args = {k: getattr(self, k, None) for k in cls_signature.parameters if k != "self"}
-        # TODO : type does not have a setter.
-        if "type" in init_args:
-            init_args["type"] = init_args["type"] or self.product_type
-        if "mapping_manager" in init_args:
-            # TODO: deep copy self._mapping_manager _pickle.PicklingError: logger cannot be pickled
-            init_args["mapping_manager"] = init_args["mapping_manager"] or self._mapping_manager
-        # TODO : TypeError "dataset parameters must be a MutableMapping"
-        if "variables" in init_args:
-            init_args["variables"] = {name: eovar for name, eovar in init_args["variables"]}
-        if "parent" in init_args:
-            init_args["parent"] = None
-        new_instance = cls(**init_args)
-
-        # TODO deepcopy attrs and dims, currently no setters
-        # self.attrs = copy.deepcopy(self.attrs)
-        # self.dims = copy.deepcopy(self.dims)
-        root_char = "/"
-        if type(self) is EOGroup:
-            root_char = self.path
+        Notes
+        -----
+        This method recursively copies all elements (variables and groups) of the current
+        EOGroup instance to another EOGroup object (`eo_obj`). The elements are copied
+        with their attributes and dimensions. The paths of the elements are adjusted by
+        removing the specified root character (`root_char`) and any leading slashes.
+        """
         for elem in self.walk():
             elem_path = remove_leading_char(elem.path, root_char)
             elem_path = remove_leading_char(elem_path, "/")
             if issubclass(type(self), type(elem)):
-                new_instance[elem_path] = EOGroup(
+                eo_obj[elem_path] = EOGroup(
                     elem.name,
                     None,
                     None,
@@ -129,9 +110,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 )
                 continue
             new_eovar = copy.deepcopy(elem)
-            new_instance[elem_path] = new_eovar
-        memo[id(self)] = new_instance
-        return new_instance
+            eo_obj[elem_path] = new_eovar
 
     def __getitem__(self, key: str) -> "EOObject":
         """find and return eovariable or eogroup from the given key.

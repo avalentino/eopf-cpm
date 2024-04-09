@@ -82,6 +82,18 @@ class EOProduct(EOGroup):
                 EOPFDeprecated,
             )
 
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            self.attrs,
+            self.product_type,
+            self._strict,
+            self._mapping_manager,
+        )
+        self.copy_tree(new_instance)
+        memo[id(self)] = new_instance
+        return new_instance
+
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
         if is_absolute_eo_path(key):

@@ -1001,11 +1001,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         new_instance.__dict__.update(self.__dict__)
         return new_instance
 
-    def __deepcopy__(self, memo: dict[int, Any]):
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOVariable":
         new_var = EOVariable(
             self.name,
             copy.deepcopy(self.data),
-            # parent=copy.deepcopy(self.parent), # TODO ? -> automatically generated ?
             attrs=copy.deepcopy(self.attrs),
             dims=copy.deepcopy(self.dims),
         )

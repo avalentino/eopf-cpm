@@ -178,8 +178,8 @@ def test_copy_product(product):
 def test_relocate_group(in_product):
     with pytest.raises(EOObjectMultipleParentError):
         in_product["/measurements/somewhere"] = in_product["/measurements/group1"]
-    in_product["/measurements/somewhere"] = deepcopy(in_product["/measurements/group1"])
-    assert_eogroups_distinct_equal(in_product["/measurements/group1"], in_product["/measurements/somewhere"])
+    in_product["/somewhere"] = deepcopy(in_product["/measurements/group1"])
+    assert_eogroups_distinct_equal(in_product["/measurements/group1"], in_product["/somewhere"])
 
 
 @pytest.mark.unit

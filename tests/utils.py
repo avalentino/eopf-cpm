@@ -137,8 +137,6 @@ def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
     assert group1.attrs is not group2.attrs, "attributes id are the same"
     # TODO: {'_ARRAY_DIMENSIONS': ['c1']} vs {'_ARRAY_DIMENSIONS': ('c1',)}
     # assert group1.attrs == group2.attrs, f"attributes mismatch : {group1.attrs} vs {group2.attrs}"
-    # TODO: deepcopy dims
-    # assert group1.dims is not group2.dims, f"dims id are the same {group1.name} {group2.name}"
     assert group1.dims == group2.dims, f"dims mismatch : {group1.dims} vs {group2.dims}"
     for (_, sub_v1), (_, sub_v2) in zip(list(group1.variables), list(group2.variables)):
         assert_eovariable_equal(sub_v1, sub_v2)

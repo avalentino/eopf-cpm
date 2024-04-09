@@ -67,7 +67,7 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].data.compute()
+        val = netcdf_accessor[key].data.data.compute()
         assert val.data[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             os.path.join(
@@ -290,7 +290,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].data.compute()
+    val = netcdf_accessor[key].data.data.compute()
 
     try:
         assert val.data[point[0], point[1]] == value

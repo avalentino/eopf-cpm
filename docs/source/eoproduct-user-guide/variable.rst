@@ -1,5 +1,13 @@
 .. _variable:
 
+Let's first import all necessary libraries for this section:
+
+.. jupyter-execute::
+
+    from eopf.product import EOVariable
+    import numpy as np
+    import matplotlib.pyplot as plt
+
 Using EOVariable
 ================
 
@@ -30,20 +38,37 @@ is essential for performance.
 
   EOVariable with chunks
 
-Numerical operations
---------------------
+Instanciate a new EOVariable and assign new coordinates
+-------------------------------------------------------
 
-:py:class:`~eopf.product.eo_variable.EOVariable` class provides a
-collection of Mixin operators and functions attempting to be compliant with the Python array API standard,
-these functions allow users to perform numerical operations directly with EOVariables as shown below:
+Let's assign an EOVariable containing a numpy 2D array. You also have to indicate the name of the dimensions
+for this variable, that will be used to assign coordinates to this variable.
 
 .. jupyter-execute::
 
-    from eopf.product import EOVariable
-    import numpy as np
-
     variable = EOVariable(data=np.random.random_sample(size=(128,128)), dims=("x","y"))
-    variable._data.assign_coords(x=range(0,128),y=range(0,128))
+
+This will allow to create an :py:class:`xarray.DataArray` the EOVariable.
+You can then assign coordinates to this variable (which will be contained inside the DataArray) using
+the :py:meth:`xarray.DataArray.assign_coords` function which takes as argument the dimensions that you defined
+for your variable (here ``x`` and ``y``).
+
+.. jupyter-execute::
+
+   variable._data.assign_coords(x=range(0,128),y=range(0,128))
+
+Now that we created a new variable and assigned coordinates, let's apply numerical operation on it.
+
+Numerical operations
+--------------------
+
+:py:class:`~eopf.product.eo_variable.EOVariable` class uses :py:class:`xarray.DataArray` to store data from the variables.
+Any type of xarray-compatible processing (numpy, scipy, ...) can therefore be applied to it.
+It handles a collection of Mixin operators and functions attempting to be compliant with the Python array API standard
+which allow users to perform numerical operations directly with EOVariables as shown below:
+
+.. jupyter-execute::
+
     variable *= 2
     variable += variable
     variable = variable / 1.2
@@ -111,8 +136,6 @@ Plotting an EOVariable
 To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
 .. jupyter-execute::
-
-    import matplotlib.pyplot as plt
 
     (variable*256)._data.plot()
     plt.ylabel("y")

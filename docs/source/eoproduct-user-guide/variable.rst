@@ -95,19 +95,21 @@ You can also create a mask variable using a comparison operator:
 
 .. jupyter-execute::
 
-    mask = (variable > 0.5).compute().data
-    mask
+    mask = (variable > 0.5)
+    mask.compute()
 
 .. jupyter-execute::
 
-    mask = (variable > ((variable > 0.5) * 2)).compute().data
+    mask = (variable > ((variable > 0.5) * 2))
+    mask = mask.compute()
     mask
 
 And apply a mask on an existing variable:
 
 .. jupyter-execute::
 
-    variable[mask[1,:]].compute().data
+    masked_var = variable[mask[1,:]]
+    masked_var.compute()
 
 
 Chunking of EOVariable

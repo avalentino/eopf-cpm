@@ -240,7 +240,10 @@ def test_binary_heterogen_ufunc(dask_context, a, b):
 
     float_result = da.divide(a, b).compute()
     int_result = da.divide(a, b).astype(np.intc).compute()
-    for int_result, float_result in zip(np.ndarray.flatten(int_result.data), np.ndarray.flatten(float_result.data)):
+    for int_result, float_result in zip(
+        np.ndarray.flatten(int_result.data.data),
+        np.ndarray.flatten(float_result.data.data),
+    ):
         assert int_result == int(float_result)
 
 
@@ -483,11 +486,11 @@ def scaled_mask_eovar():
 def test_scale_unscale_variable(scaled_mask_eovar):
     assert scaled_mask_eovar.is_scaled
     assert scaled_mask_eovar.is_masked
-    original_data = copy(scaled_mask_eovar.data)
+    original_data = copy(scaled_mask_eovar.data.data)
     scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
     scaled_mask_eovar.unscale()
     assert not scaled_mask_eovar.is_scaled
-    assert np.allclose(original_data, scaled_mask_eovar.data * scale_factor, rtol=0.01)
+    assert np.allclose(original_data, scaled_mask_eovar.data.data * scale_factor, rtol=0.01)
 
 
 @pytest.mark.unit

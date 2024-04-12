@@ -110,20 +110,20 @@ def test_group_bad_contains(group):
 
 @pytest.mark.unit
 def test_group_compute(group):
-    assert isinstance(group["measurements/group1/group2/variable_b"].data, da.core.Array)
+    assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
     group.compute()
     group.tree(detailed=True)
-    assert isinstance(group["measurements/group1/group2/variable_b"].data, np.ndarray)
+    assert isinstance(group["measurements/group1/group2/variable_b"].data.data, np.ndarray)
 
 
 @pytest.mark.unit
 def test_group_persist(group):
-    assert isinstance(group["measurements/group1/group2/variable_b"].data, da.core.Array)
+    assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
     print(group["measurements/group1/group2/variable_b"].data)
     print("-----------------------------------------")
     group.persist()
     print(group["measurements/group1/group2/variable_b"].data)
-    assert isinstance(group["measurements/group1/group2/variable_b"].data, da.core.Array)
+    assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
 
 
 @pytest.mark.unit

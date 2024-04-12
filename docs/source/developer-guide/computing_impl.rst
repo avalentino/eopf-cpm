@@ -306,8 +306,8 @@ Create the processing units and processing steps
                   raise TypeError(f"Missing parameter: {e}")
 
               # Get the chosen variables for the computation
-              sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data)
-              sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data)
+              sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data.data)
+              sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data.data)
 
               # Instantiate the processing step
               process_variable_step = ProcessVariablesStep()

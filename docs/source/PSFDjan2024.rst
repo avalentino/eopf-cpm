@@ -61,7 +61,7 @@ The EOPF data model is derived from the Unidata Common Data Model CDM
 [Unidata CDM]. It distinguishes Earth Observation product types. Each
 type defines general and special structures for any Earth Observation
 product item of that type. The structures are composed of groups,
-variables, dimensions, coordinates, and simple and structured
+variables, dimensions, and simple and structured
 attributes.
 
 The EOPF structures are defined considering both the in-memory

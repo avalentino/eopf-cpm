@@ -98,14 +98,14 @@ def test_grib_store_get_item(
         print(
             dict(
                 (key, value.strip() if isinstance(value, str) else value)
-                for key, value in grib_store[eo_path].attrs.items()
+                for key, value in grib_store[eo_path]._data.attrs.items()
             ),
         )
         print(attrs)
         assert (
             dict(
                 (key, value.strip() if isinstance(value, str) else value)
-                for key, value in grib_store[eo_path].attrs.items()
+                for key, value in grib_store[eo_path]._data.attrs.items()
             )
             == attrs
         )

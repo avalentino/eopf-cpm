@@ -4,7 +4,15 @@ import dask.array as da
 import numpy as np
 from xarray import DataArray
 
-from eopf.product.eo_variable import EOVariable
+from eopf import EOConfiguration
+from eopf.common.constants import (
+    ADD_OFFSET,
+    FILL_VALUE,
+    SCALE_FACTOR,
+    VALID_MAX,
+    VALID_MIN,
+)
+from eopf.product.eo_variable import XARRAY_VALID_ATTRS, EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -121,8 +129,60 @@ def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
 
 
 def transformation_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
-    """Update the object attributes with the dictionary of attribute parameter"""
-    eo_obj.replace_attrs(parameter)
+    """Update the object attributes with the dictionary of attribute parameter
+    Mask and scale will be applied ( depending also on EOConfig scale/mask flags
+
+    """
+    transformation_mask_and_scale(eo_obj, parameter)
+    transformation_xarray_attributes(eo_obj, parameter)
+    eo_obj.update_attrs(parameter)
+    return eo_obj
+
+
+def transformation_xarray_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
+    """Update the eo var xarray internal attributes with the dictionary of attribute parameter
+    Can be usefull to set attrs on xarray that where not retrieved from accessors etc
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+    if not isinstance(parameter, dict):
+        return eo_obj
+    new_attrs_xarray = {}
+    for k in parameter.items():
+        if k in XARRAY_VALID_ATTRS:
+            new_attrs_xarray[k] = parameter[k]
+    eo_obj._data.attrs.update(new_attrs_xarray)
+    return eo_obj
+
+
+def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObject":
+    """
+    Scale will be applied ( depending also on EOConfig scale/mask flags
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
+    eopf_config = EOConfiguration()
+    mask_apply: bool = bool(eopf_config.get("product__mask_apply"))
+    if mask_apply and parameter and (VALID_MIN in parameter or VALID_MAX in parameter or FILL_VALUE in parameter):
+        valid_min = parameter.get(VALID_MIN, None)
+        valid_max = parameter.get(VALID_MAX, None)
+        fill_value = parameter.get(FILL_VALUE, None)
+        eo_obj.mask(
+            valid_min=valid_min,
+            valid_max=valid_max,
+            fill_value=fill_value,
+        )
+
+    scale_apply: bool = bool(eopf_config.get("product__scale_apply"))
+
+    if scale_apply and (parameter is not None) and (SCALE_FACTOR in parameter or ADD_OFFSET in parameter):
+        scale_factor = parameter.get(SCALE_FACTOR, None)
+        add_offset = parameter.get(ADD_OFFSET, None)
+        target_dtype = parameter.get("target_dtype", None)
+        eo_obj.scale(scale_factor, add_offset, target_dtype=target_dtype)
     return eo_obj
 
 

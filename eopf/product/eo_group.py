@@ -1,7 +1,8 @@
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
+from eopf.common.constants import DIMENSIONS_NAME
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
@@ -183,6 +184,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def _init_similar(self) -> "EOGroup":
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOGroup(self.name, attrs=attrs)
+
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
+        """Assign dimension to this object
+
+        Parameters
+        ----------
+        dims: Iterable[str], optional
+            dimensions to assign
+        """
+
+        if dims:
+            self.attrs[DIMENSIONS_NAME] = dims
+        elif not dims and DIMENSIONS_NAME in self.attrs:
+            del self.attrs[DIMENSIONS_NAME]
 
     def __getattr__(self, attr: str) -> Any:
         # this is due to ipython requestion attrs _ipython_canary_method_should_not_exist_

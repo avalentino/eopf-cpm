@@ -258,7 +258,8 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            value.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
+            if self._scale_apply:
+                value.unscale(remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if "fill_value" in value.attrs:
                 fill_value = value.attrs["fill_value"]

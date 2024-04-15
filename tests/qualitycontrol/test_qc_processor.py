@@ -332,4 +332,5 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 )
 def test_checks(product_name, test_check, result):
     with EOSafeStore(url=product_name).open().load() as product:
+        print(product["oa01_radiance"].compute())
         assert test_check.check(product) == result

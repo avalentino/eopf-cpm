@@ -244,14 +244,18 @@ def test_coordinates(product):
 
 @pytest.mark.unit
 def test_attributes(product):
-    test_dict = {"a": 344, "b/c": None, "b": EOGroup}
+    test_dict = {"short_name": "machin", "b/c": None, "b": EOGroup}
     attr = product["measurements"].attrs
     attr.update(test_dict)
     assert test_dict == product["measurements"].attrs
 
+    # Variable attributes can only be valid stac ones
     attr = product["measurements/group1/variable_a"].attrs
     attr.update(test_dict)
-    assert test_dict == product["measurements/group1/variable_a"].attrs
+    expected_dict = {"short_name": "machin", "_ARRAY_DIMENSIONS": ()}
+    print(test_dict)
+    print(product["measurements/group1/variable_a"].attrs)
+    assert expected_dict == product["measurements/group1/variable_a"].attrs
 
 
 @pytest.mark.unit

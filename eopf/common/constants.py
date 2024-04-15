@@ -1,5 +1,7 @@
 from enum import Enum
 
+from xarray.backends import zarr
+
 
 class OpeningInfo:
     def __init__(self, str_mode: str):
@@ -45,3 +47,43 @@ class ProductType(Enum):
     S03SLSLST = "S03SLSLST"
     S03SLSRBT = "S03SLSRBT"
     S03SYNSDR = "S03SYNSDR"
+
+
+VALID_MIN = "valid_min"
+VALID_MAX = "valid_max"
+FILL_VALUE = "fill_value"
+ADD_OFFSET = "add_offset"
+SCALE_FACTOR = "scale_factor"
+DTYPE = "dtype"
+LONG_NAME = "long_name"
+STANDARD_NAME = "standard_name"
+SHORT_NAME = "short_name"
+COORDINATES = "coordinates"
+UNITS = "units"
+FLAG_VALUES = "flag_values"
+FLAG_MASKS = "flag_masks"
+FLAG_MEANINGS = "flag_meanings"
+DIMENSIONS = "dimensions"
+# Must match xarray zarr one for cross compatibility.
+DIMENSIONS_NAME = zarr.DIMENSION_KEY
+
+
+# overall stac valid attributes for EOVariables,
+# coming either from the xarray of the eovar, should not be define both in xarray and eovar
+EOVAR_STAC_VALID_ATTRS = [
+    VALID_MIN,
+    VALID_MAX,
+    FILL_VALUE,
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    DTYPE,
+    LONG_NAME,
+    STANDARD_NAME,
+    COORDINATES,
+    UNITS,
+    FLAG_VALUES,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    DIMENSIONS,
+    DIMENSIONS_NAME,  # this is a temporary fix, to be replaced with dimension attrs
+]

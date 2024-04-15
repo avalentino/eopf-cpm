@@ -472,10 +472,14 @@ def test_indexing_and_filtering(
 
 @pytest.fixture
 def scaled_mask_eovar():
-    return EOVariable(
-        "a_name",
-        data=da.random.random((20, 20), chunks=(3, 3)),
-        attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+    return (
+        EOVariable(
+            "a_name",
+            data=da.random.random((20, 20), chunks=(3, 3)),
+            attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+        )
+        .mask(valid_min=0.1, valid_max=0.8)
+        .scale(scale_factor=0.5)
     )
 
 
@@ -484,7 +488,7 @@ def test_scale_unscale_variable(scaled_mask_eovar):
     assert scaled_mask_eovar.is_scaled
     assert scaled_mask_eovar.is_masked
     original_data = copy(scaled_mask_eovar.data)
-    scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
+    scale_factor = float(scaled_mask_eovar._data.attrs["scale_factor"])
     scaled_mask_eovar.unscale()
     assert not scaled_mask_eovar.is_scaled
     assert np.allclose(original_data, scaled_mask_eovar.data * scale_factor, rtol=0.01)

@@ -21,11 +21,13 @@ from eopf.product.utils.transformers_utils import (
     transformation_attributes,
     transformation_dimensions,
     transformation_expand_dims,
+    transformation_mask_and_scale,
     transformation_pack_bits,
     transformation_rechunk,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
+    transformation_xarray_attributes,
 )
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -39,9 +41,11 @@ from ..product.eo_object import EOObject
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
+        ("xarray_attributes", transformation_xarray_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
+        ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
         ("astype", transformation_astype),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo

@@ -202,7 +202,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def astype(self, dtype: DTypeLike, **kwargs: Any) -> "EOVariable":
         # kwargs are ignored for the moment, however in the future
         # they might be used
-        return self._init_similar(self.data.astype(dtype))
+        return self._init_similar(self._data.data.astype(dtype))
 
     # docstr-coverage: inherited
     @property
@@ -239,6 +239,48 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         return self._data.chunks
 
+    @property
+    def data(self) -> DataArray:
+        return self._data
+
+    @property
+    def sizes(self) -> Mapping[Hashable, int]:
+        """
+        Ordered mapping from dimension names to lengths.
+        Immutable.
+        """
+        return self._data.sizes
+
+    @property
+    def dtype(self) -> DTypeLike:
+        return self._data.data.dtype
+
+    @property
+    def is_masked(self) -> bool:
+        if VALID_MIN in self.attrs or VALID_MAX in self.attrs or FILL_VALUE in self.attrs:
+            return True
+        else:
+            return False
+
+    @property
+    def is_scaled(self) -> bool:
+        if ADD_OFFSET in self.attrs or SCALE_FACTOR in self.attrs:
+            return True
+        else:
+            return False
+
+    @property
+    def ndim(self) -> int:
+        return self.data.ndim
+
+    @property
+    def loc(self) -> "_LocIndexer":
+        return _LocIndexer(self._init_similar(self._data))
+
+    @property
+    def shape(self) -> tuple[int, ...]:
+        return self._data.shape
+
     def compute(self, **kwargs: Any) -> "EOVariable":
         """Manually triggers loading of this array's data from disk or a
         remote source into memory and return a new array. The original is
@@ -264,7 +306,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def graph(self) -> None:
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = EOConfiguration().dask__export_graphs
-            self.data.visualize(
+            self._data.data.visualize(
                 filename=os.path.join(
                     folder,
                     self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
@@ -291,18 +333,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # take the one from xarray if both available ?
         self._attrs.update(xarray_stac_dict)
         return self._attrs
-
-    @property
-    def data(self) -> Any:
-        return self._data.data
-
-    @property
-    def sizes(self) -> Mapping[Hashable, int]:
-        """
-        Ordered mapping from dimension names to lengths.
-        Immutable.
-        """
-        return self._data.sizes
 
     def chunk(
         self,
@@ -399,7 +429,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
-            fill_value = np.ma.default_fill_value(self.data)
+            fill_value = np.ma.default_fill_value(self._data.data)
         # fill_value min and max can not be NaN
         if fill_value is not None and np.isnan(fill_value):
             fill_value = None
@@ -409,8 +439,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             valid_max = None
 
         # mask the data
-        # TODO : might not be the most xarray like version of it ?
-        self._data.data = mask_array(self.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+        self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update masked attrs in xarray attrs
         if valid_min is not None:
@@ -475,7 +504,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # scale the data
         self._data.data = scale_array(
-            self.data,
+            self._data.data,
             scale_factor=scale_factor,
             add_offset=add_offset,
             target_dtype=target_dtype,
@@ -573,7 +602,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # unscale the data
         self._data.data = unscale_array(
-            self.data,
+            self._data.data,
             scale_factor=scale_factor,
             add_offset=add_offset,
             target_dtype=target_dtype,
@@ -848,10 +877,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         except Exception as e:
             warnings.warn(f"Cannot display plot. Error {e}")
 
-    @property
-    def shape(self) -> tuple[int, ...]:
-        return self._data.shape
-
     def _subset_one_dim(
         self,
         dim_name: str,
@@ -859,14 +884,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     ) -> Any:
         dimension = self._data.attrs["_ARRAY_DIMENSIONS"].index(dim_name)
         if dimension <= 4:
-            data = self.data[tuple([*[slice(None)] * dimension, subset])]
+            data = self._data.data[tuple([*[slice(None)] * dimension, subset])]
         else:
             raise EOVariableSubSetError(f"too many dimensions in variable {self.name} for subset")
         return data
 
     def _subset_variable_x_and_y(self, region: tuple[int, int, int, int]) -> "EOVariable":
         x, y, width, height = region
-        return self._init_similar(self.data[slice(x, x + width), slice(y, y + height)].rechunk(self.data.chunksize))
+        return self._init_similar(
+            self._data.data[slice(x, x + width), slice(y, y + height)].rechunk(self._data.data.chunksize),
+        )
 
     def _subset_variable_x_or_y(
         self,
@@ -881,7 +908,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 data = self._subset_one_dim(dim_names_y_x[0], slice(x, x + width))
             except ValueError:
                 raise EOVariableSubSetError(f"cannot find dimension {dim_names_y_x} in variable {self.name}")
-        return self._init_similar(data.rechunk(self.data.chunksize))
+        return self._init_similar(data._data.data.rechunk(self._data.data.chunksize))
 
     def subset(
         self,
@@ -916,7 +943,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         elif dim_names[0] in self.sizes or dim_names[1] in self.sizes:
             return self._subset_variable_x_or_y(region, dim_names)
         else:
-            return self._init_similar(self.data)
+            return self._init_similar(self._data.data)
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
         # keep only valid STAC attrs for eovar and not for the xarray

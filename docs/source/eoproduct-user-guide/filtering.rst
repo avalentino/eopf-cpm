@@ -26,9 +26,8 @@ and :py:class:`~eopf.product.eo_variable.EOVariable`, a standardized mechanism i
 
 
 **Important note :** Due to the uncertain nature of the subset product according to the potentials criteria the initial
-`product_type` is not copied from the source to the subset product. Thus it will not have the short_names by default.
+``product_type`` is not copied from the source to the subset product. Thus, it will not have the short_names by default.
 You are free to set the `product_type` of the subset eoproduct if you know its nature.
-
 
 .. list-table::
    :widths: 20 20 20 20 20

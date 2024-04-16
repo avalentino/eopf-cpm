@@ -5,13 +5,20 @@ How to use an EOProduct ?
 
     meteo
 
+
+First let's import the necessary libraries:
+
 .. jupyter-execute::
-    :hide-code:
+
 
     import numpy as np
     import os
     from pathlib import Path
     from eopf.config import EOConfiguration
+    from eopf.product import EOGroup, EOProduct, EOVariable
+    from eopf.store.safe import EOSafeStore
+    from eopf.common.constants import OpeningMode
+
     test_data_folder = (Path(os.getcwd()) / "tests" / "data" ).absolute()
     print(test_data_folder)
     conf = EOConfiguration()
@@ -41,9 +48,6 @@ the product and create an EOProduct with these data. For now, the store has to b
 
 .. code-block:: python:
 
-    # The first thing to do is importing the Store
-    from eopf.store.safe import EOSafeStore
-    from eopf.product import EOProduct
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"
     eoproduct_l1c = EOSafeStore( url=input_product).open().load("S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837")
@@ -82,8 +86,6 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 
 .. jupyter-execute::
 
-    # The first thing to do is importing the EOProduct module
-    from eopf.product import *
     # Create an EOProduct
     # give a name to the EOProduct to be created , the only mondatory field.
     name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR"
@@ -103,9 +105,6 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 | **Fill groups with variables**
 
 .. jupyter-execute::
-
-    # Adding some variables to the image group
-    import numpy as np
 
     # Prepare the variable's attributes
     attrs = { 'Fill_Value': 65535,
@@ -150,7 +149,6 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. You c
 .. jupyter-execute::
 
     # Let's add some coordinate variables to be associated to our newly created oa01_radiance variable.
-    import numpy as np
     nx, ny = (1024,1024)
     lon = np.linspace(0, 90, nx)
     lat = np.linspace(0, 70, ny)
@@ -161,7 +159,6 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. You c
     oa02_radiance = olci_l1["measurements/image/oa02_radiance"]
     # check it by exploring the olci_l1 product tree
     olci_l1
-
 
 
 .. jupyter-execute::
@@ -179,7 +176,6 @@ so the short names are introduced like keywords to facilitate referencing paths 
 
 .. jupyter-execute::
 
-    from eopf.product import EOVariable
     # The OLCI L1 product is supported by eopf-cpm,
     # so we can provide a product type and start using the short name facility.
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
@@ -194,12 +190,24 @@ defined in a similar way as the "eopf:type" attribute defined before via the att
 
 .. jupyter-execute::
 
-    from eopf.product import EOVariable
     # The OLCI L1 product is supported by eopf-cpm,
     olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1
+
+You can also retrieve the processing history in the attributes of the SAFE product using:
+
+.. jupyter-execute::
+
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+
+    with EOSafeStore(url=path_to_safe).open(
+        mode=OpeningMode.OPEN
+    ) as st:
+        new_eoproduct = st.load('S3B_OL_2_LFR_product')
+        print(new_eoproduct.attrs['other_metadata']['history'])
 
 Writing an EOProduct
 --------------------

@@ -60,7 +60,13 @@ Create your first product
      # mandatory groups)
      new_eoproduct.is_valid()
 
-- To be valid, your product should at least contain groups ``measurements``.
+- To be valid, your product should at least contain groups ``measurements``. You can also directly automatically create a valid
+  product using the :py:meth:`~eopf.product.conveniences.init_product`:
+
+  .. jupyter-execute::
+
+     from eopf.product.conveniences import init_product
+     valid_product: EOProduct = init_product("product_test")
 
 - You can now access and navigate in the structure of your entire product:
 

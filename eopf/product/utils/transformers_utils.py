@@ -62,7 +62,7 @@ def transformation_expand_dims(eo_obj: "EOObject", parameter: Dict[str, Any]) ->
         raise KeyError("Missing parameters")
     eov = EOVariable(
         name=eo_obj.name,
-        data=da.expand_dims(eo_obj.data, axis=tuple(parameter["axis"])),
+        data=da.expand_dims(eo_obj.data.data, axis=tuple(parameter["axis"])),
         attrs=eo_obj.attrs,
         dims=parameter["dimensions"],
         parent=eo_obj.parent,
@@ -87,7 +87,7 @@ def transformation_squeeze(eo_obj: "EOObject", parameter: Dict[str, Any]) -> EOV
 
     eov = EOVariable(
         name=eo_obj.name,
-        data=da.squeeze(eo_obj.data, axis=tuple(parameter["axis"])),
+        data=da.squeeze(eo_obj.data.data, axis=tuple(parameter["axis"])),
         attrs=eo_obj.attrs,
         dims=parameter["dimensions"],
         parent=eo_obj.parent,
@@ -111,7 +111,7 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
 
     eov = EOVariable(
         name=eo_obj.name,
-        data=da.transpose(eo_obj.data, axes=parameter),
+        data=da.transpose(eo_obj.data.data, axes=parameter),
         dims=eo_obj.dims,
         attrs=eo_obj.attrs,
         parent=eo_obj.parent,

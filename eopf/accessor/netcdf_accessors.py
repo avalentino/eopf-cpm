@@ -527,7 +527,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # as while very close there are some subtle difference
             # to default behaviours when writing.
             value_conv.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
-            data = value_conv.data
+            data = value_conv.data.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
                 data = np.asarray(data, dtype="S")

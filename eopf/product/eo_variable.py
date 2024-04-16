@@ -141,7 +141,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             xda_data = xarray.DataArray(name=name, attrs=xarray_attrs, **kwargs)
         elif isinstance(data, xarray.DataArray):
             xda_data = data.copy()
-            xda_data.attrs = xarray_attrs
         else:  # generic numpy/dask like array
             try:
                 lazy_data = da.asarray(data)

@@ -252,24 +252,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._data.sizes
 
     @property
-    def dtype(self) -> DTypeLike:
-        return self._data.data.dtype
-
-    @property
-    def is_masked(self) -> bool:
-        if VALID_MIN in self.attrs or VALID_MAX in self.attrs or FILL_VALUE in self.attrs:
-            return True
-        else:
-            return False
-
-    @property
-    def is_scaled(self) -> bool:
-        if ADD_OFFSET in self.attrs or SCALE_FACTOR in self.attrs:
-            return True
-        else:
-            return False
-
-    @property
     def ndim(self) -> int:
         return self.data.ndim
 
@@ -643,17 +625,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self
 
     @property
-    def ndim(self) -> int:
-        return self.data.ndim
-
-    @property
     def dims(self) -> tuple[str, ...]:
         """tuple[str, ...]: dimensions"""
         return tuple(self._data.attrs.get(DIMENSIONS_NAME, tuple()))
-
-    @property
-    def loc(self) -> "_LocIndexer":
-        return _LocIndexer(self._init_similar(self._data))
 
     def map_chunk(
         self,

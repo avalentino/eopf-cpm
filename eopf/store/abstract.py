@@ -219,6 +219,27 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         ...
 
+    @abstractmethod
+    def is_product(self, path: str) -> bool:
+        """Check if the given path under root corresponding to a product representation
+
+        Parameters
+        ----------
+        path: str
+            path to check
+
+        Returns
+        -------
+        bool
+            it is a product representation or not
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
+        """
+        ...
+
     @property
     def is_listable(self) -> bool:
         """bool: this store can be list or not"""

@@ -57,6 +57,9 @@ class EmptyTestStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         return False
 
+    def is_product(self, path: str) -> bool:
+        return False
+
     def iter(self, path: str) -> Iterator[str]:
         return iter([])
 

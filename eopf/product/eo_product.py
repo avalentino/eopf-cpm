@@ -199,11 +199,6 @@ class EOProduct(EOGroup):
 
     # docstr-coverage: inherited
     @property
-    def name(self) -> str:
-        return self._name
-
-    # docstr-coverage: inherited
-    @property
     def path(self) -> str:
         return "/"
 

@@ -133,7 +133,7 @@ def test_any_path_explore(EMBEDED_TEST_DATA_FOLDER):
     root_path = osp.join(osp.abspath(EMBEDED_TEST_DATA_FOLDER), "OLCI_COG_light")
     content = []
     for item in child_obj:
-        assert osp.dirname(str(item)) == root_path
+        assert os.path.normpath(osp.dirname(str(item))) == os.path.normpath(root_path)
         content.append(osp.basename(osp.realpath(str(item))))
 
     # Zip archive
@@ -206,7 +206,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "tiepoint_grid", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Dir with regex
     results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
@@ -217,7 +217,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "orphans", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_regex_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
@@ -229,14 +229,14 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
     results_str = sorted([str(item) for item in results])
 
     for item, ref in zip(results_str, ref_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
     # Zip with regex
     results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
     assert len(results) == 2
     results_str = sorted([str(item) for item in results])
     for item, ref in zip(results_str, ref_regex_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
 
 @pytest.mark.unit
@@ -258,7 +258,7 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "tiepoint_grid", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
@@ -268,7 +268,7 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
     assert isinstance(results[0], AnyPath)
     results_str = sorted([str(item) for item in results])
     for item, ref in zip(results_str, ref_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
 
 @pytest.mark.unit
@@ -464,7 +464,7 @@ def test_any_path_relpath(base, path, relpath):
     root = AnyPath(base)
     current = AnyPath(path)
 
-    assert current.relpath(root) == relpath
+    assert os.path.normpath(current.relpath(root)) == os.path.normpath(relpath)
 
 
 @pytest.mark.unit
@@ -492,7 +492,6 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
         data = file_obj.read()
 
     ref_data = ref_data.rstrip(b"\n")
-
     assert data == ref_data
 
     # Zip archive full

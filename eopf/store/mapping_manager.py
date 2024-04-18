@@ -271,7 +271,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
                     if formatter is not None:
                         formmater_result = formatter().format(**parsed_formmatter_parameters)
-                        if isinstance(formmater_result, dict):
+                        if isinstance(formmater_result, dict) and (len(formmater_result) > 0):
                             # in case only one var description is returned
                             parsed_data_map.append(formmater_result)
                         elif isinstance(formmater_result, list):

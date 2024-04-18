@@ -26,6 +26,7 @@ EXCEPTED_MAPPINGS = [
 def get_legacy_products() -> list[AnyPath]:
     test_folder_path = os.environ.get("TEST_DATA_FOLDER")
     test_folder_fspath = AnyPath.cast(test_folder_path)
+
     legacy_products: list[AnyPath] = test_folder_fspath.ls()
     return legacy_products
 

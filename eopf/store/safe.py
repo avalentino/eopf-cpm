@@ -366,6 +366,9 @@ class EOSafeStore(EOProductStore):
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
 
+            if not self.guess_can_read(self.url):
+                raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
+
             # in order read the product we need the mapping
             self._mapping, short_names_map = self._mapping_manager.parse_mapping(self.url)
             self._short_names_map = short_names_map if short_names_map is not None else dict()
@@ -499,8 +502,6 @@ class EOSafeStore(EOProductStore):
         if self._is_loaded is True and self._eop is not None:
             return self._eop
 
-        if not self.guess_can_read(self.url):
-            raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
         eop_mapping_manager = self._mapping_manager
         eop_kwargs = dict()
         # get EOProduct kwargs

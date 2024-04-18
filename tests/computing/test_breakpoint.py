@@ -9,7 +9,7 @@ from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.computing import eopf_breakpoint_decorator, eopf_class_breakpoint_decorator
-from eopf.computing.breakpoint import BreakMode, __retrieve_product, __write_product
+from eopf.computing.breakpoint import BreakMode, __retrieve_product
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 
@@ -38,6 +38,15 @@ class FakeClass:
 
     def _method(*args, **kwargs):
         return "value"
+
+
+class RealClass:
+    def __call__(self, *args, **kwargs):
+        print("calledd ")
+        return self.run(*args, **kwargs)
+
+    def run(*args, **kwargs):
+        return {"out": init_product("")}
 
 
 @pytest.fixture
@@ -197,17 +206,31 @@ def test_breakpoint_on_class(wrapped_methods, expected_calls):
 
 @pytest.mark.unit
 def test_write_product(OUTPUT_DIR):
-    product = __write_product(EOProduct(""), OUTPUT_DIR)
+    WrappedClass = eopf_class_breakpoint_decorator(
+        RealClass,
+        methods=["run"],
+    )
+    classinst = WrappedClass()
+    product = classinst.run(
+        break_mode=BreakMode.WRITE,
+        storage_dict={"out": {"storage": os.path.join(OUTPUT_DIR, "product.zarr")}},
+    )
     assert file_utils.exists(os.path.join(OUTPUT_DIR, "product.zarr"))
-    assert isinstance(product, EOProduct)
+    assert isinstance(product["out"], EOProduct)
     AnyPath.cast(os.path.join(OUTPUT_DIR, "product.zarr")).rm(recursive=True)
 
 
 @pytest.mark.unit
 def test_retrieve_product(fake_retrieve_product, fake_url):
-    product = __retrieve_product(storage=fake_retrieve_product)
+    WrappedClass = eopf_class_breakpoint_decorator(
+        RealClass,
+        methods=["run"],
+    )
+    classinst = WrappedClass()
+    product = classinst.run(break_mode=BreakMode.RETRIEVE, storage_dict={"out": {"storage": fake_retrieve_product}})
+
     print(type(product))
-    assert isinstance(product, EOProduct)
+    assert isinstance(product["out"], EOProduct)
 
     product = __retrieve_product(fake_url)
     assert product is None

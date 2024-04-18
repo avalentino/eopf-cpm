@@ -289,8 +289,6 @@ class EOZarrStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # A subproduct with the name is detected
-        print(name)
-        print(self.is_product(name))
         if self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
         else:
@@ -438,26 +436,20 @@ class EOZarrStore(EOProductStore):
                 product_name = __value.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
-
-                if self._mode == OpeningMode.CREATE:
-                    if group_fspath.exists():
-                        raise EOStoreProductAlreadyExistsError(
-                            f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
-                        )
-                if group_fspath.exists():
-                    group_fspath.rm(recursive=True)
-                group_fspath.mkdir()
             else:
-                product_name_with_extension = __key + self.EXTENSION
+                if not __key.endswith(self.EXTENSION):
+                    product_name_with_extension = __key + self.EXTENSION
+                else:
+                    product_name_with_extension = __key
                 group_fspath = self.url / product_name_with_extension
-                if self._mode == OpeningMode.CREATE:
-                    if group_fspath.exists():
-                        raise EOStoreProductAlreadyExistsError(
-                            f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
-                        )
+            if self._mode == OpeningMode.CREATE:
                 if group_fspath.exists():
-                    group_fspath.rm(recursive=True)
-                group_fspath.mkdir()
+                    raise EOStoreProductAlreadyExistsError(
+                        f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
+                    )
+            if group_fspath.exists():
+                group_fspath.rm(recursive=True)
+            group_fspath.mkdir()
             self._write_eog(group_fspath, __value)
         elif isinstance(__value, EOGroup):
             if __key != "":
@@ -571,7 +563,6 @@ class EOZarrStore(EOProductStore):
             If the store is closed
         """
         zarr_fspath: AnyPath = self.url / (path + self.EXTENSION)
-        print(str(zarr_fspath))
         return zarr_fspath.exists()
 
     # docstr-coverage: inherited

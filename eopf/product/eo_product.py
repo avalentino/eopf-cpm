@@ -143,10 +143,6 @@ class EOProduct(EOGroup):
         """
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
-        # get the product type
-        if self.product_type is None:
-            raise StoreMissingAttr("Missing product type")
-        product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
         if "stac_discovery" not in attributes_dict:
@@ -159,6 +155,13 @@ class EOProduct(EOGroup):
                 raise StoreMissingAttr(
                     f"Missing one required property in product to generate default filename : {attrib}",
                 )
+        # get the product type
+        if self.product_type is None or self.product_type == "":
+            if "eopf:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and eopf:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+        else:
+            product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
             date_utils.get_datetime_from_utc(start_datetime),

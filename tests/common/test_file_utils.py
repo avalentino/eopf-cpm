@@ -6,6 +6,7 @@ import shutil
 import kerchunk
 import pytest
 import zarr
+import platform
 
 from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
 from tests.data_retrieval import (
@@ -320,7 +321,10 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath(full_path) / "attrs.json"
     data = path_obj.cat()
 
-    ref_data = ref_data.rstrip(b"\n")
+    if platform.system() == "Windows":
+        ref_data = ref_data.rstrip(b"\r\n")
+    else:
+        ref_data = ref_data.rstrip(b"\n")
 
     assert data == ref_data
 
@@ -491,7 +495,10 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     with open(local_path_file, "rb") as file_obj:
         data = file_obj.read()
 
-    ref_data = ref_data.rstrip(b"\n")
+    if platform.system() == "Windows":
+        ref_data = ref_data.rstrip(b"\r\n")
+    else:
+        ref_data = ref_data.rstrip(b"\n")
     assert data == ref_data
 
     # Zip archive full

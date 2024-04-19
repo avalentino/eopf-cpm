@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from eopf import EOZarrStore
 from eopf.common import file_utils
+from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_logging import configure_dask_logging
@@ -86,28 +87,37 @@ def client():
 @pytest.mark.unit
 def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
-    print(payload)
     (general_config, processing_unit, io_config, ctx, log_conf, config, secrets) = EORunner.extract_from_payload(
         payload,
     )
+    payload = resolve_env_vars(payload)
     if isinstance(payload["workflow"], list):
         units_classes, parameters = zip(
-            *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
+            *[
+                (resolve_env_vars(unit["processing_unit"]), resolve_env_vars(unit.get("parameters", {})))
+                for unit in payload["workflow"]
+            ],
         )
         print(units_classes)
-        for unit in processing_unit.workflow:
-            print(unit.processing_unit.__class__.__name__)
-            print(unit.parameters)
+        print(parameters)
+        assert all((unit.processing_unit.__class__.__name__ in units_classes) for unit in processing_unit.workflow)
 
-        assert all(
-            (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
-            for unit in processing_unit.workflow
-        )
+        for unit in processing_unit.workflow:
+            for unit_payload in payload["workflow"]:
+                if unit_payload["name"] == unit.identifier:
+                    print(unit_payload["parameters"])
+                    print(unit.parameters)
+                    assert all(
+                        key in unit.parameters and unit.parameters[key] == value
+                        for key, value in unit_payload["parameters"].items()
+                    )
+
     else:
         assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
             "processing_unit",
         )
         assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
+
     inputs_products_data = payload["I/O"].get("input_products")
     inputs_products = io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):

@@ -82,8 +82,8 @@ workflow:
     dem: DEM
   # outputs : Optional , will write the designated outputs using the I/O output Id
   outputs: # Optional
-    # "processing_unit_output_name" : "I/O output id"
-    l1c: output
+    # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
+    l1*: output
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.7
@@ -97,7 +97,7 @@ I/O:
   # input products descriptions and access parameters
   input_products:
   - id: OLCI
-    path: zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+    path: zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
     store_type: safe
     store_params:
     # storage options directly in the payload ( not recommended )

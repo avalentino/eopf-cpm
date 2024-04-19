@@ -4,6 +4,7 @@ from abc import ABC
 from typing import Any, Dict
 
 from eopf import EOConfiguration
+from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
@@ -185,6 +186,9 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
+        # resolve all env_vars in the payload
+        payload = resolve_env_vars(payload)
+
         # first load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]

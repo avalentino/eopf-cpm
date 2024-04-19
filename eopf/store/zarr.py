@@ -27,6 +27,7 @@ from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
+from ..product.eo_container import EOContainer
 
 from ..product.eo_object import EOObject
 
@@ -224,6 +225,9 @@ class EOZarrStore(EOProductStore):
             if "to_zarr_kwargs" in kwargs:
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
+            if self._delayed_writing:
+                self._write_zarr_kwargs["compute"] = False
+
         else:
             raise StoreInvalidMode(f"EOZarrStore does not support mode: {mode}")
 
@@ -248,7 +252,7 @@ class EOZarrStore(EOProductStore):
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    def load(self, name: str = "", **kwargs: Any) -> EOProduct | EOContainer:
         """
         Creates and returns an EOProduct
 
@@ -291,14 +295,29 @@ class EOZarrStore(EOProductStore):
         # A subproduct with the name is detected
         if self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
+        elif (self.url / name).exists() and "container_loading" in kwargs:
+            # Container sub product don't have the .zarr extension
+            product_url = self.url / name
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
         try:
             # read EOProduct attrs
             ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            try:
+                category: str = ds.attrs["stac_discovery"]["properties"]["eopf:category"]
+            except KeyError:
+                category = "eoproduct"
+            print(category)
             eop_attrs = ds.attrs
             ds.close()
+            if category == "eocontainer":
+                tmp_cont = EOContainer(name=name, attrs=eop_attrs)
+                for sub_prod in product_url.ls():
+                    if sub_prod.isdir():
+                        loaded_prod = self.load(sub_prod.basename, container_loading=True)
+                        tmp_cont[loaded_prod.name] = loaded_prod
+                return tmp_cont
 
             # create EOProduct
             if len(self._mapping) > 0:
@@ -372,10 +391,10 @@ class EOZarrStore(EOProductStore):
         try:
             # building data and coordinates dict
             for var_name, var in eo_obj.variables:
-                data_vars[var_name] = var._data
-                for coord_name in var._data.coords:
+                data_vars[var_name] = var.data
+                for coord_name in var.data.coords:
                     if coord_name not in coords_vars:
-                        coords_vars[str(coord_name)] = var._data.coords[str(coord_name)]
+                        coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
 
             # create xarray dataset with data and coords
             ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
@@ -406,6 +425,22 @@ class EOZarrStore(EOProductStore):
             sub_group_path = group_fspath / sub_group_name
             self._write_eog(sub_group_path, sub_group)
 
+    def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
+        self.LOGGER.info(f"Writing container {container} to {container_fspath}")
+
+        main_dataset = Dataset(attrs=container.attrs)
+        container_zarr_kwargs = self._write_zarr_kwargs.copy()
+        container_zarr_kwargs["compute"] = True
+        main_dataset.to_zarr(
+            store=container_fspath.to_zarr_store(),
+            **container_zarr_kwargs,
+        )
+        for name, prod in container.items():
+            product_name = prod.get_default_file_name_no_extension()
+            product_name_with_extension = product_name
+            group_fspath: AnyPath = container_fspath / product_name_with_extension
+            self._write_eog(group_fspath, prod)
+
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """
         Writes and EOProduct/EOGroup to disk
@@ -431,7 +466,7 @@ class EOZarrStore(EOProductStore):
             return
 
         self._delayed_list = []
-        if isinstance(__value, EOProduct):
+        if isinstance(__value, EOProduct) or isinstance(__value, EOContainer):
             if __key == "":
                 product_name = __value.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION
@@ -450,7 +485,10 @@ class EOZarrStore(EOProductStore):
             if group_fspath.exists():
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
-            self._write_eog(group_fspath, __value)
+            if isinstance(__value, EOProduct):
+                self._write_eog(group_fspath, __value)
+            else:
+                self._write_eoc(group_fspath, __value)
         elif isinstance(__value, EOGroup):
             if __key != "":
                 group_fspath = self.url / __key

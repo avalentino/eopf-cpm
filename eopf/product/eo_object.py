@@ -169,3 +169,13 @@ class EOObject(EOAbstract, ABC):
         """
         self.attrs.clear()
         return self.attrs.update(attrs)
+
+    def eopf_type(self) -> str:
+        """
+        Get the eopf type is available else raise exception
+        Returns
+        -------
+
+
+        """
+        return self.attrs["stac_discovery"]["eopf:type"]

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type,
 import numpy as np
 
 from eopf.common import date_utils
+from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import MappingMissingError
@@ -13,6 +14,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
+from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -270,11 +272,9 @@ class EOProduct(EOGroup):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        from eopf.common.file_utils import AnyPath
-        from eopf.product.rendering import renderer
 
-        cur_dir = AnyPath("")
-        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
+        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
+        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

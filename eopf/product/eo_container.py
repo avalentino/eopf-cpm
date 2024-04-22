@@ -1,11 +1,15 @@
-from typing import Any, Iterable, Iterator, Optional, ItemsView, Hashable
+from copy import deepcopy
+from typing import Any, Hashable, ItemsView, Iterable, Iterator, Optional, Union
 
 import numpy as np
 
 from eopf import EOProduct
 from eopf.common import date_utils
+from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreMissingAttr
 from eopf.product.eo_object import EOObject
+from eopf.product.rendering import renderer
 
 
 class EOContainer(EOObject):
@@ -33,11 +37,15 @@ class EOContainer(EOObject):
         return container
 
     def __init__(
-        self, name: str, attrs: Optional[dict[str, Any]] = None, type: Optional[str] = None, **kwargs: Any
+        self,
+        name: str,
+        attrs: Optional[dict[str, Any]] = None,
+        type: Optional[str] = None,
+        **kwargs: Any,
     ) -> None:
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, EOProduct] = {}
-        self._category_attr: dict[str, Any] = {"stac_discovery": {"properties": {"eopf:category": "EOContainer"}}}
+        self._category_attr: dict[str, Any] = {"stac_discovery": {"properties": {"eopf:category": "eocontainer"}}}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else self._category_attr
         if type is not None:
             self._attrs["stac_discovery"]["eopf:type"] = type
@@ -56,9 +64,16 @@ class EOContainer(EOObject):
             raise TypeError("Only EOProducts accepted in EOContainer")
         # If no attrs set and no product set yet then we copy this product attributes
         if len(self._prod_dict) == 0 and self._attrs == self._category_attr:
-            self._attrs = value.attrs.copy()
-            if "stac_discovery" in self._attrs and "properties" in self._attrs["stac_discovery"]:
-                self._attrs["stac_discovery"]["properties"].update(self._category_attr["stac_discovery"]["properties"])
+            self._attrs = deepcopy(value.attrs)
+            if "stac_discovery" in self._attrs:
+                if "properties" in self._attrs["stac_discovery"]:
+                    self._attrs["stac_discovery"]["properties"].update(
+                        self._category_attr["stac_discovery"]["properties"],
+                    )
+                else:
+                    self._attrs["stac_discovery"]["properties"] = self._category_attr["stac_discovery"]["properties"]
+            else:
+                self._attrs["stac_discovery"] = self._category_attr["stac_discovery"]
         else:
             try:
                 if (
@@ -83,8 +98,50 @@ class EOContainer(EOObject):
     def __iter__(self) -> Iterator[EOProduct]:
         yield from iter(self._prod_dict)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._prod_dict)
+
+    def __str__(self) -> str:
+        return self.__repr__()
+
+    def __repr__(self) -> str:
+        return f"[EOProduct]{hex(id(self))}"
+
+    def _repr_html_(self, prettier: bool = True) -> str:
+        """Returns the html representation of the current product displaying the tree.
+
+        Parameters
+        ----------
+        prettier: str
+            Flag for using SVG as label for each Product, Group, Variable, Attribute.
+        """
+
+        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
+        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
+
+        with css_file.open(mode="r") as css:
+            css_content = css.read()
+
+        css_str = f"<style>{css_content}</style>\n"
+        rendered_template = renderer("container.html", container=self, prettier=prettier)
+        final_str = css_str + rendered_template
+
+        return final_str
+
+    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+        if isinstance(obj, tuple):
+            cont = obj[1]
+        else:
+            cont = obj
+        if not isinstance(cont, EOContainer):
+            return
+        if level > 0:
+            indent = "|" + " " * level
+        else:
+            indent = ""
+        for v in cont.items():
+            print(f"{indent}└───Products {v[0]}")
+            v[1].print_tree_structure(v, level + 1, detailed)
 
     def items(self) -> ItemsView[str, EOProduct]:
         yield from self._prod_dict.items()
@@ -152,6 +209,7 @@ class EOContainer(EOObject):
         )
         return filename
 
+    @property
     def is_root(self) -> "bool":
         """
         Container are considered root

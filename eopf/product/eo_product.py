@@ -157,9 +157,9 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "eopf:type" not in attributes_dict["stac_discovery"]:
+            if "eopf:type" not in attributes_dict["stac_discovery"]["properties"]:
                 raise StoreMissingAttr("Missing product type and eopf:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+            product_type: str = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]

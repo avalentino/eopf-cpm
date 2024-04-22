@@ -1,14 +1,12 @@
 from copy import copy
 
 import pytest
+from lxml import etree
 
-from eopf.exceptions.errors import (
-    StoreMissingAttr,
-)
+from eopf.exceptions.errors import StoreMissingAttr
 from eopf.product import EOGroup, EOProduct
 from eopf.product.eo_container import EOContainer
-from tests.utils import assert_contain
-
+from tests.utils import compute_tree_structure
 from .test_eo_product import product
 
 
@@ -100,3 +98,89 @@ def test_delitem(container):
         del container["product_name"]
     with pytest.raises(KeyError):
         del container["unknonwn"]
+
+
+@pytest.mark.unit
+def test_hierarchy_html(container: EOContainer):
+    tree = etree.HTML(container._repr_html_())
+    print(container._repr_html_())
+    tree_structure = compute_tree_structure(tree)
+    result_structure = {
+        "test": {
+            "product_name": {
+                "measurements": {
+                    "group1": {
+                        "group2": {
+                            "variable_b": {"dims": (), "attrs": {}, "coords": []},
+                            "variable_c": {"dims": ("c1", "c2"), "attrs": {}, "coords": []},
+                            "variable_d": {"dims": ("dim_0", "dim_1"), "attrs": {}, "coords": []},
+                            "dims": (),
+                            "attrs": {},
+                            "coords": [],
+                        },
+                        "group2b": {
+                            "group3": {"dims": (), "attrs": {}, "coords": []},
+                            "group3b": {"dims": (), "attrs": {}, "coords": []},
+                            "dims": (),
+                            "attrs": {},
+                            "coords": [],
+                        },
+                        "variable_a": {"dims": (), "attrs": {}, "coords": []},
+                        "dims": (),
+                        "attrs": {},
+                        "coords": [],
+                    },
+                    "group3": {
+                        "sgroup3": {
+                            "variable_f": {"dims": (), "attrs": {}, "coords": []},
+                            "dims": (),
+                            "attrs": {},
+                            "coords": [],
+                        },
+                        "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
+                        "dims": (),
+                        "attrs": {},
+                        "coords": [],
+                    },
+                    "dims": (),
+                    "attrs": {},
+                    "coords": [],
+                },
+                "group0": {"dims": (), "attrs": {}, "coords": []},
+                "dims": (),
+                "attrs": {
+                    "stac_discovery": {
+                        "properties": {
+                            "end_datetime": "2021-01-01T01:01:01",
+                            "eopf:timeline": "NR",
+                            "eopf:type": "S02MSIL1C",
+                            "platform": "S2B",
+                            "sat:relative_orbit": 128,
+                            "start_datetime": "2021-01-01T01:01:01",
+                        },
+                    },
+                },
+                "coords": [],
+            },
+            "dims": (),
+            "attrs": {
+                "stac_discovery": {
+                    "properties": {
+                        "end_datetime": "2021-01-01T01:01:01",
+                        "eopf:category": "eocontainer",
+                        "eopf:timeline": "NR",
+                        "eopf:type": "S02MSIL1C",
+                        "platform": "S2B",
+                        "sat:relative_orbit": 128,
+                        "start_datetime": "2021-01-01T01:01:01",
+                    },
+                },
+            },
+            "coords": [],
+        },
+    }
+
+    print(tree_structure)
+    print("-------------------------------------------------------------")
+    print(result_structure)
+    assert tree_structure == result_structure

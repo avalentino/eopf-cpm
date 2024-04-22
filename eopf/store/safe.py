@@ -1,5 +1,5 @@
 from collections.abc import MutableMapping
-from typing import Any, Callable, Dict, Iterator, List, Optional
+from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 from warnings import warn
 
 # Warning : do not remove this is the factory registry mecanism
@@ -33,6 +33,9 @@ from eopf.store.store_factory import EOStoreFactory
 
 from .. import OpeningMode
 from ..product.eo_object import EOObject
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_container import EOContainer
 
 
 @EOStoreFactory.register_store("safe")
@@ -473,6 +476,9 @@ class EOSafeStore(EOProductStore):
                 dict_a[k] = dict_b[k]
 
         return dict_a
+
+    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+        raise StoreLoadFailure("EOContainer not supported in EOSafeStore")
 
     def load(self, name: str = "", **kwargs: Any) -> EOProduct:
         """

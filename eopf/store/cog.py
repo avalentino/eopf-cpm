@@ -14,6 +14,7 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
+from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import DIMENSIONS_NAME
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
@@ -36,6 +37,12 @@ class EOCogStore(EOProductStore):
         Todo
         """
         return EOProduct("")
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
+        """ "
+        Todo
+        """
+        return EOContainer("")
 
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"

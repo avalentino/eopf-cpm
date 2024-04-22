@@ -15,6 +15,9 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOStoreInvalidPathError, StoreNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.product import EOGroup, EOVariable
+from eopf.product.conveniences import init_product
+from eopf.product.eo_container import EOContainer
+from eopf.product.eo_product import EOProduct
 from eopf.store import EOProductStore
 from eopf.store.cog import EOCogStore
 from eopf.store.netcdf import EONetCDFStore
@@ -39,6 +42,7 @@ _FILES = {
     "zarr": "test_zarr_files_.zarr",
     "zarr0": "test_zarr_read_files_.zarr",
     "zarr1": "test_zarr_write_files_.zarr",
+    "zarrcontainer": "test_zarr_container.zarr",
     "cog": "test_cog.cog",
     "notfound": "test_not_here",
 }
@@ -112,6 +116,31 @@ def zarr_file(OUTPUT_DIR: str):
     return file_name
 
 
+@pytest.fixture
+def zarr_container(OUTPUT_DIR: str):
+    file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
+    with EOZarrStore(url=file_name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        container = EOContainer("test")
+        container["test"] = init_product("test")
+        container["test"].attrs.update(
+            {
+                "stac_discovery": {
+                    "properties": {
+                        "eopf:type": "S02MSIL1C",
+                        "start_datetime": "2021-01-01T01:01:01",
+                        "end_datetime": "2021-01-01T01:01:01",
+                        "platform": "S2B",
+                        "sat:relative_orbit": 128,
+                        "eopf:timeline": "NR",
+                    },
+                },
+            },
+        )
+
+        st[_FILES["zarrcontainer"]] = container
+    return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
+
+
 @pytest.mark.unit
 def test_iter_zarr_store(dask_context, OUTPUT_DIR, zarr_file: str):
     print(f"store: {zarr_file}")
@@ -141,6 +170,17 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
     with EOZarrStore(url=OUTPUT_DIR).open() as st:
         product = st[os.path.splitext(_FILES["zarr"])[0]]
         validate_zarr_product_load(product)
+
+
+@pytest.mark.unit
+def test_load_container_from_zarr(dask_context, zarr_container: str):
+    print(f"store: {zarr_container}")
+    with EOZarrStore(url=zarr_container).open() as st:
+        print(f"zarr_container {zarr_container}")
+        container = st.load_container("a_container")
+        assert len(container) == 1
+        for x in container:
+            assert isinstance(container[x], EOProduct)
 
 
 def validate_zarr_product_load(product):

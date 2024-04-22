@@ -19,6 +19,7 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
+from eopf.product.eo_container import EOContainer
 from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
@@ -30,6 +31,9 @@ class EmptyTestStore(EOProductStore):
     """
     Act like an always empty store
     """
+
+    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+        return EOContainer(name)
 
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         return init_product(name, **kwargs)
@@ -552,6 +556,7 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
+                        "eopf:type": "S02MSIL1C",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "platform": "S2B",

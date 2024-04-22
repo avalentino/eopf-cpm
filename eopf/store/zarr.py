@@ -27,8 +27,8 @@ from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-from ..product.eo_container import EOContainer
 
+from ..product.eo_container import EOContainer
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -79,6 +79,7 @@ class EOZarrStore(EOProductStore):
         super().__init__(url, *args, **kwargs)
         self._delayed_list: list[Delayed] = list()
         self._loaded_eops: dict[str, EOProduct] = dict()
+        self._loaded_eopc: dict[str, EOContainer] = dict()
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
         self._compressor: Any = None
@@ -252,7 +253,65 @@ class EOZarrStore(EOProductStore):
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct | EOContainer:
+    def load_container(self, name: str = "", **kwargs: Any) -> EOContainer:
+        """
+        Creates and returns an EOContainer
+
+        Parameters
+        ----------
+        name: str
+            Name of the EOContainer
+        kwargs:
+            eop_kwargs: EOProduct init kwargs
+            open_kwargs: kwargs for the open function, if open is not called previously
+
+        Raises
+        -------
+        StoreLoadFailure
+
+        Returns
+        -------
+        EOContainer
+        """
+        if not self.is_open():
+            open_kwargs = kwargs.get("open_kwargs", {})
+            self.open(mode=OpeningMode.OPEN, **open_kwargs)
+
+        if self._mode != OpeningMode.OPEN:
+            raise NotImplementedError(
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
+            )
+
+        # A subproduct with the name is detected
+        if self.is_product(name):
+            product_url: AnyPath = self.url / (name + self.EXTENSION)
+        else:
+            # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
+            product_url = self.url
+        try:
+            # read EOProduct attrs
+            print(str(product_url))
+            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            try:
+                category: str = ds.attrs["stac_discovery"]["properties"]["eopf:category"]
+            except KeyError:
+                category = "eoproduct"
+            print(category)
+            eop_attrs = ds.attrs
+            ds.close()
+            if category == "eocontainer":
+                tmp_cont = EOContainer(name=name, attrs=eop_attrs)
+                for sub_prod in product_url.ls():
+                    if sub_prod.isdir():
+                        loaded_prod = self.load(sub_prod.basename, container_loading=True, **kwargs)
+                        tmp_cont[loaded_prod.name] = loaded_prod
+                return tmp_cont
+            raise StoreLoadFailure("Only EOContainer can be retrieved using load_container")
+
+        except Exception as err:
+            raise StoreLoadFailure(f"{err}") from err
+
+    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -312,12 +371,11 @@ class EOZarrStore(EOProductStore):
             eop_attrs = ds.attrs
             ds.close()
             if category == "eocontainer":
-                tmp_cont = EOContainer(name=name, attrs=eop_attrs)
-                for sub_prod in product_url.ls():
-                    if sub_prod.isdir():
-                        loaded_prod = self.load(sub_prod.basename, container_loading=True)
-                        tmp_cont[loaded_prod.name] = loaded_prod
-                return tmp_cont
+                warn(
+                    "Only EOProducts can be retrieved using load, "
+                    "container opened as EOProduct, use load_container instead",
+                    EOZarrStoreWarning,
+                )
 
             # create EOProduct
             if len(self._mapping) > 0:

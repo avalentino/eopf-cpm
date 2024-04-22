@@ -1,4 +1,4 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
 
 from xarray.backends import zarr
@@ -9,7 +9,6 @@ from eopf.product.eo_abstract import EOAbstract
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
-
 
 # Must match xarray zarr one for cross compatibility.
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
@@ -179,3 +178,59 @@ class EOObject(EOAbstract, ABC):
 
         """
         return self.attrs["stac_discovery"]["eopf:type"]
+
+    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
+        """Display the hierarchy of the product.
+        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
+        If unavailable, print to console (STDOUT).
+
+        Parameters
+        ----------
+        detailed
+        interactive: bool, optional
+            prefer an interactive html representation to a console print.
+        """
+        try:  # pragma: no cover
+            from IPython import display, get_ipython
+            from IPython.terminal.interactiveshell import TerminalInteractiveShell
+
+            py_type = get_ipython()  # Recover python environment from which this is used
+            if interactive and py_type and not isinstance(py_type, TerminalInteractiveShell):
+                # Return EOProduct if environment is interactive
+                display.display(display.HTML(self._repr_html_()))
+                return
+        except ModuleNotFoundError:  # pragma: no cover
+            import warnings
+
+            warnings.warn("IPython not found")
+        # Iterate and print EOProduct structure otherwise (CLI)
+        self.print_tree_structure(self, level=0, detailed=detailed)
+        return
+
+    @abstractmethod
+    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+        """
+
+        Parameters
+        ----------
+        obj
+        level
+        detailed
+
+        Returns
+        -------
+
+        """
+
+    @abstractmethod
+    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+        """
+
+        Parameters
+        ----------
+        prettier
+
+        Returns
+        -------
+
+        """

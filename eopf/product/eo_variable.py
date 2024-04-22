@@ -991,14 +991,38 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             ],
         )
 
+    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+        if isinstance(obj, tuple):
+            variable = obj[1]
+        else:
+            variable = obj
+        if not isinstance(variable, EOVariable):
+            return
+
+        if level > 0:
+            indent = "|" + " " * level
+        else:
+            indent = ""
+        # display details about variables
+        if detailed:
+            print(f"{indent}     Attributes:")
+            for name, value in variable.attrs.items():
+                print(f"{indent}        {name}:{value}")
+            print(f"{indent}     Data:")
+            print(f"{indent}        {variable.data}")
+            print(f"{indent}     Coordinates:")
+            print(f"{indent}        {variable.coords}")
+            print(f"{indent}     Dimensions:")
+            print(f"{indent}        {variable.dims}")
+
     def __repr__(self) -> str:
         return str(self)
 
-    def _repr_html_(self) -> str:
+    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
         """Returns the html representation of the current variable displaying the tree."""
         from eopf.product.rendering import renderer
 
-        return renderer("variable.html", variable=self)
+        return renderer("variable.html", variable=self, prettier=prettier)
 
     def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> dict[str, Any]:
         """Parse attrs to keep only valid ones and allow attrs operations"""

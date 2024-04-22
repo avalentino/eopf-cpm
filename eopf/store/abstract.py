@@ -12,6 +12,7 @@ from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 
 if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_container import EOContainer
     from eopf.product.eo_object import EOObject
     from eopf.product.eo_product import EOProduct
 
@@ -155,6 +156,28 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         """
         ...
+
+    @abstractmethod
+    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+        """
+        Creates and returns an EOContainer
+
+        Parameters
+        ----------
+        name: str
+            Name of the EOContainer
+        kwargs:
+            eop_kwargs: EOProduct init kwargs
+            open_kwargs: kwargs for the open function, if open is not called previously
+
+        Raises
+        -------
+        StoreLoadFailure
+
+        Returns
+        -------
+        EOContainer
+        """
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:

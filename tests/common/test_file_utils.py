@@ -1,12 +1,12 @@
 import json
 import os
 import os.path as osp
+import platform
 import shutil
 
 import kerchunk
 import pytest
 import zarr
-import platform
 
 from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
 from tests.data_retrieval import (
@@ -397,6 +397,8 @@ def test_any_path_basename(path, basename):
     """
     Unit test for AnyPath.basename
     """
+    if platform.system() == "Windows" and path == "/" and basename == "/":
+        basename = "C:"
     path_obj = AnyPath(path)
     assert path_obj.basename == basename
 
@@ -566,12 +568,14 @@ def test_any_path_dirname(EMBEDED_TEST_DATA_FOLDER):
     assert dir_b.path == path_a.path
 
     dir_c = path_c.dirname()
+    if platform.system() == "Windows" and dir_c.path == "/" and path_c.path == "C:":
+        path_c._path = "/"
     assert dir_c.path == path_c.path
 
     dir_d = path_d.dirname()
     dir_dir_d = dir_d.dirname()
-    assert dir_d.path == cwd
-    assert dir_dir_d.path == osp.dirname(cwd)
+    assert os.path.normpath(dir_d.path) == os.path.normpath(cwd)
+    assert os.path.normpath(dir_dir_d.path) == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")

@@ -16,8 +16,9 @@ The eopf.product module is composed mainly by the following two sub-packages:
     * eopf.product.store
 """
 
+from eopf.product.eo_container import EOContainer
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_variable import EOVariable
 
-__all__ = ["EOGroup", "EOProduct", "EOVariable"]
+__all__ = ["EOGroup", "EOProduct", "EOVariable", "EOContainer"]

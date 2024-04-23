@@ -285,25 +285,30 @@ class EOZarrStore(EOProductStore):
         # A subproduct with the name is detected
         if self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
+            container_subfolder: str = name + self.EXTENSION
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
+            container_subfolder = ""
         try:
             # read EOProduct attrs
-            print(str(product_url))
             ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
             try:
                 category: str = ds.attrs["stac_discovery"]["properties"]["eopf:category"]
             except KeyError:
                 category = "eoproduct"
-            print(category)
             eop_attrs = ds.attrs
             ds.close()
             if category == "eocontainer":
                 tmp_cont = EOContainer(name=name, attrs=eop_attrs)
                 for sub_prod in product_url.ls():
                     if sub_prod.isdir():
-                        loaded_prod = self.load(sub_prod.basename, container_loading=True, **kwargs)
+                        loaded_prod = self.load(
+                            sub_prod.basename,
+                            container_loading=True,
+                            container_subfolder=container_subfolder,
+                            **kwargs,
+                        )
                         tmp_cont[loaded_prod.name] = loaded_prod
                 return tmp_cont
             raise StoreLoadFailure("Only EOContainer can be retrieved using load_container")
@@ -354,9 +359,12 @@ class EOZarrStore(EOProductStore):
         # A subproduct with the name is detected
         if self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
-        elif (self.url / name).exists() and "container_loading" in kwargs:
+        elif "container_loading" in kwargs:
+            sub_folder = kwargs.get("container_subfolder", "")
             # Container sub product don't have the .zarr extension
-            product_url = self.url / name
+            product_url = self.url / sub_folder / name
+            if not product_url.exists():
+                raise StoreLoadFailure(f"Can't find a sub product for container in {product_url}")
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
@@ -367,7 +375,6 @@ class EOZarrStore(EOProductStore):
                 category: str = ds.attrs["stac_discovery"]["properties"]["eopf:category"]
             except KeyError:
                 category = "eoproduct"
-            print(category)
             eop_attrs = ds.attrs
             ds.close()
             if category == "eocontainer":

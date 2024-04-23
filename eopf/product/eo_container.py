@@ -1,15 +1,26 @@
 from copy import deepcopy
-from typing import Any, Hashable, ItemsView, Iterable, Iterator, Optional, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Hashable,
+    ItemsView,
+    Iterable,
+    Iterator,
+    Optional,
+    Union,
+)
 
 import numpy as np
 
-from eopf import EOProduct
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreMissingAttr
 from eopf.product.eo_object import EOObject
 from eopf.product.rendering import renderer
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_product import EOProduct
 
 
 class EOContainer(EOObject):
@@ -19,7 +30,7 @@ class EOContainer(EOObject):
     """
 
     @staticmethod
-    def create_from_products(name: str, products: Iterable[EOProduct]) -> "EOContainer":
+    def create_from_products(name: str, products: Iterable["EOProduct"]) -> "EOContainer":
         """
 
         Parameters
@@ -44,7 +55,7 @@ class EOContainer(EOObject):
         **kwargs: Any,
     ) -> None:
         super().__init__(name, **kwargs)
-        self._prod_dict: dict[str, EOProduct] = {}
+        self._prod_dict: dict[str, "EOProduct"] = {}
         self._category_attr: dict[str, Any] = {"stac_discovery": {"properties": {"eopf:category": "eocontainer"}}}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else self._category_attr
         if type is not None:
@@ -57,11 +68,13 @@ class EOContainer(EOObject):
     def attrs(self) -> dict[str, Any]:
         return self._attrs
 
-    def __setitem__(self, key: str, value: EOProduct) -> None:
+    def __setitem__(self, key: str, value: "EOProduct") -> None:
+        from eopf.product import EOProduct
+
         if key == "":
             raise KeyError("Empty key is not accepted as product name")
         if not isinstance(value, EOProduct):
-            raise TypeError("Only EOProducts accepted in EOContainer")
+            raise TypeError(f"Only EOProducts accepted in EOContainer not {type(value)}")
         # If no attrs set and no product set yet then we copy this product attributes
         if len(self._prod_dict) == 0 and self._attrs == self._category_attr:
             self._attrs = deepcopy(value.attrs)
@@ -86,7 +99,7 @@ class EOContainer(EOObject):
 
         self._prod_dict[key] = value
 
-    def __getitem__(self, item: str) -> EOProduct:
+    def __getitem__(self, item: str) -> "EOProduct":
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
@@ -95,7 +108,7 @@ class EOContainer(EOObject):
         if len(self._prod_dict) == 0:
             self._attrs = self._category_attr
 
-    def __iter__(self) -> Iterator[EOProduct]:
+    def __iter__(self) -> Iterator["EOProduct"]:
         yield from iter(self._prod_dict)
 
     def __len__(self) -> int:
@@ -143,7 +156,7 @@ class EOContainer(EOObject):
             print(f"{indent}└───Products {v[0]}")
             v[1].print_tree_structure(v, level + 1, detailed)
 
-    def items(self) -> ItemsView[str, EOProduct]:
+    def items(self) -> ItemsView[str, "EOProduct"]:
         yield from self._prod_dict.items()
 
     def get_default_file_name_no_extension(self) -> str:

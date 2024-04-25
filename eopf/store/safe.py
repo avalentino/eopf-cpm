@@ -566,6 +566,9 @@ class EOSafeStore(EOProductStore):
         self.check_is_opened()
         return False
 
+    def is_product(self, path: str) -> bool:
+        return (self.url / (path + self.EXTENSION)).isdir()
+
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """No functionality"""

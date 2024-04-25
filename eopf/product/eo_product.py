@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type,
 import numpy as np
 
 from eopf.common import date_utils
+from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import MappingMissingError
@@ -13,6 +14,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
+from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -141,10 +143,6 @@ class EOProduct(EOGroup):
         """
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
-        # get the product type
-        if self.product_type is None:
-            raise StoreMissingAttr("Missing product type")
-        product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
         if "stac_discovery" not in attributes_dict:
@@ -157,6 +155,13 @@ class EOProduct(EOGroup):
                 raise StoreMissingAttr(
                     f"Missing one required property in product to generate default filename : {attrib}",
                 )
+        # get the product type
+        if self.product_type is None or self.product_type == "":
+            if "eopf:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and eopf:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+        else:
+            product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
             date_utils.get_datetime_from_utc(start_datetime),
@@ -196,11 +201,6 @@ class EOProduct(EOGroup):
         --------
         EOProduct.validate"""
         return all(key in self for key in self.MANDATORY_FIELD)
-
-    # docstr-coverage: inherited
-    @property
-    def name(self) -> str:
-        return self._name
 
     # docstr-coverage: inherited
     @property
@@ -275,11 +275,9 @@ class EOProduct(EOGroup):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        from eopf.common.file_utils import AnyPath
-        from eopf.product.rendering import renderer
 
-        cur_dir = AnyPath("")
-        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
+        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
+        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

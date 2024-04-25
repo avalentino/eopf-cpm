@@ -69,10 +69,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         )
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        print(type(url))
         self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
-        print(type(self.url))
-        print(type(self.url._fs))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         if not self.is_valid_url(self.url):
@@ -219,6 +216,27 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         ...
 
+    @abstractmethod
+    def is_product(self, path: str) -> bool:
+        """Check if the given path under root corresponding to a product representation
+
+        Parameters
+        ----------
+        path: str
+            path to check
+
+        Returns
+        -------
+        bool
+            it is a product representation or not
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
+        """
+        ...
+
     @property
     def is_listable(self) -> bool:
         """bool: this store can be list or not"""
@@ -311,7 +329,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
         """
         file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
-        print(f"file_fspath: {file_fspath} {type(file_fspath)} {type(file_fspath._fs)} ")
         if file_fspath.exists():
             return True
         else:

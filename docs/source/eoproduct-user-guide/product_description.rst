@@ -67,8 +67,12 @@ subgroups (geometry, meteo, instrument) for the different conditions.
 
 In addition to the three groups, an EOProduct also has attributes:
 
-**Product attributes:** an EOProduct comes also with global **attributes** which are discovery metadata following the STAC standard.
+**Product attributes:** an EOProduct comes also with global **attributes**. There are two kinds
+There are three kinds of attributes:
 
+- stac_discovery metadata: metadata following the STAC standard
+- other_metadata: metadata that are specific to each product. It contains in particular the ``processing_history`` attribute
+  which contains the history of all computations previously applied to the product.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
 .. _SDE JupyterHub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb

@@ -104,6 +104,14 @@ Aside from connection credentials, you can define custom parameters for stores t
 
 By default, eopf-cpm use the following configurations for writing stores:
 
+.. note::
+
+   Please note the following limitations on the current version of the EOPF-CPM conversion
+    - If you want to use an archive as input of the conversion, please note that only ``.zip`` extension is handled (not ``.tar.gz``).
+    - Conversion does not handle the generation of output archives. In other words, you can specify a path to a zip file
+      or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
+      output_path of the conversion.
+
 EOZarrStore
 ~~~~~~~~~~~
 

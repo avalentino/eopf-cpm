@@ -109,6 +109,9 @@ class EONetCDFStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         return self.sub_accessor.is_variable(path)
 
+    def is_product(self, path: str) -> bool:
+        return (self.url / (path + self.EXTENSION)).isdir()
+
     # docstr-coverage: inherited
     @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:

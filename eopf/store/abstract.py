@@ -62,7 +62,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             name=name,
             storage_driver=cls,
             url=url,
-            type=product_type,
+            product_type=product_type,
             strict=strict,
             attrs=attrs,
             **kwargs,

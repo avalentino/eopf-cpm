@@ -310,7 +310,7 @@ class EOZarrStore(EOProductStore):
             tmp_prod = EOProduct(
                 name=name,
                 attrs=eop_attrs,
-                type=type,
+                product_type=type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
@@ -319,16 +319,16 @@ class EOZarrStore(EOProductStore):
             for group_fspath in self._iter_subgroups(product_url):
                 ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
                 group_eopath = PurePosixPath(group_fspath.relpath(product_url))
-                tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
+                tmp_prod[str(group_eopath)] = EOGroup(str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = group_eopath / var_name
-                    tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
+                    tmp_prod[var_eopath] = EOVariable(var_eopath, ds[var_name], **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 
         except Exception as err:
-            raise StoreLoadFailure(f"{err}")
+            raise StoreLoadFailure(f"{err}") from err
 
         return self._loaded_eops[name]
 

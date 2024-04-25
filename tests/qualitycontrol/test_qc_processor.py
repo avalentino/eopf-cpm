@@ -207,7 +207,7 @@ def test_EOQCProcessor_init(sample_config_path):
 @pytest.mark.unit
 def test_EOQCProcessor_productType(eoqcProcessor):
     product = EOProduct("my_product")
-    product.set_type("")
+    product.product_type = ""
     with pytest.raises(InvalidProductError):
         eoqcProcessor.run(inputs={"in": product}, update_attrs=False, write_report=False)
 

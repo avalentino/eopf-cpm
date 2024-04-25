@@ -530,7 +530,7 @@ class EOSafeStore(EOProductStore):
             self._eop = EOProduct(
                 name=name,
                 attrs=attrs,
-                type=product_type,
+                product_type=product_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
@@ -539,8 +539,8 @@ class EOSafeStore(EOProductStore):
             for var_path in self.iter(""):
                 if var_path not in self._eop:
                     eov = self.__getitem__(var_path)
-                if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                    self._eop.add_variable(var_path, eov._data, **self._eov_kwargs)
+                    if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                        self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:

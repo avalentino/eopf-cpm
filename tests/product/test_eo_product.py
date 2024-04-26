@@ -7,7 +7,6 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 import xarray
-from dask.array import Array
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
@@ -607,8 +606,8 @@ def test_eovariable_plot():
 def test_eovariable_graph(product, OUTPUT_DIR):
     output_graph_dir = AnyPath.cast(os.path.join(OUTPUT_DIR, "graphs"))
     output_graph_dir.mkdir(exist_ok=True)
-    with patch.object(Array, "visualize", return_value=(output_graph_dir / "graph.gvz").touch()):
-        product.export_dask_graph(output_graph_dir)
+    # with patch.object(Array, "visualize", return_value=(output_graph_dir / "graph.gvz").touch()):
+    product.export_dask_graph(output_graph_dir)
     for g in output_graph_dir.ls():
         print(g)
     assert len(output_graph_dir.ls()) != 0

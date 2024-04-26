@@ -1,6 +1,5 @@
 import os
 from collections.abc import MutableMapping
-from os import path
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
@@ -323,7 +322,8 @@ class EOZarrStore(EOProductStore):
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
-                    var_eopath = path.join(group_eopath, var_name)
+                    breakpoint()
+                    var_eopath = PurePosixPath(group_eopath) / var_name
                     tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod

@@ -322,7 +322,6 @@ class EOZarrStore(EOProductStore):
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
-                    breakpoint()
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
                 ds.close()

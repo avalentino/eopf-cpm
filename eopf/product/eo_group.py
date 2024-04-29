@@ -103,17 +103,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for elem in self.walk():
             elem_path = remove_leading_char(elem.path, root_char)
             elem_path = remove_leading_char(elem_path, "/")
-            if issubclass(type(self), type(elem)):
-                eo_obj[elem_path] = EOGroup(
+            eo_obj[elem_path] = (
+                EOGroup(
                     elem.name,
                     None,
                     None,
                     copy.deepcopy(elem.attrs),
                     copy.deepcopy(elem.dims),
                 )
-                continue
-            new_eovar = copy.deepcopy(elem)
-            eo_obj[elem_path] = new_eovar
+                if isinstance(elem, EOGroup)
+                else copy.deepcopy(elem)
+            )
 
     def __getitem__(self, key: str) -> "EOObject":
         """find and return eovariable or eogroup from the given key.

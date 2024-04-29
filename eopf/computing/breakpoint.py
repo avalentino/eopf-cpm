@@ -1,10 +1,9 @@
 import enum
 import logging
+import os
 import warnings
 from functools import wraps
 from typing import Any, Callable, Optional, Tuple, Union
-
-import fsspec
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -45,9 +44,8 @@ def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[
     storage = AnyPath.cast(storage, **store_params.get("storage_options", {}))
 
     logger = logging.getLogger("eopf.breakpoint")
-    _, name = fsspec.core.split_protocol(storage)
     try:
-        return store_driver(url=storage, **store_params).open().load()
+        return store_driver(url=storage, **store_params).open().load(os.path.splitext(storage.basename)[0])
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
@@ -77,11 +75,12 @@ def __write_product(
     store_driver = EOZarrStore
 
     path = AnyPath.cast(path, **store_params.get("storage_options", {}))
-    if not path.exists():
-        path.mkdir()
-    with store_driver(url=path, **store_params).open(mode=mode, **store_params) as st:
-        st["product"] = product
-    product_path = AnyPath.cast(path) / "product.zarr"
+    dir_path = path.dirname()
+    if not dir_path.exists():
+        dir_path.mkdir()
+    with store_driver(url=dir_path, **store_params).open(mode=mode, **store_params) as st:
+        st[path.basename] = product
+    product_path = AnyPath.cast(dir_path / (os.path.splitext(path.basename)[0] + store_driver.EXTENSION))
     return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
@@ -164,9 +163,17 @@ def eopf_breakpoint_decorator(
                 logger.info(f"RETRIEVE Breakpoint for {func_in}")
                 output_dict: dict[str, EOProduct] = {}
                 for p in storage_dict.items():
+                    if not isinstance(p[1], dict):
+                        raise TypeError(
+                            "Expected dict with storage and [Optional]store_params key in breakpoint storage_dict",
+                        )
                     store_params: dict[str, Any] = {}
+                    if "storage" not in p[1]:
+                        raise KeyError(
+                            "Expected dict with storage and [Optional]store_params key in breakpoint storage_dict",
+                        )
                     storage: str = p[1]["storage"]
-                    if len(p[1]) > 1:
+                    if "store_params" in p[1]:
                         store_params = p[1]["store_params"]
                     obj = retrieve(storage, **store_params)
                     if obj is not None:
@@ -185,6 +192,10 @@ def eopf_breakpoint_decorator(
                 for o in obj.items():
                     output_id: str = o[0]
                     if output_id in storage_dict:
+                        if not isinstance(storage_dict[output_id], dict):
+                            raise TypeError(
+                                "Expected dict with storage and [Optional]store_params key in breakpoint storage_dict",
+                            )
                         store_params = {}
                         storage = storage_dict[output_id]["storage"]
                         if len(storage_dict[output_id]) > 1:

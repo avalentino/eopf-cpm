@@ -97,6 +97,9 @@ class EOCogStore(EOProductStore):
         self.check_is_opened()
         return self._get_variable(path) is not None
 
+    def is_product(self, path: str) -> bool:
+        return (self.url / (path + self.EXTENSION)).isdir()
+
     def __len__(self) -> int:
         self.check_is_opened()
         if self.mode != OpeningMode.OPEN:

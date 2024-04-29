@@ -451,6 +451,14 @@ class AnyPath:
         self._fs.makedirs(self._path, exist_ok=exist_ok)
         return self
 
+    def touch(self) -> Self:
+        """
+        Create the directory where I am pointing
+        """
+        if not self.exists():
+            self._fs.open(self._path, mode="w", create=True)
+        return self
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me

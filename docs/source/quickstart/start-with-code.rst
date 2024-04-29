@@ -133,14 +133,14 @@ Write your new product on disk (zarr format)
     import eopf.common.constants
 
     # Edit the following path
-    PATH_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+    DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
-    with EOZarrStore(url=osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr")).open(
+    with EOZarrStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
         mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
     ) as st:
-        # Actually write the product to the store
+        # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_product.zarr
         st["new_zarr_product"] = new_eoproduct
         # the store will be automatically closed as it is a context manager
         # but you can manually use st.close()
@@ -150,7 +150,7 @@ Open an existing product
 ------------------------
 
 - Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore)
+  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
 
   .. jupyter-execute::
 
@@ -160,7 +160,7 @@ Open an existing product
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
-     input_dir = osp.join(PATH_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
 
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
@@ -168,6 +168,23 @@ Open an existing product
          new_eoproduct = st.load(input_product_id)
          # You can now read and use you product
          new_eoproduct.tree()
+
+     # Opening with the parent dir
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
+
+     with EOZarrStore(url=input_dir).open(
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as st:
+         # name of the folder without .zarr extension
+         new_eoproduct = st.load('new_zarr_product')
+         # You can now read and use you product
+         new_eoproduct.tree()
+         # This also works
+         new_eoproduct = st['new_zarr_product']
+         # you can print the available products in this folder
+         for p in st:
+            print(f"Available product: {p}")
+
 
 
 Use an existing processor with your product

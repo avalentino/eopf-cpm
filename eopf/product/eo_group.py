@@ -3,9 +3,12 @@ from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
 from warnings import warn
 
+from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
+from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import (
     downsplit_eo_path,
     is_absolute_eo_path,
@@ -214,11 +217,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        from eopf.common.file_utils import AnyPath
-        from eopf.product.rendering import renderer
-
-        cur_dir = AnyPath("")
-        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
+        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
+        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()
@@ -516,6 +516,12 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         for g in group.groups:
             print(f"{indent}├───Group {g[0]}")
             self._create_structure(g, level + 2, detailed)
+
+    def export_dask_graph(self, folder: AnyPath) -> None:
+        for v in self.variables:
+            v[1].graph(folder)
+        for g in self.groups:
+            g[1].export_dask_graph(folder)
 
     def walk(self) -> Iterator["EOObject"]:
         """Iterate over all the internal hierarchy of this EOGroup

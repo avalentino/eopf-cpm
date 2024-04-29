@@ -1,5 +1,7 @@
 from enum import Enum
 
+import eopf
+
 
 class OpeningInfo:
     def __init__(self, str_mode: str):
@@ -45,3 +47,6 @@ class ProductType(Enum):
     S03SLSLST = "S03SLSLST"
     S03SLSRBT = "S03SLSRBT"
     S03SYNSDR = "S03SYNSDR"
+
+
+EOPF_CPM_PATH = eopf.__path__[0]

@@ -113,70 +113,92 @@ def zarr_file(OUTPUT_DIR: str):
 
 
 @pytest.mark.unit
+def test_iter_zarr_store(dask_context, OUTPUT_DIR, zarr_file: str):
+    print(f"store: {zarr_file}")
+    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+        assert os.path.splitext(_FILES["zarr"])[0] in st
+
+
+@pytest.mark.unit
 def test_load_product_from_zarr(dask_context, zarr_file: str):
     print(f"store: {zarr_file}")
     with EOZarrStore(url=zarr_file).open() as st:
         product = st.load("a_product")
-        assert product.attrs["top_level"]
+        validate_zarr_product_load(product)
 
-        assert_contain(product, "measurements", EOGroup)
-        assert product["measurements"].attrs["description"] == "measurements Data Group"
-        assert_contain(product.measurements, "geo_position", EOGroup, "/measurements/")
-        assert_contain(product.measurements.geo_position, "altitude", EOGroup, "/measurements/geo_position/")
-        assert_contain(product.measurements.geo_position, "latitude", EOGroup, "/measurements/geo_position/")
-        assert_contain(product.measurements.geo_position, "longitude", EOGroup, "/measurements/geo_position/")
 
-        assert_contain(
-            product.measurements.geo_position.altitude,
-            "polarian",
-            EOVariable,
-            "/measurements/geo_position/altitude/",
-        )
-        # TODO : restore coordinates chekcs
-        # coords = ["/coordinates/grid/radiance", "/coordinates/tie_point/radiance"]
-        # assert_has_coords(product.measurements.geo_position.altitude.polarian, coords)
-        assert_contain(
-            product.measurements.geo_position.altitude,
-            "cartesian",
-            EOVariable,
-            "/measurements/geo_position/altitude/",
-        )
-        # assert_has_coords(product.measurements.geo_position.altitude.cartesian, coords)
+@pytest.mark.unit
+def test_load_product_from_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
+    print(f"store: {zarr_file}")
+    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+        product = st.load(os.path.splitext(_FILES["zarr"])[0])
+        validate_zarr_product_load(product)
 
-        assert_contain(
-            product.measurements.geo_position.latitude,
-            "polarian",
-            EOVariable,
-            "/measurements/geo_position/latitude/",
-        )
-        # assert_has_coords(product.measurements.geo_position.latitude.polarian, coords)
-        assert_contain(
-            product.measurements.geo_position.latitude,
-            "cartesian",
-            EOVariable,
-            "/measurements/geo_position/latitude/",
-        )
-        # assert_has_coords(product.measurements.geo_position.latitude.cartesian, coords)
 
-        assert_contain(
-            product.measurements.geo_position.longitude,
-            "polarian",
-            EOVariable,
-            "/measurements/geo_position/longitude/",
-        )
-        # assert_has_coords(product.measurements.geo_position.longitude.polarian, coords)
-        assert_contain(
-            product.measurements.geo_position.longitude,
-            "cartesian",
-            EOVariable,
-            "/measurements/geo_position/longitude/",
-        )
-        # assert_has_coords(product.measurements.geo_position.longitude.cartesian, coords)
+@pytest.mark.unit
+def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str):
+    print(f"store: {zarr_file}")
+    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+        product = st[os.path.splitext(_FILES["zarr"])[0]]
+        validate_zarr_product_load(product)
 
-        with pytest.raises(KeyError):
-            assert_contain(product, "measurements/group2", EOGroup)
-        with pytest.raises(KeyError):
-            assert_contain(product, "measurements/group1/variable_d", EOVariable)
+
+def validate_zarr_product_load(product):
+    assert product.attrs["top_level"]
+    assert_contain(product, "measurements", EOGroup)
+    assert product["measurements"].attrs["description"] == "measurements Data Group"
+    assert_contain(product.measurements, "geo_position", EOGroup, "/measurements/")
+    assert_contain(product.measurements.geo_position, "altitude", EOGroup, "/measurements/geo_position/")
+    assert_contain(product.measurements.geo_position, "latitude", EOGroup, "/measurements/geo_position/")
+    assert_contain(product.measurements.geo_position, "longitude", EOGroup, "/measurements/geo_position/")
+    assert_contain(
+        product.measurements.geo_position.altitude,
+        "polarian",
+        EOVariable,
+        "/measurements/geo_position/altitude/",
+    )
+    # TODO : restore coordinates chekcs
+    # coords = ["/coordinates/grid/radiance", "/coordinates/tie_point/radiance"]
+    # assert_has_coords(product.measurements.geo_position.altitude.polarian, coords)
+    assert_contain(
+        product.measurements.geo_position.altitude,
+        "cartesian",
+        EOVariable,
+        "/measurements/geo_position/altitude/",
+    )
+    # assert_has_coords(product.measurements.geo_position.altitude.cartesian, coords)
+    assert_contain(
+        product.measurements.geo_position.latitude,
+        "polarian",
+        EOVariable,
+        "/measurements/geo_position/latitude/",
+    )
+    # assert_has_coords(product.measurements.geo_position.latitude.polarian, coords)
+    assert_contain(
+        product.measurements.geo_position.latitude,
+        "cartesian",
+        EOVariable,
+        "/measurements/geo_position/latitude/",
+    )
+    # assert_has_coords(product.measurements.geo_position.latitude.cartesian, coords)
+    assert_contain(
+        product.measurements.geo_position.longitude,
+        "polarian",
+        EOVariable,
+        "/measurements/geo_position/longitude/",
+    )
+    # assert_has_coords(product.measurements.geo_position.longitude.polarian, coords)
+    assert_contain(
+        product.measurements.geo_position.longitude,
+        "cartesian",
+        EOVariable,
+        "/measurements/geo_position/longitude/",
+    )
+    # assert_has_coords(product.measurements.geo_position.longitude.cartesian, coords)
+    with pytest.raises(KeyError):
+        assert_contain(product, "measurements/group2", EOGroup)
+    with pytest.raises(KeyError):
+        assert_contain(product, "measurements/group1/variable_d", EOVariable)
 
 
 @pytest.mark.unit

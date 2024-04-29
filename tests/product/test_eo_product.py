@@ -1,5 +1,7 @@
 import json
-from copy import copy, deepcopy
+import os
+from copy import copy
+from copy import deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
@@ -62,6 +64,9 @@ class EmptyTestStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         return False
 
+    def is_product(self, path: str) -> bool:
+        return False
+
     def iter(self, path: str) -> Iterator[str]:
         return iter([])
 
@@ -79,12 +84,22 @@ def product() -> EOProduct:
 
             product: EOProduct = st.load("product_name")
 
+            product.attrs["stac_discovery"] = {
+                "properties": {
+                    "eopf:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            }
+
             product["measurements/group1"] = EOGroup(
                 "measurements/group1",
                 dims=("c1", "c2", "group2"),
             )
             product["group0"] = EOGroup("group0")
-            product.set_type("S02MSIL1C", url=AnyPath.cast("test"))
             product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
 
             product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
@@ -112,15 +127,6 @@ def product() -> EOProduct:
             )
             product["measurements/group1/group2b/group3b"] = EOGroup()
 
-            product.attrs["stac_discovery"] = {
-                "properties": {
-                    "start_datetime": "2021-01-01T01:01:01",
-                    "end_datetime": "2021-01-01T01:01:01",
-                    "platform": "S2B",
-                    "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
-                },
-            }
     return product
 
 
@@ -247,8 +253,9 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
+    new_prod.product_type = "not_defined"
     with pytest.warns(NoMappingFile):
-        new_prod.set_type("not_defined")
+        new_prod.short_names
 
 
 @pytest.mark.unit
@@ -264,9 +271,11 @@ def test_invalids_add(product):
 @pytest.mark.parametrize("product", [product(), deepcopy(product())])
 def test_deprecated_add(product):
     product.add_variable("measurements/group1/group2/variable_foo")
-    product["measurements/group1/group2"].add_variable("variable_bar")
+    with pytest.warns(DeprecationWarning):
+        product["measurements/group1/group2"].add_variable("variable_bar")
     product.add_group("measurements/group1/group2bar")
-    product.measurements["group1"].add_group("group2barfoo")
+    with pytest.warns(DeprecationWarning):
+        product.measurements["group1"].add_group("group2barfoo")
 
     assert "measurements/group1/group2/variable_foo" in product
     assert "measurements/group1/group2/variable_bar" in product
@@ -276,6 +285,12 @@ def test_deprecated_add(product):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("product", [product(), deepcopy(product())])
+def test_deprecated_set_type(product):
+    with pytest.warns(DeprecationWarning):
+        product.set_type("S02MSIL1C")
+
+
+@pytest.mark.unit
 def test_coordinates(product):
     # TODO test the correct coordinate on variables
     return
@@ -601,6 +616,7 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
+                        "eopf:type": "S02MSIL1C",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "platform": "S2B",
@@ -641,6 +657,17 @@ def test_eovariable_plot():
 
 
 @pytest.mark.unit
+def test_eovariable_graph(product, OUTPUT_DIR):
+    output_graph_dir = AnyPath.cast(os.path.join(OUTPUT_DIR, "graphs"))
+    output_graph_dir.mkdir(exist_ok=True)
+    # with patch.object(Array, "visualize", return_value=(output_graph_dir / "graph.gvz").touch()):
+    product.export_dask_graph(output_graph_dir)
+    for g in output_graph_dir.ls():
+        print(g)
+    assert len(output_graph_dir.ls()) != 0
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "product, mapping_filename, expected_invalid",
     [
@@ -674,7 +701,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
         mapping_count = len(mappin_data["data_mapping"])
         type = mappin_data["recognition"]["product_type"]
 
-    product.set_type(type)
+    product.product_type = type
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
         if path in product:

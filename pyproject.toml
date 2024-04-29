@@ -30,6 +30,7 @@ dependencies = [
     "setuptools ==68.2.2",
     "dask ==2023.11.0",
     "distributed ==2023.11.0",
+    "graphviz ==0.20.3",
     "xarray ==2023.10.1",
     "netcdf4 ==1.6.5",
     "numpy ==1.26.2",

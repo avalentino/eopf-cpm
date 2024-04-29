@@ -22,6 +22,7 @@ from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOVariableInvalidDimensionsError,
@@ -332,15 +333,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         return self._init_similar(self._data.compute(**kwargs))
 
-    def graph(self) -> None:
-        if EOConfiguration().has_value("dask__export_graphs"):
-            folder = EOConfiguration().dask__export_graphs
-            self._data.data.visualize(
-                filename=os.path.join(
-                    folder,
-                    self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
-                ),
-            )
+    def graph(self, folder: Optional[AnyPath]) -> None:
+        if folder is None and not EOConfiguration().has_value("dask__export_graphs"):
+            # nothing to do
+            return
+        folder_out: str = EOConfiguration().dask__export_graphs if folder is None else folder.path
+        da.asarray(self._data.data).visualize(
+            filename=os.path.join(
+                folder_out,
+                self.product.name + "_" + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
+            ),
+        )
 
     def chunk(
         self,

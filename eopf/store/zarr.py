@@ -310,7 +310,7 @@ class EOZarrStore(EOProductStore):
             tmp_prod = EOProduct(
                 name=name,
                 attrs=eop_attrs,
-                type=type,
+                product_type=type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
@@ -329,7 +329,7 @@ class EOZarrStore(EOProductStore):
             self._loaded_eops[name] = tmp_prod
 
         except Exception as err:
-            raise StoreLoadFailure(f"{err}")
+            raise StoreLoadFailure(f"{err}") from err
 
         return self._loaded_eops[name]
 

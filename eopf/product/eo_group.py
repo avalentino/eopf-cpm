@@ -459,6 +459,12 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             print(f"{indent}├───Group {g[0]}")
             self._create_structure(g, level + 2, detailed)
 
+    def export_dask_graph(self, folder: AnyPath) -> None:
+        for v in self.variables:
+            v[1].graph(folder)
+        for g in self.groups:
+            g[1].export_dask_graph(folder)
+
     def walk(self) -> Iterator["EOObject"]:
         """Iterate over all the internal hierarchy of this EOGroup
 

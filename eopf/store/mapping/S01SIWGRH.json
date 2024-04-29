@@ -5635,6 +5635,7 @@
             "source_path": "annotation/rfi/rfi-s1*.xml:rfiMitigationApplied",
             "target_path": "/quality/rfi/rfi_mitigation_applied",
             "accessor_id": "xmlmultifiles",
+            "is_optional": true,
             "accessor_config": {
                 "source_order": "@#copy{'map':'<SELF[xml_mapping/source_order]>'}#@",
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/rfi_mitigation_applied_enum]>'}#@"

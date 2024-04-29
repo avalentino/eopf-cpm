@@ -299,6 +299,31 @@ def test_any_path_open(EMBEDED_TEST_DATA_FOLDER):
     assert data == ref_data
 
 
+def test_any_path_touch(OUTPUT_DIR):
+    """
+    unit test for AnyPath.touch
+    Parameters
+    ----------
+    OUTPUT_DIR
+
+    Returns
+    -------
+
+    """
+    # file
+    full_path = os.path.join(OUTPUT_DIR, "test_any_path_touch.zip")
+    if os.path.exists(full_path):
+        shutil.rmtree(full_path)
+
+    # instanciate AnyPath object
+    path_obj = AnyPath(full_path)
+    assert not path_obj.exists()
+
+    # touch it
+    path_obj.touch()
+    assert path_obj.exists()
+
+
 @pytest.mark.unit
 def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     """

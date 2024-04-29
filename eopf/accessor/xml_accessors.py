@@ -25,7 +25,7 @@ from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.types_utils import Chunk
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory

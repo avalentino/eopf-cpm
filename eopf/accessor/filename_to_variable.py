@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Opt
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common.constants import OpeningMode
-from eopf.common.types_utils import Chunk
+from eopf.common.type_utils import Chunk
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.product.eo_variable import EOVariable
 

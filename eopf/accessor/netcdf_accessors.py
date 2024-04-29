@@ -11,8 +11,8 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.types_utils import Chunk
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,

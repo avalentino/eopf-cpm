@@ -12,9 +12,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-
-from eopf.common.types_utils import Chunk
-from eopf.common.type_utils import convert_to_native_python_type
+from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
 
@@ -77,8 +75,8 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
-        self._scale_apply = None
-        self._mask_apply = None
+        self._scale_apply = True
+        self._mask_apply = True
         self._root: Optional[zarr.hierarchy.Group] = None
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")

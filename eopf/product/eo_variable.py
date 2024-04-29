@@ -20,9 +20,8 @@ from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
-
-from eopf.common.types_utils import Chunk
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOVariableInvalidDimensionsError,

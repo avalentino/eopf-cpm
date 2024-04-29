@@ -16,7 +16,7 @@ from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.types_utils import Chunk
+from eopf.common.type_utils import Chunk
 from eopf.product import EOVariable
 from eopf.product.eo_group import EOGroup
 from eopf.product.utils.eopath_utils import downsplit_eo_path

@@ -16,7 +16,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.common.types_utils import Chunk
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -161,12 +161,16 @@ class EORasterIOAccessor(EOAccessor):
             self._chunk_sizes = True
         if mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(self.url.path, chunks=self._chunk_sizes, **kwargs_args)
+                self._ref = rioxarray.open_rasterio(
+                    self.url.path,
+                    chunks=self._chunk_sizes,
+                    **kwargs_args,  # type: ignore
+                )
             else:
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)
+                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
         else:
             self._ref = True
         return self

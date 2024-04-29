@@ -1,3 +1,4 @@
+import copy
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
 from warnings import warn
@@ -12,6 +13,7 @@ from eopf.product.utils.eopath_utils import (
     downsplit_eo_path,
     is_absolute_eo_path,
     product_relative_path,
+    remove_leading_char,
 )
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -56,6 +58,62 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
+
+    def __copy__(self) -> "EOObject":
+        cls = type(self)
+        # cls_signature = inspect.signature(cls.__init__)
+        # init_args = {k: getattr(self, k) for k in cls_signature.parameters if k != "self"}
+        # return cls(**init_args)
+        # self.load()
+        new_instance = cls.__new__(cls)
+        new_instance.__dict__.update(self.__dict__)
+        return new_instance
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+        eo_vars = dict(self.variables)
+        new_instance = EOGroup(self.name, None, eo_vars, copy.deepcopy(self.attrs), copy.deepcopy(self.dims))
+        root_char = self.path
+        self.copy_tree(new_instance, root_char)
+        memo[id(self)] = new_instance
+        return new_instance
+
+    def copy_tree(self, eo_obj: "EOGroup", root_char: str = "/") -> None:
+        """
+        Recursively copy the elements of the EOGroup instance to another EOGroup object.
+
+        Parameters
+        ----------
+        eo_obj : EOGroup
+            The EOGroup object to which the elements will be copied.
+        root_char : str, optional
+            The character to remove from the beginning of paths.
+            Default is '/'.
+
+        Returns
+        -------
+        None
+
+        Notes
+        -----
+        This method recursively copies all elements (variables and groups) of the current
+        EOGroup instance to another EOGroup object (`eo_obj`). The elements are copied
+        with their attributes and dimensions. The paths of the elements are adjusted by
+        removing the specified root character (`root_char`) and any leading slashes.
+        """
+        for elem in self.walk():
+            elem_path = remove_leading_char(elem.path, root_char)
+            elem_path = remove_leading_char(elem_path, "/")
+            eo_obj[elem_path] = (
+                EOGroup(
+                    elem.name,
+                    None,
+                    None,
+                    copy.deepcopy(elem.attrs),
+                    copy.deepcopy(elem.dims),
+                )
+                if isinstance(elem, EOGroup)
+                else copy.deepcopy(elem)
+            )
 
     def __getitem__(self, key: str) -> "EOObject":
         """find and return eovariable or eogroup from the given key.

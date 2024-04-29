@@ -1,6 +1,6 @@
 import json
 import os
-from copy import copy
+from copy import copy, deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
@@ -24,7 +24,12 @@ from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
-from tests.utils import assert_contain, compute_tree_structure
+from tests.utils import (
+    assert_contain,
+    assert_eogroups_distinct_equal,
+    assert_eoobject_equal,
+    compute_tree_structure,
+)
 
 
 class EmptyTestStore(EOProductStore):
@@ -125,6 +130,11 @@ def product() -> EOProduct:
     return product
 
 
+@pytest.fixture
+def product_deepcopy(product) -> EOProduct:
+    return deepcopy(product)
+
+
 @pytest.mark.unit
 def test_empty_product():
     eoproduct = EOProduct("test")
@@ -147,8 +157,53 @@ def test_add_variable_product():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "product",
+    [
+        pytest.param("product", marks=pytest.mark.usefixtures),
+        pytest.param("product_deepcopy", marks=pytest.mark.usefixtures),
+    ],
+    indirect=True,
+)
 def test_product_is_root(product):
     assert product.is_root
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product",
+    [
+        pytest.param("product", marks=pytest.mark.usefixtures),
+        pytest.param("product_deepcopy", marks=pytest.mark.usefixtures),
+    ],
+    indirect=True,
+)
+def test_copy_product(product):
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert len(product.relative_path) == 0
+
+    product_cp = copy(product)
+    assert product_cp is not product
+    assert_eoobject_equal(product, product_cp)
+    for item, item_cp in zip(product.walk(), product_cp.walk()):
+        assert item is item_cp
+        assert_eoobject_equal(item, item_cp)
+
+    product_dcp = deepcopy(product)
+    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert_eoobject_equal(product, product_dcp)
+    for item, item_cp in zip(product.walk(), product_dcp.walk()):
+        assert item is not item_cp
+        assert_eoobject_equal(item, item_cp)
+
+
+@pytest.mark.unit
+def test_relocate_group(product):
+    with pytest.raises(EOObjectMultipleParentError):
+        product["/measurements/somewhere"] = product["/measurements/group1"]
+    product["/somewhere"] = deepcopy(product["/measurements/group1"])
+    assert_eogroups_distinct_equal(product["/measurements/group1"], product["/somewhere"])
 
 
 @pytest.mark.unit
@@ -620,7 +675,17 @@ def test_eovariable_graph(product, OUTPUT_DIR):
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (lazy_fixture("S03OLCEFR_MAPPING"), 23),  # invalid for other_metadata, processing_history and stac_discovery
+        (
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
+        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
+        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
+        (
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
         (lazy_fixture("S03SLSRBT_MAPPING"), 138),
         (lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],

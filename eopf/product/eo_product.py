@@ -1,3 +1,4 @@
+import copy
 import warnings
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
@@ -86,6 +87,18 @@ class EOProduct(EOGroup):
                 "The EOProduct has no store attached since version 2.0.0",
                 EOPFDeprecated,
             )
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            copy.deepcopy(self.attrs),
+            self.product_type if self.product_type is not None else "",
+            self._strict,
+            self._mapping_manager,
+        )
+        self.copy_tree(new_instance)
+        memo[id(self)] = new_instance
+        return new_instance
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)

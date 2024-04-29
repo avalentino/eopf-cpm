@@ -163,7 +163,7 @@ class EORasterIOAccessor(EOAccessor):
             if self.url.islocal():
                 self._ref = rioxarray.open_rasterio(
                     self.url.path,
-                    chunks=self._chunk_sizes, # type: ignore
+                    chunks=self._chunk_sizes,  # type: ignore
                     **kwargs_args,
                 )
             else:

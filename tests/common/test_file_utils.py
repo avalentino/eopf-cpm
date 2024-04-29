@@ -211,6 +211,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
 
     # Dir with regex
     results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
+
     assert len(results) == 2
     results_str = sorted([str(item) for item in results])
     ref_regex_str = [

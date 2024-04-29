@@ -5,7 +5,6 @@ from typing import (
     Callable,
     Hashable,
     Iterator,
-    Literal,
     Mapping,
     MutableMapping,
     Optional,
@@ -23,6 +22,7 @@ from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOVariableInvalidDimensionsError,
@@ -347,13 +347,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def chunk(
         self,
-        chunks: (
-            int
-            | Literal["auto"]
-            | tuple[int, ...]
-            | None
-            | Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None]
-        ) = {},
+        chunks: Optional[Chunk] = None,
         name_prefix: str = "eopf-",
         token: Optional[str] = None,
         lock: bool = False,
@@ -384,7 +378,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         -------
         chunked : eopf.product.EOVariable
         """
-        self._data = self._data.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
+        if chunks is None:
+            chunks = {}
+        if not isinstance(chunks, dict):
+            self._data = self._data.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
+        else:
+            chunk_size_by_dim: dict[Hashable, int] = dict()
+            for dim, _ in self.sizes.items():
+                if dim in chunks:
+                    chunk_size_by_dim[dim] = chunks[str(dim)]
+            self._data = self._data.chunk(chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock)
         return self
 
     def mask(

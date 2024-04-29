@@ -28,6 +28,7 @@ from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
+from ..common.type_utils import Chunk
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -76,6 +77,7 @@ class EOZarrStore(EOProductStore):
         """
 
         super().__init__(url, *args, **kwargs)
+        self._chunking: Optional[Chunk] = None
         self._delayed_list: list[Delayed] = list()
         self._loaded_eops: dict[str, EOProduct] = dict()
         self._mapping: Dict[str, Any] = {}
@@ -162,7 +164,7 @@ class EOZarrStore(EOProductStore):
         self,
         mode: OpeningMode = OpeningMode.OPEN,
         delayed_writing: bool = True,
-        chunking: Optional[dict[str, Any]] = None,
+        chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
     ) -> "EOProductStore":
@@ -241,7 +243,7 @@ class EOZarrStore(EOProductStore):
         self._loaded_eops = {}
         self._delayed_list = []
         self._mapping = {}
-        self._chunking = {}
+        self._chunking = None
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}

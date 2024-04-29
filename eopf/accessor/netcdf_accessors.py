@@ -12,6 +12,7 @@ from eopf.accessor.zarr import EOZarrAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.types_utils import Chunk
+from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,
@@ -26,7 +27,6 @@ from eopf.formatting.decorators import (
 )
 from eopf.logging.log import EOLogging
 from eopf.product import EOVariable
-from eopf.product.utils import decode_all_attrs, encode_all_attrs
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -555,7 +555,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             # as while very close there are some subtle difference
             # to default behaviours when writing.
             value_conv.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
-            data = value_conv.data
+            data = value_conv.data.data
             dtype = value_conv.dtype
             if np.issubdtype(value_conv.dtype, np.character):
                 data = np.asarray(data, dtype="S")
@@ -673,7 +673,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             raise AccessorNotOpenError("Store must be open before access to it")
         current_node = self._select_node(group_path)
 
-        conv_attr = encode_all_attrs(attrs, data_type)
+        conv_attr = encode_all_attrs(attrs)
         current_node.setncatts(conv_attr)
 
     def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:

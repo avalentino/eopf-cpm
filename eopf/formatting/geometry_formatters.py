@@ -13,7 +13,7 @@ class ToBbox(EOAbstractFormatter):
     name = "to_bbox"
 
     # docstr-coverage: inherited
-    def format(self, input: Any) -> List[float]:
+    def _format(self, input: Any) -> List[float]:
         """Computes coordinates of a polygon bounding box
 
         Parameters
@@ -64,7 +64,7 @@ class ToGeoJson(EOAbstractFormatter):
     name = "to_geoJson"
 
     # docstr-coverage: inherited
-    def format(self, input: Any) -> Dict[str, Union[List[Any], str]]:
+    def _format(self, input: Any) -> Dict[str, Union[List[Any], str]]:
         """Computes polygon coordinates in geoJson format,
         from xml acquired coordinates
 

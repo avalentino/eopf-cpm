@@ -18,8 +18,19 @@ decorators, which are meant to give parallel processing feedback
 
 Both profilers are available in the :py:mod:`eopf.tracing` module.
 
-.. code-block:: python
+Let's import the necessary libraries:
 
+.. jupyter-execute::
+
+    from eopf.tracing import dask_profiler, single_thread_profiler
+
+    import os
+    import os.path as osp
+    from eopf.store.safe import EOSafeStore
+    from eopf.store.zarr import EOZarrStore
+    from eopf.store.convert import convert
+    from eopf.common.constants import OpeningMode
+    from eopf.common.file_utils import AnyPath
     from eopf.tracing import dask_profiler, single_thread_profiler
 
 dask_profiler
@@ -29,31 +40,39 @@ Any function can be decorated with the :py:func:`~eopf.tracing.profiler.dask_pro
 After the execution of the actual function, the user gets a `dask`_ generated report in html format.
 When executing the code in an interactive IPython console, the html report is automatically loaded.
 
-.. code-block:: python
+.. jupyter-execute::
 
     @dask_profiler(report_name="demo/default_cluster.html")
-    def s3_to_nc():
-        from eopf.store.netcdf import EONetCDFStore
-        from eopf.store.safe import EOSafeStore
-        from eopf.store.conveniences import convert
+    def s3_safe_to_local_zarr():
+        path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+        path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+        # Add this parameter if you want to overwrite the output of the conversion if it already exists
+        target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
-        safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
-        nc_store = EONetCDFStore("data/olci.nc")
-        convert(safe_store, nc_store)
+        # Apply conversion
+        convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 By default, the :py:func:`~eopf.tracing.profiler.dask_profiler` runs on a predefined dask cluster.
 However the user can request a specific cluster configuration
 through the decorator's parameters: ``n_workers`` and ``threads_per_worker``.
 See the example below.
 
-.. code-block:: python
+.. jupyter-execute::
 
     @dask_profiler(
         n_workers=4,
         threads_per_worker=2,
         report_name="user_defined_cluster.html")
-    def s3_to_nc():
-        ...
+    def s3_safe_to_local_zarr():
+        path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+        path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+        # Add this parameter if you want to overwrite the output of the conversion if it already exists
+        target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+
+        # Apply conversion
+        convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 It is possible to disable the display of the html report, even in
 an IPython interactive console, by
@@ -74,19 +93,20 @@ statistics (*pstats.Stats*) of the decorated function.
 These statistics can be written at a specific path through the
 *report_name* parameter.
 
-.. code-block:: python
+.. jupyter-execute::
 
     @single_thread_profiler(report_name="report.dump")
-    def s3_to_nc():
-        from eopf.store.netcdf import EONetCDFStore
-        from eopf.store.safe import EOSafeStore
-        from eopf.store.conveniences import convert
+    def s3_safe_to_local_zarr():
+        path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+        path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+        # Add this parameter if you want to overwrite the output of the conversion if it already exists
+        target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
-        safe_store = EOSafeStore("data/S3A_OL_1_EFR.SEN3")
-        nc_store = EONetCDFStore("data/olci.nc")
-        convert(safe_store, nc_store)
+        # Apply conversion
+        convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
-    stats = s3_to_nc()
+    stats = s3_safe_to_local_zarr()
 
 One can further manipulate the stats. For example, the code
 can strip the directory path from python functions, such that one can observe the functions more easily. Also, the statistics are ordered according to the total time spent in a function.

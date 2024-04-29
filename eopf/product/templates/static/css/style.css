@@ -61,6 +61,18 @@
     color: var(--eopf-font-color3);
   }
 
+  .eopf-obj-type-title {
+    color: var(--eopf-font-color3);
+    font-size: 15px;
+    margin-bottom: 6px;
+    margin-top: 4px;
+  }
+
+  .eopf-obj-type-title-dataset{
+    color: var(--eopf-font-color3);
+    font-size: 15px;
+  }
+
   .eopf-sections {
     display: grid;
   }

@@ -9,7 +9,7 @@ from eopf.formatting import EOFormatterFactory
 from eopf.logging import EOLogging
 
 # main config
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_factory import EOPFAbstractMappingFactory
 
 source_product_name = (
     "S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3/"
@@ -18,7 +18,7 @@ source_safe_folder = "absolute_path_to_the_product"
 manifest_local_path = "xfdumanifest.xml"
 
 # generated config
-mapping_dict = EOMappingFactory().get_mapping(file_path=Path(source_product_name).name)
+mapping_dict = EOPFAbstractMappingFactory().get_mapping(file_path=Path(source_product_name).name)
 level = mapping_dict["recognition"]["product_type"]
 destination_file = f"{level}_manifest.xml"
 

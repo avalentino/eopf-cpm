@@ -40,7 +40,7 @@ EOPF product (:py:class:`~eopf.product.eo_product.EOProduct`)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Generic class that defines a common and standardized architecture for
-all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (coordinates, measurements, conditions and quality) and
+all legacy Copernicus products. An EOProduct is composed of metadata, EOGroups (measurements, conditions and quality) and
 :py:class:`~eopf.product.eo_variable.EOVariable` that are used to store the various satellite data. This generic product representation
 is compatible with the UNIDATA CDM model. This class have many features including:
 
@@ -139,7 +139,7 @@ Let's now see a typical workflow using these components (steps shown in red on t
 
 |
 
-Now that you have an overview of eopf-cpm main fatures let's install the tool and start to use it !
+Now that you have an overview of eopf-cpm main features let's install the tool and start to use it !
 
 
 .. |br| raw:: html

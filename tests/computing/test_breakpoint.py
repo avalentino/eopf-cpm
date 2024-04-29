@@ -4,9 +4,12 @@ from unittest import mock
 
 import pytest
 
+from eopf import EOZarrStore
+from eopf.common import file_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.computing import eopf_breakpoint_decorator, eopf_class_breakpoint_decorator
-from eopf.computing.breakpoint import BreakMode, __retrieve_product, __write_product
+from eopf.computing.breakpoint import BreakMode, __retrieve_product
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 
@@ -37,16 +40,21 @@ class FakeClass:
         return "value"
 
 
+class RealClass:
+    def __call__(self, *args, **kwargs):
+        print("calledd ")
+        return self.run(*args, **kwargs)
+
+    def run(*args, **kwargs):
+        return {"out": init_product("")}
+
+
 @pytest.fixture
 def fake_retrieve_product(OUTPUT_DIR):
     fake_retrieve_product = init_product("product")
-    with fake_retrieve_product.open(
-        mode=OpeningMode.CREATE,
-        url=os.path.join(OUTPUT_DIR, "fake_retrieve_computing.zarr"),
-    ):
-        fake_retrieve_product.write()
-        url = fake_retrieve_product.store.url
-    return url
+    with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["fake_retrieve_computing"] = fake_retrieve_product
+    return AnyPath.cast(OUTPUT_DIR) / "fake_retrieve_computing.zarr"
 
 
 @pytest.fixture
@@ -197,28 +205,32 @@ def test_breakpoint_on_class(wrapped_methods, expected_calls):
 
 
 @pytest.mark.unit
-def test_write_product():
-    with (
-        mock.patch("eopf.product.eo_product.EOProduct.open") as open_product,
-        mock.patch("eopf.product.eo_product.EOProduct.write", return_value=None) as write_product,
-    ):
-        __write_product(EOProduct(""), "product.zarr")
-    assert open_product.call_count == 2
-    assert all(
-        ("mode", mode) in kwargs
-        for mode, kwargs in zip(
-            [OpeningMode.CREATE, OpeningMode.OPEN],
-            [c.kwargs.items() for c in open_product.call_args_list],
-        )
+def test_write_product(OUTPUT_DIR):
+    WrappedClass = eopf_class_breakpoint_decorator(
+        RealClass,
+        methods=["run"],
     )
-    assert write_product.call_count == 1
+    classinst = WrappedClass()
+    product = classinst.run(
+        break_mode=BreakMode.WRITE,
+        storage_dict={"out": {"storage": os.path.join(OUTPUT_DIR, "product.zarr")}},
+    )
+    assert file_utils.exists(os.path.join(OUTPUT_DIR, "product.zarr"))
+    assert isinstance(product["out"], EOProduct)
+    AnyPath.cast(os.path.join(OUTPUT_DIR, "product.zarr")).rm(recursive=True)
 
 
 @pytest.mark.unit
 def test_retrieve_product(fake_retrieve_product, fake_url):
-    product = __retrieve_product(storage=fake_retrieve_product)
-    assert isinstance(product, EOProduct)
-    assert product.store.url == fake_retrieve_product
+    WrappedClass = eopf_class_breakpoint_decorator(
+        RealClass,
+        methods=["run"],
+    )
+    classinst = WrappedClass()
+    product = classinst.run(break_mode=BreakMode.RETRIEVE, storage_dict={"out": {"storage": fake_retrieve_product}})
+
+    print(type(product))
+    assert isinstance(product["out"], EOProduct)
 
     product = __retrieve_product(fake_url)
     assert product is None

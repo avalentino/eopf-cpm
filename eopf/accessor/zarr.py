@@ -12,10 +12,11 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+
 from eopf.common.types_utils import Chunk
+from eopf.common.type_utils import convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
-from eopf.product.utils import convert_to_native
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -76,6 +77,8 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
+        self._scale_apply = None
+        self._mask_apply = None
         self._root: Optional[zarr.hierarchy.Group] = None
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
@@ -112,6 +115,7 @@ class EOZarrAccessor(EOAccessor):
 
         Parameters
         ----------
+        chunk_sizes
         mode: str, optional
             mode to open the store
         consolidated: bool
@@ -183,7 +187,7 @@ class EOZarrAccessor(EOAccessor):
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
-            self._root[group_path].attrs.update(convert_to_native(attrs))  # type: ignore[index]
+            self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore[index]
         self._delayed_list = []
         self._waiting_attrs = {}
 
@@ -265,12 +269,34 @@ class EOZarrAccessor(EOAccessor):
             # apply scale and offset, convert masked into filled array
             value.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
+            if "fill_value" in value.attrs:
+                fill_value = value.attrs["fill_value"]
+            else:
+                fill_value = None
             if dask_array.size > 0:
-                self.write_attrs(key, value.attrs)
-                self._logger.debug(f"Creating delayed for set_item : {key} : {dask_array}")
-                delayed_val = dask_array.to_zarr(self._zstore, component=key, **self._dask_kwargs)
-                if delayed_val is not None:
-                    self._delayed_list.append(delayed_val)
+                # We must use to_zarr for writing on a distributed cluster,
+                # but to_zarr fail to write array with a 0 dim (divide by zero Exception)
+                if dask_array.name.startswith("concatenate") or dask_array.name.startswith("reshape"):
+                    out = value.data.compute()
+                    zarr_path = self.url + key
+                    zarr_data = zarr.array(
+                        out,
+                        chunks=dask_array.chunksize,
+                        shape=dask_array.shape,
+                        fill_value=fill_value,
+                    )
+                    zarr_data.attrs.put(convert_to_native_python_type(value.attrs))
+                    zarr.save(zarr_path, zarr_data)
+                else:
+                    self.write_attrs(key, value.attrs)
+                    delayed_val = dask_array.to_zarr(
+                        self.url,
+                        component=key,
+                        fill_value=fill_value,
+                        **self._dask_kwargs,
+                    )
+                    if delayed_val is not None:
+                        self._delayed_list.append(delayed_val)
             else:
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

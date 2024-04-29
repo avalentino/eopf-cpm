@@ -179,9 +179,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
     }
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
-    dummy_array = [
-        ul + (dummy_array_factor * idx) * COL_STEP + (dummy_array_factor * COL_STEP / 2) for idx in range(array_size[0])
-    ]
+    dummy_array = [ul + (dummy_array_factor * idx) * COL_STEP for idx in range(array_size[0])]
 
     # Create XMLAccessors
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))

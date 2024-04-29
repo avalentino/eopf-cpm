@@ -26,9 +26,8 @@ and :py:class:`~eopf.product.eo_variable.EOVariable`, a standardized mechanism i
 
 
 **Important note :** Due to the uncertain nature of the subset product according to the potentials criteria the initial
-`product_type` is not copied from the source to the subset product. Thus it will not have the short_names by default.
+``product_type`` is not copied from the source to the subset product. Thus, it will not have the short_names by default.
 You are free to set the `product_type` of the subset eoproduct if you know its nature.
-
 
 .. list-table::
    :widths: 20 20 20 20 20
@@ -69,8 +68,7 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset` m
 
     for i in map(lambda x: f"{x:02d}", range(20)):
         product[f"measurements/image/{i}"] = EOVariable(i, data=np.random.sample(size=(20, 20)), dims=("rows", "columns"), attrs={"coordinates": "lat lon"})
-    product.coordinates["lat"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
-    product.coordinates["lon"] = EOVariable(data=[range(20), range(20)], dims=("rows", "columns"))
+        product[f"measurements/image/{i}"].assign_coords(rows=range(20), columns=range(20))
 
     product.subset(region=(0, 3, 11, 5))
 
@@ -78,10 +76,4 @@ For that, you can use the :py:meth:`~eopf.product.eo_product.EOProduct.subset` m
 
 .. jupyter-execute::
 
-    product.subset(region=(0, 3, 11, 5), variables=[f"/measurements/image/{i:02d}" for i in range(0,10, 2)])
-
-| It is possible to give a geo region instead of a bbox region:
-
-.. jupyter-execute::
-
-    product.subset(geo_region=(12.2, 11.5, 0.3, 0.3))
+    product.subset(region=(0, 3, 11, 5))

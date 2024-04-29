@@ -64,7 +64,7 @@ closure of the Dask cluster. To do so, this method searches for the following pa
 
 - dask_context__cluster_type : the cluster type can be any of the enum :py:class:`~eopf.daskconfig.dask_cluster_type.ClusterType`. Only LOCAL and GATEWAY should be normally used
   as others use a cluster (PBS/SLURM) on the local machine that might not be compatible.
-- dask_context__addr : only for ADDRESS clusters, connect direclty the client to this address
+- dask_context__addr : only for ADDRESS clusters, connect directly the client to this address
 - dask_context__cluster_config__* : recreate a cluster_config dictionary from the parameters starting with this prefix. For example : dask_context_cluster_config_memory_limit
 - dask_context__client_config__*: recreate a client_config dictionary from the parameters starting with this prefix. For example : dask_context_client_config_timeout
 - dask_context__performance_report_file : Activate the performance report file and publish it to the file pointed by this parameter
@@ -97,7 +97,7 @@ Use the following snippet to instantiate the Dask context (examples for both loc
         log.info(f"Link to the Dask dashboard: {ctx.client.dashboard_link}")
         # Apply the Dask computations inside the 'with' statement
 
-The :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` method then reads the parameters from the configuration and 
+The :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` method then reads the parameters from the configuration and
 instantiates the corresponding :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` for the remote Dask cluster.
 If no Dask parameters have been specified in the configuration file, a :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` for a
 default local Dask cluster is implemented.

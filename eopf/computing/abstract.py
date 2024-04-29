@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
@@ -9,8 +10,10 @@ from eopf.product import EOProduct
 @dataclass
 class ADF:
     name: str
-    path: str
+    path: AnyPath
     store_params: Optional[dict[str, Any]] = None
+    # Data pointer to store opened data or whatever you wants
+    data_ptr: Any = None
 
 
 class EOProcessingBase(ABC):

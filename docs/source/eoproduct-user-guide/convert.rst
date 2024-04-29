@@ -25,8 +25,9 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     import os.path as osp
     from eopf.store.safe import EOSafeStore
     from eopf.store.zarr import EOZarrStore
-    from eopf.store.conveniences import convert
+    from eopf.store.convert import convert
     from eopf.common.constants import OpeningMode
+    from eopf.common.file_utils import AnyPath
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
@@ -35,9 +36,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
     # Apply conversion
-    safe_store = EOSafeStore(path_to_safe)
-    zarr_store = EOZarrStore(path_to_zarr)
-    convert(safe_store, zarr_store, target_kwargs=target_store_config)
+    convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 |
 
@@ -67,10 +66,10 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 .. jupyter-execute::
 
     # EDIT WITH YOUR PATHS
-    path_to_safe = "zip::s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
-    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zarr')
+    path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.zarr')
 
-    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCCKET
+    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCKET
     S3_CONFIG = {
         "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
         "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
@@ -79,11 +78,8 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     # Add this parameter if you want to overwrite the output of the conversion if it already exists
     target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
-    # Apply conversion
-    safe_store = EOSafeStore(path_to_safe, storage_options=S3_CONFIG)
     # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
-    zarr_store = EOZarrStore(path_to_zarr)
-    convert(safe_store, zarr_store, target_kwargs=target_store_config)
+    convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
 
 
 **Use custom store parameters:**
@@ -104,11 +100,17 @@ Aside from connection credentials, you can define custom parameters for stores t
         )
 
     # Apply conversion
-    safe_store = EOSafeStore(path_to_safe)
-    zarr_store = EOZarrStore(path_to_zarr)
-    convert(safe_store, zarr_store, target_kwargs=target_store_config)
+    convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
 By default, eopf-cpm use the following configurations for writing stores:
+
+.. note::
+
+   Please note the following limitations on the current version of the EOPF-CPM conversion
+    - If you want to use an archive as input of the conversion, please note that only ``.zip`` extension is handled (not ``.tar.gz``).
+    - Conversion does not handle the generation of output archives. In other words, you can specify a path to a zip file
+      or to a normal file for the input_path of the conversion, and only a path to a normal (non zipped) file for the
+      output_path of the conversion.
 
 EOZarrStore
 ~~~~~~~~~~~
@@ -134,6 +136,7 @@ Parameters in the table above correspond to the parameters to provide to Blosc i
 - **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganize input data in different ways
   (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
   `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
+
 
 Please consult `Blosc  <https://numcodecs.readthedocs.io/en/stable/blosc.html>`_ to have the full list of possible values
 for each parameter.

@@ -122,7 +122,6 @@ unit-tests:
     --s3
     -m unit
     --durations=0
-    --exitfirst
     --error-for-skips
   artifacts:
     expire_in: 1h

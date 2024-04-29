@@ -3,6 +3,7 @@ from abc import ABC
 from typing import Any, Optional, Type
 
 from eopf import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
@@ -42,7 +43,8 @@ class ProductStoreParser(EOTriggeringKeyParser, ABC):
         if store_type is not None:
             return EOStoreFactory.get_product_store_by_format(store_type)
         if path is not None:
-            return EOStoreFactory.get_product_store_by_file(path)
+            fspath: AnyPath = AnyPath.cast(path, kwargs=kwargs)
+            return EOStoreFactory.get_product_store_by_file(fspath)
         raise TriggeringConfigurationError("Either path or store_type requested")
 
 
@@ -73,15 +75,15 @@ class EOOutputProductStoreParser(ProductStoreParser):
                 f"{(OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE)}.",
             )
             return None, errors
-
+        store_params = parse_store_params(data_to_parse.get("store_params", {}))
         data_parsed = {
             "id": data_to_parse.get("id"),
             "store_class": self.get_store_driver_cls(**data_to_parse),
-            "path": data_to_parse.get("path"),
+            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
             "type": PathType(data_to_parse.get("type", "filename")),
             "opening_mode": OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
             "store_type": data_to_parse.get("store_type"),
-            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+            "store_params": store_params,
         }
         return data_parsed, errors
 
@@ -104,13 +106,15 @@ class EOInputProductParser(ProductStoreParser):
             )
         if errors:
             return None, errors
+
+        store_params = parse_store_params(data_to_parse.get("store_params", {}))
         data_parsed = {
             "id": data_to_parse.get("id"),
             "store_class": self.get_store_driver_cls(**data_to_parse),
-            "path": data_to_parse.get("path"),
+            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
             "type": PathType(data_to_parse.get("type", "filename")),
             "store_type": data_to_parse.get("store_type"),
-            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+            "store_params": store_params,
         }
         return data_parsed, errors
 
@@ -127,10 +131,11 @@ class EOADFStoreParser(EOTriggeringKeyParser):
 
         if errors:
             return None, errors
+        store_params = parse_store_params(data_to_parse.get("store_params", {}))
         data_parsed = {
             "id": data_to_parse.get("id"),
-            "path": data_to_parse.get("path"),
-            "store_params": parse_store_params(data_to_parse.get("store_params", {})),
+            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
+            "store_params": store_params,
         }
         return data_parsed, errors
 

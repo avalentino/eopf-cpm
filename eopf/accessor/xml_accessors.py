@@ -247,9 +247,9 @@ class XMLTPAccessor(EOAccessor):
         resolution = float(xml_utils.get_xpath_results(self._root, path, namespaces=self._namespaces)[0].text)
         step = float(xml_utils.get_xpath_results(self._root, self._xmltp_step, namespaces=self._namespaces)[0].text)
         if path[-1] == "Y":
-            data = [resolution - i * step - step / 2 for i in range(shape_y_x[0])]
+            data = [resolution - i * step for i in range(shape_y_x[0])]
         elif path[-1] == "X":
-            data = [resolution + i * step + step / 2 for i in range(shape_y_x[1])]
+            data = [resolution + i * step for i in range(shape_y_x[1])]
         else:
             raise AttributeError("Invalid dimension")
         return xr.DataArray(data)

@@ -93,10 +93,10 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 
 Let's try to understand the purpose of each of these attributes:
 
-- **recognition:** this attribute contains a dictionary with some information (such as a regexp) to recognize the right safe (legacy) product
+- **recognition:** this attribute contains a dictionary with some information (such as a regexp) to recognise the right safe (legacy) product
   to use with this ``json`` mapping.
 
-  Here is an exemple of such a dictionary:
+  Here is an example of such a dictionary:
 
   .. code-block:: json
 
@@ -269,8 +269,9 @@ There are two ways to do it:
 
   .. jupyter-execute::
 
-     from eopf.store.mapping_factory import EOMappingFactory
-     my_mapping_factory = EOMappingFactory(default_mappings=False)
+     from eopf.store.mapping_factory import EOPFMappingFactory
+     from eopf.store.mapping_manager import EOPFMappingManager
+     my_mapping_factory = EOPFMappingFactory(default_mappings=False)
 
   |
 
@@ -278,8 +279,10 @@ There are two ways to do it:
 
   .. jupyter-execute::
 
-     my_mapping_factory = EOMappingFactory()
+     my_mapping_factory = EOPFMappingFactory()
      my_mapping_factory.register_mapping(path_to_mapping_file)
+     safe_store = eopf.EOSafeStore("", mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
+
 
 
 Once your accessor is created (see next section), you can initialize an EOProduct by specifying parameters:

@@ -37,7 +37,7 @@
         </label>
         <div class='eopf-section-details'>
             <dl class='eopf-attrs'>
-                <dd>{{obj.data}}</dd>
+                <dd>{{obj._data}}</dd>
             </dl>
         </div>
     </li>
@@ -53,27 +53,5 @@
         <div class='eopf-section-details'>
             <div class='eopf-section-inline-details'>{{obj.dims}}</div>
         </div>
-    </li>
-    <li class="eopf-section-item">
-        <input type="checkbox" class="eopf-section-summary-in" id="{{ obj|string }}_{{ unique_id }}_coords" hidden>
-        <label for="{{ obj|string }}_{{ unique_id }}_coords" class="eopf-section-summary eopf-header" >
-            {% if flag_for_svg %}
-                {% include "static/images/icons-svg-coords.svg" %}
-            {% endif %}
-            Coordinates
-        </label>
-        {% if obj.coordinates_dict %}
-            <div class='eopf-section-details'>
-                <dl class='eopf-attrs'>
-                    {% with coordinates=obj.coordinates_dict %}
-                        {% for name, value in coordinates.items() %}
-                            <dt>
-                                <span>{{name}}</span>
-                            </dt>
-                        {% endfor %}
-                    {% endwith %}
-                </dl>
-            </div>
-        {% endif %}
     </li>
 {% endblock %}

@@ -6,9 +6,7 @@
 
 {% block icon %}
     {% if flag_for_svg %}
-        {% if class_name == "coords" %}
-            {% include "static/images/icons-svg-coords.svg" %}
-        {% elif class_name == "measurements" %}
+        {% if class_name == "measurements" %}
             {% include "static/images/icons-svg-measurement.svg" %}
         {% elif class_name == "info" %}
             {% include "static/images/icons-svg-info.svg" %}
@@ -66,14 +64,24 @@
         </li>
     {% endif %}
 
+    <div class="eopf-obj-type-title">Subgroups</div>
+
+    {% set ns = namespace (count_groups = 0, count_variables = 0) %}
+
     {% for sgroup_name, sgroup in obj.groups %}
         <li class="eopf-section-item">
             {% with group=sgroup, class_name=sgroup_name, flag_for_svg=flag_for_svg %}
                 {% include "group.html" %}
             {% endwith %}
         </li>
+        {% set ns.count_groups = loop.index %}
     {% endfor %}
 
+    {% if ns.count_groups == 0 %}
+        <div class="eopf-obj-type">None</div>
+    {% endif %}
+
+    <div class="eopf-obj-type-title">Variables</div>
 
     {% for _, variable in obj.variables %}
         <li class="eopf-section-item">
@@ -81,6 +89,17 @@
             {% include "variable.html" %}
         {% endwith %}
         </li>
+        {% set ns.count_variables = loop.index %}
     {% endfor %}
+
+    {% if ns.count_variables == 0 %}
+        <div class="eopf-obj-type">None</div>
+    {% endif %}
+
+    {% if obj.data %}
+        {% with current_data = obj.data._repr_html_().replace("xarray.Dataset", '<div class="eopf-obj-type-title-dataset">Dataset</div>') %}
+            {{ current_data|safe }}
+        {% endwith %}
+    {% endif %}
 
 {% endblock %}

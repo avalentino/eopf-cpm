@@ -1,5 +1,6 @@
 import errno
 import os
+from ast import literal_eval
 from pathlib import PurePath
 from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
 
@@ -98,7 +99,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
+    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match
 
@@ -116,12 +117,16 @@ class MemMapAccessor(EOAccessor):
         EOVariable
         """
 
-        offset_in_bits = key.start
-        length_in_bits = key.step
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
+        offset_in_bits = sl.start
+        length_in_bits = sl.step
 
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {key} valid array")
+            raise KeyError(f"{self.url} don't have '{key}' valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -132,11 +137,13 @@ class MemMapAccessor(EOAccessor):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: Any, value: Any) -> None:
-        """Has no functionality within this store"""
-
-        offset_in_bits = key.start
-        length_in_bits = key.step
+    def __setitem__(self, key: str, value: Any) -> None:
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
+        offset_in_bits = sl.start
+        length_in_bits = sl.step
 
         self._memmap.build_buffer(self._reconversion_attrs)
 
@@ -221,7 +228,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
+    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match
 
@@ -238,18 +245,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
+        offset_in_bits = sl.start
+        length_in_bits = sl.step
 
-        offset_in_bits = key.start
-        length_in_bits = key.step
         if self._target_type is None:
             raise AccessorError("target type is not set")
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
-
-    def __delitem__(self, key: str) -> None:
-        pass
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -259,11 +267,14 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: Any, value: Any) -> None:
+    def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
-
-        offset_in_bits = key.start
-        length_in_bits = key.step
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
+        offset_in_bits = sl.start
+        length_in_bits = sl.step
 
         self._memmap.build_buffer(self._reconversion_attrs)
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
@@ -339,12 +350,11 @@ class FixedMemMapAccessor(EOAccessor):
         return self
 
     def close(self) -> None:
-        if self._memmap._to_be_saved is True:
-            self._memmap.save_buffer()
+        self._memmap.save_buffer()
         self._memmap.reset()
         return super().close()
 
-    def __getitem__(self, key: slice) -> "EOObject":  # type: ignore
+    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match
 
@@ -361,12 +371,18 @@ class FixedMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
-        offset_in_bits = key.start
-        length_in_bits = key.stop - offset_in_bits
+
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
+
+        offset_in_bits = sl.start
+        length_in_bits = sl.stop - offset_in_bits
 
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
-            raise KeyError(f"{self.url} don't have {key} valid array")
+            raise KeyError(f"{self.url} don't have '{key}' valid array")
         return EOVariable(data=ndarray)
 
     def __iter__(self) -> Iterator[str]:
@@ -377,11 +393,15 @@ class FixedMemMapAccessor(EOAccessor):
         """Has no functionality within this accessor"""
         return 0
 
-    def __setitem__(self, key: Any, value: Any) -> None:
+    def __setitem__(self, key: str, value: Any) -> None:
         """Has no functionality within this store"""
+        try:
+            sl = slice(*literal_eval(key))
+        except SyntaxError as e:
+            raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
 
-        offset_in_bits = key.start
-        length_in_bits = key.stop - offset_in_bits
+        offset_in_bits = sl.start
+        length_in_bits = sl.stop - offset_in_bits
 
         self._memmap.build_buffer(self._reconversion_attrs.size)
         self._memmap.write_key(
@@ -426,7 +446,6 @@ class DatAttr:
         types_mapping: Dict[str, Any],
         product_path: AnyPath,
     ) -> None:
-        from ast import literal_eval
 
         self._formatters: list[EOAbstractFormatter] = []
         self._file_regex: str

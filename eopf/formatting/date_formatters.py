@@ -16,7 +16,7 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_unix_time"
 
-    def format(self, input: Any) -> int:
+    def _format(self, input: Any) -> int:
         """Convert input to unix time
 
         Parameters
@@ -53,7 +53,7 @@ class ToISO8601(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "to_ISO8601"
 
-    def format(self, input: str) -> str:
+    def _format(self, input: str) -> str:
         """Convert time to ISO8601 standard, e.g: 20220506T072719 -> 2022-05-06T07:27:19Z
 
         Parameters

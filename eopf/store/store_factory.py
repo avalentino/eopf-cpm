@@ -22,7 +22,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_store_by_file(
         cls,
-        file_path: str,
+        file_path: AnyPath,
         storage_options: Optional[dict[str, Any]] = None,
     ) -> Type[EOProductStore]:
         """
@@ -35,10 +35,8 @@ class EOStoreFactory:
         -------
 
         """
-
-        path_obj = AnyPath(file_path, **(storage_options or {}))
         for store_type in cls.product_formats.values():
-            if store_type.guess_can_read(path_obj):
+            if store_type.guess_can_read(file_path):
                 return store_type
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
 

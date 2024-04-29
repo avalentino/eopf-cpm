@@ -1,10 +1,11 @@
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, Optional
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.json_utils import decode_all_attrs
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.formatting.decorators import (
@@ -12,13 +13,13 @@ from eopf.formatting.decorators import (
     reverse_formatable_method,
     unformatable_method,
 )
-from eopf.product.utils import decode_all_attrs
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product import EOProduct
 
 from eopf.logging import EOLogging
 
@@ -42,6 +43,12 @@ class EONetCDFStore(EOProductStore):
     URL_VALIDITY_DESCRIPTION = "filename with .nc or .nc.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
     EXTENSION = ".nc"
+
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+        """ "
+        Todo
+        """
+        return EOProduct("")
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -102,6 +109,9 @@ class EONetCDFStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         return self.sub_accessor.is_variable(path)
 
+    def is_product(self, path: str) -> bool:
+        return (self.url / (path + self.EXTENSION)).isdir()
+
     # docstr-coverage: inherited
     @unformatable_method()
     def iter(self, path: str) -> Iterator[str]:
@@ -119,8 +129,8 @@ class EONetCDFStore(EOProductStore):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
-        tmp_path = AnyPath.cast(file_path)
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, kwargs=kwargs)
         if tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]:
             if tmp_path.suffix == ".zip":
                 if not tmp_path.isdir():
@@ -134,6 +144,6 @@ class EONetCDFStore(EOProductStore):
         return True
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        tmp_path = AnyPath.cast(file_path)
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
+        tmp_path = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         return tmp_path.suffixes is not None and ".nc" in tmp_path.suffixes and tmp_path.suffix in [".nc", ".zip"]

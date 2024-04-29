@@ -14,7 +14,9 @@ from tests.data_retrieval import (
     S3_TEST_DATA_PROTOCOL,
 )
 
-SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip"
+SAMPLE_OL_1_EFR = (
+    "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
+)
 
 
 @pytest.mark.unit
@@ -62,6 +64,22 @@ def test_file_exists(EMBEDED_TEST_DATA_FOLDER):
 def test_file_exists_s3(url, result):
     path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
     assert path_obj.exists() == result
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, result",
+    [
+        (f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", True),
+        (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", True),
+    ],
+    ids=["real_file", "real_dir"],
+)
+def test_any_path_get_s3(url, result):
+    path_obj = AnyPath(url, **dict(S3_CONFIG_REAL))
+    local_path = path_obj.get(recursive=True)
+    assert AnyPath.cast(local_path).exists() == result
 
 
 @pytest.mark.unit
@@ -280,6 +298,31 @@ def test_any_path_open(EMBEDED_TEST_DATA_FOLDER):
     assert data == ref_data
 
 
+def test_any_path_touch(OUTPUT_DIR):
+    """
+    unit test for AnyPath.touch
+    Parameters
+    ----------
+    OUTPUT_DIR
+
+    Returns
+    -------
+
+    """
+    # file
+    full_path = os.path.join(OUTPUT_DIR, "test_any_path_touch.zip")
+    if os.path.exists(full_path):
+        shutil.rmtree(full_path)
+
+    # instanciate AnyPath object
+    path_obj = AnyPath(full_path)
+    assert not path_obj.exists()
+
+    # touch it
+    path_obj.touch()
+    assert path_obj.exists()
+
+
 @pytest.mark.unit
 def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     """
@@ -316,7 +359,7 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
         ("dead_product.zip", True, False, False, False, 0, False, "s3"),
         ("test_product.SAFE", True, True, False, True, 6, False, "s3"),
         ("dead_product.SAFE", True, False, False, False, 0, False, "s3"),
-        (SAMPLE_OL_1_EFR, True, True, False, True, 30, True, "zip"),
+        (SAMPLE_OL_1_EFR, True, True, False, True, 52, True, "zip"),
     ],
     ids=["real_file", "fake_file", "real_dir", "fake_dir", "olci_zip"],
 )
@@ -354,12 +397,8 @@ def test_any_path_glob_remote():
     path_obj = AnyPath(full_path, **S3_CONFIG_REAL)
 
     results = path_obj.glob("Oa12_*.nc")
-    assert len(results) == 1
+    assert len(results) == 2
     assert isinstance(results[0], AnyPath)
-    assert results[0].path == (
-        "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SEN3/"
-        "Oa12_radiance.nc"
-    )
 
 
 @pytest.mark.unit
@@ -459,7 +498,7 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     Unit test for AnyPath.get()
     """
 
-    # Directory
+    # Local file will not call get()
     full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light", "attrs.json"))
     path_obj = AnyPath(full_path)
 
@@ -469,20 +508,28 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     with open(full_path, "rb") as file_obj:
         ref_data = file_obj.read()
 
-    # Zip archive
+    # Zip archive a file
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
     path_obj = AnyPath(full_path) / "attrs.json"
-    local_path = path_obj.get()
-    with open(local_path, "rb") as file_obj:
+    local_path_dir = path_obj.get()
+    local_path_file = osp.join(local_path_dir, "attrs.json")
+    with open(local_path_file, "rb") as file_obj:
         data = file_obj.read()
 
     ref_data = ref_data.rstrip(b"\n")
 
     assert data == ref_data
 
+    # Zip archive full
+    full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
+    path_obj = AnyPath(full_path)
+    local_path = path_obj.get(recursive=True)
+    print(local_path)
+    print(AnyPath.cast(local_path).glob("*"))
+
     # Missing file in Zip archive
     path_obj = AnyPath(full_path) / "this_file_doesnt_exist.txt"
-    with pytest.raises(KeyError):
+    with pytest.raises(FileNotFoundError):
         local_path = path_obj.get()
 
 

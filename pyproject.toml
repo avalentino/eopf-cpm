@@ -25,10 +25,12 @@ dependencies = [
     "aiohttp >= 3.8.6", # deps-sec
     "aiobotocore >= 2.7.1", # deps-sec
     "certifi >= 2023.07.22", # deps-sec
+    "pydantic >=2.5.0", # deps-sec
     "future ==0.18.3",
     "setuptools ==68.2.2",
     "dask ==2023.11.0",
     "distributed ==2023.11.0",
+    "graphviz ==0.20.3",
     "xarray ==2023.10.1",
     "netcdf4 ==1.6.5",
     "numpy ==1.26.2",
@@ -46,7 +48,6 @@ dependencies = [
     "bokeh ==3.3.1",
     "click ==8.1.7",
     "starlette[full] ==0.36.3",
-    "pydantic >=2.5.0",
     "fastapi ==0.110.0",
     "uvicorn[standard] ==0.24.0",
     "requests ==2.31.0",
@@ -58,7 +59,6 @@ dependencies = [
     "rio-cogeo == 5.0.0",
     "toml ==0.10.2",
     "configparser ==6.0.0",
-    "cloudpickle ==3.0.0",
 ]
 license = {file = "LICENSE"}
 
@@ -76,7 +76,7 @@ tests = [
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==6.1.0"
+    "flake8 ==7.0.0"
 ]
 typing = [
     "mypy ==1.7.0",
@@ -87,12 +87,12 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==22.12.0",
+    "black ==24.3.0",
     "isort ==5.12.0"
 ]
 security = [
-    "bandit ==1.7.7",
-    "safety ==2.3.5"
+    "bandit ==1.7.8",
+    "safety ==3.1.0"
 ]
 notebook = [
     "jupyter ==1.0.0",
@@ -101,6 +101,8 @@ notebook = [
     "matplotlib ==3.7.1"
 ]
 doc = [
+    "GitPython >= 3.1.41", # deps-sec
+    "urllib3 >= 1.26.17", # deps-sec
     "sphinx == 5.3.0",
     "sphinx-autodoc-typehints == 1.22",
     "jupyter-sphinx == 0.4.0",
@@ -113,12 +115,10 @@ doc = [
     "linkify-it-py == 2.0.0",
     "numpydoc == 1.5.0",
     "jupytext == 1.14.5",
-    "urllib3 >= 1.26.17", # deps-sec
     "breathe == 4.35.0",
     "sphinxcontrib-apidoc == 0.3.0",
     "sphinxcontrib-spelling == 8.0.0",
     "sphinx_copybutton == 0.5.2",
-    "GitPython == 3.1.42", # deps-sec
     "nbsphinx == 0.9.1",
     "eopf[notebook]",
     "eopf[cluster-plugin]",

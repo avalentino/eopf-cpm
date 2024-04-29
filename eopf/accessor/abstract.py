@@ -34,7 +34,7 @@ class EOAccessor(MutableMapping[str, Any]):
     ----------
     """
 
-    item_format = "default"
+    accessor_id = "default"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
 

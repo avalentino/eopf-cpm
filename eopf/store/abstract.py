@@ -3,7 +3,7 @@ import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -62,7 +62,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             name=name,
             storage_driver=cls,
             url=url,
-            type=product_type,
+            product_type=product_type,
             strict=strict,
             attrs=attrs,
             **kwargs,
@@ -74,7 +74,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         self._mode: Optional[OpeningMode] = None
         if not self.is_valid_url(self.url):
             raise EOStoreInvalidPathError(
-                f"{url} is no a valid filename for store {self.__class__.__name__}"
+                f"{str(self.url)} is no a valid filename for store {self.__class__.__name__}"
                 f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
             )
 
@@ -127,7 +127,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self
 
     def is_open(self) -> bool:
-        return self._status == StorageStatus.OPEN
+        return self.status == StorageStatus.OPEN
 
     def check_is_opened(self) -> None:
         """
@@ -144,26 +144,17 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         See Also
         --------
         """
-        if self.status != StorageStatus.OPEN:
-            raise StoreNotOpenError("Store must be open before access to it")
+        if not self.is_open():
+            raise StoreNotOpenError("Store must be opened before accessing it")
 
-    def write(self) -> None:
+    @abstractmethod
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         """
-        Write non synchronized subgroups, variables to the store
+        Load the entire EOProduct hierarchy.
+        Since all variables are dask lazy loaded elements this should be fast
 
-        the store must be opened to work
-
-        Parameters
-        ----------
-
-        Raises
-        ------
-        StoreNotOpenError
-            Trying to write in a closed store
-
-        See Also
-        --------
         """
+        ...
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
@@ -181,6 +172,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        self.check_is_opened()
 
     def close(self) -> None:
         """Close the store"""
@@ -222,6 +214,28 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        ...
+
+    @abstractmethod
+    def is_product(self, path: str) -> bool:
+        """Check if the given path under root corresponding to a product representation
+
+        Parameters
+        ----------
+        path: str
+            path to check
+
+        Returns
+        -------
+        bool
+            it is a product representation or not
+
+        Raises
+        ------
+        StoreNotOpenError
+            If the store is closed
+        """
+        ...
 
     @property
     def is_listable(self) -> bool:
@@ -252,6 +266,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         StoreNotOpenError
             If the store is closed
         """
+        ...
 
     @property
     def is_writeable(self) -> bool:
@@ -284,7 +299,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return self._status
 
     @staticmethod
-    def guess_can_read(file_path: str | AnyPath) -> bool:
+    def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """The given file path is readable or not by this store
 
         Parameters
@@ -300,9 +315,10 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         return False
 
     @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
+    def is_valid_url(file_path: str | AnyPath, **kwargs: Any) -> bool:
         """
-        Test if it is a valid path to write a product
+        Test if the file_path exists
+
         Parameters
         ----------
         file_path : path to test
@@ -312,7 +328,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         yes or not the path is a valid filename. Default all invalid
 
         """
-        return False
+        file_fspath: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
+        if file_fspath.exists():
+            return True
+        else:
+            return False
 
 
 class EOReadOnlyStore(EOProductStore, ABC):

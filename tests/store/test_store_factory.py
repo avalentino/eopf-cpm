@@ -7,7 +7,7 @@ from eopf.exceptions.errors import (
     EOStoreFactoryNoRegisteredStoreError,
     MappingMissingError,
 )
-from eopf.store.mapping_factory import EOMappingFactory
+from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
 
@@ -37,7 +37,7 @@ def test_store_factory(filename, format, expected_type):
     ],
 )
 def test_mapping_factory(filename, mapping_path):
-    factory = EOMappingFactory()
+    factory = EOPFMappingFactory()
     mapping = factory.get_mapping(filename)
     with open(mapping_path) as f:
         assert mapping == json.load(f)

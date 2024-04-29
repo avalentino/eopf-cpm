@@ -61,10 +61,7 @@ class EOPathError(Exception):
     """Raised by any eopath problem"""
 
 
-"""
-
-EOProduct exceptions
-"""
+# EOProduct exceptions
 
 
 class EOProductError(Exception):
@@ -81,6 +78,14 @@ class EOGroupResolutionError(EOProductError):
 
 class EOGroupInvalidRequestError(EOProductError):
     """When a bad request has been done in eogroup"""
+
+
+class EOGroupReadError(EOProductError):
+    """Raised when group can not be read from disk"""
+
+
+class EOVariableReadError(EOProductError):
+    """Raised when variable dcan not be read from disk"""
 
 
 class EOVariableSubSetError(EOProductError):
@@ -173,6 +178,26 @@ class StoreMissingAttr(EOStoreException):
     """Raised when a store does not have defined an attribute"""
 
 
+class StoreInvalidMode(EOStoreException):
+    """Raised when opening a store in an invalid mode"""
+
+
+class StoreOpenFailure(EOStoreException):
+    """Raised when a store fails to open"""
+
+
+class StoreLoadFailure(EOStoreException):
+    """Raised when a store fails to load an EOProduct"""
+
+
+class StoreWriteFailure(EOStoreException):
+    """Raised when a store fails to write an EOProduct"""
+
+
+class StoreReadFailure(EOStoreException):
+    """Raised when a product can not be read by Store"""
+
+
 """
 
 Accessors exceptions
@@ -209,6 +234,14 @@ class AccessorInvalidMode(AccessorError):
 
 class AccessorInvalidMappingParameters(AccessorError):
     """Raised when parameters from mapping are invalid"""
+
+
+class AccessorInitError(AccessorError):
+    """Raised when an accessor can not be initialised"""
+
+
+class AccessorOpenError(AccessorError):
+    """Raised when an accessor can not be opened"""
 
 
 """
@@ -303,3 +336,12 @@ class MaskingError(TracingError):
 
 class ScalingError(TracingError):
     """When an error occurs during the scaling of an EOVariable"""
+
+
+# MappingFormatter errors
+class MappingFormatterError(Exception):
+    """Base MappingFormatter error"""
+
+
+class MissingArgumentsMappingFormatterError(Exception):
+    """Raised when arguments are missing for a specific Mapping Formatter"""

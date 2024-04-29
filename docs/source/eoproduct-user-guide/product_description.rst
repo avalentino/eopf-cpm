@@ -47,13 +47,9 @@ Thanks to this new structure, the re-engineered Sentinel level-0/1/2 products no
   Top-level EOGroups common to all Sentinel Level-0/1/2 EOProducts
 
 Each EOGroup either contains product type-specific sub-groups or product type-specific variables.
-Let's see what is the role of each of these four top-level groups:
+What's more, coordinates associated to a given variable are located near this variable.
 
-**EOGroup coordinates:** |br|
-this EOGroup contains coordinate variables, i.e. latitude, longitude, y, x, altitude,
-time if they exist. Coordinate variables are variables that provide location information to other grid variables
-for shared dimensions. This group con contain subgroups if there are grids of different dimensions, in particular
-for an image grid and a tie-point grid.
+Let's see what is the role of each of these three top-level groups:
 
 **EOGroup measurements:** |br|
 this EOGroup contains variables for the sensed data. This group can contain subgroups,
@@ -69,8 +65,14 @@ this EOGroup contains variables that describe the measurement conditions. These 
 geometric (angles), meteorological (pressure, wind, etc.), and instrumental (detectors, clock, …). This group can contain
 subgroups (geometry, meteo, instrument) for the different conditions.
 
-**Product attributes:** an EOProduct comes also with global **attributes** which are discovery metadata following the STAC standard.
+In addition to the three groups, an EOProduct also has attributes:
 
+**Product attributes:** an EOProduct comes also with global **attributes**. There are two kinds
+There are three kinds of attributes:
+
+- stac_discovery metadata: metadata following the STAC standard
+- other_metadata: metadata that are specific to each product. It contains in particular the ``processing_history`` attribute
+  which contains the history of all computations previously applied to the product.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
 .. _SDE JupyterHub environment: https://jhub.eopf.copernicus.eu/hub/user-redirect/lab/tree/shared/cpm/notebooks/eoproduct.ipynb

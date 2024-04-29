@@ -303,9 +303,13 @@ class EOConfiguration:
         self._registered_params[canonical_name] = param_tuple
         # No default values
         if default_value is None:
-            self._param_list_requested_optional.add(
-                canonical_name,
-            ) if param_is_optional else self._param_list_requested_mandatory.add(canonical_name)
+            (
+                self._param_list_requested_optional.add(
+                    canonical_name,
+                )
+                if param_is_optional
+                else self._param_list_requested_mandatory.add(canonical_name)
+            )
         else:
             # params with default value are always considered optional
             self._param_list_requested_optional.add(canonical_name)
@@ -410,7 +414,7 @@ class EOConfiguration:
 
     def requested_params_description(self) -> Dict[str, Any]:
         """
-        Export the list of requested params informations to dict
+        Export the list of requested params information to dict
         Parameters
         ----------
 

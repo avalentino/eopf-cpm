@@ -24,7 +24,8 @@ Before starting , let's define all necessary imports and input paths:
     from eopf.config.config import EOConfiguration
     from eopf.logging.log import EOLogging
     from eopf.product.eo_variable import EOVariable
-    from eopf.store.mapping_factory import EOMappingFactory
+    from eopf.store.mapping_factory import EOPFMappingFactory
+    from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.accessor import EOAccessor, EOAccessorFactory
     from eopf.common.constants import OpeningMode
     from eopf.formatting.decorators import (
@@ -113,8 +114,8 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
                 "short_name": "total_ozone",
                 "target_path": "/conditions/meteo/total_ozone",
                 "source_path": "tie_meteo.nc:total_ozone",
-                "item_format": "simple_netcdf_accessor",
-                "parameters": {
+                "accessor_id": "netcdf",
+                "transform": {
                     "dimensions": {
                         "eopf": [
                             "tp_rows",
@@ -124,28 +125,26 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
                             "tie_rows",
                             "tie_columns"
                         ]
-                    }
-                },
-
-                "attributes": {
-                    "fill_value": -1.0,
-                    "coordinates": "tp_latitude tp_longitude",
-                    "long_name": "total columnar ozone content",
-                    "standard_name": "atmosphere_mass_content_of_ozone",
-                    "short_name": "total_ozone",
-                    "dimensions": "tp_rows tp_columns",
-                    "units": "kg.m-2",
-                    "dtype": "<f4",
-                    "valid_max": 100.0,
-                    "valid_min": 0.0
+                    },
+                    "attributes": {
+                        "fill_value": -1.0,
+                        "coordinates": "tp_latitude tp_longitude",
+                        "long_name": "total columnar ozone content",
+                        "standard_name": "atmosphere_mass_content_of_ozone",
+                        "dimensions": "tp_rows tp_columns",
+                        "units": "kg.m-2",
+                        "dtype": "<f4",
+                        "valid_max": 100.0,
+                        "valid_min": 0.0
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             },
             {
-                "short_name": "tp_latitude",
-                "target_path": "/coordinates/tiepoint_subgrid/tp_latitude",
+                "target_path": "coords:tp_latitude",
                 "source_path": "tie_geo_coordinates.nc:latitude",
-                "item_format": "simple_netcdf_accessor",
-                "parameters": {
+                "accessor_id": "netcdf",
+                "transform": {
                     "dimensions": {
                         "eopf": [
                             "tp_rows",
@@ -155,27 +154,26 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
                             "tie_rows",
                             "tie_columns"
                         ]
-                    }
-                },
-                "attributes": {
-                    "fill_value": -2147483648,
-                    "long_name": "latitude of tie points",
-                    "short_name": "tp_latitude",
-                    "dimensions": "tp_rows tp_columns",
-                    "scale_factor": 1e-06,
-                    "standard_name": "latitude",
-                    "units": "degrees_north",
-                    "valid_max": 90000000,
-                    "valid_min": -90000000,
-                    "dtype": "<i8"
+                    },
+                    "attributes": {
+                        "fill_value": -2147483648,
+                        "long_name": "latitude of tie points",
+                        "dimensions": "tp_rows tp_columns",
+                        "scale_factor": 1e-06,
+                        "standard_name": "latitude",
+                        "units": "degrees_north",
+                        "valid_max": 90000000,
+                        "valid_min": -90000000,
+                        "dtype": "<f8"
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             },
             {
-                "short_name": "tp_longitude",
-                "target_path": "/coordinates/tiepoint_subgrid/tp_longitude",
+                "target_path": "coords:tp_longitude",
                 "source_path": "tie_geo_coordinates.nc:longitude",
-                "item_format": "simple_netcdf_accessor",
-                "parameters": {
+                "accessor_id": "netcdf",
+                "transform": {
                     "dimensions": {
                         "eopf": [
                             "tp_rows",
@@ -185,19 +183,19 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
                             "tie_rows",
                             "tie_columns"
                         ]
-                    }
-                },
-                "attributes": {
-                    "fill_value": -2147483648,
-                    "long_name": "longitude of tie points",
-                    "short_name": "tp_longitude",
-                    "dimensions": "tp_rows tp_columns",
-                    "scale_factor": 1e-06,
-                    "standard_name": "longitude",
-                    "units": "degrees_east",
-                    "valid_max": 180000000,
-                    "valid_min": -180000000,
-                    "dtype": "<i8"
+                    },
+                    "attributes": {
+                        "fill_value": -2147483648,
+                        "long_name": "longitude of tie points",
+                        "dimensions": "tp_rows tp_columns",
+                        "scale_factor": 1e-06,
+                        "standard_name": "longitude",
+                        "units": "degrees_east",
+                        "valid_max": 180000000,
+                        "valid_min": -180000000,
+                        "dtype": "<f8"
+                    },
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             }
         ],
@@ -210,24 +208,26 @@ the ``tie_meateo.nc`` file which is inside the safe input product:
 To better understand the purpose of each parameter used in your mapping file, please refer to the
 :ref:`Mapping file structure <mapping_file_structure>` page.
 
-Once your mapping file is created, it has to be registered so that eopf-cpm can recognized it. As explained at the extend
+Once your mapping file is created, it has to be registered so that eopf-cpm can recognised it. As explained at the extend
 of the :ref:`Mapping file structure <mapping_file_structure>` page, there are two ways to do it. Here we use the second way:
 
 .. jupyter-execute::
 
     path_to_mapping_file = osp.join(path_to_mapping_tutorial, 'simple_mapping_file.json')
-    my_mapping_factory = EOMappingFactory()
+    my_mapping_factory = EOPFMappingFactory()
     my_mapping_factory.register_mapping(path_to_mapping_file)
+
+    my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
 
 |
 
 How to implement a new accessor ?
 =================================
 
-The first step to implement your accessor is to create a new class which unherits from the  :py:class:`~eopf.accessor.abstract.EOAccessor`
+The first step to implement your accessor is to create a new class which inherits from the  :py:class:`~eopf.accessor.abstract.EOAccessor`
 abstract class which represents an abstract accessor representation to access a specific data. In this case, you will have to implement
 the different methods of this class in your accessor.
-However, if you just want to create an accessor that will read some data, your class can instead unherits from
+However, if you just want to create an accessor that will read some data, your class can instead inherits from
 the :py:class:`~eopf.accessor.abstract.EOReadOnlyAccessor` (that's what we'll do in our example): in this case, you don't need to implement
 the :py:meth:`~eopf.accessor.abstract.EOReadOnlyAccessor.write_attrs` method.
 
@@ -372,15 +372,15 @@ a new EOProduct:
     # Create and then open a new EOProduct based on your mapping file and your custom accessor
     product = eopf.EOProduct(
     "test",
-    mapping_factory=my_mapping_factory,
+
     )
-    product.open(storage_driver=eopf.EOSafeStore, url=url_to_safe_product,)
+    product = eopf.EOSafeStore(url=url_to_safe_product,mapping_manager=my_mapping_manager,).open().load("test")
 
 In the above snippet, a new EOProduct was created with all necessary parameters, i.e. the storage_driver corresponding to the
 EOSafeStore, the input path to the Safe product and the mapping_factory corresponding to the path of your mapping file.
 
 After opening the product, we want to check if our accessor retrieved well the data and then if the EOSafeStore generated well
-the resulting EOProduct. Let's visualize the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
+the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` variable in our new EOProduct:
 
 .. jupyter-execute::
 

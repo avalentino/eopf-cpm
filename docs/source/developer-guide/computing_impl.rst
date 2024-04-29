@@ -42,14 +42,14 @@ EOPF-CPM provide distinct concepts, :py:class:`~eopf.computing.abstract.EOProces
   one output. The content of the algorithm has to be defined in the :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method  of the processing step.
   The :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method is compatible with Dask
   `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ and
-  `map_overlap <https://docs.dask.org/en/latest/generated/dask.array.map_overlap.html>`_ functions (that can be used in 
+  `map_overlap <https://docs.dask.org/en/latest/generated/dask.array.map_overlap.html>`_ functions (that can be used in
   :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easy integration if needed but some algorithms might not be Dask
   compatible by essence. If an overlap is needed, it is the caller that is in charge of defining it and providing the overlap
   information as arguments (kwargs).
 
   .. note::
 
-      Algorithms defined in a processing step should not be tied to Dask and should be executable in standalone without any 
+      Algorithms defined in a processing step should not be tied to Dask and should be executable in standalone without any
       additional context.
 
 
@@ -108,7 +108,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       from eopf.logging import EOLogging
 
       from eopf.computing.abstract import EOProcessingStep
-      from eopf.product.utils.utils import copy_variable
+      from eopf.product.utils.eoobj_utils import copy_variable
 
 - Now, create a new :py:class:`~eopf.product.eo_product.EOProduct`:
 
@@ -146,17 +146,15 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       # EDIT THE FOLLOWING PATH
       PATH_TO_WRITE_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
       # Write an EOProduct in zarr format
-      # Edit url with an existing path 
+      # Edit url with an existing path
       # Edit the opening mode
-      with new_eoproduct.open(
-          storage_driver=EOZarrStore,
-          url= osp.join(PATH_TO_WRITE_PRODUCT, "new_zarr_product.zarr"),
+      with EOZarrStore(url= PATH_TO_WRITE_PRODUCT).open(
           mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
-      ):
+      ) as st:
           # Actually write the product to the store
-          new_eoproduct.write()
-          # The product is automatically closed as it is a context manager
-          # but one can manually use new_eoproduct.close()
+          st["new_zarr_product"] = new_eoproduct
+          # The store is automatically closed as it is a context manager
+          # but one can manually use st.close()
 
 
 Create the structure of the processor
@@ -209,7 +207,7 @@ corresponding to the sum of two input EOVariables.
 Create the processing units and processing steps
 -------------------------------------------------
 
-- One can now build the first processing unit to rechunk all EOVariables in the input EOProduct. In the same way as the processor 
+- One can now build the first processing unit to rechunk all EOVariables in the input EOProduct. In the same way as the processor
   was created, one can implement a new class that inherits from :py:class:`~eopf.computing.abstract.EOProcessingUnit` and contains a
   method ``run``. Inside this method, one can call the function that implements the rechunking process:
 
@@ -308,8 +306,8 @@ Create the processing units and processing steps
                   raise TypeError(f"Missing parameter: {e}")
 
               # Get the chosen variables for the computation
-              sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data)
-              sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data)
+              sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data.data)
+              sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data.data)
 
               # Instantiate the processing step
               process_variable_step = ProcessVariablesStep()
@@ -381,7 +379,7 @@ The structure of the processor is ready: let's now launch it !
 Launch the new processor
 -------------------------
 
-All that is left to do is to instantiate the processsor and call the ``run`` method specifying the input
+All that is left to do is to instantiate the processor and call the ``run`` method specifying the input
 :py:class:`~eopf.product.eo_product.EOProduct` and the new chunk size to apply.
 
 .. jupyter-execute::
@@ -416,7 +414,7 @@ There are two ways to launch a processor:
 
 - The second way to launch a processor is by using a triggering file that allows to orchestrate the different processing units:
   in this file, one has to specify information such as the path to the input and output files, and one can then define the workflow
-  with the chain of the :py:class:`~eopf.computing.abstract.EOProcessingUnit`. 
+  with the chain of the :py:class:`~eopf.computing.abstract.EOProcessingUnit`.
   One can use the ``trigger_new_processor_example.yaml`` file (located in the current folder) in order to launch the processor
   just built in the previous sections. Use the following command to launch the processor using the triggering file:
 

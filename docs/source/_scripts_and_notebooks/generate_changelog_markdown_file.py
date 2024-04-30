@@ -40,18 +40,26 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
     release_list = zip(
         [release.attributes["name"] for release in project.releases.list(get_all=True)],
+        [release.attributes["description"] for release in project.releases.list(get_all=True)],
         datetime_list,
     )
     # Get all active milestone
     active_milestone_list = [x for x in project.milestones.list(get_all=True) if x.expired is False]
 
     # Build a dictionary with the information of each release
+<<<<<<< Updated upstream
     for release_info in list(release_list):
         release_name, release_date = release_info[0], release_info[1]
         closed_issues = project.issues.list(state="closed", milestone=release_name)
         open_issues = project.issues.list(state="opened", milestone=release_name)
+=======
+    for release_name, release_description, release_date in list(release_list):
+        closed_issues = project.issues.list(state="closed", milestone=release_name, get_all=True)
+        open_issues = project.issues.list(state="opened", milestone=release_name, get_all=True)
+>>>>>>> Stashed changes
         all_issues["released"][release_name] = {
             "release_date": release_date if release_date else "Unknown",
+            "description": release_description,
             "issues": [
                 {
                     "id": x.attributes["iid"],
@@ -64,11 +72,22 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
     # Add information on unreleased milestones in the dictionary
     for active_milestone_info in active_milestone_list:
+<<<<<<< Updated upstream
         milestone_name, milestone_date = active_milestone_info.title, active_milestone_info.due_date
         closed_issues = project.issues.list(state="closed", milestone=milestone_name)
         open_issues = project.issues.list(state="opened", milestone=milestone_name)
+=======
+        milestone_name, milestone_description, milestone_date = (
+            active_milestone_info.title,
+            active_milestone_info.description,
+            active_milestone_info.due_date,
+        )
+        closed_issues = project.issues.list(state="closed", milestone=milestone_name, get_all=True)
+        open_issues = project.issues.list(state="opened", milestone=milestone_name, get_all=True)
+>>>>>>> Stashed changes
         all_issues["unreleased"][milestone_name] = {
             "due_date": milestone_date if milestone_date else "Unknown",
+            "description": milestone_description,
             "issues": [
                 {
                     "id": x.attributes["iid"],
@@ -108,7 +127,10 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
         mdFile.new_header(level=1, title="Future/unreleased milestones")
         for milestone, content in issue_dict["unreleased"].items():
             mdFile.new_header(level=2, title="Milestone " + milestone + " - Due date: " + content["due_date"])
+            mdFile.new_header(level=3, title="Description")
+            mdFile.new_paragraph(content["description"])
             if len(content["issues"]) != 0:
+                mdFile.new_header(level=3, title="Issues")
                 mdFile.new_paragraph(Tomark.table(content["issues"]))
             mdFile.write("\n\n")
 
@@ -116,7 +138,10 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
         mdFile.new_header(level=1, title="Past releases")
         for milestone, content in issue_dict["released"].items():
             mdFile.new_header(level=2, title="Milestone " + milestone + " - Release date: " + content["release_date"])
+            mdFile.new_header(level=3, title="Description")
+            mdFile.new_paragraph(content["description"])
             if len(content["issues"]) != 0:
+                mdFile.new_header(level=3, title="Issues")
                 mdFile.new_paragraph(Tomark.table(content["issues"]))
             mdFile.write("\n\n")
 

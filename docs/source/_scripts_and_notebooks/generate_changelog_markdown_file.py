@@ -48,8 +48,8 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     # Build a dictionary with the information of each release
     for release_info in list(release_list):
         release_name, release_date = release_info[0], release_info[1]
-        closed_issues = project.issues.list(state="closed", milestone=release_name)
-        open_issues = project.issues.list(state="opened", milestone=release_name)
+        closed_issues = project.issues.list(state="closed", milestone=release_name, get_all=True)
+        open_issues = project.issues.list(state="opened", milestone=release_name, get_all=True)
         all_issues["released"][release_name] = {
             "release_date": release_date if release_date else "Unknown",
             "issues": [
@@ -65,8 +65,8 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     # Add information on unreleased milestones in the dictionary
     for active_milestone_info in active_milestone_list:
         milestone_name, milestone_date = active_milestone_info.title, active_milestone_info.due_date
-        closed_issues = project.issues.list(state="closed", milestone=milestone_name)
-        open_issues = project.issues.list(state="opened", milestone=milestone_name)
+        closed_issues = project.issues.list(state="closed", milestone=milestone_name, get_all=True)
+        open_issues = project.issues.list(state="opened", milestone=milestone_name, get_all=True)
         all_issues["unreleased"][milestone_name] = {
             "due_date": milestone_date if milestone_date else "Unknown",
             "issues": [

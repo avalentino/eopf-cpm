@@ -47,16 +47,9 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     active_milestone_list = [x for x in project.milestones.list(get_all=True) if x.expired is False]
 
     # Build a dictionary with the information of each release
-<<<<<<< Updated upstream
-    for release_info in list(release_list):
-        release_name, release_date = release_info[0], release_info[1]
-        closed_issues = project.issues.list(state="closed", milestone=release_name)
-        open_issues = project.issues.list(state="opened", milestone=release_name)
-=======
     for release_name, release_description, release_date in list(release_list):
         closed_issues = project.issues.list(state="closed", milestone=release_name, get_all=True)
         open_issues = project.issues.list(state="opened", milestone=release_name, get_all=True)
->>>>>>> Stashed changes
         all_issues["released"][release_name] = {
             "release_date": release_date if release_date else "Unknown",
             "description": release_description,
@@ -72,11 +65,6 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
 
     # Add information on unreleased milestones in the dictionary
     for active_milestone_info in active_milestone_list:
-<<<<<<< Updated upstream
-        milestone_name, milestone_date = active_milestone_info.title, active_milestone_info.due_date
-        closed_issues = project.issues.list(state="closed", milestone=milestone_name)
-        open_issues = project.issues.list(state="opened", milestone=milestone_name)
-=======
         milestone_name, milestone_description, milestone_date = (
             active_milestone_info.title,
             active_milestone_info.description,
@@ -84,7 +72,6 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
         )
         closed_issues = project.issues.list(state="closed", milestone=milestone_name, get_all=True)
         open_issues = project.issues.list(state="opened", milestone=milestone_name, get_all=True)
->>>>>>> Stashed changes
         all_issues["unreleased"][milestone_name] = {
             "due_date": milestone_date if milestone_date else "Unknown",
             "description": milestone_description,

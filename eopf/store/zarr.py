@@ -1,6 +1,6 @@
 import os
 from collections.abc import MutableMapping
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
@@ -30,6 +30,7 @@ from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
+from ..common.type_utils import Chunk
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
@@ -78,6 +79,7 @@ class EOZarrStore(EOProductStore):
         """
 
         super().__init__(url, *args, **kwargs)
+        self._chunking: Optional[Chunk] = None
         self._delayed_list: list[Delayed] = list()
         self._loaded_eops: dict[str, EOProduct] = dict()
         self._mapping: Dict[str, Any] = {}
@@ -164,7 +166,7 @@ class EOZarrStore(EOProductStore):
         self,
         mode: OpeningMode = OpeningMode.OPEN,
         delayed_writing: bool = True,
-        chunking: Optional[dict[str, Any]] = None,
+        chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
     ) -> "EOProductStore":
@@ -243,7 +245,7 @@ class EOZarrStore(EOProductStore):
         self._loaded_eops = {}
         self._delayed_list = []
         self._mapping = {}
-        self._chunking = {}
+        self._chunking = None
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
@@ -320,12 +322,12 @@ class EOZarrStore(EOProductStore):
             # iterate over each group and add groups/eovariable
             for group_fspath in self._iter_subgroups(product_url):
                 ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
-                group_eopath = PurePosixPath(group_fspath.relpath(product_url))
-                tmp_prod[str(group_eopath)] = EOGroup(str(group_eopath), attrs=ds.attrs)
+                group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
+                tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
-                    var_eopath = group_eopath / var_name
-                    tmp_prod[var_eopath] = EOVariable(var_eopath, ds[var_name], **self._eov_kwargs)
+                    var_eopath = PurePosixPath(group_eopath) / var_name
+                    tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 

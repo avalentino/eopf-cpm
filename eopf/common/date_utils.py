@@ -17,7 +17,6 @@
 
 import datetime
 import math
-import platform
 from typing import Union
 
 import pytz
@@ -114,8 +113,6 @@ def get_date_millisecs_from_tm(datet: datetime.datetime) -> str:
 
 
 def get_min_datetime_for_timestamp() -> datetime.datetime:
-    if platform.system() == "Windows":
-        return datetime.datetime.fromtimestamp(0, tz=pytz.UTC) + datetime.timedelta(days=1)
     return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 

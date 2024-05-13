@@ -400,8 +400,8 @@ def main():
     ]
 
     conversion_dict = {"nc": safe_to_nc, "zarr": safe_to_zarr, "cog": safe_to_cog}
-    logging.info("Downloading legacy products (SAFE/SEN3) from bucket")
-    load_legacy_data()
+    # logging.info("Downloading legacy products (SAFE/SEN3) from bucket")
+    # load_legacy_data()
     logging.info("Conversion of legacy products to %s format", product_types)
     conversion_dict_filtered = {k: v for k, v in conversion_dict.items() if k in product_types}
 
@@ -411,12 +411,12 @@ def main():
     convert_products(conversion_dict_filtered, str(output_folder))
 
     logging.info("Update of index.html")
-    update_index()
+    # update_index()
 
     s3_output_folder_name = "eopf_public_temp"
     path_to_s3 = os.path.join(S3_OUTPUT_TEST_DATA_PATH, s3_output_folder_name)
     logging.info("Upload converted product on output bucket at %s", path_to_s3)
-    upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, output_folder), s3_output_folder_name)
+    # upload_zip_and_nc_files_to_s3(os.path.join(TEST_DATA_PATH, output_folder), s3_output_folder_name)
 
 
 if __name__ == "__main__":

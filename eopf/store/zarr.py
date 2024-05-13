@@ -1,4 +1,5 @@
 import os
+import time
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
@@ -385,12 +386,11 @@ class EOZarrStore(EOProductStore):
             # create writing or delayed objects
             encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
             if self._delayed_writing:
-                delayed_zarr = delayed(
-                    ds.to_zarr(
-                        store=group_fspath.to_zarr_store(),
-                        encoding=encoding,
-                        **self._write_zarr_kwargs,
-                    ),
+                delayed_zarr = ds.to_zarr(
+                    store=group_fspath.to_zarr_store(),
+                    encoding=encoding,
+                    compute=False,
+                    **self._write_zarr_kwargs,
                 )
                 self._delayed_list.append(delayed_zarr)
             else:
@@ -434,6 +434,7 @@ class EOZarrStore(EOProductStore):
 
         self._delayed_list = []
         if isinstance(__value, EOProduct):
+            __value.export_dask_graph(AnyPath.cast("./"))
             if __key == "":
                 product_name = __value.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION

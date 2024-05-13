@@ -129,6 +129,7 @@ doc = [
     "sqlalchemy >= 2.0.0b1",
     "tomark == 0.1.4",
     "urllib3 >= 1.26.17", # deps-sec
+    "python-gitlab == 4.4.0",
 ]
 complexity = [
     "xenon ==0.9.1",

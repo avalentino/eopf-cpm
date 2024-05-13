@@ -20,8 +20,6 @@ __all__ = [
     "EONetCDFStore",
     "EOCogStore",
     "convert",
-    "convert_file",
-    "create_product",
     "EOConfiguration",
     "EOLogging",
     "OpeningMode",

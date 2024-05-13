@@ -32,7 +32,7 @@ from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
-from .. import OpeningMode
+from .. import EOLogging, OpeningMode
 from ..product.eo_object import EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -86,7 +86,7 @@ class EOSafeStore(EOProductStore):
         -------
         """
         super().__init__(url, *args, **kwargs)
-
+        self.__logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
@@ -341,6 +341,7 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
+                self.__logger.debug(f"eo_obj_description: {eo_obj_description}")
                 eo_obj = self._get_eo_obj(eo_obj_description)
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
@@ -545,6 +546,7 @@ class EOSafeStore(EOProductStore):
             product_type = self._mapping["recognition"]["product_type"]
         else:
             product_type = ""
+        self.__logger.info(f"Found product type : {product_type}")
 
         try:
             self._eop = EOProduct(
@@ -558,7 +560,9 @@ class EOSafeStore(EOProductStore):
             # add each variable to the EOProduct
             for var_path in self.iter(""):
                 if var_path not in self._eop:
+                    self.__logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
+                    self.__logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
         except Exception as err:

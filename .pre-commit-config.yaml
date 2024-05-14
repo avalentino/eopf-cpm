@@ -56,3 +56,10 @@ repos:
     hooks:
     - id: xenon
       args: ["--max-average=C", "--max-modules=C", "--max-absolute=D"]
+-   repo: local
+    hooks:
+        - id: check-print
+          name: check print() command
+          entry: ./pre-commit-hook/check-print.sh
+          language: script
+          files: \.py$

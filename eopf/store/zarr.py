@@ -1,11 +1,9 @@
 import os
-import time
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
-from dask import delayed
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from xarray import Dataset, open_zarr
@@ -422,7 +420,6 @@ class EOZarrStore(EOProductStore):
             self._write_eog(group_anypath, group_fsstore, sub_group, sub_group_prefix_str + sub_group_name)
         # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
         if sub_group_prefix is None:
-            # Compute group by group or it is going to be a mess
             if self._delayed_writing:
                 compute(self._delayed_list)
                 self._delayed_list = []

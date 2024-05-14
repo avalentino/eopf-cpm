@@ -1,9 +1,9 @@
 import time
 from functools import wraps
-from typing import Any, Callable
+from typing import Any, Callable, Coroutine
 
 import dask
-import distributed
+from dask.array import Array
 from distributed import get_client
 
 from eopf.config.config import EOConfiguration
@@ -197,7 +197,10 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
 
 
 EOConfiguration().register_requested_parameter(
-    "dask_utils__compute__step", 9999, True, description="Number of dask future computed simultaneously in dask_utils"
+    "dask_utils__compute__step",
+    9999,
+    True,
+    description="Number of dask future computed simultaneously in dask_utils",
 )
 
 
@@ -240,4 +243,20 @@ def compute(*args: Any, **kwargs: Any) -> None:
                 # wait not to have an infinite loop
                 if fu:
                     time.sleep(0.1)
-            start_idx += step + 1
+        start_idx += step + 1
+
+
+def scatter(data: Array, **kwargs) -> Coroutine | Array:
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    try:
+        client = get_client()
+    except Exception:
+        client = None
+
+    if client is not None:
+        logger.info(f"scattering on client client {id(client)} with options : {kwargs}")
+        return client.scatter(data, **kwargs)
+    else:
+        # No client, can't future the data
+        logger.info("No client in scatter : returning data itself ")
+        return data

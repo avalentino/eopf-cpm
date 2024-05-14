@@ -1,10 +1,10 @@
 import time
 from functools import wraps
-from typing import Any, Callable, Coroutine
+from typing import Any, Callable
 
 import dask
 from dask.array import Array
-from distributed import get_client
+from distributed import Future, get_client
 
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig import ClusterType
@@ -220,7 +220,7 @@ def compute(*args: Any, **kwargs: Any) -> None:
         client = None
 
     start_idx = 0
-    step = int(EOConfiguration().get("dask_utils__compute__step"))
+    step = int(EOConfiguration().__getattr__("dask_utils__compute__step"))
     total_futures = len(collection)
     while start_idx < total_futures:
         end_index = min(start_idx + step, total_futures)
@@ -246,7 +246,7 @@ def compute(*args: Any, **kwargs: Any) -> None:
         start_idx += step + 1
 
 
-def scatter(data: Array, **kwargs) -> Coroutine | Array:
+def scatter(data: Array, **kwargs: Any) -> Future | Array:
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     try:
         client = get_client()

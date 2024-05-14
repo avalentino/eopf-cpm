@@ -185,6 +185,5 @@ def test_map_overlap_asymmetric() -> None:
         boundary="none",
         trim=False,
     )
-    print(expected.compute(), actual.compute())
     xr.testing.assert_identical(expected, actual)
     assert actual.chunksizes == {"dim_0": (4, 6), "dim_1": (4, 5)}

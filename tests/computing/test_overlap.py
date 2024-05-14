@@ -1,13 +1,34 @@
 import numpy as np
 import pytest
 import xarray as xr
+from xarray import DataArray, Dataset
 
 from eopf.computing import map_overlap
+
+from . import raise_if_dask_computes
+
+
+@pytest.mark.parametrize(
+    "obj",
+    [
+        DataArray([1] * 9),
+        Dataset({"foo": ("dim_0", [1] * 9)}),
+    ],
+)
+def test_map_overlap_is_lazy(obj: DataArray | Dataset) -> None:
+    with raise_if_dask_computes():
+        result = map_overlap(
+            lambda obj: obj**2,
+            obj.chunk(2),
+            depth=1,
+            boundary=0,
+        )
+    assert result.chunksizes == {"dim_0": (2, 2, 2, 2, 1)}
 
 
 @pytest.mark.unit
 def test_map_overlap_dataarray() -> None:
-    da = xr.DataArray(
+    da = DataArray(
         [1, 1, 2, 3, 3, 3, 2, 1, 1],
         name="foo",
         dims="dim_0",
@@ -28,10 +49,10 @@ def test_map_overlap_dataarray() -> None:
 
 @pytest.mark.unit
 def test_map_overlap_dataset() -> None:
-    ds = xr.Dataset(
+    ds = Dataset(
         {
-            "foo": xr.DataArray(np.arange(8).reshape(2, 4)),
-            "bar": xr.DataArray(np.arange(4), dims="dim_1"),
+            "foo": DataArray(np.arange(8).reshape(2, 4)),
+            "bar": DataArray(np.arange(4), dims="dim_1"),
         },
         coords={"dim_0": list("ab"), "dim_1": range(4)},
     ).chunk(dim_0=1, dim_1=2)
@@ -56,8 +77,8 @@ def test_map_overlap_dataset() -> None:
 
 @pytest.mark.unit
 def test_map_overlap_args() -> None:
-    foo = xr.DataArray(np.arange(8).reshape(2, 4), name="foo").chunk(dim_0=1, dim_1=2)
-    bar = xr.DataArray(np.arange(4), dims="dim_1", name="bar").chunk(dim_1=2)
+    foo = DataArray(np.arange(8).reshape(2, 4), name="foo").chunk(dim_0=1, dim_1=2)
+    bar = DataArray(np.arange(4), dims="dim_1", name="bar").chunk(dim_1=2)
     expected = foo.copy(
         data=[
             [0, 2, 4, 6],
@@ -100,7 +121,7 @@ def test_map_overlap_args() -> None:
     ],
 )
 def test_map_overlap_boundaries(boundary: str | dict[str, str], data: list[list[int]]) -> None:
-    obj = xr.DataArray(
+    obj = DataArray(
         np.arange(16).reshape((4, 4)),
         name="foo",
     ).chunk(2)
@@ -118,10 +139,10 @@ def test_map_overlap_boundaries(boundary: str | dict[str, str], data: list[list[
 
 @pytest.mark.unit
 def test_map_overlap_uneven_chunks() -> None:
-    ds = xr.Dataset(
+    ds = Dataset(
         {
-            "foo": xr.DataArray(range(8)).chunk(4),
-            "bar": xr.DataArray(range(8)).chunk(2),
+            "foo": DataArray(range(8)).chunk(4),
+            "bar": DataArray(range(8)).chunk(2),
         },
     )
     with pytest.raises(ValueError, match=r"unify_chunks()"):
@@ -135,7 +156,7 @@ def test_map_overlap_uneven_chunks() -> None:
 
 @pytest.mark.unit
 def test_map_overlap_no_chunks() -> None:
-    da = xr.DataArray(range(8))
+    da = DataArray(range(8))
     with pytest.raises(ValueError, match=r"Object is not chunked."):
         map_overlap(
             lambda obj: obj,
@@ -147,7 +168,7 @@ def test_map_overlap_no_chunks() -> None:
 
 @pytest.mark.unit
 def test_map_overlap_unknown_dims() -> None:
-    da = xr.DataArray(range(8)).chunk()
+    da = DataArray(range(8)).chunk()
     with pytest.raises(
         ValueError,
         match=r"Unknown 'depth' or 'boundary' dimensions: {'dim_0'}.",
@@ -162,8 +183,8 @@ def test_map_overlap_unknown_dims() -> None:
 
 @pytest.mark.unit
 def test_map_overlap_asymmetric() -> None:
-    da = xr.DataArray(np.arange(64).reshape((8, 8)), name="foo").chunk(4)
-    expected = xr.DataArray(
+    da = DataArray(np.arange(64).reshape((8, 8)), name="foo").chunk(4)
+    expected = DataArray(
         [
             [0, 1, 2, 3, 3, 4, 5, 6, 7],
             [8, 9, 10, 11, 11, 12, 13, 14, 15],

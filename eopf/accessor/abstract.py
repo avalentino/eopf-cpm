@@ -127,6 +127,10 @@ class EOAccessor(MutableMapping[str, Any]):
         self._chunk_sizes = chunk_sizes
         return self
 
+    @classmethod
+    def trim_params(cls, params: dict[str, Any]) -> dict[str, Any]:
+        return params
+
     def close(self) -> None:
         """Close the store"""
         if self._status == AccessorStatus.CLOSE:

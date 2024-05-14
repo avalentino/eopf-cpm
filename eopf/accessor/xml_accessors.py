@@ -404,6 +404,39 @@ class XMLManifestAccessor(EOAccessor):
         self._pattern_writer: Optional[PatternWriter] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
+    @classmethod
+    def trim_params(cls, params: dict[str, Any]) -> dict[str, Any]:
+        """
+        Trim the input parameters dictionary by removing specified keys.
+
+        This method removes specified keys from the input parameters dictionary
+        and returns a new dictionary containing only the specified keys and their
+        corresponding values. If any of the specified keys are not present in the
+        input dictionary, they are ignored.
+
+        Parameters
+        ----------
+        params : dict[str, Any]
+            Input parameters dictionary.
+
+        Returns
+        -------
+        dict[str, Any]
+            Trimmed dictionary containing only the specified keys and their values.
+
+        Examples
+        --------
+        >>> params = {"path_template": "/path/to/template", "mapping": {"key": "value"}, "other": "value"}
+        >>> trimmed_params = MyClass.trim_params(params)
+        >>> print(trimmed_params)
+        {'path_template': '/path/to/template', 'mapping': {'key': 'value'}}
+        """
+        params_to_pop = ["path_template", "mapping", "namespaces"]
+        trimed_params = {
+            param_to_pop: params.pop(param_to_pop) for param_to_pop in params_to_pop if param_to_pop in params
+        }
+        return trimed_params
+
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
@@ -1135,6 +1168,32 @@ class XMLMultipleFilesAccessor(EOAccessor):
         self._source_order: List[str] = []
         self._target_type: Dict[str, Any] = {}
         self._is_array = False
+
+    @classmethod
+    def trim_params(cls, params: dict[str, Any]) -> dict[str, Any]:
+        """
+        Trim the input parameters dictionary by removing specified keys.
+
+        This method removes specified keys from the input parameters dictionary
+        and returns a new dictionary containing only the specified keys and their
+        corresponding values. If any of the specified keys are not present in the
+        input dictionary, they are ignored.
+
+        Parameters
+        ----------
+        params : dict[str, Any]
+            Input parameters dictionary.
+
+        Returns
+        -------
+        dict[str, Any]
+            Trimmed dictionary containing only the specified keys and their values.
+        """
+        params_to_pop = ["target_type", "source_order"]
+        trimed_params = {
+            param_to_pop: params.pop(param_to_pop) for param_to_pop in params_to_pop if param_to_pop in params
+        }
+        return trimed_params
 
     def open(
         self,

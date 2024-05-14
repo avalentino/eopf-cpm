@@ -294,12 +294,13 @@ class EOSafeStore(EOProductStore):
         )
 
         # init the accessor
+        dynamic_params = accessor_class.trim_params(accessor_config)
         accesor_key = hash(str(product_file_path) + str(accessor_class) + str(sorted(accessor_config.items())))
         if accesor_key not in self._accessors_cache:
             try:
                 accessor = accessor_class(product_file_path, **accessor_config)
                 try:
-                    accessor.open(**accessor_config)
+                    accessor.open(**{**accessor_config, **dynamic_params})
                 except Exception as err:
                     # optional eo_obj should not be reported as missing
                     if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

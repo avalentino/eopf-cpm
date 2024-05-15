@@ -63,3 +63,8 @@ repos:
           entry: ./pre-commit-hook/check-print.sh
           language: script
           files: \.py$
+        - id: check-breakpoint
+          name: check breakpoint() command
+          entry: ./pre-commit-hook/check-breakpoints.sh
+          language: script
+          files: \.py$

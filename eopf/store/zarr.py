@@ -251,7 +251,7 @@ class EOZarrStore(EOProductStore):
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -280,7 +280,7 @@ class EOZarrStore(EOProductStore):
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
             )
 
-        if name in self._loaded_eops and self._loaded_eops[name] is not None:
+        if name is not None and name in self._loaded_eops and self._loaded_eops[name] is not None:
             return self._loaded_eops[name]
 
         eop_mapping_manager = self._mapping_manager
@@ -292,11 +292,13 @@ class EOZarrStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # A subproduct with the name is detected
-        if self.is_product(name):
+        if name is not None and self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
+            # name will be the stem filename for zarrs if you don't specify the name
+            name = os.path.splitext(self.url.basename)[0] if name is None else name
         try:
             # read EOProduct attrs
             ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)

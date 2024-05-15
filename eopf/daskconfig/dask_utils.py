@@ -225,25 +225,24 @@ def compute(*args: Any, **kwargs: Any) -> None:
     while start_idx < total_futures:
         end_index = min(start_idx + step, total_futures)
         if client is None:
-            logger.info("Computing without client ")
+            logger.debug("Computing without client ")
             dask.compute(collection[start_idx:end_index], **kwargs)
         else:
-            logger.info(f"Computing using client {id(client)}")
+            logger.debug(f"Computing using client {id(client)}")
             fu = []
             for idx, d in enumerate(collection[start_idx:end_index]):
-                logger.info(f"Sending {d} to the client with priority {10*idx}")
+                logger.debug(f"Sending {d} to the client with priority {10*idx}")
                 fu.append(client.compute(d, priority=10 * idx, **kwargs))
-
             while fu:
                 for idx, r in enumerate(fu):
                     if r.done():
-                        logger.info(f"{idx}:{r} is finished !")
+                        logger.debug(f"{idx}:{r} is finished !")
                         fu[idx] = None
                 fu = [x for x in fu if x is not None]
                 # wait not to have an infinite loop
                 if fu:
                     time.sleep(0.1)
-        start_idx += step + 1
+        start_idx += step
 
 
 def scatter(data: Array, **kwargs: Any) -> Future | Array:
@@ -254,9 +253,9 @@ def scatter(data: Array, **kwargs: Any) -> Future | Array:
         client = None
 
     if client is not None:
-        logger.info(f"scattering on client client {id(client)} with options : {kwargs}")
+        logger.debug(f"scattering on client client {id(client)} with options : {kwargs}")
         return client.scatter(data, **kwargs)
     else:
         # No client, can't future the data
-        logger.info("No client in scatter : returning data itself ")
+        logger.debug("No client in scatter : returning data itself ")
         return data

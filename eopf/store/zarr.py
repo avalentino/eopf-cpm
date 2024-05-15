@@ -451,7 +451,6 @@ class EOZarrStore(EOProductStore):
 
         self._delayed_list = []
         if isinstance(__value, EOProduct):
-            __value.export_dask_graph(AnyPath.cast("./"))
             if __key == "":
                 product_name = __value.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION

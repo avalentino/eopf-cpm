@@ -208,3 +208,16 @@ def test_map_overlap_asymmetric() -> None:
     )
     xr.testing.assert_identical(expected, actual)
     assert actual.chunksizes == {"dim_0": (4, 6), "dim_1": (4, 5)}
+
+
+@pytest.mark.parametrize(
+    "obj",
+    [
+        DataArray([1, 2, 3, 4], name="foo"),
+        Dataset({"foo": ("dim_0", [1, 2, 3, 4])}),
+    ],
+)
+def test_map_overlap_vs_map_blocks(obj: DataArray | Dataset) -> None:
+    expected = xr.map_blocks(lambda obj: obj**2, obj)
+    actual = map_overlap(lambda obj: obj**2, obj.chunk(2))
+    xr.testing.assert_identical(expected, actual)

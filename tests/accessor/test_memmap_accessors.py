@@ -656,7 +656,7 @@ def test_s2memmap_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
 
 
 @pytest.mark.unit
-def test_s2memmap_open_uint16(dask_context, EMBEDED_TEST_DATA_FOLDER: str):
+def test_s2memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
     original_cache_size = EOConfiguration().get("accessors__memmap__packet_cache_size")
     EOConfiguration().load_dict({"accessors__memmap__packet_cache_size": 10})
 

@@ -4,7 +4,6 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
-from dask import delayed
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from xarray import Dataset, open_zarr
@@ -252,7 +251,7 @@ class EOZarrStore(EOProductStore):
 
         self._status = StorageStatus.CLOSE
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -281,7 +280,7 @@ class EOZarrStore(EOProductStore):
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
             )
 
-        if name in self._loaded_eops and self._loaded_eops[name] is not None:
+        if name is not None and name in self._loaded_eops and self._loaded_eops[name] is not None:
             return self._loaded_eops[name]
 
         eop_mapping_manager = self._mapping_manager
@@ -293,11 +292,13 @@ class EOZarrStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # A subproduct with the name is detected
-        if self.is_product(name):
+        if name is not None and self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
+            # name will be the stem filename for zarrs if you don't specify the name
+            name = os.path.splitext(self.url.basename)[0] if name is None else name
         try:
             # read EOProduct attrs
             ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
@@ -393,15 +394,13 @@ class EOZarrStore(EOProductStore):
             # create writing or delayed objects
             encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
             if self._delayed_writing:
-                delayed_zarr = delayed(
-                    ds.to_zarr(
-                        store=group_fsstore,
-                        group=sub_group_prefix,
-                        encoding=encoding,
-                        consolidated=False,
-                        compute=False,
-                        **self._write_zarr_kwargs,
-                    ),
+                delayed_zarr = ds.to_zarr(
+                    store=group_fsstore,
+                    group=sub_group_prefix,
+                    encoding=encoding,
+                    consolidated=False,
+                    compute=False,
+                    **self._write_zarr_kwargs,
                 )
                 self._delayed_list.append(delayed_zarr)
             else:
@@ -416,10 +415,6 @@ class EOZarrStore(EOProductStore):
             ds.close()
         except Exception as err:
             raise StoreWriteFailure(f"{err}")
-        # Compute group by group or it is going to be a mess
-        if self._delayed_writing:
-            compute(self._delayed_list)
-            self._delayed_list = []
 
         # recursiverly write sub_groups
         sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
@@ -427,6 +422,9 @@ class EOZarrStore(EOProductStore):
             self._write_eog(group_anypath, group_fsstore, sub_group, sub_group_prefix_str + sub_group_name)
         # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
         if sub_group_prefix is None:
+            if self._delayed_writing:
+                compute(self._delayed_list)
+                self._delayed_list = []
             consolidate_metadata(group_fsstore)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:

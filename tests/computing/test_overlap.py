@@ -218,6 +218,7 @@ def test_map_overlap_asymmetric() -> None:
     ],
 )
 def test_map_overlap_vs_map_blocks(obj: DataArray | Dataset) -> None:
+    obj = obj.chunk(2)
     expected = xr.map_blocks(lambda obj: obj**2, obj)
-    actual = map_overlap(lambda obj: obj**2, obj.chunk(2))
+    actual = map_overlap(lambda obj: obj**2, obj)
     xr.testing.assert_identical(expected, actual)

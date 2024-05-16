@@ -18,6 +18,7 @@ from eopf.exceptions.errors import (
     EOGroupReadError,
     EOStoreProductAlreadyExistsError,
     EOVariableReadError,
+    EOZarrStoreUrlDoesNotExist,
     StoreInvalidMode,
     StoreLoadFailure,
     StoreWriteFailure,
@@ -77,6 +78,8 @@ class EOZarrStore(EOProductStore):
         Returns
         -------
         """
+        if not EOProductStore.is_valid_url(url):
+            raise EOZarrStoreUrlDoesNotExist(f"The url: {url} does not exist.")
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None

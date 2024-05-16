@@ -158,6 +158,10 @@ class EOSafeStoreInvalidPathError(EOStoreException):
     """Raised when a requested path does not exist in the store"""
 
 
+class EOZarrStoreUrlDoesNotExist(EOStoreException):
+    """When a path given to a store for writing does not exist."""
+
+
 class EOCogStoreInvalidPathError(EOStoreException):
     """Raise when an invalid path to a group/variable is requested"""
 

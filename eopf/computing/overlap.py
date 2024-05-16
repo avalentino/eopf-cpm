@@ -67,12 +67,12 @@ def _apply_dask_array_overlap_func(
 def map_overlap(
     func: Callable[..., T_Xarray],
     obj: DataArray | Dataset,
-    depth: int | tuple[int, int] | dict[Hashable, int | tuple[int, int]],
-    boundary: Any | dict[Hashable, Any],
-    trim: bool = True,
     args: Sequence[Any] = (),
     kwargs: Mapping[str, Any] | None = None,
     template: DataArray | Dataset | None = None,
+    depth: int | tuple[int, int] | dict[Hashable, int | tuple[int, int]] = 0,
+    boundary: Any | dict[Hashable, Any] = "reflect",
+    trim: bool = True,
 ) -> T_Xarray:
     """Apply a function to each block of a DataArray or Dataset with some overlap.
 
@@ -89,19 +89,6 @@ def map_overlap(
         This function cannot add a new chunked dimension.
     obj : DataArray, Dataset
         Passed to the function as its first argument, one block at a time.
-    depth : int, tuple, dict
-        The number of elements that each block should share with its neighbors
-        If a dict then this can be different per dimension.
-        Asymmetric depths may be specified using tuples.
-    boundary : str, scalar, dict
-        How to handle the boundaries.
-        Values include 'reflect', 'periodic', 'nearest', 'none',
-        or any constant value like 0 or np.nan.
-        If a dict then this can be different per dimension.
-    trim : bool
-        Whether or not to trim ``depth`` elements from each block after
-        calling the map function.
-        Set this to False if your mapping function already does this for you.
     args : sequence
         Passed to func after unpacking and subsetting any xarray objects by blocks.
         xarray objects in args must be aligned with obj, otherwise an error is raised.
@@ -116,6 +103,19 @@ def map_overlap(
         ``template`` must be provided if the function changes the size of existing dimensions.
         When provided, ``attrs`` on variables in `template` are copied over to the result. Any
         ``attrs`` set by ``func`` will be ignored.
+    depth : int, tuple, dict
+        The number of elements that each block should share with its neighbors
+        If a dict then this can be different per dimension.
+        Asymmetric depths may be specified using tuples.
+    boundary : str, scalar, dict
+        How to handle the boundaries.
+        Values include 'reflect', 'periodic', 'nearest', 'none',
+        or any constant value like 0 or np.nan.
+        If a dict then this can be different per dimension.
+    trim : bool
+        Whether or not to trim ``depth`` elements from each block after
+        calling the map function.
+        Set this to False if your mapping function already does this for you.
 
     Returns
     -------

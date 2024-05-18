@@ -67,11 +67,10 @@ XARRAY_VALID_ATTRS = [
     FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
-    DIMENSIONS_NAME,  # this is a temporary fix, to be replaced with dimension attrs
 ]
 
-# Conversion from xarray names to STAC names
-XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {}
+# Conversion from xarray names to eovar names
+XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS}
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -112,10 +111,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
 
         # Keep compatibility with 2.0.0
-        if "mask_apply" in kwargs:
-            kwargs.pop("mask_apply")
-        if "scale_apply" in kwargs:
-            kwargs.pop("scale_apply")
+        if "mask_and_scale" in kwargs:
+            kwargs.pop("mask_and_scale")
 
         xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
         self._attrs: dict[str, Any] = eovar_attrs
@@ -298,7 +295,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         stac eovar attrs are updated using the xarray attrs parameters that have STAC correspondances
 
         """
-        # stac attributes coming from the xarray attrs, name are converted to STAC as eovar attr are always STAC
+        # stac attributes coming from the xarray attrs, name are converted to eovar naming
         xarray_stac_dict = {
             XARRAY_TO_STAC_NAME_CONV.get(name, name): value
             for name, value in self._data.attrs.items()
@@ -393,7 +390,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if mask_apply is None:
             eopf_config = EOConfiguration()
-            mask_apply = eopf_config.get("product__mask_apply")
+            mask_apply = eopf_config.get("product__mask_and_scale")
 
         if not mask_apply:
             warn("Masking not applied: mask_apply is False", MaskingWarning)
@@ -463,7 +460,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get("product__scale_apply")
+            scale_apply = eopf_config.get("product__mask_and_scale")
 
         if not scale_apply:
             # no scaling applied
@@ -553,7 +550,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get("product__scale_apply")
+            scale_apply = eopf_config.get("product__mask_and_scale")
 
         if not scale_apply:
             # no unscaling applied
@@ -937,9 +934,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return len(self._data)
 
     def __str__(self) -> str:
-        attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != DIMENSIONS]
+        attrs = [f"    {key}: {value}" for key, value in self.attrs.items()]
         if attrs:
-            attributes = "\n".join(["Attributes:", *attrs])
+            attributes = "\n".join([*attrs])
         else:
             attributes = ""
         return "\n".join(

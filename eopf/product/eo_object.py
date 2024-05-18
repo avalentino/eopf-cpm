@@ -40,10 +40,8 @@ class EOObject(EOAbstract, ABC):
         self._kwargs = kwargs
 
         # Still needed ?
-        if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = EOConfiguration().get("product__mask_apply")
-        if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = EOConfiguration().get("product__scale_apply")
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = EOConfiguration().get("product__mask_and_scale")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")

@@ -165,8 +165,14 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         return eo_obj
 
     eopf_config = EOConfiguration()
-    mask_apply: bool = bool(eopf_config.get("product__mask_apply"))
-    if mask_apply and parameter and (VALID_MIN in parameter or VALID_MAX in parameter or FILL_VALUE in parameter):
+    mask_and_scale_apply: bool = bool(eopf_config.get("product__mask_and_scale"))
+
+    # masking
+    if (
+        mask_and_scale_apply
+        and parameter
+        and (VALID_MIN in parameter or VALID_MAX in parameter or FILL_VALUE in parameter)
+    ):
         valid_min = parameter.get(VALID_MIN, None)
         valid_max = parameter.get(VALID_MAX, None)
         fill_value = parameter.get(FILL_VALUE, None)
@@ -176,9 +182,8 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
             fill_value=fill_value,
         )
 
-    scale_apply: bool = bool(eopf_config.get("product__scale_apply"))
-
-    if scale_apply and (parameter is not None) and (SCALE_FACTOR in parameter or ADD_OFFSET in parameter):
+    # scaling
+    if mask_and_scale_apply and (parameter is not None) and (SCALE_FACTOR in parameter or ADD_OFFSET in parameter):
         scale_factor = parameter.get(SCALE_FACTOR, None)
         add_offset = parameter.get(ADD_OFFSET, None)
         target_dtype = parameter.get("target_dtype", None)

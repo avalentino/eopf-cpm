@@ -87,6 +87,5 @@ EOVAR_STAC_VALID_ATTRS = [
     FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
-    DIMENSIONS_NAME,  # this is a temporary fix, to be replaced with dimension attrs
 ]
 EOPF_CPM_PATH = eopf.__path__[0]

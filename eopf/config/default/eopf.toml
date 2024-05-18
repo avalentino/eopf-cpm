@@ -12,8 +12,7 @@ level = "INFO"
 packet_cache_size = 30000
 
 [product]
-mask_apply = true
-scale_apply = true
+mask_and_scale = false
 
 [dask_context]
 cluster_type = "local"

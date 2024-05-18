@@ -106,7 +106,7 @@ def convert(
 
         # when creating the eop the data should be kept as on disk
         if "eov_kwargs" not in source_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"scale_apply": False, "mask_apply": False}
+            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
 
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath, **source_store_kwargs)
@@ -118,7 +118,7 @@ def convert(
 
         # when writing the eop the data should be kept as on disk
         if "eov_kwargs" not in target_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"scale_apply": False, "mask_apply": False}
+            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, **target_store_kwargs)

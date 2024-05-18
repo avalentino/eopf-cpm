@@ -29,7 +29,6 @@ from eopf.common.constants import (
     DIMENSIONS,
     DIMENSIONS_NAME,
     DTYPE,
-    EOVAR_STAC_VALID_ATTRS,
     FILL_VALUE,
     FLAG_MASKS,
     FLAG_MEANINGS,
@@ -38,7 +37,6 @@ from eopf.common.constants import (
     SCALE_FACTOR,
     SHORT_NAME,
     STANDARD_NAME,
-    UNITS,
     VALID_MAX,
     VALID_MIN,
 )
@@ -71,10 +69,6 @@ XARRAY_VALID_ATTRS = [
     DIMENSIONS,
     DIMENSIONS_NAME,  # this is a temporary fix, to be replaced with dimension attrs
 ]
-
-# EOVAR attrs should always be stac ones
-EOVAR_VALID_ATTRS = [VALID_MIN, VALID_MAX, FILL_VALUE, SHORT_NAME, UNITS]
-
 
 # Conversion from xarray names to STAC names
 XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {}
@@ -308,13 +302,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         xarray_stac_dict = {
             XARRAY_TO_STAC_NAME_CONV.get(name, name): value
             for name, value in self._data.attrs.items()
-            if XARRAY_TO_STAC_NAME_CONV.get(name, name) in EOVAR_STAC_VALID_ATTRS
-            and XARRAY_TO_STAC_NAME_CONV.get(name, name) in XARRAY_VALID_ATTRS
+            if XARRAY_TO_STAC_NAME_CONV.get(name, name) in XARRAY_VALID_ATTRS
         }
-        for k in self._attrs.copy().keys():
-            # xarray provided only and no longer available in data.attrs remove it
-            if k not in xarray_stac_dict and k not in EOVAR_VALID_ATTRS:
-                self._attrs.pop(k)
         # take the one from xarray if both available ?
         self._attrs.update(xarray_stac_dict)
         return self._attrs
@@ -1001,18 +990,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # removed non CF standard attrs
         # determine which attrs are not valid
         attrs_to_pop_xarray = []
-        attrs_to_pop_eovar = []
         for k in attrs.keys():
             if k not in XARRAY_VALID_ATTRS:
                 attrs_to_pop_xarray.append(k)
-            if k not in EOVAR_VALID_ATTRS or k not in EOVAR_STAC_VALID_ATTRS:
-                attrs_to_pop_eovar.append(k)
 
         # pop the non valid attrs
         for k in attrs_to_pop_xarray:
             xarray_attrs.pop(k)
-        for k in attrs_to_pop_eovar:
-            eovar_attrs.pop(k)
         if len(attrs_to_pop_xarray) > 0:
             # TBD need to revisit accessor such that they do not retrieve attrs from legagy files
             # warn(

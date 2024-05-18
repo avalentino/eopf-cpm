@@ -12,7 +12,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import convert_to_native_python_type
+from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
 
@@ -75,6 +75,8 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
+        self._scale_apply = True
+        self._mask_apply = True
         self._root: Optional[zarr.hierarchy.Group] = None
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
@@ -83,6 +85,7 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
+
         if isinstance(url, Store):
             self._zstore = url
             super().__init__("", *args, **kwargs)
@@ -94,6 +97,7 @@ class EOZarrAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
@@ -109,6 +113,7 @@ class EOZarrAccessor(EOAccessor):
 
         Parameters
         ----------
+        chunk_sizes
         mode: str, optional
             mode to open the store
         consolidated: bool
@@ -126,7 +131,7 @@ class EOZarrAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used.
         """
-        super().open(mode)
+        super().open(mode, chunk_sizes)
         # dask can take specific kwargs (and probably zarr too).
 
         if zarr_kwargs is None:
@@ -153,12 +158,14 @@ class EOZarrAccessor(EOAccessor):
         # ~ self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
+        self._chunk_sizes = chunk_sizes
 
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url.protocol == "reference":
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not found")
 
+        # call zarr.open_group which does not support reading with a chunk parameters
         if mode == OpeningMode.OPEN and consolidated:
             self._root = zarr.open_consolidated(
                 store=self._zstore,

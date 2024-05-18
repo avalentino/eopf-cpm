@@ -16,6 +16,7 @@ from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import Chunk
 from eopf.product import EOVariable
 from eopf.product.eo_group import EOGroup
 from eopf.product.utils.eopath_utils import downsplit_eo_path
@@ -37,15 +38,22 @@ class EOGribAccessor(EOReadOnlyAccessor):
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        super().open(mode, **kwargs)
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        super().open(mode, chunk_sizes, **kwargs)
+
         # open is a class (constructor).
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
         if "scale_apply" in kwargs:
             kwargs.pop("scale_apply")
         local_path = self.url.get()
-        self._ds = xr.open_dataset(local_path, engine="cfgrib", **kwargs)
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
+        self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
         return self
 
     def close(self) -> None:

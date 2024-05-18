@@ -1,11 +1,13 @@
 import json
-from copy import copy
+import os
+from copy import copy, deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
 
 import numpy as np
 import pytest
 import xarray
+from dask.array import Array
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
@@ -23,7 +25,12 @@ from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
-from tests.utils import assert_contain, compute_tree_structure
+from tests.utils import (
+    assert_contain,
+    assert_eogroups_distinct_equal,
+    assert_eoobject_equal,
+    compute_tree_structure,
+)
 
 
 class EmptyTestStore(EOProductStore):
@@ -57,6 +64,9 @@ class EmptyTestStore(EOProductStore):
     def is_variable(self, path: str) -> bool:
         return False
 
+    def is_product(self, path: str) -> bool:
+        return False
+
     def iter(self, path: str) -> Iterator[str]:
         return iter([])
 
@@ -75,12 +85,22 @@ def product() -> EOProduct:
 
             product: EOProduct = st.load("product_name")
 
+            product.attrs["stac_discovery"] = {
+                "properties": {
+                    "eopf:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            }
+
             product["measurements/group1"] = EOGroup(
                 "measurements/group1",
                 dims=("c1", "c2", "group2"),
             )
             product["group0"] = EOGroup("group0")
-            product.set_type("S02MSIL1C", url=AnyPath.cast("test"))
             product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
 
             product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
@@ -108,16 +128,12 @@ def product() -> EOProduct:
             )
             product["measurements/group1/group2b/group3b"] = EOGroup()
 
-            product.attrs["stac_discovery"] = {
-                "properties": {
-                    "start_datetime": "2021-01-01T01:01:01",
-                    "end_datetime": "2021-01-01T01:01:01",
-                    "platform": "S2B",
-                    "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
-                },
-            }
     return product
+
+
+@pytest.fixture
+def product_deepcopy(product) -> EOProduct:
+    return deepcopy(product)
 
 
 @pytest.mark.unit
@@ -142,8 +158,53 @@ def test_add_variable_product():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "product",
+    [
+        pytest.param("product", marks=pytest.mark.usefixtures),
+        pytest.param("product_deepcopy", marks=pytest.mark.usefixtures),
+    ],
+    indirect=True,
+)
 def test_product_is_root(product):
     assert product.is_root
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product",
+    [
+        pytest.param("product", marks=pytest.mark.usefixtures),
+        pytest.param("product_deepcopy", marks=pytest.mark.usefixtures),
+    ],
+    indirect=True,
+)
+def test_copy_product(product):
+    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    assert len(product.relative_path) == 0
+
+    product_cp = copy(product)
+    assert product_cp is not product
+    assert_eoobject_equal(product, product_cp)
+    for item, item_cp in zip(product.walk(), product_cp.walk()):
+        assert item is item_cp
+        assert_eoobject_equal(item, item_cp)
+
+    product_dcp = deepcopy(product)
+    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert_eoobject_equal(product, product_dcp)
+    for item, item_cp in zip(product.walk(), product_dcp.walk()):
+        assert item is not item_cp
+        assert_eoobject_equal(item, item_cp)
+
+
+@pytest.mark.unit
+def test_relocate_group(product):
+    with pytest.raises(EOObjectMultipleParentError):
+        product["/measurements/somewhere"] = product["/measurements/group1"]
+    product["/somewhere"] = deepcopy(product["/measurements/group1"])
+    assert_eogroups_distinct_equal(product["/measurements/group1"], product["/somewhere"])
 
 
 @pytest.mark.unit
@@ -206,8 +267,9 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.unit
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
+    new_prod.product_type = "not_defined"
     with pytest.warns(NoMappingFile):
-        new_prod.set_type("not_defined")
+        new_prod.short_names
 
 
 @pytest.mark.unit
@@ -221,14 +283,22 @@ def test_invalids_add(product):
 @pytest.mark.unit
 def test_deprecated_add(product):
     product.add_variable("measurements/group1/group2/variable_foo")
-    product["measurements/group1/group2"].add_variable("variable_bar")
+    with pytest.warns(DeprecationWarning):
+        product["measurements/group1/group2"].add_variable("variable_bar")
     product.add_group("measurements/group1/group2bar")
-    product.measurements["group1"].add_group("group2barfoo")
+    with pytest.warns(DeprecationWarning):
+        product.measurements["group1"].add_group("group2barfoo")
 
     assert "measurements/group1/group2/variable_foo" in product
     assert "measurements/group1/group2/variable_bar" in product
     assert "measurements/group1/group2bar" in product
     assert "measurements/group1/group2barfoo" in product
+
+
+@pytest.mark.unit
+def test_deprecated_set_type(product):
+    with pytest.warns(DeprecationWarning):
+        product.set_type("S02MSIL1C")
 
 
 @pytest.mark.unit
@@ -552,6 +622,7 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
+                        "eopf:type": "S02MSIL1C",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "platform": "S2B",
@@ -592,13 +663,34 @@ def test_eovariable_plot():
 
 
 @pytest.mark.unit
+def test_eovariable_graph(product, OUTPUT_DIR):
+    output_graph_dir = AnyPath.cast(os.path.join(OUTPUT_DIR, "graphs"))
+    output_graph_dir.mkdir(exist_ok=True)
+    with patch.object(Array, "visualize", return_value=(output_graph_dir / "graph.gvz").touch()):
+        product.export_dask_graph(output_graph_dir)
+    for g in output_graph_dir.ls():
+        print(g)
+    assert len(output_graph_dir.ls()) != 0
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping_filename, expected_invalid",
     [
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (lazy_fixture("S03OLCEFR_MAPPING"), 23),  # invalid for other_metadata, processing_history and stac_discovery
+        (
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
+        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
+        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
+        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
+        (
+            lazy_fixture("S03OLCEFR_MAPPING"),
+            23,
+        ),  # invalid for other_metadata, processing_history and stac_discovery
         (lazy_fixture("S03SLSRBT_MAPPING"), 138),
         (lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],
@@ -613,7 +705,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
         mapping_count = len(mappin_data["data_mapping"])
         type = mappin_data["recognition"]["product_type"]
 
-    product.set_type(type)
+    product.product_type = type
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
         if path in product:

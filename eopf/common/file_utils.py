@@ -1,7 +1,7 @@
 import json
 import os
 import re
-from pathlib import Path, PurePath
+from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
 from typing import Any, Self
 
@@ -451,6 +451,14 @@ class AnyPath:
         self._fs.makedirs(self._path, exist_ok=exist_ok)
         return self
 
+    def touch(self) -> Self:
+        """
+        Create the directory where I am pointing
+        """
+        if not self.exists():
+            self._fs.open(self._path, mode="w", create=True)
+        return self
+
     def find(self, regex: str | None = None) -> list[Self]:
         """
         Find all files under me
@@ -462,7 +470,14 @@ class AnyPath:
         all_files = self._fs.find(self._path)
         path_regex = None
         if isinstance(regex, str):
-            path_regex = re.compile(self._join(self._path, regex))
+            p = (PurePosixPath(self._path) / regex).as_posix()
+            try:
+                path_regex = re.compile(p)
+            except re.error:
+                # Windows regex path might fail to make the distinction
+                # between the OS separator and regex escape sequences
+                p = (Path(self._path) / regex).as_posix()
+                path_regex = re.compile(p)
 
         for path in all_files:
             if path_regex and not path_regex.fullmatch(path):

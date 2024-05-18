@@ -226,16 +226,18 @@ class EOProcessorWorkFlow(EOProcessingUnit):
             )
             if not isinstance(unit_outputs, dict):
                 raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
-            for output_regex, output_id in unit_description.outputs.items():
+            for output_payload_regex, output_payload_id in unit_description.outputs.items():
                 matched: bool = False
                 for output_name in unit_outputs.keys():
-                    if re.match(output_regex, output_name):
-                        prod[f"{unit_description.identifier}.{output_id}"] = unit_outputs[output_name]
-                        self.logger.info(f"Matched {output_id} with {unit_description.identifier}.{output_name}")
+                    if re.match(output_payload_regex, output_name):
+                        prod[f"{unit_description.identifier}.{output_payload_id}"] = unit_outputs[output_name]
+                        self.logger.info(
+                            f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
+                        )
                         matched = True
                 if not matched:
                     self.logger.warning(
-                        f"{output_regex} haven't match with any of {unit_description.identifier} outputs, "
+                        f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
                         f"available outputs : {unit_outputs.keys()}",
                     )
             for unit_output in unit_outputs.items():
@@ -267,7 +269,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         module_name = data_to_parse.get("module")
         class_name = data_to_parse.get("processing_unit")
         processing_name = data_to_parse.get("name")
-        parameters = data_to_parse.get("parameters", {})
+        parameters = data_to_parse.get("parameters", {}).copy()
         inputs = data_to_parse.get("inputs", {})
         outputs = data_to_parse.get("outputs", {})
         adfs = data_to_parse.get("adfs", {})

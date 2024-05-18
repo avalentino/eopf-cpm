@@ -2,6 +2,8 @@ from enum import Enum
 
 from xarray.backends import zarr
 
+import eopf
+
 
 class OpeningInfo:
     def __init__(self, str_mode: str):
@@ -87,3 +89,4 @@ EOVAR_STAC_VALID_ATTRS = [
     DIMENSIONS,
     DIMENSIONS_NAME,  # this is a temporary fix, to be replaced with dimension attrs
 ]
+EOPF_CPM_PATH = eopf.__path__[0]

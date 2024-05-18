@@ -17,7 +17,7 @@ import fsspec
 from eopf import EOLogging
 from eopf.daskconfig import ClusterType, DaskContext
 from eopf.store.cog import EOCogStore
-from eopf.store.conveniences import convert
+from eopf.store.convert import convert
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -153,9 +153,7 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
     if test_only_one_product:
         input_products = input_products[0:1]
 
-    for product in input_products:
-        input_product_path = product
-        reading_store = supported_stores[source_store](input_product_path)
+    for input_product_path in input_products:
 
         # remove trailing separators
         if input_product_path[-1] == os.sep:
@@ -178,14 +176,18 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
         # NetCDF products are files not dirs
         if target_store != "nc":
             os.makedirs(output_product_path, exist_ok=True)
-        writing_store = supported_stores[target_store](output_product_path)
 
-        logging.info("%s conversion to %s started!", product, writing_store)
+        logging.info("%s conversion to %s started!", input_product_path, output_product_path)
         start = perf_counter()
         with DaskContext(cluster_type=ClusterType.LOCAL, cluster_config={"threads_per_worker": 1}) as ctx:
             logging.info(ctx)
-            convert(reading_store, writing_store)
-        logging.info("%s conversion to %s finished!, time: %s", product, writing_store, perf_counter() - start)
+            convert(input_product_path, output_product_path)
+        logging.info(
+            "%s conversion to %s finished!, time: %s",
+            input_product_path,
+            output_product_path,
+            perf_counter() - start,
+        )
 
 
 def load_legacy_data():
@@ -354,9 +356,6 @@ def main():
     else:
         product_types = ["zarr", "nc"]
 
-    logging.info("Downloading legacy products (SAFE/SEN3) from bucket")
-    load_legacy_data()
-
     safe_to_nc = [
         "S1_L2_OCN_IW",
         "S1_L2_OCN_SM",
@@ -404,14 +403,15 @@ def main():
     ]
 
     conversion_dict = {"nc": safe_to_nc, "zarr": safe_to_zarr, "cog": safe_to_cog}
-
+    logging.info("Downloading legacy products (SAFE/SEN3) from bucket")
+    load_legacy_data()
     logging.info("Conversion of legacy products to %s format", product_types)
     conversion_dict_filtered = {k: v for k, v in conversion_dict.items() if k in product_types}
 
     output_folder_name = "output_convert_folder"
     output_folder = Path(os.path.join(TEST_DATA_PATH, output_folder_name))
     output_folder.mkdir(exist_ok=True)
-    convert_products(conversion_dict_filtered, output_folder)
+    convert_products(conversion_dict_filtered, str(output_folder))
 
     logging.info("Update of index.html")
     update_index()

@@ -10,6 +10,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.formatting.decorators import formatable_method, unformatable_method
 from eopf.product.eo_object import EOObject
@@ -53,6 +54,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         store_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,
@@ -216,6 +218,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         store_cls: str = "",
         attr_name: str = "",
         index: Optional[Any] = None,

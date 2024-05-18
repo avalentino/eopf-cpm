@@ -1,5 +1,5 @@
 import operator
-from copy import copy
+from copy import copy, deepcopy
 
 import dask.array as da
 import numpy as np
@@ -12,7 +12,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.exceptions.errors import EOVariableInvalidDimensionsError
 from eopf.product import EOVariable
-from tests.utils import realize_strategy
+from tests.utils import assert_eovariable_equal, realize_strategy
 
 
 @st.composite
@@ -44,6 +44,20 @@ def eovariable_strategie(draw, name="", data=None, dims=tuple(), with_input=True
 def test_data_access(dask_context, variable):
     variable, data, _ = variable
     assert np.array_equal(variable.data, data, equal_nan=True)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("copy_func", [copy, deepcopy])
+@given(
+    variable=st.one_of(
+        eovariable_strategie(data=xps.arrays(dtype="float64", shape=(2, 2))),
+        eovariable_strategie(data=xps.arrays(dtype="float64", shape=(2, 2)), dims=("a", "b")),
+    ),
+)
+def test_copy(dask_context, variable, copy_func):
+    variable, data, _ = variable
+    eo_var_cp = copy_func(variable)
+    assert_eovariable_equal(variable, eo_var_cp)
 
 
 @pytest.mark.unit

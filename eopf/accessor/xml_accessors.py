@@ -25,6 +25,7 @@ from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
@@ -47,10 +48,15 @@ class XMLAnglesAccessor(EOAccessor):
         self._namespaces: dict[str, str] = {}
         self._root = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
 
         if not self.url.isfile():
             raise FileNotFoundError(f"Can't find file at {self.url}")
@@ -195,7 +201,12 @@ class XMLTPAccessor(EOAccessor):
         self._xmltp_step: Any = {}
         self._root = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         # Assure that given url is path to legacy product or path to MTD_TL.xml file
 
         if mode == OpeningMode.OPEN:
@@ -209,7 +220,7 @@ class XMLTPAccessor(EOAccessor):
                 raise FileNotFoundError(f"Can't find file {self.url}")
             with self.url.open() as xml_fobj:
                 self._root = xml_utils.parse_xml(xml_fobj)
-            super().open()
+            super().open(chunk_sizes=chunk_sizes)
         else:
             # do nothing
             pass
@@ -324,7 +335,12 @@ class XMLManifestAccessor(EOAccessor):
         self._pattern_writer: Optional[PatternWriter] = None
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.xml_accessor")
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Open the store, the xml file and register_requested_parameter the necessary configuration parameters
 
         Parameters
@@ -345,7 +361,7 @@ class XMLManifestAccessor(EOAccessor):
                 pattern_infos["template_folder"],
                 pattern_infos["template_name"],
             )
-            super().open(mode=mode)
+            super().open(mode=mode, chunk_sizes=chunk_sizes)
             return self
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
@@ -1049,7 +1065,12 @@ class XMLMultipleFilesAccessor(EOAccessor):
         self._target_type: Dict[str, Any] = {}
         self._is_array = False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
@@ -1062,7 +1083,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
 
         try:
             self._source_order = kwargs["source_order"]

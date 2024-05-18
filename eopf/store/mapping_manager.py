@@ -193,6 +193,13 @@ class EOPFAbstractMappingManager(ABC):
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]: ...
 
+    @abstractmethod
+    def parse_shortnames(
+        self,
+        product_type: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[dict[str, str]]: ...
+
 
 class EOPFMappingManager(EOPFAbstractMappingManager):
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
@@ -202,6 +209,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
     ENTIRE_MAP_REFERENCE = "/"
 
     def __init__(self, mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory()) -> None:
+        self._map: dict[str, Any] = {}
         self._url: Optional[AnyPath] = None
         self._type: Optional[str] = ""
         self._mapping_formatter_factory = MappingFormatterFactory
@@ -245,8 +253,8 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return formatter_parameters
 
-    def _parse_data_mapping(self, data_mapping: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        parsed_data_map: list[dict[str, Any]] = list()
+    def _parse_data_mapping(self, data_mapping: list[dict[str, Any]], **kwargs: Any) -> list[dict[str, Any]]:
+        parsed_data_map: list[dict[str, Any]] = []
 
         for var_description in data_mapping:
             # we expect formatter of entire description dicts to have only one key
@@ -259,19 +267,23 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                     parsed_data_map.append(var_description)
                 else:
                     formmater_name: str = match[1]
+                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formmater(
+                        formmater_name,
+                    )
+                    # In case of short names we skip the find formatter not to need a real product file
+                    if isinstance(formatter, FindFormatter) and "shortnames_mode" in kwargs:
+                        parsed_data_map.append(var_description)
+                        break
+
                     raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
                     parsed_formmatter_parameters = self._parse_formatter_parameters(
                         formatter_parameters=raw_formatter_parameters,
                         key_value=v,
                     )
 
-                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formmater(
-                        formmater_name,
-                    )
-
                     if formatter is not None:
                         formmater_result = formatter().format(**parsed_formmatter_parameters)
-                        if isinstance(formmater_result, dict):
+                        if isinstance(formmater_result, dict) and (len(formmater_result) > 0):
                             # in case only one var description is returned
                             parsed_data_map.append(formmater_result)
                         elif isinstance(formmater_result, list):
@@ -285,7 +297,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return parsed_data_map
 
-    def _parse_map_values(self, map: dict[str, Any]) -> dict[str, Any]:
+    def _parse_map_values(self, map: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
         if isinstance(map, dict):
             for k, v in map.items():
                 # apply formmater for the values
@@ -293,33 +305,38 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                     match = re.match(self.FORMATTER_PATTERN, v)
                     if match:
                         formmater_name: str = match[1]
-                        raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
-                        parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
-
                         formatter: Optional[type[AbstractMappingFormatter]] = (
                             self._mapping_formatter_factory.get_formmater(
                                 formmater_name,
                             )
                         )
+                        # In case of short names we skip the find formatter not to need a real product file
+                        if formatter is FindFormatter and "shortnames_mode" in kwargs.keys():
+                            map[k] = match[2]
+                            break
+
+                        raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
+                        parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
+
                         if formatter is not None:
                             map[k] = formatter().format(**parsed_formmatter_parameters)
                 elif isinstance(v, dict):
-                    map[k] = self._parse_map_values(v)
+                    map[k] = self._parse_map_values(v, **kwargs)
                 elif isinstance(v, list):
-                    map[k] = self._parse_map_values(v)  # type: ignore
+                    map[k] = self._parse_map_values(v, **kwargs)  # type: ignore
                 else:
                     map[k] = v
 
         elif isinstance(map, list):
             for i in range(len(map)):
-                map[i] = self._parse_map_values(map[i])
+                map[i] = self._parse_map_values(map[i], **kwargs)
 
         return map
 
-    def _parse_map(self, map: dict[str, Any]) -> dict[str, Any]:
-        parsed_map = self._parse_map_values(map)
+    def _parse_map(self, map: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        parsed_map = self._parse_map_values(map, **kwargs)
         data_mapping = parsed_map["data_mapping"]
-        parsed_data_mapping = self._parse_data_mapping(data_mapping)
+        parsed_data_mapping = self._parse_data_mapping(data_mapping, **kwargs)
         parsed_map["data_mapping"] = parsed_data_mapping
 
         return parsed_map
@@ -350,7 +367,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         Parameters
         ----------
         product_url : Optional[Union[AnyPath, str]]
-            path to the product
+            path to the product, needed for the find formatters in the mapping
         product_type: Optional[str] = None
             the type of the product
 
@@ -382,3 +399,23 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             return parsed_map, short_names
         else:
             return None, None
+
+    def parse_shortnames(
+        self,
+        product_type: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[dict[str, str]]:
+        self._type = product_type
+        # get the unparsed map from the factory, we only have the type in our case
+        try:
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(product_type=self._type)
+        except MappingMissingError:
+            unparsed_map = None
+
+        if unparsed_map is not None:
+            self._map = unparsed_map
+            parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
+            short_names: dict[str, str] = self._get_short_names(parsed_map)
+            return short_names
+        else:
+            return None

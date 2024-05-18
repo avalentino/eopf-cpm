@@ -1,9 +1,10 @@
 from collections.abc import MutableMapping
-from typing import Any, Callable, Dict, Iterator, List, Optional
+from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 from warnings import warn
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
+from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
@@ -33,8 +34,11 @@ from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
-from .. import OpeningMode
+from .. import EOLogging, OpeningMode
 from ..product.eo_object import EOObject
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.accessor import EOAccessor
 
 
 @EOStoreFactory.register_store("safe")
@@ -86,7 +90,7 @@ class EOSafeStore(EOProductStore):
         -------
         """
         super().__init__(url, *args, **kwargs)
-
+        self.__logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
@@ -96,6 +100,7 @@ class EOSafeStore(EOProductStore):
         self._coords_list: list[Any] = list()
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
+        self._accessors_cache: dict[int, EOAccessor] = dict()
 
     def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
@@ -205,6 +210,20 @@ class EOSafeStore(EOProductStore):
 
         return eo_obj
 
+    def close_accessors(self) -> None:
+        """
+        Closes all open accessors in the accessors cache.
+
+        This method iterates through all accessors in the accessors cache
+        and closes any accessor that is currently in an open status.
+
+        Returns:
+            None
+        """
+        for _, accessor in self._accessors_cache.items():
+            if accessor.status is AccessorStatus.OPEN:
+                accessor.close()
+
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> "EOObject":
         """
         Retrieve an EOObject based on mapping description of the EObject
@@ -260,20 +279,22 @@ class EOSafeStore(EOProductStore):
         )
 
         # init the accessor
-        try:
-            accessor = accessor_class(product_file_path, **accessor_config)
-        except Exception as err:
-            raise AccessorInitError(f"{err}")
-
-        # open accessor
-        try:
-            accessor.open(**accessor_config)
-        except Exception as err:
-            # optional eo_obj should not be reported as missing
-            if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                return NONE_EOObj
-            else:
-                raise AccessorOpenError(f"{err}")
+        accesor_key = hash(str(product_file_path) + str(accessor_class) + str(sorted(accessor_config.items())))
+        if accesor_key not in self._accessors_cache:
+            try:
+                accessor = accessor_class(product_file_path, **accessor_config)
+                try:
+                    accessor.open(**accessor_config)
+                except Exception as err:
+                    # optional eo_obj should not be reported as missing
+                    if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                        return NONE_EOObj
+                    raise AccessorOpenError(f"{err}")
+                self._accessors_cache[accesor_key] = accessor
+            except Exception as err:
+                raise AccessorInitError(f"{err}")
+        else:
+            accessor = self._accessors_cache[accesor_key]
 
         # retrieve data via accessor __getitem__
         try:
@@ -284,8 +305,6 @@ class EOSafeStore(EOProductStore):
                 return NONE_EOObj
             else:
                 raise AccessorRetrieveError(f"{err}")
-        finally:
-            accessor.close()
 
         # apply transformers in neccessary or return the object as read by the accessor
         if "transform" in eo_obj_description:
@@ -311,6 +330,7 @@ class EOSafeStore(EOProductStore):
         -------
         Optional["EOObject"]
         """
+
         self.check_is_opened()
 
         if key.startswith("attrs:"):
@@ -325,6 +345,7 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
+                self.__logger.debug(f"eo_obj_description: {eo_obj_description}")
                 eo_obj = self._get_eo_obj(eo_obj_description)
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
@@ -529,12 +550,13 @@ class EOSafeStore(EOProductStore):
             product_type = self._mapping["recognition"]["product_type"]
         else:
             product_type = ""
+        self.__logger.info(f"Found product type : {product_type}")
 
         try:
             self._eop = EOProduct(
                 name=name,
                 attrs=attrs,
-                type=product_type,
+                product_type=product_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
@@ -542,15 +564,17 @@ class EOSafeStore(EOProductStore):
             # add each variable to the EOProduct
             for var_path in self.iter(""):
                 if var_path not in self._eop:
+                    self.__logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
-                if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                    self._eop.add_variable(var_path, eov._data, **self._eov_kwargs)
+                    self.__logger.debug(f"Got  : {eov!r}")
+                    if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                        self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:
             # mark product as beeing loaded
             self._is_loaded = True
-
+        self.close_accessors()
         return self._eop
 
     # docstr-coverage: inherited
@@ -569,6 +593,9 @@ class EOSafeStore(EOProductStore):
         """No functionality"""
         self.check_is_opened()
         return False
+
+    def is_product(self, path: str) -> bool:
+        return (self.url / (path + self.EXTENSION)).isdir()
 
     # docstr-coverage: inherited
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
@@ -637,3 +664,4 @@ class EOSafeStore(EOProductStore):
         self._data_map = {}
         self._coords_list = []
         self._eop = None
+        self.close_accessors()

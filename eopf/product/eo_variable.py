@@ -6,7 +6,6 @@ from typing import (
     Callable,
     Hashable,
     Iterator,
-    Literal,
     Mapping,
     MutableMapping,
     Optional,
@@ -43,6 +42,8 @@ from eopf.common.constants import (
     VALID_MAX,
     VALID_MIN,
 )
+from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOVariableInvalidDimensionsError,
@@ -285,15 +286,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         return self._init_similar(self._data.compute(**kwargs))
 
-    def graph(self) -> None:
-        if EOConfiguration().has_value("dask__export_graphs"):
-            folder = EOConfiguration().dask__export_graphs
-            self._data.data.visualize(
-                filename=os.path.join(
-                    folder,
-                    self.product.name + "_ " + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
-                ),
-            )
+    def graph(self, folder: Optional[AnyPath]) -> None:
+        if folder is None and not EOConfiguration().has_value("dask__export_graphs"):
+            # nothing to do
+            return
+        folder_out: str = EOConfiguration().dask__export_graphs if folder is None else folder.path
+        da.asarray(self._data.data).visualize(
+            filename=os.path.join(
+                folder_out,
+                self.product.name + "_" + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
+            ),
+        )
 
     @property
     def attrs(self) -> dict[str, Any]:
@@ -318,13 +321,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def chunk(
         self,
-        chunks: (
-            int
-            | Literal["auto"]
-            | tuple[int, ...]
-            | None
-            | Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None]
-        ) = {},
+        chunks: Optional[Chunk] = None,
         name_prefix: str = "eopf-",
         token: Optional[str] = None,
         lock: bool = False,
@@ -355,7 +352,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         -------
         chunked : eopf.product.EOVariable
         """
-        self._data = self._data.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
+        if chunks is None:
+            chunks = {}
+        if not isinstance(chunks, dict):
+            self._data = self._data.chunk(chunks, name_prefix=name_prefix, token=token, lock=lock)
+        else:
+            chunk_size_by_dim: dict[Hashable, int] = dict()
+            for dim, _ in self.sizes.items():
+                if dim in chunks:
+                    chunk_size_by_dim[dim] = chunks[str(dim)]
+            self._data = self._data.chunk(chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock)
         return self
 
     @property
@@ -959,6 +965,22 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     def __repr__(self) -> str:
         return str(self)
+
+    def __copy__(self) -> "EOObject":
+        cls = type(self)
+        new_instance = cls.__new__(cls)
+        new_instance.__dict__.update(self.__dict__)
+        return new_instance
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOVariable":
+        new_var = EOVariable(
+            self.name,
+            copy.deepcopy(self.data),
+            attrs=copy.deepcopy(self.attrs),
+            dims=copy.deepcopy(self.dims),
+        )
+        memo[id(self)] = new_var
+        return new_var
 
     def _repr_html_(self) -> str:
         """Returns the html representation of the current variable displaying the tree."""

@@ -4,6 +4,7 @@ from abc import ABC
 from typing import Any, Dict
 
 from eopf import EOConfiguration
+from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
@@ -100,20 +101,28 @@ class EORunner(ABC):
                     raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
                 store = output_io_param["store_class"]
                 storage_options = output_io_param["store_params"]
-                path_anypath: AnyPath = output_io_param["path"]
                 if output_io_param["type"] == PathType.Folder:
                     if EOConfiguration().triggering__use_default_filename:
-                        path_anypath = (
-                            output_io_param["path"] / eoproduct.get_default_file_name_no_extension() + store.EXTENSION
-                        )
+                        product_name = ""
                     else:
-                        path_anypath = output_io_param["path"] / eoproduct.name
-                if not path_anypath.exists():
-                    path_anypath.mkdir()
-                output_store = store(url=path_anypath).open(mode=output_io_param["opening_mode"], **storage_options)
+                        product_name = eoproduct.name
+                    dirpath_anypath: AnyPath = output_io_param["path"]
+                else:
+                    dirpath_anypath = output_io_param["path"].dirname()
+                    product_name = output_io_param["path"].basename
+                if not dirpath_anypath.exists():
+                    dirpath_anypath.mkdir()
+                output_store = store(url=dirpath_anypath).open(mode=output_io_param["opening_mode"], **storage_options)
                 # This will write the product
-                output_store["test"] = eoproduct
-                logger.info(f"Writing eoproduct {eoproduct.name} to {path_anypath} with params {storage_options}")
+                logger.info(
+                    f"Writing eoproduct {product_name} to {dirpath_anypath}/{product_name} "
+                    f"with params {storage_options}",
+                )
+                if EOConfiguration().has_value("dask__export_graphs"):
+                    folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
+                    logger.info("EOVariables Dask graphs export requested in {folder}")
+                    eoproduct.export_dask_graph(folder)
+                output_store[product_name] = eoproduct
             logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard
             logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
@@ -181,6 +190,9 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
+        # resolve all env_vars in the payload
+        payload = resolve_env_vars(payload)
+
         # first load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]

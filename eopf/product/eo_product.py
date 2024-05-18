@@ -1,11 +1,14 @@
+import copy
 import warnings
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
+from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
 
 from eopf.common import date_utils
+from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import MappingMissingError
@@ -13,6 +16,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
+from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -49,7 +53,7 @@ class EOProduct(EOGroup):
         self,
         name: str,
         attrs: Optional[MutableMapping[str, Any]] = None,
-        type: str = "",
+        product_type: Optional[str] = None,
         strict: bool = False,
         mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
         **kwargs: Any,
@@ -62,25 +66,39 @@ class EOProduct(EOGroup):
         storage_driver
         url
         attrs
-        type
+        product_type
         strict
         mapping_factory
         kwargs
         """
-        self.product_type: Optional[str] = type
         self._logger = EOLogging().get_logger("eopf.product.eoproduct")
         self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs)
+        # incoming attrs doesn't have the eopf:type tag
+        if self.product_type is None and product_type is not None:
+            self.product_type = product_type
         self._name: str = name
         self._strict = strict
-        self.__short_names: dict[str, str] = dict()
-        self.set_type(type)
+        self.__short_names: dict[str, str] = {}
+        self.__short_names_origin_type: Optional[str] = None
         self._status = StorageStatus.OPEN
         if "storage" in kwargs or "storage_driver" in kwargs:
             warnings.warn(
                 "The EOProduct has no store attached since version 2.0.0",
                 EOPFDeprecated,
             )
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            copy.deepcopy(self.attrs),
+            self.product_type if self.product_type is not None else "",
+            self._strict,
+            self._mapping_manager,
+        )
+        self.copy_tree(new_instance)
+        memo[id(self)] = new_instance
+        return new_instance
 
     def __contains__(self, key: Any) -> bool:
         key = self.short_names.get(key, key)
@@ -95,7 +113,6 @@ class EOProduct(EOGroup):
             self.__delitem__(key[1:])
         else:
             super().__delitem__(key)
-        self._dirty = True
 
     def __getitem__(self, key: str) -> "EOObject":
         # Support short name to path conversion
@@ -109,7 +126,6 @@ class EOProduct(EOGroup):
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
-        self._dirty = True
 
     def __str__(self) -> str:
         return self.__repr__()
@@ -141,10 +157,6 @@ class EOProduct(EOGroup):
         """
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
-        # get the product type
-        if self.product_type is None:
-            raise StoreMissingAttr("Missing product type")
-        product_type: str = self.product_type
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
         if "stac_discovery" not in attributes_dict:
@@ -157,6 +169,13 @@ class EOProduct(EOGroup):
                 raise StoreMissingAttr(
                     f"Missing one required property in product to generate default filename : {attrib}",
                 )
+        # get the product type
+        if self.product_type is None or self.product_type == "":
+            if "eopf:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and eopf:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+        else:
+            product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
             date_utils.get_datetime_from_utc(start_datetime),
@@ -199,11 +218,6 @@ class EOProduct(EOGroup):
 
     # docstr-coverage: inherited
     @property
-    def name(self) -> str:
-        return self._name
-
-    # docstr-coverage: inherited
-    @property
     def path(self) -> str:
         return "/"
 
@@ -217,20 +231,57 @@ class EOProduct(EOGroup):
     def relative_path(self) -> Iterable[str]:
         return []
 
+    def _get_short_names(self, product_type: str) -> dict[str, str]:
+        if product_type not in ["", " ", "\x00"]:
+            try:
+                short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
+                if short_names is None:
+                    raise KeyError(f"No shortnames found for type {product_type}")
+                return short_names
+            except (KeyError, MappingMissingError):
+                warnings.warn(NoMappingFile(f"No mapping for {product_type}"))
+        return {}
+
+    @property
+    def product_type(self) -> Optional[str]:
+        """
+
+        Returns
+        -------
+        product type coming from attribute ["stac_discovery"]["properties"]["eopf:type"]
+        """
+        try:
+            return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+        except KeyError:
+            return None
+
+    @product_type.setter
+    def product_type(self, intype: str) -> None:
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["eopf:type"] = intype
+
     def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+        warn(
+            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            DeprecationWarning,
+        )
         self.product_type = type
-        if short_names is None:
-            if type not in ["", " ", "\x00"]:
-                try:
-                    mapping, short_names = self._mapping_manager.parse_mapping(product_type=type, product_url=url)
-                    if mapping is None:
-                        raise KeyError(f"No mapping found for type {type}")
-                except (KeyError, MappingMissingError):
-                    warnings.warn(NoMappingFile(f"No mapping for {type}"))
-        self.__short_names = short_names if short_names is not None else dict()
+        if short_names is not None:
+            self.__short_names = short_names
+            self.__short_names_origin_type = type
 
     @property
     def short_names(self) -> dict[str, str]:
+        """
+        Get the shortnames if available for the product type else empty dict
+        Returns
+        -------
+
+        """
+        if self.product_type is not None and self.__short_names_origin_type != self.product_type:
+            # Product type have been changed or was shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type)
+            self.__short_names_origin_type = self.product_type
+
         return self.__short_names
 
     def validate(self) -> None:
@@ -275,11 +326,9 @@ class EOProduct(EOGroup):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        from eopf.common.file_utils import AnyPath
-        from eopf.product.rendering import renderer
 
-        cur_dir = AnyPath("")
-        css_file = cur_dir / "eopf/product/templates/static/css/style.css"
+        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
+        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

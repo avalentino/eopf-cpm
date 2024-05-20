@@ -587,6 +587,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # pop scaling attrs from eovar xarray attrs
             self._data.attrs.pop(SCALE_FACTOR, None)
             self._data.attrs.pop(ADD_OFFSET, None)
+            self._attrs.pop(SCALE_FACTOR, None)
+            self._attrs.pop(ADD_OFFSET, None)
 
         # unscale mask attrs
         if self.is_masked:

@@ -136,7 +136,7 @@ def map_overlap(
         boundary=boundary,
     )
     obj = apply_overlap(obj=obj)
-    args = tuple(apply_overlap(obj=arg) if isinstance(obj, DataArray | Dataset) else arg for arg in args)
+    args = tuple(apply_overlap(obj=arg) if isinstance(arg, DataArray | Dataset) else arg for arg in args)
     if trim and template is not None:
         template = apply_overlap(obj=template)
 

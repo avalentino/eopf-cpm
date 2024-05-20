@@ -33,10 +33,8 @@ from eopf.common.constants import (
     FLAG_MASKS,
     FLAG_MEANINGS,
     FLAG_VALUES,
-    LONG_NAME,
     SCALE_FACTOR,
-    SHORT_NAME,
-    STANDARD_NAME,
+    UNITS,
     VALID_MAX,
     VALID_MIN,
 )
@@ -51,26 +49,22 @@ from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import EOObject
 
-# EOVar valid attrs
+# EOVar attrs that are gathered from xarray attrs
 XARRAY_VALID_ATTRS = [
-    VALID_MIN,
-    VALID_MAX,
     FILL_VALUE,
     ADD_OFFSET,
     SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    SHORT_NAME,
-    COORDINATES,
+    UNITS,
     FLAG_VALUES,
     FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
 ]
 
+XARRAY_FILL_VALUE = "_FillValue"
+
 # Conversion from xarray names to eovar names
-XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS}
+XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -303,6 +297,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         }
         # take the one from xarray if both available ?
         self._attrs.update(xarray_stac_dict)
+        if len(self._data._coords) > 0:
+            self._attrs[COORDINATES] = tuple(self._data._coords)
         return self._attrs
 
     def chunk(
@@ -416,12 +412,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update masked attrs in xarray attrs
-        if valid_min is not None:
-            self._data.attrs[VALID_MIN] = valid_min
-        if valid_max is not None:
-            self._data.attrs[VALID_MAX] = valid_max
         if fill_value is not None:
-            self._data.attrs[FILL_VALUE] = fill_value
+            self._data.attrs[XARRAY_FILL_VALUE] = fill_value
 
         return self
 
@@ -491,26 +483,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self._data.attrs[ADD_OFFSET] = add_offset
 
         # update masked attrs
-        if self.is_masked:
-            if VALID_MIN in self._data.attrs:
-                self._data.attrs[VALID_MIN] = scale_val(
-                    val=self._data.attrs[VALID_MIN],
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
-
-        if VALID_MAX in self._data.attrs:
-            self._data.attrs[VALID_MAX] = scale_val(
-                val=self._data.attrs[VALID_MAX],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
-
-        if FILL_VALUE in self._data.attrs:
-            self._data.attrs[FILL_VALUE] = scale_val(
-                val=self._data.attrs[FILL_VALUE],
+        if XARRAY_FILL_VALUE in self._data.attrs:
+            self._data.attrs[XARRAY_FILL_VALUE] = scale_val(
+                val=self._data.attrs[XARRAY_FILL_VALUE],
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,

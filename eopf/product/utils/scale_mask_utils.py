@@ -2,6 +2,7 @@ from typing import Any, Optional
 
 import dask.array as da
 import numpy as np
+from xarray import DataArray
 
 from eopf.exceptions.errors import MaskingError, ScalingError
 
@@ -43,7 +44,7 @@ def mask_array(
         raise MaskingError(f"{e}")
 
 
-def scale_array(
+def scale_dask_array(
     data: da.Array,
     scale_factor: Optional[np.number[Any]],
     add_offset: Optional[np.number[Any]],
@@ -76,6 +77,49 @@ def scale_array(
         # apply offset if present
         if add_offset is not None:
             data = da.add(data, add_offset)
+
+        # make sure the scaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
+
+        return data
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
+
+def scale_numpy_array(
+    data: DataArray,
+    scale_factor: Optional[np.number[Any]],
+    add_offset: Optional[np.number[Any]],
+    target_dtype: Optional[np.dtype[Any]],
+) -> DataArray:
+    """
+    Scale and/or offset a numpy array
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number[Any]]
+        valid minimum value
+    add_offset : Optional[np.number[Any]]
+        valid maximum value
+    target_dtype: Optional[np.dtype[Any]]
+        force dtype after scaling/offseting
+
+    Returns
+    -------
+    da.Array
+    """
+
+    try:
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            data = DataArray(np.multiply(data, scale_factor))
+
+        # apply offset if present
+        if add_offset is not None:
+            data = DataArray(np.add(data, add_offset))
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:

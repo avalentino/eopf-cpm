@@ -55,7 +55,7 @@ for your variable (here ``x`` and ``y``).
 
 .. jupyter-execute::
 
-   variable._data.assign_coords(x=range(0,128),y=range(0,128))
+   variable.assign_coords(x=range(0,128),y=range(0,128))
 
 Now that we created a new variable and assigned coordinates, let's apply numerical operation on it.
 
@@ -115,7 +115,7 @@ And apply a mask on an existing variable:
 Chunking of EOVariable
 ----------------------
 
-As :py:class:`xarray.DataArray`, we provide some convenience way to work with chunks over EOVariable.
+As :py:class:`xarray.DataArray`, we provide some convenience way to work with dask chunks over EOVariable.
 
 You can retrieve the chunking of :py:class:`~eopf.product.eo_variable.EOVariable`
 with the property :py:attr:`~eopf.product.eo_variable.EOVariable.chunks`
@@ -139,12 +139,72 @@ To plot a variable, you can use :py:mod:`~matplotlib.pyplot`:
 
 .. jupyter-execute::
 
-    (variable*256)._data.plot()
+    (variable*256).plot()
     plt.ylabel("y")
     plt.xlabel("x")
     plt.xlim(0, 128)
     plt.ylim(0, 128)
     plt.draw()
+
+
+Filtering/Subsetting an EOVariable
+----------------------------------
+
+.. Sphinx is not very found of directives and code blocks in the tables.
+.. The "misspelled" variables are therefore listed in this section.
+
+.. spelling:word-list::
+
+    bbox
+    eovar
+    geo
+    loc
+
+
+CPM no longer officially provides a filtering/subsetting function. A legacy subset() function is available be we
+discourage you from using it.
+
+The correct way is to use xarray standard functions on the EOVariable data : https://docs.xarray.dev/en/latest/generated/xarray.DataArray.sel.html
+We wrapped some of these functions within EOVariable such as sel() or isel()
+
+
+.. jupyter-execute::
+
+    from eopf import EOVariable
+    import xarray as xr
+    import numpy as np
+
+    # Create example DataArray
+    time = np.arange('2024-01-01', '2024-01-10', dtype='datetime64[D]')
+    latitude = np.linspace(-90, 90, 10)
+    longitude = np.linspace(-180, 180, 10)
+
+    eovar = EOVariable(data=xr.DataArray(np.random.rand(len(time), len(latitude), len(longitude)),
+                        coords=[time, latitude, longitude],
+                        dims=['time', 'latitude', 'longitude']))
+
+    # Subset by a single time point
+    subset_time = eovar.sel(time='2024-01-05')
+
+    # Subset by a time range
+    subset_time_range = eovar.sel(time=slice('2024-01-02', '2024-01-04'))
+
+    # Subset by latitude and longitude ranges
+    subset_lat_lon_range = eovar.sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
+
+    # Advanced subsetting with conditions
+    subset_condition = eovar.data.where((eovar.data.latitude > -30) & (eovar.data.latitude < 30) &
+                                  (eovar.data.longitude > -60) & (eovar.data.longitude < 60), drop=True)
+
+    # Combined subsetting
+    subset_combined_eovar = eovar.sel(time=slice('2024-01-02', '2024-01-04')).sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
+
+    # Print the subsets
+    print(subset_time)
+    print(subset_time_range)
+    print(subset_lat_lon_range)
+    print(subset_condition)
+    print(subset_combined_eovar)
 
 .. _Common Data Model: https://docs.unidata.ucar.edu/netcdf-java/5.3/userguide/common_data_model_overview.html
 .. _Dask: https://www.dask.org/

@@ -42,7 +42,7 @@ class MemMapAccessor(EOAccessor):
         >>>     packet_length_stop_position_bytes=6,
         >>> )
         >>> memmap_accesssor.open(target_type="uint16")
-        >>> print(memmap_accesssor["(352,368,16)"].data.compute())
+        >>> memmap_accesssor["(352,368,16)"].data.compute()
 
     """
 

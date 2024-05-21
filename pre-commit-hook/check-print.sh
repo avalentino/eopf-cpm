@@ -8,7 +8,7 @@ for file in "$@"; do
     if echo "$file" | grep -q -v 'tests';then
 
       # Check if the file contains the word 'print('
-      if grep 'print(' "$file" | grep -vq '{indent}' ; then
+      if grep 'print(' "$file" | grep -v '{indent}' | grep -vq '>>>' ; then
           echo "Error: print() statement found in $file"
           exit 1
       fi

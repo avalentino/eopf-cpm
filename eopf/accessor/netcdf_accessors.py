@@ -35,24 +35,36 @@ if TYPE_CHECKING:  # pragma: no cover
 @EOAccessorFactory.register_accessor("netcdf")
 class EONetCDFAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor to access NetCDF files of the given URL.
+    It uses internally an other accessor depending on the use case:
+     - In Open mode is uses kerchunk/zarr
+     - In Create is uses Netcdf4Py
 
     Parameters
     ----------
     url: str | AnyPath
-        path to the target store (either an url or an AnyPath object)
+        path to the file (either an url or an AnyPath object)
 
     Attributes
     ----------
     url: str
         path url or the target store
+
+
+    Examples:
+
+    >>> netcdf_accessor = EONetCDFAccessor("S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
+    >>> netcdf_accessor.open()
+    >>> data = netcdf_accessor["x_an"]
+    >>> print(data)
+
     """
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
+        self.__logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -63,15 +75,37 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
+        """
+        Get the netcdf data at [key]
+        Parameters
+        ----------
+        key : str to netcdf variable or coordinates
+
+        Returns
+        -------
+        EOGroup or EOVariable
+        """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         item = self._sub_accessor[key]
+        # Netcdf attrs are decoded
         item.attrs.update(decode_all_attrs(item.attrs))
         return item
 
     # docstr-coverage: inherited
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+
+        Parameters
+        ----------
+        key : data path to set
+        value : value to set
+
+        Returns
+        -------
+
+        """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         self._sub_accessor[key] = value
@@ -87,7 +121,6 @@ class EONetCDFAccessor(EOAccessor):
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         self._sub_accessor.close()
-        self._sub_store = None
         super().close()
 
     # docstr-coverage: inherited
@@ -140,8 +173,8 @@ class EONetCDFAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        return AnyPath(file_path).suffix in [".nc"]
+    def guess_can_read(file_path: str | AnyPath) -> bool:
+        return AnyPath.cast(file_path).suffix in [".nc"]
 
     def _open_with_netcdf4py(
         self,
@@ -206,7 +239,8 @@ class EONetCDFAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("netcdf-dimension")
 class EONetCDFDimensionAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor to access NetCDF format of the given URL.
+    Specific to extract Dimensions infos
 
     Parameters
     ----------
@@ -321,7 +355,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("NcToAttr")
 class EONetCDFDAttrAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor representation to access NetCDF format of the given URL to extract attributes.
 
     Parameters
     ----------
@@ -463,7 +497,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("netcdf-netCDF4py")
 class EONetCDFAccessorNCpy(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL with netCDF4
+    Accessor to access NetCDF format of the given URL with netCDF4
 
     Parameters
     ----------

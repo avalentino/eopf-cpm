@@ -11,11 +11,17 @@ from eopf.accessor.memmap_accessors import (
     MultipleFilesMemMapAccessor,
 )
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidMappingParameters,
     AccessorInvalidMode,
     AccessorRetrieveError,
     MissingArgumentError,
+)
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
 )
 
 
@@ -500,6 +506,30 @@ def test_memmap_open_uint16(EMBEDED_TEST_DATA_FOLDER: str):
         os.path.join(
             EMBEDED_TEST_DATA_FOLDER,
             "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
+        ),
+        primary_header_length_bytes=6,
+        ancillary_header_length_bytes=0,
+        packet_length_start_position_bytes=4,
+        packet_length_stop_position_bytes=6,
+    )
+
+    memmap_accesssor.open(target_type="uint16")
+    # open again
+    memmap_accesssor.open(target_type="uint16")
+    numpy_array = memmap_accesssor["(352,368,16)"].data.compute()
+    assert numpy_array[0] == 16355
+    assert numpy_array.shape[0] == 2
+    memmap_accesssor.close()
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_memmap_open_uint16_s3():
+    memmap_accesssor = MemMapAccessor(
+        AnyPath(
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+            f"/embedbed/MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
+            **dict(S3_CONFIG_REAL),
         ),
         primary_header_length_bytes=6,
         ancillary_header_length_bytes=0,

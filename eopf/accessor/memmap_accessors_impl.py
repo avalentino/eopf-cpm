@@ -34,7 +34,10 @@ def _load_chunk(
 ) -> Any:
 
     with url.open("rb") as f:
-        buffer = np.fromfile(f, dtype=dtype, count=length_to_load_bytes, offset=offset_in_file_bytes)
+        # numpy.fromfile doesn't work with non local filehandle
+        f.seek(offset_in_file_bytes)
+        bytes = f.read(length_to_load_bytes)
+        buffer = np.frombuffer(bytes, dtype=dtype)
     # [] operator is inclusive
     nb_packets = sl.stop - sl.start
     if len(shape) > 1:
@@ -127,6 +130,19 @@ class MultipleFileMemMap:
         return self._to_be_saved
 
     def build_buffer(self, packet_len_bytes: Any) -> None:
+        """
+        Build the internal data buffer to write in case of open(mode=CREATE)
+
+        Parameters
+        ----------
+        packet_len_bytes :
+            length of the packets
+
+        Returns
+        None
+        -------
+
+        """
         if self._buffer is None:
             self._packet_length_bytes = packet_len_bytes + self._primary_header_bytes + self._ancillary_header_bytes + 1
             self._n_packets = packet_len_bytes.size
@@ -145,9 +161,10 @@ class MultipleFileMemMap:
                 raise FileNotFoundError(f"{url} not found")
             try:
                 with url.open("rb") as f:
-                    self._buffer = np.fromfile(f, np.dtype("B"))
+                    bytes = f.read()
+                    self._buffer = np.frombuffer(bytes, np.dtype("B"))
             except IOError as e:
-                raise IOError(f"Error While Opening {url}, {e}!")
+                raise IOError(f"Error While Opening {url}, {e}!") from e
 
             self._n_packets_per_file[url] = 0
             self._packet_length_per_file_bytes[url] = np.zeros(self._incr_step, dtype="uint16")
@@ -293,7 +310,6 @@ class MultipleFileMemMap:
                 return da.from_array(parameter)
             # General case
             output_packets = self._n_packets
-            parameter = np.zeros(output_packets, dtype=output_type)
             shape_one = (output_packets,)
             start_byte = offset_in_bits // 8
             end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1

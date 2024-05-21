@@ -7,6 +7,12 @@ from numpy import testing
 
 from eopf.accessor import EOGribAccessor
 from eopf.accessor.conveniences import open_accessor
+from eopf.common.file_utils import AnyPath
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 
 EXPECTED_GRIB_MSL_ATTR = {
     "GRIB_paramId": 151,
@@ -67,10 +73,29 @@ EXPECTED_GRIB_LAT_ATTR = {
     ],
 )
 def test_grib_store_iter(EMBEDED_TEST_DATA_FOLDER: str, eo_path: str, expected_set: set[str]):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
+    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib")
+    _grib_store_iter(eo_path, expected_set, filein)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "eo_path, expected_set",
+    [
+        ("", {"msl", "tco3", "tcwv", "coordinates"}),
+        ("/", {"msl", "tco3", "tcwv", "coordinates"}),
+        ("coordinates", {"number", "surface", "valid_time", "time", "longitude", "latitude", "step"}),
+    ],
+)
+def test_grib_store_iter_s3(eo_path: str, expected_set: set[str]):
+    filein = AnyPath(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/AUX_ECMWFT.grib", **dict(S3_CONFIG_REAL))
+    _grib_store_iter(eo_path, expected_set, filein)
+
+
+def _grib_store_iter(eo_path, expected_set, filein):
+    grib_store = EOGribAccessor(filein)
     grib_store.open(indexpath="")
     # test attributes
-
     # test iterator
     assert set(grib_store.iter(eo_path)) == expected_set
     grib_store.close()
@@ -92,7 +117,32 @@ def test_grib_store_get_item(
     attrs: dict[str, Any],
     sampled_values: dict[tuple[int, ...], float],
 ):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
+    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib")
+    _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "eo_path, shape, attrs, sampled_values",
+    [
+        ("msl", (9, 9), EXPECTED_GRIB_MSL_ATTR, {(4, 4): 100971.8125}),
+        ("coordinates/longitude", (9,), EXPECTED_GRIB_LON_ATTR, {(4,): 161.3225}),
+        ("coordinates/latitude", (9,), EXPECTED_GRIB_LAT_ATTR, {(4,): -9.534}),
+    ],
+)
+def test_grib_store_get_item_s3(
+    eo_path: str,
+    shape: tuple[int, ...],
+    attrs: dict[str, Any],
+    sampled_values: dict[tuple[int, ...], float],
+):
+    filein = AnyPath(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/AUX_ECMWFT.grib", **dict(S3_CONFIG_REAL))
+    _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape)
+
+
+def _grib_store_get_item(attrs, eo_path, filein, sampled_values, shape):
+    grib_store = EOGribAccessor(filein)
     with open_accessor(grib_store, indexpath=""):
         assert grib_store[eo_path].shape == shape
         print(
@@ -115,7 +165,19 @@ def test_grib_store_get_item(
 
 @pytest.mark.unit
 def test_grib_exceptions(EMBEDED_TEST_DATA_FOLDER: str):
-    grib_store = EOGribAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib"))
+    filein = os.path.join(EMBEDED_TEST_DATA_FOLDER, "AUX_ECMWFT.grib")
+    _grib_exceptions(filein)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_grib_exceptions_s3():
+    filein = AnyPath(f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/AUX_ECMWFT.grib", **dict(S3_CONFIG_REAL))
+    _grib_exceptions(filein)
+
+
+def _grib_exceptions(filein):
+    grib_store = EOGribAccessor(filein)
     with open_accessor(grib_store, indexpath=""):
         with pytest.raises(KeyError):
             set(grib_store.iter("test"))

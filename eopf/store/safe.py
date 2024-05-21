@@ -568,7 +568,12 @@ class EOSafeStore(EOProductStore):
                     eov = self.__getitem__(var_path)
                     self.__logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
+                        self._eop[var_path] = EOVariable(
+                            name=var_path,
+                            data=eov.data,
+                            attrs=eov.attrs,
+                            **self._eov_kwargs,
+                        )
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:

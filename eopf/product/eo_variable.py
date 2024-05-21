@@ -35,8 +35,6 @@ from eopf.common.constants import (
     FLAG_VALUES,
     SCALE_FACTOR,
     UNITS,
-    VALID_MAX,
-    VALID_MIN,
 )
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
@@ -108,12 +106,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
         self._attrs: dict[str, Any] = eovar_attrs
-        # Pop any previously used attrs not to perform it at xarray side
-        xarray_attrs.pop(VALID_MIN, None)
-        xarray_attrs.pop(VALID_MAX, None)
-        xarray_attrs.pop(FILL_VALUE, None)
-        xarray_attrs.pop(SCALE_FACTOR, None)
-        xarray_attrs.pop(ADD_OFFSET, None)
 
         external_dims = xarray_attrs.pop(DIMENSIONS, None)  # ignore data.attrs as if it exists we prefer data.dims
         if isinstance(data, EOVariable):
@@ -382,11 +374,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         from eopf.product.utils.scale_mask_utils import mask_array
 
-        if self.is_masked:
-            warn("Masking not applied: data is already masked", MaskingWarning)
-            # Masking not applied: the EOVar is already masked
-            return self
-
         if mask_apply is None:
             eopf_config = EOConfiguration()
             mask_apply = eopf_config.get("product__mask_and_scale")
@@ -589,14 +576,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self._attrs.pop(ADD_OFFSET, None)
 
         # unscale mask attrs
-        if self.is_masked:
-            if FILL_VALUE in self._data.attrs:
-                self._data.attrs[FILL_VALUE] = unscale_val(
-                    val=self._data.attrs[FILL_VALUE],
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
+        if FILL_VALUE in self._data.attrs:
+            self._data.attrs[FILL_VALUE] = unscale_val(
+                val=self._data.attrs[FILL_VALUE],
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
 
         return self
 

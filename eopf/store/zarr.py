@@ -16,9 +16,9 @@ from eopf.common.file_utils import AnyPath
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions.errors import (
     EOGroupReadError,
+    EOStoreInvalidPathError,
     EOStoreProductAlreadyExistsError,
     EOVariableReadError,
-    EOZarrStoreUrlDoesNotExist,
     StoreInvalidMode,
     StoreLoadFailure,
     StoreWriteFailure,
@@ -79,7 +79,7 @@ class EOZarrStore(EOProductStore):
         -------
         """
         if not EOProductStore.is_valid_url(url):
-            raise EOZarrStoreUrlDoesNotExist(f"The url: {url} does not exist.")
+            raise EOStoreInvalidPathError(f"The url: {url} does not exist.")
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None

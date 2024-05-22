@@ -46,7 +46,9 @@ def check_data(id):
         "valid_formula": {
             "check_id": "check_1",
             "check_version": "0.0.1",
-            "thresholds": [{"name": "K", "value": 10000}],
+            "thresholds": [
+                {"name": "K", "value": 13368936},
+            ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
             "variables_or_attributes": [
                 {"name": "var1", "short_name": "oa01_radiance"},
                 {"name": "var2", "short_name": "oa02_radiance"},
@@ -81,7 +83,7 @@ def check_data(id):
             "check_version": "0.0.1",
             "short_name": "oa01_radiance",
             "valid_min": 0,
-            "valid_max": 1000,
+            "valid_max": 65534,
             "message_if_passed": "PASSED",
             "message_if_failed": "FAILED",
         },

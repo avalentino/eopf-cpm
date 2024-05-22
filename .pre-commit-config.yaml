@@ -9,6 +9,7 @@ repos:
     -   id: end-of-file-fixer
     -   id: trailing-whitespace
     -   id: check-toml
+    -   id: check-xml
     -   id: check-json
         exclude: |
             (?x)^(
@@ -51,6 +52,10 @@ repos:
     rev: v3.1.0
     hooks:
     -   id: add-trailing-comma
+-   repo: https://github.com/lsst-ts/pre-commit-xmllint
+    rev: v1.0.0
+    hooks:
+    - id: format-xmllint
 -   repo: https://github.com/yunojuno/pre-commit-xenon
     rev: cc59b0431a5d072786b59430e9b342b2881064f6
     hooks:

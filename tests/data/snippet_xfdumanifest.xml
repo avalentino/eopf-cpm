@@ -36,7 +36,7 @@
         </xmlData>
       </metadataWrap>
     </metadataObject>
-     <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
       <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
         <xmlData>
           <sentinel3:generalProductInformation>

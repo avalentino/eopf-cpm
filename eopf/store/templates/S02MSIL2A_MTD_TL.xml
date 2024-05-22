@@ -1,3 +1,4 @@
+<?xml version="1.0"?>
 <ns0:Level-2A_Tile_ID xmlns:ns0="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd /dpc/app/s2ipf/FORMAT_METADATA_TILE_L1C/05.01.01/scripts/../../../schemas/14.08.01/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd">Not Available<ns0:General_Info>Not Available<L1C_TILE_ID metadataLevel="Brief">Not Available</L1C_TILE_ID>
     <TILE_ID metadataLevel="Brief">{{ PRODUCT['other_metadata']['UTM_zone_identification'] }}</TILE_ID>
     <DATASTRIP_ID metadataLevel="Standard">Not Available</DATASTRIP_ID>

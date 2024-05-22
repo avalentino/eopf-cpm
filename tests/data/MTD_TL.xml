@@ -216,7 +216,6 @@
           </Values_List>
         </Azimuth>
       </Viewing_Incidence_Angles_Grids>
-
       <Viewing_Incidence_Angles_Grids bandId="1" detectorId="1">
         <Zenith>
           <COL_STEP unit="m">5000</COL_STEP>

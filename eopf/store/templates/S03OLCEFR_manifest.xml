@@ -1,331 +1,96 @@
-<ns0:XFDU xmlns:ns0="urn:ccsds:schema:xfdu:1" xmlns:ns1="http://www.esa.int/safe/sentinel/1.1" xmlns:ns2="http://www.opengis.net/gml" xmlns:ns3="http://www.esa.int/safe/sentinel/sentinel-3/1.0" xmlns:ns4="http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0" version="esa/safe/sentinel/sentinel-3/olci/level-1/1.0">Not Available<informationPackageMap>Not Available<ns0:contentUnit ID="packageUnit" unitType="Information Package" textInfo="SENTINEL-3 OLCI Level 1 Earth Observation Full Resolution Product" dmdID="acquisitionPeriod platform measurementOrbitReference measurementQualityInformation processing measurementFrameSet generalProductInformation olciProductInformation" pdiID="processing">Not Available<ns0:contentUnit ID="Oa01_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa01" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa01_radianceData" />
+<?xml version="1.0"?>
+<ns0:XFDU xmlns:ns0="urn:ccsds:schema:xfdu:1" xmlns:ns1="http://www.esa.int/safe/sentinel/1.1" xmlns:ns2="http://www.opengis.net/gml" xmlns:ns3="http://www.esa.int/safe/sentinel/sentinel-3/1.0" xmlns:ns4="http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0" version="esa/safe/sentinel/sentinel-3/olci/level-1/1.0">Not Available<informationPackageMap>Not Available<ns0:contentUnit ID="packageUnit" unitType="Information Package" textInfo="SENTINEL-3 OLCI Level 1 Earth Observation Full Resolution Product" dmdID="acquisitionPeriod platform measurementOrbitReference measurementQualityInformation processing measurementFrameSet generalProductInformation olciProductInformation" pdiID="processing">Not Available<ns0:contentUnit ID="Oa01_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa01" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa01_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa02_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa02" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa02_radianceData" />
+      <ns0:contentUnit ID="Oa02_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa02" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa02_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa03_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa03" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa03_radianceData" />
+      <ns0:contentUnit ID="Oa03_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa03" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa03_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa04_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa04" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa04_radianceData" />
+      <ns0:contentUnit ID="Oa04_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa04" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa04_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa05_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa05" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa05_radianceData" />
+      <ns0:contentUnit ID="Oa05_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa05" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa05_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa06_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa06" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa06_radianceData" />
+      <ns0:contentUnit ID="Oa06_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa06" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa06_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa07_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa07" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa07_radianceData" />
+      <ns0:contentUnit ID="Oa07_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa07" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa07_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa08_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa08" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa08_radianceData" />
+      <ns0:contentUnit ID="Oa08_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa08" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa08_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa09_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa09" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa09_radianceData" />
+      <ns0:contentUnit ID="Oa09_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa09" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa09_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa10_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa10" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa10_radianceData" />
+      <ns0:contentUnit ID="Oa10_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa10" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa10_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa11_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa11" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa11_radianceData" />
+      <ns0:contentUnit ID="Oa11_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa11" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa11_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa12_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa12" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa12_radianceData" />
+      <ns0:contentUnit ID="Oa12_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa12" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa12_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa13_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa13" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa13_radianceData" />
+      <ns0:contentUnit ID="Oa13_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa13" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa13_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa14_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa14" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa14_radianceData" />
+      <ns0:contentUnit ID="Oa14_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa14" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa14_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa15_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa15" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa15_radianceData" />
+      <ns0:contentUnit ID="Oa15_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa15" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa15_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa16_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa16" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa16_radianceData" />
+      <ns0:contentUnit ID="Oa16_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa16" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa16_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa17_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa17" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa17_radianceData" />
+      <ns0:contentUnit ID="Oa17_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa17" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa17_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa18_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa18" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa18_radianceData" />
+      <ns0:contentUnit ID="Oa18_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa18" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa18_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa19_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa19" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa19_radianceData" />
+      <ns0:contentUnit ID="Oa19_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa19" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa19_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa20_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa20" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa20_radianceData" />
+      <ns0:contentUnit ID="Oa20_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa20" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa20_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="Oa21_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa21" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa21_radianceData" />
+      <ns0:contentUnit ID="Oa21_radianceUnit" unitType="Measurement Data Unit" textInfo="TOA radiance for OLCI acquisition band Oa21" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsAnnotation">Not Available<dataObjectPointer dataObjectID="Oa21_radianceData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="geoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Geo Coordinates Annotations" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="geoCoordinatesData" />
+      <ns0:contentUnit ID="geoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Geo Coordinates Annotations" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="geoCoordinatesData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="instrumentDataUnit" unitType="Annotation Data Unit" textInfo="Instrument Annotation" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsData">Not Available<dataObjectPointer dataObjectID="instrumentDataData" />
+      <ns0:contentUnit ID="instrumentDataUnit" unitType="Annotation Data Unit" textInfo="Instrument Annotation" dmdID="geoCoordinatesAnnotation timeCoordinatesAnnotation qualityFlagsData">Not Available<dataObjectPointer dataObjectID="instrumentDataData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="qualityFlagsUnit" unitType="Annotation Data Unit" textInfo="Quality flags" dmdID="timeCoordinatesAnnotation geoCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="qualityFlagsData" />
+      <ns0:contentUnit ID="qualityFlagsUnit" unitType="Annotation Data Unit" textInfo="Quality flags" dmdID="timeCoordinatesAnnotation geoCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="qualityFlagsData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="removedPixelsUnit" unitType="Measurement Data Unit" textInfo="Removed Pixels information used for SYN L1c reconstruction" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="removedPixelsData" />
+      <ns0:contentUnit ID="removedPixelsUnit" unitType="Measurement Data Unit" textInfo="Removed Pixels information used for SYN L1c reconstruction" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="removedPixelsData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="tieGeoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geo Coordinate Annotations" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieGeoCoordinatesData" />
+      <ns0:contentUnit ID="tieGeoCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geo Coordinate Annotations" dmdID="timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieGeoCoordinatesData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="tieGeometriesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geometries Annotations" dmdID="tieGeoCoordinatesAnnotation timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieGeometriesData" />
+      <ns0:contentUnit ID="tieGeometriesUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Geometries Annotations" dmdID="tieGeoCoordinatesAnnotation timeCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieGeometriesData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="tieMeteoUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Meteo Annotations" dmdID="timeCoordinatesAnnotation tieGeoCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieMeteoData" />
+      <ns0:contentUnit ID="tieMeteoUnit" unitType="Annotation Data Unit" textInfo="Tie-Point Meteo Annotations" dmdID="timeCoordinatesAnnotation tieGeoCoordinatesAnnotation">Not Available<dataObjectPointer dataObjectID="tieMeteoData"/>
       </ns0:contentUnit>
-      <ns0:contentUnit ID="timeCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Time Coordinates Annotations">Not Available<dataObjectPointer dataObjectID="timeCoordinatesData" />
+      <ns0:contentUnit ID="timeCoordinatesUnit" unitType="Annotation Data Unit" textInfo="Time Coordinates Annotations">Not Available<dataObjectPointer dataObjectID="timeCoordinatesData"/>
       </ns0:contentUnit>
     </ns0:contentUnit>
   </informationPackageMap>
-  <metadataSection>
-    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
-        <xmlData>
-            <ns1:acquisitionPeriod>
-              <ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime>
-              <ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime>
-            </ns1:acquisitionPeriod>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
-        <xmlData>
-            <ns1:platform>
-            <ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier>
-            <ns1:familyName>Not Available</ns1:familyName>
-            <ns1:number>Not Available</ns1:number>
-            <ns1:instrument>
-              <ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName>
-              <ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode>
-            </ns1:instrument>
-          </ns1:platform>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
-      <xmlData>
-        <ns1:frameSet>
-            <ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
-              <ns2:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList>
-            </ns1:footPrint>
-          </ns1:frameSet>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
-        <xmlData>
-          <ns3:generalProductInformation>
-            <ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName>
-            <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType>
-            <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness>
-            <ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection>
-            <ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
-            <ns3:productSize>Not Available</ns3:productSize>
-            <ns3:dumpInformation>
-              <ns3:granuleNumber>Not Available</ns3:granuleNumber>
-              <ns3:granulePosition>Not Available</ns3:granulePosition>
-              <ns3:dumpStart>Not Available</ns3:dumpStart>
-              <ns3:receivingGroundStation>Not Available</ns3:receivingGroundStation>
-              <ns3:receivingStartTime>Not Available</ns3:receivingStartTime>
-              <ns3:receivingStopTime>Not Available</ns3:receivingStopTime>
-            </ns3:dumpInformation>
-            <ns3:dispositionMode>Not Available</ns3:dispositionMode>
-            <ns3:productUnit>
-              <ns3:type>{{ PRODUCT["other_metadata"]['product_unit']['type'] }}</ns3:type>
-              <ns3:duration>{{ PRODUCT["other_metadata"]['product_unit']['duration'] }}</ns3:duration>
-              <ns3:alongtrackCoordinate>{{ PRODUCT["other_metadata"]['product_unit']['alongtrack_coordinate'] }}</ns3:alongtrackCoordinate>
-            </ns3:productUnit>
-          </ns3:generalProductInformation>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="olciProductInformation" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Olci Product Information">
-        <xmlData>
-          <ns4:olciProductInformation>
-            <ns4:classificationSummary>
-              <ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][5]['percent'] }}" />
-              <ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][7]['percent'] }}" />
-              <ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][8]['percent'] }}" />
-              <ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][9]['percent'] }}" />
-              <ns3:brightPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][6]['percent'] }}" />
-            </ns4:classificationSummary>
-            <ns4:measurementAccuracy>{{ PRODUCT["other_metadata"]['data_information']['measurement_accuracy'] }}</ns4:measurementAccuracy>
-            <ns4:accuracyReference>{{ PRODUCT["other_metadata"]['data_information']['accuracy_reference'] }}</ns4:accuracyReference>
-            <ns4:imageSize>
-              <ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows>
-              <ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns>
-            </ns4:imageSize>
-            <ns4:pixelQualitySummary>
-              <ns4:invalidPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['percent'] }}" />
-              <ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['percent'] }}" />
-              <ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['percent'] }}" />
-              <ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['percent'] }}" />
-              <ns4:dubiousSamples value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['percent'] }}" />
-            </ns4:pixelQualitySummary>
-            <ns4:ecmwfType timeRelevance="{{ PRODUCT['other_metadata']['meteo']['missing_time'] }}">{{ PRODUCT['other_metadata']['meteo']['type'] }}</ns4:ecmwfType>
-            <ns4:earthSunDistance>{{ PRODUCT["other_metadata"]['data_information']['earth_sun_distance'] }}</ns4:earthSunDistance>
-            <ns4:oclStatus>{{ PRODUCT["other_metadata"]['data_information']['ocl_status'] }}</ns4:oclStatus>
-            <ns4:samplingParameters>
-              <ns4:alTimeSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['along_track_time'] }}</ns4:alTimeSampling>
-              <ns4:alSpatialSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['along_track_distance'] }}</ns4:alSpatialSampling>
-              <ns4:acSpatialSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['across_track_distance'] }}</ns4:acSpatialSampling>
-              <ns4:rowsPerTiePoint>{{ PRODUCT["other_metadata"]['data_information']['sampling']['rows_per_tiepoint'] }}</ns4:rowsPerTiePoint>
-              <ns4:columnsPerTiePoint>{{ PRODUCT["other_metadata"]['data_information']['sampling']['columns_per_tiepoint'] }}</ns4:columnsPerTiePoint>
-            </ns4:samplingParameters>
-            <ns4:bandDescriptions bands="21">
-              <ns3:band name="Oa01">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa02">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa03">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa04">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa05">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['center_wavelength']  / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa06">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa07">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa08">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa09">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa10">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa11">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa12">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa13">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa14">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa15">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa16">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa17">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa18">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa19">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa20">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-              <ns3:band name="Oa21">
-                <ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['center_wavelength'] / 1000 }}</ns3:centralWavelength>
-                <ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['full_width_half_max'] / 1000 }}</ns3:bandwidth>
-              </ns3:band>
-            </ns4:bandDescriptions>
-          </ns4:olciProductInformation>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
-      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
-        <xmlData>
-          <ns1:orbitReference>
-            <ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber>
-            <ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber>
-            <ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['absolute_pass_number'] }}</ns1:passNumber>
-            <ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['relative_pass_number'] }}</ns1:relativePassNumber>
-            <ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber>
-            <ns1:phaseIdentifier>{{ PRODUCT["other_metadata"]['phase_identifier'] }}</ns1:phaseIdentifier>
-            <ns1:elementSet>
-              <ns1:ephemeris>
-                <ns1:epoch type="TAI">{{ PRODUCT["other_metadata"]['ephemeris']['start']['TAI'] }}</ns1:epoch>
-                <ns1:epoch type="UTC">{{ PRODUCT["other_metadata"]['ephemeris']['start']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ PRODUCT["other_metadata"]['ephemeris']['start']['UT1'] }}</ns1:epoch>
-                <ns1:position>
-                  <ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['z'] }}</ns1:z>
-                </ns1:position>
-                <ns1:velocity>
-                  <ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['z'] }}</ns1:z>
-                </ns1:velocity>
-              </ns1:ephemeris>
-              <ns1:ephemeris>
-                <ns1:epoch type="TAI">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['TAI'] }}</ns1:epoch>
-                <ns1:epoch type="UTC">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['UTC'] }}</ns1:epoch>
-                <ns1:epoch type="UT1">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['UT1'] }}</ns1:epoch>
-                <ns1:position>
-                  <ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['z'] }}</ns1:z>
-                </ns1:position>
-                <ns1:velocity>
-                  <ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['x'] }}</ns1:x>
-                  <ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['y'] }}</ns1:y>
-                  <ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['z'] }}</ns1:z>
-                </ns1:velocity>
-              </ns1:ephemeris>
-            </ns1:elementSet>
-          </ns1:orbitReference>
-        </xmlData>
-      </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">Not Available<xmlData>Not Available<ns1:qualityInformation>Not Available<ns1:extension>Not Available<ns3:productQuality>Not Available<ns3:onlineQualityCheck>Not Available</ns3:onlineQualityCheck>
+  <metadataSection><metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period"><xmlData><ns1:acquisitionPeriod><ns1:startTime>{{ PRODUCT['stac_discovery']['properties']['start_datetime'] }}</ns1:startTime><ns1:stopTime>{{ PRODUCT['stac_discovery']['properties']['end_datetime'] }}</ns1:stopTime></ns1:acquisitionPeriod></xmlData></metadataWrap></metadataObject><metadataObject ID="platform" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description"><xmlData><ns1:platform><ns1:nssdcIdentifier>{{ PRODUCT['stac_discovery']['properties']['platform'][:-1] }}</ns1:nssdcIdentifier><ns1:familyName>Not Available</ns1:familyName><ns1:number>Not Available</ns1:number><ns1:instrument><ns1:familyName abbreviation="{{ PRODUCT['stac_discovery']['properties']['instrument'] }}">Not Available</ns1:familyName><ns1:mode identifier="EO">{{ PRODUCT['stac_discovery']['properties']['eopf:instrument_mode'] }}</ns1:mode></ns1:instrument></ns1:platform></xmlData></metadataWrap></metadataObject><metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set"><xmlData><ns1:frameSet><ns1:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326"><ns2:posList>{% for coord in PRODUCT['stac_discovery']['geometry']['coordinates'] %}{{ coord }} {% endfor %}</ns2:posList></ns1:footPrint></ns1:frameSet></xmlData></metadataWrap></metadataObject><metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information"><xmlData><ns3:generalProductInformation><ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName><ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType><ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness><ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection><ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime><ns3:productSize>Not Available</ns3:productSize><ns3:dumpInformation><ns3:granuleNumber>Not Available</ns3:granuleNumber><ns3:granulePosition>Not Available</ns3:granulePosition><ns3:dumpStart>Not Available</ns3:dumpStart><ns3:receivingGroundStation>Not Available</ns3:receivingGroundStation><ns3:receivingStartTime>Not Available</ns3:receivingStartTime><ns3:receivingStopTime>Not Available</ns3:receivingStopTime></ns3:dumpInformation><ns3:dispositionMode>Not Available</ns3:dispositionMode><ns3:productUnit><ns3:type>{{ PRODUCT["other_metadata"]['product_unit']['type'] }}</ns3:type><ns3:duration>{{ PRODUCT["other_metadata"]['product_unit']['duration'] }}</ns3:duration><ns3:alongtrackCoordinate>{{ PRODUCT["other_metadata"]['product_unit']['alongtrack_coordinate'] }}</ns3:alongtrackCoordinate></ns3:productUnit></ns3:generalProductInformation></xmlData></metadataWrap></metadataObject><metadataObject ID="olciProductInformation" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Olci Product Information"><xmlData><ns4:olciProductInformation><ns4:classificationSummary><ns3:salineWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][5]['percent'] }}"/><ns3:coastalPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][7]['percent'] }}"/><ns3:freshInlandWaterPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][8]['percent'] }}"/><ns3:tidalRegionPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][9]['percent'] }}"/><ns3:brightPixels percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][6]['percent'] }}"/></ns4:classificationSummary><ns4:measurementAccuracy>{{ PRODUCT["other_metadata"]['data_information']['measurement_accuracy'] }}</ns4:measurementAccuracy><ns4:accuracyReference>{{ PRODUCT["other_metadata"]['data_information']['accuracy_reference'] }}</ns4:accuracyReference><ns4:imageSize><ns3:rows>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['rows'] }}</ns3:rows><ns3:columns>{{ PRODUCT['stac_discovery']['properties']['eopf:image_size'][0]['columns'] }}</ns3:columns></ns4:imageSize><ns4:pixelQualitySummary><ns4:invalidPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][0]['percent'] }}"/><ns4:cosmeticPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][1]['percent'] }}"/><ns4:duplicatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][2]['percent'] }}"/><ns4:saturatedPixels value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][3]['percent'] }}"/><ns4:dubiousSamples value="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['count'] }}" percentage="{{ PRODUCT['stac_discovery']['properties']['eopf:pixel_classification'][4]['percent'] }}"/></ns4:pixelQualitySummary><ns4:ecmwfType timeRelevance="{{ PRODUCT['other_metadata']['meteo']['missing_time'] }}">{{ PRODUCT['other_metadata']['meteo']['type'] }}</ns4:ecmwfType><ns4:earthSunDistance>{{ PRODUCT["other_metadata"]['data_information']['earth_sun_distance'] }}</ns4:earthSunDistance><ns4:oclStatus>{{ PRODUCT["other_metadata"]['data_information']['ocl_status'] }}</ns4:oclStatus><ns4:samplingParameters><ns4:alTimeSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['along_track_time'] }}</ns4:alTimeSampling><ns4:alSpatialSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['along_track_distance'] }}</ns4:alSpatialSampling><ns4:acSpatialSampling>{{ PRODUCT["other_metadata"]['data_information']['sampling']['across_track_distance'] }}</ns4:acSpatialSampling><ns4:rowsPerTiePoint>{{ PRODUCT["other_metadata"]['data_information']['sampling']['rows_per_tiepoint'] }}</ns4:rowsPerTiePoint><ns4:columnsPerTiePoint>{{ PRODUCT["other_metadata"]['data_information']['sampling']['columns_per_tiepoint'] }}</ns4:columnsPerTiePoint></ns4:samplingParameters><ns4:bandDescriptions bands="21"><ns3:band name="Oa01"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][0]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa02"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][1]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa03"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][2]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa04"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][3]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa05"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['center_wavelength']  / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][4]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa06"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][5]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa07"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][6]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa08"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][7]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa09"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][8]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa10"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][9]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa11"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][10]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa12"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][11]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa13"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][12]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa14"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][13]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa15"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][14]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa16"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][15]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa17"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][16]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa18"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][17]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa19"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][18]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa20"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][19]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band><ns3:band name="Oa21"><ns3:centralWavelength>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['center_wavelength'] / 1000 }}</ns3:centralWavelength><ns3:bandwidth>{{ PRODUCT['stac_discovery']['properties']['eo:bands'][20]['full_width_half_max'] / 1000 }}</ns3:bandwidth></ns3:band></ns4:bandDescriptions></ns4:olciProductInformation></xmlData></metadataWrap></metadataObject><metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD"><metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference"><xmlData><ns1:orbitReference><ns1:orbitNumber type="start" groundTrackDirection="{{ PRODUCT['stac_discovery']['properties']['sat:orbit_state'] }}">{{ PRODUCT['stac_discovery']['properties']['sat:absolute_orbit'] }}</ns1:orbitNumber><ns1:relativeOrbitNumber type="start" groundTrackDirection="descending">{{ PRODUCT['stac_discovery']['properties']['sat:relative_orbit'] }}</ns1:relativeOrbitNumber><ns1:passNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['absolute_pass_number'] }}</ns1:passNumber><ns1:relativePassNumber type="start" groundTrackDirection="descending">{{ PRODUCT["other_metadata"]['relative_pass_number'] }}</ns1:relativePassNumber><ns1:cycleNumber>{{ PRODUCT["other_metadata"]['cycle_number'] }}</ns1:cycleNumber><ns1:phaseIdentifier>{{ PRODUCT["other_metadata"]['phase_identifier'] }}</ns1:phaseIdentifier><ns1:elementSet><ns1:ephemeris><ns1:epoch type="TAI">{{ PRODUCT["other_metadata"]['ephemeris']['start']['TAI'] }}</ns1:epoch><ns1:epoch type="UTC">{{ PRODUCT["other_metadata"]['ephemeris']['start']['UTC'] }}</ns1:epoch><ns1:epoch type="UT1">{{ PRODUCT["other_metadata"]['ephemeris']['start']['UT1'] }}</ns1:epoch><ns1:position><ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['x'] }}</ns1:x><ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['y'] }}</ns1:y><ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['start']['position']['z'] }}</ns1:z></ns1:position><ns1:velocity><ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['x'] }}</ns1:x><ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['y'] }}</ns1:y><ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['start']['velocity']['z'] }}</ns1:z></ns1:velocity></ns1:ephemeris><ns1:ephemeris><ns1:epoch type="TAI">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['TAI'] }}</ns1:epoch><ns1:epoch type="UTC">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['UTC'] }}</ns1:epoch><ns1:epoch type="UT1">{{ PRODUCT["other_metadata"]['ephemeris']['stop']['UT1'] }}</ns1:epoch><ns1:position><ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['x'] }}</ns1:x><ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['y'] }}</ns1:y><ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['position']['z'] }}</ns1:z></ns1:position><ns1:velocity><ns1:x>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['x'] }}</ns1:x><ns1:y>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['y'] }}</ns1:y><ns1:z>{{ PRODUCT["other_metadata"]['ephemeris']['stop']['velocity']['z'] }}</ns1:z></ns1:velocity></ns1:ephemeris></ns1:elementSet></ns1:orbitReference></xmlData></metadataWrap></metadataObject><metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">Not Available<xmlData>Not Available<ns1:qualityInformation>Not Available<ns1:extension>Not Available<ns3:productQuality>Not Available<ns3:onlineQualityCheck>Not Available</ns3:onlineQualityCheck>
                 <ns3:degradationFlags>Not Available</ns3:degradationFlags>
               </ns3:productQuality>
             </ns1:extension>
           </ns1:qualityInformation>
         </xmlData>
       </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T13:53:45.000000" stop="2022-01-17T13:53:47.648154">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-              <ns1:software name="PUG" version="03.39" />
+    </metadataObject><metadataObject ID="processing" classification="PROVENANCE" category="PDI">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">Not Available<xmlData>Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T13:53:45.000000" stop="2022-01-17T13:53:47.648154">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+              <ns1:software name="PUG" version="03.39"/>
             </ns1:facility>
-            <ns1:resource name="S3IPF PDS 004.1 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification" version="2.4" />
-            <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7" />
-            <ns1:resource name="S3A_OL_1_EFR____20220116T092616_20220116T101009_20220117T100024_2633_081_036______LN1_O_NT_002.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T10:00:13.478440" stop="2022-01-17T12:04:08.662465">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                  <ns1:software name="IPF-OL-1-EO" version="06.11" />
+            <ns1:resource name="S3IPF PDS 004.1 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification" version="2.4"/>
+            <ns1:resource name="Metadata Specification, Excel document S3IPF.PDS.008" role="Metadata Specification" version="3.7"/>
+            <ns1:resource name="S3A_OL_1_EFR____20220116T092616_20220116T101009_20220117T100024_2633_081_036______LN1_O_NT_002.SEN3" role="L1 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-17T10:00:13.478440" stop="2022-01-17T12:04:08.662465">Not Available<ns1:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                  <ns1:software name="IPF-OL-1-EO" version="06.11"/>
                 </ns1:facility>
-                <ns1:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:01:11.702968" stop="2022-01-16T11:01:22.049029">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="IPF-0" version="06.13" />
+                <ns1:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105751_20220116T110113_6033_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:01:11.702968" stop="2022-01-16T11:01:22.049029">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="IPF-0" version="06.13"/>
                     </ns1:facility>
                     <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
                     <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
@@ -333,23 +98,23 @@
                     <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:08:11.839736" stop="2022-01-16T11:08:21.215166">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="IPF-0" version="06.13" />
+                <ns1:resource name="S3A_TM_0_NAT____20220116T091718_20220116T105758_20220116T110812_6039_081_036______LN1_O_AL_002.SEN3" role="L0 Product;Orbit File">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:08:11.839736" stop="2022-01-16T11:08:21.215166">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="IPF-0" version="06.13"/>
                     </ns1:facility>
                     <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
                     <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                       </ns1:processing>
                     </ns1:resource>
@@ -357,12 +122,12 @@
                     <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_0_EFR____20220116T092616_20220116T101009_20220116T111542_2633_081_036______LN1_O_NT_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:13:28.555998" stop="2022-01-16T11:16:27.342443">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="PUG" version="03.39" />
+                <ns1:resource name="S3A_OL_0_EFR____20220116T092616_20220116T101009_20220116T111542_2633_081_036______LN1_O_NT_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-16T11:13:28.555998" stop="2022-01-16T11:16:27.342443">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="PUG" version="03.39"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF PDS 001 - i1r1 - Product Data Format Specification - Level 0" role="Applicable Document" version="1.6">Not Available</ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T092616_20220116T092814_20220116T110931_0118_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.483934" stop="2022-01-16T11:09:39.849356">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T092616_20220116T092814_20220116T110931_0118_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.483934" stop="2022-01-16T11:09:39.849356">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -376,8 +141,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T092814_20220116T093014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.176697" stop="2022-01-16T11:09:39.911405">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T092814_20220116T093014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.176697" stop="2022-01-16T11:09:39.911405">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -391,8 +156,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T093014_20220116T093214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.699428" stop="2022-01-16T11:09:41.225610">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T093014_20220116T093214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.699428" stop="2022-01-16T11:09:41.225610">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -406,8 +171,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T093214_20220116T093414_20220116T110951_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:49.118588" stop="2022-01-16T11:10:00.371589">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T093214_20220116T093414_20220116T110951_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:49.118588" stop="2022-01-16T11:10:00.371589">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -421,8 +186,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T093414_20220116T093614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.582299" stop="2022-01-16T11:09:40.671375">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T093414_20220116T093614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.582299" stop="2022-01-16T11:09:40.671375">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -436,8 +201,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T093614_20220116T093814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.982499" stop="2022-01-16T11:09:40.640501">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T093614_20220116T093814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.982499" stop="2022-01-16T11:09:40.640501">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -451,8 +216,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T093814_20220116T094014_20220116T110937_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:34.950714" stop="2022-01-16T11:09:50.243658">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T093814_20220116T094014_20220116T110937_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:34.950714" stop="2022-01-16T11:09:50.243658">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -466,8 +231,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T094014_20220116T094214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.578632" stop="2022-01-16T11:10:03.895859">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T094014_20220116T094214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.578632" stop="2022-01-16T11:10:03.895859">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -481,8 +246,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T094214_20220116T094414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.880416" stop="2022-01-16T11:09:40.488681">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T094214_20220116T094414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.880416" stop="2022-01-16T11:09:40.488681">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -496,8 +261,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T094414_20220116T094614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.402931" stop="2022-01-16T11:10:03.657455">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T094414_20220116T094614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.402931" stop="2022-01-16T11:10:03.657455">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -511,8 +276,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T094614_20220116T094814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.518732" stop="2022-01-16T11:10:03.646587">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T094614_20220116T094814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.518732" stop="2022-01-16T11:10:03.646587">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -526,8 +291,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T094814_20220116T095014_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.370422" stop="2022-01-16T11:10:04.468429">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T094814_20220116T095014_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.370422" stop="2022-01-16T11:10:04.468429">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -541,8 +306,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T095014_20220116T095214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.256422" stop="2022-01-16T11:09:40.229621">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T095014_20220116T095214_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.256422" stop="2022-01-16T11:09:40.229621">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -556,8 +321,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T095214_20220116T095414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.734669" stop="2022-01-16T11:09:40.430511">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T095214_20220116T095414_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.734669" stop="2022-01-16T11:09:40.430511">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -571,8 +336,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T095414_20220116T095614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.455991" stop="2022-01-16T11:09:40.833321">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T095414_20220116T095614_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.455991" stop="2022-01-16T11:09:40.833321">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -586,8 +351,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T095614_20220116T095814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.448802" stop="2022-01-16T11:10:03.662667">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T095614_20220116T095814_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.448802" stop="2022-01-16T11:10:03.662667">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -601,8 +366,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T095814_20220116T100014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.710816" stop="2022-01-16T11:09:40.281046">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T095814_20220116T100014_20220116T110931_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:29.710816" stop="2022-01-16T11:09:40.281046">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -616,8 +381,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T100014_20220116T100214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.216659" stop="2022-01-16T11:10:03.496314">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T100014_20220116T100214_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.216659" stop="2022-01-16T11:10:03.496314">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -631,8 +396,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T100214_20220116T100414_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.280570" stop="2022-01-16T11:10:03.652461">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T100214_20220116T100414_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.280570" stop="2022-01-16T11:10:03.652461">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -646,8 +411,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T100414_20220116T100614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.393670" stop="2022-01-16T11:10:04.497980">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T100414_20220116T100614_20220116T110955_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:53.393670" stop="2022-01-16T11:10:04.497980">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -661,8 +426,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T100614_20220116T100814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:30.094104" stop="2022-01-16T11:09:42.036280">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T100614_20220116T100814_20220116T110932_0119_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:30.094104" stop="2022-01-16T11:09:42.036280">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -676,8 +441,8 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105809_20220116T110053_6033______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_EFR____20220116T100814_20220116T101009_20220116T110954_0115_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:52.644211" stop="2022-01-16T11:10:03.449458">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_EFR____20220116T100814_20220116T101009_20220116T110954_0115_081_036______LN1_O_NR_002.SEN3" role="L0 Product" version="1.6">Not Available<ns1:processing name="DataProcessing" start="2022-01-16T11:09:52.644211" stop="2022-01-16T11:10:03.449458">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -691,40 +456,40 @@
                         <ns1:resource name="S3A_TM_0_NAT__G_20220116T091736_20220116T105816_20220116T110743_6040______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Orbit File" version="1.6">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220113T000000_20220123T000000_20220116T065250___________________EUM_O_AL_001.SEN3" role="Orbit File" version="1.6">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_OPER_MPL_ORBRES_20220113T000000_20220123T000000_0001.EOF" role="Raw Data" version="0001">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File" version="1.6">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File" version="1.6">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_RAC____20220114T192834_20220114T192920_20220114T201911_0045_081_013______LN1_O_NR_002.SEN3" role="L1 Product;OLCI calibration product containing dark offset and gain coefficients from radiometric calibration">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-14T20:18:59.828708" stop="2022-01-14T20:19:11.957322">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="IPF-OL-1-RAC" version="06.11" />
+                <ns1:resource name="S3A_OL_1_RAC____20220114T192834_20220114T192920_20220114T201911_0045_081_013______LN1_O_NR_002.SEN3" role="L1 Product;OLCI calibration product containing dark offset and gain coefficients from radiometric calibration">Not Available<ns1:processing name="DataProcessing" outputLevel="1" start="2022-01-14T20:18:59.828708" stop="2022-01-14T20:19:11.957322">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="IPF-OL-1-RAC" version="06.11"/>
                     </ns1:facility>
-                    <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
-                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
@@ -732,23 +497,23 @@
                         <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200916_20220114T201841_6021_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:40.573596" stop="2022-01-14T20:18:49.929957">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200916_20220114T201841_6021_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:40.573596" stop="2022-01-14T20:18:49.929957">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
                         <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
-                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
@@ -756,24 +521,24 @@
                         <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_0_CR0____20220114T192834_20220114T192920_20220114T201842_0045_081_013______LN1_O_NR_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:41.133042" stop="2022-01-14T20:18:51.313145">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="IPF-0" version="06.13" />
+                    <ns1:resource name="S3A_OL_0_CR0____20220114T192834_20220114T192920_20220114T201842_0045_081_013______LN1_O_NR_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:18:41.133042" stop="2022-01-14T20:18:51.313145">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="IPF-0" version="06.13"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
-                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="ADC" version="2.0" />
+                        <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="ADC" version="2.0"/>
                             </ns1:facility>
                           </ns1:processing>
                         </ns1:resource>
                         <ns1:resource name="S3A_OL_0_CR___G_20220114T184355_20220114T192938_20220114T201820_2742______________SVL_O_NR_OPE.ISIP" role="L0PP Granule">Not Available</ns1:resource>
                         <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="Orbit File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="IPF-0" version="06.13" />
+                        <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="IPF-0" version="06.13"/>
                             </ns1:facility>
                             <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                             <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -785,8 +550,8 @@
                           </ns1:processing>
                         </ns1:resource>
                         <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="Orbit File">Not Available</ns1:resource>
-                        <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE" />
-                              <ns1:software name="IPF-0" version="06.13" />
+                        <ns1:resource name="S3A_TM_0_NAT____20220114T182855_20220114T200911_20220114T201141_6016_081_013______LN1_O_AL_002.SEN3" role="L0 Product">Not Available<ns1:processing name="DataProcessing" outputLevel="0" start="2022-01-14T20:11:40.404179" stop="2022-01-14T20:11:52.734201">Not Available<ns1:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">Not Available<ns1:hardware name="OPE"/>
+                              <ns1:software name="IPF-0" version="06.13"/>
                             </ns1:facility>
                             <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="Time Correlation File">Not Available</ns1:resource>
                             <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">Not Available</ns1:resource>
@@ -800,38 +565,38 @@
                         <ns1:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_1_RAC_AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_006.SEN3" role="OLCI L1 Processing Control Parameter file in RC mode">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="1.0" />
+                    <ns1:resource name="S3A_OL_1_RAC_AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_006.SEN3" role="OLCI L1 Processing Control Parameter file in RC mode">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="1.0"/>
                         </ns1:facility>
                         <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="1.0" />
+                    <ns1:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="1.0"/>
                         </ns1:facility>
                         <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="1.0" />
+                    <ns1:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="1.0"/>
                         </ns1:facility>
                         <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.12">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="1.0" />
+                    <ns1:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="1.0"/>
                         </ns1:facility>
                         <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___FRO_AX_20220111T000000_20220121T000000_20220114T065154___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_OPER_MPL_ORBRES_20220111T000000_20220121T000000_0001.EOF" role="Raw Data" version="0001">Not Available</ns1:resource>
                       </ns1:processing>
                     </ns1:resource>
-                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                          <ns1:software name="ADC" version="2.0" />
+                    <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                          <ns1:software name="ADC" version="2.0"/>
                         </ns1:facility>
                         <ns1:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">Not Available</ns1:resource>
                       </ns1:processing>
@@ -839,86 +604,86 @@
                     <ns1:resource name="S3IPF PDS 004.1 - i2r4 - Product Data Format Specification - OLCI Level 1" role="Product Data Format Specification - OLCI">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_EO__AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_010.SEN3" role="OLCI L1 Processing Control Parameter file in EO mode">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3A_OL_1_EO__AX_20160425T103700_20991231T235959_20210309T120000___________________MPC_O_AL_010.SEN3" role="OLCI L1 Processing Control Parameter file in EO mode">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___MA1_AX_20220116T030000_20220116T150000_20220116T174556___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="2.0" />
+                <ns1:resource name="S3__AX___MA1_AX_20220116T030000_20220116T150000_20220116T174556___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="2.0"/>
                     </ns1:facility>
                     <ns1:resource name="T1D01160600011606001" role="Raw Data" version="0001">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___MA1_AX_20220116T090000_20220116T210000_20220116T174555___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="2.0" />
+                <ns1:resource name="S3__AX___MA1_AX_20220116T090000_20220116T210000_20220116T174555___________________ECW_O_SN_001.SEN3" role="ECMWF Meteorological Data (Analysis) AN SFC + PL">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="2.0"/>
                     </ns1:facility>
                     <ns1:resource name="T1D01161200011612001" role="Raw Data" version="0001">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___DEM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Digital Elevation Model GETASSE30V2">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3__AX___DEM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Digital Elevation Model GETASSE30V2">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_CLUTAX_20160425T095210_20991231T235959_20160525T120000___________________MPC_O_AL_003.SEN3" role="OLCI Classification thresholds LUTs file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3A_OL_1_CLUTAX_20160425T095210_20991231T235959_20160525T120000___________________MPC_O_AL_003.SEN3" role="OLCI Classification thresholds LUTs file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3A_OL_1_INS_AX_20201030T120000_20991231T235959_20201030T120000___________________MPC_O_AL_008.SEN3" role="OLCI Characterisation and Models Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3A_OL_1_CAL_AX_20211027T000000_20991231T235959_20211029T120000___________________MPC_O_AL_025.SEN3" role="OLCI Calibration Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.12">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3A_OL_1_PRG_AX_20160425T095210_20991231T235959_20210309T120000___________________MPC_O_AL_004.SEN3" role="OLCI Programmation Data file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="" role="Auxiliary Data Format Specification" version="2.11">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___LWM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Land/Water Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3__AX___LWM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Land/Water Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___OOM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Open Ocean Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3__AX___OOM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Open Ocean Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Coastline Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Coastline Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3__AX___TRM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Tidal Regions Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="1.0" />
+                <ns1:resource name="S3__AX___TRM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3" role="Tidal Regions Mask file">Not Available<ns1:processing name="AdfProcessing">Not Available<ns1:facility name="ESA Mission Performance Coordinating Centre (MPC)" organisation="ESA Mission Performance Coordinating Centre" site="Sophia Antipolis" country="France">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="1.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3IPF.PDS.007 - i1r13 - Auxiliary Data Format Specification" role="Product Data Specification Document - ADFs" version="1.13">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_AX___FRO_AX_20220114T000000_20220124T000000_20220117T065253___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="2.0" />
+                <ns1:resource name="S3A_AX___FRO_AX_20220114T000000_20220124T000000_20220117T065253___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted);Time Correlation File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="2.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3A_OPER_MPL_ORBRES_20220114T000000_20220124T000000_0001.EOF" role="Raw Data" version="0001">Not Available</ns1:resource>
                   </ns1:processing>
                 </ns1:resource>
-                <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE" />
-                      <ns1:software name="ADC" version="2.0" />
+                <ns1:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">Not Available<ns1:processing name="ADC_AUX_REFORMATTER">Not Available<ns1:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">Not Available<ns1:hardware name="OPE"/>
+                      <ns1:software name="ADC" version="2.0"/>
                     </ns1:facility>
                     <ns1:resource name="S3A_OPER_MPL_ORBSCT_20160216T192404_99999999T999999_0005.TGZ" role="Raw Data" version="0005">Not Available</ns1:resource>
                   </ns1:processing>
@@ -929,135 +694,127 @@
           </ns1:processing>
         </xmlData>
       </metadataWrap>
-    </metadataObject>
-    <metadataObject ID="geoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="geoCoordinatesData" />
-    </metadataObject>
-    <metadataObject ID="instrumentDataAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="instrumentDataData" />
-    </metadataObject>
-    <metadataObject ID="qualityFlagsAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="qualityFlagsData" />
-    </metadataObject>
-    <metadataObject ID="tieGeoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieGeoCoordinatesData" />
-    </metadataObject>
-    <metadataObject ID="tieGeometriesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieGeometriesData" />
-    </metadataObject>
-    <metadataObject ID="tieMeteoAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieMeteoData" />
-    </metadataObject>
-    <metadataObject ID="timeCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="timeCoordinatesData" />
-    </metadataObject>
-  </metadataSection>
-  <dataObjectSection>Not Available<dataObject ID="Oa01_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="22441699">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa01" href="./Oa01_radiance.nc" />
+    </metadataObject><metadataObject ID="geoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="geoCoordinatesData"/>
+    </metadataObject><metadataObject ID="instrumentDataAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="instrumentDataData"/>
+    </metadataObject><metadataObject ID="qualityFlagsAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="qualityFlagsData"/>
+    </metadataObject><metadataObject ID="tieGeoCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieGeoCoordinatesData"/>
+    </metadataObject><metadataObject ID="tieGeometriesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieGeometriesData"/>
+    </metadataObject><metadataObject ID="tieMeteoAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="tieMeteoData"/>
+    </metadataObject><metadataObject ID="timeCoordinatesAnnotation" classification="DESCRIPTION" category="DMD">Not Available<dataObjectPointer dataObjectID="timeCoordinatesData"/>
+    </metadataObject></metadataSection>
+  <dataObjectSection>Not Available<dataObject ID="Oa01_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="22441699">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa01" href="./Oa01_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa02_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="23105591">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa02" href="./Oa02_radiance.nc" />
+    <dataObject ID="Oa02_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="23105591">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa02" href="./Oa02_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa03_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24112580">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa03" href="./Oa03_radiance.nc" />
+    <dataObject ID="Oa03_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24112580">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa03" href="./Oa03_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa04_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24809663">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa04" href="./Oa04_radiance.nc" />
+    <dataObject ID="Oa04_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24809663">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa04" href="./Oa04_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa05_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25237080">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa05" href="./Oa05_radiance.nc" />
+    <dataObject ID="Oa05_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25237080">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa05" href="./Oa05_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa06_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24606966">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa06" href="./Oa06_radiance.nc" />
+    <dataObject ID="Oa06_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="24606966">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa06" href="./Oa06_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa07_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25595902">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa07" href="./Oa07_radiance.nc" />
+    <dataObject ID="Oa07_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25595902">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa07" href="./Oa07_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa08_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25765350">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa08" href="./Oa08_radiance.nc" />
+    <dataObject ID="Oa08_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25765350">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa08" href="./Oa08_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa09_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25524567">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa09" href="./Oa09_radiance.nc" />
+    <dataObject ID="Oa09_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25524567">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa09" href="./Oa09_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa10_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26188121">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa10" href="./Oa10_radiance.nc" />
+    <dataObject ID="Oa10_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26188121">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa10" href="./Oa10_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa11_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26670034">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa11" href="./Oa11_radiance.nc" />
+    <dataObject ID="Oa11_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26670034">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa11" href="./Oa11_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa12_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26809329">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa12" href="./Oa12_radiance.nc" />
+    <dataObject ID="Oa12_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26809329">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa12" href="./Oa12_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa13_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="22588446">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa13" href="./Oa13_radiance.nc" />
+    <dataObject ID="Oa13_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="22588446">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa13" href="./Oa13_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa14_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="23860526">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa14" href="./Oa14_radiance.nc" />
+    <dataObject ID="Oa14_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="23860526">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa14" href="./Oa14_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa15_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27440569">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa15" href="./Oa15_radiance.nc" />
+    <dataObject ID="Oa15_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27440569">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa15" href="./Oa15_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa16_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27523369">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa16" href="./Oa16_radiance.nc" />
+    <dataObject ID="Oa16_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27523369">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa16" href="./Oa16_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa17_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27331634">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa17" href="./Oa17_radiance.nc" />
+    <dataObject ID="Oa17_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27331634">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa17" href="./Oa17_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa18_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26939754">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa18" href="./Oa18_radiance.nc" />
+    <dataObject ID="Oa18_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26939754">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa18" href="./Oa18_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa19_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26487333">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa19" href="./Oa19_radiance.nc" />
+    <dataObject ID="Oa19_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="26487333">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa19" href="./Oa19_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa20_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25698081">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa20" href="./Oa20_radiance.nc" />
+    <dataObject ID="Oa20_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="25698081">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa20" href="./Oa20_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="Oa21_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27957283">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa21" href="./Oa21_radiance.nc" />
+    <dataObject ID="Oa21_radianceData">Not Available<byteStream mimeType="application/x-netcdf" size="27957283">Not Available<fileLocation locatorType="URL" textInfo="TOA radiance for OLCI acquisition band Oa21" href="./Oa21_radiance.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="geoCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="66538908">Not Available<fileLocation locatorType="URL" textInfo="Geo Coordinates Annotations" href="./geo_coordinates.nc" />
+    <dataObject ID="geoCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="66538908">Not Available<fileLocation locatorType="URL" textInfo="Geo Coordinates Annotations" href="./geo_coordinates.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="instrumentDataData">Not Available<byteStream mimeType="application/x-netcdf" size="1059141">Not Available<fileLocation locatorType="URL" textInfo="Instrument Annotation" href="./instrument_data.nc" />
+    <dataObject ID="instrumentDataData">Not Available<byteStream mimeType="application/x-netcdf" size="1059141">Not Available<fileLocation locatorType="URL" textInfo="Instrument Annotation" href="./instrument_data.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="qualityFlagsData">Not Available<byteStream mimeType="application/x-netcdf" size="2510980">Not Available<fileLocation locatorType="URL" textInfo="Quality flags" href="./qualityFlags.nc" />
+    <dataObject ID="qualityFlagsData">Not Available<byteStream mimeType="application/x-netcdf" size="2510980">Not Available<fileLocation locatorType="URL" textInfo="Quality flags" href="./qualityFlags.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="removedPixelsData">Not Available<byteStream mimeType="application/x-netcdf" size="18164161">Not Available<fileLocation locatorType="URL" textInfo="Removed Pixels information used for SYN L1c reconstruction" href="./removed_pixels.nc" />
+    <dataObject ID="removedPixelsData">Not Available<byteStream mimeType="application/x-netcdf" size="18164161">Not Available<fileLocation locatorType="URL" textInfo="Removed Pixels information used for SYN L1c reconstruction" href="./removed_pixels.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="tieGeoCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="1232277">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Geo Coordinate Annotations" href="./tie_geo_coordinates.nc" />
+    <dataObject ID="tieGeoCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="1232277">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Geo Coordinate Annotations" href="./tie_geo_coordinates.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="tieGeometriesData">Not Available<byteStream mimeType="application/x-netcdf" size="2109542">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Geometries Annotations" href="./tie_geometries.nc" />
+    <dataObject ID="tieGeometriesData">Not Available<byteStream mimeType="application/x-netcdf" size="2109542">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Geometries Annotations" href="./tie_geometries.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="tieMeteoData">Not Available<byteStream mimeType="application/x-netcdf" size="19707919">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Meteo Annotations" href="./tie_meteo.nc" />
+    <dataObject ID="tieMeteoData">Not Available<byteStream mimeType="application/x-netcdf" size="19707919">Not Available<fileLocation locatorType="URL" textInfo="Tie-Point Meteo Annotations" href="./tie_meteo.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>
-    <dataObject ID="timeCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="15441">Not Available<fileLocation locatorType="URL" textInfo="Time Coordinates Annotations" href="./time_coordinates.nc" />
+    <dataObject ID="timeCoordinatesData">Not Available<byteStream mimeType="application/x-netcdf" size="15441">Not Available<fileLocation locatorType="URL" textInfo="Time Coordinates Annotations" href="./time_coordinates.nc"/>
         <checksum checksumName="MD5">Not Available</checksum>
       </byteStream>
     </dataObject>

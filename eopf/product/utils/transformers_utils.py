@@ -128,9 +128,9 @@ def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     return eo_obj
 
 
-def transformation_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
+def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
     """Update the object attributes with the dictionary of attribute parameter
-    Mask and scale will be applied ( depending also on EOConfig scale/mask flags
+    Mask and scale will be applied ( depending on EOConfig scale_and_mask flag)
 
     """
     transformation_mask_and_scale(eo_obj, parameter)
@@ -140,8 +140,8 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
 
 
 def transformation_xarray_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
-    """Update the eo var xarray internal attributes with the dictionary of attribute parameter
-    Can be usefull to set attrs on xarray that where not retrieved from accessors etc
+    """Update the eo var xarray internal attributes with the dictionary provided by the attribute parameter.
+    This can be useful to set attrs on xarray that have not been retrieved by the accessor.
 
     """
     if not isinstance(eo_obj, EOVariable):
@@ -158,7 +158,7 @@ def transformation_xarray_attributes(eo_obj: "EOObject", parameter: Any) -> "EOO
 
 def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """
-    Scale will be applied ( depending also on EOConfig scale/mask flags
+    Masking and Scaling will be applied ( depending on EOConfig scale_and_mask flag)
 
     """
     if not isinstance(eo_obj, EOVariable):

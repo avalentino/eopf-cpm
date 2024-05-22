@@ -243,7 +243,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         return EOGroup(self.name, attrs=attrs)
 
     def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
-        """Assign dimension to this object
+        """Assign dimensions to this object
 
         Parameters
         ----------

@@ -66,13 +66,13 @@ FLAG_VALUES = "flag_values"
 FLAG_MASKS = "flag_masks"
 FLAG_MEANINGS = "flag_meanings"
 DIMENSIONS = "dimensions"
-# Must match xarray zarr one for cross compatibility.
+# xarray and zarr dimensions must be identical for compatibility.
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 
-# overall stac valid attributes for EOVariables,
+# overall CDM valid attributes for EOVariables,
 # coming either from the xarray of the eovar, should not be define both in xarray and eovar
-EOVAR_STAC_VALID_ATTRS = [
+EOVAR_CDM_VALID_ATTRS = [
     VALID_MIN,
     VALID_MAX,
     FILL_VALUE,

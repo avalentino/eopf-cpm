@@ -33,10 +33,12 @@ def mask_array(
     """
 
     try:
-        mask = False
-        if valid_min:
+        # data may be already masked but not marked as masked
+        mask = da.logical_or(False, data == fill_value)
+
+        if valid_min is not None:
             mask = da.logical_or(mask, data < valid_min)
-        if valid_max:
+        if valid_max is not None:
             mask = da.logical_or(mask, data > valid_max)
 
         return da.ma.masked_array(data, mask, fill_value=fill_value)

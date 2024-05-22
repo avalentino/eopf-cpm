@@ -5,6 +5,7 @@ from typing import Any, List, Optional, Sequence
 import dask
 import dask.array as da
 import numpy as np
+from numpy._typing import NDArray
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
@@ -349,7 +350,7 @@ class MultipleFileMemMap:
                     k_global += self._n_packets_per_file[url]
             return da.concatenate(chunks, axis=0)
 
-    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: np.ndarray[Any], output_type: Any) -> None:
+    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any], output_type: Any) -> None:
         if self._buffer is None:
             raise IOError("Buffer is not initialized !")
 

@@ -301,6 +301,8 @@ class EOSafeStore(EOProductStore):
             eo_obj: EOObject = accessor[var_path]
             # any attrs from the accessor are removed since we only use those from the mapping
             eo_obj.replace_attrs({})
+            if isinstance(eo_obj, EOVariable):
+                eo_obj.data.attrs = {}
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

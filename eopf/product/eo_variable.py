@@ -345,10 +345,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def dtype(self) -> DTypeLike:
         return self.data.dtype
 
-    @property
-    def is_masked(self) -> bool:
-        return FILL_VALUE in self._data.attrs
-
     def mask(
         self,
         valid_min: Optional[np.number[Any]] = None,
@@ -371,7 +367,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             turn masking on or off
 
         """
-
         from eopf.product.utils.scale_mask_utils import mask_array
 
         if mask_apply is None:
@@ -389,10 +384,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
-            fill_value = np.ma.default_fill_value(self._data.data)
-        # fill_value min and max can not be NaN
-        if fill_value is not None and np.isnan(fill_value):
-            fill_value = None
+            if FILL_VALUE in self.attrs:
+                fill_value = self.attrs[FILL_VALUE]
+            else:
+                fill_value = np.ma.default_fill_value(self._data.data)
+        # valid_min and valid_max can not be NaN
         if valid_min is not None and np.isnan(valid_min):
             valid_min = None
         if valid_max is not None and np.isnan(valid_max):
@@ -409,7 +405,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def is_scaled(self) -> bool:
-        return ADD_OFFSET in self._data.attrs or SCALE_FACTOR in self._data.attrs
+        if ADD_OFFSET in self._data.attrs or SCALE_FACTOR in self._data.attrs:
+            return True
+        else:
+            return False
+
+    @property
+    def is_masked(self) -> bool:
+        if FILL_VALUE in self._data.attrs:
+            return True
+        else:
+            return False
 
     def scale(
         self,
@@ -436,13 +442,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         from eopf.product.utils.scale_mask_utils import (
             scale_dask_array,
             scale_numpy_array,
-            scale_val,
         )
-
-        if self.is_scaled:
-            warn("Scaling not applied: data is already scaled", ScalingWarning)
-            # Scaling not applied: the EOVar is already scaled
-            return self
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
@@ -457,6 +457,28 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if not np.issubdtype(self.dtype, np.number):
             warn("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
+
+        # let the user know it is performing additional scalling
+        if self.is_scaled is True:
+            warn("Current EOVar is already scaled", ScalingWarning)
+
+        # if add_offset or scale_factor parameters and eovar attrs are missing scaling can not be performed
+        if (
+            scale_factor is None
+            and SCALE_FACTOR not in self.attrs
+            and add_offset is None
+            and ADD_OFFSET not in self.attrs
+        ):
+            warn("Scaling not applied: not scale_factor and/or add_offset was given", ScalingWarning)
+            return self
+
+        # if scale_factor and/or add_offset are not provided via parameters
+        # retrieve them from the EOV attrs
+        if scale_factor is None and SCALE_FACTOR in self.attrs:
+            scale_factor = self.attrs.get(SCALE_FACTOR, None)
+
+        if add_offset is None and ADD_OFFSET in self.attrs:
+            add_offset = self.attrs.get(ADD_OFFSET, None)
 
         # determine target_dtype
         if target_dtype is None:
@@ -487,19 +509,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             )
 
         # update scaled attrs
-        if scale_factor:
+        if scale_factor is not None:
             self._data.attrs[SCALE_FACTOR] = scale_factor
-        if add_offset:
+        if add_offset is not None:
             self._data.attrs[ADD_OFFSET] = add_offset
-
-        # update masked attrs
-        if FILL_VALUE in self._data.attrs:
-            self._data.attrs[FILL_VALUE] = scale_val(
-                val=self._data.attrs[FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
 
         return self
 
@@ -527,11 +540,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         remove_scale_attrs : bool
             toggle removing scale_factor and add_offset from xarray attrs
         """
-        from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
-
-        if not self.is_scaled:
-            # Unscaling not applied: the EOVar is not scaled
-            return self
+        from eopf.product.utils.scale_mask_utils import unscale_array
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
@@ -547,6 +556,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             warn("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
 
+        # let the user know it is performing an unscalling over a variable which was not scaled
+        if not self.is_scaled:
+            warn("The current EOVariable is not scaled", ScalingWarning)
+
         # determine scale factor
         if scale_factor is None and SCALE_FACTOR in self._data.attrs:
             scale_factor = self._data.attrs[SCALE_FACTOR]
@@ -554,6 +567,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # determine offset
         if add_offset is None and ADD_OFFSET in self._data.attrs:
             add_offset = self._data.attrs[ADD_OFFSET]
+
+        if add_offset is None and scale_factor is None:
+            warn("Unscalling not applied as both scale_factor and add_offset are missing", ScalingWarning)
 
         # determine target_dtype
         if target_dtype is None and DTYPE in self._data.attrs:
@@ -574,15 +590,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self._data.attrs.pop(ADD_OFFSET, None)
             self._attrs.pop(SCALE_FACTOR, None)
             self._attrs.pop(ADD_OFFSET, None)
-
-        # unscale mask attrs
-        if FILL_VALUE in self._data.attrs:
-            self._data.attrs[FILL_VALUE] = unscale_val(
-                val=self._data.attrs[FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
 
         return self
 

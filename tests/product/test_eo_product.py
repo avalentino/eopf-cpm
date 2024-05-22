@@ -322,7 +322,7 @@ def test_attributes(product):
     # Variable attributes can only be valid stac ones
     attr = product["measurements/group1/variable_a"].attrs
     attr.update(test_dict)
-    expected_dict = {"short_name": "machin", "_ARRAY_DIMENSIONS": ()}
+    expected_dict = {"short_name": "machin", "dimensions": (), "b/c": None, "b": EOGroup}
     print(test_dict)
     print(product["measurements/group1/variable_a"].attrs)
     assert expected_dict == product["measurements/group1/variable_a"].attrs
@@ -574,15 +574,11 @@ def test_hierarchy_html(product: EOProduct):
             "measurements": {
                 "group1": {
                     "group2": {
-                        "variable_b": {"dims": (), "attrs": {}, "coords": []},
-                        "variable_c": {
-                            "dims": ("c1", "c2"),
-                            "attrs": {},
-                            "coords": [],
-                        },
+                        "variable_b": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
+                        "variable_c": {"dims": ("c1", "c2"), "attrs": {"dimensions": ("c1", "c2")}, "coords": []},
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
-                            "attrs": {},
+                            "attrs": {"dimensions": ("dim_0", "dim_1")},
                             "coords": [],
                         },
                         "dims": (),
@@ -596,19 +592,23 @@ def test_hierarchy_html(product: EOProduct):
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_a": {"dims": (), "attrs": {}, "coords": []},
+                    "variable_a": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                     "dims": (),
                     "attrs": {},
                     "coords": [],
                 },
                 "group3": {
                     "sgroup3": {
-                        "variable_f": {"dims": (), "attrs": {}, "coords": []},
+                        "variable_f": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                         "dims": (),
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
+                    "variable_e": {
+                        "dims": (),
+                        "attrs": {"dimensions": (), "long_name": "some long name"},
+                        "coords": [],
+                    },
                     "dims": (),
                     "attrs": {},
                     "coords": [],
@@ -622,18 +622,19 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
-                        "eopf:type": "S02MSIL1C",
-                        "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
+                        "eopf:timeline": "NR",
+                        "eopf:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,
-                        "eopf:timeline": "NR",
+                        "start_datetime": "2021-01-01T01:01:01",
                     },
                 },
             },
             "coords": [],
         },
     }
+
     print(tree_structure)
     print("-------------------------------------------------------------")
     print(result_structure)

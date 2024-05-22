@@ -336,6 +336,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         self,
         name: str,
         data: Optional[Any] = None,
+        new_eo: bool = True,
         **kwargs: Any,
     ) -> "EOVariable":  # pragma: no cover
         """Add a variable local to the EOVariable. Does not support paths and recursively adding subgroups.
@@ -369,11 +370,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = getattr(data, "name", "")
         if name == "":
             raise EOGroupInvalidRequestError("variable name can't be empty")
-        if not isinstance(data, EOVariable):
-            variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+        if new_eo:
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                variable = EOVariable(name=name, data=data, parent=self, attrs=data._attrs, dims=data.dims, **kwargs)
         else:
-            self._recognize_child_variable(data, name)
-            variable = data
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                self._recognize_child_variable(data, name)
+                variable = data
         self._variables[name] = variable
 
         return variable

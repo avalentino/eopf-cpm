@@ -299,6 +299,8 @@ class EOSafeStore(EOProductStore):
         # retrieve data via accessor __getitem__
         try:
             eo_obj: EOObject = accessor[var_path]
+            # any attrs from the accessor are removed since we only use those from the mapping
+            eo_obj.replace_attrs({})
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

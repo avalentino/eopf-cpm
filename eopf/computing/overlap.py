@@ -126,6 +126,28 @@ def map_overlap(
     See Also
     --------
     dask.array.map_overlap, xarray.map_blocks
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import xarray as xr
+    >>> from eopf.computing import map_overlap
+    >>> def correlate(obj, kernel):
+    ...     return (
+    ...         obj.rolling(dict(zip(obj.dims, kernel.shape)), center=True)
+    ...         .construct(dict(zip(obj.dims, kernel.dims)))
+    ...         .dot(kernel)
+    ...     )
+    >>> obj = xr.DataArray(np.arange(25).reshape(5, 5), dims=("x", "y"), name="foo").chunk(2)
+    >>> kernel = xr.DataArray([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dims=("xk", "yk"))
+    >>> map_overlap(correlate, obj, kwargs={"kernel": kernel}, depth=1, template=obj).compute()
+    <xarray.DataArray 'foo' (x: 5, y: 5)>
+    array([[  6.,  10.,  15.,  20.,  24.],
+           [ 26.,  30.,  35.,  40.,  44.],
+           [ 51.,  55.,  60.,  65.,  69.],
+           [ 76.,  80.,  85.,  90.,  94.],
+           [ 96., 100., 105., 110., 114.]])
+    Dimensions without coordinates: x, y
     """
     # Apply dask.array.overlap.overlap to all xarray's objects
     # excluding kwargs as passing dask collections in kwargs is not allowed.

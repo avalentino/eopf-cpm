@@ -1,11 +1,19 @@
+import doctest
+
 import numpy as np
 import pytest
 import xarray as xr
 from xarray import DataArray, Dataset
 
-from eopf.computing import map_overlap
+from eopf.computing import map_overlap, overlap
 
 from . import raise_if_dask_computes
+
+
+@pytest.mark.unit
+def test_overlap_docstring() -> None:
+    doctest_results = doctest.testmod(overlap)
+    assert not doctest_results.failed
 
 
 @pytest.mark.parametrize(
@@ -222,28 +230,4 @@ def test_map_overlap_vs_map_blocks(obj: DataArray | Dataset) -> None:
     obj = obj.chunk(2)
     expected = xr.map_blocks(lambda obj: obj**2, obj)
     actual = map_overlap(lambda obj: obj**2, obj)
-    xr.testing.assert_identical(expected, actual)
-
-
-@pytest.mark.unit
-def test_map_overlap_correlate() -> None:
-    def correlate(obj: DataArray, kernel: DataArray) -> DataArray:
-        return (
-            obj.rolling(dict(zip(obj.dims, kernel.shape)), center=True)
-            .construct(dict(zip(obj.dims, kernel.dims)))
-            .dot(kernel)
-        )
-
-    obj = DataArray(np.arange(25).reshape(5, 5), dims=("x", "y"), name="foo").chunk(2)
-    kernel = DataArray([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dims=("xk", "yk"))
-    expected = obj.copy(
-        data=[
-            [6, 10, 15, 20, 24],
-            [26, 30, 35, 40, 44],
-            [51, 55, 60, 65, 69],
-            [76, 80, 85, 90, 94],
-            [96, 100, 105, 110, 114],
-        ],
-    )
-    actual = map_overlap(correlate, obj, kwargs={"kernel": kernel}, depth=1, template=obj)
     xr.testing.assert_identical(expected, actual)

@@ -14,7 +14,6 @@ from typing import (
     Union,
     cast,
 )
-from warnings import warn
 
 import numpy as np
 import xarray
@@ -44,6 +43,7 @@ from eopf.exceptions.errors import (
     EOVariableSubSetError,
 )
 from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
+from eopf.logging import EOLogging
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import EOObject
 
@@ -99,6 +99,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """parse attrs to keep only valid ones, purely xarray attributes are filtered as we don't want
         to alter the xarray here
         """
+        self.__logger = EOLogging().get_logger("eopf.product.eo_variable")
 
         # Keep compatibility with 2.0.0
         if "mask_and_scale" in kwargs:
@@ -374,12 +375,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             mask_apply = eopf_config.get("product__mask_and_scale")
 
         if not mask_apply:
-            warn("Masking not applied: mask_apply is False", MaskingWarning)
+            self.__logger.warning("Masking not applied: mask_apply is False", MaskingWarning)
             return self
 
         # non numeric data types will not be masked
         if not np.issubdtype(self.dtype, np.number):
-            warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
+            self.__logger.warning("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
             return self
 
         # numpy default fill values are considered if not fill value is given
@@ -387,11 +388,18 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             if FILL_VALUE in self.attrs:
                 fill_value = self.attrs[FILL_VALUE]
             else:
+                # TBD CPM default values fill_values?
+                self.__logger.warning(
+                    "fill_value is automatically determined via numpy as it was not specified",
+                    MaskingWarning,
+                )
                 fill_value = np.ma.default_fill_value(self._data.data)
         # valid_min and valid_max can not be NaN
         if valid_min is not None and np.isnan(valid_min):
+            self.__logger.warning("Ignoring valid_min: should not be NaN", MaskingWarning)
             valid_min = None
         if valid_max is not None and np.isnan(valid_max):
+            self.__logger.warning("Ignoring valid_max: should not be NaN", MaskingWarning)
             valid_max = None
 
         # mask the data
@@ -450,17 +458,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if not scale_apply:
             # no scaling applied
-            warn("Scaling not applied: scale_apply is False", ScalingWarning)
+            self.__logger.warning("Scaling not applied: scale_apply is False", ScalingWarning)
             return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
-            warn("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
+            self.__logger.warning("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
 
         # let the user know it is performing additional scalling
         if self.is_scaled is True:
-            warn("Current EOVar is already scaled", ScalingWarning)
+            self.__logger.warning("Current EOVar is already scaled", ScalingWarning)
 
         # if add_offset or scale_factor parameters and eovar attrs are missing scaling can not be performed
         if (
@@ -469,7 +477,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             and add_offset is None
             and ADD_OFFSET not in self.attrs
         ):
-            warn("Scaling not applied: not scale_factor and/or add_offset was given", ScalingWarning)
+            self.__logger.warning("Scaling not applied: scale_factor and add_offset were not specified", ScalingWarning)
             return self
 
         # if scale_factor and/or add_offset are not provided via parameters
@@ -480,16 +488,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if add_offset is None and ADD_OFFSET in self.attrs:
             add_offset = self.attrs.get(ADD_OFFSET, None)
 
-        # determine target_dtype
+        # if target_dtype was not specified take the scale_factor dtype
         if target_dtype is None:
-            if DTYPE in self.attrs:
-                # the dtype in eov.attrs is the dtype of the unpacked data
-                target_dtype = self.attrs[DTYPE]
-            else:
-                target_dtype = np.dtype(type(scale_factor))
+            target_dtype = np.dtype(type(scale_factor))
 
         # scale the data
-        if isinstance(self._data, xarray.core.dataarray.DataArray):
+        if isinstance(self.data.data, np.ndarray):
             # pure numpy scalling
             self._data = DataArray(
                 scale_numpy_array(
@@ -542,23 +546,23 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
         from eopf.product.utils.scale_mask_utils import unscale_array
 
+        # retrieve scale_apply
         if scale_apply is None:
             eopf_config = EOConfiguration()
             scale_apply = eopf_config.get("product__mask_and_scale")
 
         if not scale_apply:
-            # no unscaling applied
-            warn("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
+            self.__logger.warning("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
             return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
-            warn("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
+            self.__logger.warning("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
 
-        # let the user know it is performing an unscalling over a variable which was not scaled
+        # let the user know it is performing an unscalling over a variable which was not scaled previously
         if not self.is_scaled:
-            warn("The current EOVariable is not scaled", ScalingWarning)
+            self.__logger.warning("The current EOVariable is not scaled", ScalingWarning)
 
         # determine scale factor
         if scale_factor is None and SCALE_FACTOR in self._data.attrs:
@@ -569,11 +573,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             add_offset = self._data.attrs[ADD_OFFSET]
 
         if add_offset is None and scale_factor is None:
-            warn("Unscalling not applied as both scale_factor and add_offset are missing", ScalingWarning)
+            self.__logger.warning(
+                "Unscalling not applied: neither scale_factor or add_offset were specified",
+                ScalingWarning,
+            )
 
         # determine target_dtype
         if target_dtype is None and DTYPE in self._data.attrs:
-            target_dtype = self._data.attrs[DTYPE]
+            self.__logger.warning("Target dtype was not specified using dtype of the data", ScalingWarning)
+            target_dtype = self._data.dtype
 
         # unscale the data
         self._data.data = unscale_array(

@@ -11,9 +11,8 @@ from . import raise_if_dask_computes
 
 
 @pytest.mark.unit
-def test_overlap_docstring() -> None:
-    doctest_results = doctest.testmod(overlap)
-    assert not doctest_results.failed
+def test_overlap_doctests() -> None:
+    doctest.testmod(overlap, verbose=True, raise_on_error=True)
 
 
 @pytest.mark.parametrize(

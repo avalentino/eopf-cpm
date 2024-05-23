@@ -12,9 +12,9 @@ T_Xarray = TypeVar("T_Xarray", "DataArray", "Dataset")
 
 
 def _get_dask_depth_or_boundary(
-    depth_or_boundary: Any | dict[Hashable, Any],
+    depth_or_boundary: Any | Mapping[Hashable, Any],
     obj: DataArray | Dataset,
-) -> Any | dict[Hashable, Any]:
+) -> Any | Mapping[Hashable, Any]:
     if not isinstance(depth_or_boundary, dict):
         return depth_or_boundary
 
@@ -26,8 +26,8 @@ def _get_dask_depth_or_boundary(
 def _apply_dask_array_overlap_func(
     func: Callable[..., DaskArray],
     obj: T_Xarray,
-    depth: int | tuple[int, int] | dict[Hashable, int | tuple[int, int]],
-    boundary: Any | dict[Hashable, Any],
+    depth: int | tuple[int, int] | Mapping[Hashable, int | tuple[int, int]],
+    boundary: Any | Mapping[Hashable, Any],
     add_coords: bool = True,
 ) -> T_Xarray:
     if obj.chunks is None:
@@ -70,8 +70,8 @@ def map_overlap(
     args: Sequence[Any] = (),
     kwargs: Mapping[str, Any] | None = None,
     template: DataArray | Dataset | None = None,
-    depth: int | tuple[int, int] | dict[Hashable, int | tuple[int, int]] = 0,
-    boundary: Any | dict[Hashable, Any] = "reflect",
+    depth: int | tuple[int, int] | Mapping[Hashable, int | tuple[int, int]] = 0,
+    boundary: Any | Mapping[Hashable, Any] = "reflect",
     trim: bool = True,
 ) -> T_Xarray:
     """Apply a function to each block of a DataArray or Dataset with some overlap.

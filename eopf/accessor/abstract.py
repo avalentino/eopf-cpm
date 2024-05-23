@@ -51,6 +51,9 @@ class EOAccessor(MutableMapping[str, Any]):
             self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
 
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        return self[key]
+
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
             try:

@@ -314,7 +314,7 @@ class EOSafeStore(EOProductStore):
 
         # retrieve data via accessor __getitem__
         try:
-            eo_obj: EOObject = accessor[var_path]
+            eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
                 eo_obj.replace_attrs({})

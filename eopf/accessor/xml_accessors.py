@@ -1263,18 +1263,20 @@ class XMLMultipleFilesAccessor(EOAccessor):
             return lambda x: np.int32(x.text)
 
         elif self._target_type["name"] == "bool":
-            return lambda x: x.text == "true" or x.text == "True"
+            return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
             return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
-
         else:
             raise NotImplementedError
 
     def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -1292,6 +1294,8 @@ class XMLMultipleFilesAccessor(EOAccessor):
         """
         from eopf.product import EOVariable
 
+        self._target_type = kwargs.get("target_type", self._target_type)
+        self._source_order = kwargs.get("source_order", self._source_order)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])

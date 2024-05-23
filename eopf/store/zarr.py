@@ -149,10 +149,11 @@ class EOZarrStore(EOProductStore):
 
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            eov_attrs = ds[var_name].attrs.pop("eov_attrs", {})
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=ds[var_name],
-                attrs=ds[var_name].attrs,
+                attrs=eov_attrs,
                 **self._eov_kwargs,
             )
             ds.close()
@@ -328,7 +329,8 @@ class EOZarrStore(EOProductStore):
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = PurePosixPath(group_eopath) / var_name
-                    tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
+                    eov_attrs = ds[var_name].attrs.pop("eov_attrs", {})
+                    tmp_prod.add_variable(var_eopath, ds[var_name], attrs=eov_attrs, **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 
@@ -383,6 +385,8 @@ class EOZarrStore(EOProductStore):
         try:
             # building data and coordinates dict
             for var_name, var in eo_obj.variables:
+                var_data = var._data
+                var_data.attrs["eov_attrs"] = var.attrs
                 data_vars[var_name] = var._data
                 for coord_name in var._data.coords:
                     if coord_name not in coords_vars:

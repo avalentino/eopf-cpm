@@ -423,15 +423,8 @@ class XMLManifestAccessor(EOAccessor):
         -------
         dict[str, Any]
             Trimmed dictionary containing only the specified keys and their values.
-
-        Examples
-        --------
-        >>> params = {"path_template": "/path/to/template", "mapping": {"key": "value"}, "other": "value"}
-        >>> trimmed_params = MyClass.trim_params(params)
-        >>> print(trimmed_params)
-        {'path_template': '/path/to/template', 'mapping': {'key': 'value'}}
         """
-        params_to_pop = ["path_template", "mapping", "namespaces"]
+        params_to_pop = ["path_template", "namespaces"]
         trimed_params = {
             param_to_pop: params.pop(param_to_pop) for param_to_pop in params_to_pop if param_to_pop in params
         }

@@ -10,7 +10,7 @@ from xarray import Dataset, open_zarr
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
 
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import FILL_VALUE, XARRAY_FILL_VALUE, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions.errors import (
@@ -33,6 +33,8 @@ from ..common.type_utils import Chunk
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
+MASKED_EOV_MARK = "_is_masked"
+EOV_ATTRS = "eov_attrs"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -149,7 +151,13 @@ class EOZarrStore(EOProductStore):
 
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
-            eov_attrs = ds[var_name].attrs.pop("eov_attrs", {})
+
+            # deserialise eov from xarray.dataarray
+            eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+            if MASKED_EOV_MARK in eov_attrs and FILL_VALUE in eov_attrs:
+                ds[var_name].attrs[XARRAY_FILL_VALUE] = eov_attrs[FILL_VALUE]
+                _ = eov_attrs.pop(MASKED_EOV_MARK, None)
+
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=ds[var_name],
@@ -329,7 +337,10 @@ class EOZarrStore(EOProductStore):
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = PurePosixPath(group_eopath) / var_name
-                    eov_attrs = ds[var_name].attrs.pop("eov_attrs", {})
+                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+                    if MASKED_EOV_MARK in eov_attrs and FILL_VALUE in eov_attrs:
+                        ds[var_name].attrs[XARRAY_FILL_VALUE] = eov_attrs[FILL_VALUE]
+                        _ = eov_attrs.pop(MASKED_EOV_MARK, None)
                     tmp_prod.add_variable(var_eopath, ds[var_name], attrs=eov_attrs, **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod
@@ -385,9 +396,13 @@ class EOZarrStore(EOProductStore):
         try:
             # building data and coordinates dict
             for var_name, var in eo_obj.variables:
-                var_data = var._data
-                var_data.attrs["eov_attrs"] = var.attrs
+                # serialise eov as xarray.dataarray
+                var._data.attrs[EOV_ATTRS] = var.attrs
+                # we need to mark that if the eov is masked
+                if var.is_masked is True:
+                    var._data.attrs[EOV_ATTRS][MASKED_EOV_MARK] = True
                 data_vars[var_name] = var._data
+                # retrieve the coordinates
                 for coord_name in var._data.coords:
                     if coord_name not in coords_vars:
                         coords_vars[str(coord_name)] = var._data.coords[str(coord_name)]

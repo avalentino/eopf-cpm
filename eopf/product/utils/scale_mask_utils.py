@@ -136,7 +136,7 @@ def scale_val(
     val: np.number[Any],
     scale_factor: Optional[np.number[Any]],
     add_offset: Optional[np.number[Any]],
-    target_dtype: np.dtype[Any],
+    target_dtype: Optional[np.dtype[Any]],
 ) -> np.number[Any]:
     """
     Scale and/or offset a numpy number

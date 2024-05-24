@@ -68,6 +68,8 @@ FLAG_MEANINGS = "flag_meanings"
 DIMENSIONS = "dimensions"
 # xarray and zarr dimensions must be identical for compatibility.
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
+# xarray uses _FillValue for fill_value
+XARRAY_FILL_VALUE = "_FillValue"
 
 
 # overall CDM valid attributes for EOVariables,

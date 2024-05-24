@@ -139,8 +139,17 @@ def map_overlap(
     ...         .dot(kernel)
     ...     )
     >>> obj = xr.DataArray(np.arange(25).reshape(5, 5), dims=("x", "y"), name="foo").chunk(2)
-    >>> kernel = xr.DataArray([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dims=("xk", "yk"))
-    >>> map_overlap(correlate, obj, kwargs={"kernel": kernel}, depth=1, template=obj).compute()
+    >>> kernel = xr.DataArray([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dims=("xk", "yk")).chunk()
+    >>> obj_depth = {dim: size // 2 for dim, size in zip(obj.dims, kernel.shape)}
+    >>> correlation = map_overlap(
+    ...     correlate,
+    ...     obj,
+    ...     args=(kernel,),
+    ...     depth=obj_depth | dict.fromkeys(kernel.dims, 0),
+    ...     boundary="reflect",
+    ...     template=obj,
+    ... )
+    >>> correlation.compute()
     <xarray.DataArray 'foo' (x: 5, y: 5)>
     array([[  6.,  10.,  15.,  20.,  24.],
            [ 26.,  30.,  35.,  40.,  44.],

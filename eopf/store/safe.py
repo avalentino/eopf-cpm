@@ -28,7 +28,6 @@ from eopf.product.utils.transformers_utils import (
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
-    transformation_xarray_attributes,
 )
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -45,7 +44,6 @@ if TYPE_CHECKING:  # pragma: no cover
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
-        ("xarray_attributes", transformation_xarray_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
@@ -300,9 +298,15 @@ class EOSafeStore(EOProductStore):
         try:
             eo_obj: EOObject = accessor[var_path]
             # any attrs from the accessor are removed since we only use those from the mapping
+            # with the exception of private attrs from xarray, those starting with _
             eo_obj.replace_attrs({})
             if isinstance(eo_obj, EOVariable):
-                eo_obj.data.attrs = {}
+                keys_to_pop: List[str] = []
+                for k in eo_obj._data.attrs.keys():
+                    if not k.startswith("_"):
+                        keys_to_pop.append
+                for k in keys_to_pop:
+                    eo_obj._data.attrs.pop(k)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -580,12 +584,7 @@ class EOSafeStore(EOProductStore):
                     eov = self.__getitem__(var_path)
                     self.__logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = EOVariable(
-                            name=var_path,
-                            data=eov.data,
-                            attrs=eov.attrs,
-                            **self._eov_kwargs,
-                        )
+                        self._eop[var_path] = eov
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:

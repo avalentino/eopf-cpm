@@ -12,7 +12,7 @@ from eopf.common.constants import (
     VALID_MAX,
     VALID_MIN,
 )
-from eopf.product.eo_variable import XARRAY_VALID_ATTRS, EOVariable
+from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -117,14 +117,21 @@ def transformation_transpose(eo_obj: "EOObject", parameter: Union[List[int], Tup
         parent=eo_obj.parent,
         **eo_obj._kwargs,
     )
+
     return eov
 
 
 def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """Replace the object dimension with the list of dimensions parameter"""
-    if isinstance(parameter, str):
-        parameter = parameter.split(" ")
-    eo_obj.assign_dims(parameter)
+    from eopf.common.constants import DIMENSIONS_NAME
+
+    if not isinstance(eo_obj, EOVariable):
+        pass
+    else:
+        if isinstance(parameter, str):
+            parameter = parameter.split(" ")
+        eo_obj.assign_dims(parameter)
+        eo_obj._data.attrs[DIMENSIONS_NAME] = eo_obj.dims
     return eo_obj
 
 
@@ -133,26 +140,18 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
     Mask and scale will be applied ( depending on EOConfig scale_and_mask flag)
 
     """
-    transformation_mask_and_scale(eo_obj, parameter)
-    transformation_xarray_attributes(eo_obj, parameter)
-    eo_obj.update_attrs(parameter)
-    return eo_obj
-
-
-def transformation_xarray_attributes(eo_obj: "EOObject", parameter: Any) -> "EOObject":
-    """Update the eo var xarray internal attributes with the dictionary provided by the attribute parameter.
-    This can be useful to set attrs on xarray that have not been retrieved by the accessor.
-
-    """
     if not isinstance(eo_obj, EOVariable):
-        return eo_obj
-    if not isinstance(parameter, dict):
-        return eo_obj
-    new_attrs_xarray = {}
-    for k in parameter.items():
-        if k in XARRAY_VALID_ATTRS:
-            new_attrs_xarray[k] = parameter[k]
-    eo_obj._data.attrs.update(new_attrs_xarray)
+        pass
+    else:
+        # dimensions are treated by a separate transformer
+        # we keep them in the mapping for the sake of backwards copatibility
+        if "dimensions" in parameter:
+            parameter.pop("dimensions")
+        xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
+        eo_obj._attrs = eovar_attrs
+        eo_obj._data.attrs = xarray_attrs
+        transformation_mask_and_scale(eo_obj, parameter)
+
     return eo_obj
 
 

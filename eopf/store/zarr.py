@@ -10,8 +10,9 @@ from xarray import Dataset, open_zarr
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
 
-from eopf.common.constants import FILL_VALUE, XARRAY_FILL_VALUE, OpeningMode
+from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions.errors import (
     EOGroupReadError,
@@ -33,7 +34,6 @@ from ..common.type_utils import Chunk
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
-MASKED_EOV_MARK = "_is_masked"
 EOV_ATTRS = "eov_attrs"
 
 
@@ -150,13 +150,10 @@ class EOZarrStore(EOProductStore):
             return NONE_EOObj
 
         try:
-            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
 
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
-            if MASKED_EOV_MARK in eov_attrs and FILL_VALUE in eov_attrs:
-                ds[var_name].attrs[XARRAY_FILL_VALUE] = eov_attrs[FILL_VALUE]
-                _ = eov_attrs.pop(MASKED_EOV_MARK, None)
 
             eo_obj: EOObject = EOVariable(
                 name=var_name,
@@ -220,8 +217,12 @@ class EOZarrStore(EOProductStore):
             self._chunking = chunking
 
             # get xarray open_zarr kwargs
-            if "open_zarr_kwargs" in kwargs:
-                self._read_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
+            if "read_zarr_kwargs" in kwargs:
+                self._read_zarr_kwargs = kwargs.pop("read_zarr_kwargs")
+                # mask_and_scaled specified as store params overides EOConfiguration
+                if "mask_and_scale" not in self._read_zarr_kwargs:
+                    eopf_config = EOConfiguration()
+                    self._read_zarr_kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
 
             # get EOVariable kwargs
             if "eov_kwargs" in kwargs:
@@ -310,7 +311,7 @@ class EOZarrStore(EOProductStore):
             name = os.path.splitext(self.url.basename)[0] if name is None else name
         try:
             # read EOProduct attrs
-            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
             eop_attrs = ds.attrs
             ds.close()
 
@@ -331,16 +332,19 @@ class EOZarrStore(EOProductStore):
 
             # iterate over each group and add groups/eovariable
             for group_fspath in self._iter_subgroups(product_url):
-                ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+                # decode_cf will drop eopf attrs if set to True
+                ds = open_zarr(
+                    group_fspath.to_zarr_store(),
+                    consolidated=False,
+                    decode_cf=False,
+                    **self._read_zarr_kwargs,
+                )
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
-                    if MASKED_EOV_MARK in eov_attrs and FILL_VALUE in eov_attrs:
-                        ds[var_name].attrs[XARRAY_FILL_VALUE] = eov_attrs[FILL_VALUE]
-                        _ = eov_attrs.pop(MASKED_EOV_MARK, None)
                     tmp_prod.add_variable(var_eopath, ds[var_name], attrs=eov_attrs, **self._eov_kwargs)
                 ds.close()
             self._loaded_eops[name] = tmp_prod
@@ -398,9 +402,6 @@ class EOZarrStore(EOProductStore):
             for var_name, var in eo_obj.variables:
                 # serialise eov as xarray.dataarray
                 var._data.attrs[EOV_ATTRS] = var.attrs
-                # we need to mark that if the eov is masked
-                if var.is_masked is True:
-                    var._data.attrs[EOV_ATTRS][MASKED_EOV_MARK] = True
                 data_vars[var_name] = var._data
                 # retrieve the coordinates
                 for coord_name in var._data.coords:

@@ -49,7 +49,7 @@ from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import EOObject
 
 # EOVar attrs that are gathered from xarray attrs
-XARRAY_VALID_ATTRS = [
+XARRAY_TO_EOV_ATTRS = [
     FILL_VALUE,
     ADD_OFFSET,
     SCALE_FACTOR,
@@ -61,7 +61,10 @@ XARRAY_VALID_ATTRS = [
 ]
 
 # Conversion from xarray names to eovar names
-XARRAY_TO_STAC_NAME_CONV: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
+XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
+
+# Conversion from xarray names to eovar names
+EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -282,13 +285,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         """
         # stac attributes coming from the xarray attrs, name are converted to eovar naming
-        xarray_stac_dict = {
-            XARRAY_TO_STAC_NAME_CONV.get(name, name): value
-            for name, value in self._data.attrs.items()
-            if XARRAY_TO_STAC_NAME_CONV.get(name, name) in XARRAY_VALID_ATTRS
-        }
-        # take the one from xarray if both available ?
-        self._attrs.update(xarray_stac_dict)
+        for xarray_attr_name in self._data.attrs.keys():
+            if xarray_attr_name in XARRAY_TO_EOV_NAME_CONVERSION:
+                eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION[xarray_attr_name]
+            else:
+                eovar_attr_name = xarray_attr_name
+            if eovar_attr_name in XARRAY_TO_EOV_ATTRS:
+                self._attrs[eovar_attr_name] = self._data.attrs[xarray_attr_name]
 
         # add coordinates attr from the data if it exists
         if len(self._data._coords) > 0:
@@ -386,8 +389,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
-            if FILL_VALUE in self._attrs:
-                fill_value = self._attrs[FILL_VALUE]
+            if XARRAY_FILL_VALUE in self._data.attrs:
+                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
             else:
                 # TBD CPM default values fill_values?
                 self.__logger.warning(
@@ -406,9 +409,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
-        # update masked attrs in xarray attrs
+        # put fill_value under eov.attrs
         if fill_value is not None:
-            self._data.attrs[XARRAY_FILL_VALUE] = fill_value
+            self._attrs[FILL_VALUE] = fill_value
+        # remove fill_value from xarray.attrs
+        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
 
         return self
 
@@ -432,7 +437,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def is_masked(self) -> bool:
-        if XARRAY_FILL_VALUE in self._data.attrs:
+        if XARRAY_FILL_VALUE not in self._data.attrs and FILL_VALUE in self._attrs:
             return True
         else:
             return False
@@ -534,6 +539,14 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
+        if FILL_VALUE in self._attrs:
+            self._attrs[FILL_VALUE] = scale_val(
+                self._attrs[FILL_VALUE],
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
+
         # remove scale_factor and add_offset from data.attrs
         # to mark it as beeing masked
         self._data.attrs.pop(SCALE_FACTOR, None)
@@ -601,9 +614,12 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return self
 
         # determine target_dtype
-        if target_dtype is None and DTYPE in self._data.attrs:
-            self.__logger.warning("Target dtype was not specified using dtype of the data", ScalingWarning)
-            target_dtype = self._data.dtype
+        if target_dtype is None:
+            if DTYPE in self._attrs:
+                target_dtype = self._attrs[DTYPE]
+            else:
+                target_dtype = self._data.dtype
+                self.__logger.warning("Target dtype was not specified using dtype of the data", ScalingWarning)
 
         # unscale the data
         self._data.data = unscale_array(
@@ -617,6 +633,14 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if XARRAY_FILL_VALUE in self._data.attrs:
             self._data.attrs[XARRAY_FILL_VALUE] = unscale_val(
                 self._data.attrs[XARRAY_FILL_VALUE],
+                scale_factor=scale_factor,
+                add_offset=add_offset,
+                target_dtype=target_dtype,
+            )
+
+        if FILL_VALUE in self._attrs:
+            self._attrs[FILL_VALUE] = unscale_val(
+                self._attrs[FILL_VALUE],
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
@@ -993,29 +1017,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # hence we convert them to dict to be able to manipulate them
         attrs = dict(attrs) if attrs is not None else {}
 
-        xarray_attrs = dict(attrs) if attrs is not None else {}
+        xarray_attrs = dict()
+        for attr_name in attrs.keys():
+            if attr_name in XARRAY_TO_EOV_ATTRS:
+                if attr_name in EOV_TO_XARRAY_NAME_CONVERSION:
+                    xarry_attr_name = EOV_TO_XARRAY_NAME_CONVERSION[attr_name]
+                else:
+                    xarry_attr_name = attr_name
+                xarray_attrs[xarry_attr_name] = attrs[attr_name]
+
         eovar_attrs = dict(attrs) if attrs is not None else {}
-
-        # removed non CF standard attrs
-        # determine which attrs are not valid
-        attrs_to_pop_xarray = []
-        for k in attrs.keys():
-            if k not in XARRAY_VALID_ATTRS:
-                attrs_to_pop_xarray.append(k)
-
-        # pop the non valid attrs
-        for k in attrs_to_pop_xarray:
-            xarray_attrs.pop(k)
-        if len(attrs_to_pop_xarray) > 0:
-            # TBD need to revisit accessor such that they do not retrieve attrs from legagy files
-            # warn(
-            #     (
-            #         f"Ignored attribute{'s' if len(attrs_to_pop) > 1 else ''}: {', '.join(attrs_to_pop)}. "
-            #         f"Please use one of {', '.join(VALID_ATTRS)}"
-            #     ),
-            #     IgnoredAttribute,
-            # )
-            pass
 
         return xarray_attrs, eovar_attrs
 

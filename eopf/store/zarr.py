@@ -163,11 +163,13 @@ class EOZarrStore(EOProductStore):
                 coords_dict = dict()
                 for coord_name in coords_list:
                     coords_dict[coord_name] = ds[coord_name]
-                var_data_with_secondary_coords = ds[var_name].assign_coords(coords_dict)
+                data = ds[var_name].assign_coords(coords_dict)
+            else:
+                data = ds[var_name]
 
             eo_obj: EOObject = EOVariable(
                 name=var_name,
-                data=var_data_with_secondary_coords,
+                data=data,
                 attrs=eov_attrs,
                 **self._eov_kwargs,
             )
@@ -379,11 +381,13 @@ class EOZarrStore(EOProductStore):
                         coords_dict = dict()
                         for coord_name in coords_list:
                             coords_dict[coord_name] = ds[coord_name]
-                        var_data_with_secondary_coords = ds[var_name].assign_coords(coords_dict)
+                        data = ds[var_name].assign_coords(coords_dict)
+                    else:
+                        data = ds[var_name]
 
                     tmp_prod.add_variable(
                         var_eopath,
-                        var_data_with_secondary_coords,
+                        data,
                         attrs=eov_attrs,
                         **self._eov_kwargs,
                     )

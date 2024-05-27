@@ -297,16 +297,9 @@ class EOSafeStore(EOProductStore):
         # retrieve data via accessor __getitem__
         try:
             eo_obj: EOObject = accessor[var_path]
-            # any attrs from the accessor are removed since we only use those from the mapping
-            # with the exception of private attrs from xarray, those starting with _
-            eo_obj.replace_attrs({})
-            if isinstance(eo_obj, EOVariable):
-                keys_to_pop: List[str] = []
-                for k in eo_obj._data.attrs.keys():
-                    if not k.startswith("_"):
-                        keys_to_pop.append
-                for k in keys_to_pop:
-                    eo_obj._data.attrs.pop(k)
+            # remove attrs from accessor not retrieving attrs data
+            if not eo_obj_description["target_path"].startswith("attrs:"):
+                eo_obj.replace_attrs({})
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

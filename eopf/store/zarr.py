@@ -155,9 +155,19 @@ class EOZarrStore(EOProductStore):
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
 
+            # eov data should already have coords attached there is no need to keep coordinates attr
+            # this is also done to keep eov representation harmosied over different data types
+            if "coordinates" in ds[var_name].attrs:
+                # retrieve secondary coords and assign them to the data
+                coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
+                coords_dict = dict()
+                for coord_name in coords_list:
+                    coords_dict[coord_name] = ds[coord_name]
+                var_data_with_secondary_coords = ds[var_name].assign_coords(coords_dict)
+
             eo_obj: EOObject = EOVariable(
                 name=var_name,
-                data=ds[var_name],
+                data=var_data_with_secondary_coords,
                 attrs=eov_attrs,
                 **self._eov_kwargs,
             )
@@ -341,11 +351,42 @@ class EOZarrStore(EOProductStore):
                 )
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
+
+                # secondary coords are those coords compose of primary coords
+                # for example a coord witch is actually composed of two primary coords
+                # we define it as a secondary coord
+                secondary_coords: list[str] = []
+                for var_name in ds:
+                    if "coordinates" in ds[var_name].attrs:
+                        var_secondary_coords = ds[var_name].attrs["coordinates"].split(" ")
+                        for secondary_coord in var_secondary_coords:
+                            if secondary_coord not in secondary_coords:
+                                secondary_coords.append(secondary_coord)
+
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
+                    # do not consider secondary coords as EOVariable since they are attachd to a data var
+                    if var_name in secondary_coords:
+                        continue
+
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
-                    tmp_prod.add_variable(var_eopath, ds[var_name], attrs=eov_attrs, **self._eov_kwargs)
+                    # eov data should already have coords attached there is no need to keep coordinates attr
+                    # this is also done to keep eov representation harmosied over different data types
+                    if "coordinates" in ds[var_name].attrs:
+                        # retrieve secondary coords and assign them to the data
+                        coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
+                        coords_dict = dict()
+                        for coord_name in coords_list:
+                            coords_dict[coord_name] = ds[coord_name]
+                        var_data_with_secondary_coords = ds[var_name].assign_coords(coords_dict)
+
+                    tmp_prod.add_variable(
+                        var_eopath,
+                        var_data_with_secondary_coords,
+                        attrs=eov_attrs,
+                        **self._eov_kwargs,
+                    )
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 

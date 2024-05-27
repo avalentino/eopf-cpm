@@ -6,6 +6,7 @@ from warnings import warn
 
 from dask.delayed import Delayed
 from numcodecs import Blosc
+from numpy import isnan
 from xarray import Dataset, open_zarr
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
@@ -384,6 +385,11 @@ class EOZarrStore(EOProductStore):
                         data = ds[var_name].assign_coords(coords_dict)
                     else:
                         data = ds[var_name]
+
+                    # the cpm does not allow nan in fill_value, hence if it so it is due to xarray
+                    # adding fill_value nan when the mask_and_scale parameter is set to false
+                    if "_FillValue" in data.attrs and isnan(data.attrs["_FillValue"]):
+                        data.attrs.pop("_FillValue")
 
                     tmp_prod.add_variable(
                         var_eopath,

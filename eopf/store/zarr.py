@@ -11,7 +11,14 @@ from xarray import Dataset, open_zarr
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
 
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import (
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
+    OpeningMode,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig.dask_utils import compute
@@ -168,12 +175,26 @@ class EOZarrStore(EOProductStore):
             else:
                 data = ds[var_name]
 
+            # the cpm does not allow nan in fill_value, hence if it so it is due to xarray
+            # adding fill_value nan when the mask_and_scale parameter is set to false
+            if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
+                data.attrs.pop("_FillValue")
+
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=data,
                 attrs=eov_attrs,
                 **self._eov_kwargs,
             )
+
+            if isinstance(eo_obj, EOVariable):
+                # since we use decode_cf we loose masking and scale
+                mask_and_scale = self._read_zarr_kwargs["mask_and_scale"]
+                if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
+                    eo_obj.mask(mask_apply=mask_and_scale)
+                if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
+                    eo_obj.scale(scale_apply=mask_and_scale)
+
             ds.close()
         except Exception as err:
             raise EOVariableReadError(f"{var_name} retrieve error: {err}")
@@ -232,10 +253,11 @@ class EOZarrStore(EOProductStore):
             # get xarray open_zarr kwargs
             if "read_zarr_kwargs" in kwargs:
                 self._read_zarr_kwargs = kwargs.pop("read_zarr_kwargs")
-                # mask_and_scaled specified as store params overides EOConfiguration
-                if "mask_and_scale" not in self._read_zarr_kwargs:
-                    eopf_config = EOConfiguration()
-                    self._read_zarr_kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
+
+            # mask_and_scale specified as store params overides EOConfiguration
+            if "mask_and_scale" not in self._read_zarr_kwargs:
+                eopf_config = EOConfiguration()
+                self._read_zarr_kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
 
             # get EOVariable kwargs
             if "eov_kwargs" in kwargs:
@@ -388,15 +410,19 @@ class EOZarrStore(EOProductStore):
 
                     # the cpm does not allow nan in fill_value, hence if it so it is due to xarray
                     # adding fill_value nan when the mask_and_scale parameter is set to false
-                    if "_FillValue" in data.attrs and isnan(data.attrs["_FillValue"]):
+                    if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
                         data.attrs.pop("_FillValue")
 
-                    tmp_prod.add_variable(
-                        var_eopath,
-                        data,
-                        attrs=eov_attrs,
-                        **self._eov_kwargs,
-                    )
+                    # since we use decode_cf as
+                    mask_and_scale = self._read_zarr_kwargs["mask_and_scale"]
+                    eov = EOVariable(name=var_name, data=data, attrs=eov_attrs, **self._eov_kwargs)
+                    if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
+                        eov.mask(mask_apply=mask_and_scale)
+                    if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
+                        eov.scale(scale_apply=mask_and_scale)
+
+                    tmp_prod[var_eopath] = eov
+
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 

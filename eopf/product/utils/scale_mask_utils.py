@@ -72,13 +72,19 @@ def scale_dask_array(
     """
 
     try:
+        # the data mask is needed to avoid scalling masked data
+        if isinstance(data._meta, np.ma.core.MaskedArray):
+            data_mask = da.ma.getmaskarray(data)
+        else:
+            data_mask = False
+
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = da.multiply(data, scale_factor)
+            data = da.multiply(data, scale_factor, where=data_mask == False)  # noqa: E712
 
         # apply offset if present
         if add_offset is not None:
-            data = da.add(data, add_offset)
+            data = da.add(data, add_offset, where=data_mask == False)  # noqa: E712
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:
@@ -115,13 +121,19 @@ def scale_numpy_array(
     """
 
     try:
+        # the data mask is needed to avoid scalling masked data
+        if isinstance(data, np.ma.core.MaskedArray):
+            data_mask = data.mask
+        else:
+            data_mask = False
+
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = DataArray(np.multiply(data, scale_factor))
+            data = DataArray(np.multiply(data, scale_factor, where=data_mask == False))  # noqa: E712
 
         # apply offset if present
         if add_offset is not None:
-            data = DataArray(np.add(data, add_offset))
+            data = DataArray(np.add(data, add_offset, where=data_mask == False))  # noqa: E712
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:
@@ -201,13 +213,19 @@ def unscale_array(
     """
 
     try:
+        # the data mask is needed to avoid unscalling masked data
+        if isinstance(data._meta, np.ma.core.MaskedArray):
+            data_mask = da.ma.getmaskarray(data)
+        else:
+            data_mask = False
+
         # unapply offset if present
         if add_offset is not None:
-            data = da.subtract(data, add_offset)
+            data = da.subtract(data, add_offset, where=data_mask == False)  # noqa: E712
 
         # unapply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = da.divide(data, scale_factor)
+            data = da.divide(data, scale_factor, where=data_mask == False)  # noqa: E712
 
         # make sure the unscaled data has the target_dtype if present
         if target_dtype is not None:

@@ -390,7 +390,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
             if XARRAY_FILL_VALUE in self._data.attrs:
+                # when the data was not masked and scaled
                 fill_value = self._data.attrs[XARRAY_FILL_VALUE]
+            elif FILL_VALUE in self._attrs:
+                # when the data has been already masked and scaled
+                fill_value = self._attrs[FILL_VALUE]
             else:
                 # TBD CPM default values fill_values?
                 self.__logger.warning(
@@ -467,7 +471,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         from eopf.product.utils.scale_mask_utils import (
             scale_dask_array,
             scale_numpy_array,
-            scale_val,
         )
 
         if scale_apply is None:
@@ -491,20 +494,20 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # if add_offset or scale_factor parameters and eovar attrs are missing scaling can not be performed
         if (
             scale_factor is None
-            and SCALE_FACTOR not in self._attrs
+            and SCALE_FACTOR not in self._data.attrs
             and add_offset is None
-            and ADD_OFFSET not in self._attrs
+            and ADD_OFFSET not in self._data.attrs
         ):
             self.__logger.warning("Scaling not applied: scale_factor and add_offset were not specified", ScalingWarning)
             return self
 
         # if scale_factor and/or add_offset are not provided via parameters
         # retrieve them from the EOV attrs
-        if scale_factor is None and SCALE_FACTOR in self._attrs:
-            scale_factor = self._attrs.get(SCALE_FACTOR, None)
+        if scale_factor is None and SCALE_FACTOR in self._data.attrs:
+            scale_factor = self._data.attrs.get(SCALE_FACTOR, None)
 
-        if add_offset is None and ADD_OFFSET in self._attrs:
-            add_offset = self._attrs.get(ADD_OFFSET, None)
+        if add_offset is None and ADD_OFFSET in self._data.attrs:
+            add_offset = self._data.attrs.get(ADD_OFFSET, None)
 
         # if target_dtype was not specified take the scale_factor dtype
         if target_dtype is None and scale_factor is not None:
@@ -525,23 +528,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             # dask scalling
             self._data.data = scale_dask_array(
                 self._data.data,
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
-
-        # fill_value needs to be scaled otherwise masking is lost
-        if XARRAY_FILL_VALUE in self._data.attrs:
-            self._data.attrs[XARRAY_FILL_VALUE] = scale_val(
-                self._data.attrs[XARRAY_FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
-
-        if FILL_VALUE in self._attrs:
-            self._attrs[FILL_VALUE] = scale_val(
-                self._attrs[FILL_VALUE],
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
@@ -578,7 +564,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         remove_scale_attrs : bool
             toggle removing scale_factor and add_offset from xarray attrs
         """
-        from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
+        from eopf.product.utils.scale_mask_utils import unscale_array
 
         # retrieve scale_apply
         if scale_apply is None:
@@ -628,23 +614,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             add_offset=add_offset,
             target_dtype=target_dtype,
         )
-
-        # unscale fill_value to keep masking
-        if XARRAY_FILL_VALUE in self._data.attrs:
-            self._data.attrs[XARRAY_FILL_VALUE] = unscale_val(
-                self._data.attrs[XARRAY_FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
-
-        if FILL_VALUE in self._attrs:
-            self._attrs[FILL_VALUE] = unscale_val(
-                self._attrs[FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
 
         # put the scale_factor and add_offset in xarray to allow re-scalling
         self._data.attrs[SCALE_FACTOR] = scale_factor

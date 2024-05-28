@@ -2,10 +2,12 @@ from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 from warnings import warn
 
-# Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
+
+# Warning : do not remove this is the factory registry mecanism
+from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
     MappingMissingError,
@@ -66,6 +68,7 @@ class EOSafeStore(EOProductStore):
         self,
         url: str | AnyPath,
         mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -76,6 +79,10 @@ class EOSafeStore(EOProductStore):
         ----------
         url: str|AnyPath
             file system path to a product
+        mapping_manager: EOPFAbstractMappingManager,
+            mapping manager to be used upon mappings
+        mask_and_scale: Optional[bool] = None
+            apply or not masking and scalling by overiding EOConfiguration
         args:
             None
         kwargs:
@@ -99,6 +106,11 @@ class EOSafeStore(EOProductStore):
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()
+        if mask_and_scale is None:
+            eopf_config = EOConfiguration()
+            self._mask_and_scale = eopf_config.get("product__mask_and_scale")
+        else:
+            self._mask_and_scale = mask_and_scale
 
     def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
@@ -199,6 +211,11 @@ class EOSafeStore(EOProductStore):
                         transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
                     else:
                         transformation_parameters = eo_obj_description["transform"][transformer_name]
+                    # Safe store needs to be able to overide EOConfiguration mask and scale
+                    # hence we pass the parameter specifically to this transformer as it is
+                    # also responsible of masking and scalling
+                    if transformer_name == "attributes":
+                        transformation_parameters["mask_and_scale"] = self._mask_and_scale
                     eo_obj = transformer_parameters(eo_obj, transformation_parameters)
 
             except Exception as err:

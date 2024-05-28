@@ -1,4 +1,14 @@
-from typing import TYPE_CHECKING, Any, Callable, Dict, Hashable, List, Tuple, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Dict,
+    Hashable,
+    List,
+    Optional,
+    Tuple,
+    Union,
+)
 
 import dask.array as da
 import numpy as np
@@ -143,6 +153,12 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
     if not isinstance(eo_obj, EOVariable):
         pass
     else:
+        if "mask_and_scale" in parameter:
+            # we need to remove the mask and scale as it may affect the attributes update
+            mask_and_scale: Optional[bool] = parameter.pop("mask_and_scale", False)
+        else:
+            mask_and_scale = None
+
         # dimensions are treated by a separate transformer
         # we keep them in the mapping for the sake of backwards copatibility
         if "dimensions" in parameter:
@@ -150,6 +166,8 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
         xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
         eo_obj._attrs = eovar_attrs
         eo_obj._data.attrs = xarray_attrs
+
+        parameter["mask_and_scale"] = mask_and_scale
         transformation_mask_and_scale(eo_obj, parameter)
 
     return eo_obj
@@ -163,8 +181,10 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
     if not isinstance(eo_obj, EOVariable):
         return eo_obj
 
-    eopf_config = EOConfiguration()
-    mask_and_scale_apply: bool = bool(eopf_config.get("product__mask_and_scale"))
+    mask_and_scale_apply: Optional[bool] = parameter.pop("mask_and_scale", None)
+    if mask_and_scale_apply is None:
+        eopf_config = EOConfiguration()
+        mask_and_scale_apply = bool(eopf_config.get("product__mask_and_scale"))
 
     # masking
     if (
@@ -175,18 +195,14 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         valid_min = parameter.get(VALID_MIN, None)
         valid_max = parameter.get(VALID_MAX, None)
         fill_value = parameter.get(FILL_VALUE, None)
-        eo_obj.mask(
-            valid_min=valid_min,
-            valid_max=valid_max,
-            fill_value=fill_value,
-        )
+        eo_obj.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_and_scale_apply)
 
     # scaling
     if mask_and_scale_apply and (parameter is not None) and (SCALE_FACTOR in parameter or ADD_OFFSET in parameter):
         scale_factor = parameter.get(SCALE_FACTOR, None)
         add_offset = parameter.get(ADD_OFFSET, None)
         target_dtype = parameter.get("target_dtype", None)
-        eo_obj.scale(scale_factor, add_offset, target_dtype=target_dtype)
+        eo_obj.scale(scale_factor, add_offset, target_dtype=target_dtype, scale_apply=mask_and_scale_apply)
     return eo_obj
 
 

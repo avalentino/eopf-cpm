@@ -30,7 +30,36 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
+    """
+    Accessor to read data from binary files organized in packets, for example ISP packets
+
+    Examples:
+        >>>  memmap_accesssor = MemMapAccessor(
+        >>>     "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
+        >>>     primary_header_length_bytes=6,
+        >>>     ancillary_header_length_bytes=0,
+        >>>     packet_length_start_position_bytes=4,
+        >>>     packet_length_stop_position_bytes=6,
+        >>> )
+        >>> memmap_accesssor.open(target_type="uint16")
+        >>> memmap_accesssor["(352,368,16)"].data.compute()
+
+    """
+
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        """
+
+        Parameters
+        ----------
+        url : file or regex to search for file, if multiple found will take the first of the list
+        args :
+        kwargs :
+            should contain at least these elements used to compute the packets lenghts:
+             "primary_header_length_bytes" : length of the primary header
+             "ancillary_header_length_bytes" : length of the ancillary header
+             "packet_length_start_position_bytes" : packet length info in packets start position
+             "packet_length_stop_position_bytes" : packet length info in packets stop position
+        """
         super().__init__(url, *args, **kwargs)
         if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
@@ -62,6 +91,31 @@ class MemMapAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: OpeningMode, optional
+            mode to open the file
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension to be applied
+        **kwargs: Any
+            extra kwargs of open on library used.
+            Should contain at least "target_type" to specify the target type of get_item value.
+            'get_item' will interpret the input slice as (startbit, ..., lengthbit) except in the var_bytearry where it
+            take the whole data from start to the end of the packet.
+            "target_type" can be one of:
+             - var_bytearray : will extract all the packets data from (startbit, ..., packet_length) in
+               get_item as array of arrays
+             - bytearray : will extract the packets data between (startbit, startbit+lengthbit) in
+               get_item as array of arrays
+             - numpy_type : will extract the numpy_type(packet[startbit, startbit+lengthbit]) as array of numpy_type,
+               one for each packet
+             - s_numpy_type : the additional 's_' will trigger a single value get from the first packet of the
+               first file with the same characteristics as the numpy_type target_type.
+            Same behaviour are implemented when writing to it.
+
+        """
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -105,12 +159,13 @@ class MemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        key: str
-            xpath
+        key: slice containing the first bit to extract in start and the length in step,
+             stop is not used, exemple (startbits,..., lengthinbits)
+
 
         Raise
         ----------
-        AttributeError, it the given key doesn't match
+        AttributeError, it the given slice is not available in the data
 
         Return
         ----------
@@ -138,6 +193,19 @@ class MemMapAccessor(EOAccessor):
         return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
+        """
+
+        Parameters
+        ----------
+        key : slice containing the first bit to set in start and the length in step for each packet,
+             stop is not used, exemple (startbits,..., lengthinbits)
+        value : values to set to each packet, should be array of array in car of *bytearray target_type
+
+        Returns
+        -------
+        None
+
+        """
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
@@ -165,7 +233,31 @@ class MemMapAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("S2MemMap")
 class MultipleFilesMemMapAccessor(EOAccessor):
+    """
+    Same as MemMapAccessor but with multiple binary files concatenation
+
+    Examples:
+        >>>  memmap_accesssor = MultipleFilesMemMapAccessor(
+        >>>     "S2MemMap_S2B_OPER_MSI_L0__GR_2BPS_20221223T230531_S20221223T220352_D*_B01.bin",
+        >>>     primary_header_length_bytes=6,
+        >>>     ancillary_header_length_bytes=20,
+        >>>     packet_length_start_position_bytes=10,
+        >>>     packet_length_stop_position_bytes=12,
+        >>> )
+        >>> memmap_accesssor.open(target_type="var_bytearray")
+        >>>numpy_array = memmap_accesssor["544,None,-1"].data.compute()
+    """
+
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        """
+        See __init__ of MemMapAccessor
+
+        Parameters
+        ----------
+        url
+        args
+        kwargs
+        """
         super().__init__(url, *args, **kwargs)
         self._urls = sorted(self.url.glob(""))
 
@@ -200,6 +292,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """
+        Same as MemMapAccessor but with multiple files to handle
+
+        Parameters
+        ----------
+        mode
+        chunk_sizes
+        kwargs
+
+        Returns
+        -------
+
+        """
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -230,16 +335,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
-        This method is used to return eo_variables if parameters value match
+        This method is used to return eo_variable with an array containing either one array
+        or one value for each packet of each file
 
         Parameters
         ----------
-        key: str
-            xpath
+        key: slice containing the first bit to extract in start and the length in step,
+             stop is not used, exemple (startbits,..., lengthinbits), handling depends on the target_type
+             ( see MemMapAccessor.open docstring)
+
 
         Raise
         ----------
-        AttributeError, it the given key doesn't match
+        AttributeError, it the given slice is not available in the data
 
         Return
         ----------
@@ -268,7 +376,19 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
+        """
+
+        Parameters
+        ----------
+        key : slice containing the first bit to set in start and the length in step for each packet,
+             stop is not used, exemple (startbits,..., lengthinbits)
+        value : values to set to each packet, should be array of array in car of *bytearray target_type
+
+        Returns
+        -------
+        None
+
+        """
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
@@ -308,9 +428,23 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 class FixedMemMapAccessor(EOAccessor):
     """
     Accessor for fixed length binary packet files
+    Same behaviour as MemMapAccessor but only the packet_length_bytes kwargs param is requested
+
+
     """
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        """
+
+        Parameters
+        ----------
+        url : str | Anypath
+         file to open
+        args :
+
+        kwargs:
+            should at least contains 'packet_length_bytes', the fixed length of each packet
+        """
         super().__init__(url, *args, **kwargs)
         existing_urls = self.url.glob("")
         if len(existing_urls) > 0:
@@ -329,6 +463,19 @@ class FixedMemMapAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """
+        See MemMapAccessor open docstring
+
+        Parameters
+        ----------
+        mode
+        chunk_sizes
+        kwargs
+
+        Returns
+        -------
+
+        """
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -356,16 +503,18 @@ class FixedMemMapAccessor(EOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":  # type: ignore
         """
-        This method is used to return eo_variables if parameters value match
+        This method is used to return eo_variable with an array containing either one array or one value for each packet
 
         Parameters
         ----------
-        key: str
-            xpath
+        key: slice containing the first bit to extract in start and the length in step,
+             stop is not used, exemple (startbits,..., lengthinbits), handling depends on the target_type
+             ( see MemMapAccessor.open docstring)
+
 
         Raise
         ----------
-        AttributeError, it the given key doesn't match
+        AttributeError, it the given slice is not available in the data
 
         Return
         ----------
@@ -394,7 +543,19 @@ class FixedMemMapAccessor(EOAccessor):
         return 0
 
     def __setitem__(self, key: str, value: Any) -> None:
-        """Has no functionality within this store"""
+        """
+
+        Parameters
+        ----------
+        key : slice containing the first bit to set in start and the length in step for each packet,
+             stop is not used, exemple (startbits,..., lengthinbits)
+        value : values to set to each packet, should be array of array in car of *bytearray target_type
+
+        Returns
+        -------
+        None
+
+        """
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
@@ -502,6 +663,11 @@ class DatAttr:
 
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
 class MemMapToAttrAccessor(EOAccessor):
+    """
+    Accessor transforming
+
+    """
+
     DAT_FILE_IDENTIFIER = ".dat"
     MANDATORY_CONFIG_PARAMS = [
         "mapping",

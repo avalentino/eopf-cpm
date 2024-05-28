@@ -39,7 +39,7 @@ class EORasterIOAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
+    url: str | AnyPath
         path or url to access
 
     Attributes
@@ -53,6 +53,17 @@ class EORasterIOAccessor(EOAccessor):
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
+        """
+        Get the data from a raster file
+        Parameters
+        ----------
+        key : raster to get
+
+        Returns
+        -------
+        The EOVariable and EOGroup of the data
+
+        """
         from eopf.product import EOGroup
         from eopf.product.eo_variable import EOVariable
 
@@ -80,6 +91,17 @@ class EORasterIOAccessor(EOAccessor):
         return 2
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+        Write a variable to a rasterio raster
+        Parameters
+        ----------
+        key : not used
+        value
+
+        Returns
+        -------
+
+        """
         from eopf.product.eo_variable import EOVariable
 
         if self._mode == "r":
@@ -219,8 +241,8 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
-        path or url to access
+    url: str | Anypath
+        path or url to access to list files
 
     Attributes
     ----------
@@ -228,7 +250,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any):
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url, *args, **kwargs)
         self.urls: List[AnyPath] = [p for p in self.url.glob("")]
@@ -243,6 +265,22 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """
+        Open the files
+        Parameters
+        ----------
+        mode
+        chunk_sizes
+        kwargs :
+           must contains at least the source_order params defining the order to stack files.
+           for example if you have *hh*, *hv* *vv* files and source_order = [ "vv", "hh", "hv" ]
+           then the files will be concatenated with this order
+
+        Returns
+        -------
+        self
+
+        """
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
@@ -421,7 +459,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":
         """
-        This method is used to return eo_variables if parameters value match
+        This method is used to return the data in an eo_variable with concatenated and folded data
 
         Parameters
         ----------

@@ -21,7 +21,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class EOZarrAccessor(EOAccessor):
-    """Store representation to access to a Zarr file on the given URL.
+    """
+    Axxessor representation to access to a Zarr file on the given URL.
 
     Url can be used to access to S3 and/or zip files.
 
@@ -30,37 +31,21 @@ class EOZarrAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
-        path url or the target store
+    url: str | anypath
+        path url to the zarr
 
     Attributes
     ----------
     url: str
-        url to the target store
+        url to the zarr
 
     Examples
     --------
-    >>> zarr_store = EOZarrAccessor("zip::s3://eopf_storage/S3A_OL_1_EFR___LN1_O_NT_002.zarr")
+    >>> zarr_store = EOZarrAccessor(AnyPath("zip::s3://eopf_store/S3A_OL_1_EFR___LN1_O_NT_002.zarr",**storage_options))
 
     Notes
     -----
-    URL can be one of the following format:
-
-        * <path_to_my_file>
-        * s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-        * zip::s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-
-    Storage options is used to identify s3 storage:
-        >>> storage_options = dict(
-        ...     key="access_key",
-        ...     secret="secret_key",
-        ...     client_kwargs={
-        ...         "endpoint_url": "my_endpoint",
-        ...         "region_name": "region_name"
-        ...     }
-        ... )
+    Non local URL should be passed as an AnyPath ( see eopf.commmon.path_utils)
 
     See Also
     -------
@@ -239,6 +224,17 @@ class EOZarrAccessor(EOAccessor):
         return iter(root.get(path, []))
 
     def __getitem__(self, key: str) -> "EOObject":
+        """
+        Get the zarr data at key
+        Parameters
+        ----------
+        key
+
+        Returns
+        -------
+        Group or variable depending on the zarr
+
+        """
         from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
@@ -256,6 +252,17 @@ class EOZarrAccessor(EOAccessor):
         return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+        Wrtie the value to the zarr
+        Parameters
+        ----------
+        key : path to set to the zarr
+        value : variable or group to set
+
+        Returns
+        -------
+
+        """
         from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
@@ -300,7 +307,7 @@ class EOZarrAccessor(EOAccessor):
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
         else:
-            raise TypeError("Only EOGroup and EOVariable can be register_requested_parameter")
+            raise TypeError("Only EOGroup and EOVariable can be set")
         if not self._delayed_writing:
             self._compute()
 

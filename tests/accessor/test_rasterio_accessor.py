@@ -10,23 +10,18 @@ from eopf.accessor import EORasterIOAccessor
 from eopf.accessor.conveniences import open_accessor
 from eopf.accessor.rasterio import EOMultiSourceRasterIOAccessor
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidRequestError,
     AccessorNotOpenError,
     MissingArgumentError,
 )
 from eopf.product import EOGroup, EOVariable
-
-_FILES = {
-    "netcdf": "test_ncdf_file_.nc",
-    "netcdf0": "test_ncdf_read_file_.nc",
-    "netcdf1": "test_ncdf_write_file_.nc",
-    "json": "test_metadata_file_.json",
-    "zarr": "test_zarr_files_.zarr",
-    "zarr0": "test_zarr_read_files_.zarr",
-    "zarr1": "test_zarr_write_files_.zarr",
-    "cog": "test_cog.cog",
-}
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 
 
 @pytest.mark.unit
@@ -34,7 +29,7 @@ _FILES = {
     "store_cls, format_file, params",
     [(EORasterIOAccessor, "tiff", {}), (EORasterIOAccessor, "jp2", {})],
 )
-def test_read_rasters(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
+def test_read_rasters_mock(store_cls: type[EORasterIOAccessor], format_file: str, params: dict[str, Any]):
     file_name = f"a_file.{format_file}"
     raster = store_cls(file_name)
 
@@ -100,44 +95,70 @@ def test_read_rasters(store_cls: type[EORasterIOAccessor], format_file: str, par
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "format_file, params",
+    "format_file, params, shape",
     [
-        ("tiff", {"source_order": ["hh", "hv", "vv", "vh"]}),
-        ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}),
+        # TODO : I don't hace a small enougth tiff for unit tests
+        # ("tiff", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
+        ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
     ],
 )
-def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any]):
+def test_read_multi_rasters(EMBEDED_TEST_DATA_FOLDER: str, format_file: str, params: dict[str, Any], shape: Any):
     file_pattern = os.path.join(EMBEDED_TEST_DATA_FOLDER, "rasterio", f"*.{format_file}")
     raster = EOMultiSourceRasterIOAccessor(file_pattern)
 
-    with patch("rioxarray.open_rasterio") as mock_function:
-        data_val = [[1, 2, 3], [3, 4, 5], [6, 7, 8]]
-        coord_a = [1, 2, 4]
-        coord_b = [14, 5, 7]
-        mock_function.return_value = xarray.DataArray(
-            data_val,
-            coords={
-                "a": coord_a,
-                "b": coord_b,
-            },
-        )
+    with pytest.raises(NotImplementedError):
+        raster.open(mode=OpeningMode.CREATE)
+    with pytest.raises(MissingArgumentError):
+        raster.open()
+    with raster.open(mode=OpeningMode.OPEN, **params):
+        value = raster[""]
+        assert value.data.shape == shape
+        assert isinstance(value, EOVariable)
+        assert len(raster) == 0
         with pytest.raises(NotImplementedError):
-            raster.open(mode=OpeningMode.CREATE)
-        with pytest.raises(MissingArgumentError):
-            raster.open()
-        with open_accessor(raster, mode=OpeningMode.OPEN, **params):
-            value = raster[""]
-            assert value.data.shape == (12, 3)
-            assert isinstance(value, EOVariable)
-            assert len(raster) == 0
-            with pytest.raises(NotImplementedError):
-                raster[""] = EOGroup()
-            with pytest.raises(NotImplementedError):
-                raster.write_attrs("", {})
-            assert not raster.is_group("")
-            assert not raster.is_group("truc")
-            assert not raster.is_variable("")
-            assert raster.is_variable("truc")
+            raster[""] = EOGroup()
+        with pytest.raises(NotImplementedError):
+            raster.write_attrs("", {})
+        assert not raster.is_group("")
+        assert not raster.is_group("truc")
+        assert not raster.is_variable("")
+        assert raster.is_variable("truc")
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "format_file, params, shape",
+    [
+        # TODO : I don't hace a small enougth tiff for unit tests
+        # ("tiff", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
+        ("jp2", {"source_order": ["hh", "hv", "vv", "vh"]}, (32, 5490, 5490)),
+    ],
+)
+def test_read_multi_rasters_s3(dask_context, format_file: str, params: dict[str, Any], shape: Any):
+    file_pattern = AnyPath(
+        f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/rasterio/*.{format_file}",
+        **dict(S3_CONFIG_REAL),
+    )
+    raster = EOMultiSourceRasterIOAccessor(file_pattern)
+
+    with pytest.raises(NotImplementedError):
+        raster.open(mode=OpeningMode.CREATE)
+    with pytest.raises(MissingArgumentError):
+        raster.open()
+    with raster.open(mode=OpeningMode.OPEN, **params):
+        value = raster[""]
+        assert value.data.shape == shape
+        assert isinstance(value, EOVariable)
+        assert len(raster) == 0
+        with pytest.raises(NotImplementedError):
+            raster[""] = EOGroup()
+        with pytest.raises(NotImplementedError):
+            raster.write_attrs("", {})
+        assert not raster.is_group("")
+        assert not raster.is_group("truc")
+        assert not raster.is_variable("")
+        assert raster.is_variable("truc")
 
 
 @pytest.mark.unit

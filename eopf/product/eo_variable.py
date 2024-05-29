@@ -34,6 +34,8 @@ from eopf.common.constants import (
     FLAG_VALUES,
     SCALE_FACTOR,
     UNITS,
+    VALID_MAX,
+    VALID_MIN,
     XARRAY_FILL_VALUE,
 )
 from eopf.common.file_utils import AnyPath
@@ -404,6 +406,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                     MaskingWarning,
                 )
                 fill_value = np.ma.default_fill_value(self._data.data)
+
+        # retrieve valid min and max from EOVar._attrs if not provided via paramters
+        if valid_min is None and VALID_MIN in self._attrs:
+            valid_min = self._attrs[VALID_MIN]
+        if valid_max is None and VALID_MAX in self._attrs:
+            valid_max = self._attrs[VALID_MAX]
+
         # valid_min and valid_max can not be NaN
         if valid_min is not None and np.isnan(valid_min):
             self.__logger.warning("Ignoring valid_min: should not be NaN", MaskingWarning)

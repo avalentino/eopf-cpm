@@ -146,8 +146,8 @@ def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
 
 
 def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> "EOObject":
-    """Update the object attributes with the dictionary of attribute parameter
-    Mask and scale will be applied ( depending on EOConfig scale_and_mask flag)
+    """Update the object attributes with the dictionary of attribute parameter.
+    Mask and scale are applied (depending on EOConfig mask_and_scale flag which is true by default).
 
     """
     if not isinstance(eo_obj, EOVariable):
@@ -175,7 +175,7 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
 
 def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObject":
     """
-    Masking and Scaling will be applied ( depending on EOConfig scale_and_mask flag)
+    Mask and scale are applied (depending on EOConfig mask_and_scale flag which is true by default).
 
     """
     if not isinstance(eo_obj, EOVariable):

@@ -100,19 +100,17 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
     ):
-        """parse attrs to keep only valid ones, purely xarray attributes are filtered as we don't want
-        to alter the xarray here
-        """
         self.__logger = EOLogging().get_logger("eopf.product.eo_variable")
 
         # Keep compatibility with 2.0.0
         if "mask_and_scale" in kwargs:
             kwargs.pop("mask_and_scale")
 
+        # Parse attrs to keep only valid ones, purely xarray attributes are filtered out
         xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
         self._attrs: dict[str, Any] = eovar_attrs
 
-        external_dims = xarray_attrs.pop(DIMENSIONS, None)  # ignore data.attrs as if it exists we prefer data.dims
+        external_dims = xarray_attrs.pop(DIMENSIONS, None)  # ignore data.attrs to give priority to data.dims
         if isinstance(data, EOVariable):
             data = data._data  # xarray.DataArray
         if isinstance(data, xarray.DataArray):
@@ -152,7 +150,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
-        # we let our current data to work with their dimensions
+        # let the current data working with their dimensions
         attrs = copy.deepcopy(self.attrs)
         attrs.pop(DIMENSIONS, None)
         dims = self.dims if len(data.shape) == len(self.dims) else tuple()
@@ -280,11 +278,15 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
     @property
     def attrs(self) -> dict[str, Any]:
-        """dict[str, Any]: Attributes defined by this object
-        stac eovar attrs are updated using the xarray attrs parameters that have STAC correspondances
+        """
+        CF eovar attrs are updated using the xarray attrs that have CF correspondences.
+
+        Return
+        ----------
+        dict[str, Any]: Attributes defined by this object
 
         """
-        # stac attributes coming from the xarray attrs, name are converted to eovar naming
+        # CF attributes coming from the xarray attributes are converted to EOVar attributes
         for xarray_attr_name in self._data.attrs.keys():
             if xarray_attr_name in XARRAY_TO_EOV_NAME_CONVERSION:
                 eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION[xarray_attr_name]
@@ -398,7 +400,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             else:
                 # TBD CPM default values fill_values?
                 self.__logger.warning(
-                    "fill_value is automatically determined via numpy as it was not specified",
+                    "fill_value is automatically set to numpy default fill value",
                     MaskingWarning,
                 )
                 fill_value = np.ma.default_fill_value(self._data.data)
@@ -424,13 +426,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     @property
     def is_scaled(self) -> bool:
         """
-        If the scale_factor or add_offset are in the data.attrs the data is unscaled
-        or does not actually support scalling. To understand if the data supports scalling
-        we look inside the eovar.attrs to see if one of these attrs exist.
-        If the scale_factor or add_offset are in eov.attrs and missing in the data.attrs it
-        measns the scalling has been performed.
-        If the above attributes are neither in the eov.attrs or data.attrs no scalling has been
-        performed and scalling is not avaiable for the current data.
+        If the scale_factor or add_offset is in the data.attrs, it  is not taken into account.
+        Scaling is supported if scale_factor or add_offset is present in eovar.attrs.
+        If scale_factor or add_offset is in eov.attrs and missing in data.attrs, it means the scaling has been applied.
+        If the above attributes are neither in eov.attrs nor in data.attrs,
+        no scaling has been performed and scaling is not possible for the current data.
         """
         if (ADD_OFFSET in self._attrs and ADD_OFFSET not in self._data.attrs) or (
             SCALE_FACTOR in self._attrs and SCALE_FACTOR not in self._data.attrs
@@ -487,11 +487,11 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self.__logger.warning("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
 
-        # let the user know it is performing additional scalling
+        # let the user know it is performing scaling on already scaled data
         if self.is_scaled is True:
             self.__logger.warning("Current EOVar is already scaled", ScalingWarning)
 
-        # if add_offset or scale_factor parameters and eovar attrs are missing scaling can not be performed
+        # if add_offset or scale_factor parameters are missing in eovar.attrs, scaling can not be performed
         if (
             scale_factor is None
             and SCALE_FACTOR not in self._data.attrs
@@ -575,7 +575,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self.__logger.warning("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
             return self
 
-        # non numeric data types will not be scaled
+        # non numeric data types are not scaled
         if not np.issubdtype(self.dtype, np.number):
             self.__logger.warning("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
@@ -594,7 +594,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         if add_offset is None and scale_factor is None:
             self.__logger.warning(
-                "Unscalling not applied: neither scale_factor or add_offset were specified",
+                "Unscaling not applied: neither scale_factor nor add_offset were specified",
                 ScalingWarning,
             )
             return self
@@ -917,7 +917,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return self._init_similar(self._data.data)
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
-        # keep only valid STAC attrs for eovar and not for the xarray
+        # keep only valid CF attrs for eovar and not for the xarray
         xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
         self._attrs.update(eovar_attrs)
 
@@ -982,8 +982,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> Tuple[dict[str, Any], dict[str, Any]]:
         """Parse attrs to keep only valid ones and allow attrs operations"""
 
-        # attrs coming from zarr are read-only
-        # hence we convert them to dict to be able to manipulate them
+        # attrs coming from zarr are read-only hence they are converted to dict to be  managed easily
         attrs = dict(attrs) if attrs is not None else {}
 
         xarray_attrs = dict()

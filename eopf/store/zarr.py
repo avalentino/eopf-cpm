@@ -172,7 +172,7 @@ class EOZarrStore(EOProductStore):
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
 
             # eov data should already have coords attached there is no need to keep coordinates attr
-            # this is also done to keep eov representation harmosied over different data types
+            # this is also done to keep eov representation harmonised over different data types
             if "coordinates" in ds[var_name].attrs:
                 # retrieve secondary coords and assign them to the data
                 coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
@@ -197,7 +197,9 @@ class EOZarrStore(EOProductStore):
             )
 
             if isinstance(eo_obj, EOVariable):
-                # since we use decode_cf we loose masking and scale
+                # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
+                # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
+                # thus, we need to do the masking on the zarr store
                 if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
                     eo_obj.mask(mask_apply=self._mask_and_scale)
                 if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
@@ -368,7 +370,7 @@ class EOZarrStore(EOProductStore):
                 **eop_kwargs,
             )
 
-            # iterate over each group and add groups/eovariable
+            # iterate over each group and add eogroup/eovariable
             for group_fspath in self._iter_subgroups(product_url):
                 # decode_cf will drop eopf attrs if set to True
                 ds = open_zarr(
@@ -380,9 +382,9 @@ class EOZarrStore(EOProductStore):
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
 
-                # secondary coords are those coords compose of primary coords
-                # for example a coord witch is actually composed of two primary coords
-                # we define it as a secondary coord
+                # secondary coords are those coords composed of primary coords
+                # for example a coord which is actually composed of two primary coords
+                # is defined as a secondary coord
                 secondary_coords: list[str] = []
                 for var_name in ds:
                     if "coordinates" in ds[var_name].attrs:
@@ -400,9 +402,12 @@ class EOZarrStore(EOProductStore):
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
                     # eov data should already have coords attached, there is no need to keep coordinates attr
-                    # this is also done to keep eov representation harmosied over different data types
+                    # this is also done to keep eov representation harmonised over different data types
                     if "coordinates" in ds[var_name].attrs:
                         # retrieve secondary coords and assign them to the data
+                        # secondary coords are those coords composed of primary coords
+                        # for example a coord which is actually composed of two primary coords
+                        # is defined as a secondary coord
                         coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
                         coords_dict = dict()
                         for coord_name in coords_list:
@@ -411,14 +416,15 @@ class EOZarrStore(EOProductStore):
                     else:
                         data = ds[var_name]
 
-                    # the cpm does not allow nan in fill_value, hence only xarray can add it
+                    # the cpm does not allow nan in fill_value, hence if present it is due to xarray
                     # when mask_and_scale paramter of open_zarr is set to false
                     # this will break the logic of is_masked, hence we need to pop it
                     if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
                         data.attrs.pop("_FillValue")
 
-                    # by using decode_cf=False in open_zarr the masking and scalling is no longer
-                    # applied by xarray, thus we need to apply it manually if needed
+                    # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
+                    # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
+                    # thus, we need to do the masking on the zarr store
                     eov = EOVariable(name=var_name, data=data, attrs=eov_attrs, **self._eov_kwargs)
                     if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
                         eov.mask(mask_apply=self._mask_and_scale)

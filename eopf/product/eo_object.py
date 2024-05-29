@@ -39,7 +39,6 @@ class EOObject(EOAbstract, ABC):
         self.assign_dims(dims=dims)
         self._kwargs = kwargs
 
-        # Still needed ?
         if "mask_and_scale" not in kwargs:
             self._kwargs["mask_and_scale"] = EOConfiguration().get("product__mask_and_scale")
 
@@ -58,8 +57,7 @@ class EOObject(EOAbstract, ABC):
 
     def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
-        This method won't repath the object in a way that result in it being the child of multiple product,
-        or at multiple path.
+        This method does not modify the path of the object, even if this is the child of a multiple product.
 
         Parameters
         ----------

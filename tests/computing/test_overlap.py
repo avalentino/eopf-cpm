@@ -34,7 +34,7 @@ def test_map_overlap_is_lazy(obj: DataArray | Dataset) -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_dataarray() -> None:
+def test_map_overlap_dataarray(dask_context) -> None:
     da = DataArray(
         [1, 1, 2, 3, 3, 3, 2, 1, 1],
         name="foo",
@@ -55,7 +55,7 @@ def test_map_overlap_dataarray() -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_dataset() -> None:
+def test_map_overlap_dataset(dask_context) -> None:
     ds = Dataset(
         {
             "foo": DataArray(np.arange(8).reshape(2, 4)),
@@ -83,7 +83,7 @@ def test_map_overlap_dataset() -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_args() -> None:
+def test_map_overlap_args(dask_context) -> None:
     foo = DataArray(np.arange(8).reshape(2, 4), name="foo").chunk(dim_0=1, dim_1=2)
     bar = DataArray(np.arange(4), dims="dim_1", name="bar").chunk(dim_1=2)
     expected = foo.copy(
@@ -127,7 +127,7 @@ def test_map_overlap_args() -> None:
         ),
     ],
 )
-def test_map_overlap_boundaries(boundary: str | dict[str, str], data: list[list[int]]) -> None:
+def test_map_overlap_boundaries(dask_context, boundary: str | dict[str, str], data: list[list[int]]) -> None:
     obj = DataArray(
         np.arange(16).reshape((4, 4)),
         name="foo",
@@ -145,7 +145,7 @@ def test_map_overlap_boundaries(boundary: str | dict[str, str], data: list[list[
 
 
 @pytest.mark.unit
-def test_map_overlap_uneven_chunks() -> None:
+def test_map_overlap_uneven_chunks(dask_context) -> None:
     ds = Dataset(
         {
             "foo": DataArray(range(8)).chunk(4),
@@ -162,7 +162,7 @@ def test_map_overlap_uneven_chunks() -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_no_chunks() -> None:
+def test_map_overlap_no_chunks(dask_context) -> None:
     da = DataArray(range(8))
     with pytest.raises(ValueError, match=r"Object is not chunked."):
         map_overlap(
@@ -174,7 +174,7 @@ def test_map_overlap_no_chunks() -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_unknown_dims() -> None:
+def test_map_overlap_unknown_dims(dask_context) -> None:
     da = DataArray(range(8)).chunk()
     with pytest.raises(
         ValueError,
@@ -189,7 +189,7 @@ def test_map_overlap_unknown_dims() -> None:
 
 
 @pytest.mark.unit
-def test_map_overlap_asymmetric() -> None:
+def test_map_overlap_asymmetric(dask_context) -> None:
     da = DataArray(np.arange(64).reshape((8, 8)), name="foo").chunk(4)
     expected = DataArray(
         [
@@ -225,7 +225,7 @@ def test_map_overlap_asymmetric() -> None:
         Dataset({"foo": ("dim_0", [1, 2, 3, 4])}),
     ],
 )
-def test_map_overlap_vs_map_blocks(obj: DataArray | Dataset) -> None:
+def test_map_overlap_vs_map_blocks(dask_context, obj: DataArray | Dataset) -> None:
     obj = obj.chunk(2)
     expected = xr.map_blocks(lambda obj: obj**2, obj)
     actual = map_overlap(lambda obj: obj**2, obj)

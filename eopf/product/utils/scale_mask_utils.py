@@ -2,6 +2,7 @@ from typing import Any, Optional
 
 import dask.array as da
 import numpy as np
+from xarray import DataArray
 
 from eopf.exceptions.errors import MaskingError, ScalingError
 
@@ -32,10 +33,12 @@ def mask_array(
     """
 
     try:
-        mask = False
-        if valid_min:
+        # data may be already masked but not marked as masked
+        mask = da.logical_or(False, data == fill_value)
+
+        if valid_min is not None:
             mask = da.logical_or(mask, data < valid_min)
-        if valid_max:
+        if valid_max is not None:
             mask = da.logical_or(mask, data > valid_max)
 
         return da.ma.masked_array(data, mask, fill_value=fill_value)
@@ -43,7 +46,7 @@ def mask_array(
         raise MaskingError(f"{e}")
 
 
-def scale_array(
+def scale_dask_array(
     data: da.Array,
     scale_factor: Optional[np.number[Any]],
     add_offset: Optional[np.number[Any]],
@@ -69,13 +72,68 @@ def scale_array(
     """
 
     try:
+        # the data mask is needed to avoid scalling masked data
+        if isinstance(data._meta, np.ma.core.MaskedArray):
+            data_mask = da.ma.getmaskarray(data)
+        else:
+            data_mask = False
+
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = da.multiply(data, scale_factor)
+            data = da.multiply(data, scale_factor, where=data_mask == False)  # noqa: E712
 
         # apply offset if present
         if add_offset is not None:
-            data = da.add(data, add_offset)
+            data = da.add(data, add_offset, where=data_mask == False)  # noqa: E712
+
+        # make sure the scaled data has the target_dtype if present
+        if target_dtype is not None:
+            data = data.astype(target_dtype)
+
+        return data
+    except Exception as e:
+        raise ScalingError(f"{e}")
+
+
+def scale_numpy_array(
+    data: DataArray,
+    scale_factor: Optional[np.number[Any]],
+    add_offset: Optional[np.number[Any]],
+    target_dtype: Optional[np.dtype[Any]],
+) -> DataArray:
+    """
+    Scale and/or offset a numpy array
+
+    Parameters
+    ----------
+    data : da.Array
+        dask array to mask
+    scale_factor : Optional[np.number[Any]]
+        valid minimum value
+    add_offset : Optional[np.number[Any]]
+        valid maximum value
+    target_dtype: Optional[np.dtype[Any]]
+        force dtype after scaling/offseting
+
+    Returns
+    -------
+    da.Array
+    """
+
+    try:
+        # the data mask is needed to avoid scalling masked data
+        if isinstance(data, np.ma.core.MaskedArray):
+            data_mask = data.mask
+        else:
+            data_mask = False
+
+        # apply scale factor if present
+        if scale_factor is not None:  # for these 0 is also ignored
+            data = DataArray(np.multiply(data, scale_factor, where=data_mask == False))  # noqa: E712
+
+        # apply offset if present
+        if add_offset is not None:
+            data = DataArray(np.add(data, add_offset, where=data_mask == False))  # noqa: E712
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:
@@ -90,7 +148,7 @@ def scale_val(
     val: np.number[Any],
     scale_factor: Optional[np.number[Any]],
     add_offset: Optional[np.number[Any]],
-    target_dtype: np.dtype[Any],
+    target_dtype: Optional[np.dtype[Any]],
 ) -> np.number[Any]:
     """
     Scale and/or offset a numpy number
@@ -155,13 +213,19 @@ def unscale_array(
     """
 
     try:
+        # the data mask is needed to avoid unscalling masked data
+        if isinstance(data._meta, np.ma.core.MaskedArray):
+            data_mask = da.ma.getmaskarray(data)
+        else:
+            data_mask = False
+
         # unapply offset if present
         if add_offset is not None:
-            data = da.subtract(data, add_offset)
+            data = da.subtract(data, add_offset, where=data_mask == False)  # noqa: E712
 
         # unapply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = da.divide(data, scale_factor)
+            data = da.divide(data, scale_factor, where=data_mask == False)  # noqa: E712
 
         # make sure the unscaled data has the target_dtype if present
         if target_dtype is not None:

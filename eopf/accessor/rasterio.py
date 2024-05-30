@@ -114,7 +114,7 @@ class EORasterIOAccessor(EOAccessor):
             import xarray
 
             # unscale values if they were scaled
-            if self._scale_and_mask:
+            if self._mask_and_scale:
                 value.unscale()
 
             da = xarray.DataArray(value._data)
@@ -191,7 +191,6 @@ class EORasterIOAccessor(EOAccessor):
             else:
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
-                print(repr(self.url))
                 with self.url.open() as fsh:
                     self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
         else:

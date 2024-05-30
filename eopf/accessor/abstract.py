@@ -43,14 +43,12 @@ class EOAccessor(MutableMapping[str, Any]):
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
-        self._scale_and_mask = True
+        self._mask_and_scale = True
         self._kwargs = kwargs
         eopf_config = EOConfiguration()
 
-        if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
-        if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
 
     def __del__(self) -> None:
@@ -226,11 +224,11 @@ class EOAccessor(MutableMapping[str, Any]):
     @property
     def scale_and_mask(self) -> bool:
         """Apply the mask and scale or not"""
-        return self._scale_and_mask
+        return self._mask_and_scale
 
     @scale_and_mask.setter
     def scale_and_mask(self, newval: bool) -> None:
-        self._scale_and_mask = newval
+        self._mask_and_scale = newval
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

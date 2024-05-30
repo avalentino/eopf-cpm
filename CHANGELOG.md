@@ -6,6 +6,34 @@ EOPF-CPM changelog file
 All notable changes to the EOPF-CPM are documented in this file.
 
 
+# Current release
+
+## Release 2.1.0 - Due date: 29/05/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 468 | opened | Get back eopf public product script working |
+| 362 | opened | Managing cpm compatibility with Windows |
+| 356 | opened | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
+| 475 | closed | CPM build environment for some versions |
+| 469 | closed | Test s3 and zip files within accessors + document accessors |
+| 459 | closed | Zarr eoproduct are no longer consolidated |
+| 440 | closed | EOVariable attributes handling regarding xarray attributes |
+| 417 | closed | Simple arithmetic operations with EOVariables are incorrect |
+| 410 | closed | Open EOProduct in raw mode, without applying scale and mask |
+| 397 | closed | EOVariable drop some attributes |
+| 393 | closed | Write/complete apidoc for each accessor |
+| 322 | closed | Issue when converting a S2 L0 SAFE Product to Zarr (1.3.0) |
+
+
+
 # Future/unreleased milestones
 
 ## Milestone 2.2.0 - Due date: 2024-05-31
@@ -128,7 +156,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Past releases
 
-## Milestone 2.0.3 - Release date: 30/04/2024
+## Release 2.0.3 - Release date: 30/04/2024
 
 ### Description
 
@@ -161,7 +189,7 @@ Internal changes:
 
 
 
-## Milestone 2.0.2 - Release date: 21/04/2024
+## Release 2.0.2 - Release date: 21/04/2024
 
 ### Description
 
@@ -182,7 +210,7 @@ Internal changes:
 
 
 
-## Milestone 2.0.1 - Release date: 15/04/2024
+## Release 2.0.1 - Release date: 15/04/2024
 
 ### Description
 
@@ -204,7 +232,7 @@ EOVariable Dask Array can be accessed via EOVariable.data.data
 
 
 
-## Milestone 2.0.0 - Release date: 03/04/2024
+## Release 2.0.0 - Release date: 03/04/2024
 
 ### Description
 
@@ -289,7 +317,7 @@ Removal:
 
 
 
-## Milestone 1.5.2 - Release date: 16/02/2024
+## Release 1.5.2 - Release date: 16/02/2024
 
 ### Description
 
@@ -313,7 +341,7 @@ Removal:
 
 
 
-## Milestone 1.5.1 - Release date: 11/02/2024
+## Release 1.5.1 - Release date: 11/02/2024
 
 ### Description
 
@@ -363,7 +391,7 @@ API changes:
 
 
 
-## Milestone 1.5.0 - Release date: 09/01/2024
+## Release 1.5.0 - Release date: 09/01/2024
 
 ### Description
 
@@ -422,7 +450,7 @@ Known issues:
 
 
 
-## Milestone 1.4.0 - Release date: 16/11/2023
+## Release 1.4.0 - Release date: 16/11/2023
 
 ### Description
 
@@ -488,7 +516,7 @@ Known issues:
 
 
 
-## Milestone 1.3.0 - Release date: 21/09/2023
+## Release 1.3.0 - Release date: 21/09/2023
 
 ### Description
 
@@ -513,7 +541,7 @@ Known issues:
     - Sentinel 3 Level-1 SLSTR & Level-2 SLSTR maps
 
 
-## Milestone 1.1.0 - Release date: 13/02/2023
+## Release 1.1.0 - Release date: 13/02/2023
 
 ### Description
 

@@ -161,11 +161,10 @@ Filtering/Subsetting an EOVariable
     loc
 
 
-CPM no longer officially provides a filtering/subsetting function. A legacy subset() function is available be we
-discourage you from using it.
+CPM no longer officially provides a filtering/subsetting function. A legacy CPM subset() function is available but is not recommended.
 
 The correct way is to use xarray standard functions on the EOVariable data : https://docs.xarray.dev/en/latest/generated/xarray.DataArray.sel.html
-We wrapped some of these functions within EOVariable such as sel() or isel()
+CPM wraps some of these functions within EOVariable such as sel() or isel()
 
 
 .. jupyter-execute::
@@ -196,7 +195,7 @@ We wrapped some of these functions within EOVariable such as sel() or isel()
     subset_condition = eovar.data.where((eovar.data.latitude > -30) & (eovar.data.latitude < 30) &
                                   (eovar.data.longitude > -60) & (eovar.data.longitude < 60), drop=True)
 
-    # Combined subsetting
+    # Combined subset
     subset_combined_eovar = eovar.sel(time=slice('2024-01-02', '2024-01-04')).sel(latitude=slice(-30, 30), longitude=slice(-60, 60))
 
     # Print the subsets

@@ -9,6 +9,18 @@ from dateutil import parser
 from mdutils.mdutils import MdUtils  # type: ignore
 from tomark import Tomark  # type: ignore
 
+"""
+This script allows to generate the changelog file for the eopf-cpm project.
+
+Note:
+
+The generated changelog file (located on path=PATH_TO_CHANGELOG_DATA) is written in an intermediate path.
+Indeed, in the final changelog file (CHANGELOG.md located at the root folder of the project) we want to be
+able to add additional modifications by hand on top of what has been generated automatically. We don't want
+the manual changes to be overwritten every time the changelog script is run, that's why the automatically
+generated part of the changelog is written on a separated path.
+"""
+
 
 def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     """

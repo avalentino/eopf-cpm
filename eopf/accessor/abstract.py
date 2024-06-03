@@ -37,6 +37,9 @@ class EOAccessor(MutableMapping[str, Any]):
     accessor_id = "default"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
+    # list of attributes to remove from EOAccessor constructor and
+    # to use during the EOAccessor.get_data call as kwargs.
+    _dynamic_params: list[str] = []
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
@@ -131,8 +134,42 @@ class EOAccessor(MutableMapping[str, Any]):
         return self
 
     @classmethod
-    def trim_params(cls, params: dict[str, Any]) -> dict[str, Any]:
-        return params
+    def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """
+        Trim dynamic parameters from the input dictionary.
+
+        This method separates the input dictionary into two dictionaries: one containing the dynamic parameters
+        specified in the class attribute `_dynamic_params` and the other containing the remaining parameters.
+
+        Parameters
+        ----------
+        params : dict[str, Any]
+            The input dictionary containing parameters to be processed.
+
+        Returns
+        -------
+        tuple[dict[str, Any], dict[str, Any]]
+            A tuple containing two dictionaries:
+            - The first dictionary includes the remaining parameters after removing the dynamic parameters.
+            - The second dictionary includes only the dynamic parameters specified in `_dynamic_params`
+              that were found in the input.
+
+        Examples
+        --------
+        >>> params = {"param1": "value1", "param4": "value4", "param2": "value2"}
+        >>> input_params, trimmed_params = MyClass.trim_params(params)
+        >>> input_params
+        {'param4': 'value4'}
+        >>> trimmed_params
+        {'param1': 'value1', 'param2': 'value2'}
+        """
+        input_params = dict(params)
+        trimed_params = {
+            param_to_pop: input_params.pop(param_to_pop)
+            for param_to_pop in cls._dynamic_params
+            if param_to_pop in input_params
+        }
+        return input_params, trimed_params
 
     def close(self) -> None:
         """Close the store"""

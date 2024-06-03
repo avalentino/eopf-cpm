@@ -294,7 +294,7 @@ class EOSafeStore(EOProductStore):
         )
 
         # init the accessor
-        dynamic_params = accessor_class.trim_params(accessor_config)
+        accessor_config, dynamic_params = accessor_class.trim_params(accessor_config)
         accesor_key = hash(str(product_file_path) + str(accessor_class) + str(sorted(accessor_config.items())))
         if accesor_key not in self._accessors_cache:
             try:
@@ -312,7 +312,7 @@ class EOSafeStore(EOProductStore):
         else:
             accessor = self._accessors_cache[accesor_key]
 
-        # retrieve data via accessor __getitem__
+        # retrieve data via accessor get_data
         try:
             eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data

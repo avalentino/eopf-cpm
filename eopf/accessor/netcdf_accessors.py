@@ -9,9 +9,10 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import FILL_VALUE, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import (
     AccessorError,
@@ -34,24 +35,36 @@ if TYPE_CHECKING:  # pragma: no cover
 @EOAccessorFactory.register_accessor("netcdf")
 class EONetCDFAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor to access NetCDF files of the given URL.
+    It uses internally an other accessor depending on the use case:
+     - In Open mode is uses kerchunk/zarr
+     - In Create is uses Netcdf4Py
 
     Parameters
     ----------
     url: str | AnyPath
-        path to the target store (either an url or an AnyPath object)
+        path to the file (either an url or an AnyPath object)
 
     Attributes
     ----------
     url: str
         path url or the target store
+
+
+    Examples:
+
+    >>> netcdf_accessor = EONetCDFAccessor("S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
+    >>> netcdf_accessor.open()
+    >>> data = netcdf_accessor["x_an"]
+    >>> print(data)
+
     """
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
-        self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
+        self.__logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -62,15 +75,37 @@ class EONetCDFAccessor(EOAccessor):
     # docstr-coverage: inherited
     @formatable_method()
     def __getitem__(self, key: str) -> "EOObject":
+        """
+        Get the netcdf data at [key]
+        Parameters
+        ----------
+        key : str to netcdf variable or coordinates
+
+        Returns
+        -------
+        EOGroup or EOVariable
+        """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         item = self._sub_accessor[key]
+        # Netcdf attrs are decoded
         item.attrs.update(decode_all_attrs(item.attrs))
         return item
 
     # docstr-coverage: inherited
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+
+        Parameters
+        ----------
+        key : data path to set
+        value : value to set
+
+        Returns
+        -------
+
+        """
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         self._sub_accessor[key] = value
@@ -86,22 +121,27 @@ class EONetCDFAccessor(EOAccessor):
         if self._sub_accessor is None:
             raise AccessorNotOpenError("Accessor must be open before calls")
         self._sub_accessor.close()
-        self._sub_store = None
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not Found")
-            sub_accessor = self._open_with_zarr(mode, **kwargs)
+            sub_accessor = self._open_with_zarr(mode, chunk_sizes, **kwargs_args)
             if sub_accessor is not None:
                 self._sub_accessor = sub_accessor
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
-            self._sub_accessor = self._open_with_netcdf4py(mode, **kwargs)
+            self._sub_accessor = self._open_with_netcdf4py(mode, chunk_sizes, **kwargs_args)
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
-        super().open(mode)
+        super().open(mode, chunk_sizes=chunk_sizes)
         return self
 
     # docstr-coverage: inherited
@@ -133,15 +173,25 @@ class EONetCDFAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     @staticmethod
-    def guess_can_read(file_path: str) -> bool:
-        return AnyPath(file_path).suffix in [".nc"]
+    def guess_can_read(file_path: str | AnyPath) -> bool:
+        return AnyPath.cast(file_path).suffix in [".nc"]
 
-    def _open_with_netcdf4py(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def _open_with_netcdf4py(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         sub_store: EOAccessor = EONetCDFAccessorNCpy(self.url, **kwargs)
-        sub_store.open(mode, **kwargs)
+        sub_store.open(mode, chunk_sizes=chunk_sizes, **kwargs)
         return sub_store
 
-    def _open_with_zarr(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def _open_with_zarr(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Use kerchunk library to generate a json like string that can be used to read the netcdf file like a zarr.
         This allows parallel reading even with files on a S3.
         Parameters
@@ -182,14 +232,15 @@ class EONetCDFAccessor(EOAccessor):
 
             zarr_path_obj = AnyPath("reference://", parent=self.url, fo=zarr_compatible_data)
             zarr_store_r = EOZarrAccessor(zarr_path_obj, **self._kwargs)
-            zarr_store_r.open(mode, consolidated=False, **kwargs)
+            zarr_store_r.open(mode, chunk_sizes=chunk_sizes, consolidated=False, **kwargs)
         return zarr_store_r
 
 
 @EOAccessorFactory.register_accessor("netcdf-dimension")
 class EONetCDFDimensionAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor to access NetCDF format of the given URL.
+    Specific to extract Dimensions infos
 
     Parameters
     ----------
@@ -244,12 +295,17 @@ class EONetCDFDimensionAccessor(EOAccessor):
         self._ds = None
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             return self
             # raise NotImplementedError
 
-        super().open(mode)
+        super().open(mode, chunk_sizes)
 
         # open the netCDF dataset contained in the file
         local_path = self.url.get()
@@ -299,7 +355,7 @@ class EONetCDFDimensionAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("NcToAttr")
 class EONetCDFDAttrAccessor(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL.
+    Accessor representation to access NetCDF format of the given URL to extract attributes.
 
     Parameters
     ----------
@@ -376,7 +432,12 @@ class EONetCDFDAttrAccessor(EOAccessor):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode != OpeningMode.OPEN:
             return self
             # raise NotImplementedError
@@ -387,7 +448,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
         else:
             raise MissingArgumentError("Missing attribute mapping")
 
-        super().open(mode)
+        super().open(mode, chunk_sizes)
         return self
 
     # docstr-coverage: inherited
@@ -436,7 +497,7 @@ class EONetCDFDAttrAccessor(EOAccessor):
 @EOAccessorFactory.register_accessor("netcdf-netCDF4py")
 class EONetCDFAccessorNCpy(EOAccessor):
     """
-    Store representation to access NetCDF format of the given URL with netCDF4
+    Accessor to access NetCDF format of the given URL with netCDF4
 
     Parameters
     ----------
@@ -501,7 +562,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product import EOGroup, EOVariable
-        from eopf.product.eo_variable import FILL_VALUE
 
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -607,11 +667,12 @@ class EONetCDFAccessorNCpy(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         mask_apply: bool = True,
         scale_apply: bool = True,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
         if mode != OpeningMode.OPEN and not self.url.islocal():
             raise AccessorInvalidRequestError("Netcdf Store only writes to local storage")
         local_path = self.url.get()

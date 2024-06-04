@@ -118,6 +118,10 @@ class EORunner(ABC):
                     f"Writing eoproduct {product_name} to {dirpath_anypath}/{product_name} "
                     f"with params {storage_options}",
                 )
+                if EOConfiguration().has_value("dask__export_graphs"):
+                    folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
+                    logger.info("EOVariables Dask graphs export requested in {folder}")
+                    eoproduct.export_dask_graph(folder)
                 output_store[product_name] = eoproduct
             logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard

@@ -6,55 +6,327 @@ EOPF-CPM changelog file
 All notable changes to the EOPF-CPM are documented in this file.
 
 
-# Future/unreleased milestones
+# Current release
 
-## Milestone 2.0.0 - Due date: 2024-04-01
+## Release 2.1.0 - Due date: 29/05/2024
+
+### Description
+
+
+
+### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 397 | opened | EOVariable drop some attributes |
-| 396 | opened | coordinates management with DataArray and DataSet |
-| 390 | opened | Unable to retrieve products from S3 |
-| 388 | opened | Homogeneize accessor chunk parameters |
-| 387 | opened | Bad exception raised when missing coordinates group in mapping |
-| 380 | opened | Mask and scale is not using the information from the mapping, but the one from the legacy data |
-| 377 | opened | Incorrect Fill Value handling in the Zarr Store |
-| 372 | opened | Add EOPF container structure to wrap EOProducts |
+| 468 | opened | Get back eopf public product script working |
 | 362 | opened | Managing cpm compatibility with Windows |
-| 360 | opened | Investigate compatibility with zarr version3.0 |
-| 359 | opened | EOPF remove coordinates group |
-| 358 | opened | Re-factor the EOSafeStore |
-| 346 | opened | Populate the EOVar short_name and dimensions attrs from already existing fields in the mappings |
-| 332 | opened | Fix integration tests |
-| 325 | opened | unzipping results to be homogeneous between zarr and cog |
-| 324 | opened | MappingMissingError when using S3 protocol |
-| 321 | opened | Ability to pass a custom JSON mapping when converting SAFE to ZARR |
-| 301 | opened | S2 L0 html representation can not be generated |
+| 356 | opened | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
+| 475 | closed | CPM build environment for some versions |
+| 469 | closed | Test s3 and zip files within accessors + document accessors |
+| 459 | closed | Zarr eoproduct are no longer consolidated |
+| 440 | closed | EOVariable attributes handling regarding xarray attributes |
+| 417 | closed | Simple arithmetic operations with EOVariables are incorrect |
+| 410 | closed | Open EOProduct in raw mode, without applying scale and mask |
+| 397 | closed | EOVariable drop some attributes |
+| 393 | closed | Write/complete apidoc for each accessor |
+| 322 | closed | Issue when converting a S2 L0 SAFE Product to Zarr (1.3.0) |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.2.0 - Due date: 2024-05-31
+
+### Description
+
+
+<table>
+<tr>
+<td>Draft definition of the S1 L1/L2 product structure and format</td>
+</tr>
+<tr>
+<td>Final definition of the S1/S2/S3 L0 and S2/S3 optical L1/L2 product structure and format</td>
+</tr>
+<tr>
+<td>Read S1 SAFE products</td>
+</tr>
+<tr>
+<td>Convert the S1 products from SAFE to Zarr</td>
+</tr>
+<tr>
+<td>Synergic use of optical and radar data</td>
+</tr>
+<tr>
+<td>Self-description of S1/S2/S3 processors API</td>
+</tr>
+<tr>
+<td>Request workflow description in CLI</td>
+</tr>
+</table>
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 488 | opened | Replace Python warning with eopf.logging.warning |
+| 472 | opened | Optimize EOProduct load from S3 |
+| 408 | opened | Read file from unzipped S3 product with rasterio is either very long or crashing |
+| 372 | opened | Add EOPF container structure to wrap EOProducts |
 | 299 | opened | S3 L0 ALT is failling integration tests due to history |
 | 198 | opened | size of created zarr is different from convert and from write |
-| 402 | closed | Unable to trigger the whole of a processing unit when it imports a processing step with a non-importable module |
-| 392 | closed | Unable to read Zarr EOProduct on S3: `botocore.exceptions.NoCredentialsError: Unable to locate credentials` |
-| 386 | closed | eopf.exceptions.errors.EOStoreProductAlreadyExistsError: Product ... already exists and open mode doesn't allow overwriting |
-| 371 | closed | Remove eopf.numerical |
-| 367 | closed | Remove add_variable and add_group to have only __set_item__ |
-| 365 | closed | Description for checking out a target branch is misleading |
-| 343 | closed | Increased conversion time to zarr for S3 L1 SLSTR and S3 L2 OLCI for version 1.5.0 |
+| 136 | opened | EOPF-CPM-US-READ-2154-SPR_001 S1 L1 cannot be converted back to SAFE |
+| 268 | closed | Enable the copy of EOProduct or EOGroup or EOVariables |
+
+
+
+## Milestone 2.3.0 - Due date: 2024-07-01
+
+### Description
+
+
+<table>
+<tr>
+<td>
+
+<table>
+<tr>
+<td>S1 / S2/ S3 L0 processors V1</td>
+</tr>
+<tr>
+<td>S2 and S3 L1/L2 optical processors V1</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 471 | opened | NETCDF EOProduct format definition |
+| 470 | opened | COG EOProduct format definition |
+| 381 | opened | Add the possibility to dirclty write an EOProduct to Safe without convert() |
+| 360 | opened | Investigate compatibility with zarr version3.0 |
+| 341 | opened | EOCog conversions in 1.5.0 are either deselected or failing |
+| 266 | opened | To COG conversion high memory leak with Dask |
+| 254 | opened | Product validation |
+| 252 | opened | Refactor netcdfaccessor |
+| 233 | opened | Add Mapping/Product versioning system |
+| 176 | opened | NCDF files in COG conversion |
+
+
+
+## Milestone 2.0.2 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 455 | closed | test.zarr file inside output.zarr directory |
 
 
 
 ## Milestone 1.5.3 - Due date: Unknown
 
+### Description
+
+
+
+### Issues
+
 
 | id | state | title |
 |-----|-----|-----|
-| 405 | opened | On main branch the zarr conversion produces zarrs with no data into variables |
+| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
+| 404 | closed | CI gitlab : deps-sec failed |
 
 
 
 # Past releases
 
-## Milestone 1.5.2 - Release date: 16/02/2024
+## Release 2.0.3 - Release date: 30/04/2024
+
+### Description
+
+
+* Compatibility with windows
+* Dask graph function restored
+* Upgrade `eopf[docs]` dependencies
+* Deprecated set_type
+* A product is no longer needed to get shortnames from mappings, use parse_shortnames on EOPFMappingManager
+* Enable copy() and deep_copy on EOProduct/EOGroup/EOVariables
+
+Internal changes:
+
+* ProductType is no longer stored in the EOProduct but in the Attributes of EOProduct in eopf:type ( this was implicitly the case as we automatically set type=eopf:type)
+* Removed add_variable/add_group internal calls
+* Homogeneize chunks settings in accessors
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 454 | closed | get back dask graph feature |
+| 453 | closed | Remove add_group/add_variable calls |
+| 452 | closed | ProductType should come from eopf:type attribute on EOProduct |
+| 446 | closed | Upgrade `eopf[docs]` dependencies |
+| 444 | closed | ADF dataclass should now have `path: AnyPath` in eopf-cpm >= 2.0.1 |
+| 431 | closed | EOZarrStore has asymetric API within OPEN/CREATE |
+| 430 | closed | set_type/short_names needs an actual product to be applied |
+| 388 | closed | Homogeneize accessor chunk parameters |
+
+
+
+## Release 2.0.2 - Release date: 21/04/2024
+
+### Description
+
+
+- Documentation updates
+- EOVariable.data now points to Xarray
+- Resolve regression in breakpoints and triggering
+- Update Sentinel 1 Level 1 GRDH maps
+- Corrected issues on impeding the load of Sentinel 1 Level 0 products
+- Correction on displaying EOProduct.tree in Jupyter notebooks
+- Resolve EOZarrStore has asymmetric open API OPEN/CREATE
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 455 | closed | test.zarr file inside output.zarr directory |
+
+
+
+## Release 2.0.1 - Release date: 15/04/2024
+
+### Description
+
+
+Corrections on version 2.0.0, mainly related to Sentinel 2 conversions
+EOVariable Xarray DataArray can now be accessed as EOVariable.data (previously it was ._data)
+EOVariable Dask Array can be accessed via EOVariable.data.data
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 428 | closed | EOP Structure  not written correctly by zarr store |
+| 427 | closed | Sentinel-2 products conversion not working any more in EOPF CPM 2.0.0 |
+| 424 | closed | S2 L1C Angles Grid: Incorrect offset is applied |
+| 422 | closed | StoreMissingAttr: Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC |
+| 420 | closed | Issue in S02MSIL2A mapping |
+| 418 | closed | Modify product type S03SYNL2_ into S03SYNSDR |
+
+
+
+## Release 2.0.0 - Release date: 03/04/2024
+
+### Description
+
+
+Synopsis:
+
+- Coordinates of EOVariables are no longer stored separately under the coordinates EOGroup, they are now moved within the EOVariables.
+
+- Support `Xarray` and `Zarr` libraries reading of EOVariables written on disk as zarr.
+
+Major changes:
+
+- `EOSafeStore` and `EOZarrStore` were rewritten to support coordinate changes & simplify functionality.
+
+- Introduced dynamic mappings handled by `EOPFMappingManager`. That is, mappings can expand eo_obj_descriptions and values of eo_obj_descriptions  based on the legacy products provided.
+
+- All mappings were updated to support the move of coordinates and dynamic mappings.
+
+- Stores and accessors now use the common file utilities, i.e. `AnyPath`
+
+- Delegated EOVariable sub-setting/selection/filtering to `Xarray` functionalities
+
+- add_variable and add_group are deprecated, replaced by standard \[\] set_item function
+
+Corrections:
+
+- Mask & Scale corrections for EOVariables
+
+- S03OLCEFR and S02MSIL2A conversion corrections
+
+- S02MSIL0_ html tree representation generation corrected
+
+- Documentation updates and corrections
+
+- S3 product retrieval corrections
+
+- Metadata harmonization
+
+- CI/CD corrections
+
+Removal:
+
+- Numerical module was removed
+
+- SafeHierarchy was removed
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 413 | closed | Correction of conversion snippet with s3 data in documentation |
+| 409 | closed | CI/CD Python Project Template : updating black formatter |
+| 407 | closed | Create high-level roadmap for CPM in the documentation |
+| 406 | closed | `EOProduct.tree()` prints nothing |
+| 403 | closed | Can't retrieve attributes from EOProduct |
+| 402 | closed | Unable to trigger the whole of a processing unit when it imports a processing step with a non-importable module |
+| 396 | closed | coordinates management with DataArray and DataSet |
+| 392 | closed | Unable to read Zarr EOProduct on S3: `botocore.exceptions.NoCredentialsError: Unable to locate credentials` |
+| 390 | closed | Unable to retrieve products from S3 |
+| 386 | closed | eopf.exceptions.errors.EOStoreProductAlreadyExistsError: Product ... already exists and open mode doesn't allow overwriting |
+| 383 | closed | Metadata consistency |
+| 382 | closed | Cannot plot EOvariable without coords/dims anymore |
+| 380 | closed | Mask and scale is not using the information from the mapping, but the one from the legacy data |
+| 379 | closed | S3A_OL_1_EFR not converted correctly |
+| 378 | closed | S2B_MSIL2A not converted correctly |
+| 377 | closed | Incorrect Fill Value handling in the Zarr Store |
+| 371 | closed | Remove eopf.numerical |
+| 367 | closed | Remove add_variable and add_group to have only __set_item__ |
+| 365 | closed | Description for checking out a target branch is misleading |
+| 359 | closed | EOPF remove coordinates group |
+| 358 | closed | Re-factor the EOSafeStore |
+| 346 | closed | Populate the EOVar short_name and dimensions attrs from already existing fields in the mappings |
+| 343 | closed | Increased conversion time to zarr for S3 L1 SLSTR and S3 L2 OLCI for version 1.5.0 |
+| 332 | closed | Fix integration tests |
+| 325 | closed | unzipping results to be homogeneous between zarr and cog |
+| 324 | closed | MappingMissingError when using S3 protocol |
+| 321 | closed | Ability to pass a custom JSON mapping when converting SAFE to ZARR |
+| 301 | closed | S2 L0 html representation can not be generated |
+| 257 | closed | Remove SafeHierarchy from the accessors |
+| 190 | closed | Encaspulate fsspec calls |
+| 150 | closed | filtering using geo_region ROI is not accurate |
+
+
+
+## Release 1.5.2 - Release date: 16/02/2024
+
+### Description
+
+
+* Mappings are renamed to correspond with EOProduct types
+* STAC metadata are clearly separated in "stac_discovery" and "other_metadata"
+* Triggering configuration is improved
+* Multiple outputs are now possible in the triggering configuration
+### Issues
 
 
 | id | state | title |
@@ -69,7 +341,32 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-## Milestone 1.5.1 - Release date: 11/02/2024
+## Release 1.5.1 - Release date: 11/02/2024
+
+### Description
+
+
+Fixes & Updates
+- update and document DaskContext
+- mapping updates:
+	- update S1 L0 mappings with new mechanism for finding files based on patterns with regex
+	- update S1 L1 mappings by allowing RFI variables to be optional
+	- update S3 L1 and L2 mappings based on ACRI mappings
+	- add S3 L2 SLSTR FRP mapping
+	- add S3 L2 OLCI ERR mapping
+- correct Zarr writing with chunks under Dask concatenate operations
+- add a new common mechanism to treat file/folder locations
+- EOVariable now uses coordinates for the following functions:
+	- loc()
+	- sel()
+	- plot()
+- add detailed representation of EOProduct.tree() under CLI
+
+API changes:
+- No longer possible to call "coordinates" on EOVariable to retrieve the list of coordinates groups associated to this variable, instead  call "coordinates_dict" to retrieve the dictionary of associated coordinate group
+
+
+### Issues
 
 
 | id | state | title |
@@ -87,7 +384,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 313 | closed | Working example of a toy Processing Chain using Units and Steps |
 | 298 | closed | Conversion of L0 products from SAFE to Zarr fails (v1.3.0) |
 | 292 | closed | Plotting an EOVariable do not use the coordinates |
-| 289 | closed | Improve string representation of EOProduct, EOGroup, EOVariable |
 | 287 | closed | Unable to index by label an EOVariable |
 | 242 | closed | remove non-standard variable attributes |
 | 223 | closed | CPM does not update array attributes fields properly |
@@ -95,7 +391,33 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-## Milestone 1.5.0 - Release date: 09/01/2024
+## Release 1.5.0 - Release date: 09/01/2024
+
+### Description
+
+
+Features:
+- upgrade to Python 3.11, i.e. Python 3.11.7
+- upgrade of dependecies to recent versions
+- masking and scaling mechanism has been re-written, now under EOVariable
+- documentation corections/updates
+- added warning for defining multiple mappings for the same product type
+- S2 MSIL1C, S2 MSIL2A, S3 L0, S3 OL 1, S3 SL 1, S3 SL 2, S3 OL 2 and S3 SY 2 mappings were updated:
+  - corrected long_name
+  - Fill_Value corrections
+  - add dtype attributes
+  - add short_name attributes
+  - add dimensions attributes
+  - target_path corrections
+- reduced complexity for L0 writers
+- refactoring of EOConfiguration
+
+Known issues:
+- Conversions to EOCog format via EOCogStore need corrections (issue 341)
+- S3 L2 OL conversion to zarr takes a long time ~2400s (issue 343)
+- S3 L1 SL conversion to zarr takes a long time ~2500s (issue 343)
+
+### Issues
 
 
 | id | state | title |
@@ -120,10 +442,55 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 288 | closed | Bug in EOProduct display in notebook |
 | 276 | closed | masking array fails if valid_min/valid_max not defined |
 | 275 | closed | the link provided in the https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/develop/README.rst?ref_type=heads are not working |
+| 270 | closed | Setting EOProduct.product_type, using EOProduct.product_type features |
+| 260 | closed | GitPython security issue |
+| 179 | closed | Improve test coverage on tracing and product |
+| 137 | closed | the short_name attribute of an EOProduct obtained via a subset is empty |
+| 91 | closed | Test may randomly fail as dask threads are not yet finished |
 
 
 
-## Milestone 1.4.0 - Release date: 16/11/2023
+## Release 1.4.0 - Release date: 16/11/2023
+
+### Description
+
+
+**API impact:**
+
+* EOProduct no longer accepts a store in storage but a ProductStore class to handle internaly the lifetime of the store : storage_driver and url to be used instead of storage
+
+**non-API impact:**
+
+* Store must no be manually instantiated but the storeFactory should be used
+* Store have an Open static function to create a product initialized with the correct Store class
+* Imports in module are reworked
+
+**Product-specific changes:**
+
+* S1 Reduce high memory consumption
+* S1 EW/IW/SM/WV minor mapping corrections
+* S1 L1 GRD/SLC:
+* major mapping corrections
+* conversion from zarr to safe added
+* S1 L2 OCN IW/SM: major mapping corrections and sliceProductFlag corrected
+* S3 SL: mapping updates to avoid naming EOGroups as python reserved words, e.g., in -> inadir
+* S3: corrected scale_factor to be as per legacy products
+
+**General changes:**
+
+* Replace deprecated pkg_resources
+* Fix EOProduct tree function for command line interfaces
+* Refactoring of accessor recovering EOP attributes from .dat files
+* Refactoring accessors to provide dask array with chunks
+* Refactoring of unit testing
+* Add more explicit errors for mapping and zarr path
+* Test for filenotfound before opening a file
+
+**Docs updates:**
+
+* Add a table on supported legacy products
+* Add coding rule on documentation dev guide
+### Issues
 
 
 | id | state | title |
@@ -149,8 +516,34 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-## Milestone 1.3.0 - Release date: 21/09/2023
+## Release 1.3.0 - Release date: 21/09/2023
+
+### Description
 
 
+- Security updates
+- Documentation updates
+- Improve RAM usage on conversions
+- Improve time on Sentinel-1 Level-1 products
+- Add design justification mechanism
+- Add release note mechanism
+- Fixes on EOZarrStore and EOCogStore
+- Refactoring:
+   - configuration module
+   - logging module
+   - accessors
+   - ProcessingStep
+- Major map updates
+    - Sentinel-1 Level-0 maps
+    - Sentinel-1 Level-1 maps
+    - Sentinel-1 Level-2 maps
+- Minor Map fixes:
+    - Sentinel 3 Level-1 SLSTR & Level-2 SLSTR maps
 
-## Milestone 1.1.0 - Release date: 13/02/2023
+
+## Release 1.1.0 - Release date: 13/02/2023
+
+### Description
+
+
+- Full Python 3.10 support

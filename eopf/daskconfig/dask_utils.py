@@ -1,9 +1,10 @@
+import time
 from functools import wraps
 from typing import Any, Callable
 
 import dask
-import distributed
-from distributed import get_client
+from dask.array import Array
+from distributed import Future, get_client
 
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig import ClusterType
@@ -195,6 +196,14 @@ def local_dask_cluster_decorator(cluster_config: dict[Any, Any]) -> Any:
     return wrap_outer
 
 
+EOConfiguration().register_requested_parameter(
+    "dask_utils__compute__step",
+    9999,
+    True,
+    description="Number of dask future computed simultaneously in dask_utils",
+)
+
+
 def compute(*args: Any, **kwargs: Any) -> None:
     """
     Custom compute function that checks if a Dask client is available.
@@ -210,14 +219,43 @@ def compute(*args: Any, **kwargs: Any) -> None:
     except Exception:
         client = None
 
-    if client is None:
-        logger.info("Computing without client ")
-        dask.compute(collection, **kwargs)
+    start_idx = 0
+    step = int(EOConfiguration().__getattr__("dask_utils__compute__step"))
+    total_futures = len(collection)
+    while start_idx < total_futures:
+        end_index = min(start_idx + step, total_futures)
+        if client is None:
+            logger.debug("Computing without client ")
+            dask.compute(collection[start_idx:end_index], **kwargs)
+        else:
+            logger.debug(f"Computing using client {id(client)}")
+            fu = []
+            for idx, d in enumerate(collection[start_idx:end_index]):
+                logger.debug(f"Sending {d} to the client with priority {10*idx}")
+                fu.append(client.compute(d, priority=10 * idx, **kwargs))
+            while fu:
+                for idx, r in enumerate(fu):
+                    if r.done():
+                        logger.debug(f"{idx}:{r} is finished !")
+                        fu[idx] = None
+                fu = [x for x in fu if x is not None]
+                # wait not to have an infinite loop
+                if fu:
+                    time.sleep(0.1)
+        start_idx += step
+
+
+def scatter(data: Array, **kwargs: Any) -> Future | Array:
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    try:
+        client = get_client()
+    except Exception:
+        client = None
+
+    if client is not None:
+        logger.debug(f"scattering on client client {id(client)} with options : {kwargs}")
+        return client.scatter(data, **kwargs)
     else:
-        logger.info(f"Computing using client {id(client)}")
-        fu = []
-        for d in range(0, len(collection)):
-            fu.append(client.compute(collection[d], priority=10 * (len(collection) - d), **kwargs))
-        for r in range(len(fu)):
-            distributed.wait(fu[r])
-            fu[r] = None
+        # No client, can't future the data
+        logger.debug("No client in scatter : returning data itself ")
+        return data

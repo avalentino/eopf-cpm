@@ -121,7 +121,7 @@ class EOContainer(EOObject):
         return f"[EOProduct]{hex(id(self))}"
 
     def _repr_html_(self, prettier: bool = True) -> str:
-        """Returns the html representation of the current product displaying the tree.
+        """Returns the html representation of the current container displaying the tree.
 
         Parameters
         ----------

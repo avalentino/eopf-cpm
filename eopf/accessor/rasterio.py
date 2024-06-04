@@ -16,6 +16,7 @@ from eopf.accessor.abstract import AccessorStatus
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
 from eopf.logging import EOLogging
@@ -38,7 +39,7 @@ class EORasterIOAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
+    url: str | AnyPath
         path or url to access
 
     Attributes
@@ -52,6 +53,17 @@ class EORasterIOAccessor(EOAccessor):
         self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
 
     def __getitem__(self, key: str) -> Any:
+        """
+        Get the data from a raster file
+        Parameters
+        ----------
+        key : raster to get
+
+        Returns
+        -------
+        The EOVariable and EOGroup of the data
+
+        """
         from eopf.product import EOGroup
         from eopf.product.eo_variable import EOVariable
 
@@ -79,6 +91,17 @@ class EORasterIOAccessor(EOAccessor):
         return 2
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+        Write a variable to a rasterio raster
+        Parameters
+        ----------
+        key : not used
+        value
+
+        Returns
+        -------
+
+        """
         from eopf.product.eo_variable import EOVariable
 
         if self._mode == "r":
@@ -91,7 +114,7 @@ class EORasterIOAccessor(EOAccessor):
             import xarray
 
             # unscale values if they were scaled
-            if self._scale_and_mask:
+            if self._mask_and_scale:
                 value.unscale()
 
             da = xarray.DataArray(value._data)
@@ -144,22 +167,32 @@ class EORasterIOAccessor(EOAccessor):
         return iter([])
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        super().open(mode=mode)
-        if "chunks" not in kwargs:
-            kwargs["chunks"] = True
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if "scale_apply" in kwargs:
             kwargs.pop("scale_apply")
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
+        kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
+        if chunk_sizes is None:
+            self._chunk_sizes = True
         if mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(self.url.path, **kwargs)
+                self._ref = rioxarray.open_rasterio(
+                    self.url.path,
+                    chunks=self._chunk_sizes,  # type: ignore
+                    **kwargs_args,
+                )
             else:
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(fsh, **kwargs)
+                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
         else:
             self._ref = True
         return self
@@ -208,8 +241,8 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
-        path or url to access
+    url: str | Anypath
+        path or url to access to list files
 
     Attributes
     ----------
@@ -217,7 +250,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         path or url to access
     """
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any):
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.LOGGER: logging.Logger = EOLogging().get_logger("eopf.accessor.rasterio")
         super().__init__(url, *args, **kwargs)
         self.urls: List[AnyPath] = [p for p in self.url.glob("")]
@@ -226,7 +259,28 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self._source_order: List[str] = []
         self._stores: List[EORasterIOAccessor] = []
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        """
+        Open the files
+        Parameters
+        ----------
+        mode
+        chunk_sizes
+        kwargs :
+           must contains at least the source_order params defining the order to stack files.
+           for example if you have *hh*, *hv* *vv* files and source_order = [ "vv", "hh", "hv" ]
+           then the files will be concatenated with this order
+
+        Returns
+        -------
+        self
+
+        """
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
@@ -244,7 +298,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
-        super().open()
+        super().open(chunk_sizes=chunk_sizes)
         return self
 
     def close(self) -> None:
@@ -363,8 +417,13 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         self._folded_dimension_size_xpath: Optional[str] = None
         self._dimension_to_fold = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        super().open(**kwargs)
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        super().open(chunk_sizes=chunk_sizes, **kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
@@ -400,7 +459,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":
         """
-        This method is used to return eo_variables if parameters value match
+        This method is used to return the data in an eo_variable with concatenated and folded data
 
         Parameters
         ----------

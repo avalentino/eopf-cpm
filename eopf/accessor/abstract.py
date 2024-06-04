@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
@@ -42,14 +43,13 @@ class EOAccessor(MutableMapping[str, Any]):
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
-        self._scale_and_mask = True
+        self._mask_and_scale = True
         self._kwargs = kwargs
         eopf_config = EOConfiguration()
 
-        if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
-        if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
+        self._chunk_sizes: Optional[Chunk] = None
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
@@ -103,13 +103,20 @@ class EOAccessor(MutableMapping[str, Any]):
             If the store is closed
         """
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
         ----------
         mode: OpeningMode, optional
             mode to open the store
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension
         **kwargs: Any
             extra kwargs of open on library used
         """
@@ -117,6 +124,7 @@ class EOAccessor(MutableMapping[str, Any]):
             warnings.warn(AlreadyOpen())
         self._status = AccessorStatus.OPEN
         self._mode = mode
+        self._chunk_sizes = chunk_sizes
         return self
 
     def close(self) -> None:
@@ -216,11 +224,11 @@ class EOAccessor(MutableMapping[str, Any]):
     @property
     def scale_and_mask(self) -> bool:
         """Apply the mask and scale or not"""
-        return self._scale_and_mask
+        return self._mask_and_scale
 
     @scale_and_mask.setter
     def scale_and_mask(self, newval: bool) -> None:
-        self._scale_and_mask = newval
+        self._mask_and_scale = newval
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -285,10 +293,15 @@ class EOReadOnlyAccessor(EOAccessor):
         """bool: this store can be erase or not"""
         return False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             raise NotImplementedError
-        super().open(mode, **kwargs)
+        super().open(mode, chunk_sizes, **kwargs)
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

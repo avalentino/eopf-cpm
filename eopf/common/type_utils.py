@@ -1,5 +1,5 @@
 import datetime
-from typing import Any, Optional, Sequence
+from typing import Any, Literal, Mapping, Optional, Sequence, Union
 
 import numpy as np
 
@@ -95,3 +95,13 @@ def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))
+
+
+Chunk = Union[
+    None,
+    int,
+    Literal["auto"],
+    tuple[int, ...],
+    tuple[tuple[int, ...], ...],
+    Mapping[Any, Union[None, int, tuple[int, ...]]],
+]

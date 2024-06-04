@@ -12,7 +12,7 @@ from eopf.accessor.abstract import EOAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
-from eopf.common.type_utils import convert_to_native_python_type
+from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.exceptions import AccessorNotOpenError
 
@@ -21,7 +21,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 
 class EOZarrAccessor(EOAccessor):
-    """Store representation to access to a Zarr file on the given URL.
+    """
+    Axxessor representation to access to a Zarr file on the given URL.
 
     Url can be used to access to S3 and/or zip files.
 
@@ -30,37 +31,21 @@ class EOZarrAccessor(EOAccessor):
 
     Parameters
     ----------
-    url: str
-        path url or the target store
+    url: str | anypath
+        path url to the zarr
 
     Attributes
     ----------
     url: str
-        url to the target store
+        url to the zarr
 
     Examples
     --------
-    >>> zarr_store = EOZarrAccessor("zip::s3://eopf_storage/S3A_OL_1_EFR___LN1_O_NT_002.zarr")
+    >>> zarr_store = EOZarrAccessor(AnyPath("zip::s3://eopf_store/S3A_OL_1_EFR___LN1_O_NT_002.zarr",**storage_options))
 
     Notes
     -----
-    URL can be one of the following format:
-
-        * <path_to_my_file>
-        * s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-        * zip::s3://<path_to_my_file>
-            ``zarr.open(mode=mode, storage_options=storage_options)``
-
-    Storage options is used to identify s3 storage:
-        >>> storage_options = dict(
-        ...     key="access_key",
-        ...     secret="secret_key",
-        ...     client_kwargs={
-        ...         "endpoint_url": "my_endpoint",
-        ...         "region_name": "region_name"
-        ...     }
-        ... )
+    Non local URL should be passed as an AnyPath ( see eopf.commmon.path_utils)
 
     See Also
     -------
@@ -75,6 +60,8 @@ class EOZarrAccessor(EOAccessor):
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath | Store, *args: Any, **kwargs: Any) -> None:
+        self._scale_apply = True
+        self._mask_apply = True
         self._root: Optional[zarr.hierarchy.Group] = None
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
@@ -83,6 +70,7 @@ class EOZarrAccessor(EOAccessor):
         self._zarr_kwargs: dict[str, Any] = dict()
         self._dask_kwargs: dict[str, Any] = dict()
         self._waiting_attrs: dict[str, Any] = dict()
+
         if isinstance(url, Store):
             self._zstore = url
             super().__init__("", *args, **kwargs)
@@ -94,6 +82,7 @@ class EOZarrAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
@@ -109,6 +98,7 @@ class EOZarrAccessor(EOAccessor):
 
         Parameters
         ----------
+        chunk_sizes
         mode: str, optional
             mode to open the store
         consolidated: bool
@@ -126,7 +116,7 @@ class EOZarrAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used.
         """
-        super().open(mode)
+        super().open(mode, chunk_sizes)
         # dask can take specific kwargs (and probably zarr too).
 
         if zarr_kwargs is None:
@@ -153,12 +143,14 @@ class EOZarrAccessor(EOAccessor):
         # ~ self._dask_kwargs.update(**kwargs)
         self._mask_apply = mask_apply
         self._scale_apply = scale_apply
+        self._chunk_sizes = chunk_sizes
 
         # test if file exists, reference is a special case with kerchunk
         if mode == OpeningMode.OPEN and not self.url.protocol == "reference":
             if not self.url.exists():
                 raise FileNotFoundError(f"File {self.url} not found")
 
+        # call zarr.open_group which does not support reading with a chunk parameters
         if mode == OpeningMode.OPEN and consolidated:
             self._root = zarr.open_consolidated(
                 store=self._zstore,
@@ -232,6 +224,17 @@ class EOZarrAccessor(EOAccessor):
         return iter(root.get(path, []))
 
     def __getitem__(self, key: str) -> "EOObject":
+        """
+        Get the zarr data at key
+        Parameters
+        ----------
+        key
+
+        Returns
+        -------
+        Group or variable depending on the zarr
+
+        """
         from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
@@ -249,6 +252,17 @@ class EOZarrAccessor(EOAccessor):
         return raw_variable
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
+        """
+        Wrtie the value to the zarr
+        Parameters
+        ----------
+        key : path to set to the zarr
+        value : variable or group to set
+
+        Returns
+        -------
+
+        """
         from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
@@ -258,7 +272,8 @@ class EOZarrAccessor(EOAccessor):
             self.write_attrs(key, value.attrs)
         elif isinstance(value, EOVariable):
             # apply scale and offset, convert masked into filled array
-            value.unscale(scale_apply=self._scale_apply, remove_scale_attrs=False)
+            if self._scale_apply:
+                value.unscale(remove_scale_attrs=False)
             dask_array = da.asarray(value.data, dtype=value.dtype)  # .data is generally already a dask array.
             if "fill_value" in value.attrs:
                 fill_value = value.attrs["fill_value"]
@@ -292,7 +307,7 @@ class EOZarrAccessor(EOAccessor):
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)
         else:
-            raise TypeError("Only EOGroup and EOVariable can be register_requested_parameter")
+            raise TypeError("Only EOGroup and EOVariable can be set")
         if not self._delayed_writing:
             self._compute()
 

@@ -1,8 +1,9 @@
+import copy
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.product.eo_object import EOObject
@@ -12,6 +13,7 @@ from eopf.product.utils.eopath_utils import (
     downsplit_eo_path,
     is_absolute_eo_path,
     product_relative_path,
+    remove_leading_char,
 )
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -56,6 +58,62 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
+
+    def __copy__(self) -> "EOObject":
+        cls = type(self)
+        # cls_signature = inspect.signature(cls.__init__)
+        # init_args = {k: getattr(self, k) for k in cls_signature.parameters if k != "self"}
+        # return cls(**init_args)
+        # self.load()
+        new_instance = cls.__new__(cls)
+        new_instance.__dict__.update(self.__dict__)
+        return new_instance
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
+        eo_vars = dict(self.variables)
+        new_instance = EOGroup(self.name, None, eo_vars, copy.deepcopy(self.attrs), copy.deepcopy(self.dims))
+        root_char = self.path
+        self.copy_tree(new_instance, root_char)
+        memo[id(self)] = new_instance
+        return new_instance
+
+    def copy_tree(self, eo_obj: "EOGroup", root_char: str = "/") -> None:
+        """
+        Recursively copy the elements of the EOGroup instance to another EOGroup object.
+
+        Parameters
+        ----------
+        eo_obj : EOGroup
+            The EOGroup object to which the elements will be copied.
+        root_char : str, optional
+            The character to remove from the beginning of paths.
+            Default is '/'.
+
+        Returns
+        -------
+        None
+
+        Notes
+        -----
+        This method recursively copies all elements (variables and groups) of the current
+        EOGroup instance to another EOGroup object (`eo_obj`). The elements are copied
+        with their attributes and dimensions. The paths of the elements are adjusted by
+        removing the specified root character (`root_char`) and any leading slashes.
+        """
+        for elem in self.walk():
+            elem_path = remove_leading_char(elem.path, root_char)
+            elem_path = remove_leading_char(elem_path, "/")
+            eo_obj[elem_path] = (
+                EOGroup(
+                    elem.name,
+                    None,
+                    None,
+                    copy.deepcopy(elem.attrs),
+                    copy.deepcopy(elem.dims),
+                )
+                if isinstance(elem, EOGroup)
+                else copy.deepcopy(elem)
+            )
 
     def __getitem__(self, key: str) -> "EOObject":
         """find and return eovariable or eogroup from the given key.
@@ -206,6 +264,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOGroup(self.name, attrs=attrs)
 
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
+        """Assign dimensions to this object
+
+        Parameters
+        ----------
+        dims: Iterable[str], optional
+            dimensions to assign
+        """
+
+        if dims:
+            self.attrs[DIMENSIONS_NAME] = dims
+        elif not dims and DIMENSIONS_NAME in self.attrs:
+            del self.attrs[DIMENSIONS_NAME]
+
     def __getattr__(self, attr: str) -> Any:
         # this is due to ipython requestion attrs _ipython_canary_method_should_not_exist_
         if attr.startswith("_"):
@@ -320,11 +392,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = getattr(data, "name", "")
         if name == "":
             raise EOGroupInvalidRequestError("variable name can't be empty")
-        if new_eo or not isinstance(data, EOVariable):
-            variable = EOVariable(name, data, self, **kwargs)
+        if new_eo:
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                variable = EOVariable(name=name, data=data, parent=self, attrs=data._attrs, dims=data.dims, **kwargs)
         else:
-            self._recognize_child_variable(data, name)
-            variable = data
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                self._recognize_child_variable(data, name)
+                variable = data
         self._variables[name] = variable
 
         return variable
@@ -426,6 +504,36 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             self[key] = va.persist()
         for key, gr in self._groups.items():
             self._groups[key].persist()
+
+    def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int, detailed: bool) -> None:
+        if isinstance(group, tuple):
+            group = group[1]
+        if level > 0:
+            indent = "|" + " " * level
+        else:
+            indent = ""
+        for v in group.variables:
+            print(f"{indent}└───Variable {v[0]}")
+            # display details about variables
+            if detailed:
+                print(f"{indent}     Attributes:")
+                for name, value in v[1].attrs.items():
+                    print(f"{indent}        {name}:{value}")
+                print(f"{indent}     Data:")
+                print(f"{indent}        {v[1].data}")
+                print(f"{indent}        {v[1].coords}")
+                print(f"{indent}     Dimensions:")
+                print(f"{indent}        {v[1].dims}")
+
+        for g in group.groups:
+            print(f"{indent}├───Group {g[0]}")
+            self._create_structure(g, level + 2, detailed)
+
+    def export_dask_graph(self, folder: AnyPath) -> None:
+        for v in self.variables:
+            v[1].graph(folder)
+        for g in self.groups:
+            g[1].export_dask_graph(folder)
 
     def walk(self) -> Iterator["EOObject"]:
         """Iterate over all the internal hierarchy of this EOGroup

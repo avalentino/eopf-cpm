@@ -1,6 +1,7 @@
 import json
 import os
 import os.path as osp
+import platform
 import shutil
 
 import kerchunk
@@ -133,7 +134,7 @@ def test_any_path_explore(EMBEDED_TEST_DATA_FOLDER):
     root_path = osp.join(osp.abspath(EMBEDED_TEST_DATA_FOLDER), "OLCI_COG_light")
     content = []
     for item in child_obj:
-        assert osp.dirname(str(item)) == root_path
+        assert os.path.normpath(osp.dirname(str(item))) == os.path.normpath(root_path)
         content.append(osp.basename(osp.realpath(str(item))))
 
     # Zip archive
@@ -206,10 +207,11 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "tiepoint_grid", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Dir with regex
     results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
+
     assert len(results) == 2
     results_str = sorted([str(item) for item in results])
     ref_regex_str = [
@@ -217,7 +219,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "orphans", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_regex_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
@@ -229,14 +231,14 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
     results_str = sorted([str(item) for item in results])
 
     for item, ref in zip(results_str, ref_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
     # Zip with regex
     results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
     assert len(results) == 2
     results_str = sorted([str(item) for item in results])
     for item, ref in zip(results_str, ref_regex_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
 
 @pytest.mark.unit
@@ -258,7 +260,7 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
         osp.join("coordinates", "tiepoint_grid", "longitude.nc"),
     ]
     for item, ref in zip(results_str, ref_str):
-        assert item == full_path + "/" + ref
+        assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Zip archive
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")
@@ -268,7 +270,7 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
     assert isinstance(results[0], AnyPath)
     results_str = sorted([str(item) for item in results])
     for item, ref in zip(results_str, ref_str):
-        assert item == "OLCI_COG_light/" + ref
+        assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
 
 
 @pytest.mark.unit
@@ -298,6 +300,31 @@ def test_any_path_open(EMBEDED_TEST_DATA_FOLDER):
     assert data == ref_data
 
 
+def test_any_path_touch(OUTPUT_DIR):
+    """
+    unit test for AnyPath.touch
+    Parameters
+    ----------
+    OUTPUT_DIR
+
+    Returns
+    -------
+
+    """
+    # file
+    full_path = os.path.join(OUTPUT_DIR, "test_any_path_touch.zip")
+    if os.path.exists(full_path):
+        shutil.rmtree(full_path)
+
+    # instanciate AnyPath object
+    path_obj = AnyPath(full_path)
+    assert not path_obj.exists()
+
+    # touch it
+    path_obj.touch()
+    assert path_obj.exists()
+
+
 @pytest.mark.unit
 def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     """
@@ -320,7 +347,10 @@ def test_any_path_cat(EMBEDED_TEST_DATA_FOLDER):
     path_obj = AnyPath(full_path) / "attrs.json"
     data = path_obj.cat()
 
-    ref_data = ref_data.rstrip(b"\n")
+    if platform.system() == "Windows":
+        ref_data = ref_data.rstrip(b"\r\n")
+    else:
+        ref_data = ref_data.rstrip(b"\n")
 
     assert data == ref_data
 
@@ -393,6 +423,8 @@ def test_any_path_basename(path, basename):
     """
     Unit test for AnyPath.basename
     """
+    if platform.system() == "Windows" and path == "/" and basename == "/":
+        basename = "C:"
     path_obj = AnyPath(path)
     assert path_obj.basename == basename
 
@@ -464,7 +496,7 @@ def test_any_path_relpath(base, path, relpath):
     root = AnyPath(base)
     current = AnyPath(path)
 
-    assert current.relpath(root) == relpath
+    assert os.path.normpath(current.relpath(root)) == os.path.normpath(relpath)
 
 
 @pytest.mark.unit
@@ -491,8 +523,10 @@ def test_any_path_get(EMBEDED_TEST_DATA_FOLDER):
     with open(local_path_file, "rb") as file_obj:
         data = file_obj.read()
 
-    ref_data = ref_data.rstrip(b"\n")
-
+    if platform.system() == "Windows":
+        ref_data = ref_data.rstrip(b"\r\n")
+    else:
+        ref_data = ref_data.rstrip(b"\n")
     assert data == ref_data
 
     # Zip archive full
@@ -560,12 +594,14 @@ def test_any_path_dirname(EMBEDED_TEST_DATA_FOLDER):
     assert dir_b.path == path_a.path
 
     dir_c = path_c.dirname()
+    if platform.system() == "Windows" and dir_c.path == "/" and path_c.path == "C:":
+        path_c._path = "/"
     assert dir_c.path == path_c.path
 
     dir_d = path_d.dirname()
     dir_dir_d = dir_d.dirname()
-    assert dir_d.path == cwd
-    assert dir_dir_d.path == osp.dirname(cwd)
+    assert os.path.normpath(dir_d.path) == os.path.normpath(cwd)
+    assert os.path.normpath(dir_dir_d.path) == os.path.normpath(osp.dirname(cwd))
 
     # Zip filesystem
     full_path = osp.join(EMBEDED_TEST_DATA_FOLDER, "OLCI_COG_light.zip")

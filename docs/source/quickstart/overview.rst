@@ -50,7 +50,7 @@ is compatible with the UNIDATA CDM model. This class have many features includin
 EOPF container (:py:class:`~eopf.product.eo_container.EOContainer`)
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Container for EOProducts with dedicated attributes. Allows to store multiple EOProduct in a single structure.
+Dict-like container for EOProducts with dedicated attributes. Allows to store multiple EOProduct in a single structure.
 Can only be written to zarr. Zarr representation of an EOContainer is compatible with EOProduct, thus it can be opened
 as an EOProduct even thought it will not be valid against PDFS.
 EOContainer will copy the attributes of the first product added to it if no attributes have been set before.
@@ -73,6 +73,21 @@ collect all necessary attributes/variables to write an EOProduct. You can see be
   :alt: eopf.product module
 
   eopf.product module
+
+Currently these stores are implemented within the CPM:
+
+* SafeStore : generic store to open external/legacy product by using a json mapping file
+* ZarrStore : Store to read and write EOProduct to zarr file format
+
+We also have these accessors:
+
+* GribAccessor : to extract data as EOVariable from a grib data file
+* MemMapAccessors : Accessors to extract data from binary files organized in packets ( ISP files for example)
+* NetCDFAccessors: Accessors to extract data from NetCDF files
+* RasterioAccessor: Accessors to extract data from any image file handled by rasterio ( tiff, JP2)
+* XmlAccessors : Various XML accessors to extract xml attributes or arrays into CPM structures
+* ZarrAccessor : Extract zarr elements to EOGroup/EOVariable. Redundant with EOZarrStore
+* Miscellaneous: Accessors to do miscalleneous operations such as convert filename to an EOVariable attributes etc
 
 
 EOPF computing (:py:mod:`eopf.computing`)

@@ -1,16 +1,26 @@
 import os
 from collections.abc import MutableMapping
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
-from dask import delayed
 from dask.delayed import Delayed
 from numcodecs import Blosc
+from numpy import isnan
 from xarray import Dataset, open_zarr
+from zarr import consolidate_metadata
+from zarr._storage.store import Store
 
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import (
+    ADD_OFFSET,
+    SCALE_FACTOR,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
+    OpeningMode,
+)
 from eopf.common.file_utils import AnyPath
+from eopf.config.config import EOConfiguration
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions.errors import (
     EOGroupReadError,
@@ -28,10 +38,12 @@ from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
+from ..common.type_utils import Chunk
 from ..product.eo_container import EOContainer
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
+EOV_ATTRS = "eov_attrs"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -52,6 +64,7 @@ class EOZarrStore(EOProductStore):
         self,
         url: str | AnyPath,
         mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: dict[str, Any],
     ) -> None:
@@ -64,6 +77,8 @@ class EOZarrStore(EOProductStore):
             file system path to a product
         mapping_manager: EOPFAbstractMappingManager
            mapping manager used to retrieve short names
+        mask_and_scale: Optional[bool] = None
+            apply or not masking and scalling by overiding EOConfiguration
         args:
             None
         kwargs:
@@ -77,6 +92,7 @@ class EOZarrStore(EOProductStore):
         """
 
         super().__init__(url, *args, **kwargs)
+        self._chunking: Optional[Chunk] = None
         self._delayed_list: list[Delayed] = list()
         self._loaded_eops: dict[str, EOProduct] = dict()
         self._loaded_eopc: dict[str, EOContainer] = dict()
@@ -89,6 +105,11 @@ class EOZarrStore(EOProductStore):
         self._short_names_map: dict[str, str] = dict()
         self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
+        if mask_and_scale is None:
+            eopf_config = EOConfiguration()
+            self._mask_and_scale = eopf_config.get("product__mask_and_scale")
+        else:
+            self._mask_and_scale = mask_and_scale
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -147,13 +168,45 @@ class EOZarrStore(EOProductStore):
             return NONE_EOObj
 
         try:
-            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
+
+            # deserialise eov from xarray.dataarray
+            eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+
+            # eov data should already have coords attached there is no need to keep coordinates attr
+            # this is also done to keep eov representation harmonised over different data types
+            if "coordinates" in ds[var_name].attrs:
+                # retrieve secondary coords and assign them to the data
+                coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
+                coords_dict = dict()
+                for coord_name in coords_list:
+                    coords_dict[coord_name] = ds[coord_name]
+                data = ds[var_name].assign_coords(coords_dict)
+            else:
+                data = ds[var_name]
+
+            # the cpm does not allow nan in fill_value, hence only xarray can add it
+            # when mask_and_scale paramter of open_zarr is set to false
+            # this will break the logic of is_masked, hence we need to pop it
+            if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
+                data.attrs.pop(XARRAY_FILL_VALUE)
+
             eo_obj: EOObject = EOVariable(
                 name=var_name,
-                data=ds[var_name],
-                attrs=ds[var_name].attrs,
+                data=data,
+                attrs=eov_attrs,
                 **self._eov_kwargs,
             )
+
+            if isinstance(eo_obj, EOVariable):
+                # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
+                # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
+                # thus, we need to do the masking on the zarr store
+                if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
+                    eo_obj.mask(mask_apply=self._mask_and_scale)
+                if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
+                    eo_obj.scale(scale_apply=self._mask_and_scale)
+
             ds.close()
         except Exception as err:
             raise EOVariableReadError(f"{var_name} retrieve error: {err}")
@@ -164,7 +217,7 @@ class EOZarrStore(EOProductStore):
         self,
         mode: OpeningMode = OpeningMode.OPEN,
         delayed_writing: bool = True,
-        chunking: Optional[dict[str, Any]] = None,
+        chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
     ) -> "EOProductStore":
@@ -195,6 +248,10 @@ class EOZarrStore(EOProductStore):
         -------
         EOProductStore
         """
+        # Already open
+        if self.is_open():
+            return self
+
         super().open(mode=mode, **kwargs)
         if mode == OpeningMode.OPEN:
 
@@ -210,8 +267,8 @@ class EOZarrStore(EOProductStore):
             self._chunking = chunking
 
             # get xarray open_zarr kwargs
-            if "open_zarr_kwargs" in kwargs:
-                self._read_zarr_kwargs = kwargs.pop("open_zarr_kwargs")
+            if "read_zarr_kwargs" in kwargs:
+                self._read_zarr_kwargs = kwargs.pop("read_zarr_kwargs")
 
             # get EOVariable kwargs
             if "eov_kwargs" in kwargs:
@@ -225,9 +282,6 @@ class EOZarrStore(EOProductStore):
             # get xarray to_zarr kwargs
             if "to_zarr_kwargs" in kwargs:
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
-
-            if self._delayed_writing:
-                self._write_zarr_kwargs["compute"] = False
 
         else:
             raise StoreInvalidMode(f"EOZarrStore does not support mode: {mode}")
@@ -246,7 +300,7 @@ class EOZarrStore(EOProductStore):
         self._loaded_eops = {}
         self._delayed_list = []
         self._mapping = {}
-        self._chunking = {}
+        self._chunking = None
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
@@ -316,7 +370,7 @@ class EOZarrStore(EOProductStore):
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -336,28 +390,23 @@ class EOZarrStore(EOProductStore):
         -------
         EOProduct
         """
-        if not self.is_open():
-            open_kwargs = kwargs.get("open_kwargs", {})
-            self.open(mode=OpeningMode.OPEN, **open_kwargs)
+        open_kwargs = kwargs.get("open_kwargs", {})
+        self.open(mode=OpeningMode.OPEN, **open_kwargs)
 
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
             )
 
-        if name in self._loaded_eops and self._loaded_eops[name] is not None:
+        if name is not None and name in self._loaded_eops and self._loaded_eops[name] is not None:
             return self._loaded_eops[name]
 
-        eop_mapping_manager = self._mapping_manager
-        eop_kwargs = dict()
-        # get EOProduct kwargs
-        if "eop_kwargs" in kwargs:
-            eop_kwargs = kwargs.pop("eop_kwargs")
-            if "mapping_factory" in eop_kwargs:
-                eop_mapping_manager = eop_kwargs["mapping_factory"]
+        # get EOProduct kwargs and mapping manager
+        eop_kwargs = kwargs.pop("eop_kwargs", dict())
+        eop_mapping_manager = eop_kwargs.get("mapping_factory", self._mapping_manager)
 
-        # A subproduct with the name is detected
-        if self.is_product(name):
+        # A subproduct zarr with the name is detected
+        if name is not None and self.is_product(name):
             product_url: AnyPath = self.url / (name + self.EXTENSION)
         elif "container_loading" in kwargs:
             sub_folder = kwargs.get("container_subfolder", "")
@@ -368,9 +417,11 @@ class EOZarrStore(EOProductStore):
         else:
             # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
             product_url = self.url
+            # name will be the stem filename for zarrs if you don't specify the name
+            name = os.path.splitext(self.url.basename)[0] if name is None else name
         try:
             # read EOProduct attrs
-            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
+            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
             try:
                 category: str = ds.attrs["stac_discovery"]["properties"]["eopf:category"]
             except KeyError:
@@ -384,37 +435,93 @@ class EOZarrStore(EOProductStore):
                     EOZarrStoreWarning,
                 )
 
-            # create EOProduct
-            if len(self._mapping) > 0:
-                type = self._mapping["recognition"]["product_type"]
-            else:
-                type = ""
+            # Find Type
+            type = self._mapping["recognition"]["product_type"] if len(self._mapping) > 0 else ""
 
             # create EOProduct
             tmp_prod = EOProduct(
                 name=name,
                 attrs=eop_attrs,
-                type=type,
+                product_type=type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
 
-            # iterate over each group and add groups/eovariable
+            # iterate over each group and add eogroup/eovariable
             for group_fspath in self._iter_subgroups(product_url):
-                ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
-                group_eopath = PurePosixPath(group_fspath.relpath(product_url))
+                # decode_cf will drop eopf attrs if set to True
+                ds = open_zarr(
+                    group_fspath.to_zarr_store(),
+                    consolidated=False,
+                    decode_cf=False,
+                    **self._read_zarr_kwargs,
+                )
+                group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod.add_group(name=str(group_eopath), attrs=ds.attrs)
+
+                # secondary coords are those coords composed of primary coords
+                # for example a coord which is actually composed of two primary coords
+                # is defined as a secondary coord
+                secondary_coords: list[str] = self.__extract_secondary_coords(ds)
+
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
-                    var_eopath = group_eopath / var_name
-                    tmp_prod.add_variable(var_eopath, ds[var_name], **self._eov_kwargs)
+                    # do not consider secondary coords as EOVariable since they are attachd to a data var
+                    if var_name in secondary_coords:
+                        continue
+
+                    var_eopath = PurePosixPath(group_eopath) / var_name
+                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+                    # eov data should already have coords attached, there is no need to keep coordinates attr
+                    # this is also done to keep eov representation harmonised over different data types
+                    if "coordinates" in ds[var_name].attrs:
+                        # retrieve secondary coords and assign them to the data
+                        # secondary coords are those coords composed of primary coords
+                        # for example a coord which is actually composed of two primary coords
+                        # is defined as a secondary coord
+                        coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
+                        coords_dict = dict()
+                        for coord_name in coords_list:
+                            coords_dict[coord_name] = ds[coord_name]
+                        data = ds[var_name].assign_coords(coords_dict)
+                    else:
+                        data = ds[var_name]
+
+                    # the cpm does not allow nan in fill_value, hence if present it is due to xarray
+                    # when mask_and_scale paramter of open_zarr is set to false
+                    # this will break the logic of is_masked, hence we need to pop it
+                    if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
+                        data.attrs.pop("_FillValue")
+
+                    # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
+                    # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
+                    # thus, we need to do the masking on the zarr store
+                    eov = EOVariable(name=var_name, data=data, attrs=eov_attrs, **self._eov_kwargs)
+                    if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
+                        eov.mask(mask_apply=self._mask_and_scale)
+                    if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
+                        eov.scale(scale_apply=self._mask_and_scale)
+
+                    tmp_prod[var_eopath] = eov
+
                 ds.close()
             self._loaded_eops[name] = tmp_prod
 
         except Exception as err:
-            raise StoreLoadFailure(f"{err}")
+            raise StoreLoadFailure(f"{err}") from err
 
         return self._loaded_eops[name]
+
+    @staticmethod
+    def __extract_secondary_coords(ds: Dataset):
+        secondary_coords: list[str] = []
+        for var_name in ds:
+            if "coordinates" in ds[var_name].attrs:
+                var_secondary_coords = ds[var_name].attrs["coordinates"].split(" ")
+                for secondary_coord in var_secondary_coords:
+                    if secondary_coord not in secondary_coords:
+                        secondary_coords.append(secondary_coord)
+        return secondary_coords
 
     def _iter_subgroups(self, url: AnyPath) -> list[AnyPath]:
         """
@@ -433,7 +540,13 @@ class EOZarrStore(EOProductStore):
         # the first path is the path of the product
         return groups_fspath[1:]
 
-    def _write_eog(self, group_fspath: AnyPath, eo_obj: EOGroup | EOProduct) -> None:
+    def _write_eog(
+        self,
+        group_anypath: AnyPath,
+        group_fsstore: Store,
+        eo_obj: EOGroup | EOProduct,
+        sub_group_prefix: Optional[str] = None,
+    ) -> None:
         """
         Creates and returns an EOProduct
 
@@ -449,15 +562,18 @@ class EOZarrStore(EOProductStore):
         StoreWriteFailure
         """
 
-        self.LOGGER.info(f"Writing {group_fspath}")
+        self.LOGGER.info(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
 
         try:
             # building data and coordinates dict
             for var_name, var in eo_obj.variables:
-                data_vars[var_name] = var.data
-                for coord_name in var.data.coords:
+                # serialise eov as xarray.dataarray
+                var._data.attrs[EOV_ATTRS] = var.attrs
+                data_vars[var_name] = var._data
+                # retrieve the coordinates
+                for coord_name in var._data.coords:
                     if coord_name not in coords_vars:
                         coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
 
@@ -467,18 +583,22 @@ class EOZarrStore(EOProductStore):
             # create writing or delayed objects
             encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
             if self._delayed_writing:
-                delayed_zarr = delayed(
-                    ds.to_zarr(
-                        store=group_fspath.to_zarr_store(),
-                        encoding=encoding,
-                        **self._write_zarr_kwargs,
-                    ),
+                delayed_zarr = ds.to_zarr(
+                    store=group_fsstore,
+                    group=sub_group_prefix,
+                    encoding=encoding,
+                    consolidated=False,
+                    compute=False,
+                    **self._write_zarr_kwargs,
                 )
                 self._delayed_list.append(delayed_zarr)
             else:
                 ds.to_zarr(
-                    store=group_fspath.to_zarr_store(),
+                    store=group_fsstore,
+                    group=sub_group_prefix,
                     encoding=encoding,
+                    consolidated=False,
+                    compute=True,
                     **self._write_zarr_kwargs,
                 )
             ds.close()
@@ -486,25 +606,30 @@ class EOZarrStore(EOProductStore):
             raise StoreWriteFailure(f"{err}")
 
         # recursiverly write sub_groups
+        sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
         for sub_group_name, sub_group in eo_obj.groups:
-            sub_group_path = group_fspath / sub_group_name
-            self._write_eog(sub_group_path, sub_group)
+            self._write_eog(group_anypath, group_fsstore, sub_group, sub_group_prefix_str + sub_group_name)
+        # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
+        if sub_group_prefix is None:
+            if self._delayed_writing:
+                compute(self._delayed_list)
+                self._delayed_list = []
+            consolidate_metadata(group_fsstore)
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
-        self.LOGGER.info(f"Writing container {container} to {container_fspath}")
+        self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
 
         main_dataset = Dataset(attrs=container.attrs)
-        container_zarr_kwargs = self._write_zarr_kwargs.copy()
-        container_zarr_kwargs["compute"] = True
         main_dataset.to_zarr(
             store=container_fspath.to_zarr_store(),
-            **container_zarr_kwargs,
+            **self._write_zarr_kwargs,
+            compute=True,
         )
         for name, prod in container.items():
             product_name = prod.get_default_file_name_no_extension()
             product_name_with_extension = product_name
             group_fspath: AnyPath = container_fspath / product_name_with_extension
-            self._write_eog(group_fspath, prod)
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """
@@ -551,7 +676,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(__value, EOProduct):
-                self._write_eog(group_fspath, __value)
+                self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
             else:
                 self._write_eoc(group_fspath, __value)
         elif isinstance(__value, EOGroup):
@@ -559,13 +684,9 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url / __key
             else:
                 group_fspath = self.url
-            self._write_eog(group_fspath, __value)
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
         else:
-            warn("Only EOProducts and EOGroups can be written", EOZarrStoreWarning)
-
-        if self._delayed_writing:
-            compute(self._delayed_list)
-            self._delayed_list = []
+            warn("Only EOProducts, EOContainer and EOGroup can be written", EOZarrStoreWarning)
 
     def _zgroup_exists(self, path: str) -> bool:
         """

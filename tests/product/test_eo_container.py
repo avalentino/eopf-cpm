@@ -170,9 +170,13 @@ def test_hierarchy_html(container: EOContainer):
                 "measurements": {
                     "group1": {
                         "group2": {
-                            "variable_b": {"dims": (), "attrs": {}, "coords": []},
-                            "variable_c": {"dims": ("c1", "c2"), "attrs": {}, "coords": []},
-                            "variable_d": {"dims": ("dim_0", "dim_1"), "attrs": {}, "coords": []},
+                            "variable_b": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
+                            "variable_c": {"dims": ("c1", "c2"), "attrs": {"dimensions": ("c1", "c2")}, "coords": []},
+                            "variable_d": {
+                                "dims": ("dim_0", "dim_1"),
+                                "attrs": {"dimensions": ("dim_0", "dim_1")},
+                                "coords": [],
+                            },
                             "dims": (),
                             "attrs": {},
                             "coords": [],
@@ -184,19 +188,23 @@ def test_hierarchy_html(container: EOContainer):
                             "attrs": {},
                             "coords": [],
                         },
-                        "variable_a": {"dims": (), "attrs": {}, "coords": []},
+                        "variable_a": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                         "dims": (),
                         "attrs": {},
                         "coords": [],
                     },
                     "group3": {
                         "sgroup3": {
-                            "variable_f": {"dims": (), "attrs": {}, "coords": []},
+                            "variable_f": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                             "dims": (),
                             "attrs": {},
                             "coords": [],
                         },
-                        "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
+                        "variable_e": {
+                            "dims": (),
+                            "attrs": {"dimensions": (), "long_name": "some long name"},
+                            "coords": [],
+                        },
                         "dims": (),
                         "attrs": {},
                         "coords": [],

@@ -16,6 +16,7 @@ from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import Chunk
 from eopf.product import EOVariable
 from eopf.product.eo_group import EOGroup
 from eopf.product.utils.eopath_utils import downsplit_eo_path
@@ -27,32 +28,60 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @EOAccessorFactory.register_accessor("grib")
 class EOGribAccessor(EOReadOnlyAccessor):
+    """
+     GRIB file accessor to extract data from Grib
+     File is opened using xarray open dataset using cfgrib
+
+    Examples
+     --------
+     >>> grib_store = EOGribAccessor("AUX_ECMWFT.grib")
+     >>> with open_accessor(grib_store, indexpath=""):
+     >>>   grib_store["msl"]
+
+    """
+
     _DATA_KEY = "values"
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
-        # ~ url = os.path.expanduser(url)
         super().__init__(url, **kwargs)
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        super().open(mode, **kwargs)
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: OpeningMode, optional
+            mode to open the store
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension
+        **kwargs: Any
+            extra kwargs of open on library used
+        """
+        super().open(mode, chunk_sizes, **kwargs)
+
         # open is a class (constructor).
-        if "mask_apply" in kwargs:
-            kwargs.pop("mask_apply")
-        if "scale_apply" in kwargs:
-            kwargs.pop("scale_apply")
+        if "mask_and_scale" in kwargs:
+            kwargs.pop("mask_and_scale")
         local_path = self.url.get()
-        self._ds = xr.open_dataset(local_path, engine="cfgrib", **kwargs)
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
+        self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
+        super().open(mode, chunk_sizes)
         return self
 
     def close(self) -> None:
         self.check_is_opened()
-        super().close()
         not_none(self._ds).close()
         self._ds = None
+        super().close()
 
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
@@ -77,6 +106,18 @@ class EOGribAccessor(EOReadOnlyAccessor):
         return iter(keys)
 
     def __getitem__(self, key: str) -> "EOObject":
+        """
+
+        Parameters
+        ----------
+        key :
+        data name to get from the grib
+
+        Returns
+        -------
+        EOVariable with data or empty group if the key aims to the group
+
+        """
         self.check_is_opened()
 
         if self.is_group(key):

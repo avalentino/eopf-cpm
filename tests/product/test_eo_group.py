@@ -1,3 +1,5 @@
+import copy
+
 import dask.array as da
 import numpy as np
 import pytest
@@ -7,7 +9,6 @@ from eopf import EOGroup, EOVariable
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 
 
-@pytest.fixture
 def group() -> EOGroup:
     group: EOGroup = EOGroup("test")
     group["var"] = EOVariable("var", data=da.random.random((1000, 1000), chunks=(100, 100)))
@@ -59,6 +60,7 @@ def group() -> EOGroup:
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_to_product(group):
     with pytest.raises(NotImplementedError):
         measurements = group["measurements"]
@@ -73,6 +75,7 @@ def test_group_bad_parent():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_bad_attr(group):
     with pytest.raises(AttributeError):
         group.__getattr__("short_names")
@@ -81,11 +84,13 @@ def test_group_bad_attr(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_is_not_root(group):
     assert not group.is_root
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_bad_subgroup_add(group):
     with pytest.raises(EOGroupInvalidRequestError):
         group._add_local_group("", EOGroup(""))
@@ -94,6 +99,7 @@ def test_group_bad_subgroup_add(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_bad_subvar_add(group):
     with pytest.raises(EOGroupInvalidRequestError):
         group._add_local_variable("", EOVariable(""))
@@ -102,6 +108,7 @@ def test_group_bad_subvar_add(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_bad_contains(group):
     # Contains with absolute path is not possible on group as it is not root
     with pytest.raises(KeyError):
@@ -109,6 +116,7 @@ def test_group_bad_contains(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_compute(group):
     assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
     group.compute()
@@ -117,6 +125,7 @@ def test_group_compute(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_persist(group):
     assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
     print(group["measurements/group1/group2/variable_b"].data)
@@ -127,6 +136,7 @@ def test_group_persist(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_data(group):
     ds = group.data
     assert isinstance(ds, xarray.core.dataset.Dataset)
@@ -135,5 +145,6 @@ def test_group_data(group):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_relative_path(group):
     assert group["measurements"].relative_path == ["test"]

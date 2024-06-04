@@ -10,12 +10,11 @@ import rio_cogeo
 import rioxarray
 import xarray
 
-from eopf.common.constants import OpeningMode
+from eopf import EOContainer
+from eopf.common.constants import DIMENSIONS_NAME, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
-from eopf.product.eo_container import EOContainer
-from eopf.product.eo_object import DIMENSIONS_NAME
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
@@ -303,7 +302,6 @@ class EOCogStore(EOProductStore):
         """
 
         if path.suffix in [".cog", ".tif"]:
-            from eopf.product.eo_object import DIMENSIONS_NAME
 
             if path.islocal():
                 rio_ds = rasterio.open(path.path)

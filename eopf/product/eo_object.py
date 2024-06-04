@@ -192,11 +192,11 @@ class EOObject(EOAbstract, ABC):
 
             warnings.warn("IPython not found")
         # Iterate and print EOProduct structure otherwise (CLI)
-        self.print_tree_structure(self, level=0, detailed=detailed)
+        self._print_tree_structure(self, level=0, detailed=detailed)
         return
 
     @abstractmethod
-    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
         """
 
         Parameters

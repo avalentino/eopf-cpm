@@ -141,7 +141,7 @@ class EOContainer(EOObject):
 
         return final_str
 
-    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
         if isinstance(obj, tuple):
             cont = obj[1]
         else:
@@ -154,7 +154,7 @@ class EOContainer(EOObject):
             indent = ""
         for v in cont.items():
             print(f"{indent}└───Products {v[0]}")
-            v[1].print_tree_structure(v, level + 1, detailed)
+            v[1]._print_tree_structure(v, level + 1, detailed)
 
     def items(self) -> ItemsView[str, "EOProduct"]:
         yield from self._prod_dict.items()

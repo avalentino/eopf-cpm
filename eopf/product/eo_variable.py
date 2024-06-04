@@ -963,7 +963,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             ],
         )
 
-    def print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
         if isinstance(obj, tuple):
             variable = obj[1]
         else:

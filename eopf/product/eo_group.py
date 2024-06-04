@@ -229,7 +229,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         return final_str
 
-    def print_tree_structure(
+    def _print_tree_structure(
         self,
         group: Union["EOObject", tuple[str, "EOObject"]],
         level: int,
@@ -245,11 +245,11 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             indent = ""
         for v in group.variables:
             print(f"{indent}└───Variable {v[0]}")
-            v[1].print_tree_structure(v[1], level + 1, detailed)
+            v[1]._print_tree_structure(v[1], level + 1, detailed)
 
         for g in group.groups:
             print(f"{indent}├───Group {g[0]}")
-            self.print_tree_structure(g[1], level + 2, detailed)
+            self._print_tree_structure(g[1], level + 2, detailed)
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product

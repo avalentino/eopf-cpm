@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Optional
+from datatree import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
@@ -131,10 +132,10 @@ class EOProcessingUnit(EOProcessingBase):
     @abstractmethod
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct|DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:  # pragma: no cover
+    ) -> dict[str, EOProduct|DataTree]:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
@@ -155,10 +156,10 @@ class EOProcessingUnit(EOProcessingBase):
 
     def run_validating(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct|DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct|DataTree]:
         """Transforms input products into a new valid EOProduct with new variables.
 
         Parameters
@@ -192,7 +193,7 @@ class EOProcessingUnit(EOProcessingBase):
         self.validate_output_products(result_product)
         return result_product
 
-    def validate_output_products(self, products: dict[str, EOProduct]) -> None:
+    def validate_output_products(self, products: dict[str, EOProduct|DataTree]) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

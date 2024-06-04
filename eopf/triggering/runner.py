@@ -2,6 +2,7 @@ import os.path
 import time
 from abc import ABC
 from typing import Any, Dict
+from datatree import DataTree
 
 from eopf import EOConfiguration
 from eopf.common.env_utils import resolve_env_vars
@@ -12,6 +13,9 @@ from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
+from eopf.product.converters import convert_datatree_to_eodata
+from eopf.product.conveniences import open_datatree
+from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
 from eopf.triggering.parsers.config import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
@@ -73,13 +77,24 @@ class EORunner(ABC):
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct] = {}
+            io_opened_products: dict[str, EOProduct| DataTree] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
                 logger.debug(f"{input_produt_anypath.__repr__()}")
-                product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                io_opened_products[input_product["id"]] = product
+                
+                if EOConfiguration().use_datatree == True and input_product["store_class"] == EOZarrStore:
+                    dt = open_datatree(input_produt_anypath)
+                    io_opened_products[input_product["id"]] = dt
+                    continue
+                
+                product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                if EOConfiguration().use_datatree:
+                    dt = product.convert_eodata_to_datatree()
+                    io_opened_products[input_product["id"]] = dt
+                else:
+                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                    io_opened_products[input_product["id"]] = product
             io_interpreted_adf: dict[str, ADF] = {}
             for adf in inputs_io_adfs.values():
                 io_interpreted_adf[adf["id"]] = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
@@ -93,7 +108,8 @@ class EORunner(ABC):
             # output = processing_workflow.run(*io_input_products)
             logger.info("Starting outputs gathering")
             for output_unit_id, eoproduct in outputs.items():
-                # setting the right name for the output product by updating the store url
+                if EOConfiguration().use_datatree:
+                    eoproduct = convert_datatree_to_eodata(eoproduct)
                 output_id: str = output_unit_id.split(".")[1]
                 try:
                     output_io_param = output_io_products[output_id]

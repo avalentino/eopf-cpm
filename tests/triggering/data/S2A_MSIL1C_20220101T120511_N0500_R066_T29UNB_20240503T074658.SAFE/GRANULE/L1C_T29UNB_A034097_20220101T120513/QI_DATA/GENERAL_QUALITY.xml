@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><Earth_Explorer_File xmlns="http://gs2.esa.int/DATA_STRUCTURE/olqcReport">
+    <Earth_Explorer_Header>
+        <Fixed_Header>
+            <File_Name>GRANULE/L1C_T29UNB_A034097_20220101T120513/QI_DATA/GENERAL_QUALITY.xml</File_Name>
+            <File_Description>Report produced by OLQC-SC</File_Description>
+            <Notes/>
+            <Mission>S2A</Mission>
+            <File_Class>OPER</File_Class>
+            <File_Type>REP_OLQCPA</File_Type>
+            <Validity_Period>
+                <Validity_Start>UTC=2015-06-22T00:00:00</Validity_Start>
+                <Validity_Stop>UTC=2100-01-01T00:00:00</Validity_Stop>
+            </Validity_Period>
+            <File_Version>2</File_Version>
+            <Source>
+                <System>OLQC-SC</System>
+                <Creator>OLQC-SC</Creator>
+                <Creator_Version>06.02.00</Creator_Version>
+                <Creation_Date>UTC=2024-05-03T08:41:00</Creation_Date>
+            </Source>
+        </Fixed_Header>
+    </Earth_Explorer_Header>
+    <Data_Block type="xml">
+        <report date="2024-05-03T08:41:00.717Z" gippVersion="1.0" globalStatus="PASSED">
+            <checkList>
+                <parentID>S2A_OPER_GIP_OLQCPA_MPC__20220715T000042_V20150622T000000</parentID>
+                <name>GENERAL_QUALITY</name>
+                <version>1.0</version>
+                <item class="http://www.esa.int/s2#pdi_level_1c_tile_container" className="PDI Level 1C Tile Folder" name="S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00" url="/DATA_OUT/Sentinel-2-L0-S2MSI1C/S2PDGS-TC-IPF-V2-ORCH-N-016_MPC_SCENARIO/TaskTable_20240503T074700/FORMAT_METADATA_TILE_L1C/output/PDI_DS_TILE_LIST/S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00/"/>
+                <check>
+                    <inspection creation="2024-05-03T08:41:00.606Z" duration="70" execution="2024-05-03T08:41:00.610Z" id="checkMetadata" item="S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00" itemURL="/DATA_OUT/Sentinel-2-L0-S2MSI1C/S2PDGS-TC-IPF-V2-ORCH-N-016_MPC_SCENARIO/TaskTable_20240503T074700/FORMAT_METADATA_TILE_L1C/output/PDI_DS_TILE_LIST/S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00/" name="Metadata file check. " priority="5" processingStatus="done" status="PASSED"/>
+                    <message contentType="text/plain">Metadata file is present.</message>
+                </check>
+                <check>
+                    <inspection creation="2024-05-03T08:41:00.779Z" duration="21" execution="2024-05-03T08:41:00.785Z" id="Solar_Angle_Zenith" item="S2A_OPER_MTD_L1C_TL_S2RP_20240503T074658_A034097_T29UNB.xml" itemURL="/DATA_OUT/Sentinel-2-L0-S2MSI1C/S2PDGS-TC-IPF-V2-ORCH-N-016_MPC_SCENARIO/TaskTable_20240503T074700/FORMAT_METADATA_TILE_L1C/output/PDI_DS_TILE_LIST/S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00/S2A_OPER_MTD_L1C_TL_S2RP_20240503T074658_A034097_T29UNB.xml" name="Check the zenith solar angle. " priority="5" processingStatus="done" status="PASSED"/>
+                    <message contentType="text/plain">Zenith solar angle (78.6912308016501) is within the threshold limit (82.0) </message>
+                    <extraValues>
+                        <value name="EXPECTED">82.0</value>
+                        <value name="SOLAR_ZENITH_ANGLE">78.6912308016501</value>
+                    </extraValues>
+                </check>
+                <check>
+                    <inspection creation="2024-05-03T08:41:00.914Z" duration="15242" execution="2024-05-03T08:41:00.919Z" id="Data_Loss" item="S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00" itemURL="/DATA_OUT/Sentinel-2-L0-S2MSI1C/S2PDGS-TC-IPF-V2-ORCH-N-016_MPC_SCENARIO/TaskTable_20240503T074700/FORMAT_METADATA_TILE_L1C/output/PDI_DS_TILE_LIST/S2A_OPER_MSI_L1C_TL_S2RP_20240503T074658_A034097_T29UNB_N05.00/" name="Check TECQUA for data loss " priority="5" processingStatus="done" status="PASSED"/>
+                    <message contentType="text/plain">No data loss in this tile.</message>
+                </check>
+            </checkList>
+        </report>
+    </Data_Block>
+</Earth_Explorer_File>

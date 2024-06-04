@@ -1,0 +1,37 @@
+# > worflow : define the processing unit orchestration workflow
+# the workflow should describe an acyclic graph
+workflow:
+- name: example_processor_1
+  # Activate or not this unit, if not actived its outputs will not be available
+  # python module to import from
+  module: tests.computing.test_dummy
+  # python class to import from the module
+  processing_unit: TestDummyProcessor
+  inputs:
+    isps : sample
+  outputs:
+    isps : output
+
+
+I/O:
+  # input products descriptions and access parameters
+  input_products:
+  - id: sample
+    path: tests/triggering/data/sample.zarr
+    store_type: zarr
+    # Any access parameters
+    store_params: {}
+  
+  # Outputs descriptors
+  output_products:
+  - id: output
+    path: tests/triggering/data/output.zarr
+    type: filename
+    # The store type to use
+    store_type: zarr
+    # Any access parameters
+    store_params: {}
+
+# > config : Any config file(s) to load to the EOConfiguration facility, general_configuration and env variables will overload them
+config: # Optional
+  - "tests/triggering/data/config_not_datatree.json"

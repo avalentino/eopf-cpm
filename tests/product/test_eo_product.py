@@ -3,6 +3,7 @@ import os
 from copy import copy, deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
 from unittest.mock import patch
+from unittest import TestCase
 
 import numpy as np
 import pytest
@@ -31,6 +32,19 @@ from tests.utils import (
     assert_eoobject_equal,
     compute_tree_structure,
 )
+
+from eopf.product.testing.reference.test_samples import (
+    variable_attrs,
+    variable_with_flags_attrs,
+    group_attrs,
+    subgroup_attrs,
+    TEST_EOPRODUCT,
+)
+
+path_g = "/group"
+path_subg = "/group/subgroup"
+path_v = "/group/variable_with_flags"
+path_subv = "/group/subgroup/variable"
 
 
 class EmptyTestStore(EOProductStore):
@@ -858,3 +872,18 @@ def test_subset_variables(input_data, geo_region, variables):
         )
         assert isinstance(output_product, EOProduct)
         assert output_product.name == input_product.name
+
+class TestAutoDoc(TestCase):
+    @pytest.mark.unit
+    def test_convert_eodata_to_datatree(self):
+        datatree = TEST_EOPRODUCT.convert_eodata_to_datatree()
+        v = datatree[path_v]
+        subv = datatree[path_subv]
+        self.assertDictEqual(v.attrs, variable_with_flags_attrs)
+        self.assertDictEqual(subv.attrs, variable_attrs)
+        self.assertIsInstance(v, xarray.DataArray)
+        self.assertIsInstance(subv, xarray.DataArray)
+        self.assertDictEqual(datatree[path_g].attrs, group_attrs)
+        self.assertDictEqual(datatree[path_subg].attrs, subgroup_attrs)
+        for attr_name, attr_value in TEST_EOPRODUCT.attrs.items():
+            self.assertEqual(datatree.attrs[attr_name], attr_value)

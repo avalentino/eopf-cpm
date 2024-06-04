@@ -20,6 +20,8 @@ from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
+from datatree import DataTree
+
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -356,3 +358,14 @@ class EOProduct(EOGroup):
         traceback: Optional[TracebackType],
     ) -> None:
         self._status = StorageStatus.CLOSE
+
+    def convert_eodata_to_datatree(self) -> DataTree:
+        dt = DataTree(name=self.name)
+        dt.attrs = self.attrs
+        for obj in self.walk():
+            if not isinstance(obj._data, type(None)):
+                dt[str(obj.path)] = obj._data
+            else:
+                dt[str(obj.path)] = DataTree(name=obj.name)
+            dt[str(obj.path)].attrs.update(obj.attrs)
+        return dt

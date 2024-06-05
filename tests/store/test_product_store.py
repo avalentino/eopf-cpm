@@ -179,6 +179,21 @@ def test_load_container_from_zarr(dask_context, zarr_container: str):
         assert len(container) == 1
         for x in container:
             assert isinstance(container[x], EOProduct)
+        container = st.load_container()
+        assert len(container) == 1
+        for x in container:
+            assert isinstance(container[x], EOProduct)
+
+
+@pytest.mark.unit
+def test_load_container_from_zarr_2(dask_context, zarr_container: str, OUTPUT_DIR):
+    print(f"store: {zarr_container} from {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
+    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+        print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
+        container = st.load_container(os.path.splitext(_FILES["zarrcontainer"])[0])
+        assert len(container) == 1
+        for x in container:
+            assert isinstance(container[x], EOProduct)
 
 
 def validate_zarr_product_load(product):

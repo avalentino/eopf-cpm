@@ -1,13 +1,13 @@
-from copy import deepcopy
 from typing import (
     TYPE_CHECKING,
     Any,
-    Hashable,
     ItemsView,
     Iterable,
     Iterator,
+    KeysView,
     Optional,
     Union,
+    ValuesView,
 )
 
 import numpy as np
@@ -44,6 +44,8 @@ class EOContainer(EOObject):
         """
         container = EOContainer(name)
         for pr in products:
+            if len(pr.name) == 0:
+                raise KeyError("Can't have product without proper name in EOContainer")
             container[pr.name] = pr
         return container
 
@@ -56,57 +58,51 @@ class EOContainer(EOObject):
     ) -> None:
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, "EOProduct"] = {}
-        self._category_attr: dict[str, Any] = {"stac_discovery": {"properties": {"eopf:category": "eocontainer"}}}
-        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else self._category_attr
+        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else dict()
         if type is not None:
             self._attrs["stac_discovery"]["eopf:type"] = type
-
-    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
-        pass
+        self._declare_as_container()
 
     @property
     def attrs(self) -> dict[str, Any]:
+        for prod in self.values():
+            self._add_product_to_links(prod)
         return self._attrs
 
     def __setitem__(self, key: str, value: "EOProduct") -> None:
         from eopf.product import EOProduct
 
-        if key == "":
-            raise KeyError("Empty key is not accepted as product name")
+        if len(key) == 0:
+            raise KeyError("Empty key is not accepted in eocontainer")
         if not isinstance(value, EOProduct):
             raise TypeError(f"Only EOProducts accepted in EOContainer not {type(value)}")
-        # If no attrs set and no product set yet then we copy this product attributes
-        if len(self._prod_dict) == 0 and self._attrs == self._category_attr:
-            self._attrs = deepcopy(value.attrs)
-            if "stac_discovery" in self._attrs:
-                if "properties" in self._attrs["stac_discovery"]:
-                    self._attrs["stac_discovery"]["properties"].update(
-                        self._category_attr["stac_discovery"]["properties"],
-                    )
-                else:
-                    self._attrs["stac_discovery"]["properties"] = self._category_attr["stac_discovery"]["properties"]
-            else:
-                self._attrs["stac_discovery"] = self._category_attr["stac_discovery"]
-        else:
+        if len(value.name) == 0:
+            raise KeyError("Products with empty name are not accepted in eocontainer")
+
+        # Test the incoming product type
+        if len(self._prod_dict) != 0:
             try:
-                if (
-                    self._attrs["stac_discovery"]["properties"]["eopf:type"]
-                    != value.attrs["stac_discovery"]["properties"]["eopf:type"]
-                ):
-                    raise TypeError("Can't have different product types in container")
+                initial_type: str = self._prod_dict[list(self._prod_dict.keys())[0]].attrs["stac_discovery"][
+                    "properties"
+                ]["eopf:type"]
+                incoming_type: str = value.attrs["stac_discovery"]["properties"]["eopf:type"]
+                if initial_type != incoming_type:
+                    raise TypeError(
+                        f"Can't have different product types in container, "
+                        f"contained {initial_type} while putting {incoming_type}",
+                    )
             except KeyError:
                 pass
 
         self._prod_dict[key] = value
+        self._add_product_to_links(value)
 
     def __getitem__(self, item: str) -> "EOProduct":
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
+        self._remove_product_to_links(self._prod_dict[key])
         del self._prod_dict[key]
-        # We no longer have any products, the attributes are voided
-        if len(self._prod_dict) == 0:
-            self._attrs = self._category_attr
 
     def __iter__(self) -> Iterator["EOProduct"]:
         yield from iter(self._prod_dict)
@@ -158,6 +154,16 @@ class EOContainer(EOObject):
 
     def items(self) -> ItemsView[str, "EOProduct"]:
         yield from self._prod_dict.items()
+
+    def keys(self) -> KeysView[str]:
+        yield from self._prod_dict.keys()
+
+    def values(self) -> ValuesView["EOProduct"]:
+        yield from self._prod_dict.values()
+
+    def validate(self) -> None:
+        for pro in self._prod_dict.items():
+            pro[1].validate()
 
     def get_default_file_name_no_extension(self) -> str:
         """
@@ -231,3 +237,40 @@ class EOContainer(EOObject):
 
         """
         return True
+
+    def _declare_as_container(self) -> None:
+        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
+        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf:category", "eocontainer")
+
+    def _add_product_to_links(self, prod: "EOProduct") -> None:
+        link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
+        if prod.name not in link_list:
+            link_list.append(prod.name)
+
+    def _remove_product_to_links(self, prod: "EOProduct") -> None:
+        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
+
+    @staticmethod
+    def is_container(objwithattr: Any) -> "bool":
+        """
+        Test is the object has the elements to be considered a container
+        Mostly tests on the STAC attribute links and category in other:metadata
+
+        Parameters
+        ----------
+        objwithattr: any EO object or other that has attrs access
+
+        Returns
+        -------
+
+        """
+        if isinstance(objwithattr, EOContainer):
+            return True
+        try:
+            return (
+                "links" in objwithattr.attrs["stac_discovery"]
+                and isinstance(objwithattr.attrs["stac_discovery"]["links"], list)
+                and objwithattr.attrs["other_metadata"]["eopf:category"] == "eocontainer"
+            )
+        except KeyError:
+            return False

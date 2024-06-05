@@ -1,5 +1,6 @@
 from typing import Any, Optional
 
+from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
 from eopf.product import EOProduct
@@ -8,10 +9,13 @@ from eopf.product import EOProduct
 class QC_Product_Valid(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | EOContainer],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | EOContainer]:
+        if isinstance(inputs["in"], EOContainer):
+            raise TypeError("Only EOProduct supported on this ProcessingUnit")
+
         ret = False
 
         if inputs["in"].is_valid():

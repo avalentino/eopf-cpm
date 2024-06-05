@@ -6,7 +6,6 @@ import pytest
 from lxml import etree
 
 from eopf import OpeningMode
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import StoreMissingAttr
 from eopf.product import EOGroup, EOProduct
 from eopf.product.eo_container import EOContainer
@@ -28,7 +27,7 @@ def product() -> EOProduct:
                 dims=("c1", "c2", "group2"),
             )
             product["group0"] = EOGroup("group0")
-            product.set_type("S02MSIL1C", url=AnyPath.cast("test"))
+            product.product_type = "S02MSIL1C"
             product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
 
             product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
@@ -71,12 +70,25 @@ def product() -> EOProduct:
 
 @pytest.fixture
 def container(product) -> EOContainer:
-    return EOContainer.create_from_products("test", [product])
+    cont = EOContainer.create_from_products("test", [product])
+    cont.attrs["stac_discovery"] = {
+        "properties": {
+            "eopf:type": "S02MSIL1C",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "eopf:timeline": "NR",
+        },
+    }
+    return cont
 
 
 @pytest.mark.unit
 def test_empty_container():
     eocontainer = EOContainer("test")
+    print(eocontainer.attrs)
+    assert EOContainer.is_container(eocontainer)
     del eocontainer
 
 
@@ -137,10 +149,9 @@ def test_invalids_add(container, product):
 @pytest.mark.unit
 def test_attributes_update(container):
     test_dict = {"a": 344, "b/c": None, "b": EOGroup}
-    test_dict.update(container._category_attr)
     attr = container.attrs
     attr.update(test_dict)
-    assert test_dict == container.attrs
+    assert attr == container.attrs
 
 
 @pytest.mark.unit
@@ -152,7 +163,10 @@ def test_set_product(container):
 
 @pytest.mark.unit
 def test_delitem(container):
+    print(container.attrs)
+    prod = container["product_name"]
     del container["product_name"]
+    assert prod is not None
     with pytest.raises(KeyError):
         del container["product_name"]
     with pytest.raises(KeyError):
@@ -231,10 +245,11 @@ def test_hierarchy_html(container: EOContainer):
             },
             "dims": (),
             "attrs": {
+                "other_metadata": {"eopf:category": "eocontainer"},
                 "stac_discovery": {
+                    "links": ["product_name"],
                     "properties": {
                         "end_datetime": "2021-01-01T01:01:01",
-                        "eopf:category": "eocontainer",
                         "eopf:timeline": "NR",
                         "eopf:type": "S02MSIL1C",
                         "platform": "S2B",

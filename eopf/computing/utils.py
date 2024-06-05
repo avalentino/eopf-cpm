@@ -3,6 +3,7 @@ from typing import Any, Dict, Optional, Tuple
 import dask.array as da
 import numpy as np
 
+from eopf import EOContainer
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
@@ -14,16 +15,16 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | EOContainer],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | EOContainer]:
         """
         Processing unit implementation method for ROI filtering.
-
+        EOContainer are not allowed
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct| EOContainer]
             The products from which we want to extract the region of interest.
 
         adfs: dict[str,ADF]
@@ -50,10 +51,12 @@ class EOExtractRoiUnit(EOProcessingUnit):
         import ast
 
         # return the ROI
-        return {
-            key: eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
-            for key, eoproduct in inputs.items()
-        }
+        ret: dict[str, EOProduct | EOContainer] = {}
+        for key, eoproduct in inputs.items():
+            if isinstance(eoproduct, EOContainer):
+                raise TypeError("EOContainer not allowed on this processing Unit")
+            ret[key] = eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
+        return ret
 
 
 class EORechunkingUnit(EOProcessingUnit):
@@ -61,17 +64,17 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | EOContainer],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | EOContainer]:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
 
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct | EOContainer]
             The product that is going to be re-chunked.
 
         adfs: dict[str,ADF]
@@ -88,7 +91,11 @@ class EORechunkingUnit(EOProcessingUnit):
         """
         chunks: Dict[str, int] = kwargs["chunks"]
         for key, eoproduct in inputs.items():
-            self.rechunk_all_variables(eoproduct, chunks)
+            if isinstance(eoproduct, EOContainer):
+                for prod_keys in eoproduct.keys():
+                    self.rechunk_all_variables(eoproduct[prod_keys], chunks)
+            else:
+                self.rechunk_all_variables(eoproduct, chunks)
         return inputs
 
     def rechunk_all_variables(
@@ -120,15 +127,16 @@ class EOConstantUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | EOContainer],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | EOContainer]:
         """
-        Add a new variable with the given name
+        Add a new variable with the given name to an EOProduct
+        EOContainer are not allowed
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct | EOContainer]
             The product that is going to be modified.
 
         adfs: dict[str,ADF]
@@ -155,5 +163,7 @@ class EOConstantUnit(EOProcessingUnit):
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
         for key, eoproduct in inputs.items():
+            if isinstance(eoproduct, EOContainer):
+                raise TypeError("EOContainer not allowed on this ProcessingUnit")
             eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
         return inputs

@@ -6,7 +6,7 @@ from warnings import warn
 from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
-from eopf.product.eo_object import EOObject
+from eopf.product.eo_object import EOObject, EOObjectWithDims
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import (
@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
 
 
-class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
+class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     """Abstract class implemented by EOProduct and EOGroup.
     Storage of EOVariable and EOGroup, linked to their EOProduct's EOProductStore (if existing).
     Read and write both dynamically, or on demand to the EOProductStore.
@@ -155,7 +155,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
-        # fixme should probably register_requested_parameter the product and path
+        # fixme should probably register the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             if key in self._groups:

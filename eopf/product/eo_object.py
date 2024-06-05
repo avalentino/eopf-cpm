@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Tuple, Union
 
 from eopf.common.constants import DIMENSIONS_NAME
 from eopf.config.config import EOConfiguration
@@ -29,14 +29,12 @@ class EOObject(EOAbstract, ABC):
     def __init__(
         self,
         name: str,
-        parent: Optional[Self] = None,
-        dims: tuple[str, ...] = tuple(),
+        parent: Optional["EOObject"] = None,
         **kwargs: Any,
     ) -> None:
         self._name: str = name
         self._parent: Optional[EOObject] = parent
         self._repath(name, parent)
-        self.assign_dims(dims=dims)
         self._kwargs = kwargs
 
         if "mask_and_scale" not in kwargs:
@@ -44,16 +42,6 @@ class EOObject(EOAbstract, ABC):
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
-
-    @abstractmethod
-    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
-        """Assign dimension to this object
-
-        Parameters
-        ----------
-        dims: Iterable[str], optional
-            dimensions to assign
-        """
 
     def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
@@ -80,11 +68,6 @@ class EOObject(EOAbstract, ABC):
 
         self._name = name
         self._parent = parent
-
-    @property
-    def dims(self) -> tuple[str, ...]:
-        """tuple[str, ...]: dimensions"""
-        return tuple(self.attrs.get(DIMENSIONS_NAME, tuple()))
 
     # docstr-coverage: inherited
     @property
@@ -139,6 +122,16 @@ class EOObject(EOAbstract, ABC):
             rel_path.extend(self.parent.relative_path)
             rel_path.append(self.parent.name)
         return rel_path
+
+    @property
+    @abstractmethod
+    def attrs(self) -> dict[str, Any]:
+        """
+
+        Returns
+        -------
+        Attributes dict
+        """
 
     # docstr-coverage: inherited
     def update_attrs(self, attrs: dict[str, Any]) -> None:
@@ -211,7 +204,7 @@ class EOObject(EOAbstract, ABC):
         """
 
     @abstractmethod
-    def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
+    def _repr_html_(self) -> str:  # pragma: no cover
         """
 
         Parameters
@@ -222,3 +215,45 @@ class EOObject(EOAbstract, ABC):
         -------
 
         """
+
+
+class EOObjectWithDims(EOObject, ABC):
+    """Abstract class implemented by EOGroup and EOVariable.
+    Provide local attribute and dimensions setter/accessor.
+    Implement product affiliation and path access.
+    Doesn't implement the attrs.
+
+    Parameters
+    ----------
+    name: str, optional
+        name of this group
+    parent: EOProduct or EOGroup, optional
+        parent
+    dims: tuple[str], optional
+        dimensions to assign
+    """
+
+    def __init__(
+        self,
+        name: str,
+        parent: Optional[EOObject] = None,
+        dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(name, parent, **kwargs)
+        self.assign_dims(dims=dims)
+
+    @abstractmethod
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
+        """Assign dimension to this object
+
+        Parameters
+        ----------
+        dims: Iterable[str], optional
+            dimensions to assign
+        """
+
+    @property
+    def dims(self) -> tuple[str, ...]:
+        """tuple[str, ...]: dimensions"""
+        return tuple(self.attrs.get(DIMENSIONS_NAME, tuple()))

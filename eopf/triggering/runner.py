@@ -3,13 +3,13 @@ import time
 from abc import ABC
 from typing import Any, Dict
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOContainer
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
-from eopf.exceptions.errors import TriggerInvalidWorkflow
+from eopf.exceptions.errors import EOStoreCantLoadContainerError, TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
@@ -59,7 +59,7 @@ class EORunner(ABC):
             config,
             secret_files,
         ) = EORunner.extract_from_payload(payload)
-        # Worflow verifications
+        # Workflow verifications
         if dask_context is None:
             logger.info("No Dask context provided in payload, using EOConfiguration")
             dask_context = init_from_eo_configuration()
@@ -73,12 +73,17 @@ class EORunner(ABC):
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct] = {}
+            io_opened_products: dict[str, EOProduct | EOContainer] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
                 logger.debug(f"{input_produt_anypath.__repr__()}")
-                product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                try:
+                    # First try to open it as container
+                    product = input_product["store_class"](url=input_produt_anypath).load_container(input_product["id"])
+                except EOStoreCantLoadContainerError:
+                    # Then try to open it as product
+                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
                 io_opened_products[input_product["id"]] = product
             io_interpreted_adf: dict[str, ADF] = {}
             for adf in inputs_io_adfs.values():
@@ -86,7 +91,10 @@ class EORunner(ABC):
 
             if EOConfiguration().triggering__validate_run:
                 logger.info("Starting workflow run_validating")
-                outputs = processing_workflow.run_validating(inputs=io_opened_products, adfs=io_interpreted_adf)
+                outputs: dict[str, EOProduct | EOContainer] = processing_workflow.run_validating(
+                    inputs=io_opened_products,
+                    adfs=io_interpreted_adf,
+                )
             else:
                 logger.info("Starting workflow run")
                 outputs = processing_workflow.run(inputs=io_opened_products, adfs=io_interpreted_adf)
@@ -121,7 +129,11 @@ class EORunner(ABC):
                 if EOConfiguration().has_value("dask__export_graphs"):
                     folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
                     logger.info("EOVariables Dask graphs export requested in {folder}")
-                    eoproduct.export_dask_graph(folder)
+                    if isinstance(eoproduct, EOContainer):
+                        for prod in eoproduct:
+                            prod.export_dask_graph(folder)
+                    else:
+                        eoproduct.export_dask_graph(folder)
                 output_store[product_name] = eoproduct
             logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard

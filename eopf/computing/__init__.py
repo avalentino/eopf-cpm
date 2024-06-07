@@ -7,6 +7,7 @@ from eopf.computing.breakpoint import (
     eopf_breakpoint_decorator,
     eopf_class_breakpoint_decorator,
 )
+from eopf.computing.overlap import map_overlap
 
 __all__ = [
     "EOProcessingStep",
@@ -14,4 +15,5 @@ __all__ = [
     "ADF",
     "eopf_breakpoint_decorator",
     "eopf_class_breakpoint_decorator",
+    "map_overlap",
 ]

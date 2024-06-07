@@ -54,6 +54,7 @@ extensions = [
     "jupyter_sphinx",
     "nbsphinx",
     "sphinxcontrib.spelling",
+    "sphinxcontrib.plantuml",
     "sphinx_copybutton",
 ]
 

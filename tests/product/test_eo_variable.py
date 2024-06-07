@@ -489,10 +489,14 @@ def test_indexing_and_filtering(
 
 @pytest.fixture
 def scaled_mask_eovar():
-    return EOVariable(
-        "a_name",
-        data=da.random.random((20, 20), chunks=(3, 3)),
-        attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+    return (
+        EOVariable(
+            "a_name",
+            data=da.random.random((20, 20), chunks=(3, 3)),
+            attrs={"valid_min": 0.1, "valid_max": 0.8, "scale_factor": 0.5},
+        )
+        .mask(valid_min=0.1, valid_max=0.8)
+        .scale(scale_factor=0.5)
     )
 
 

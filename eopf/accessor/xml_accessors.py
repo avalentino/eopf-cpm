@@ -43,6 +43,13 @@ from eopf.logging.log import EOLogging
 
 @EOAccessorFactory.register_accessor("xmlangles")
 class XMLAnglesAccessor(EOAccessor):
+    """
+    Acessor use to extract arrays from an xml file to an EOVariable.
+
+
+
+    """
+
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._namespaces: dict[str, str] = {}
@@ -54,6 +61,16 @@ class XMLAnglesAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """
+         Parameters
+        ----------
+        url : file or regex to search for file, if multiple found will take the first of the list
+        args :
+        kwargs :
+            should contain at least these elements:
+             "namespace" : list of etree namespaces to apply to the xml file
+        """
+
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
         super().open(chunk_sizes=chunk_sizes)
@@ -62,7 +79,7 @@ class XMLAnglesAccessor(EOAccessor):
             raise FileNotFoundError(f"Can't find file at {self.url}")
 
         # Recover configuration
-        with self.url.open() as xml_fobj:
+        with self.url.open("r") as xml_fobj:
             try:
                 self._root = xml_utils.parse_xml(xml_fobj)
             except Exception as e:
@@ -75,14 +92,13 @@ class XMLAnglesAccessor(EOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":
         """
-        This method is used to return eo_variables if parameters value match
+        This method is used to return the eo_variables containing the xml data at xpat
 
         Parameters
         ----------
         key: str
-            xpath
-
-
+            element to get in the format [formatter(]xpath such as
+            "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)"
         ----------
         AttributeError, it the given key doesn't match
 
@@ -109,8 +125,16 @@ class XMLAnglesAccessor(EOAccessor):
         xpath_result: List[lxml.etree._Element],
     ) -> xr.DataArray:
         """
-        This method is used to recover and create datasets with angles values stored under
+        This method is used to recover and create datasets with list values stored under
         <<VALUES>> tag.
+        Such as:
+        <Sun_Angles_Grid>
+         <Zenith>
+          <COL_STEP unit="m">5000</COL_STEP>
+          <ROW_STEP unit="m">5000</ROW_STEP>
+          <Values_List>
+            <VALUES>30.9922 30.9691 30.9461 30.9232 30.9003 30.8774 30.8546 30.809 30.7863 30.7637 30.741</VALUES>
+            ...
 
         """
         if len(xpath_result) == 1:
@@ -194,6 +218,11 @@ class XMLAnglesAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("xmltp")
 class XMLTPAccessor(EOAccessor):
+    """
+    Specific XML accessor to access TiePoints data in xml
+
+    """
+
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._namespaces: dict[str, str] = {}
@@ -207,7 +236,17 @@ class XMLTPAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        # Assure that given url is path to legacy product or path to MTD_TL.xml file
+        """
+         Parameters
+        ----------
+        url : file xml
+        args :
+        kwargs :
+            should contain at least these elements:
+             'step_path' : step subxpath to get the data stepping
+             'values_path' : subxpath to get the actual values
+             'namespaces' : namespaces to apply to the xml etree
+        """
 
         if mode == OpeningMode.OPEN:
             try:
@@ -256,12 +295,12 @@ class XMLTPAccessor(EOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":
         """
-        This method is used to return eo_variables if parameter value match
+        This method is used to return eo_variables filled with the tiepoints data
 
         Parameters
         ----------
         key: str
-            variable name
+            variable xpath
 
         Return
         ----------
@@ -324,7 +363,38 @@ class XMLTPAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("xmlmetadata")
 class XMLManifestAccessor(EOAccessor):
+    """
+    Accessor to handle xml files to extract a list of xpath to corresponding eoproduct attribute.
+    Mapping is provided in dict like this :
+    "stac_discovery": {
+            "type": "Text(Feature)",
+            "stac_version": "Text(1.0.0)",
+            "stac_extensions": [
+                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            ],
+            "id": "n1:General_Info/Product_Info/PRODUCT_URI",
+            "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
+            "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
+            "properties": {
+                "datetime": "Text(null)",
+                "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
+                "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
+                "created": "n1:General_Info/Product_Info/GENERATION_TIME",
+                "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
+                "instrument": "Text(msi)",
+                "mission": "Text(Sentinel-2)",
+                ....
+
+
+    """
+
     KEYS = ["CF", "OM_EOP"]
+    _dynamic_params = ["path_template", "namespaces"]
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
@@ -341,7 +411,7 @@ class XMLManifestAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        """Open the store, the xml file and register_requested_parameter the necessary configuration parameters
+        """Open the xml file and apply the mapping to get the attribute dict
 
         Parameters
         ----------
@@ -349,6 +419,8 @@ class XMLManifestAccessor(EOAccessor):
             unused
         **kwargs: Any
             extra kwargs through which configuration parameters are passed
+            'path_template' dict containing 'template_folder' and 'template_name' to be provided in writing mode
+            'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
         self.LOGGER.debug(f"Opening file {self.url}")
         if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
@@ -386,12 +458,12 @@ class XMLManifestAccessor(EOAccessor):
         self._pattern_writer = None
 
     def __getitem__(self, key: str) -> "EOObject":
-        """Getter for CF and OM_EOP attributes of the EOProduct
+        """Getter for CF and OM_EOP attributes of the xml into EOProduct attributes
 
         Parameters
         ----------
         key: str, optional
-            unused
+            unused as it will take the mapping param
 
         Returns
         ----------
@@ -1055,6 +1127,8 @@ class XMLMultipleFilesAccessor(EOAccessor):
         url to the target accessor
     """
 
+    _dynamic_params: list[str] = ["target_type", "source_order"]
+
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._root: List[lxml.etree._ElementTree] = []
@@ -1133,18 +1207,20 @@ class XMLMultipleFilesAccessor(EOAccessor):
             return lambda x: np.int32(x.text)
 
         elif self._target_type["name"] == "bool":
-            return lambda x: x.text == "true" or x.text == "True"
+            return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
             return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
-
         else:
             raise NotImplementedError
 
     def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -1162,6 +1238,8 @@ class XMLMultipleFilesAccessor(EOAccessor):
         """
         from eopf.product import EOVariable
 
+        self._target_type = kwargs.get("target_type", self._target_type)
+        self._source_order = kwargs.get("source_order", self._source_order)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
         ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])

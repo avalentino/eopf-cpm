@@ -876,7 +876,7 @@ def test_subset_variables(input_data, geo_region, variables):
 class TestAutoDoc(TestCase):
     @pytest.mark.unit
     def test_convert_eodata_to_datatree(self):
-        datatree = TEST_EOPRODUCT.convert_eodata_to_datatree()
+        datatree = TEST_EOPRODUCT.to_datatree()
         v = datatree[path_v]
         subv = datatree[path_subv]
         self.assertDictEqual(v.attrs, variable_with_flags_attrs)

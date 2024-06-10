@@ -1,5 +1,7 @@
 from typing import Any, Optional
 
+from datatree import DataTree
+
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
 from eopf.logging import EOLogging
@@ -11,10 +13,10 @@ logger = EOLogging().get_logger()
 class QC_Relative_orbit(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         ret = False
 
         try:

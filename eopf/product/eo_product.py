@@ -1,5 +1,6 @@
 import copy
 import warnings
+from pathlib import Path
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
 from warnings import warn
@@ -11,7 +12,7 @@ from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
-from eopf.exceptions.errors import MappingMissingError
+from eopf.exceptions.errors import MappingMissingError, EOPathError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -359,7 +360,7 @@ class EOProduct(EOGroup):
     ) -> None:
         self._status = StorageStatus.CLOSE
 
-    def convert_eodata_to_datatree(self) -> DataTree:
+    def to_datatree(self) -> DataTree:
         dt = DataTree(name=self.name)
         dt.attrs = self.attrs
         for obj in self.walk():
@@ -369,3 +370,21 @@ class EOProduct(EOGroup):
                 dt[str(obj.path)] = DataTree(name=obj.name)
             dt[str(obj.path)].attrs.update(obj.attrs)
         return dt
+
+    @classmethod
+    def from_datatree(cls, datatree:DataTree):
+        eoproduct = cls(name=datatree.name, attrs=datatree.attrs)
+        for obj in datatree.subtree:
+            if obj.path == "/":
+                continue
+            try:
+                eoproduct[obj.path]
+            except (EOPathError, KeyError):
+                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj.attrs)
+            else:
+                eoproduct[obj.path].attrs.update(obj.attrs)
+            for var_name in obj.variables:
+                if var_name not in obj.coords:
+                    variable = obj[var_name]
+                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)
+        return eoproduct

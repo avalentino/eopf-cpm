@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, List, Optional, Sequence, Union
+
 from datatree import DataTree
 
 from eopf.computing import EOProcessingUnit
@@ -191,13 +192,13 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct|DataTree],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct|DataTree]:
-        prod: dict[str, EOProduct|DataTree] = {}
+    ) -> dict[str, EOProduct | DataTree]:
+        prod: dict[str, EOProduct | DataTree] = {}
         
-        available_products: dict[str, EOProduct|DataTree] = {product.name: product for product in inputs.values()}
+        available_products: dict[str, EOProduct | DataTree] = {product.name: product for product in inputs.values()}
         if adfs is not None:
             available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
         else:

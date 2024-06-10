@@ -4,6 +4,7 @@ from typing import Any, Dict, Optional, cast
 
 import dask.array as da
 import numpy as np
+from datatree import DataTree
 
 import eopf.common.constants
 from eopf.computing.abstract import ADF, EOProcessingStep, EOProcessingUnit
@@ -38,10 +39,10 @@ class RechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         try:
             eoproduct = inputs["l1"]
             chunks = kwargs.get("chunks", None)
@@ -79,10 +80,10 @@ class ProcessVariablesUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         try:
             my_eoproduct = inputs["l1_rechunked"]
 
@@ -126,10 +127,10 @@ class MyNewProcessor(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         try:
             new_eoproduct = inputs["l1"]  # noqa
             chunks = kwargs.get("chunks", None)

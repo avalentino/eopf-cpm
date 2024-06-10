@@ -5,6 +5,7 @@ from unittest import mock
 
 import pytest
 from pytest_lazyfixture import lazy_fixture
+from datatree import DataTree
 
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.exceptions import InvalidProductError
@@ -22,10 +23,10 @@ from eopf.store.safe import EOSafeStore
 class QC01Unit(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:  # pragma: no cover
+    ) -> dict[str, EOProduct | DataTree]:  # pragma: no cover
         eoproduct = inputs["in"]
         eoproduct.attrs["QC01Unit"] = {"status": True}
         return {"out": eoproduct}

@@ -6,6 +6,7 @@ import pytest
 from dask import array as da
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
+from datatree import DataTree
 
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.product import EOProduct
@@ -29,13 +30,13 @@ class TestAbstractProcessStep(EOProcessingStep):
 class TestAbstractProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
+    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
 
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]: ...
+    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []

@@ -9,9 +9,6 @@ import zarr
 from eopf import EOGroup
 from eopf.product import EOProduct
 from eopf.common.file_utils import AnyPath
-from eopf.product.s3_bucket.models.credentials import S3BucketCredentials
-from eopf.product.s3_bucket.toolkit.typedefs import Credentials, PathMatchingCriteria, PathOrPattern
-
 
 
 def init_product(
@@ -46,36 +43,6 @@ def init_product(
 
 # -----------------------------------------------
 
-__all__: list[str] = []
-
-def _get_url_and_credentials(
-    path_or_pattern: PathOrPattern,
-    credentials: Credentials | None = None,
-) -> tuple[str, Credentials | None]:
-    if isinstance(path_or_pattern, (str, Path, AnyPath)) and "*" not in str(path_or_pattern):
-
-        if isinstance(path_or_pattern, Path):
-            url = str(path_or_pattern)
-        elif isinstance(path_or_pattern, AnyPath):
-            url = path_or_pattern.original_url
-        else: #isinstance(path_or_pattern, str):
-            url = path_or_pattern
-        if url.startswith("s3://") and credentials is None:
-            credentials = S3BucketCredentials.from_env()
-
-        return url, credentials
-    else:
-        raise NotImplementedError(f"path {path_or_pattern} of type {type(path_or_pattern)} is not supported yet")
-
-def _update_kwargs_chunks(kwargs: Any) -> None:
-    if "chunks" not in kwargs:
-        kwargs["chunks"] = {}
-    else:
-        if kwargs["chunks"] is None:
-            raise ValueError(
-                "open_datatree(chunks=None) is not allowed. Use load_datatree instead to avoid lazy loading data",
-            )
-
 def path_leaf(path) -> str:
     filename = ""
     head, tail = ntpath.split(path)
@@ -83,11 +50,20 @@ def path_leaf(path) -> str:
         filename = os.path.splitext(tail)[0]
     return filename
 
-import s3fs
+
+def create_dtree_from_zarr_group(zarr_group, name):
+    children = {}
+    for key, item in zarr_group.items():
+        if isinstance(item, zarr.hierarchy.Group):
+            children[key] = create_dtree_from_zarr_group(item, key)
+        else:
+            # If it's an array, load all arrays in the same group into an xarray Dataset
+            ds = xr.open_zarr(zarr_group.store, group=zarr_group.path)
+            return datatree.DataTree(data=ds, name=name)  # Return immediately since we only want one Dataset per group
+    return datatree.DataTree(children=children, name=name)
 
 def open_eop_datatree(
-    filename_or_obj: Union[str, Path],
-    **kwargs: Any,
+    produt_anypath: AnyPath,
 ) -> datatree.DataTree[Any]:
     """Open and decode a EOPF-like Zarr product
 
@@ -106,69 +82,13 @@ def open_eop_datatree(
         datatree.DataTree
     """
 
-    if "chunks" not in kwargs:
-        kwargs["chunks"] = {}
+    zarr_store = produt_anypath._fs.get_mapper(produt_anypath.path)
+    # Open the Zarr root group
+    root_group = zarr.open_group(zarr_store, mode='r')
 
-    if "backend_kwargs" in kwargs:
-        storage_options = kwargs["backend_kwargs"]
-        zds = zarr.open_group(filename_or_obj, mode="r", **storage_options)
-    else:
-        zds = zarr.open_group(filename_or_obj, mode="r")
-    ds = xr.open_dataset(filename_or_obj, **kwargs)
-    tree_root = datatree.DataTree.from_dict(name=path_leaf(filename_or_obj), d={"/": ds})
-    for path in datatree.io._iter_zarr_groups(zds):
-        try:
-            subgroup_ds = xr.open_dataset(filename_or_obj, group=path, **kwargs)
-        except zarr.errors.PathNotFoundError:
-            subgroup_ds = xr.Dataset()
+    root_name = path_leaf(produt_anypath.path)
 
-        # TODO refactor to use __setitem__ once creation of new nodes by assigning Dataset works again
-        node_name = datatree.treenode.NodePath(path).name
-        new_node: datatree.DataTree[Any] = datatree.DataTree(name=node_name, data=subgroup_ds)
-        tree_root._set_item(
-            path,
-            new_node,
-            allow_overwrite=False,
-            new_nodes_along_path=True,
-        )
-    return tree_root
+    # Create the DataTree from the Zarr root group
+    data_tree = create_dtree_from_zarr_group(root_group, root_name)
 
-
-def open_datatree(
-    path_or_pattern: PathOrPattern,
-    *,
-    credentials: Credentials | None = None,
-    match_criteria: PathMatchingCriteria = "last_creation_date",
-    **kwargs: Any,
-) -> datatree.DataTree[Any]:
-    """
-    Function to open tree data (zarr sentinel product) from bucket or local path and open it as :obj:`datatree.DataTree`
-
-    .. note::
-
-        Data are lazy loaded. To fully load data in memory, prefer :obj:`~sentineltoolkit.api.load_datatree`
-
-
-    Optional arguments credentials, match_criteria, ... must be specified by key.
-
-    Parameters
-    ----------
-    Parameters common to all open_* and load_*:
-        see :obj:`sentineltoolkit.typedefs` for details on
-            - path_or_pattern
-            - credentials
-            - match_criteria
-    """
-    url, credentials = _get_url_and_credentials(path_or_pattern, credentials=credentials)
-
-    _update_kwargs_chunks(kwargs)
-
-    if credentials is not None:
-        kwargs["backend_kwargs"] = credentials.to_kwargs(url=url, target="zarr.open_consolidated")
-        kwargs["filename_or_obj"] = kwargs["backend_kwargs"].pop("store")
-    else:
-        kwargs["filename_or_obj"] = url
-
-    kwargs["engine"] = "zarr"
-
-    return open_eop_datatree(**kwargs)
+    return data_tree

@@ -1,5 +1,7 @@
 from typing import Any, Optional
 
+from datatree import DataTree
+
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
 from eopf.product import EOProduct
@@ -8,10 +10,10 @@ from eopf.product import EOProduct
 class QC_Product_Valid(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         ret = False
 
         if inputs["in"].is_valid():

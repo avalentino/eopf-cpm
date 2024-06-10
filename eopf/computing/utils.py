@@ -2,6 +2,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
+from datatree import DataTree
 
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
@@ -14,10 +15,10 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         """
         Processing unit implementation method for ROI filtering.
 
@@ -61,10 +62,10 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -120,10 +121,10 @@ class EOConstantUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree]:
         """
         Add a new variable with the given name
         Parameters

@@ -53,4 +53,4 @@ subgroup = group["subgroup"]
 subgroup["variable"] = EOVariable()
 subgroup["variable"].attrs.update(variable_attrs)
 
-TEST_DATATREE = TEST_EOPRODUCT.convert_eodata_to_datatree()
+TEST_DATATREE = TEST_EOPRODUCT.to_datatree()

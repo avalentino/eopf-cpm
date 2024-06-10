@@ -7,8 +7,7 @@ os.environ["S3_URL"] = "http://localhost:9000"
 os.environ["S3_REGION"] = ""
 
 yaml_file = {
-'workflow': 
-    [
+    'workflow': [
         {
             'name': 'example_processor_1', 
             'module': 'tests.computing.test_dummy', 
@@ -23,7 +22,13 @@ yaml_file = {
                 'id': 'sample', 
                 'path': 's3://test/sample.zarr', 
                 'store_type': 'zarr', 
-                'store_params': {}
+                'store_params': {
+                    "storage_options" : {
+                        "key" : os.environ.get("S3_KEY"),
+                        "secret": os.environ.get("S3_SECRET"),
+                        "client_kwargs": { "endpoint_url":  os.environ.get("S3_URL"), "region_name": os.environ.get("S3_REGION")}
+                    }
+                }
             }
         ],
         'output_products': [

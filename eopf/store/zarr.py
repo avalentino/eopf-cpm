@@ -2,7 +2,6 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
-from warnings import warn
 
 from dask.delayed import Delayed
 from numcodecs import Blosc
@@ -113,7 +112,7 @@ class EOZarrStore(EOProductStore):
         self.check_is_opened()
 
         if self._mode != OpeningMode.OPEN:
-            warn(
+            self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
             )
@@ -141,7 +140,7 @@ class EOZarrStore(EOProductStore):
             raise EOGroupReadError(f"EOGroup {group_fspath.path} does not exist")
 
         if not var_zarray_fspath.exists():
-            warn(
+            self.LOGGER.warning(
                 "Only EOVariables or Products can be retrieved",
                 EOZarrStoreWarning,
             )
@@ -237,7 +236,7 @@ class EOZarrStore(EOProductStore):
         Closes the store
         """
         if self._status == StorageStatus.CLOSE:
-            warn("Store already closed", AlreadyClose)
+            self.LOGGER.warning("Store already closed", AlreadyClose)
 
         self._compressor = None
         self._delayed_writing = True
@@ -445,7 +444,7 @@ class EOZarrStore(EOProductStore):
         self.check_is_opened()
 
         if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
-            warn(
+            self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
             )
@@ -479,7 +478,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url
             self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
         else:
-            warn("Only EOProducts and EOGroups can be written", EOZarrStoreWarning)
+            self.LOGGER.warning("Only EOProducts and EOGroups can be written", EOZarrStoreWarning)
 
     def _zgroup_exists(self, path: str) -> bool:
         """
@@ -529,7 +528,7 @@ class EOZarrStore(EOProductStore):
         self.check_is_opened()
 
         if self._mode != OpeningMode.OPEN:
-            warn(
+            self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
             )
@@ -553,7 +552,7 @@ class EOZarrStore(EOProductStore):
         self.check_is_opened()
 
         if self._mode != OpeningMode.OPEN:
-            warn(
+            self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
             )

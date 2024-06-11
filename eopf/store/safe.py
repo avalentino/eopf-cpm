@@ -1,6 +1,5 @@
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
-from warnings import warn
 
 # Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
@@ -153,7 +152,10 @@ class EOSafeStore(EOProductStore):
             elif "dimensions" in coord_description["transform"]:
                 coord_dims = coord_description["transform"]["dimensions"]
             else:
-                warn(f'{coord_description["source_path"]} is missing dimensions', MappingMissingDimensionsWarning)
+                self.__logger.warning(
+                    f'{coord_description["source_path"]} is missing dimensions',
+                    MappingMissingDimensionsWarning,
+                )
                 return eov
 
             if self._is_coord(eov.dims, coord_dims):
@@ -341,7 +343,7 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
-                self.__logger.debug(f"eo_obj_description: {eo_obj_description}")
+                self.__logger.warning(f"eo_obj_description: {eo_obj_description}")
                 eo_obj = self._get_eo_obj(eo_obj_description)
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
@@ -349,9 +351,9 @@ class EOSafeStore(EOProductStore):
                     else:
                         return eo_obj
             else:
-                warn(f"{key} does not exist", EOSafeStoreWarning)
+                self.__logger.warning(f"{key} does not exist", EOSafeStoreWarning)
         else:
-            warn("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+            self.__logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
 
         return NONE_EOObj
 

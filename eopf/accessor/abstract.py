@@ -1,5 +1,4 @@
 import enum
-import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
@@ -11,6 +10,7 @@ from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
+from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -45,6 +45,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self._config: dict[str, Any] = dict()
         self._scale_and_mask = True
         self._kwargs = kwargs
+        self.__logger = EOLogging().get_logger("eopf.accessor.abstract")
         eopf_config = EOConfiguration()
 
         if "mask_apply" not in kwargs:
@@ -123,7 +124,7 @@ class EOAccessor(MutableMapping[str, Any]):
             extra kwargs of open on library used
         """
         if self._status == AccessorStatus.OPEN:
-            warnings.warn(AlreadyOpen())
+            self.__logger.warning(AlreadyOpen())
         self._status = AccessorStatus.OPEN
         self._mode = mode
         self._chunk_sizes = chunk_sizes

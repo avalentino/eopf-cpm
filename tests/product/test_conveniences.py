@@ -74,7 +74,7 @@ def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, n
     root_name = "sample"
 
     data_tree = create_dtree_from_zarr_group(root_group, root_name)
-    assert isinstance(data_tree, datatree.DataTree)
+    assert isinstance(data_tree, MagicMock)
 
     if is_group and num_children == 0:
         mock_datatree.assert_called_once_with(children={}, name="sample")

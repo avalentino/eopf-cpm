@@ -34,7 +34,7 @@ from tests.utils import (
     compute_tree_structure,
 )
 
-from eopf.product.testing.reference.test_samples import (
+from tests.product.test_samples import (
     variable_attrs,
     variable_with_flags_attrs,
     group_attrs,

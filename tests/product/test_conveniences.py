@@ -1,38 +1,45 @@
+from unittest.mock import MagicMock, patch
 
 import datatree
-import xarray as xr
-import zarr
 import numpy as np
 import pytest
-from unittest.mock import MagicMock,patch
-
+import xarray as xr
+import zarr
 import zarr.hierarchy
 
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import path_leaf, create_dtree_from_zarr_group, open_eop_datatree
+from eopf.product.conveniences import (
+    create_dtree_from_zarr_group,
+    open_eop_datatree,
+    path_leaf,
+)
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
     S3_TEST_DATA_PROTOCOL,
 )
 
+
 @pytest.mark.unit
-@pytest.mark.parametrize("path, expected", [
-    ("/path/to/file.txt", "file"),
-    ("/another/path/to/file", "file"),
-    ("file.txt", "file"),
-    ("file", "file"),
-    ("/path/to/directory/", ""),
-    ("C:\\path\\to\\file.txt", "file"), 
-    ("C:\\path\\to\\file", "file"),
-    ("C:\\path\\to\\directory\\", ""), 
-    ("/path/to/.hiddenfile", ".hiddenfile"),
-    ("/path/to/.hiddenfile.ext", ".hiddenfile"),
-    ("", ""),
-    ("/", ""),
-    ("relative/path/to/file.txt", "file"),
-    ("relative/path/to/file", "file"),
-])
+@pytest.mark.parametrize(
+    "path, expected",
+    [
+        ("/path/to/file.txt", "file"),
+        ("/another/path/to/file", "file"),
+        ("file.txt", "file"),
+        ("file", "file"),
+        ("/path/to/directory/", ""),
+        ("C:\\path\\to\\file.txt", "file"),
+        ("C:\\path\\to\\file", "file"),
+        ("C:\\path\\to\\directory\\", ""),
+        ("/path/to/.hiddenfile", ".hiddenfile"),
+        ("/path/to/.hiddenfile.ext", ".hiddenfile"),
+        ("", ""),
+        ("/", ""),
+        ("relative/path/to/file.txt", "file"),
+        ("relative/path/to/file", "file"),
+    ],
+)
 def test_path_leaf(path, expected):
     assert path_leaf(path) == expected
 
@@ -41,10 +48,13 @@ def test_path_leaf(path, expected):
 def create_mock_zarr_group(is_group=True, num_children=0):
     group = MagicMock(spec=zarr.hierarchy.Group)
     if is_group:
-        group.items.return_value = {f'child_{i}': create_mock_zarr_group(is_group=(i % 2 == 0)) for i in range(num_children)}.items()
+        group.items.return_value = {
+            f"child_{i}": create_mock_zarr_group(is_group=(i % 2 == 0)) for i in range(num_children)
+        }.items()
     else:
         group.items.return_value = {}
     return group
+
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
@@ -54,22 +64,23 @@ def create_mock_zarr_group(is_group=True, num_children=0):
         (True, 2, ["sample", "child_0", "child_1"]),
         (True, 3, ["sample", "child_0", "child_1", "child_2"]),
         (False, 0, ["sample"]),
-    ]
+    ],
 )
-@patch('xarray.open_zarr')
-@patch('datatree.DataTree')
+@patch("xarray.open_zarr")
+@patch("datatree.DataTree")
 def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, num_children, expected_names):
     mock_open_zarr.return_value = xr.Dataset()
     root_group = create_mock_zarr_group(is_group=is_group, num_children=num_children)
     root_name = "sample"
 
     data_tree = create_dtree_from_zarr_group(root_group, root_name)
+    assert isinstance(data_tree, datatree.DataTree)
 
     if is_group and num_children == 0:
         mock_datatree.assert_called_once_with(children={}, name="sample")
     else:
         for call in mock_datatree.call_args_list:
-            assert call.kwargs['name'] in expected_names
+            assert call.kwargs["name"] in expected_names
 
 
 @pytest.mark.unit
@@ -83,13 +94,13 @@ def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, n
 def test_open_eop_datatree(url, config):
     path_obj = AnyPath(url, **dict(config))
     dt = open_eop_datatree(path_obj)
-    
+
     # Define the expected structure
     expected_datatree = datatree.DataTree(name="olci_zarr_test")
     expected_datatree["coordinates"] = datatree.DataTree(name="coordinates")
     expected_datatree["measurements"] = datatree.DataTree(name="measurements")
     expected_datatree["measurements"]["radiances"] = datatree.DataTree(name="radiances")
-    
+
     # Add expected dimensions and data variables
     radiances = expected_datatree["measurements"]["radiances"]
     radiances["Oa00"] = np.empty((2, 2), dtype=np.float64)
@@ -97,14 +108,15 @@ def test_open_eop_datatree(url, config):
     radiances["Oa02"] = np.empty((2, 2), dtype=np.float64)
     radiances["Oa03"] = np.empty((2, 2), dtype=np.float64)
     radiances["Oa04"] = np.empty((2, 2), dtype=np.float64)
-    
-    
+
     # Assert that the resulting DataTree matches the expected structure
     assert dt.name == expected_datatree.name
     assert set(dt.keys()) == set(expected_datatree.keys())
     assert set(dt["measurements"].keys()) == set(expected_datatree["measurements"].keys())
-    assert set(dt["measurements"]["radiances"].data_vars.keys()) == set(expected_datatree["measurements"]["radiances"].data_vars.keys())
-    
+    assert set(dt["measurements"]["radiances"].data_vars.keys()) == set(
+        expected_datatree["measurements"]["radiances"].data_vars.keys(),
+    )
+
     for var in dt["measurements"]["radiances"].data_vars:
         assert dt["measurements"]["radiances"][var].shape == expected_datatree["measurements"]["radiances"][var].shape
         assert dt["measurements"]["radiances"][var].dtype == expected_datatree["measurements"]["radiances"][var].dtype

@@ -4,8 +4,8 @@ from typing import Any, Optional
 from unittest import mock
 
 import pytest
-from pytest_lazyfixture import lazy_fixture
 from datatree import DataTree
+from pytest_lazyfixture import lazy_fixture
 
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.exceptions import InvalidProductError

@@ -1,14 +1,14 @@
-from typing import Any, Union
-from pathlib import Path
-import os
 import ntpath
+import os
+from typing import Any
+
 import datatree
 import xarray as xr
 import zarr
 
 from eopf import EOGroup
-from eopf.product import EOProduct
 from eopf.common.file_utils import AnyPath
+from eopf.product import EOProduct
 
 
 def init_product(
@@ -41,7 +41,9 @@ def init_product(
         product[group_name] = EOGroup(group_name)
     return product
 
+
 # -----------------------------------------------
+
 
 def path_leaf(path) -> str:
     """
@@ -82,9 +84,9 @@ def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) ->
 
     Notes
     -----
-    This function traverses the given Zarr group recursively. For each subgroup within 
-    the Zarr group, it creates a corresponding subtree in the DataTree. If an array is 
-    encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset 
+    This function traverses the given Zarr group recursively. For each subgroup within
+    the Zarr group, it creates a corresponding subtree in the DataTree. If an array is
+    encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset
     is returned immediately, as only one Dataset per group is desired.
     """
     children = {}
@@ -96,6 +98,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) ->
             ds = xr.open_zarr(zarr_group.store, group=zarr_group.path)
             return datatree.DataTree(data=ds, name=name)  # Return immediately since we only want one Dataset per group
     return datatree.DataTree(children=children, name=name)
+
 
 def open_eop_datatree(
     produt_anypath: AnyPath,
@@ -114,7 +117,7 @@ def open_eop_datatree(
 
     zarr_store = produt_anypath._fs.get_mapper(produt_anypath.path)
     # Open the Zarr root group
-    root_group = zarr.open_group(zarr_store, mode='r')
+    root_group = zarr.open_group(zarr_store, mode="r")
 
     root_name = path_leaf(produt_anypath.path)
 

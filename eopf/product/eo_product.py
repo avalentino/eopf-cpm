@@ -7,12 +7,13 @@ from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
+from datatree import DataTree
 
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
-from eopf.exceptions.errors import MappingMissingError, EOPathError
+from eopf.exceptions.errors import EOPathError, MappingMissingError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -21,8 +22,6 @@ from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
 from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
-from datatree import DataTree
-
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -380,7 +379,7 @@ class EOProduct(EOGroup):
         return dt
 
     @classmethod
-    def from_datatree(cls, datatree:DataTree):
+    def from_datatree(cls, datatree: DataTree):
         """
         Creates an instance of the class from a given DataTree.
 

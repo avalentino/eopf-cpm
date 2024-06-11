@@ -197,7 +197,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
         **kwargs: Any,
     ) -> dict[str, EOProduct | DataTree]:
         prod: dict[str, EOProduct | DataTree] = {}
-        
+
         available_products: dict[str, EOProduct | DataTree] = {product.name: product for product in inputs.values()}
         if adfs is not None:
             available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}

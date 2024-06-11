@@ -2,6 +2,7 @@ import os.path
 import time
 from abc import ABC
 from typing import Any, Dict
+
 from datatree import DataTree
 
 from eopf import EOConfiguration
@@ -12,8 +13,8 @@ from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
-from eopf.product.eo_product import EOProduct
 from eopf.product.conveniences import open_eop_datatree
+from eopf.product.eo_product import EOProduct
 from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
 from eopf.triggering.parsers.config import EOConfigConfParser
@@ -77,17 +78,17 @@ class EORunner(ABC):
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct| DataTree] = {}
+            io_opened_products: dict[str, EOProduct | DataTree] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
                 logger.debug(f"{input_produt_anypath.__repr__()}")
-                
+
                 if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
                     dt = open_eop_datatree(input_produt_anypath)
                     io_opened_products[input_product["id"]] = dt
                     continue
-                
+
                 product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
                 if EOConfiguration().triggering__use_datatree:
                     dt = product.to_datatree()

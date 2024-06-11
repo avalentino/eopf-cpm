@@ -2,16 +2,16 @@ import json
 import os
 from copy import copy, deepcopy
 from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
-from unittest.mock import patch
 from unittest import TestCase
+from unittest.mock import patch
 
 import numpy as np
 import pytest
 import xarray
 from dask.array import Array
+from datatree import DataTree
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
-from datatree import DataTree
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -27,19 +27,18 @@ from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
+from tests.product.test_samples import (
+    TEST_EOPRODUCT,
+    group_attrs,
+    subgroup_attrs,
+    variable_attrs,
+    variable_with_flags_attrs,
+)
 from tests.utils import (
     assert_contain,
     assert_eogroups_distinct_equal,
     assert_eoobject_equal,
     compute_tree_structure,
-)
-
-from tests.product.test_samples import (
-    variable_attrs,
-    variable_with_flags_attrs,
-    group_attrs,
-    subgroup_attrs,
-    TEST_EOPRODUCT,
 )
 
 path_g = "/group"
@@ -874,6 +873,7 @@ def test_subset_variables(input_data, geo_region, variables):
         assert isinstance(output_product, EOProduct)
         assert output_product.name == input_product.name
 
+
 class TestAutoDoc(TestCase):
     @pytest.mark.unit
     def test_convert_eodata_to_datatree(self):
@@ -889,7 +889,8 @@ class TestAutoDoc(TestCase):
         for attr_name, attr_value in TEST_EOPRODUCT.attrs.items():
             self.assertEqual(datatree.attrs[attr_name], attr_value)
 
-def test_to_datatree(product:EOProduct):
+
+def test_to_datatree(product: EOProduct):
     expected_datatree = DataTree(name="product_name")
     expected_datatree.attrs = product.attrs
     expected_datatree["measurements"] = DataTree()
@@ -899,8 +900,8 @@ def test_to_datatree(product:EOProduct):
     expected_datatree["measurements"]["group1"]["group2"] = DataTree(name="group2")
     expected_datatree["measurements"]["group1"]["group2"].attrs["_ARRAY_DIMENSIONS"] = ["c1"]
     expected_datatree["measurements"]["group1"]["group2"]["variable_b"] = np.nan
-    #expected_datatree["measurements"]["group1"]["group2"]["variable_c"] = np.array([[1, 2, 3], [4, 5, 6]])
-    #expected_datatree["measurements"]["group1"]["group2"]["variable_d"] = np.array([[1, 2, 3, 4], [5, 7, 4, 8]])
+    # expected_datatree["measurements"]["group1"]["group2"]["variable_c"] = np.array([[1, 2, 3], [4, 5, 6]])
+    # expected_datatree["measurements"]["group1"]["group2"]["variable_d"] = np.array([[1, 2, 3, 4], [5, 7, 4, 8]])
     expected_datatree["measurements"]["group1"]["group2b"] = DataTree(name="group2b")
     expected_datatree["measurements"]["group1"]["group2b"]["group3"] = DataTree(name="group3")
     expected_datatree["measurements"]["group1"]["group2b"]["group3b"] = DataTree(name="group3b")

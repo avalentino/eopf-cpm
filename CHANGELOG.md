@@ -3,7 +3,7 @@ EOPF-CPM changelog file
 =======================
 
 
-All notable changes to the EOPF-CPM are documented in this file. 
+All notable changes to the EOPF-CPM are documented in this file.
 
 
 # Future/unreleased milestones
@@ -255,5 +255,3 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 ## Milestone 1.1.0 - Release date: 13/02/2023
-
-

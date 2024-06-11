@@ -1,3 +1,4 @@
+import importlib
 import os.path
 import time
 from abc import ABC
@@ -15,6 +16,7 @@ from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
 from eopf.triggering.parsers.config import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.external_module_import import EOExternalModuleImportParser
 from eopf.triggering.parsers.general import EOProcessParser
 from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
 from eopf.triggering.parsers.io import EOIOParser, PathType
@@ -25,11 +27,31 @@ from eopf.triggering.parsers.workflow import (
     EOTriggerWorkflowParser,
 )
 
-EOConfiguration().register_requested_parameter("triggering__validate_run", True)
-EOConfiguration().register_requested_parameter("triggering__use_default_filename", True)
-EOConfiguration().register_requested_parameter("triggering__use_basic_logging", False)
-EOConfiguration().register_requested_parameter("triggering__load_default_logging", False)
-EOConfiguration().register_requested_parameter("triggering__wait_before_exit", 0)
+EOConfiguration().register_requested_parameter(
+    "triggering__validate_run",
+    True,
+    description="validate outputs of units",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_default_filename",
+    True,
+    description="Use default filename when using folder outputs, else use product.name",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_basic_logging",
+    False,
+    description="Setup a basic logging",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__load_default_logging",
+    False,
+    description="Load the default logging configuration from cpm",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__wait_before_exit",
+    0,
+    description="Wait N seconds at end of processing to analyze dask dashboard",
+)
 
 
 class EORunner(ABC):
@@ -211,6 +233,9 @@ class EORunner(ABC):
         for d in general_config:
             # register the dict
             EOConfiguration().load_dict(d)
+        # Additional imports
+        additional_imported_modules = EOProcessParser(EOExternalModuleImportParser).parse(payload)["external_modules"]
+        import_external_modules(additional_imported_modules)
         # basic config ?
         if EOConfiguration().triggering__use_basic_logging:
             EOLogging.setup_basic_config()
@@ -224,9 +249,9 @@ class EORunner(ABC):
             EOLogging().register_cfg(os.path.splitext(os.path.basename(log_conf))[0], log_conf)
         # Load the other elements ( breakpoints, workflow, I/O)
         PARSERS = (
-            EOIOParser,
             EOBreakPointParser,
             EOTriggerWorkflowParser,
+            EOIOParser,
             EODaskContextParser,
         )
         result = EOProcessParser(*PARSERS).parse(payload)
@@ -244,3 +269,34 @@ class EORunner(ABC):
             config,
             secret_files,
         )
+
+
+def import_external_modules(module_list: list[dict[str, str]]) -> None:
+    """
+    Import external modules
+    Parameters
+    ----------
+    module_list : list of modules to load
+
+    Returns
+    -------
+
+    """
+    logger = EOLogging().get_logger("eopf.runner.external_module_import")
+    global_dict = globals()
+    for module in module_list:
+        try:
+            # Determine the name to use in the global namespace
+            module_name_in_globals = module["alias"] if module["alias"] else module["name"]
+            module_name = module["name"]
+            imported_module = importlib.import_module(module_name)
+            global_dict[module_name_in_globals] = imported_module
+            logger.info(f"Module {module_name} loaded successfully as {module_name_in_globals}")
+            if module["nested"]:
+                # Optionally, you can also inject specific attributes of the module
+                for attribute_name in dir(imported_module):
+                    # don't load private attr
+                    if not attribute_name.startswith("_"):
+                        global_dict[attribute_name] = getattr(imported_module, attribute_name)
+        except ModuleNotFoundError as err:
+            raise TriggerInvalidWorkflow(f"Module {module_name} not found") from err

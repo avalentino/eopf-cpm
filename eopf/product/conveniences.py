@@ -44,6 +44,19 @@ def init_product(
 # -----------------------------------------------
 
 def path_leaf(path) -> str:
+    """
+    Extracts the filename without its extension from a given path.
+
+    Parameters
+    ----------
+    path : str
+        The file path from which to extract the filename.
+
+    Returns
+    -------
+    str
+        The filename without its extension.
+    """
     filename = ""
     head, tail = ntpath.split(path)
     if tail is not None:
@@ -51,7 +64,29 @@ def path_leaf(path) -> str:
     return filename
 
 
-def create_dtree_from_zarr_group(zarr_group, name):
+def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) -> datatree.DataTree:
+    """
+    Recursively creates a DataTree from a Zarr group.
+
+    Parameters
+    ----------
+    zarr_group : zarr.hierarchy.Group
+        The Zarr group from which to create the DataTree.
+    name : str
+        The name to assign to the root of the DataTree.
+
+    Returns
+    -------
+    datatree.DataTree
+        The constructed DataTree object.
+
+    Notes
+    -----
+    This function traverses the given Zarr group recursively. For each subgroup within 
+    the Zarr group, it creates a corresponding subtree in the DataTree. If an array is 
+    encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset 
+    is returned immediately, as only one Dataset per group is desired.
+    """
     children = {}
     for key, item in zarr_group.items():
         if isinstance(item, zarr.hierarchy.Group):
@@ -69,13 +104,8 @@ def open_eop_datatree(
 
     Parameters
     ----------
-    filename_or_obj: str, Path
-        Path to directory in file system or name of zip file.
-        It supports passing URLs directly to fsspec and having it create the "mapping" instance automatically.
-        This means, that for all of the backend storage implementations supported by fsspec, you can skip importing and
-        configuring the storage explicitly.
-
-    kwargs: dict
+    produt_anypath: AnyPath
+        Path to directory in file system or name of zip file (as an AnyPath object)
 
     Returns
     -------

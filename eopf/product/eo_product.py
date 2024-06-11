@@ -361,6 +361,14 @@ class EOProduct(EOGroup):
         self._status = StorageStatus.CLOSE
 
     def to_datatree(self) -> DataTree:
+        """
+        Converts the current object into a DataTree.
+
+        Returns
+        -------
+        DataTree
+            The constructed DataTree object representing the current object.
+        """
         dt = DataTree(name=self.name)
         dt.attrs = self.attrs
         for obj in self.walk():
@@ -373,6 +381,19 @@ class EOProduct(EOGroup):
 
     @classmethod
     def from_datatree(cls, datatree:DataTree):
+        """
+        Creates an instance of the class from a given DataTree.
+
+        Parameters
+        ----------
+        datatree : DataTree
+            The DataTree object from which to create the class instance.
+
+        Returns
+        -------
+        cls
+            An instance of the class representing the given DataTree.
+        """
         eoproduct = cls(name=datatree.name, attrs=datatree.attrs)
         for obj in datatree.subtree:
             if obj.path == "/":

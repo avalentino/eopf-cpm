@@ -11,6 +11,7 @@ import xarray
 from dask.array import Array
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
+from datatree import DataTree
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -887,3 +888,26 @@ class TestAutoDoc(TestCase):
         self.assertDictEqual(datatree[path_subg].attrs, subgroup_attrs)
         for attr_name, attr_value in TEST_EOPRODUCT.attrs.items():
             self.assertEqual(datatree.attrs[attr_name], attr_value)
+
+def test_to_datatree(product:EOProduct):
+    expected_datatree = DataTree(name="product_name")
+    expected_datatree.attrs = product.attrs
+    expected_datatree["measurements"] = DataTree()
+    expected_datatree["measurements"]["group1"] = DataTree(name="group1")
+    expected_datatree["measurements"]["group1"].attrs["_ARRAY_DIMENSIONS"] = ("c1", "c2", "group2")
+    expected_datatree["measurements"]["group1"]["variable_a"] = np.nan
+    expected_datatree["measurements"]["group1"]["group2"] = DataTree(name="group2")
+    expected_datatree["measurements"]["group1"]["group2"].attrs["_ARRAY_DIMENSIONS"] = ["c1"]
+    expected_datatree["measurements"]["group1"]["group2"]["variable_b"] = np.nan
+    #expected_datatree["measurements"]["group1"]["group2"]["variable_c"] = np.array([[1, 2, 3], [4, 5, 6]])
+    #expected_datatree["measurements"]["group1"]["group2"]["variable_d"] = np.array([[1, 2, 3, 4], [5, 7, 4, 8]])
+    expected_datatree["measurements"]["group1"]["group2b"] = DataTree(name="group2b")
+    expected_datatree["measurements"]["group1"]["group2b"]["group3"] = DataTree(name="group3")
+    expected_datatree["measurements"]["group1"]["group2b"]["group3b"] = DataTree(name="group3b")
+    expected_datatree["measurements"]["group3"] = DataTree(name="group3")
+    expected_datatree["measurements"]["group3"]["variable_e"] = np.nan
+    expected_datatree["measurements"]["group3"]["sgroup3"] = DataTree(name="sgroup3")
+    expected_datatree["measurements"]["group3"]["sgroup3"]["variable_f"] = np.nan
+    expected_datatree["group0"] = DataTree(name="group0")
+
+    assert product.to_datatree() == expected_datatree

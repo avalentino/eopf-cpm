@@ -114,7 +114,7 @@ class EORasterIOAccessor(EOAccessor):
             import xarray
 
             # unscale values if they were scaled
-            if self._scale_and_mask:
+            if self._mask_and_scale:
                 value.unscale()
 
             da = xarray.DataArray(value._data)

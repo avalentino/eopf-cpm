@@ -219,7 +219,7 @@ def assert_eoobject_equal(
 
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
-    from eopf.product.eo_variable import SCALE_FACTOR
+    from eopf.common.constants import SCALE_FACTOR
 
     source_data = variable1.data
     target_data = variable2.data

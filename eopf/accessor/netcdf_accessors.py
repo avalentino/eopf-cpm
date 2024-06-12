@@ -9,7 +9,7 @@ from netCDF4 import Dataset, Group, Variable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.accessor.zarr import EOZarrAccessor
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import FILL_VALUE, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.common.type_utils import Chunk
@@ -562,7 +562,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
     @reverse_formatable_method()
     def __setitem__(self, key: str, value: "EOObject") -> None:
         from eopf.product import EOGroup, EOVariable
-        from eopf.product.eo_variable import FILL_VALUE
 
         if self._root is None:
             raise AccessorNotOpenError("Store must be open before access to it")

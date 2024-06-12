@@ -61,8 +61,7 @@ automatically loaded. This is what the file looks like::
     packet_cache_size = 5000
 
     [product]
-    mask_apply = true
-    scale_apply = true
+    mask_and_scale = true
 
 
 One can find here a few rules on how to write input parameters in a new configuration file:

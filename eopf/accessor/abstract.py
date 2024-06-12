@@ -37,21 +37,25 @@ class EOAccessor(MutableMapping[str, Any]):
     accessor_id = "default"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
+    # list of attributes to remove from EOAccessor constructor and
+    # to use during the EOAccessor.get_data call as kwargs.
+    _dynamic_params: list[str] = []
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
-        self._scale_and_mask = True
+        self._mask_and_scale = True
         self._kwargs = kwargs
         eopf_config = EOConfiguration()
 
-        if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = eopf_config.get("product__mask_apply")
-        if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = eopf_config.get("product__scale_apply")
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
         self._chunk_sizes: Optional[Chunk] = None
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        return self[key]
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
@@ -128,6 +132,44 @@ class EOAccessor(MutableMapping[str, Any]):
         self._mode = mode
         self._chunk_sizes = chunk_sizes
         return self
+
+    @classmethod
+    def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """
+        Trim dynamic parameters from the input dictionary.
+
+        This method separates the input dictionary into two dictionaries: one containing the dynamic parameters
+        specified in the class attribute `_dynamic_params` and the other containing the remaining parameters.
+
+        Parameters
+        ----------
+        params : dict[str, Any]
+            The input dictionary containing parameters to be processed.
+
+        Returns
+        -------
+        tuple[dict[str, Any], dict[str, Any]]
+            A tuple containing two dictionaries:
+            - The first dictionary includes the remaining parameters after removing the dynamic parameters.
+            - The second dictionary includes only the dynamic parameters specified in `_dynamic_params`
+              that were found in the input.
+
+        Examples
+        --------
+        >>> params = {"param1": "value1", "param4": "value4", "param2": "value2"}
+        >>> input_params, trimmed_params = MyClass.trim_params(params)
+        >>> input_params
+        {'param4': 'value4'}
+        >>> trimmed_params
+        {'param1': 'value1', 'param2': 'value2'}
+        """
+        input_params = dict(params)
+        trimed_params = {
+            param_to_pop: input_params.pop(param_to_pop)
+            for param_to_pop in cls._dynamic_params
+            if param_to_pop in input_params
+        }
+        return input_params, trimed_params
 
     def close(self) -> None:
         """Close the store"""
@@ -226,11 +268,11 @@ class EOAccessor(MutableMapping[str, Any]):
     @property
     def scale_and_mask(self) -> bool:
         """Apply the mask and scale or not"""
-        return self._scale_and_mask
+        return self._mask_and_scale
 
     @scale_and_mask.setter
     def scale_and_mask(self, newval: bool) -> None:
-        self._scale_and_mask = newval
+        self._mask_and_scale = newval
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

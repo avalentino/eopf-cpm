@@ -2,10 +2,12 @@ from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 from warnings import warn
 
-# Warning : do not remove this is the factory registry mecanism
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
+
+# Warning : do not remove this is the factory registry mecanism
+from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
     MappingMissingError,
@@ -22,6 +24,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_attributes,
     transformation_dimensions,
     transformation_expand_dims,
+    transformation_mask_and_scale,
     transformation_pack_bits,
     transformation_rechunk,
     transformation_squeeze,
@@ -46,6 +49,7 @@ class EOSafeStore(EOProductStore):
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
+        ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
         ("astype", transformation_astype),
         ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
@@ -64,6 +68,7 @@ class EOSafeStore(EOProductStore):
         self,
         url: str | AnyPath,
         mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -74,6 +79,10 @@ class EOSafeStore(EOProductStore):
         ----------
         url: str|AnyPath
             file system path to a product
+        mapping_manager: EOPFAbstractMappingManager,
+            mapping manager to be used upon mappings
+        mask_and_scale: Optional[bool] = None
+            apply or not masking and scalling by overiding EOConfiguration
         args:
             None
         kwargs:
@@ -97,6 +106,11 @@ class EOSafeStore(EOProductStore):
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()
+        if mask_and_scale is None:
+            eopf_config = EOConfiguration()
+            self._mask_and_scale = eopf_config.get("product__mask_and_scale")
+        else:
+            self._mask_and_scale = mask_and_scale
 
     def _is_coord(self, eov_dims: tuple[str, ...], coord_dims: list[str]) -> bool:
         """
@@ -197,6 +211,11 @@ class EOSafeStore(EOProductStore):
                         transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
                     else:
                         transformation_parameters = eo_obj_description["transform"][transformer_name]
+                    # Safe store needs to be able to overide EOConfiguration mask and scale
+                    # hence we pass the parameter specifically to this transformer as it is
+                    # also responsible of masking and scalling
+                    if transformer_name == "attributes":
+                        transformation_parameters["mask_and_scale"] = self._mask_and_scale
                     eo_obj = transformer_parameters(eo_obj, transformation_parameters)
 
             except Exception as err:
@@ -275,12 +294,13 @@ class EOSafeStore(EOProductStore):
         )
 
         # init the accessor
+        accessor_config, dynamic_params = accessor_class.trim_params(accessor_config)
         accesor_key = hash(str(product_file_path) + str(accessor_class) + str(sorted(accessor_config.items())))
         if accesor_key not in self._accessors_cache:
             try:
                 accessor = accessor_class(product_file_path, **accessor_config)
                 try:
-                    accessor.open(**accessor_config)
+                    accessor.open(**{**accessor_config, **dynamic_params})
                 except Exception as err:
                     # optional eo_obj should not be reported as missing
                     if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -292,9 +312,12 @@ class EOSafeStore(EOProductStore):
         else:
             accessor = self._accessors_cache[accesor_key]
 
-        # retrieve data via accessor __getitem__
+        # retrieve data via accessor get_data
         try:
-            eo_obj: EOObject = accessor[var_path]
+            eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
+            # remove attrs from accessor not retrieving attrs data
+            if not eo_obj_description["target_path"].startswith("attrs:"):
+                eo_obj.replace_attrs({})
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -342,6 +365,14 @@ class EOSafeStore(EOProductStore):
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
                 self.__logger.debug(f"eo_obj_description: {eo_obj_description}")
+                # retrieve short name from mapping and put it into transformation attributes
+                if "short_name" in eo_obj_description:
+                    if "transform" not in eo_obj_description:
+                        eo_obj_description["transform"] = {}
+                    if "attributes" not in eo_obj_description["transform"]:
+                        eo_obj_description["transform"]["attributes"] = {}
+                    eo_obj_description["transform"]["attributes"]["short_name"] = eo_obj_description["short_name"]
+                # retrieve eo_obj based on its description
                 eo_obj = self._get_eo_obj(eo_obj_description)
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
@@ -564,7 +595,7 @@ class EOSafeStore(EOProductStore):
                     eov = self.__getitem__(var_path)
                     self.__logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
+                        self._eop[var_path] = eov
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:

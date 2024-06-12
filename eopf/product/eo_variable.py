@@ -1,3 +1,4 @@
+import ast
 import copy
 import os
 from typing import (
@@ -9,10 +10,10 @@ from typing import (
     MutableMapping,
     Optional,
     Self,
+    Tuple,
     Union,
     cast,
 )
-from warnings import warn
 
 import numpy as np
 import xarray
@@ -21,6 +22,22 @@ from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
 
+from eopf.common.constants import (
+    ADD_OFFSET,
+    COORDINATES,
+    DIMENSIONS,
+    DIMENSIONS_NAME,
+    DTYPE,
+    FILL_VALUE,
+    FLAG_MASKS,
+    FLAG_MEANINGS,
+    FLAG_VALUES,
+    SCALE_FACTOR,
+    UNITS,
+    VALID_MAX,
+    VALID_MIN,
+    XARRAY_FILL_VALUE,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
@@ -29,45 +46,27 @@ from eopf.exceptions.errors import (
     EOVariableSubSetError,
 )
 from eopf.exceptions.warnings import MaskingWarning, ScalingWarning
+from eopf.logging import EOLogging
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
 from eopf.product.eo_object import EOObject
 
-# EOVar attr names
-VALID_MIN = "valid_min"
-VALID_MAX = "valid_max"
-FILL_VALUE = "fill_value"
-ADD_OFFSET = "add_offset"
-SCALE_FACTOR = "scale_factor"
-DTYPE = "dtype"
-LONG_NAME = "long_name"
-STANDARD_NAME = "standard_name"
-SHORT_NAME = "short_name"
-COORDINATES = "coordinates"
-UNITS = "units"
-FLAG_VALUES = "flag_values"
-FLAG_MASKS = "flag_masks"
-FLAG_MEANINGS = "flag_meanings"
-DIMENSIONS = "dimensions"
-
-# EOVar valid attrs
-VALID_ATTRS = [
-    VALID_MIN,
-    VALID_MAX,
+# EOVar attrs that are gathered from xarray attrs
+XARRAY_TO_EOV_ATTRS = [
     FILL_VALUE,
     ADD_OFFSET,
     SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    SHORT_NAME,
-    COORDINATES,
     UNITS,
     FLAG_VALUES,
     FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
-    "_ARRAY_DIMENSIONS",  # this is a temporary fix, to be replaced with dimension attrs
 ]
+
+# Conversion from xarray names to eovar names
+XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XARRAY_FILL_VALUE: FILL_VALUE}
+
+# Conversion from xarray names to eovar names
+EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
 
 
 class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
@@ -83,7 +82,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
     parent: EOProduct or EOGroup, optional
         parent to link to this group
     attrs: MutableMapping[str, Any], optional
-        attributes to assign
+        attributes to assign to eovar attrs, no xarray update
     dims: tuple[str], optional
         dimensions to assign
     **kwargs: Any
@@ -103,49 +102,26 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dims: tuple[str, ...] = tuple(),
         **kwargs: Any,
     ):
+        self.__logger = EOLogging().get_logger("eopf.product.eo_variable")
 
-        eopf_config = EOConfiguration()
-        # modify the flags for mask and scale if they come from accessors (passed through kwargs)
-        if "mask_apply" in kwargs:
-            self.mask_apply = kwargs["mask_apply"]
-            kwargs.pop("mask_apply")
-        else:
-            self.mask_apply = eopf_config.get("product__mask_apply")
-        if "scale_apply" in kwargs:
-            self.scale_apply = kwargs["scale_apply"]
-            kwargs.pop("scale_apply")
-        else:
-            self.scale_apply = eopf_config.get("product__scale_apply")
+        # Keep compatibility with 2.0.0
+        if "mask_and_scale" in kwargs:
+            kwargs.pop("mask_and_scale")
 
-        # parse attrs to keep only valid ones
-        attrs = self._parse_attrs(attrs)
+        # Parse attrs to keep only valid ones, purely xarray attributes are filtered out
+        xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
+        self._attrs: dict[str, Any] = eovar_attrs
 
-        # automatically apply masking if necessary
-        do_mask = False
-        if attrs and (VALID_MIN in attrs or VALID_MAX in attrs or FILL_VALUE in attrs):
-            do_mask = True
-            valid_min = attrs.pop(VALID_MIN, None)
-            valid_max = attrs.pop(VALID_MAX, None)
-            fill_value = attrs.pop(FILL_VALUE, None)
-
-        # automatically apply scaling if necessary
-        do_scale = False
-        if (attrs is not None) and (SCALE_FACTOR in attrs or ADD_OFFSET in attrs):
-            do_scale = True
-            scale_factor = attrs.pop(SCALE_FACTOR, None)
-            add_offset = attrs.pop(ADD_OFFSET, None)
-
-        existing_dims = attrs.pop(DIMENSIONS, None)  # ignore data.attrs as if it exists we prefer data.dims
+        external_dims = xarray_attrs.pop(DIMENSIONS, None)  # ignore data.attrs to give priority to data.dims
         if isinstance(data, EOVariable):
             data = data._data  # xarray.DataArray
         if isinstance(data, xarray.DataArray):
-            attrs = data.attrs | attrs  # prioritise attrs over data.attrs
+            xarray_attrs = data.attrs | xarray_attrs  # prioritise attrs over data.attrs
         xda_data: xarray.DataArray
         if data is None:
-            xda_data = xarray.DataArray(name=name, attrs=attrs, **kwargs)
+            xda_data = xarray.DataArray(name=name, attrs=xarray_attrs, **kwargs)
         elif isinstance(data, xarray.DataArray):
             xda_data = data.copy()
-            xda_data.attrs = attrs
         else:  # generic numpy/dask like array
             try:
                 lazy_data = da.asarray(data)
@@ -153,15 +129,13 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 # Some types of data don't support a method used by dask
                 # when it ask the data size in order to choose the optimal chunk size.
                 lazy_data = da.asarray(data, chunks=2000)
-            xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=attrs, **kwargs)
+            xda_data = xarray.DataArray(data=lazy_data, name=name, attrs=xarray_attrs, **kwargs)
             if hasattr(data, "dtype"):
                 xda_data = xda_data.astype(data.dtype)
 
         if not dims:
-            dims = existing_dims or xda_data.dims  # type: ignore[assignment]
+            dims = external_dims or xda_data.dims  # type: ignore[assignment]
         if isinstance(dims, str):
-            import ast
-
             # in some cases, the dims can be a string
             if dims.startswith("["):
                 dims = ast.literal_eval(dims)
@@ -177,26 +151,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         EOObject.__init__(self, name, parent, dims=tuple(dims))
 
-        # modify the final flags for the functions do_mask / do_scale
-        # the flag may come from EOObject or from accessors
-        self._kwargs["mask_apply"] = self.mask_apply
-        self._kwargs["scale_apply"] = self.scale_apply
-
-        if do_mask:
-            self.mask(
-                valid_min=valid_min,
-                valid_max=valid_max,
-                fill_value=fill_value,
-                mask_apply=self._kwargs["mask_apply"],
-            )
-
-        if do_scale:
-            self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=self._kwargs["mask_apply"])
-
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
-        import copy
-
-        # we let our current data to work with their dimensions
+        # let the current data working with their dimensions
         attrs = copy.deepcopy(self.attrs)
         attrs.pop(DIMENSIONS, None)
         dims = self.dims if len(data.shape) == len(self.dims) else tuple()
@@ -209,7 +165,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 f"Invalid number of dimensions : given {dims} while expected {len(self._data.dims)}.",
             )
         self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
-        super().assign_dims(dims)
+        self._data.attrs[DIMENSIONS_NAME] = dims
         if isinstance(self._data, DataArray):
             current_dims = self._data.dims
             new_dims_dict = dict()
@@ -228,11 +184,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         # kwargs are ignored for the moment, however in the future
         # they might be used
         return self._init_similar(self._data.data.astype(dtype))
-
-    # docstr-coverage: inherited
-    @property
-    def attrs(self) -> dict[str, Any]:
-        return self._data.attrs
 
     # docstr-coverage: inherited
     @property
@@ -282,24 +233,6 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return self._data.sizes
 
     @property
-    def dtype(self) -> DTypeLike:
-        return self._data.data.dtype
-
-    @property
-    def is_masked(self) -> bool:
-        if VALID_MIN in self.attrs or VALID_MAX in self.attrs or FILL_VALUE in self.attrs:
-            return True
-        else:
-            return False
-
-    @property
-    def is_scaled(self) -> bool:
-        if ADD_OFFSET in self.attrs or SCALE_FACTOR in self.attrs:
-            return True
-        else:
-            return False
-
-    @property
     def ndim(self) -> int:
         return self.data.ndim
 
@@ -344,6 +277,33 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 self.product.name + "_" + self.path.replace(os.sep, "__") + "_" + self.name + ".svg",
             ),
         )
+
+    @property
+    def attrs(self) -> dict[str, Any]:
+        """
+        CF eovar attrs are updated using the xarray attrs that have CF correspondences.
+
+        Return
+        ----------
+        dict[str, Any]: Attributes defined by this object
+
+        """
+        # CF attributes coming from the xarray attributes are converted to EOVar attributes
+        for xarray_attr_name in self._data.attrs.keys():
+            if xarray_attr_name in XARRAY_TO_EOV_NAME_CONVERSION:
+                eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION[xarray_attr_name]
+            else:
+                eovar_attr_name = xarray_attr_name
+            if eovar_attr_name in XARRAY_TO_EOV_ATTRS:
+                self._attrs[eovar_attr_name] = self._data.attrs[xarray_attr_name]
+
+        # add coordinates attr from the data if it exists
+        if len(self._data._coords) > 0:
+            self._attrs[COORDINATES] = tuple(self._data._coords)
+        else:
+            self._attrs.pop(COORDINATES, None)
+
+        return self._attrs
 
     def chunk(
         self,
@@ -390,6 +350,10 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             self._data = self._data.chunk(chunk_size_by_dim, name_prefix=name_prefix, token=token, lock=lock)
         return self
 
+    @property
+    def dtype(self) -> DTypeLike:
+        return self.data.dtype
+
     def mask(
         self,
         valid_min: Optional[np.number[Any]] = None,
@@ -412,49 +376,84 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             turn masking on or off
 
         """
-
         from eopf.product.utils.scale_mask_utils import mask_array
-
-        if self.is_masked:
-            # Masking not applied: the EOVar is already masked
-            return self
 
         if mask_apply is None:
             eopf_config = EOConfiguration()
-            mask_apply = eopf_config.get("product__mask_apply")
+            mask_apply = eopf_config.get("product__mask_and_scale")
 
         if not mask_apply:
-            warn("Masking not applied: mask_apply is False", MaskingWarning)
+            self.__logger.warning("Masking not applied: mask_apply is False", MaskingWarning)
             return self
 
         # non numeric data types will not be masked
         if not np.issubdtype(self.dtype, np.number):
-            warn("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
+            self.__logger.warning("Masking not applied: the EOVar dtype is non numeric", MaskingWarning)
             return self
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
-            fill_value = np.ma.default_fill_value(self._data.data)
-        # fill_value min and max can not be NaN
-        if fill_value is not None and np.isnan(fill_value):
-            fill_value = None
+            if XARRAY_FILL_VALUE in self._data.attrs:
+                # when the data was not masked and scaled
+                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
+            elif FILL_VALUE in self._attrs:
+                # when the data has been already masked and scaled
+                fill_value = self._attrs[FILL_VALUE]
+            else:
+                # TBD CPM default values fill_values?
+                self.__logger.warning(
+                    "fill_value is automatically set to numpy default fill value",
+                    MaskingWarning,
+                )
+                fill_value = np.ma.default_fill_value(self._data.data)
+
+        # retrieve valid min and max from EOVar._attrs if not provided via paramters
+        if valid_min is None and VALID_MIN in self._attrs:
+            valid_min = self._attrs[VALID_MIN]
+        if valid_max is None and VALID_MAX in self._attrs:
+            valid_max = self._attrs[VALID_MAX]
+
+        # valid_min and valid_max can not be NaN
         if valid_min is not None and np.isnan(valid_min):
+            self.__logger.warning("Ignoring valid_min: should not be NaN", MaskingWarning)
             valid_min = None
         if valid_max is not None and np.isnan(valid_max):
+            self.__logger.warning("Ignoring valid_max: should not be NaN", MaskingWarning)
             valid_max = None
 
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
-        # update masked attrs
-        if valid_min is not None:
-            self.attrs[VALID_MIN] = valid_min
-        if valid_max is not None:
-            self.attrs[VALID_MAX] = valid_max
+        # put fill_value under eov.attrs
         if fill_value is not None:
-            self.attrs[FILL_VALUE] = fill_value
+            self._attrs[FILL_VALUE] = fill_value
+        # remove fill_value from xarray.attrs
+        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
 
         return self
+
+    @property
+    def is_scaled(self) -> bool:
+        """
+        If the scale_factor or add_offset is in the data.attrs, it  is not taken into account.
+        Scaling is supported if scale_factor or add_offset is present in eovar.attrs.
+        If scale_factor or add_offset is in eov.attrs and missing in data.attrs, it means the scaling has been applied.
+        If the above attributes are neither in eov.attrs nor in data.attrs,
+        no scaling has been performed and scaling is not possible for the current data.
+        """
+        if (ADD_OFFSET in self._attrs and ADD_OFFSET not in self._data.attrs) or (
+            SCALE_FACTOR in self._attrs and SCALE_FACTOR not in self._data.attrs
+        ):
+            return True
+        else:
+            return False
+
+    @property
+    def is_masked(self) -> bool:
+        if XARRAY_FILL_VALUE not in self._data.attrs and FILL_VALUE in self._attrs:
+            return True
+        else:
+            return False
 
     def scale(
         self,
@@ -478,69 +477,75 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             dtype of the scaled data
         """
 
-        from eopf.product.utils.scale_mask_utils import scale_array, scale_val
-
-        if self.is_scaled:
-            # Scaling not applied: the EOVar is already scaled
-            return self
+        from eopf.product.utils.scale_mask_utils import (
+            scale_dask_array,
+            scale_numpy_array,
+        )
 
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get("product__scale_apply")
+            scale_apply = eopf_config.get("product__mask_and_scale")
 
         if not scale_apply:
             # no scaling applied
-            warn("Scaling not applied: scale_apply is False", ScalingWarning)
+            self.__logger.warning("Scaling not applied: scale_apply is False", ScalingWarning)
             return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
-            warn("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
+            self.__logger.warning("Scaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
 
-        # determine target_dtype
-        if target_dtype is None:
+        # let the user know it is performing scaling on already scaled data
+        if self.is_scaled is True:
+            self.__logger.warning("Current EOVar is already scaled", ScalingWarning)
+
+        # if add_offset or scale_factor parameters are missing in eovar.attrs, scaling can not be performed
+        if (
+            scale_factor is None
+            and SCALE_FACTOR not in self._data.attrs
+            and add_offset is None
+            and ADD_OFFSET not in self._data.attrs
+        ):
+            self.__logger.warning("Scaling not applied: scale_factor and add_offset were not specified", ScalingWarning)
+            return self
+
+        # if scale_factor and/or add_offset are not provided via parameters
+        # retrieve them from the EOV attrs
+        if scale_factor is None and SCALE_FACTOR in self._data.attrs:
+            scale_factor = self._data.attrs.get(SCALE_FACTOR, None)
+
+        if add_offset is None and ADD_OFFSET in self._data.attrs:
+            add_offset = self._data.attrs.get(ADD_OFFSET, None)
+
+        # if target_dtype was not specified take the scale_factor dtype
+        if target_dtype is None and scale_factor is not None:
             target_dtype = np.dtype(type(scale_factor))
 
         # scale the data
-        self._data.data = scale_array(
-            self._data.data,
-            scale_factor=scale_factor,
-            add_offset=add_offset,
-            target_dtype=target_dtype,
-        )
-
-        # update scaled attrs
-        if scale_factor:
-            self.attrs[SCALE_FACTOR] = scale_factor
-        if add_offset:
-            self.attrs[ADD_OFFSET] = add_offset
-
-        # update masked attrs
-        if self.is_masked:
-            if VALID_MIN in self.attrs:
-                self.attrs[VALID_MIN] = scale_val(
-                    val=self.attrs[VALID_MIN],
+        if isinstance(self.data.data, np.ndarray):
+            # pure numpy scalling
+            self._data = DataArray(
+                scale_numpy_array(
+                    self._data,
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
-                )
-
-        if VALID_MAX in self.attrs:
-            self.attrs[VALID_MAX] = scale_val(
-                val=self.attrs[VALID_MAX],
+                ),
+            )
+        else:
+            # dask scalling
+            self._data.data = scale_dask_array(
+                self._data.data,
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
             )
 
-        if FILL_VALUE in self.attrs:
-            self.attrs[FILL_VALUE] = scale_val(
-                val=self.attrs[FILL_VALUE],
-                scale_factor=scale_factor,
-                add_offset=add_offset,
-                target_dtype=target_dtype,
-            )
+        # remove scale_factor and add_offset from data.attrs
+        # to mark it as beeing masked
+        self._data.attrs.pop(SCALE_FACTOR, None)
+        self._data.attrs.pop(ADD_OFFSET, None)
 
         return self
 
@@ -566,39 +571,50 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         target_dtype : Optional[np.dtype[Any]]
             dtype of the scaled data
         remove_scale_attrs : bool
-            toggle removing scale_factor and add_offset from EOVar attrs
+            toggle removing scale_factor and add_offset from xarray attrs
         """
-        from eopf.product.utils.scale_mask_utils import unscale_array, unscale_val
+        from eopf.product.utils.scale_mask_utils import unscale_array
 
-        if not self.is_scaled:
-            # Unscaling not applied: the EOVar is not scaled
-            return self
-
+        # retrieve scale_apply
         if scale_apply is None:
             eopf_config = EOConfiguration()
-            scale_apply = eopf_config.get("product__scale_apply")
+            scale_apply = eopf_config.get("product__mask_and_scale")
 
         if not scale_apply:
-            # no unscaling applied
-            warn("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
+            self.__logger.warning("Unscaling not applied: the EOVar apply_scale is False", ScalingWarning)
             return self
 
-        # non numeric data types will not be scaled
+        # non numeric data types are not scaled
         if not np.issubdtype(self.dtype, np.number):
-            warn("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
+            self.__logger.warning("Unscaling not applied: the EOVar dtype is non numeric", ScalingWarning)
             return self
+
+        # let the user know it is performing an unscalling over a variable which was not scaled previously
+        if not self.is_scaled:
+            self.__logger.warning("The current EOVariable is not scaled", ScalingWarning)
 
         # determine scale factor
-        if scale_factor is None and SCALE_FACTOR in self.attrs:
-            scale_factor = self.attrs[SCALE_FACTOR]
+        if scale_factor is None and SCALE_FACTOR in self._attrs:
+            scale_factor = self._attrs[SCALE_FACTOR]
 
         # determine offset
-        if add_offset is None and ADD_OFFSET in self.attrs:
-            add_offset = self.attrs[ADD_OFFSET]
+        if add_offset is None and ADD_OFFSET in self._attrs:
+            add_offset = self._attrs[ADD_OFFSET]
+
+        if add_offset is None and scale_factor is None:
+            self.__logger.warning(
+                "Unscaling not applied: neither scale_factor nor add_offset were specified",
+                ScalingWarning,
+            )
+            return self
 
         # determine target_dtype
-        if target_dtype is None and DTYPE in self.attrs:
-            target_dtype = self.attrs[DTYPE]
+        if target_dtype is None:
+            if DTYPE in self._attrs:
+                target_dtype = self._attrs[DTYPE]
+            else:
+                target_dtype = self._data.dtype
+                self.__logger.warning("Target dtype was not specified using dtype of the data", ScalingWarning)
 
         # unscale the data
         self._data.data = unscale_array(
@@ -608,39 +624,16 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             target_dtype=target_dtype,
         )
 
-        # when writing to disk the attrs should be kept
-        if remove_scale_attrs:
-            # pop scaling attrs from eovar attrs
-            self.attrs.pop(SCALE_FACTOR, None)
-            self.attrs.pop(ADD_OFFSET, None)
-
-        # unscale mask attrs
-        if self.is_masked:
-            if VALID_MIN in self.attrs:
-                self.attrs[VALID_MIN] = unscale_val(
-                    val=self.attrs[VALID_MIN],
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
-
-            if VALID_MAX in self.attrs:
-                self.attrs[VALID_MAX] = unscale_val(
-                    val=self.attrs[VALID_MAX],
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
-
-            if FILL_VALUE in self.attrs:
-                self.attrs[FILL_VALUE] = unscale_val(
-                    val=self.attrs[FILL_VALUE],
-                    scale_factor=scale_factor,
-                    add_offset=add_offset,
-                    target_dtype=target_dtype,
-                )
+        # put the scale_factor and add_offset in xarray to allow re-scalling
+        self._data.attrs[SCALE_FACTOR] = scale_factor
+        self._data.attrs[ADD_OFFSET] = add_offset
 
         return self
+
+    @property
+    def dims(self) -> tuple[str, ...]:
+        """tuple[str, ...]: dimensions"""
+        return tuple(self._data.attrs.get(DIMENSIONS_NAME, tuple()))
 
     def map_chunk(
         self,
@@ -869,7 +862,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         dim_name: str,
         subset: slice,
     ) -> Any:
-        dimension = self.attrs["_ARRAY_DIMENSIONS"].index(dim_name)
+        dimension = self._data.attrs["_ARRAY_DIMENSIONS"].index(dim_name)
         if dimension <= 4:
             data = self._data.data[tuple([*[slice(None)] * dimension, subset])]
         else:
@@ -924,7 +917,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         else:
             ref_var = self
 
-        dim_names = ref_var.attrs["_ARRAY_DIMENSIONS"]
+        dim_names = ref_var._data.attrs["_ARRAY_DIMENSIONS"]
         if self.sizes == ref_var.sizes:
             return self._subset_variable_x_and_y(region)
         elif dim_names[0] in self.sizes or dim_names[1] in self.sizes:
@@ -933,37 +926,9 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
             return self._init_similar(self._data.data)
 
     def update_attrs(self, attrs: dict[str, Any]) -> None:
-        """Update EOVar attrs and apply masking and scaling if necessary"""
-        # keep only valid attrs
-        attrs = self._parse_attrs(attrs)
-
-        # automatically apply masking if necessary
-        do_mask = False
-        if attrs and (VALID_MIN in attrs or VALID_MAX in attrs or FILL_VALUE in attrs):
-            do_mask = True
-            valid_min = attrs.pop(VALID_MIN, None)
-            valid_max = attrs.pop(VALID_MAX, None)
-            fill_value = attrs.pop(FILL_VALUE, None)
-
-        # automatically apply scaling if necessary
-        do_scale = False
-        if (attrs is not None) and (SCALE_FACTOR in attrs or ADD_OFFSET in attrs):
-            do_scale = True
-            scale_factor = attrs.pop(SCALE_FACTOR, None)
-            add_offset = attrs.pop(ADD_OFFSET, None)
-
-        super().update_attrs(attrs)
-
-        if do_mask:
-            self.mask(
-                valid_min=valid_min,
-                valid_max=valid_max,
-                fill_value=fill_value,
-                mask_apply=self._kwargs["mask_apply"],
-            )
-
-        if do_scale:
-            self.scale(scale_factor=scale_factor, add_offset=add_offset, scale_apply=self._kwargs["scale_apply"])
+        # keep only valid CF attrs for eovar and not for the xarray
+        xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
+        self._attrs.update(eovar_attrs)
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]
@@ -983,18 +948,18 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         return len(self._data)
 
     def __str__(self) -> str:
-        attrs = [f"    {key}: {value}" for key, value in self.attrs.items() if key != DIMENSIONS]
+        attrs = [f"    {key}: {value}" for key, value in self.attrs.items()]
         if attrs:
-            attributes = "\n".join(["Attributes:", *attrs])
+            attributes = "\n".join([*attrs])
         else:
             attributes = ""
         return "\n".join(
             [
                 f"<eopf.product.EOVariable {self.path}>",
-                "Data:",
-                f"    {self._data.data}",
-                f"    {self._data.coords.__str__()}",
+                "Attributes:",
                 *filter(lambda x: x != "", [attributes]),
+                "Data:",
+                f"    {self._data}",
             ],
         )
 
@@ -1023,34 +988,24 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
 
         return renderer("variable.html", variable=self)
 
-    def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> dict[str, Any]:
+    def _parse_attrs(self, attrs: Optional[MutableMapping[str, Any]]) -> Tuple[dict[str, Any], dict[str, Any]]:
         """Parse attrs to keep only valid ones and allow attrs operations"""
 
-        # attrs coming from zarr are read-only
-        # hence we convert them to dict to be able to manipulate them
+        # attrs coming from zarr are read-only hence they are converted to dict to be  managed easily
         attrs = dict(attrs) if attrs is not None else {}
 
-        # removed non CF standard attrs
-        # determine which attrs are not valid
-        attrs_to_pop = []
-        for k in attrs.keys():
-            if k not in VALID_ATTRS:
-                attrs_to_pop.append(k)
+        xarray_attrs = dict()
+        for attr_name in attrs.keys():
+            if attr_name in XARRAY_TO_EOV_ATTRS:
+                if attr_name in EOV_TO_XARRAY_NAME_CONVERSION:
+                    xarry_attr_name = EOV_TO_XARRAY_NAME_CONVERSION[attr_name]
+                else:
+                    xarry_attr_name = attr_name
+                xarray_attrs[xarry_attr_name] = attrs[attr_name]
 
-        # pop the non valid attrs
-        for k in attrs_to_pop:
-            attrs.pop(k)
-        if len(attrs_to_pop) > 0:
-            # TBD need to revisit accessor such that they do not retrieve attrs from legagy files
-            # warn(
-            #     (
-            #         f"Ignored attribute{'s' if len(attrs_to_pop) > 1 else ''}: {', '.join(attrs_to_pop)}. "
-            #         f"Please use one of {', '.join(VALID_ATTRS)}"
-            #     ),
-            #     IgnoredAttribute,
-            # )
-            pass
-        return attrs
+        eovar_attrs = dict(attrs) if attrs is not None else {}
+
+        return xarray_attrs, eovar_attrs
 
 
 class _LocIndexer:

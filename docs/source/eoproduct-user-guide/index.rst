@@ -14,7 +14,6 @@ examples that describe many common tasks that you can accomplish when using EOPr
    What is an EOProduct ? <product_description>
    How to use an EOProduct ? <product_use>
    How to use an EOVariable <variable>
-   Filtering an EOProduct <filtering>
    Supported product formats <supported_formats>
    Converting products <convert>
    Scaling and masking EOVariables <scale_mask>

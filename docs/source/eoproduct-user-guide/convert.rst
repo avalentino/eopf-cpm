@@ -81,6 +81,12 @@ If both source / target interact with S3 bucket, both parameters must be filled 
     # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
     convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
 
+.. note::
+
+   One can use the ``mask_and_scale`` parameter (boolean) to specify whether masking and scaling (in this order) should be applied.
+   By default the value of ``mask_and_scale`` is retrieved via EOConfiguration from the parameter ``product__mask_and_scale``.
+   However, by setting a boolean value to ``mask_and_scale`` the default value is overridden.
+
 
 **Use custom store parameters:**
 

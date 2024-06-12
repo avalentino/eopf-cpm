@@ -1,18 +1,13 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
 
-from xarray.backends import zarr
-
+from eopf.common.constants import DIMENSIONS_NAME
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
-
-
-# Must match xarray zarr one for cross compatibility.
-DIMENSIONS_NAME = zarr.DIMENSION_KEY
 
 
 class EOObject(EOAbstract, ABC):
@@ -44,15 +39,13 @@ class EOObject(EOAbstract, ABC):
         self.assign_dims(dims=dims)
         self._kwargs = kwargs
 
-        # Still needed ?
-        if "mask_apply" not in kwargs:
-            self._kwargs["mask_apply"] = EOConfiguration().get("product__mask_apply")
-        if "scale_apply" not in kwargs:
-            self._kwargs["scale_apply"] = EOConfiguration().get("product__scale_apply")
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = EOConfiguration().get("product__mask_and_scale")
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
 
+    @abstractmethod
     def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
         """Assign dimension to this object
 
@@ -62,15 +55,9 @@ class EOObject(EOAbstract, ABC):
             dimensions to assign
         """
 
-        if dims:
-            self.attrs[DIMENSIONS_NAME] = dims
-        elif not dims and DIMENSIONS_NAME in self.attrs:
-            del self.attrs[DIMENSIONS_NAME]
-
     def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
-        This method won't repath the object in a way that result in it being the child of multiple product,
-        or at multiple path.
+        This method does not modify the path of the object, even if this is the child of a multiple product.
 
         Parameters
         ----------
@@ -168,4 +155,5 @@ class EOObject(EOAbstract, ABC):
 
         """
         self.attrs.clear()
-        return self.attrs.update(attrs)
+
+        return self.update_attrs(attrs)

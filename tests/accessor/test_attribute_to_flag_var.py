@@ -9,7 +9,7 @@ from eopf.accessor import (
 )
 from eopf.exceptions.errors import AccessorNotOpenError
 from eopf.product import EOGroup
-from tests.product.test_eo_product import EmptyTestStore
+from tests.store.empty_test_store import EmptyTestStore
 
 
 @pytest.mark.unit

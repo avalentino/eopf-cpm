@@ -44,6 +44,12 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
       dask__export_graphs: ./graphs/
+    # external modules allows to import needed modules in the global scope
+    external_modules: # Optional
+    - name : math # Name of the module
+      alias : m # Optional, alias for example import numpy as "np"
+      nested : true # Import all sub attributes/functions from the lib from module import "*"
+    - name : tests.store.empty_test_store
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
@@ -222,6 +228,14 @@ general_configuration:
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed along the software
     * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
+
+external_modules:
+    (``optional``) Add optional external module to the imports, can be usefull for new stores or accessors to be registered
+
+    * **"name"** : name of the module to load, must be installed withon your python context (venv etc)
+    * **"alias"** : (optional) alias to import modle a for example import numpy as "np"
+    * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
+
 
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`

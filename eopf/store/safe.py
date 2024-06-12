@@ -85,7 +85,7 @@ class EOSafeStore(EOProductStore):
         -------
         """
         super().__init__(url, *args, **kwargs)
-        self.__logger = EOLogging().get_logger("eopf.store.safe")
+        self._logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
@@ -152,7 +152,7 @@ class EOSafeStore(EOProductStore):
             elif "dimensions" in coord_description["transform"]:
                 coord_dims = coord_description["transform"]["dimensions"]
             else:
-                self.__logger.warning(
+                self._logger.warning(
                     f'{coord_description["source_path"]} is missing dimensions',
                     MappingMissingDimensionsWarning,
                 )
@@ -343,7 +343,7 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
-                self.__logger.warning(f"eo_obj_description: {eo_obj_description}")
+                self._logger.warning(f"eo_obj_description: {eo_obj_description}")
                 eo_obj = self._get_eo_obj(eo_obj_description)
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
@@ -351,9 +351,9 @@ class EOSafeStore(EOProductStore):
                     else:
                         return eo_obj
             else:
-                self.__logger.warning(f"{key} does not exist", EOSafeStoreWarning)
+                self._logger.warning(f"{key} does not exist", EOSafeStoreWarning)
         else:
-            self.__logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+            self._logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
 
         return NONE_EOObj
 
@@ -548,7 +548,7 @@ class EOSafeStore(EOProductStore):
             product_type = self._mapping["recognition"]["product_type"]
         else:
             product_type = ""
-        self.__logger.info(f"Found product type : {product_type}")
+        self._logger.info(f"Found product type : {product_type}")
 
         try:
             self._eop = EOProduct(
@@ -562,9 +562,9 @@ class EOSafeStore(EOProductStore):
             # add each variable to the EOProduct
             for var_path in self.iter(""):
                 if var_path not in self._eop:
-                    self.__logger.debug(f"Getting  : {var_path}")
+                    self._logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
-                    self.__logger.debug(f"Got  : {eov!r}")
+                    self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = EOVariable(var_path, eov._data, **self._eov_kwargs)
         except Exception as err:

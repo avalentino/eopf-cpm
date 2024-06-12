@@ -64,7 +64,7 @@ class EONetCDFAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
         self._sub_accessor: Optional[EOAccessor] = None
-        self.__logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
+        self._logger = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     # docstr-coverage: inherited
     @unformatable_method()

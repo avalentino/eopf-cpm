@@ -45,7 +45,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self._config: dict[str, Any] = dict()
         self._scale_and_mask = True
         self._kwargs = kwargs
-        self.__logger = EOLogging().get_logger("eopf.accessor.abstract")
+        self._logger = EOLogging().get_logger("eopf.accessor.abstract")
         eopf_config = EOConfiguration()
 
         if "mask_apply" not in kwargs:
@@ -124,7 +124,7 @@ class EOAccessor(MutableMapping[str, Any]):
             extra kwargs of open on library used
         """
         if self._status == AccessorStatus.OPEN:
-            self.__logger.warning(AlreadyOpen())
+            self._logger.warning(AlreadyOpen())
         self._status = AccessorStatus.OPEN
         self._mode = mode
         self._chunk_sizes = chunk_sizes

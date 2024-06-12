@@ -41,7 +41,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
-        self.__logger = EOLogging().get_logger("eopf.product.eo_group")
+        self._logger = EOLogging().get_logger("eopf.product.eo_group")
         self._groups: dict[str, "EOGroup"] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         # Add variables
@@ -399,7 +399,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             If an object already exist at this path.
         """
 
-        self.__logger.warning(
+        self._logger.warning(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
             DeprecationWarning,
         )
@@ -439,7 +439,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         xarray.DataArray
         """
 
-        self.__logger.warning(
+        self._logger.warning(
             "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
             DeprecationWarning,
         )
@@ -472,7 +472,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 display.display(display.HTML(self._repr_html_()))
                 return
         except ModuleNotFoundError:  # pragma: no cover
-            self.__logger.warning("IPython not found")
+            self._logger.warning("IPython not found")
 
         # Iterate and print EOProduct structure otherwise (CLI)
         if detailed:

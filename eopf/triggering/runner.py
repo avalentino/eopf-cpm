@@ -78,7 +78,7 @@ class EORunner(ABC):
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct | DataTree] = {}
+            io_opened_products: dict[str, EOProduct | DataTree[Any]] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
@@ -110,7 +110,15 @@ class EORunner(ABC):
             logger.info("Starting outputs gathering")
             for output_unit_id, eoproduct in outputs.items():
                 if EOConfiguration().triggering__use_datatree:
-                    eoproduct = EOProduct.from_datatree(eoproduct)
+                    if isinstance(eoproduct, DataTree):
+                        eoproduct = EOProduct.from_datatree(eoproduct)
+                    else:
+                        logger.warning(
+                            "Output product is not a DataTree, product will not be formatted back to EOProduct.",
+                        )
+                        logger.warning(
+                            f"Product type: {type(eoproduct)}",
+                        )
                 output_id: str = output_unit_id.split(".")[1]
                 try:
                     output_io_param = output_io_products[output_id]
@@ -122,7 +130,7 @@ class EORunner(ABC):
                     if EOConfiguration().triggering__use_default_filename:
                         product_name = ""
                     else:
-                        product_name = eoproduct.name
+                        product_name = eoproduct.name if eoproduct.name is not None else ""
                     dirpath_anypath: AnyPath = output_io_param["path"]
                 else:
                     dirpath_anypath = output_io_param["path"].dirname()

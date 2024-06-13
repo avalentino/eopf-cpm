@@ -10,10 +10,10 @@ from eopf.product import EOProduct
 class QC_Product_Valid(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         ret = False
 
         if inputs["in"].is_valid():

@@ -4,8 +4,6 @@ import os
 from datetime import datetime
 from typing import Any, Optional
 
-from datatree import DataTree
-
 from eopf import EOGroup
 from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
@@ -48,13 +46,13 @@ class EOQCProcessor(EOProcessingUnit):
 
     def run(  # type: ignore[override]
         self,
-        inputs: dict[str, EOProduct | DataTree],
+        inputs: dict[str, EOProduct],
         update_attrs: bool = True,
         write_report: bool = False,
         report_path: Optional[str] = None,
         config_path: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
+    ) -> dict[str, EOProduct]:
         """Execute all checks of the default configuration for a EOProduct.
 
         Parameters

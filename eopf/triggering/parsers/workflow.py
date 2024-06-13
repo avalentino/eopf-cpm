@@ -192,13 +192,15 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
-        prod: dict[str, EOProduct | DataTree] = {}
+    ) -> dict[str, EOProduct | DataTree[Any]]:
+        prod: dict[str, EOProduct | DataTree[Any]] = {}
 
-        available_products: dict[str, EOProduct | DataTree] = {product.name: product for product in inputs.values()}
+        available_products: dict[str, EOProduct | DataTree[Any]] = {
+            product.name: product for product in inputs.values()
+        }
         if adfs is not None:
             available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
         else:

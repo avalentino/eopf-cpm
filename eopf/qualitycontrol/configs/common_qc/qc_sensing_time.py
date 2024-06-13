@@ -13,10 +13,10 @@ logger = EOLogging().get_logger()
 class QC_Sensing_Time(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         ret = False
         try:
             t_start = inputs["in"].attrs["properties"]["start_datetime"]

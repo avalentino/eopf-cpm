@@ -13,10 +13,10 @@ logger = EOLogging().get_logger()
 class QC_Relative_orbit(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         ret = False
 
         try:

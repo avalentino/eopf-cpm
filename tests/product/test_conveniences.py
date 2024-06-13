@@ -1,11 +1,11 @@
 from unittest.mock import MagicMock, patch
 
-import datatree
 import numpy as np
 import pytest
 import xarray as xr
 import zarr
 import zarr.hierarchy
+from datatree import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import (
@@ -96,10 +96,10 @@ def test_open_eop_datatree(url, config):
     dt = open_eop_datatree(path_obj)
 
     # Define the expected structure
-    expected_datatree = datatree.DataTree(name="olci_zarr_test")
-    expected_datatree["coordinates"] = datatree.DataTree(name="coordinates")
-    expected_datatree["measurements"] = datatree.DataTree(name="measurements")
-    expected_datatree["measurements"]["radiances"] = datatree.DataTree(name="radiances")
+    expected_datatree = DataTree(name="olci_zarr_test")
+    expected_datatree["coordinates"] = DataTree(name="coordinates")
+    expected_datatree["measurements"] = DataTree(name="measurements")
+    expected_datatree["measurements"]["radiances"] = DataTree(name="radiances")
 
     # Add expected dimensions and data variables
     radiances = expected_datatree["measurements"]["radiances"]

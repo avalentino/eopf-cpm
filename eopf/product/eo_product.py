@@ -2,7 +2,16 @@ import copy
 import warnings
 from pathlib import Path
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterable,
+    MutableMapping,
+    Optional,
+    Type,
+    cast,
+)
 from warnings import warn
 
 # TODO replace by something in compute or common utils
@@ -359,7 +368,7 @@ class EOProduct(EOGroup):
     ) -> None:
         self._status = StorageStatus.CLOSE
 
-    def to_datatree(self) -> DataTree:
+    def to_datatree(self) -> DataTree[Any]:
         """
         Converts the current object into a DataTree.
 
@@ -368,18 +377,29 @@ class EOProduct(EOGroup):
         DataTree
             The constructed DataTree object representing the current object.
         """
-        dt = DataTree(name=self.name)
-        dt.attrs = self.attrs
+        dt: DataTree[Any] = DataTree(name=self.name)
+
+        # Ensuring self.attrs is of type Dict[Hashable, Any]
+        if not isinstance(self.attrs, dict):
+            raise TypeError("self.attrs must be a dictionary")
+        dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
+
         for obj in self.walk():
-            if not isinstance(obj._data, type(None)):
+            if isinstance(obj, EOVariable) and obj._data is not None:
                 dt[str(obj.path)] = obj._data
             else:
                 dt[str(obj.path)] = DataTree(name=obj.name)
-            dt[str(obj.path)].attrs.update(obj.attrs)
+
+            if not isinstance(obj.attrs, dict):
+                raise TypeError("obj.attrs must be a dictionary")
+            dt[str(obj.path)].attrs.update(
+                {k: v for k, v in obj.attrs.items()},
+            )  # Ensuring obj.attrs is of type Dict[Hashable, Any]
+
         return dt
 
     @classmethod
-    def from_datatree(cls, datatree: DataTree):
+    def from_datatree(cls, datatree: DataTree[Any]) -> "EOProduct":
         """
         Creates an instance of the class from a given DataTree.
 
@@ -393,7 +413,12 @@ class EOProduct(EOGroup):
         cls
             An instance of the class representing the given DataTree.
         """
-        eoproduct = cls(name=datatree.name, attrs=datatree.attrs)
+        attrs_with_str_keys: Dict[str, Any] = {
+            str(k): v for k, v in datatree.attrs.items()
+        }  # Convert the dictionary to have only string keys
+        mutable_attrs: MutableMapping[str, Any] = attrs_with_str_keys  # Now cast it to MutableMapping[str, Any]
+
+        eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
         for obj in datatree.subtree:
             if obj.path == "/":
                 continue
@@ -406,5 +431,5 @@ class EOProduct(EOGroup):
             for var_name in obj.variables:
                 if var_name not in obj.coords:
                     variable = obj[var_name]
-                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)
+                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
         return eoproduct

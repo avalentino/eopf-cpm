@@ -5,6 +5,7 @@ from typing import Any
 import datatree
 import xarray as xr
 import zarr
+from datatree import DataTree
 
 from eopf import EOGroup
 from eopf.common.file_utils import AnyPath
@@ -45,7 +46,7 @@ def init_product(
 # -----------------------------------------------
 
 
-def path_leaf(path) -> str:
+def path_leaf(path: str) -> str:
     """
     Extracts the filename without its extension from a given path.
 
@@ -66,7 +67,7 @@ def path_leaf(path) -> str:
     return filename
 
 
-def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) -> datatree.DataTree:
+def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) -> DataTree[Any]:
     """
     Recursively creates a DataTree from a Zarr group.
 
@@ -102,7 +103,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str) ->
 
 def open_eop_datatree(
     produt_anypath: AnyPath,
-) -> datatree.DataTree[Any]:
+) -> DataTree[Any]:
     """Open and decode a EOPF-like Zarr product
 
     Parameters
@@ -112,7 +113,7 @@ def open_eop_datatree(
 
     Returns
     -------
-        datatree.DataTree
+        DataTree
     """
 
     zarr_store = produt_anypath._fs.get_mapper(produt_anypath.path)

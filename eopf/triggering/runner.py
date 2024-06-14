@@ -31,7 +31,6 @@ from eopf.triggering.parsers.workflow import (
     EOTriggerWorkflowParser,
 )
 
-
 EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
     True,
@@ -58,7 +57,7 @@ EOConfiguration().register_requested_parameter(
     description="Wait N seconds at end of processing to analyze dask dashboard",
 )
 EOConfiguration().register_requested_parameter(
-    "triggering__use_datatree", 
+    "triggering__use_datatree",
     False,
     description="Use Datatree as product type in processor unit",
 )

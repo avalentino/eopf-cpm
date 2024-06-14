@@ -1,5 +1,4 @@
 import copy
-import warnings
 from pathlib import Path
 from types import TracebackType
 from typing import (

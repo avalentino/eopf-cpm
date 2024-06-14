@@ -22,7 +22,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 class EOZarrAccessor(EOAccessor):
     """
-    Axxessor representation to access to a Zarr file on the given URL.
+    Accessor representation to access to a Zarr file on the given URL.
 
     Url can be used to access to S3 and/or zip files.
 

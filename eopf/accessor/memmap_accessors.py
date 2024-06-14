@@ -31,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover
 @EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
     """
-    Accessor to read data from binary files organized in packets, for example ISP packets
+    Accessor to read data from binary files organised in packets, for example ISP packets
 
     Examples:
         >>>  memmap_accesssor = MemMapAccessor(
@@ -162,7 +162,7 @@ class MemMapAccessor(EOAccessor):
         Parameters
         ----------
         key: slice containing the first bit to extract in start and the length in step,
-             stop is not used, exemple (startbits,..., lengthinbits)
+             stop is not used, example (startbits,..., lengthinbits)
 
 
         Raise

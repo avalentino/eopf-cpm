@@ -85,7 +85,7 @@ class EOGroupReadError(EOProductError):
 
 
 class EOVariableReadError(EOProductError):
-    """Raised when variable dcan not be read from disk"""
+    """Raised when variable can not be read from disk"""
 
 
 class EOVariableSubSetError(EOProductError):

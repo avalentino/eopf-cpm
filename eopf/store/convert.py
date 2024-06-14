@@ -40,7 +40,7 @@ def convert(
     target_format: EOProductFormat
         format in which the source product will be converted
     mask_and_scale: Optional[bool] = None
-        apply or not masking and scalling by overiding EOConfiguration
+        apply or not masking and scaling by overridding EOConfiguration
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}

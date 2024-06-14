@@ -243,8 +243,8 @@ class XMLTPAccessor(EOAccessor):
         args :
         kwargs :
             should contain at least these elements:
-             'step_path' : step subxpath to get the data stepping
-             'values_path' : subxpath to get the actual values
+             'step_path' : step subpath to get the data stepping
+             'values_path' : subpath to get the actual values
              'namespaces' : namespaces to apply to the xml etree
         """
 

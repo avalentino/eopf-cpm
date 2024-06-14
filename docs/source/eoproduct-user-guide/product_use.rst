@@ -144,7 +144,7 @@ Dask uses chunks of data to split the workload among workers. The chunksize is t
 
 | **EOVariable coordinates**
 
-EOVariable coordinates are directly tied to the underlying xarray dataset. You can manually assign the coords using assign_coords
+EOVariable coordinates are directly tied to the underlying xarray dataset. You can manually assign the coordinates using assign_coords
 
 .. jupyter-execute::
 

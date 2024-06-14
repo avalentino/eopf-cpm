@@ -13,7 +13,7 @@ from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
-from eopf.product.conveniences import open_eop_datatree
+from eopf.product.conveniences import open_datatree
 from eopf.product.eo_product import EOProduct
 from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
@@ -85,7 +85,7 @@ class EORunner(ABC):
                 logger.debug(f"{input_produt_anypath.__repr__()}")
 
                 if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                    dt = open_eop_datatree(input_produt_anypath)
+                    dt = open_datatree(input_produt_anypath)
                     io_opened_products[input_product["id"]] = dt
                     continue
 

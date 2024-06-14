@@ -10,7 +10,7 @@ from datatree import DataTree
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import (
     create_dtree_from_zarr_group,
-    open_eop_datatree,
+    open_datatree,
     path_leaf,
 )
 from tests.data_retrieval import (
@@ -91,9 +91,9 @@ def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, n
         (f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
     ],
 )
-def test_open_eop_datatree(url, config):
+def test_open_datatree(url, config):
     path_obj = AnyPath(url, **dict(config))
-    dt = open_eop_datatree(path_obj)
+    dt = open_datatree(path_obj)
 
     # Define the expected structure
     expected_datatree = DataTree(name="olci_zarr_test")

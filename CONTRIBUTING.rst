@@ -44,7 +44,7 @@ Testing
 Test are written using `pytest`_ and provided in the ``tests`` folder.
 To run all the tests, be sure to have the needed data or filter them by marks (described below).
 
-Also, we use marking to categorize tests, thus we are able to run unit tests and integration tests.
+Also, we use marking to categorise tests, thus we are able to run unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``

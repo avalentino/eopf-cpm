@@ -46,7 +46,7 @@ class EONetCDFStore(EOProductStore):
 
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         """ "
-        Todo
+        TBD
         """
         return EOProduct("")
 

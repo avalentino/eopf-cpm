@@ -32,7 +32,7 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 class EOCogStore(EOProductStore):
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         """ "
-        Todo
+        TBD
         """
         return EOProduct("")
 

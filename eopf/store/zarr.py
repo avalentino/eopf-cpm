@@ -624,7 +624,7 @@ class EOZarrStore(EOProductStore):
 
     def is_group(self, path: str) -> bool:
         """
-        Check if the path coresponds to an EOGroup
+        Check if it is an EOGroup path
 
         Parameters
         ----------
@@ -648,7 +648,7 @@ class EOZarrStore(EOProductStore):
 
     def is_variable(self, path: str) -> bool:
         """
-        Check if the path coresponds to an EOVariable
+        Check if is an EOVariable path
 
         Parameters
         ----------

@@ -24,6 +24,7 @@ def convert(
     source_path: AnyPath | str,
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
+    mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
 ) -> None:
@@ -38,6 +39,8 @@ def convert(
         file system path to where we want the converted to be written
     target_format: EOProductFormat
         format in which the source product will be converted
+    mask_and_scale: Optional[bool] = None
+        apply or not masking and scaling by overridding EOConfiguration
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}
@@ -58,6 +61,11 @@ def convert(
     target_store: Optional[EOProductStore] = None
     output_dir: AnyPath
     product_name: str
+
+    eopf_config = EOConfiguration()
+
+    if mask_and_scale is None:
+        mask_and_scale = eopf_config.get("product__mask_and_scale")
 
     source_fspath: AnyPath = AnyPath.cast(url=source_path, kwargs=source_store_kwargs)
     target_fspath: AnyPath = AnyPath.cast(url=target_path, kwargs=target_store_kwargs)
@@ -89,7 +97,7 @@ def convert(
 
     # Check if a dask client is already available, if not instanciate default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
-    if EOConfiguration().store__convert__use_multithreading:
+    if eopf_config.store__convert__use_multithreading:
         LOGGER.info("MultiThread Convert enabled")
         try:
             client = get_client()
@@ -106,10 +114,10 @@ def convert(
 
         # when creating the eop the data should be kept as on disk
         if "eov_kwargs" not in source_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"scale_apply": False, "mask_apply": False}
+            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
 
         # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath, **source_store_kwargs)
+        source_store = source_store_class(source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
         eop: EOProduct = source_store.load()
         source_store.close()
@@ -118,10 +126,10 @@ def convert(
 
         # when writing the eop the data should be kept as on disk
         if "eov_kwargs" not in target_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"scale_apply": False, "mask_apply": False}
+            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
 
         # write the EOProduct with the target_store at the target_path
-        target_store = target_store_class(output_dir, **target_store_kwargs)
+        target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)
         target_store.open(mode=OpeningMode.CREATE_OVERWRITE)
         target_store[product_name] = eop
         target_store.close()

@@ -1,11 +1,12 @@
 import copy
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Iterator, List, Optional, Union, cast
+from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
+from eopf.logging import EOLogging
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
@@ -40,6 +41,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
+        self._logger = EOLogging().get_logger("eopf.product.eo_group")
         self._groups: dict[str, "EOGroup"] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         # Add variables
@@ -242,6 +244,20 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
         return EOGroup(self.name, attrs=attrs)
 
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
+        """Assign dimensions to this object
+
+        Parameters
+        ----------
+        dims: Iterable[str], optional
+            dimensions to assign
+        """
+
+        if dims:
+            self.attrs[DIMENSIONS_NAME] = dims
+        elif not dims and DIMENSIONS_NAME in self.attrs:
+            del self.attrs[DIMENSIONS_NAME]
+
     def __getattr__(self, attr: str) -> Any:
         # this is due to ipython requestion attrs _ipython_canary_method_should_not_exist_
         if attr.startswith("_"):
@@ -356,11 +372,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             name = getattr(data, "name", "")
         if name == "":
             raise EOGroupInvalidRequestError("variable name can't be empty")
-        if new_eo or not isinstance(data, EOVariable):
-            variable = EOVariable(name, data, self, **kwargs)
+        if new_eo:
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                variable = EOVariable(name=name, data=data, parent=self, attrs=data._attrs, dims=data.dims, **kwargs)
         else:
-            self._recognize_child_variable(data, name)
-            variable = data
+            if not isinstance(data, EOVariable):
+                variable = EOVariable(name=name, data=data, parent=self, **kwargs)
+            else:
+                self._recognize_child_variable(data, name)
+                variable = data
         self._variables[name] = variable
 
         return variable
@@ -397,6 +419,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             If an object already exist at this path.
         """
 
+        self._logger.warning(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
             DeprecationWarning,
@@ -433,11 +459,14 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         xarray.DataArray
         """
 
-        warn(
+        self._logger.warning(
             "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
             DeprecationWarning,
         )
-
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
         self[name] = EOVariable(data=data, **kwargs)
 
         # We want the method of the subtype.
@@ -463,9 +492,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 display.display(display.HTML(self._repr_html_()))
                 return
         except ModuleNotFoundError:  # pragma: no cover
-            import warnings
+            self._logger.warning("IPython not found")
 
-            warnings.warn("IPython not found")
         # Iterate and print EOProduct structure otherwise (CLI)
         if detailed:
             self._create_structure(self, level=0, detailed=True)

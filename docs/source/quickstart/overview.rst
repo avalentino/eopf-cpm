@@ -62,6 +62,21 @@ collect all necessary attributes/variables to write an EOProduct. You can see be
 
   eopf.product module
 
+Currently these stores are implemented within the CPM:
+
+* SafeStore : generic store to open external/legacy product by using a json mapping file
+* ZarrStore : Store to read and write EOProduct to zarr file format
+
+We also have these accessors:
+
+* GribAccessor : to extract data as EOVariable from a grib data file
+* MemMapAccessors : Accessors to extract data from binary files organised in packets ( ISP files for example)
+* NetCDFAccessors: Accessors to extract data from NetCDF files
+* RasterioAccessor: Accessors to extract data from any image file handled by rasterio ( tiff, JP2)
+* XmlAccessors : Various XML accessors to extract xml attributes or arrays into CPM structures
+* ZarrAccessor : Extract zarr elements to EOGroup/EOVariable. Redundant with EOZarrStore
+* Miscellaneous: Accessors to do miscellaneous operations such as convert filename to an EOVariable attributes etc
+
 
 EOPF computing (:py:mod:`eopf.computing`)
 """""""""""""""""""""""""""""""""""""""""

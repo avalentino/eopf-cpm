@@ -82,7 +82,7 @@ class EOProduct(EOGroup):
         mapping_factory
         kwargs
         """
-        self._logger = EOLogging().get_logger("eopf.product.eoproduct")
+        self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs)
         # incoming attrs doesn't have the eopf:type tag
@@ -94,7 +94,11 @@ class EOProduct(EOGroup):
         self.__short_names_origin_type: Optional[str] = None
         self._status = StorageStatus.OPEN
         if "storage" in kwargs or "storage_driver" in kwargs:
-            warnings.warn(
+            self._logger.warning(
+                "The EOProduct has no store attached since version 2.0.0",
+                EOPFDeprecated,
+            )
+            warn(
                 "The EOProduct has no store attached since version 2.0.0",
                 EOPFDeprecated,
             )
@@ -250,7 +254,8 @@ class EOProduct(EOGroup):
                     raise KeyError(f"No shortnames found for type {product_type}")
                 return short_names
             except (KeyError, MappingMissingError):
-                warnings.warn(NoMappingFile(f"No mapping for {product_type}"))
+                self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
+                warn(NoMappingFile(f"No mapping for {product_type}"))
         return {}
 
     @property
@@ -271,6 +276,10 @@ class EOProduct(EOGroup):
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["eopf:type"] = intype
 
     def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+        self._logger.warning(
+            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            DeprecationWarning,
+        )
         warn(
             "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,

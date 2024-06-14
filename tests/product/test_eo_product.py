@@ -24,7 +24,6 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.product.test_samples import (
@@ -34,6 +33,7 @@ from tests.product.test_samples import (
     variable_attrs,
     variable_with_flags_attrs,
 )
+from tests.store.empty_test_store import EmptyTestStore
 from tests.utils import (
     assert_contain,
     assert_eogroups_distinct_equal,
@@ -45,51 +45,6 @@ path_g = "/group"
 path_subg = "/group/subgroup"
 path_v = "/group/variable_with_flags"
 path_subv = "/group/subgroup/variable"
-
-
-class EmptyTestStore(EOProductStore):
-    """
-    Act like an always empty store
-    """
-
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
-        return init_product(name, **kwargs)
-
-    def __iter__(self) -> Iterator[Any]:
-        return iter()
-
-    def __getitem__(self, k: Any) -> Any:
-        # return EOVariable("test", data = [], attrs = {})
-        raise KeyError()
-
-    def __len__(self) -> int:
-        return 0
-
-    def __setitem__(self, k: Any, v: Any) -> None:
-        print(k, v)
-        pass
-
-    def __delitem__(self, v: Any) -> None:
-        raise KeyError()
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-    def is_product(self, path: str) -> bool:
-        return False
-
-    def iter(self, path: str) -> Iterator[str]:
-        return iter([])
-
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...):
-        return super().write_attrs(group_path, attrs)
-
-    @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        return True
 
 
 @pytest.fixture
@@ -328,14 +283,18 @@ def test_coordinates(product):
 
 @pytest.mark.unit
 def test_attributes(product):
-    test_dict = {"a": 344, "b/c": None, "b": EOGroup}
+    test_dict = {"short_name": "machin", "b/c": None, "b": EOGroup}
     attr = product["measurements"].attrs
     attr.update(test_dict)
     assert test_dict == product["measurements"].attrs
 
+    # Variable attributes can only be valid stac ones
     attr = product["measurements/group1/variable_a"].attrs
     attr.update(test_dict)
-    assert test_dict == product["measurements/group1/variable_a"].attrs
+    expected_dict = {"short_name": "machin", "dimensions": (), "b/c": None, "b": EOGroup}
+    print(test_dict)
+    print(product["measurements/group1/variable_a"].attrs)
+    assert expected_dict == product["measurements/group1/variable_a"].attrs
 
 
 @pytest.mark.unit
@@ -584,15 +543,11 @@ def test_hierarchy_html(product: EOProduct):
             "measurements": {
                 "group1": {
                     "group2": {
-                        "variable_b": {"dims": (), "attrs": {}, "coords": []},
-                        "variable_c": {
-                            "dims": ("c1", "c2"),
-                            "attrs": {},
-                            "coords": [],
-                        },
+                        "variable_b": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
+                        "variable_c": {"dims": ("c1", "c2"), "attrs": {"dimensions": ("c1", "c2")}, "coords": []},
                         "variable_d": {
                             "dims": ("dim_0", "dim_1"),
-                            "attrs": {},
+                            "attrs": {"dimensions": ("dim_0", "dim_1")},
                             "coords": [],
                         },
                         "dims": (),
@@ -606,19 +561,23 @@ def test_hierarchy_html(product: EOProduct):
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_a": {"dims": (), "attrs": {}, "coords": []},
+                    "variable_a": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                     "dims": (),
                     "attrs": {},
                     "coords": [],
                 },
                 "group3": {
                     "sgroup3": {
-                        "variable_f": {"dims": (), "attrs": {}, "coords": []},
+                        "variable_f": {"dims": (), "attrs": {"dimensions": ()}, "coords": []},
                         "dims": (),
                         "attrs": {},
                         "coords": [],
                     },
-                    "variable_e": {"dims": (), "attrs": {"long_name": "some long name"}, "coords": []},
+                    "variable_e": {
+                        "dims": (),
+                        "attrs": {"dimensions": (), "long_name": "some long name"},
+                        "coords": [],
+                    },
                     "dims": (),
                     "attrs": {},
                     "coords": [],
@@ -632,18 +591,19 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
-                        "eopf:type": "S02MSIL1C",
-                        "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
+                        "eopf:timeline": "NR",
+                        "eopf:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,
-                        "eopf:timeline": "NR",
+                        "start_datetime": "2021-01-01T01:01:01",
                     },
                 },
             },
             "coords": [],
         },
     }
+
     print(tree_structure)
     print("-------------------------------------------------------------")
     print(result_structure)

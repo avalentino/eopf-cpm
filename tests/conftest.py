@@ -928,6 +928,12 @@ def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED
         "qualitycontrol__folder",
         os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
     )
+    conf.register_requested_parameter(
+        "dask_utils__compute__step",
+        9999,
+        True,
+        description="Number of dask future computed simultaneously in dask_utils",
+    )
     eo_logging = EOLogging()
     eo_logging.reset()
     eo_logging.enable_default_conf()

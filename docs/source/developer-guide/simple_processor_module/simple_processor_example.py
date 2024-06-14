@@ -199,4 +199,4 @@ with new_eoproduct.open(
 processor = MyNewProcessor()
 chunks = {"dim_0": 10, "dim_1": -1}
 final_product = processor.run(inputs={"l1": new_eoproduct}, adfs=None, chunks=chunks)
-print(final_product["l1_sum_data"].tree())
+final_product["l1_sum_data"].tree()

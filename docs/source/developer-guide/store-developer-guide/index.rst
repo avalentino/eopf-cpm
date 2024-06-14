@@ -57,7 +57,7 @@ Here is the workflow between the various components:
 
 
 Let's describe the workflow of how a legacy product is handled in eopf-cpm: the first goal is to create an EOProduct from your
-legacy product. To do that, you begin by instanciating a new EOProduct (step 1). The latter will call the EOSafeStore
+legacy product. To do that, you begin by instantiating a new EOProduct (step 1). The latter will call the EOSafeStore
 to handle data retrieval from the legacy product.
 
 The :py:class:`~eopf.product.safe.EOSafeStore` is a kind of central store to handle legacy products, and that aggregate data

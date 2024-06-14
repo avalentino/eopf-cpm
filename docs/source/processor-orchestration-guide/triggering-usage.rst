@@ -44,6 +44,12 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
       dask__export_graphs: ./graphs/
+    # external modules allows to import needed modules in the global scope
+    external_modules: # Optional
+    - name : math # Name of the module
+      alias : m # Optional, alias for example import numpy as "np"
+      nested : true # Import all sub attributes/functions from the lib from module import "*"
+    - name : tests.store.empty_test_store
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
@@ -223,6 +229,14 @@ general_configuration:
     * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed along the software
     * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
 
+external_modules:
+    (``optional``) Add optional external module to the imports, can be useful for new stores or accessors to be registered
+
+    * **"name"** : name of the module to load, must be installed with your python context (venv etc)
+    * **"alias"** : (optional) alias to import module a for example import numpy as "np"
+    * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
+
+
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
@@ -240,7 +254,7 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output tu use.
+        * **"outputs"**: dict of output product with their I/O output to use.
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 

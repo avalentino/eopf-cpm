@@ -9,28 +9,42 @@ from dateutil import parser
 from mdutils.mdutils import MdUtils  # type: ignore
 from tomark import Tomark  # type: ignore
 
+"""
+This script allows to generate the changelog file for the eopf-cpm project.
 
-def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
+Note:
+
+The generated changelog file (located on path=PATH_TO_CHANGELOG_DATA) is written in an intermediate path.
+Indeed, in the final changelog file (CHANGELOG.md located at the root folder of the project) we want to be
+able to add additional modifications by hand on top of what has been generated automatically. We don't want
+the manual changes to be overwritten every time the changelog script is run, that's why the automatically
+generated part of the changelog is written on a separated path.
+"""
+
+
+def gitlab_issue_to_json(your_gitlab_token: str, cpm_project_id: int, json_path: str):
     """
     Retrieve information on the different releases of cpm to build the changelog file
 
     Parameters
     ----------
-    your_gitlab_token; str
+    your_gitlab_token: str
         your gitlab access token to the project repository
+    cpm_project_id:
+        gitlab identifier for the current project
     json_path: str
         path to the output json file containing information about milestones
 
     """
     # Dictionary with all issues per milestone
-    all_issues: Dict = {"released": {}, "unreleased": {}}
+    all_issues: Dict = {"current_release": {}, "released": {}, "unreleased": {}}
 
     # Connection
     # private token or personal token authentication (self-hosted GitLab instance)
     gl = gitlab.Gitlab(url="https://gitlab.eopf.copernicus.eu", private_token=your_gitlab_token)
 
     # Get the right project from the list of eopf projects
-    project = gl.projects.get(14)
+    project = gl.projects.get(cpm_project_id)
 
     # Get all possible milestones from the project
     datetime_list = [
@@ -43,25 +57,45 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
         [release.attributes["description"] for release in project.releases.list(get_all=True)],
         datetime_list,
     )
+
     # Get all active milestone
     active_milestone_list = [x for x in project.milestones.list(get_all=True) if x.expired is False]
 
     # Build a dictionary with the information of each release
-    for release_name, release_description, release_date in list(release_list):
+    for i, (release_name, release_description, release_date) in enumerate(list(release_list)):
+
         closed_issues = project.issues.list(state="closed", milestone=release_name, get_all=True)
         open_issues = project.issues.list(state="opened", milestone=release_name, get_all=True)
-        all_issues["released"][release_name] = {
-            "release_date": release_date if release_date else "Unknown",
-            "description": release_description,
-            "issues": [
-                {
-                    "id": x.attributes["iid"],
-                    "state": x.attributes["state"],
-                    "title": x.attributes["title"],
-                }
-                for x in open_issues + closed_issues  # type: ignore
-            ],
-        }
+
+        # Current release
+        if i == 0:
+            all_issues["current_release"][release_name] = {
+                "release_date": release_date if release_date else "Unknown",
+                "description": release_description,
+                "issues": [
+                    {
+                        "id": x.attributes["iid"],
+                        "state": x.attributes["state"],
+                        "title": x.attributes["title"],
+                    }
+                    for x in open_issues + closed_issues  # type: ignore
+                ],
+            }
+
+        # Older releases
+        else:
+            all_issues["released"][release_name] = {
+                "release_date": release_date if release_date else "Unknown",
+                "description": release_description,
+                "issues": [
+                    {
+                        "id": x.attributes["iid"],
+                        "state": x.attributes["state"],
+                        "title": x.attributes["title"],
+                    }
+                    for x in open_issues + closed_issues  # type: ignore
+                ],
+            }
 
     # Add information on unreleased milestones in the dictionary
     for active_milestone_info in active_milestone_list:
@@ -96,7 +130,7 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
 
     Parameters
     ----------
-    json_path: str
+    json_input_path: str
         path to the json file containing information about milestones
 
     markdown_path: str
@@ -110,7 +144,18 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
         mdFile = MdUtils(file_name=markdown_path, title="EOPF-CPM changelog file")
         mdFile.new_paragraph("All notable changes to the EOPF-CPM are documented in this file. \n\n")
 
-        # Construct section for unreleased milestones
+        # Section for the current release
+        mdFile.new_header(level=1, title="Current release")
+        for release, content in issue_dict["current_release"].items():
+            mdFile.new_header(level=2, title="Release " + release + " - Due date: " + content["release_date"])
+            mdFile.new_header(level=3, title="Description")
+            mdFile.new_paragraph(content["description"])
+            if len(content["issues"]) != 0:
+                mdFile.new_header(level=3, title="Issues")
+                mdFile.new_paragraph(Tomark.table(content["issues"]))
+            mdFile.write("\n\n")
+
+        # Section for unreleased milestones
         mdFile.new_header(level=1, title="Future/unreleased milestones")
         for milestone, content in issue_dict["unreleased"].items():
             mdFile.new_header(level=2, title="Milestone " + milestone + " - Due date: " + content["due_date"])
@@ -121,10 +166,10 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
                 mdFile.new_paragraph(Tomark.table(content["issues"]))
             mdFile.write("\n\n")
 
-        # Construct section for passed releases
+        # Section for passed releases
         mdFile.new_header(level=1, title="Past releases")
-        for milestone, content in issue_dict["released"].items():
-            mdFile.new_header(level=2, title="Milestone " + milestone + " - Release date: " + content["release_date"])
+        for release, content in issue_dict["released"].items():
+            mdFile.new_header(level=2, title="Release " + release + " - Release date: " + content["release_date"])
             mdFile.new_header(level=3, title="Description")
             mdFile.new_paragraph(content["description"])
             if len(content["issues"]) != 0:
@@ -163,7 +208,7 @@ if __name__ == "__main__":
             "https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html",
         )
 
-    gitlab_issue_to_json(your_gitlab_token, json_path)
+    gitlab_issue_to_json(your_gitlab_token, cpm_project_id, json_path)
 
     # Generate markdown file from json data
     generate_markdown_from_json(json_path, markdown_path)

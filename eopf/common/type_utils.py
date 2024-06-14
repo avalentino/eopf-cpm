@@ -102,6 +102,5 @@ Chunk = Union[
     int,
     Literal["auto"],
     tuple[int, ...],
-    tuple[tuple[int, ...], ...],
-    Mapping[Any, Union[None, int, tuple[int, ...]]],
+    Mapping[Any, int | Literal["auto"] | tuple[int, ...] | None],
 ]

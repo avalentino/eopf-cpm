@@ -5,7 +5,7 @@ set -e
 
 # Iterate over all Python files passed as arguments
 for file in "$@"; do
-    if echo "$file" | grep -q -v 'tests';then
+    if echo "$file" | grep -v 'tests' | grep -v -q 'scripts/' ;then
 
       # Check if the file contains the word 'print('
       if grep 'print(' "$file" | grep -v '{indent}' | grep -vq '>>>' ; then

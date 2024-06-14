@@ -149,7 +149,7 @@ def map_overlap(
     ...     template=obj,
     ... )
     >>> correlation.compute()
-    <xarray.DataArray 'foo' (x: 5, y: 5)>
+    <xarray.DataArray 'foo' (x: 5, y: 5)> Size: 200B
     array([[  6.,  10.,  15.,  20.,  24.],
            [ 26.,  30.,  35.,  40.,  44.],
            [ 51.,  55.,  60.,  65.,  69.],

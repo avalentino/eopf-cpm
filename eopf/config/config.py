@@ -6,7 +6,6 @@ import os
 import warnings
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Set, Tuple
-from warnings import warn
 
 import toml
 
@@ -289,7 +288,7 @@ class EOConfiguration:
         """
         canonical_name = to_canonical(name)
         if canonical_name in self._registered_params.keys():
-            warn(f"{canonical_name} have already been registered !!", AlreadyRegisteredConfigurationParameter)
+            warnings.warn(f"{canonical_name} have already been registered !!", AlreadyRegisteredConfigurationParameter)
             self._param_list_requested_optional.discard(canonical_name)
             self._param_list_requested_mandatory.discard(canonical_name)
             self._param_list_available.discard(canonical_name)

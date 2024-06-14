@@ -6,6 +6,7 @@ from warnings import warn
 from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
+from eopf.logging import EOLogging
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
@@ -40,6 +41,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
     ) -> None:
+        self._logger = EOLogging().get_logger("eopf.product.eo_group")
         self._groups: dict[str, "EOGroup"] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         # Add variables
@@ -417,6 +419,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
             If an object already exist at this path.
         """
 
+        self._logger.warning(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
             DeprecationWarning,
@@ -453,11 +459,14 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         xarray.DataArray
         """
 
-        warn(
+        self._logger.warning(
             "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
             DeprecationWarning,
         )
-
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
         self[name] = EOVariable(data=data, **kwargs)
 
         # We want the method of the subtype.
@@ -483,9 +492,8 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 display.display(display.HTML(self._repr_html_()))
                 return
         except ModuleNotFoundError:  # pragma: no cover
-            import warnings
+            self._logger.warning("IPython not found")
 
-            warnings.warn("IPython not found")
         # Iterate and print EOProduct structure otherwise (CLI)
         if detailed:
             self._create_structure(self, level=0, detailed=True)

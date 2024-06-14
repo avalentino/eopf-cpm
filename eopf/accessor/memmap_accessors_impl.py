@@ -1,5 +1,4 @@
 import ctypes
-import warnings
 from typing import Any, List, Optional, Sequence
 
 import dask
@@ -529,7 +528,7 @@ class FixedMemMap(MultipleFileMemMap):
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
         if self._size % self.fixed_packet_length_bytes != 0:
-            warnings.warn(
+            self._log.warning(
                 f"Packet length doesn't match with the file size : {self._size} % "
                 f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )

@@ -844,6 +844,8 @@ class TestAutoDoc(TestCase):
         self.assertDictEqual(subv.attrs, variable_attrs)
         self.assertIsInstance(v, xarray.DataArray)
         self.assertIsInstance(subv, xarray.DataArray)
+        print(datatree[path_g].attrs)
+        print(group_attrs)
         self.assertDictEqual(datatree[path_g].attrs, group_attrs)
         self.assertDictEqual(datatree[path_subg].attrs, subgroup_attrs)
         for attr_name, attr_value in TEST_EOPRODUCT.attrs.items():

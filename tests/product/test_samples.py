@@ -13,16 +13,20 @@ SAMPLE
 product_attrs = {"eopf:type": "ptype"}
 
 group_attrs = {
+    "dimensions": (),
     "documentation": "This is the group documentation",
     "description": "Sample group",
 }
 
 subgroup_attrs = {
+    "dimensions": (),
     "documentation": "This is the subgroup documentation",
     "description": "Sample subgroup",
 }
 
 variable_with_flags_attrs = {
+    "_ARRAY_DIMENSIONS": (),
+    "dimensions": (),
     "documentation": "This is a variable with associated flags",
     "description": "Flag Variable",
     "flag_values": [1, 2, 4],
@@ -30,6 +34,8 @@ variable_with_flags_attrs = {
 }
 
 variable_attrs = {
+    "_ARRAY_DIMENSIONS": (),
+    "dimensions": (),
     "documentation": "This is the variable documentation",
     "description": "Sample Variable",
     "complex_attribute": {"p1": 1, "p2": {"type": "list", "data": [1, 2, 3]}},

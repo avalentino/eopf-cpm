@@ -39,6 +39,7 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_s3: mark test as requiring real s3")
+    config.addinivalue_line("markers", "no_autouse_fixture: no autouse on this test")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -915,7 +916,11 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.fixture(autouse=True, scope="module")
-def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+
+    if request.node.get_closest_marker("no_autouse_fixture"):
+        # Skip applying the fixture for this test
+        return
     print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 

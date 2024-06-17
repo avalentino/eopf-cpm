@@ -28,6 +28,7 @@ def CONFIGURATION_FOLDER(OUTPUT_DIR):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     with (
         mock.patch.dict(
@@ -48,6 +49,7 @@ def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     config = EOConfiguration()
     config.load_file(INI_CONF_FILE)
@@ -56,14 +58,16 @@ def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
     config = EOConfiguration()
-    config.load_file(TOML_CONF_FILE, config_type=ConfigFileType.TOML)
+    config.load_file(TOML_CONF_FILE, file_config_type=ConfigFileType.TOML)
     assert config.tool__eopf__configuration_folder == "toml_parsed_value"
     EOConfiguration.reset()
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load_environ(FOLDER_WITH_CONFIGS):
     with mock.patch.dict(
         os.environ,
@@ -83,6 +87,7 @@ def test_load_environ(FOLDER_WITH_CONFIGS):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_load_secrets(SECRET_CONF_FILE):
     config = EOConfiguration()
     config.load_secret_file(SECRET_CONF_FILE)
@@ -96,6 +101,7 @@ def test_load_secrets(SECRET_CONF_FILE):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_requested_params_description(CONFIGURATION_FOLDER):
     with mock.patch.dict(
         os.environ,
@@ -124,6 +130,7 @@ def test_requested_params_description(CONFIGURATION_FOLDER):
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_register_parameter_with_default():
     config = EOConfiguration()
     config.register_requested_parameter("foo", "bar")
@@ -136,6 +143,7 @@ def test_register_parameter_with_default():
 
 
 @pytest.mark.unit
+@pytest.mark.no_autouse_fixture
 def test_register_parameter_no_default():
     from eopf.exceptions.errors import MissingConfigurationParameterError
 

@@ -296,3 +296,15 @@ nan
 Posix
 PurePath
 bbox
+asgiref
+backcall
+cachetools
+normalizer
+auth
+nbclassic
+pickleshare
+rsa
+pyrsistent
+kopf
+np
+da

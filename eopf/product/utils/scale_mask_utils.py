@@ -64,7 +64,7 @@ def scale_dask_array(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scaling/offseting
+        force dtype after scaling/offsetting
 
     Returns
     -------
@@ -113,7 +113,7 @@ def scale_numpy_array(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scaling/offseting
+        force dtype after scaling/offsetting
 
     Returns
     -------
@@ -162,7 +162,7 @@ def scale_val(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scaling/offseting
+        force dtype after scaling/offsetting
 
     Returns
     -------
@@ -205,7 +205,7 @@ def unscale_array(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dnp.dtype[Any]]
-        force dtype after un-scaling/un-offseting
+        force dtype after un-scaling/un-offsetting
 
     Returns
     -------
@@ -254,7 +254,7 @@ def unscale_val(
     add_offset : Optional[np.number[Any]]
         valid maximum value
     target_dtype: Optional[np.dtype[Any]]
-        force dtype after scaling/offseting
+        force dtype after scaling/offsetting
 
     Returns
     -------

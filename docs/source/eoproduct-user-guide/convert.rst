@@ -139,7 +139,7 @@ Parameters in the table above correspond to the parameters to provide to Blosc i
 
 - **dask_compression (cname):** name of the compression algorithm to use
 - **dask_comp_level (clevel):** compression level
-- **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganize input data in different ways
+- **dask_shuffle (shuffle):** shuffle filter to use for compression. A shuffle filter allows to reorganise input data in different ways
   (shuffle, bitshuffle,...) in order to to compress this data more efficiently (for more details, you can consult the
   `Blosc2 presentation  <https://www.blosc.org/docs/Blosc2-Intro-PyData-Global-2021.pdf>`_)
 

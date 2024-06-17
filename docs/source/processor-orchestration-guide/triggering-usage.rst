@@ -230,10 +230,10 @@ general_configuration:
     * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
 
 external_modules:
-    (``optional``) Add optional external module to the imports, can be usefull for new stores or accessors to be registered
+    (``optional``) Add optional external module to the imports, can be useful for new stores or accessors to be registered
 
-    * **"name"** : name of the module to load, must be installed withon your python context (venv etc)
-    * **"alias"** : (optional) alias to import modle a for example import numpy as "np"
+    * **"name"** : name of the module to load, must be installed with your python context (venv etc)
+    * **"alias"** : (optional) alias to import module a for example import numpy as "np"
     * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
 
 
@@ -254,7 +254,7 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output tu use.
+        * **"outputs"**: dict of output product with their I/O output to use.
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 

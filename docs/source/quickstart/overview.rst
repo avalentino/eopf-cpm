@@ -70,12 +70,12 @@ Currently these stores are implemented within the CPM:
 We also have these accessors:
 
 * GribAccessor : to extract data as EOVariable from a grib data file
-* MemMapAccessors : Accessors to extract data from binary files organized in packets ( ISP files for example)
+* MemMapAccessors : Accessors to extract data from binary files organised in packets ( ISP files for example)
 * NetCDFAccessors: Accessors to extract data from NetCDF files
 * RasterioAccessor: Accessors to extract data from any image file handled by rasterio ( tiff, JP2)
 * XmlAccessors : Various XML accessors to extract xml attributes or arrays into CPM structures
 * ZarrAccessor : Extract zarr elements to EOGroup/EOVariable. Redundant with EOZarrStore
-* Miscellaneous: Accessors to do miscalleneous operations such as convert filename to an EOVariable attributes etc
+* Miscellaneous: Accessors to do miscellaneous operations such as convert filename to an EOVariable attributes etc
 
 
 EOPF computing (:py:mod:`eopf.computing`)

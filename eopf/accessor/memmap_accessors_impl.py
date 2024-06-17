@@ -1,10 +1,10 @@
 import ctypes
-import warnings
 from typing import Any, List, Optional, Sequence
 
 import dask
 import dask.array as da
 import numpy as np
+from numpy._typing import NDArray
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
@@ -349,7 +349,7 @@ class MultipleFileMemMap:
                     k_global += self._n_packets_per_file[url]
             return da.concatenate(chunks, axis=0)
 
-    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: Any, output_type: Any) -> None:
+    def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any], output_type: Any) -> None:
         if self._buffer is None:
             raise IOError("Buffer is not initialized !")
 
@@ -360,6 +360,8 @@ class MultipleFileMemMap:
             raise AccessorInvalidRequestError("Given data is 0 length while it should not")
 
         if output_type == "var_bytearray":
+            if parameter.ndim != 2:
+                raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
             start_byte = int(offset_in_bits // 8)
             for k in range(int(self._n_packets)):
                 end_byte = int(self._packet_length_bytes[k])
@@ -369,6 +371,8 @@ class MultipleFileMemMap:
             return
 
         elif output_type == "bytearray":
+            if parameter.ndim != 2:
+                raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
             start_byte = offset_in_bits // 8
             end_byte = length_in_bits // 8 + start_byte
             count_byte = end_byte - start_byte
@@ -378,6 +382,10 @@ class MultipleFileMemMap:
             return
 
         else:
+            if parameter.ndim != 1:
+                raise AccessorInvalidRequestError(
+                    f"Data should be of ndim 1 for single element, given {parameter.ndim}",
+                )
             output_packets = self._n_packets
             if output_type[:2] == "s_":
                 output_packets = 1
@@ -389,42 +397,27 @@ class MultipleFileMemMap:
 
             if output_packets == 1:
                 if output_type == "float":
-                    param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_float(parameter[0]), "uint32") << shift).to_bytes(  # type: ignore
-                            count_byte,
-                            "big",
-                        ),
-                        "uint8",
-                        count_byte,
-                        0,
-                    )
+                    arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")  # type: ignore
                 elif output_type == "double":
-                    param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_double(parameter[0]), "uint64") << shift).to_bytes(  # type: ignore
-                            count_byte,
-                            "big",
-                        ),
-                        "uint8",
-                        count_byte,
-                        0,
-                    )
+                    arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
+                    if shift:
+                        raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
                 elif output_type == "uint64":
-                    param = np.frombuffer(
-                        int(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64") << shift).to_bytes(  # type: ignore
-                            count_byte,
-                            "big",
-                        ),
-                        "uint8",
-                        count_byte,
-                        0,
-                    )
+                    arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
+                    if shift:
+                        raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
                 else:
-                    param = np.frombuffer(
-                        int(parameter[0] << shift).to_bytes(count_byte, "big"),
-                        "uint8",
+                    arr_to_cast = np.array(parameter[0])
+                data_to_cast = arr_to_cast << shift if shift != 0 else arr_to_cast
+                param = np.frombuffer(
+                    int(data_to_cast).to_bytes(
                         count_byte,
-                        0,
-                    )
+                        "big",
+                    ),
+                    "uint8",
+                    count_byte,
+                    0,
+                )
                 offset_byte = int(self._packet_offset_bytes[0]) + start_byte
                 self._buffer[offset_byte : offset_byte + count_byte] |= param  # noqa
             else:
@@ -535,7 +528,7 @@ class FixedMemMap(MultipleFileMemMap):
             raise IOError(f"Error While Opening {self.url}, {e}!")
 
         if self._size % self.fixed_packet_length_bytes != 0:
-            warnings.warn(
+            self._log.warning(
                 f"Packet length doesn't match with the file size : {self._size} % "
                 f"{self.fixed_packet_length_bytes} != 0 on {self.url}",
             )

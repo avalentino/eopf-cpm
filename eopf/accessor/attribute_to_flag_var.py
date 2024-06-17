@@ -218,7 +218,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
     """
     Accessor that wrap a data format accessor to extract
-    attribute and map it to an EOVariable from corresponding flag values and meaningss
+    attribute and map it to an EOVariable from corresponding flag values and meanings
 
     Parameters
     ----------

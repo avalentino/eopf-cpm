@@ -38,7 +38,7 @@ is essential for performance.
 
   EOVariable with chunks
 
-Instanciate a new EOVariable and assign new coordinates
+Instantiate a new EOVariable and assign new coordinates
 -------------------------------------------------------
 
 Let's assign an EOVariable containing a numpy 2D array. You also have to indicate the name of the dimensions

@@ -3,12 +3,15 @@ from typing import Any, List, Optional, Self
 
 import lxml.etree
 
+from eopf.logging import EOLogging
+
 
 class EOAbstractFormatter(ABC):
     """Abstract formatter representation"""
 
     def __init__(self, inner_formatter: Optional[Self] = None) -> None:
         self._inner_formatter = inner_formatter
+        self._logger = EOLogging().get_logger("eopf.formatting")
 
     @property
     @abstractmethod

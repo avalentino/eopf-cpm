@@ -18,7 +18,7 @@ import numpy as np
 from datatree import DataTree
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import EOPathError, MappingMissingError
@@ -428,7 +428,7 @@ class EOProduct(EOGroup):
 
         eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
         for obj in datatree.subtree:
-            if obj.path == "/":
+            if obj.path == ROOT_PATH_DATATREE:
                 continue
             try:
                 eoproduct[obj.path]

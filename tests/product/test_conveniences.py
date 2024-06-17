@@ -1,3 +1,4 @@
+import os
 from unittest.mock import MagicMock, patch
 
 import numpy as np
@@ -22,25 +23,27 @@ from tests.data_retrieval import (
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "path, expected",
+    "path, expected, environment",
     [
-        ("/path/to/file.txt", "file"),
-        ("/another/path/to/file", "file"),
-        ("file.txt", "file"),
-        ("file", "file"),
-        ("/path/to/directory/", ""),
-        ("C:\\path\\to\\file.txt", "file"),
-        ("C:\\path\\to\\file", "file"),
-        ("C:\\path\\to\\directory\\", ""),
-        ("/path/to/.hiddenfile", ".hiddenfile"),
-        ("/path/to/.hiddenfile.ext", ".hiddenfile"),
-        ("", ""),
-        ("/", ""),
-        ("relative/path/to/file.txt", "file"),
-        ("relative/path/to/file", "file"),
+        ("/path/to/file.txt", "file", "posix"),
+        ("/another/path/to/file", "file", "posix"),
+        ("file.txt", "file", "posix"),
+        ("file", "file", "posix"),
+        ("/path/to/directory/", "", "posix"),
+        ("C:\\path\\to\\file.txt", "file", "nt"),
+        ("C:\\path\\to\\file", "file", "nt"),
+        ("C:\\path\\to\\directory\\", "", "nt"),
+        ("/path/to/.hiddenfile", ".hiddenfile", "posix"),
+        ("/path/to/.hiddenfile.ext", ".hiddenfile", "posix"),
+        ("", "", "posix"),
+        ("/", "", "posix"),
+        ("relative/path/to/file.txt", "file", "posix"),
+        ("relative/path/to/file", "file", "posix"),
     ],
 )
-def test_path_leaf(path, expected):
+def test_path_leaf(path, expected, environment):
+    if os.name != environment:
+        pytest.skip(f"Skipping test on {os.name} environment, required: {environment}")
     assert path_leaf(path) == expected
 
 

@@ -91,3 +91,5 @@ EOVAR_CDM_VALID_ATTRS = [
     DIMENSIONS,
 ]
 EOPF_CPM_PATH = eopf.__path__[0]
+
+ROOT_PATH_DATATREE = "/"

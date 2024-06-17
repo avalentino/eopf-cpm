@@ -1,4 +1,3 @@
-import ntpath
 import os
 from typing import Any
 
@@ -60,11 +59,8 @@ def path_leaf(path: str) -> str:
     str
         The filename without its extension.
     """
-    filename = ""
-    head, tail = ntpath.split(path)
-    if tail is not None:
-        filename = os.path.splitext(tail)[0]
-    return filename
+    base_filename = os.path.basename(path)
+    return os.path.splitext(base_filename)[0]
 
 
 def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str, **kwargs: Any) -> DataTree[Any]:

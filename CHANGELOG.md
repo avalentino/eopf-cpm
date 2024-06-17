@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.1.0 - Due date: 29/05/2024
+## Release 2.2.0 - Due date: 17/06/2024
 
 ### Description
 
@@ -19,66 +19,34 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 468 | opened | Get back eopf public product script working |
-| 362 | opened | Managing cpm compatibility with Windows |
-| 356 | opened | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
-| 475 | closed | CPM build environment for some versions |
-| 469 | closed | Test s3 and zip files within accessors + document accessors |
-| 459 | closed | Zarr eoproduct are no longer consolidated |
-| 440 | closed | EOVariable attributes handling regarding xarray attributes |
-| 417 | closed | Simple arithmetic operations with EOVariables are incorrect |
-| 410 | closed | Open EOProduct in raw mode, without applying scale and mask |
-| 397 | closed | EOVariable drop some attributes |
-| 393 | closed | Write/complete apidoc for each accessor |
-| 322 | closed | Issue when converting a S2 L0 SAFE Product to Zarr (1.3.0) |
+| 494 | closed | Dep vulnerability for Authlib & jupyter_server_proxy |
+| 488 | closed | Replace Python warning with eopf.logging.warning |
+| 481 | closed | Upgrade xarray dependency |
+| 462 | closed | Streaming mode for the L0 CADU processing component. |
+| 442 | closed | Add a `map_overlap` function that accepts Xarray data structures instead of Dask ones |
+| 438 | closed | ADFs Management |
+| 373 | closed | Suspicious gps_time_days coordinates in S3 SLSTR L0 product |
+| 356 | closed | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
+| 299 | closed | S3 L0 ALT is failling integration tests due to history |
+| 268 | closed | Enable the copy of EOProduct or EOGroup or EOVariables |
+| 198 | closed | size of created zarr is different from convert and from write |
 
 
 
 # Future/unreleased milestones
 
-## Milestone 2.2.0 - Due date: 2024-05-31
+## Milestone 2.2.1 - Due date: 2024-06-21
 
 ### Description
 
 
-<table>
-<tr>
-<td>Draft definition of the S1 L1/L2 product structure and format</td>
-</tr>
-<tr>
-<td>Final definition of the S1/S2/S3 L0 and S2/S3 optical L1/L2 product structure and format</td>
-</tr>
-<tr>
-<td>Read S1 SAFE products</td>
-</tr>
-<tr>
-<td>Convert the S1 products from SAFE to Zarr</td>
-</tr>
-<tr>
-<td>Synergic use of optical and radar data</td>
-</tr>
-<tr>
-<td>Self-description of S1/S2/S3 processors API</td>
-</tr>
-<tr>
-<td>Request workflow description in CLI</td>
-</tr>
-</table>
-
-
+Corrective updates to 2.2.0 and DataTree implementation
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 488 | opened | Replace Python warning with eopf.logging.warning |
-| 472 | opened | Optimize EOProduct load from S3 |
-| 408 | opened | Read file from unzipped S3 product with rasterio is either very long or crashing |
-| 372 | opened | Add EOPF container structure to wrap EOProducts |
-| 299 | opened | S3 L0 ALT is failling integration tests due to history |
-| 198 | opened | size of created zarr is different from convert and from write |
-| 136 | opened | EOPF-CPM-US-READ-2154-SPR_001 S1 L1 cannot be converted back to SAFE |
-| 268 | closed | Enable the copy of EOProduct or EOGroup or EOVariables |
+| 461 | opened | Being able to use xarray "Datatree/Dataset" Data Structure |
 
 
 
@@ -110,9 +78,12 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
+| 490 | opened | Update Mapping for Product templates |
 | 471 | opened | NETCDF EOProduct format definition |
 | 470 | opened | COG EOProduct format definition |
+| 463 | opened | Specifications on mapping template |
 | 381 | opened | Add the possibility to dirclty write an EOProduct to Safe without convert() |
+| 372 | opened | Add EOPF container structure to wrap EOProducts |
 | 360 | opened | Investigate compatibility with zarr version3.0 |
 | 341 | opened | EOCog conversions in 1.5.0 are either deselected or failing |
 | 266 | opened | To COG conversion high memory leak with Dask |
@@ -155,6 +126,29 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 # Past releases
+
+## Release 2.1.0 - Release date: 31/05/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 475 | closed | CPM build environment for some versions |
+| 469 | closed | Test s3 and zip files within accessors + document accessors |
+| 459 | closed | Zarr eoproduct are no longer consolidated |
+| 440 | closed | EOVariable attributes handling regarding xarray attributes |
+| 417 | closed | Simple arithmetic operations with EOVariables are incorrect |
+| 410 | closed | Open EOProduct in raw mode, without applying scale and mask |
+| 397 | closed | EOVariable drop some attributes |
+| 393 | closed | Write/complete apidoc for each accessor |
+| 322 | closed | Issue when converting a S2 L0 SAFE Product to Zarr (1.3.0) |
+
+
 
 ## Release 2.0.3 - Release date: 30/04/2024
 

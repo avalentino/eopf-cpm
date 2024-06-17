@@ -46,11 +46,11 @@
                     "short_name": "isp",
                     "dimensions": "packet_number max_data_length"
                 },
-            "dimensions": [
-                "packet_number",
-                "max_data_length"
-            ]
-        }
+                "dimensions": [
+                    "packet_number",
+                    "max_data_length"
+                ]
+            }
         },
         {
             "source_path": "ISPAnnotation.dat:(0,32)",

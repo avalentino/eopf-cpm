@@ -5,6 +5,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, List, Optional, Sequence, Union
 
+from datatree import DataTree
+
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
 from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
@@ -190,12 +192,15 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
-        prod: dict[str, EOProduct] = {}
-        available_products: dict[str, EOProduct] = {product.name: product for product in inputs.values()}
+    ) -> dict[str, EOProduct | DataTree[Any]]:
+        prod: dict[str, EOProduct | DataTree[Any]] = {}
+
+        available_products: dict[str, EOProduct | DataTree[Any]] = {
+            product.name: product for product in inputs.values()
+        }
         if adfs is not None:
             available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
         else:

@@ -1,16 +1,27 @@
 import copy
+from pathlib import Path
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, Optional, Type, cast
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterable,
+    MutableMapping,
+    Optional,
+    Type,
+    cast,
+)
 from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
+from datatree import DataTree
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
-from eopf.exceptions.errors import MappingMissingError
+from eopf.exceptions.errors import EOPathError, MappingMissingError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -364,3 +375,69 @@ class EOProduct(EOGroup):
         traceback: Optional[TracebackType],
     ) -> None:
         self._status = StorageStatus.CLOSE
+
+    def to_datatree(self) -> DataTree[Any]:
+        """
+        Converts the current object into a DataTree.
+
+        Returns
+        -------
+        DataTree
+            The constructed DataTree object representing the current object.
+        """
+        dt: DataTree[Any] = DataTree(name=self.name)
+
+        # Ensuring self.attrs is of type Dict[Hashable, Any]
+        if not isinstance(self.attrs, dict):
+            raise TypeError("self.attrs must be a dictionary")
+        dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
+
+        for obj in self.walk():
+            if isinstance(obj, EOVariable) and obj._data is not None:
+                dt[str(obj.path)] = obj._data
+            else:
+                dt[str(obj.path)] = DataTree(name=obj.name)
+
+            if not isinstance(obj.attrs, dict):
+                raise TypeError("obj.attrs must be a dictionary")
+            dt[str(obj.path)].attrs.update(
+                {k: v for k, v in obj.attrs.items()},
+            )  # Ensuring obj.attrs is of type Dict[Hashable, Any]
+
+        return dt
+
+    @classmethod
+    def from_datatree(cls, datatree: DataTree[Any]) -> "EOProduct":
+        """
+        Creates an instance of the class from a given DataTree.
+
+        Parameters
+        ----------
+        datatree : DataTree
+            The DataTree object from which to create the class instance.
+
+        Returns
+        -------
+        cls
+            An instance of the class representing the given DataTree.
+        """
+        attrs_with_str_keys: Dict[str, Any] = {
+            str(k): v for k, v in datatree.attrs.items()
+        }  # Convert the dictionary to have only string keys
+        mutable_attrs: MutableMapping[str, Any] = attrs_with_str_keys  # Now cast it to MutableMapping[str, Any]
+
+        eoproduct = cls(name=str(datatree.name), attrs=mutable_attrs)
+        for obj in datatree.subtree:
+            if obj.path == ROOT_PATH_DATATREE:
+                continue
+            try:
+                eoproduct[obj.path]
+            except (EOPathError, KeyError):
+                eoproduct[obj.path] = EOGroup(Path(obj.path).name, attrs=obj.attrs)
+            else:
+                eoproduct[obj.path].attrs.update(obj.attrs)
+            for var_name in obj.variables:
+                if var_name not in obj.coords:
+                    variable = obj[var_name]
+                    eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
+        return eoproduct

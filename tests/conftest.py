@@ -915,11 +915,12 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "logging")
 
 
-@pytest.fixture(autouse=True, scope="module")
+@pytest.fixture(autouse=True)
 def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
 
-    if request.node.get_closest_marker("no_autouse_fixture"):
+    if "no_autouse_fixture" in request.keywords:
         # Skip applying the fixture for this test
+        yield
         return
     print("Start log and conf setup")
     from eopf.config.config import EOConfiguration

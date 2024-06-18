@@ -6,11 +6,12 @@ import os
 import threading
 from collections.abc import MutableMapping
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 
 import toml
 import yaml
 
+from eopf.common.type_utils import Singleton
 from eopf.exceptions.errors import (
     InvalidConfigurationError,
     MissingConfigurationParameterError,
@@ -34,7 +35,7 @@ SUB_DICT_SEPARATOR = "__"
 ENVIRON_PREFIX = "EOPF_"
 
 
-class EOConfiguration:
+class EOConfiguration(metaclass=Singleton):
     """Store and manage current configurations parameters
 
     Dict parameters coming from config files or dict are flattened and sublevel is separated with a __:
@@ -63,46 +64,35 @@ class EOConfiguration:
 
     """
 
-    _instance: Optional["EOConfiguration"] = None
-    _initialized: bool = False
-
     _reserved_parameters: list[str] = ["CONFIGURATION_FOLDER"]
 
     def __init__(self) -> None:
-        if not EOConfiguration._initialized:
-            self._loader: dict[ConfigFileType, Callable[[str, str], None]] = {
-                ConfigFileType.TOML: self._load_toml,
-                ConfigFileType.INI: self._load_ini,
-                ConfigFileType.JSON: self._load_json,
-                ConfigFileType.YAML: self._load_yaml,
-            }
-            self._secrets_file_list: Set[str] = set()
-            self._secrets: dict[str, dict[Any, Any]] = {}
+        self._loader: dict[ConfigFileType, Callable[[str, str], None]] = {
+            ConfigFileType.TOML: self._load_toml,
+            ConfigFileType.INI: self._load_ini,
+            ConfigFileType.JSON: self._load_json,
+            ConfigFileType.YAML: self._load_yaml,
+        }
+        self._secrets_file_list: Set[str] = set()
+        self._secrets: dict[str, dict[Any, Any]] = {}
+        self._config_internal: dict[str, Any] = {}
+        self.__config_lock = threading.Lock()
 
-            self.__config: dict[str, Any] = {}
-            self.__config_lock = threading.Lock()
+        self._param_file_list: Set[str] = set()
+        self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
+        self._param_list_requested_mandatory: Set[str] = set()
+        self._param_list_requested_optional: Set[str] = set()
 
-            self._param_file_list: Set[str] = set()
-            self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
-            self._param_list_requested_mandatory: Set[str] = set()
-            self._param_list_requested_optional: Set[str] = set()
-            # Flag to validate correct singleton creation
-            EOConfiguration._initialized = True
-            # Load the default installed
-            if "EOPF_CONFIGURATION_FOLDER" in os.environ:
-                try:
-                    self.load_file(os.path.join(os.environ["EOPF_CONFIGURATION_FOLDER"], "eopf.toml"))
-                except InvalidConfigurationError as e:
-                    raise InvalidConfigurationError(
-                        f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
-                    )
-            else:
-                self.load_file(DEFAULT_CONFIG_FILE)
-
-    def __new__(cls, *args: List[Any], **kwargs: Dict[str, Any]) -> "EOConfiguration":
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-        return cls._instance
+        # Load the default installed
+        if "EOPF_CONFIGURATION_FOLDER" in os.environ:
+            try:
+                self.load_file(os.path.join(os.environ["EOPF_CONFIGURATION_FOLDER"], "eopf.toml"))
+            except InvalidConfigurationError as e:
+                raise InvalidConfigurationError(
+                    f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
+                )
+        else:
+            self.load_file(DEFAULT_CONFIG_FILE)
 
     def __getattr__(self, item: str) -> Any:
         try:
@@ -117,7 +107,7 @@ class EOConfiguration:
 
     def __getitem__(self, item: str) -> Any:
         keys = EOConfiguration.to_canonical(item).split(".")
-        result = self.__config
+        result = self._config_internal
         try:
             for k in keys:
                 result = result[k]
@@ -127,7 +117,7 @@ class EOConfiguration:
 
     def __delitem__(self, key: str) -> None:
         keys = EOConfiguration.to_canonical(key).split(".")
-        result = self.__config
+        result = self._config_internal
         for i, k in enumerate(keys):
             if i == len(keys) - 1:
                 result.pop(k)
@@ -137,7 +127,7 @@ class EOConfiguration:
     def __setitem__(self, key: str, value: Any) -> None:
         key = EOConfiguration.to_canonical(key)
         keys = key.split(".")
-        self.__assign(keys, value, self.__config)
+        self.__assign(keys, value, self._config_internal)
 
     def __assign(self, keys: Sequence[str], value: Any, d: dict[str, Any]) -> None:
         key = EOConfiguration.to_canonical(keys[0])
@@ -191,13 +181,16 @@ class EOConfiguration:
 
         """
         ret: Set[str] = set()
-        self.__get_sub_keys(self.__config, ret, "")
+        self.__get_sub_keys(self._config_internal, ret, "")
         return ret
 
     def __get_sub_keys(self, d: MutableMapping[str, Any], s: Set[str], p: str) -> None:
+        prefix = p + "__" if p != "" else ""
         if isinstance(d, MutableMapping):
+            if p != "":
+                s.add(p)
             for k, v in d.items():
-                self.__get_sub_keys(v, s, p + "__" + k)
+                self.__get_sub_keys(v, s, prefix + k)
         else:
             s.add(p)
 
@@ -330,9 +323,9 @@ class EOConfiguration:
         ------
         None
         """
-        config_dict_to_modify = self.__config
+        config_dict_to_modify = self._config_internal
         if prefix != "":
-            for key in prefix.replace(SUB_DICT_SEPARATOR, ".").split("."):
+            for key in EOConfiguration.to_canonical(prefix).split("."):
                 config_dict_to_modify.setdefault(key, {})
                 config_dict_to_modify = config_dict_to_modify[key]
 
@@ -381,7 +374,7 @@ class EOConfiguration:
             self._param_list_requested_optional.add(canonical_name)
             # Happens that there is already a provider of this one, so don't overload
             if not self.has_value(canonical_name):
-                setattr(self, canonical_name, default_value)
+                self[canonical_name] = default_value
 
     def has_value(self, param_name: str) -> bool:
         """
@@ -460,8 +453,7 @@ class EOConfiguration:
         -------
 
         """
-        cls._instance = None
-        cls._initialized = False
+        cls.clear()
 
     def clear_loaded_configurations(self) -> None:
         """
@@ -472,7 +464,7 @@ class EOConfiguration:
         -------
 
         """
-        self.__config = {}
+        self._config_internal = {}
         self._param_file_list = set()
         self._param_list_requested_mandatory = set()
         self._param_list_requested_optional = set()

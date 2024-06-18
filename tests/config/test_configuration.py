@@ -43,7 +43,7 @@ def test_load(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
         mock.patch.dict(
             os.environ,
             {
-                "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+                "EOPF_CONFIGURATION_FOLDER": FOLDER_WITH_CONFIGS,
                 "EOPF_INVALID_KEY": "environ_false_value",
                 "OTHERS": "not_parsed",
             },

@@ -43,8 +43,9 @@ from tests.data_retrieval import (
 )
 def test_path_leaf(path, expected, environment):
     if os.name != environment:
-        pytest.skip(f"Skipping test on {os.name} environment, required: {environment}")
-    assert path_leaf(path) == expected
+        print(f"Skipping test on {os.name} environment, required: {environment}")
+    else:
+        assert path_leaf(path) == expected
 
 
 # Helper function to create a mock zarr group

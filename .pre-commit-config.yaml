@@ -57,7 +57,6 @@ repos:
   repo: https://github.com/yunojuno/pre-commit-xenon
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
-  # Use the script/fill_additional...py to fill this section with the pyproject deps
   - additional_dependencies:
     - cryptography >= 42.0.5
     - aiohttp >= 3.8.6
@@ -66,8 +65,8 @@ repos:
     - pydantic >=2.5.0
     - future == 1.0.0
     - setuptools ==70.0.0
-    - dask ==2024.5.1
-    - distributed ==2024.5.1
+    - dask ==2024.5.2
+    - distributed ==2024.5.2
     - graphviz ==0.20.3
     - xarray ==2024.5.0
     - netcdf4 ==1.6.5
@@ -101,8 +100,8 @@ repos:
     - types-pytz ==2023.3.1.1
     - types-setuptools ==68.2.0.1
     - types-toml ==0.10.8.7
-    id: mypy
     exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
+    id: mypy
   repo: https://github.com/pre-commit/mirrors-mypy
   rev: v1.7.0
 - hooks:

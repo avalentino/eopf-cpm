@@ -208,12 +208,12 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
     CURRENT_PRODUCT_REFERENCE = r"^<URL>$"
     ENTIRE_MAP_REFERENCE = "/"
 
-    def __init__(self, mapping_factory: EOPFAbstractMappingFactory = EOPFMappingFactory()) -> None:
+    def __init__(self, mapping_factory: Optional[EOPFAbstractMappingFactory] = None) -> None:
         self._map: dict[str, Any] = {}
         self._url: Optional[AnyPath] = None
         self._type: Optional[str] = ""
         self._mapping_formatter_factory = MappingFormatterFactory
-        self._mapping_factory = mapping_factory
+        self._mapping_factory = mapping_factory if mapping_factory is not None else EOPFMappingFactory()
 
     def _parse_formatter_parameters(
         self,

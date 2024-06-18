@@ -62,7 +62,7 @@ class EOZarrStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: dict[str, Any],
@@ -103,7 +103,9 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
+        self._mapping_manager: EOPFAbstractMappingManager = (
+            mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        )
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
         if mask_and_scale is None:
             eopf_config = EOConfiguration()

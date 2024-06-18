@@ -65,7 +65,7 @@ class EOProduct(EOGroup):
         attrs: Optional[MutableMapping[str, Any]] = None,
         product_type: Optional[str] = None,
         strict: bool = False,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         **kwargs: Any,
     ) -> None:
         """
@@ -82,7 +82,7 @@ class EOProduct(EOGroup):
         kwargs
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
-        self._mapping_manager = mapping_manager
+        self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
         # incoming attrs doesn't have the eopf:type tag
         if self.product_type is None and product_type is not None:

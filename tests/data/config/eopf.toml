@@ -37,6 +37,7 @@ threads_per_worker = 1
 [product]
 mask_apply=true
 scale_apply=true
+mask_and_scale = true
 
 [users]
 [[users.admin]]

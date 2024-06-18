@@ -2,6 +2,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
+from datatree import DataTree
 
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
@@ -14,16 +15,16 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         """
         Processing unit implementation method for ROI filtering.
 
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct|DataTree]
             The products from which we want to extract the region of interest.
 
         adfs: dict[str,ADF]
@@ -42,7 +43,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct]
+        dict[str, EOProduct|DataTree]
             containing the ROI processed
         """
         region: str = kwargs["region"]
@@ -61,17 +62,17 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
 
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct|DataTree]
             The product that is going to be re-chunked.
 
         adfs: dict[str,ADF]
@@ -83,12 +84,13 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct]
+        dict[str, EOProduct|DataTree]
             rechunked inputs using the provided dimensions sizes
         """
-        chunks: Dict[str, int] = kwargs["chunks"]
-        for key, eoproduct in inputs.items():
-            self.rechunk_all_variables(eoproduct, chunks)
+        if isinstance(inputs, EOProduct):
+            chunks: Dict[str, int] = kwargs["chunks"]
+            for key, eoproduct in inputs.items():
+                self.rechunk_all_variables(eoproduct, chunks)
         return inputs
 
     def rechunk_all_variables(
@@ -120,15 +122,15 @@ class EOConstantUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         """
         Add a new variable with the given name
         Parameters
         ----------
-        inputs: dict[str, EOProduct]
+        inputs: dict[str, EOProduct|DataTree]
             The product that is going to be modified.
 
         adfs: dict[str,ADF]
@@ -148,7 +150,7 @@ class EOConstantUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct]
+        dict[str, EOProduct|DataTree]
             input with the new variable added
         """
         value: np.float64 = kwargs["value"]

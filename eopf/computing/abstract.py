@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from datatree import DataTree
+
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
@@ -131,16 +133,16 @@ class EOProcessingUnit(EOProcessingBase):
     @abstractmethod
     def run(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:  # pragma: no cover
+    ) -> dict[str, EOProduct | DataTree[Any]]:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct]
+        inputs: dict[str,EOProduct|DataTree]
             all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
@@ -150,20 +152,20 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct]
+        dict[str, EOProduct|DataTree]
         """
 
     def run_validating(
         self,
-        inputs: dict[str, EOProduct],
+        inputs: dict[str, EOProduct | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct]:
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         """Transforms input products into a new valid EOProduct with new variables.
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct]
+        inputs: dict[str,EOProduct|DataTree]
             all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
@@ -173,7 +175,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct]
+        dict[str, EOProduct|DataTree]
         """
         # verify that the input list is complete
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(**kwargs)):
@@ -192,7 +194,7 @@ class EOProcessingUnit(EOProcessingBase):
         self.validate_output_products(result_product)
         return result_product
 
-    def validate_output_products(self, products: dict[str, EOProduct]) -> None:
+    def validate_output_products(self, products: dict[str, EOProduct | DataTree[Any]]) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

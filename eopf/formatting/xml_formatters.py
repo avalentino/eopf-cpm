@@ -1,4 +1,3 @@
-import warnings
 from re import search
 from typing import Any, List
 
@@ -63,7 +62,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             childs = node.xpath(path, namespaces=self.namespaces)
         except lxml.etree.XPathEvalError:
             childs = []
-            warnings.warn("The product history is probaly missing namespaces.")
+            self._logger.warning("The product history is probaly missing namespaces.")
         if len(childs) > 0:
             return str(childs[0])
         else:
@@ -81,7 +80,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 childs = node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces)
             except lxml.etree.XPathEvalError:
                 childs = []
-                warnings.warn("The product history is probaly missing namespaces.")
+                self._logger.warning("The product history is probaly missing namespaces.")
             for child in childs:
                 role = self.get_attr(child, "@role")
                 input = self.transform(

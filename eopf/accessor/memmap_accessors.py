@@ -31,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover
 @EOAccessorFactory.register_accessor("MemMap")
 class MemMapAccessor(EOAccessor):
     """
-    Accessor to read data from binary files organized in packets, for example ISP packets
+    Accessor to read data from binary files organised in packets, for example ISP packets
 
     Examples:
         >>>  memmap_accesssor = MemMapAccessor(
@@ -45,6 +45,8 @@ class MemMapAccessor(EOAccessor):
         >>> memmap_accesssor["(352,368,16)"].data.compute()
 
     """
+
+    _dynamic_params: list[str] = ["target_type"]
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
@@ -153,36 +155,38 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variables if parameters value match
 
         Parameters
         ----------
         key: slice containing the first bit to extract in start and the length in step,
-             stop is not used, exemple (startbits,..., lengthinbits)
+             stop is not used, example (startbits,..., lengthinbits)
 
 
         Raise
-        ----------
+        -----
         AttributeError, it the given slice is not available in the data
 
         Return
         ----------
         EOVariable
         """
-
+        self._target_type = kwargs.get("target_type", self._target_type)
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
             raise AccessorError(f"Bad syntax on key '{key}', expected tuple in str : {e}")
         offset_in_bits = sl.start
         length_in_bits = sl.step
-
         ndarray = self._memmap._parse_key(offset_in_bits, length_in_bits, self._target_type)
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
         return EOVariable(data=ndarray)
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -247,6 +251,8 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         >>> memmap_accesssor.open(target_type="var_bytearray")
         >>>numpy_array = memmap_accesssor["544,None,-1"].data.compute()
     """
+
+    _dynamic_params: list[str] = ["target_type"]
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
@@ -333,7 +339,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variable with an array containing either one array
         or one value for each packet of each file
@@ -353,6 +359,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         ----------
         EOVariable
         """
+        self._target_type = kwargs.get("target_type", self._target_type)
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
@@ -366,6 +373,9 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have {key} valid array")
         return EOVariable(data=ndarray)
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -432,6 +442,8 @@ class FixedMemMapAccessor(EOAccessor):
 
 
     """
+
+    _dynamic_params: list[str] = ["target_type"]
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         """
@@ -501,7 +513,7 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def __getitem__(self, key: str) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
         """
         This method is used to return eo_variable with an array containing either one array or one value for each packet
 
@@ -512,15 +524,15 @@ class FixedMemMapAccessor(EOAccessor):
              ( see MemMapAccessor.open docstring)
 
 
-        Raise
-        ----------
+        Raises
+        ------
         AttributeError, it the given slice is not available in the data
 
         Return
         ----------
         EOVariable
         """
-
+        self._target_type = kwargs.get("target_type", self._target_type)
         try:
             sl = slice(*literal_eval(key))
         except SyntaxError as e:
@@ -533,6 +545,9 @@ class FixedMemMapAccessor(EOAccessor):
         if len(ndarray.shape) == 0:
             raise KeyError(f"{self.url} don't have '{key}' valid array")
         return EOVariable(data=ndarray)
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""

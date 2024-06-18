@@ -1,9 +1,10 @@
-import enum
 import importlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, List, Optional, Sequence, Union
+
+from datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
@@ -13,11 +14,6 @@ from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
-
-
-class InputOrigin(enum.Enum):
-    IO = "I/O"
-    PROC = "PROC"
 
 
 class Graph:
@@ -191,12 +187,14 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer],
+        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer]:
-        prod: dict[str, EOProduct | EOContainer] = {}
-        available_products: dict[str, EOProduct | EOContainer] = {product.name: product for product in inputs.values()}
+    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+        prod: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
+        available_products: dict[str, EOProduct | EOContainer | DataTree[Any]] = {
+            product.name: product for product in inputs.values()
+        }
         if adfs is not None:
             available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
         else:

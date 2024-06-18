@@ -6,75 +6,6 @@
     },
     "data_mapping": [
         {
-            "short_name": "pid",
-            "source_path": "ISPData.dat:(5,12,7)",
-            "target_path": "/conditions/pid",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "application process identification",
-                    "short_name": "pid",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "pcat",
-            "source_path": "ISPData.dat:(12,16,4)",
-            "target_path": "/conditions/pcat",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "packet category",
-                    "short_name": "pcat",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "packet_sequence_count",
-            "source_path": "ISPData.dat:(18,32,14)",
-            "target_path": "/conditions/packet_sequence_count",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint16]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "packet sequence count",
-                    "short_name": "packet_sequence_count",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
             "short_name": "packet_data_length",
             "source_path": "ISPData.dat:(32,48,16)",
             "target_path": "/conditions/packet_data_length",
@@ -98,143 +29,9 @@
             }
         },
         {
-            "short_name": "service_packet_type",
-            "source_path": "ISPData.dat:(56,64,8)",
-            "target_path": "/conditions/service_packet_type",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "service packet type",
-                    "short_name": "service_packet_type",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "service_packet_subtype",
-            "source_path": "ISPData.dat:(64,72,8)",
-            "target_path": "/conditions/service_packet_subtype",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "service packet subtype",
-                    "short_name": "service_packet_subtype",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "destination_id",
-            "source_path": "ISPData.dat:(72,80,8)",
-            "target_path": "/conditions/destination_id",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint8]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "destination identification",
-                    "short_name": "destination_id",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "source_path": "ISPData.dat:(80,112,32)",
-            "target_path": "coords:coarse_time",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "coarse time",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "source_path": "ISPData.dat:(112,136,24)",
-            "target_path": "coords:fine_time",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/uint32]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "fine time",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "time_status",
-            "source_path": "ISPData.dat:(136,144,1)",
-            "target_path": "/conditions/time_status",
-            "accessor_id": "MemMap",
-            "accessor_config": {
-                "primary_header_length_bytes": 6,
-                "ancillary_header_length_bytes": 0,
-                "packet_length_start_position_bytes": 4,
-                "packet_length_stop_position_bytes": 6,
-                "target_type": "@#copy{'map':'<SELF[l0_mapping/types/bool]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "time status",
-                    "short_name": "time_status",
-                    "dimensions": "packet_number"
-                },
-                "dimensions": [
-                    "packet_number"
-                ]
-            }
-        },
-        {
-            "short_name": "user_data",
-            "source_path": "ISPData.dat:(144,None,-1)",
-            "target_path": "/measurements/user_data",
+            "short_name": "isp",
+            "source_path": "ISPData.dat:(0,None,-1)",
+            "target_path": "/measurements/isp",
             "accessor_id": "MemMap",
             "accessor_config": {
                 "primary_header_length_bytes": 6,
@@ -245,8 +42,8 @@
             },
             "transform": {
                 "attributes": {
-                    "long_name": "user data packet",
-                    "short_name": "user_data",
+                    "long_name": "instrument source packet",
+                    "short_name": "isp",
                     "dimensions": "packet_number max_data_length"
                 },
                 "dimensions": [
@@ -256,28 +53,7 @@
             }
         },
         {
-            "short_name": "fep",
-            "source_path": "ISPAnnotation.dat:(0,144)",
-            "target_path": "/conditions/fep",
-            "accessor_id": "FixedMemMap",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[annotation_mapping/types/bytearray]>'}#@",
-                "packet_length_bytes": 30
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "front end processor annotation data",
-                    "short_name": "fep",
-                    "dimensions": "packet_number fep_dim"
-                },
-                "dimensions": [
-                    "packet_number",
-                    "fep_dem"
-                ]
-            }
-        },
-        {
-            "source_path": "ISPAnnotation.dat:(144,176)",
+            "source_path": "ISPAnnotation.dat:(0,32)",
             "target_path": "coords:gps_time_days",
             "accessor_id": "FixedMemMap",
             "accessor_config": {
@@ -287,6 +63,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time days",
+                    "short_name": "gps_time_days",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -295,7 +72,7 @@
             }
         },
         {
-            "source_path": "ISPAnnotation.dat:(176,208)",
+            "source_path": "ISPAnnotation.dat:(32,64)",
             "target_path": "coords:gps_time_seconds",
             "accessor_id": "FixedMemMap",
             "accessor_config": {
@@ -305,6 +82,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time seconds",
+                    "short_name": "gps_time_seconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -313,7 +91,7 @@
             }
         },
         {
-            "source_path": "ISPAnnotation.dat:(208,240)",
+            "source_path": "ISPAnnotation.dat:(64,96)",
             "target_path": "coords:gps_time_microseconds",
             "accessor_id": "FixedMemMap",
             "accessor_config": {
@@ -323,6 +101,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time microseconds",
+                    "short_name": "gps_time_microseconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [

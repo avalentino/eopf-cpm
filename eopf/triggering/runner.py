@@ -1,7 +1,10 @@
+import importlib
 import os.path
 import time
 from abc import ABC
 from typing import Any, Dict
+
+from datatree import DataTree
 
 from eopf import EOConfiguration, EOContainer
 from eopf.common.env_utils import resolve_env_vars
@@ -11,10 +14,13 @@ from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import EOStoreCantLoadContainerError, TriggerInvalidWorkflow
 from eopf.logging import EOLogging
+from eopf.product.conveniences import open_datatree
 from eopf.product.eo_product import EOProduct
+from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
 from eopf.triggering.parsers.config import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.external_module_import import EOExternalModuleImportParser
 from eopf.triggering.parsers.general import EOProcessParser
 from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
 from eopf.triggering.parsers.io import EOIOParser, PathType
@@ -25,11 +31,36 @@ from eopf.triggering.parsers.workflow import (
     EOTriggerWorkflowParser,
 )
 
-EOConfiguration().register_requested_parameter("triggering__validate_run", True)
-EOConfiguration().register_requested_parameter("triggering__use_default_filename", True)
-EOConfiguration().register_requested_parameter("triggering__use_basic_logging", False)
-EOConfiguration().register_requested_parameter("triggering__load_default_logging", False)
-EOConfiguration().register_requested_parameter("triggering__wait_before_exit", 0)
+EOConfiguration().register_requested_parameter(
+    "triggering__validate_run",
+    True,
+    description="validate outputs of units",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_default_filename",
+    True,
+    description="Use default filename when using folder outputs, else use product.name",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_basic_logging",
+    False,
+    description="Setup a basic logging",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__load_default_logging",
+    False,
+    description="Load the default logging configuration from cpm",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__wait_before_exit",
+    0,
+    description="Wait N seconds at end of processing to analyze dask dashboard",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_datatree",
+    False,
+    description="Use Datatree as product type in processor unit",
+)
 
 
 class EORunner(ABC):
@@ -73,18 +104,33 @@ class EORunner(ABC):
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct | EOContainer] = {}
+            io_opened_products: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
                 logger.debug(f"{input_produt_anypath.__repr__()}")
-                try:
-                    # First try to open it as container
-                    product = input_product["store_class"](url=input_produt_anypath).load_container(input_product["id"])
-                except EOStoreCantLoadContainerError:
-                    # Then try to open it as product
-                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                io_opened_products[input_product["id"]] = product
+                # DataTree prevails in case of zarr store and datatree activated
+                if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
+                    dt = open_datatree(input_produt_anypath)
+                    io_opened_products[input_product["id"]] = dt
+                    continue
+
+                if EOConfiguration().triggering__use_datatree:
+                    product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(
+                        input_product["id"],
+                    )
+                    dt = product.to_datatree()
+                    io_opened_products[input_product["id"]] = dt
+                else:
+                    try:
+                        # First try to open it as container
+                        product = input_product["store_class"](url=input_produt_anypath).load_container(
+                            input_product["id"],
+                        )
+                    except EOStoreCantLoadContainerError:
+                        # Then try to open it as product
+                        product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                        io_opened_products[input_product["id"]] = product
             io_interpreted_adf: dict[str, ADF] = {}
             for adf in inputs_io_adfs.values():
                 io_interpreted_adf[adf["id"]] = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
@@ -101,7 +147,16 @@ class EORunner(ABC):
             # output = processing_workflow.run(*io_input_products)
             logger.info("Starting outputs gathering")
             for output_unit_id, eoproduct in outputs.items():
-                # setting the right name for the output product by updating the store url
+                if EOConfiguration().triggering__use_datatree:
+                    if isinstance(eoproduct, DataTree):
+                        eoproduct = EOProduct.from_datatree(eoproduct)
+                    else:
+                        logger.warning(
+                            "Output product is not a DataTree, product will not be formatted back to EOProduct.",
+                        )
+                        logger.warning(
+                            f"Product type: {type(eoproduct)}",
+                        )
                 output_id: str = output_unit_id.split(".")[1]
                 try:
                     output_io_param = output_io_products[output_id]
@@ -113,7 +168,7 @@ class EORunner(ABC):
                     if EOConfiguration().triggering__use_default_filename:
                         product_name = ""
                     else:
-                        product_name = eoproduct.name
+                        product_name = eoproduct.name if eoproduct.name is not None else ""
                     dirpath_anypath: AnyPath = output_io_param["path"]
                 else:
                     dirpath_anypath = output_io_param["path"].dirname()
@@ -223,6 +278,9 @@ class EORunner(ABC):
         for d in general_config:
             # register the dict
             EOConfiguration().load_dict(d)
+        # Additional imports
+        additional_imported_modules = EOProcessParser(EOExternalModuleImportParser).parse(payload)["external_modules"]
+        import_external_modules(additional_imported_modules)
         # basic config ?
         if EOConfiguration().triggering__use_basic_logging:
             EOLogging.setup_basic_config()
@@ -236,9 +294,9 @@ class EORunner(ABC):
             EOLogging().register_cfg(os.path.splitext(os.path.basename(log_conf))[0], log_conf)
         # Load the other elements ( breakpoints, workflow, I/O)
         PARSERS = (
-            EOIOParser,
             EOBreakPointParser,
             EOTriggerWorkflowParser,
+            EOIOParser,
             EODaskContextParser,
         )
         result = EOProcessParser(*PARSERS).parse(payload)
@@ -256,3 +314,34 @@ class EORunner(ABC):
             config,
             secret_files,
         )
+
+
+def import_external_modules(module_list: list[dict[str, str]]) -> None:
+    """
+    Import external modules
+    Parameters
+    ----------
+    module_list : list of modules to load
+
+    Returns
+    -------
+
+    """
+    logger = EOLogging().get_logger("eopf.runner.external_module_import")
+    global_dict = globals()
+    for module in module_list:
+        try:
+            # Determine the name to use in the global namespace
+            module_name_in_globals = module["alias"] if module["alias"] else module["name"]
+            module_name = module["name"]
+            imported_module = importlib.import_module(module_name)
+            global_dict[module_name_in_globals] = imported_module
+            logger.info(f"Module {module_name} loaded successfully as {module_name_in_globals}")
+            if module["nested"]:
+                # Optionally, you can also inject specific attributes of the module
+                for attribute_name in dir(imported_module):
+                    # don't load private attr
+                    if not attribute_name.startswith("_"):
+                        global_dict[attribute_name] = getattr(imported_module, attribute_name)
+        except ModuleNotFoundError as err:
+            raise TriggerInvalidWorkflow(f"Module {module_name} not found") from err

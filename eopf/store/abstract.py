@@ -1,5 +1,4 @@
 import enum
-import warnings
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
@@ -10,6 +9,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
+from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
@@ -73,6 +73,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
+        self._logger = EOLogging().get_logger("eopf.store.safe")
         if not self.is_valid_url(self.url):
             raise EOStoreInvalidPathError(
                 f"{str(self.url)} is no a valid filename for store {self.__class__.__name__}"
@@ -122,7 +123,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             extra kwargs of open on library used
         """
         if self._status == StorageStatus.OPEN:
-            warnings.warn(AlreadyOpen())
+            self._logger.warning(AlreadyOpen())
         self._status = StorageStatus.OPEN
         self._mode = mode
         return self
@@ -200,7 +201,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def close(self) -> None:
         """Close the store"""
         if self._status == StorageStatus.CLOSE:
-            warnings.warn(StoreNotOpen())
+            self._logger.warning(StoreNotOpen())
         self._status = StorageStatus.CLOSE
 
     @property

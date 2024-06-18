@@ -2,7 +2,7 @@
 a homogeneous access interface to Copernicus products.
 
 This module allows loading, updating and storing in parallel Copernicus products from/to multiple storage systems
-(S3, NFS, POSIX …) and using different formats (Zarr, NetCDF4(HDF5), Cloud optimized GeoTIFF).
+(S3, NFS, POSIX …) and using different formats (Zarr, NetCDF4(HDF5), Cloud optimised GeoTIFF).
 
 The eopf.product module also provides an opportunistic caching mechanism
 used to store intermediary results into L0 products.

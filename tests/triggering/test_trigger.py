@@ -143,6 +143,11 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
         ),
     )
 
+    # external import test
+    empty_store = EOStoreFactory.get_product_store_by_format("empty")
+    print(empty_store)
+    assert empty_store is not None
+
     assert isinstance(ctx, DaskContext)
 
 

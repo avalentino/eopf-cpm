@@ -1,13 +1,15 @@
 import json
 import os
 from copy import copy, deepcopy
-from typing import Any, Dict, Iterator, MutableMapping, Optional, cast
+from typing import Optional, cast
+from unittest import TestCase
 from unittest.mock import patch
 
 import numpy as np
 import pytest
 import xarray
 from dask.array import Array
+from datatree import DataTree
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 
@@ -21,11 +23,17 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
-from eopf.product.eo_container import EOContainer
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store import EOProductStore
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
+from tests.product.test_samples import (
+    TEST_EOPRODUCT,
+    group_attrs,
+    subgroup_attrs,
+    variable_attrs,
+    variable_with_flags_attrs,
+)
+from tests.store.empty_test_store import EmptyTestStore
 from tests.utils import (
     assert_contain,
     assert_eogroups_distinct_equal,
@@ -33,53 +41,10 @@ from tests.utils import (
     compute_tree_structure,
 )
 
-
-class EmptyTestStore(EOProductStore):
-    """
-    Act like an always empty store
-    """
-
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        return EOContainer(name)
-
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
-        return init_product(name, **kwargs)
-
-    def __iter__(self) -> Iterator[Any]:
-        return iter()
-
-    def __getitem__(self, k: Any) -> Any:
-        # return EOVariable("test", data = [], attrs = {})
-        raise KeyError()
-
-    def __len__(self) -> int:
-        return 0
-
-    def __setitem__(self, k: Any, v: Any) -> None:
-        print(k, v)
-        pass
-
-    def __delitem__(self, v: Any) -> None:
-        raise KeyError()
-
-    def is_group(self, path: str) -> bool:
-        return False
-
-    def is_variable(self, path: str) -> bool:
-        return False
-
-    def is_product(self, path: str) -> bool:
-        return False
-
-    def iter(self, path: str) -> Iterator[str]:
-        return iter([])
-
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = ...):
-        return super().write_attrs(group_path, attrs)
-
-    @staticmethod
-    def is_valid_url(file_path: str | AnyPath) -> bool:
-        return True
+path_g = "/group"
+path_subg = "/group/subgroup"
+path_v = "/group/variable_with_flags"
+path_subv = "/group/subgroup/variable"
 
 
 @pytest.fixture
@@ -879,3 +844,45 @@ def test_subset_variables(input_data, geo_region, variables):
         )
         assert isinstance(output_product, EOProduct)
         assert output_product.name == input_product.name
+
+
+class TestAutoDoc(TestCase):
+    @pytest.mark.unit
+    def test_convert_eodata_to_datatree(self):
+        datatree = TEST_EOPRODUCT.to_datatree()
+        v = datatree[path_v]
+        subv = datatree[path_subv]
+        self.assertDictEqual(v.attrs, variable_with_flags_attrs)
+        self.assertDictEqual(subv.attrs, variable_attrs)
+        self.assertIsInstance(v, xarray.DataArray)
+        self.assertIsInstance(subv, xarray.DataArray)
+        print(datatree[path_g].attrs)
+        print(group_attrs)
+        self.assertDictEqual(datatree[path_g].attrs, group_attrs)
+        self.assertDictEqual(datatree[path_subg].attrs, subgroup_attrs)
+        for attr_name, attr_value in TEST_EOPRODUCT.attrs.items():
+            self.assertEqual(datatree.attrs[attr_name], attr_value)
+
+
+def test_to_datatree(product: EOProduct):
+    expected_datatree = DataTree(name="product_name")
+    expected_datatree.attrs = product.attrs
+    expected_datatree["measurements"] = DataTree()
+    expected_datatree["measurements"]["group1"] = DataTree(name="group1")
+    expected_datatree["measurements"]["group1"].attrs["_ARRAY_DIMENSIONS"] = ("c1", "c2", "group2")
+    expected_datatree["measurements"]["group1"]["variable_a"] = np.nan
+    expected_datatree["measurements"]["group1"]["group2"] = DataTree(name="group2")
+    expected_datatree["measurements"]["group1"]["group2"].attrs["_ARRAY_DIMENSIONS"] = ["c1"]
+    expected_datatree["measurements"]["group1"]["group2"]["variable_b"] = np.nan
+    # expected_datatree["measurements"]["group1"]["group2"]["variable_c"] = np.array([[1, 2, 3], [4, 5, 6]])
+    # expected_datatree["measurements"]["group1"]["group2"]["variable_d"] = np.array([[1, 2, 3, 4], [5, 7, 4, 8]])
+    expected_datatree["measurements"]["group1"]["group2b"] = DataTree(name="group2b")
+    expected_datatree["measurements"]["group1"]["group2b"]["group3"] = DataTree(name="group3")
+    expected_datatree["measurements"]["group1"]["group2b"]["group3b"] = DataTree(name="group3b")
+    expected_datatree["measurements"]["group3"] = DataTree(name="group3")
+    expected_datatree["measurements"]["group3"]["variable_e"] = np.nan
+    expected_datatree["measurements"]["group3"]["sgroup3"] = DataTree(name="sgroup3")
+    expected_datatree["measurements"]["group3"]["sgroup3"]["variable_f"] = np.nan
+    expected_datatree["group0"] = DataTree(name="group0")
+
+    assert product.to_datatree() == expected_datatree

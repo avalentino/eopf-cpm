@@ -14,6 +14,12 @@ general_configuration: # Optional
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
+# external modules allows to import needed modules in the global scope
+external_modules: # Optional
+  - name : math # Name of the module
+    alias : m # Optional, alias for example import numpy as "np"
+    nested : true # Import all sub attributes/functions from the lib from module import "*"
+  - name : tests.store.empty_test_store
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
 # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage

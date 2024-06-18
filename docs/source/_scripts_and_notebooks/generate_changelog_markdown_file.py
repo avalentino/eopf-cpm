@@ -22,14 +22,16 @@ generated part of the changelog is written on a separated path.
 """
 
 
-def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
+def gitlab_issue_to_json(your_gitlab_token: str, cpm_project_id: int, json_path: str):
     """
     Retrieve information on the different releases of cpm to build the changelog file
 
     Parameters
     ----------
-    your_gitlab_token; str
+    your_gitlab_token: str
         your gitlab access token to the project repository
+    cpm_project_id:
+        gitlab identifier for the current project
     json_path: str
         path to the output json file containing information about milestones
 
@@ -42,7 +44,7 @@ def gitlab_issue_to_json(your_gitlab_token: str, json_path: str):
     gl = gitlab.Gitlab(url="https://gitlab.eopf.copernicus.eu", private_token=your_gitlab_token)
 
     # Get the right project from the list of eopf projects
-    project = gl.projects.get(14)
+    project = gl.projects.get(cpm_project_id)
 
     # Get all possible milestones from the project
     datetime_list = [
@@ -128,7 +130,7 @@ def generate_markdown_from_json(json_input_path: str, markdown_path: str):
 
     Parameters
     ----------
-    json_path: str
+    json_input_path: str
         path to the json file containing information about milestones
 
     markdown_path: str
@@ -206,7 +208,7 @@ if __name__ == "__main__":
             "https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html",
         )
 
-    gitlab_issue_to_json(your_gitlab_token, json_path)
+    gitlab_issue_to_json(your_gitlab_token, cpm_project_id, json_path)
 
     # Generate markdown file from json data
     generate_markdown_from_json(json_path, markdown_path)

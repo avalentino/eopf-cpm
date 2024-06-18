@@ -1,5 +1,7 @@
 from typing import Any, Optional
 
+from datatree import DataTree
+
 from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
@@ -12,11 +14,13 @@ logger = EOLogging().get_logger()
 class QCAbsoluteOrbit(EOProcessingUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer],
+        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer]:
+    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
         if isinstance(inputs["in"], EOContainer):
+            raise TypeError("Only EOProduct supported on this ProcessingUnit")
+        if isinstance(inputs["in"], DataTree):
             raise TypeError("Only EOProduct supported on this ProcessingUnit")
         ret = False
         try:

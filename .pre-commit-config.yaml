@@ -1,49 +1,118 @@
 default_language_version:
-    python: python3.11
-default_stages: [commit]
+  python: python3.11
+default_stages:
+- commit
 repos:
--   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
-    hooks:
-    -   id: check-merge-conflict
-    -   id: end-of-file-fixer
-    -   id: trailing-whitespace
-    -   id: check-toml
-    -   id: check-json
-        exclude: |
-            (?x)^(
-              tests/data/malformed.json|
-              eopf/store/mapping/S1_L1_SLC_mapping.json|
-              eopf/store/mapping/S1_OCN_IW_mapping.json|
-            )$
-    -   id: pretty-format-json
-        args:
-        - '--no-sort-keys'
-        - "--indent=4"
-        - "--autofix"
-        exclude: |
-            (?x)^(
-              tests/data/.+\.json
-            )$
--   repo: https://github.com/psf/black
-    rev: 23.12.1
-    hooks:
-    -   id: black
-        args: ['--line-length', '120', '--target-version', 'py310']
--   repo: https://github.com/PyCQA/bandit
-    rev: 1.7.6
-    hooks:
-    -   id: bandit
-        args: ['-c', 'bandit.yml']
--   repo: https://github.com/PyCQA/flake8
-    rev: 7.0.0
-    hooks:
-    -   id: flake8
--   repo: https://github.com/PyCQA/isort
-    rev: 5.13.2
-    hooks:
-    -   id: isort
--   repo: https://github.com/asottile/add-trailing-comma
-    rev: v3.1.0
-    hooks:
-    -   id: add-trailing-comma
+- hooks:
+  - id: check-merge-conflict
+  - id: end-of-file-fixer
+  - id: trailing-whitespace
+  - id: check-toml
+  - exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
+      \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
+    id: check-json
+  - args:
+    - --no-sort-keys
+    - --indent=4
+    - --autofix
+    exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+    id: pretty-format-json
+  repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v4.5.0
+- hooks:
+  - args:
+    - --line-length
+    - '120'
+    - --target-version
+    - py310
+    id: black
+  repo: https://github.com/psf/black
+  rev: 24.2.0
+- hooks:
+  - args:
+    - -c
+    - bandit.yml
+    id: bandit
+  repo: https://github.com/PyCQA/bandit
+  rev: 1.7.6
+- hooks:
+  - exclude: "(?x)^(\n  eopf/store/safe2\\.py\n)$\n"
+    id: flake8
+  repo: https://github.com/PyCQA/flake8
+  rev: 7.0.0
+- hooks:
+  - id: isort
+  repo: https://github.com/PyCQA/isort
+  rev: 5.13.2
+- hooks:
+  - id: add-trailing-comma
+  repo: https://github.com/asottile/add-trailing-comma
+  rev: v3.1.0
+- hooks:
+  - args:
+    - --max-average=C
+    - --max-modules=C
+    - --max-absolute=D
+    id: xenon
+  repo: https://github.com/yunojuno/pre-commit-xenon
+  rev: cc59b0431a5d072786b59430e9b342b2881064f6
+- hooks:
+  - additional_dependencies:
+    - cryptography >= 42.0.5
+    - aiohttp >= 3.8.6
+    - aiobotocore >= 2.7.1
+    - certifi >= 2023.07.22
+    - pydantic >=2.5.0
+    - future == 1.0.0
+    - setuptools ==70.0.0
+    - dask ==2024.5.2
+    - distributed ==2024.5.2
+    - graphviz ==0.20.3
+    - xarray ==2024.5.0
+    - netcdf4 ==1.6.5
+    - numpy ==1.26.4
+    - zarr ==2.18.1
+    - fsspec ==2024.5.0
+    - lxml ==4.9.4
+    - ecmwflibs >=0.5.3
+    - cfgrib ==0.9.10.4
+    - rioxarray ==0.15.5
+    - rasterio ==1.3.10
+    - kerchunk ==0.2.2
+    - h5py ==3.10.0
+    - s3fs ==2024.5.0
+    - boto3 ==1.34.106
+    - bokeh ==3.4.1
+    - click ==8.1.7
+    - starlette[full] ==0.36.3
+    - fastapi ==0.110.0
+    - uvicorn[standard] ==0.29.0
+    - requests ==2.31.0
+    - aiokafka ==0.8.1
+    - pytz ==2024.1
+    - Shapely ==2.0.2
+    - scipy ==1.13.0
+    - importlib-metadata ==6.8.0
+    - rio-cogeo == 5.3.0
+    - toml ==0.10.2
+    - configparser ==7.0.0
+    - types-python-dateutil ==2.8.19.14
+    - types-pytz ==2023.3.1.1
+    - types-setuptools ==68.2.0.1
+    - types-toml ==0.10.8.7
+    exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
+    id: mypy
+  repo: https://github.com/pre-commit/mirrors-mypy
+  rev: v1.7.0
+- hooks:
+  - entry: ./pre-commit-hook/check-print.sh
+    files: \.py$
+    id: check-print
+    language: script
+    name: check print() command
+  - entry: ./pre-commit-hook/check-breakpoints.sh
+    files: \.py$
+    id: check-breakpoint
+    language: script
+    name: check breakpoint() command
+  repo: local

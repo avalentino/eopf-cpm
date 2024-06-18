@@ -76,6 +76,34 @@ def join_eo_path_optional(*subpaths: Optional[str]) -> str:
     return join_eo_path(*valid_subpaths)
 
 
+def remove_leading_char(in_str: str, chars: str = "/") -> str:
+    """
+    Remove leading specified character(s) from a string.
+
+    Parameters
+    ----------
+    in_str : str
+        The input string from which leading character(s) need to be removed.
+    chars : str, optional
+        The specified character(s) to be removed from the beginning of the string.
+        Default is '/'.
+
+    Returns
+    -------
+    str
+        The modified string with leading specified character(s) removed.
+
+    Examples
+    --------
+    >>> remove_leading_char("//example/path", "/")
+    'example/path'
+
+    """
+    while in_str.startswith(chars):
+        in_str = in_str[len(chars) :]
+    return in_str
+
+
 def norm_eo_path(eo_path: str) -> str:
     """Normalize an eo object path.
 

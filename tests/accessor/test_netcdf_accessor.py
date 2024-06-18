@@ -11,9 +11,16 @@ from eopf.accessor.netcdf_accessors import (
     EONetCDFDimensionAccessor,
 )
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
+from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 
 """
 NetCDFAccessor
@@ -66,7 +73,7 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
             assert k in accessors_attrs.keys()
             assert accessors_attrs[k] == v
 
-        val = netcdf_accessor[key].data.compute()
+        val = netcdf_accessor[key].data.data.compute()
         assert val.data[point[0], point[1]] == value
         assert EONetCDFAccessor.guess_can_read(
             os.path.join(
@@ -78,7 +85,73 @@ def test_netcdf_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tuple, 
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
+    finally:
+        netcdf_accessor.close()
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "key, point, value, attrs",
+    [
+        (
+            "x_an",
+            (0, 0),
+            -1000000.0,
+            {"long_name": "Geolocated x (across track) coordinate of detector FOV centre", "units": "m"},
+        ),
+        (
+            "x_an",
+            (500, 500),
+            748094.0,
+            {"long_name": "Geolocated x (across track) coordinate of detector FOV centre", "units": "m"},
+        ),
+        (
+            "y_an",
+            (0, 0),
+            -5000000.0,
+            {"long_name": "Geolocated y (along track) coordinate of detector FOV centre", "units": "m"},
+        ),
+        (
+            "y_an",
+            (500, 500),
+            9982876.0,
+            {"long_name": "Geolocated y (along track) coordinate of detector FOV centre", "units": "m"},
+        ),
+    ],
+)
+def test_netcdf_accessor_s3(key: str, point: Tuple, value: float, attrs: dict):
+    netcdf_accessor = EONetCDFAccessor(
+        AnyPath(
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+            f"/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+            **dict(S3_CONFIG_REAL),
+        ),
+    )
+
+    netcdf_accessor.open()
+
+    try:
+        accessors_attrs = netcdf_accessor[key].attrs
+        for k, v in attrs.items():
+            assert k in accessors_attrs.keys()
+            assert accessors_attrs[k] == v
+
+        val = netcdf_accessor[key].data.data.compute()
+        assert val.data[point[0], point[1]] == value
+        assert EONetCDFAccessor.guess_can_read(
+            AnyPath(
+                f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}"
+                f"/embedbed/S3B_SL_1_RBT____20230824T091058_cartesian_an.nc",
+                **dict(S3_CONFIG_REAL),
+            ),
+        )
+        assert len(netcdf_accessor) != 0
+        assert netcdf_accessor.is_group("")
+        assert not netcdf_accessor.is_variable("")
+        for g in netcdf_accessor:
+            assert isinstance(g, str)
     finally:
         netcdf_accessor.close()
 
@@ -157,7 +230,7 @@ def test_netcdf_dimension_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, poin
         assert not netcdf_accessor.is_group("")
         assert netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
         with pytest.raises(KeyError):
             netcdf_accessor["machin"]
     finally:
@@ -190,7 +263,7 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
         netcdf_accessor.write_attrs("/", {})
     with pytest.raises(AccessorNotOpenError):
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
 
 
 """
@@ -222,7 +295,7 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
 
     netcdf_accessor.open(mapping=mapping)
     val = netcdf_accessor[""]
-    print(val)
+    assert isinstance(val, EOGroup)
     try:
         for g in val.attrs.keys():
             assert values[g] == val.attrs[g]
@@ -232,7 +305,7 @@ def test_netcdf_to_attr_accessor(EMBEDED_TEST_DATA_FOLDER: str, mapping: dict, v
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
 
     finally:
         netcdf_accessor.close()
@@ -258,7 +331,7 @@ def test_netcdf_to_attr_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str):
         netcdf_accessor.close()
     with pytest.raises(AccessorNotOpenError):
         for g in netcdf_accessor[""]:
-            print(g)
+            assert isinstance(g, str)
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):
@@ -289,7 +362,7 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
     )
 
     netcdf_accessor.open()
-    val = netcdf_accessor[key].data.compute()
+    val = netcdf_accessor[key].data.data.compute()
 
     try:
         assert val.data[point[0], point[1]] == value
@@ -304,9 +377,9 @@ def test_netcdfNCpy_accessor(EMBEDED_TEST_DATA_FOLDER: str, key: str, point: Tup
         assert netcdf_accessor.is_group("")
         assert not netcdf_accessor.is_variable("")
         for g in netcdf_accessor:
-            print(g)
+            assert isinstance(g, str)
         for g in netcdf_accessor.iter(""):
-            print(g)
+            assert isinstance(g, str)
         with pytest.raises(KeyError):
             netcdf_accessor["machin"]
     finally:

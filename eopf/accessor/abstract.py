@@ -1,13 +1,16 @@
 import enum
-import warnings
 from abc import abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
 
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
+from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.warnings import AlreadyOpen
+from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -31,16 +34,29 @@ class EOAccessor(MutableMapping[str, Any]):
     ----------
     """
 
-    item_format = "default"
+    accessor_id = "default"
     # attrs used for conveting form zarr to safe
     _reconversion_attrs: Any = None
+    # list of attributes to remove from EOAccessor constructor and
+    # to use during the EOAccessor.get_data call as kwargs.
+    _dynamic_params: list[str] = []
 
-    def __init__(self, url: str, *args: Any, **kwargs: Any) -> None:
-        self.url = url
+    def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
+        self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()
-        self._scale_and_mask = True
+        self._mask_and_scale = True
+        self._kwargs = kwargs
+        self._logger = EOLogging().get_logger("eopf.accessor.abstract")
+        eopf_config = EOConfiguration()
+
+        if "mask_and_scale" not in kwargs:
+            self._kwargs["mask_and_scale"] = eopf_config.get("product__mask_and_scale")
+        self._chunk_sizes: Optional[Chunk] = None
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        return self[key]
 
     def __del__(self) -> None:
         if hasattr(self, "_status") and self._status != AccessorStatus.CLOSE:
@@ -94,21 +110,67 @@ class EOAccessor(MutableMapping[str, Any]):
             If the store is closed
         """
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         """Open the store in the given mode
 
         Parameters
         ----------
         mode: OpeningMode, optional
             mode to open the store
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension
         **kwargs: Any
             extra kwargs of open on library used
         """
         if self._status == AccessorStatus.OPEN:
-            warnings.warn(AlreadyOpen())
+            self._logger.warning(AlreadyOpen())
         self._status = AccessorStatus.OPEN
         self._mode = mode
+        self._chunk_sizes = chunk_sizes
         return self
+
+    @classmethod
+    def trim_params(cls, params: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        """
+        Trim dynamic parameters from the input dictionary.
+
+        This method separates the input dictionary into two dictionaries: one containing the dynamic parameters
+        specified in the class attribute `_dynamic_params` and the other containing the remaining parameters.
+
+        Parameters
+        ----------
+        params : dict[str, Any]
+            The input dictionary containing parameters to be processed.
+
+        Returns
+        -------
+        tuple[dict[str, Any], dict[str, Any]]
+            A tuple containing two dictionaries:
+            - The first dictionary includes the remaining parameters after removing the dynamic parameters.
+            - The second dictionary includes only the dynamic parameters specified in `_dynamic_params`
+              that were found in the input.
+
+        Examples
+        --------
+        >>> params = {"param1": "value1", "param4": "value4", "param2": "value2"}
+        >>> input_params, trimmed_params = MyClass.trim_params(params)
+        >>> input_params
+        {'param4': 'value4'}
+        >>> trimmed_params
+        {'param1': 'value1', 'param2': 'value2'}
+        """
+        input_params = dict(params)
+        trimed_params = {
+            param_to_pop: input_params.pop(param_to_pop)
+            for param_to_pop in cls._dynamic_params
+            if param_to_pop in input_params
+        }
+        return input_params, trimed_params
 
     def close(self) -> None:
         """Close the store"""
@@ -207,11 +269,11 @@ class EOAccessor(MutableMapping[str, Any]):
     @property
     def scale_and_mask(self) -> bool:
         """Apply the mask and scale or not"""
-        return self._scale_and_mask
+        return self._mask_and_scale
 
     @scale_and_mask.setter
     def scale_and_mask(self, newval: bool) -> None:
-        self._scale_and_mask = newval
+        self._mask_and_scale = newval
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
@@ -248,6 +310,24 @@ class EOAccessor(MutableMapping[str, Any]):
         """
         return conf
 
+    def check_is_opened(self) -> None:
+        """
+        Check if the accessor is opened. Raises an exception if not.
+
+        Parameters
+        ----------
+
+        Raises
+        ------
+        StoreNotOpenError
+            Trying to use an accessor before opening it.
+
+        See Also
+        --------
+        """
+        if self.status is not AccessorStatus.OPEN:
+            raise AccessorNotOpenError("Accessor must be opened before using it")
+
 
 class EOReadOnlyAccessor(EOAccessor):
     def __setitem__(self, k: str, v: "EOObject") -> None:
@@ -258,10 +338,15 @@ class EOReadOnlyAccessor(EOAccessor):
         """bool: this store can be erase or not"""
         return False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
         if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
             raise NotImplementedError
-        super().open(mode, **kwargs)
+        super().open(mode, chunk_sizes, **kwargs)
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

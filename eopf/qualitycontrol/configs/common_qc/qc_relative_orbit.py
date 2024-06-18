@@ -1,6 +1,9 @@
-from typing import Any
+from typing import Any, Optional
+
+from datatree import DataTree
 
 from eopf.computing import EOProcessingUnit
+from eopf.computing.abstract import ADF
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
 
@@ -8,14 +11,19 @@ logger = EOLogging().get_logger()
 
 
 class QC_Relative_orbit(EOProcessingUnit):
-    def run(self, *eoproduct: EOProduct, **kwargs: Any) -> EOProduct:
+    def run(
+        self,
+        inputs: dict[str, EOProduct | DataTree[Any]],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         ret = False
 
         try:
             if "parameters" in kwargs:
                 parameters = kwargs["parameters"]
 
-            val_relative_orbit = int(eoproduct[0].attrs["properties"]["eopf:product"]["relative_orbit_number"])
+            val_relative_orbit = int(inputs["in"].attrs["properties"]["eopf:product"]["relative_orbit_number"])
             val_relative_orbit_min = int(parameters["v_min"])
             val_relative_orbit_max = int(parameters["v_max"])
             if val_relative_orbit > val_relative_orbit_min and val_relative_orbit < val_relative_orbit_max:
@@ -26,4 +34,4 @@ class QC_Relative_orbit(EOProcessingUnit):
         output = EOProduct(QC_Relative_orbit.__name__)
         output.attrs[QC_Relative_orbit.__name__] = {"status": ret}
 
-        return output
+        return {"out": output}

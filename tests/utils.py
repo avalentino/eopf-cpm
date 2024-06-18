@@ -108,6 +108,69 @@ def assert_issubdict(set_dict: dict, subset_dict: dict) -> bool:
     assert (set_dict | subset_dict) == set_dict
 
 
+def compare_attrs(attrs1: dict, attrs2: dict):
+    """
+    Compare two attributes and return True if they are equal (excluding keys starting with '_'), False otherwise.
+
+    Parameters
+    ----------
+    attrs1 : dict
+        The first dictionary to compare.
+    attrs2 : dict
+        The second dictionary to compare.
+
+    Returns
+    -------
+    bool
+        True if the dictionaries are equal (excluding keys starting with '_'), False otherwise.
+    """
+    keys1 = [key for key in attrs1 if not key.startswith("_")]
+    keys2 = [key for key in attrs2 if not key.startswith("_")]
+
+    if set(keys1) != set(keys2):
+        return False
+
+    for key in keys1:
+        if attrs1[key] != attrs2[key]:
+            return False
+    return True
+
+
+def assert_eogroups_distinct_equal(group1: "EOGroup", group2: "EOGroup"):
+    """
+    Compare two `EOGroup` objects for equality, without checking names.
+
+    Parameters
+    ----------
+    group1 : EOGroup
+        The first EOGroup object to compare.
+    group2 : EOGroup
+        The second EOGroup object to compare.
+
+    Raises
+    ------
+    AssertionError
+        If the groups have the same id or if their sizes mismatch.
+        If their variables are differents
+
+    Examples
+    --------
+    >>> group1 = EOGroup(...)
+    >>> group2 = EOGroup(...)
+    >>> assert_eogroups_distinct_equal(group1, group2)
+
+    """
+    assert group1 is not group2, "groups id are the same"
+    assert len(group1) == len(group2), "group's size mismatch"
+    assert group1.attrs is not group2.attrs, "attributes id are the same"
+    assert compare_attrs(group1.attrs, group2.attrs)
+    assert group1.dims == group2.dims, f"dims mismatch : {group1.dims} vs {group2.dims}"
+    for (_, sub_v1), (_, sub_v2) in zip(list(group1.variables), list(group2.variables)):
+        assert_eovariable_equal(sub_v1, sub_v2)
+    for (_, sub_g1), (_, sub_g2) in zip(list(group1.groups), list(group2.groups)):
+        assert_eogroups_distinct_equal(sub_g1, sub_g2)
+
+
 def assert_eoobject_equal(
     obj1: "EOObject",
     obj2: "EOObject",
@@ -156,10 +219,14 @@ def assert_eoobject_equal(
 
 def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
     """Check both variables have the same data."""
-    from eopf.product.eo_variable import SCALE_FACTOR
+    from eopf.common.constants import SCALE_FACTOR
 
-    source_data = variable1.data.compute()
-    target_data = variable2.data.compute()
+    source_data = variable1.data
+    target_data = variable2.data
+    if isinstance(source_data, dask.array.Array):
+        source_data = source_data.compute()
+    if isinstance(target_data, dask.array.Array):
+        target_data = target_data.compute()
 
     # some variable are scalled int (self.scale * int) and can have large atol.
     if SCALE_FACTOR in variable1.attrs:

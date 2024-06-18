@@ -119,8 +119,8 @@ class EOQCValidRange(EOQC):
     # docstr-coverage: inherited
     def check(self, eoproduct: EOProduct) -> bool:
         eovariable: EOVariable = eoproduct[self.eovariable_short_name]  # type: ignore[assignment]
-        if self.valid_min <= eovariable.data.min():
-            self._status = eovariable.data.max() <= self.valid_max
+        if self.valid_min <= eovariable.data.min().compute().item():
+            self._status = eovariable.data.max().compute().item() <= self.valid_max
         return self.status
 
 
@@ -201,7 +201,7 @@ class EOQCFormula(EOQC):
         return self.status
 
 
-class EOQCProcessingUnit(EOQC):
+class EOQCProcessingUnitRunner(EOQC):
     """Quality processing unit check class.
 
     Parameters
@@ -267,6 +267,6 @@ class EOQCProcessingUnit(EOQC):
         module = importlib.import_module(self.module)
         punit_class = getattr(module, self.processing_unit)
         pu = punit_class()
-        output = pu.run(eoproduct, parameters=self.parameters, aux_data=self.aux_data)
+        output = pu.run(inputs={"in": eoproduct}, parameters=self.parameters, aux_data=self.aux_data)["out"]
         self._status = output.attrs[self.processing_unit]["status"]
         return self.status

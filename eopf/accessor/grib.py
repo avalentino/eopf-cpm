@@ -1,5 +1,3 @@
-import os
-import pathlib
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -16,10 +14,12 @@ import xarray as xr
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.common.constants import OpeningMode
-from eopf.exceptions import AccessorNotOpenError
+from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import not_none
+from eopf.common.type_utils import Chunk
 from eopf.product import EOVariable
 from eopf.product.eo_group import EOGroup
-from eopf.product.utils import downsplit_eo_path
+from eopf.product.utils.eopath_utils import downsplit_eo_path
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor.abstract import EOAccessor
@@ -28,57 +28,97 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @EOAccessorFactory.register_accessor("grib")
 class EOGribAccessor(EOReadOnlyAccessor):
+    """
+     GRIB file accessor to extract data from Grib
+     File is opened using xarray open dataset using cfgrib
+
+    Examples
+     --------
+     >>> grib_store = EOGribAccessor("AUX_ECMWFT.grib")
+     >>> with open_accessor(grib_store, indexpath=""):
+     >>>   grib_store["msl"]
+
+    """
+
     _DATA_KEY = "values"
     _COORDINATE_0_KEY = "distinctLatitudes"
     _COORDINATE_1_KEY = "distinctLongitudes"
 
-    def __init__(self, url: str) -> None:
-        url = os.path.expanduser(url)
-        super().__init__(url)
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
         # open is the file reader class.
         self._ds: Optional[xr.Dataset] = None
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOAccessor":
-        super().open(mode, **kwargs)
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        """Open the store in the given mode
+
+        Parameters
+        ----------
+        mode: OpeningMode, optional
+            mode to open the store
+        chunk_sizes: Chunk
+            Chunk sizes along each dimension
+        **kwargs: Any
+            extra kwargs of open on library used
+        """
+        super().open(mode, chunk_sizes, **kwargs)
+
         # open is a class (constructor).
-        self._ds = xr.open_dataset(self.url, engine="cfgrib", **kwargs)
+        if "mask_and_scale" in kwargs:
+            kwargs.pop("mask_and_scale")
+        local_path = self.url.get()
+        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
+        self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
+        super().open(mode, chunk_sizes)
         return self
 
     def close(self) -> None:
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
-        super().close()
-        self._ds.close()
+        self.check_is_opened()
+        not_none(self._ds).close()
         self._ds = None
+        super().close()
 
     def is_group(self, path: str) -> bool:
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         return path in ["", "/", "coordinates", "/coordinates", "coordinates/", "/coordinates/"]
 
     def is_variable(self, path: str) -> bool:
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         group, sub_path = downsplit_eo_path(path)
         if group == "coordinates":
-            return sub_path in self._ds.coords
-        return path in self._ds
+            return sub_path in not_none(self._ds).coords
+        return path in not_none(self._ds)
 
     def iter(self, path: str) -> Iterator[str]:
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         keys: Iterable[str]
         if path in ["", "/"]:
-            keys = ["coordinates", *cast(KeysView[str], self._ds.keys())]
+            keys = ["coordinates", *cast(KeysView[str], not_none(self._ds).keys())]
         elif path in ["coordinates", "/coordinates", "coordinates/", "/coordinates/"]:
-            keys = cast(KeysView[str], self._ds.coords.keys())
+            keys = cast(KeysView[str], not_none(self._ds).coords.keys())
         else:
             raise KeyError(f"key {path} not exist")
         return iter(keys)
 
     def __getitem__(self, key: str) -> "EOObject":
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        """
+
+        Parameters
+        ----------
+        key :
+        data name to get from the grib
+
+        Returns
+        -------
+        EOVariable with data or empty group if the key aims to the group
+
+        """
+        self.check_is_opened()
 
         if self.is_group(key):
             return EOGroup()
@@ -86,23 +126,22 @@ class EOGribAccessor(EOReadOnlyAccessor):
             raise KeyError(f"{key} not found in {self.url}")
         group, sub_path = downsplit_eo_path(key)
         if group == "coordinates":
-            data = self._ds.coords[sub_path]
+            data = not_none(self._ds).coords[sub_path]
         else:
-            data = self._ds[key]
+            data = not_none(self._ds)[key]
         return EOVariable(data=data)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         raise NotImplementedError()
 
     def __len__(self) -> int:
-        if self._ds is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self.check_is_opened()
         # We have one group (coordinates).
-        return 1 + len(self._ds)
+        return 1 + len(not_none(self._ds))
 
     @staticmethod
     def guess_can_read(file_path: str) -> bool:
-        return pathlib.Path(file_path).suffix in [".grib"]
+        return AnyPath(file_path).suffix in [".grib"]
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
         raise NotImplementedError()

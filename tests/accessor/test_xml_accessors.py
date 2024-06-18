@@ -17,8 +17,14 @@ from eopf.accessor import (
 from eopf.accessor.conveniences import open_accessor
 from eopf.common import env_utils
 from eopf.common.constants import OpeningMode
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import AccessorNotOpenError, MissingArgumentError
 from eopf.product import EOGroup, EOVariable
+from tests.data_retrieval import (
+    S3_CONFIG_REAL,
+    S3_TEST_DATA_PATH,
+    S3_TEST_DATA_PROTOCOL,
+)
 
 _FILES = {
     "netcdf": "test_ncdf_file_.nc",
@@ -37,7 +43,7 @@ xml angles accesor tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize(
     "array_size, expected_data, xpath, is_group, is_var",
     [
@@ -126,7 +132,101 @@ def test_xml_angles_accessor(
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.real_s3
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
+@pytest.mark.parametrize(
+    "array_size, expected_data, xpath, is_group, is_var",
+    [
+        (
+            (23, 23),
+            numpy.array([numpy.array(range(i * 23, (i + 1) * 23)) for i in range(23)]),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
+            False,
+            False,
+        ),
+        (
+            (23, 23),
+            numpy.full((23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+            False,
+            False,
+        ),
+        (
+            (2,),
+            numpy.array([0, 1]),
+            "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            False,
+            False,
+        ),
+        (
+            (2, 2, 23, 23),
+            numpy.full((2, 2, 23, 23), 1.23, dtype=float),
+            "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+            False,
+            False,
+        ),
+    ],
+)
+def test_xml_angles_accessor_s3(
+    mapping,
+    array_size,
+    expected_data,
+    xpath,
+    is_group: bool,
+    is_var: bool,
+):
+    # Create and open xml angles accessor
+    with open(mapping) as mapping_file:
+        map_config = json.load(mapping_file)
+    config = {"namespace": map_config["xml_mapping"]["namespace"]}
+    xml_accessor = XMLAnglesAccessor(
+        AnyPath(
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/embedbed/MTD_TL.xml",
+            **dict(S3_CONFIG_REAL),
+        ),
+    )
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor[xpath]
+    with pytest.raises(AccessorNotOpenError):
+        for f in xml_accessor:
+            pass
+    with pytest.raises(AccessorNotOpenError):
+        for f in xml_accessor[xpath]:
+            pass
+    with pytest.raises(AccessorNotOpenError):
+        len(xml_accessor)
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor.is_group(xpath)
+    with pytest.raises(AccessorNotOpenError):
+        xml_accessor.is_variable(xpath)
+
+    with xml_accessor.open(**config):
+        with pytest.raises(KeyError):
+            xml_accessor["truc/bidule"]
+        # verify data shapes / data name / data type
+        result = xml_accessor[xpath]
+        assert result.data.shape == array_size
+        assert isinstance(result, EOVariable)
+        if is_group:
+            assert xml_accessor.is_group(xpath)
+        else:
+            assert not xml_accessor.is_group(xpath)
+        if is_var:
+            assert xml_accessor.is_variable(xpath)
+        else:
+            assert not xml_accessor.is_variable(xpath)
+        assert len(xml_accessor) == 0
+        # create an xarray with a user defined value
+        # check if all data from an xpath match with user defined xarray
+
+        if isinstance(result.data, da.Array):
+            assert numpy.all(xml_accessor[xpath].data.compute() == expected_data)
+        else:
+            assert numpy.all(xml_accessor[xpath].data == expected_data)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open(mapping) as mapping_file:
         map_config = json.load(mapping_file)
@@ -161,7 +261,7 @@ xml tiepoints tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("mapping", [lazy_fixture("S2_MSIL1C_MAPPING")])
+@pytest.mark.parametrize("mapping", [lazy_fixture("S02MSIL1C_MAPPING")])
 @pytest.mark.parametrize("array_size", [(23,)])
 @pytest.mark.parametrize("ul, dummy_array_factor, kind, reversed", [(300000, 1, "x", "y"), (4800000, -1, "y", "x")])
 def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_array_factor, kind, reversed, array_size):
@@ -179,9 +279,7 @@ def test_xml_tiepoints_accessor(EMBEDED_TEST_DATA_FOLDER, mapping, ul, dummy_arr
         "values_path": map_config["xml_mapping"]["xmltp_angles"]["angle_values"],
     }
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
-    dummy_array = [
-        ul + (dummy_array_factor * idx) * COL_STEP + (dummy_array_factor * COL_STEP / 2) for idx in range(array_size[0])
-    ]
+    dummy_array = [ul + (dummy_array_factor * idx) * COL_STEP for idx in range(array_size[0])]
 
     # Create XMLAccessors
     tp_accessor = XMLTPAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
@@ -224,10 +322,10 @@ xml manifest tests
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping",
-    [(lazy_fixture("S3_OL_1_MAPPING"))],
+    [(lazy_fixture("S03OLCEFR_MAPPING"))],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
-    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_*_1_xfdumanifest.xml")
     manifest_accessor = XMLManifestAccessor(manifest_filename)
     with open(mapping) as mapping_file:
         map_olci = json.load(mapping_file)
@@ -235,9 +333,9 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
         assert isinstance(eog, EOGroup)
-        stac_discovery = eog.attrs
+        stac_discovery = eog.attrs["stac_discovery"]
         expected_type = "Feature"
-        expected_instrument = "OLCI"
+        expected_instrument = "olci"
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
         assert stac_discovery["properties"]["instrument"] == expected_instrument

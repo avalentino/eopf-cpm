@@ -9,8 +9,19 @@ description = "An example configuration file with complex structures."
 level = "INFO"
 
 [accessors.memmap]
-packet_cache_size = 5000
+packet_cache_size = 30000
 
 [product]
-mask_apply = true
-scale_apply = true
+mask_and_scale = true
+
+[dask_context]
+cluster_type = "local"
+[dask_context.cluster_config]
+# Default to use only multi-process dask local cluster
+#threads_per_worker = 1
+n_workers = 1
+
+
+
+[store.convert]
+use_multithreading = true

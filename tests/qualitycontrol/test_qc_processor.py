@@ -1,25 +1,35 @@
 import json
 import os
-from typing import Any
+from typing import Any, Optional
 from unittest import mock
 
 import pytest
+from datatree import DataTree
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.computing.abstract import EOProcessingUnit
+from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
-from eopf.qualitycontrol.eo_qc import EOQCFormula, EOQCProcessingUnit, EOQCValidRange
+from eopf.qualitycontrol.eo_qc import (
+    EOQCFormula,
+    EOQCProcessingUnitRunner,
+    EOQCValidRange,
+)
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.safe import EOSafeStore
 
 
 class QC01Unit(EOProcessingUnit):
-    def run(self, input: EOProduct, parameters: dict[str, Any], **kwargs) -> EOProduct:
-        eoproduct = input
+    def run(
+        self,
+        inputs: dict[str, EOProduct | DataTree],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct | DataTree]:  # pragma: no cover
+        eoproduct = inputs["in"]
         eoproduct.attrs["QC01Unit"] = {"status": True}
-        return eoproduct
+        return {"out": eoproduct}
 
 
 @pytest.fixture
@@ -37,7 +47,9 @@ def check_data(id):
         "valid_formula": {
             "check_id": "check_1",
             "check_version": "0.0.1",
-            "thresholds": [{"name": "K", "value": 10000}],
+            "thresholds": [
+                {"name": "K", "value": 13368936},
+            ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
             "variables_or_attributes": [
                 {"name": "var1", "short_name": "oa01_radiance"},
                 {"name": "var2", "short_name": "oa02_radiance"},
@@ -72,7 +84,7 @@ def check_data(id):
             "check_version": "0.0.1",
             "short_name": "oa01_radiance",
             "valid_min": 0,
-            "valid_max": 1000,
+            "valid_max": 65534,
             "message_if_passed": "PASSED",
             "message_if_failed": "FAILED",
         },
@@ -133,7 +145,7 @@ Unit tests
     [
         EOQCFormula(**check_data("valid_formula")),
         EOQCValidRange(**check_data("valid_valid_range")),
-        EOQCProcessingUnit(**check_data("qc_unit")),
+        EOQCProcessingUnitRunner(**check_data("qc_unit")),
     ],
 )
 def test_eoqcstatus(qc):
@@ -167,7 +179,7 @@ def test_eoqcConfig_len(eoqcConfig):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
 def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
     default_config = eoqcConfigFactory.get_default(product_type)
     assert default_config.default is True
@@ -175,7 +187,7 @@ def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S3OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
 def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
     configs = eoqcConfigFactory.get_qc_configs(product_type)
     assert all([config.product_type == product_type for config in configs]) is True
@@ -198,24 +210,22 @@ def test_EOQCProcessor_init(sample_config_path):
 @pytest.mark.unit
 def test_EOQCProcessor_productType(eoqcProcessor):
     product = EOProduct("my_product")
-    product.set_type("")
+    product.product_type = ""
     with pytest.raises(InvalidProductError):
-        eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=False)
+        eoqcProcessor.run(inputs={"in": product}, update_attrs=False, write_report=False)
 
 
 @pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, sample_product_type",
-    [((lazy_fixture("S3_OL_1_ZIP")), "S3OLCEFR")],
+    [((lazy_fixture("S3_OL_1")), "S03OLCEFR")],
 )
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type, type=sample_product_type)
     empty_product = EOProduct("empty_product")
-    with product.open():
-        eoqcProcessor.run(eoproduct=product, update_attrs=True, write_report=False)
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
+        eoqcProcessor.run(inputs={"in": product}, update_attrs=True, write_report=False)
         eoqcProcessor.update_attributs(eoproduct=empty_product, qc_config=eoqcProcessor.qc_config)
         assert "quality" in empty_product
 
@@ -224,13 +234,11 @@ def test_create_quality_group(store_type, sample_config_path, sample_product_typ
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, update_attrs",
-    [(lazy_fixture("S3_OL_1_ZIP"), True), (lazy_fixture("S3_OL_1_ZIP"), False)],
+    [(lazy_fixture("S3_OL_1"), True), (lazy_fixture("S3_OL_1"), False)],
 )
 def test_update_attribute(store_type, eoqcProcessor, update_attrs):
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type)
-    with product.open():
-        eoqcProcessor.run(eoproduct=product, update_attrs=update_attrs, write_report=False)
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
+        eoqcProcessor.run(inputs={"in": product}, update_attrs=update_attrs, write_report=False)
         if update_attrs:
             assert product.quality.attrs != {}
         else:
@@ -241,17 +249,15 @@ def test_update_attribute(store_type, eoqcProcessor, update_attrs):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type",
-    [(lazy_fixture("S3_OL_1_ZIP"))],
+    [(lazy_fixture("S3_OL_1"))],
 )
 def test_qc_exception(store_type, eoqcProcessor):
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type)
     with (
-        product.open(),
+        EOSafeStore(url=store_type).open().load("my_product") as product,
         mock.patch("eopf.qualitycontrol.eo_qc.EOQCValidRange.check", side_effect=Exception()),
         pytest.raises(Exception),
     ):
-        eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=False)
+        eoqcProcessor.run(inputs={"in": product}, update_attrs=False, write_report=False)
 
 
 @pytest.mark.need_files
@@ -259,16 +265,19 @@ def test_qc_exception(store_type, eoqcProcessor):
 @pytest.mark.parametrize(
     "store_type, write_report, report_path",
     [
-        (lazy_fixture("S3_OL_1_ZIP"), True, lazy_fixture("OUTPUT_DIR")),
-        (lazy_fixture("S3_OL_1_ZIP"), True, None),
+        (lazy_fixture("S3_OL_1"), True, lazy_fixture("OUTPUT_DIR")),
+        (lazy_fixture("S3_OL_1"), True, None),
     ],
 )
 def test_write_report(store_type, eoqcProcessor, write_report, report_path):
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type)
-    with product.open():
+    with EOSafeStore(url=store_type).open().load("my_product") as product:
         if write_report and report_path is not None:
-            eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=write_report, report_path=report_path)
+            eoqcProcessor.run(
+                inputs={"in": product},
+                update_attrs=False,
+                write_report=write_report,
+                report_path=report_path,
+            )
             assert os.path.isfile(os.path.join(report_path, "QC_report_my_product.json")) is True
             with open(os.path.join(report_path, "QC_report_my_product.json"), "r") as f:
                 json_data = json.load(f)
@@ -277,7 +286,7 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
         else:
             with pytest.raises(ValueError):
                 eoqcProcessor.run(
-                    eoproduct=product,
+                    inputs={"in": product},
                     update_attrs=False,
                     write_report=write_report,
                     report_path=report_path,
@@ -288,7 +297,7 @@ def test_write_report(store_type, eoqcProcessor, write_report, report_path):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, report_path",
-    [(lazy_fixture("S3_OL_1_ZIP"), lazy_fixture("OUTPUT_DIR"))],
+    [(lazy_fixture("S3_OL_1"), lazy_fixture("OUTPUT_DIR"))],
 )
 def test_error_writing_report(store_type, report_path, sample_config_path):
     # Initialisation of a qcprocessor with a configuration
@@ -299,11 +308,14 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
     modified_check.message_if_failed = EOQCValidRange(**check_data("unvalid_valid_range"))
     # Change it in the config
     broken_eoqcProcessor.qc_config["crash_test"] = modified_check
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=store_type)
-    with product.open():
+    with EOSafeStore(url=store_type).open().load() as product:
         with pytest.raises(Exception):
-            broken_eoqcProcessor.run(eoproduct=product, update_attrs=False, write_report=True, report_path=report_path)
+            broken_eoqcProcessor.run(
+                inputs={"in": product},
+                update_attrs=False,
+                write_report=True,
+                report_path=report_path,
+            )
         report_file = os.path.join(report_path, "QC_report_my_product.json")
         if os.path.isfile(report_file):
             os.remove(report_file)
@@ -314,15 +326,14 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 @pytest.mark.parametrize(
     "product_name, test_check, result",
     [
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("valid_valid_range")), True),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("valid_formula")), True),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("unvalid_formula")), False),
-        (lazy_fixture("S3_OL_1_ZIP"), EOQCFormula(**check_data("security_issue_formula")), False),
+        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("valid_valid_range")), True),
+        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("valid_formula")), True),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("unvalid_formula")), False),
+        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("security_issue_formula")), False),
     ],
 )
 def test_checks(product_name, test_check, result):
-    store = EOSafeStore
-    product = EOProduct("my_product", storage_driver=store, url=product_name)
-    with product.open():
+    with EOSafeStore(url=product_name).open().load() as product:
+        print(product["oa01_radiance"].compute())
         assert test_check.check(product) == result

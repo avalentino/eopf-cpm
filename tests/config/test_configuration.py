@@ -3,13 +3,14 @@ from unittest import mock
 
 import pytest
 
+from eopf.common.file_utils import AnyPath
 from eopf.config.config import ConfigFileType, EOConfiguration
 from eopf.exceptions import MissingConfigurationParameterError
 
 
 @pytest.fixture
-def FOLDER_WITH_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "config")
+def clean_conf():
+    EOConfiguration.reset()
 
 
 @pytest.fixture
@@ -29,16 +30,20 @@ def SECRET_CONF_FILE(FOLDER_WITH_CONFIGS):
 
 @pytest.fixture
 def CONFIGURATION_FOLDER(OUTPUT_DIR):
-    return os.path.join(OUTPUT_DIR, "")
+    os.makedirs(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER"), exist_ok=True)
+    any = AnyPath(os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER", "eopf.toml"))
+    any.touch()
+    return os.path.join(OUTPUT_DIR, "CONFIGURATION_FOLDER")
 
 
 @pytest.mark.unit
-def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
+@pytest.mark.no_autouse_fixture
+def test_load(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     with (
         mock.patch.dict(
             os.environ,
             {
-                "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+                "EOPF_CONFIGURATION_FOLDER": FOLDER_WITH_CONFIGS,
                 "EOPF_INVALID_KEY": "environ_false_value",
                 "OTHERS": "not_parsed",
             },
@@ -53,7 +58,8 @@ def test_load(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
 
 
 @pytest.mark.unit
-def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
+@pytest.mark.no_autouse_fixture
+def test_load_ini(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     config = EOConfiguration()
     config.load_file(INI_CONF_FILE)
     assert config.eopf__configuration_folder == "ini_parsed_value"
@@ -61,26 +67,28 @@ def test_load_ini(FOLDER_WITH_CONFIGS, INI_CONF_FILE):
 
 
 @pytest.mark.unit
-def test_load_toml(FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
+@pytest.mark.no_autouse_fixture
+def test_load_toml(clean_conf, FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
     config = EOConfiguration()
-    config.load_file(TOML_CONF_FILE, config_type=ConfigFileType.TOML)
+    config.load_file(TOML_CONF_FILE, file_config_type=ConfigFileType.TOML)
     assert config.tool__eopf__configuration_folder == "toml_parsed_value"
     EOConfiguration.reset()
 
 
 @pytest.mark.unit
-def test_load_environ(FOLDER_WITH_CONFIGS):
+@pytest.mark.no_autouse_fixture
+def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
     with mock.patch.dict(
         os.environ,
         {
-            "EOPF_CONFIGURATION_FOLDER": "environ_parsed_value",
+            "EOPF_MACHIN_FOLDER": "environ_parsed_value",
             "EOPF_INVALID_KEY": "environ_false_value",
             "OTHERS": "not_parsed",
         },
     ):
         config = EOConfiguration()
         config._load_environ()
-        assert config.configuration_folder == "environ_parsed_value"
+        assert config.machin_folder == "environ_parsed_value"
         with pytest.raises(MissingConfigurationParameterError):
             config.get("machin", throws=True)
         assert config.get("machin") is None
@@ -88,7 +96,8 @@ def test_load_environ(FOLDER_WITH_CONFIGS):
 
 
 @pytest.mark.unit
-def test_load_secrets(SECRET_CONF_FILE):
+@pytest.mark.no_autouse_fixture
+def test_load_secrets(clean_conf, SECRET_CONF_FILE):
     config = EOConfiguration()
     config.load_secret_file(SECRET_CONF_FILE)
     print(config.secrets())
@@ -101,29 +110,39 @@ def test_load_secrets(SECRET_CONF_FILE):
 
 
 @pytest.mark.unit
-def test_export_list_of_requested(CONFIGURATION_FOLDER):
+@pytest.mark.no_autouse_fixture
+def test_requested_params_description(clean_conf, CONFIGURATION_FOLDER):
     with mock.patch.dict(
         os.environ,
         {
             "EOPF_CONFIGURATION_FOLDER": CONFIGURATION_FOLDER,
         },
     ):
-        os.makedirs(CONFIGURATION_FOLDER, exist_ok=True)
         config = EOConfiguration()
-        config.register_requested_parameter("foo", "bar")
+        config.register_requested_parameter("foo", "bar", description="foobar")
         config.register_requested_parameter(
-            "foo",
-            param_is_optional=True,
+            "foo1",
+            param_is_optional=False,
         )  # in case the user wants to handle the missing case
         config.register_requested_parameter("foo1")
-        config.export_list_of_requested(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
-        assert config.configuration_folder == CONFIGURATION_FOLDER
-        assert os.path.isfile(os.path.join(CONFIGURATION_FOLDER, "eopf.toml"))
+        description = config.requested_params_description()
+        print(description["optional"])
+        assert len(description["optional"]) == 1
+        assert len(description["mandatory"]) == 1
+        assert description["optional"]["foo"] == {
+            "name": "foo",
+            "optional": True,
+            "default": "bar",
+            "description": "foobar",
+        }
         EOConfiguration.reset()
 
 
 @pytest.mark.unit
-def test_register_parameter_with_default():
+@pytest.mark.no_autouse_fixture
+def test_register_parameter_with_default(
+    clean_conf,
+):
     config = EOConfiguration()
     config.register_requested_parameter("foo", "bar")
     config.register_requested_parameter("foo2", param_is_optional=False)
@@ -135,7 +154,10 @@ def test_register_parameter_with_default():
 
 
 @pytest.mark.unit
-def test_register_parameter_no_default():
+@pytest.mark.no_autouse_fixture
+def test_register_parameter_no_default(
+    clean_conf,
+):
     from eopf.exceptions.errors import MissingConfigurationParameterError
 
     config = EOConfiguration()

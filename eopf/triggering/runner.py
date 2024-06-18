@@ -1,0 +1,331 @@
+import importlib
+import os.path
+import time
+from abc import ABC
+from typing import Any, Dict
+
+from datatree import DataTree
+
+from eopf import EOConfiguration
+from eopf.common.env_utils import resolve_env_vars
+from eopf.common.file_utils import AnyPath
+from eopf.computing.abstract import ADF
+from eopf.daskconfig import init_from_eo_configuration
+from eopf.daskconfig.dask_context_manager import DaskContext
+from eopf.exceptions.errors import TriggerInvalidWorkflow
+from eopf.logging import EOLogging
+from eopf.product.conveniences import open_datatree
+from eopf.product.eo_product import EOProduct
+from eopf.store.zarr import EOZarrStore
+from eopf.triggering.parsers.breakpoint import EOBreakPointParser
+from eopf.triggering.parsers.config import EOConfigConfParser
+from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.external_module_import import EOExternalModuleImportParser
+from eopf.triggering.parsers.general import EOProcessParser
+from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
+from eopf.triggering.parsers.io import EOIOParser, PathType
+from eopf.triggering.parsers.logging import EOLoggingConfParser
+from eopf.triggering.parsers.secrets import EOSecretConfParser
+from eopf.triggering.parsers.workflow import (
+    EOProcessorWorkFlow,
+    EOTriggerWorkflowParser,
+)
+
+EOConfiguration().register_requested_parameter(
+    "triggering__validate_run",
+    True,
+    description="validate outputs of units",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_default_filename",
+    True,
+    description="Use default filename when using folder outputs, else use product.name",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_basic_logging",
+    False,
+    description="Setup a basic logging",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__load_default_logging",
+    False,
+    description="Load the default logging configuration from cpm",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__wait_before_exit",
+    0,
+    description="Wait N seconds at end of processing to analyze dask dashboard",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__use_datatree",
+    False,
+    description="Use Datatree as product type in processor unit",
+)
+
+
+class EORunner(ABC):
+    """EORunner class implement workflow execution from a given payload"""
+
+    @staticmethod
+    def run(
+        payload: dict[str, Any],
+    ) -> None:
+        """Generic method that apply the algorithm of the processing unit
+        from the payload and write the result product.
+
+        Parameters
+        ----------
+        payload: dict[str, Any]
+            dict of metadata to find and run the processing unit, create the output product
+            and write it.
+        """
+        logger = EOLogging().get_logger("eopf.triggering")
+        logger.debug(f" >> {EORunner.run.__qualname__}")
+        (
+            general_config,
+            processing_workflow,
+            io_config,
+            dask_context,
+            logging_config,
+            config,
+            secret_files,
+        ) = EORunner.extract_from_payload(payload)
+        # Worflow verifications
+        if dask_context is None:
+            logger.info("No Dask context provided in payload, using EOConfiguration")
+            dask_context = init_from_eo_configuration()
+        # i/o config
+        inputs_io_products = {p["id"]: p for p in io_config["input_products"]}
+        inputs_io_adfs = {p["id"]: p for p in io_config["adfs"]}
+        output_io_products = {p["id"]: p for p in io_config["output_products"]}
+        # Validate the workflow
+        EORunner.validate_workflow(inputs_io_adfs, inputs_io_products, output_io_products, processing_workflow)
+
+        with dask_context:
+            if dask_context is not None:
+                logger.info(f"Dask context : {dask_context}")
+            io_opened_products: dict[str, EOProduct | DataTree[Any]] = {}
+            for input_product in inputs_io_products.values():
+                logger.info(f"Opening product : {input_product}")
+                input_produt_anypath: AnyPath = input_product["path"]
+                logger.debug(f"{input_produt_anypath.__repr__()}")
+
+                if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
+                    dt = open_datatree(input_produt_anypath)
+                    io_opened_products[input_product["id"]] = dt
+                    continue
+
+                product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                if EOConfiguration().triggering__use_datatree:
+                    dt = product.to_datatree()
+                    io_opened_products[input_product["id"]] = dt
+                else:
+                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                    io_opened_products[input_product["id"]] = product
+            io_interpreted_adf: dict[str, ADF] = {}
+            for adf in inputs_io_adfs.values():
+                io_interpreted_adf[adf["id"]] = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
+
+            if EOConfiguration().triggering__validate_run:
+                logger.info("Starting workflow run_validating")
+                outputs = processing_workflow.run_validating(inputs=io_opened_products, adfs=io_interpreted_adf)
+            else:
+                logger.info("Starting workflow run")
+                outputs = processing_workflow.run(inputs=io_opened_products, adfs=io_interpreted_adf)
+            # output = processing_workflow.run(*io_input_products)
+            logger.info("Starting outputs gathering")
+            for output_unit_id, eoproduct in outputs.items():
+                if EOConfiguration().triggering__use_datatree:
+                    if isinstance(eoproduct, DataTree):
+                        eoproduct = EOProduct.from_datatree(eoproduct)
+                    else:
+                        logger.warning(
+                            "Output product is not a DataTree, product will not be formatted back to EOProduct.",
+                        )
+                        logger.warning(
+                            f"Product type: {type(eoproduct)}",
+                        )
+                output_id: str = output_unit_id.split(".")[1]
+                try:
+                    output_io_param = output_io_products[output_id]
+                except KeyError as e:
+                    raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
+                store = output_io_param["store_class"]
+                storage_options = output_io_param["store_params"]
+                if output_io_param["type"] == PathType.Folder:
+                    if EOConfiguration().triggering__use_default_filename:
+                        product_name = ""
+                    else:
+                        product_name = eoproduct.name if eoproduct.name is not None else ""
+                    dirpath_anypath: AnyPath = output_io_param["path"]
+                else:
+                    dirpath_anypath = output_io_param["path"].dirname()
+                    product_name = output_io_param["path"].basename
+                if not dirpath_anypath.exists():
+                    dirpath_anypath.mkdir()
+                output_store = store(url=dirpath_anypath).open(mode=output_io_param["opening_mode"], **storage_options)
+                # This will write the product
+                logger.info(
+                    f"Writing eoproduct {product_name} to {dirpath_anypath}/{product_name} "
+                    f"with params {storage_options}",
+                )
+                if EOConfiguration().has_value("dask__export_graphs"):
+                    folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
+                    logger.info("EOVariables Dask graphs export requested in {folder}")
+                    eoproduct.export_dask_graph(folder)
+                output_store[product_name] = eoproduct
+            logger.info("Computation finished and output products written !")
+            # Wait to let the user check the local dask dashboard
+            logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
+            if isinstance(dask_context, DaskContext) and dask_context.client is not None:
+                logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
+            time.sleep(EOConfiguration().triggering__wait_before_exit)
+
+    @staticmethod
+    def validate_workflow(
+        inputs_io_adfs: Dict[str, Any],
+        inputs_io_products: Dict[str, Any],
+        output_io_products: Dict[str, Any],
+        processing_workflow: EOProcessorWorkFlow,
+    ) -> None:
+        # Do some verification
+        for requested_input, units_requesting in processing_workflow.requested_io_inputs.items():
+            if requested_input not in inputs_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_input} input is requested for {units_requesting}"
+                    f" but is not available in I/O configuration",
+                )
+        for requested_adf, units_requesting in processing_workflow.requested_io_adfs.items():
+            if requested_adf not in inputs_io_adfs:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_adf} adf input is requested for {units_requesting}"
+                    f" but is not available in I/O adf configuration",
+                )
+        for requested_output, units_requesting in processing_workflow.requested_io_outputs.items():
+            if requested_output not in output_io_products:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested for {units_requesting}"
+                    f" but is not available in I/O configuration",
+                )
+            if len(units_requesting) > 1 and output_io_products[requested_output]["type"] != PathType.Folder:
+                raise TriggerInvalidWorkflow(
+                    f"{requested_output} output is requested multiple times for {units_requesting}"
+                    f" but is not a folder type",
+                )
+        # verify conf
+        EOConfiguration().validate_mandatory_parameters(throws=True)
+
+    @staticmethod
+    def extract_from_payload(
+        payload: dict[str, Any],
+    ) -> tuple[dict[str, Any], EOProcessorWorkFlow, dict[str, Any], DaskContext, list[str], list[str], list[str]]:
+        """Retrieve all the information from the given payload
+
+        the payload should have this keys:
+
+            * 'workflow': describe the processing workflow to run
+            * 'breakpoints': configure workflow element as breakpoint
+            * 'I/O': configure Input/Output element
+            * 'dask_context': configure dask scheduler and execution
+            * 'logging': configure logging ( optional)
+            * 'config' : configure all (optional)
+
+        See :ref:`triggering-usage`
+
+        Parameters
+        ----------
+        payload: dict[str, Any]
+
+        Returns
+        -------
+        tuple:
+            All component corresponding to the metadata
+        """
+        # resolve all env_vars in the payload
+        payload = resolve_env_vars(payload)
+
+        # first load the config
+        result = EOProcessParser(EOConfigConfParser).parse(payload)
+        config = result["config"]
+        # register the provided configuration files
+        for conf in config:
+            EOConfiguration().load_file(conf)
+        # secrets
+        result = EOProcessParser(EOSecretConfParser).parse(payload)
+        secret_files = result["secret"]
+        # register the provided secret files
+        for sec in secret_files:
+            EOConfiguration().load_secret_file(sec)
+        # first load the config
+        result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
+        general_config = result["general_configuration"]
+        for d in general_config:
+            # register the dict
+            EOConfiguration().load_dict(d)
+        # Additional imports
+        additional_imported_modules = EOProcessParser(EOExternalModuleImportParser).parse(payload)["external_modules"]
+        import_external_modules(additional_imported_modules)
+        # basic config ?
+        if EOConfiguration().triggering__use_basic_logging:
+            EOLogging.setup_basic_config()
+        # then load the logging
+        result = EOProcessParser(EOLoggingConfParser).parse(payload)
+        logging_config = result["logging"]
+        if EOConfiguration().triggering__load_default_logging:
+            EOLogging().enable_default_conf()
+        # register the provided logging_config
+        for log_conf in logging_config:
+            EOLogging().register_cfg(os.path.splitext(os.path.basename(log_conf))[0], log_conf)
+        # Load the other elements ( breakpoints, workflow, I/O)
+        PARSERS = (
+            EOBreakPointParser,
+            EOTriggerWorkflowParser,
+            EOIOParser,
+            EODaskContextParser,
+        )
+        result = EOProcessParser(*PARSERS).parse(payload)
+        # Worflow stuff
+        dask_context = result["dask_context"]
+        io_config = result["I/O"]
+        processing_workflow = result["workflow"]
+
+        return (
+            general_config,
+            processing_workflow,
+            io_config,
+            dask_context,
+            logging_config,
+            config,
+            secret_files,
+        )
+
+
+def import_external_modules(module_list: list[dict[str, str]]) -> None:
+    """
+    Import external modules
+    Parameters
+    ----------
+    module_list : list of modules to load
+
+    Returns
+    -------
+
+    """
+    logger = EOLogging().get_logger("eopf.runner.external_module_import")
+    global_dict = globals()
+    for module in module_list:
+        try:
+            # Determine the name to use in the global namespace
+            module_name_in_globals = module["alias"] if module["alias"] else module["name"]
+            module_name = module["name"]
+            imported_module = importlib.import_module(module_name)
+            global_dict[module_name_in_globals] = imported_module
+            logger.info(f"Module {module_name} loaded successfully as {module_name_in_globals}")
+            if module["nested"]:
+                # Optionally, you can also inject specific attributes of the module
+                for attribute_name in dir(imported_module):
+                    # don't load private attr
+                    if not attribute_name.startswith("_"):
+                        global_dict[attribute_name] = getattr(imported_module, attribute_name)
+        except ModuleNotFoundError as err:
+            raise TriggerInvalidWorkflow(f"Module {module_name} not found") from err

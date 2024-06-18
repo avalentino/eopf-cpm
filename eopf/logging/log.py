@@ -78,7 +78,11 @@ class EOLogging(object):
         return self._cfgs
 
     @staticmethod
-    def setup_basic_config(level: Optional[int], format: Optional[str], file: Optional[str]) -> None:
+    def setup_basic_config(
+        level: Optional[int] = None,
+        format: Optional[str] = None,
+        file: Optional[str] = None,
+    ) -> None:
         from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
 
         if format is None:
@@ -340,5 +344,5 @@ class EOLogging(object):
                 )
             logger.setLevel(level_str)
 
-        logger.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
+        logging.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger

@@ -1,4 +1,11 @@
 # Example TOML Configuration File
+[triggering]
+validate_run = true
+use_default_filename = true
+use_basic_logging = false
+load_default_logging = false
+wait_before_exit = 0
+use_datatree = false
 
 [general]
 title = "My Application"
@@ -12,16 +19,25 @@ username = "admin"
 password = "secretpassword"
 
 [logging]
-level = "critical"
+level = "DEBUG"
 enabled = true
 file = "/path/to/logfile.txt"
 
 [accessors.memmap]
 packet_cache_size = 20000
 
+[store.convert]
+use_multithreading=true
+
+[dask_context]
+cluster_type = "local"
+[dask_context.cluster_config]
+threads_per_worker = 1
+
 [product]
 mask_apply=true
 scale_apply=true
+mask_and_scale = true
 
 [users]
 [[users.admin]]

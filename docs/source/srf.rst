@@ -1,9 +1,9 @@
 Software Reuse File
 ===================
 
-This section constitutes the Software Reuse File for the EOPF CPM.
+This section constitutes the Software Reuse File for the eopf-cpm.
 
-The EOPF-CPM dependencies are listed in the following table.
+The eopf-cpm dependencies are listed in the following table.
 
 .. The parameters in the below tables need some special attention.
    Mainly, the names of the libraries are ignored by the spell checker.

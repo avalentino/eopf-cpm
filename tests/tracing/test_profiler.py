@@ -4,6 +4,7 @@ from pstats import Stats
 import dask.array as da
 import pytest
 
+from eopf.daskconfig import ClusterType, DaskContext
 from eopf.exceptions import DaskProfilerError, SingleThreadProfilerError
 from eopf.tracing import dask_profiler, single_thread_profiler
 
@@ -112,17 +113,13 @@ def test_single_thread_profiler_disabled(OUTPUT_DIR):
     )
     def just_a_simple_dask_func():
         # some dask computation
-        from dask.distributed import Client, LocalCluster
-
-        with LocalCluster(
-            n_workers=1,
-            processes=False,
-            threads_per_worker=1,
-            memory_limit="10Mb",
-        ) as cluster, Client(cluster) as client:
+        with DaskContext(
+            ClusterType.LOCAL,
+            cluster_config={"n_workers": 1, "processes": False, "threads_per_worker": 1, "memory_limit": "10Mb"},
+        ) as ctx:
+            print(ctx)
             x = da.arange(10, chunks=10)
             result = x.sum().compute()
-            client.close()
             return result
 
     # test that the disabled decorator does override the return of the decorated function
@@ -145,17 +142,13 @@ def test_dask_profiler_disabled(OUTPUT_DIR):
     )
     def just_a_simple_dask_func():
         # some dask computation
-        from dask.distributed import Client, LocalCluster
-
-        with LocalCluster(
-            n_workers=1,
-            processes=False,
-            threads_per_worker=1,
-            memory_limit="10Mb",
-        ) as cluster, Client(cluster) as client:
+        with DaskContext(
+            ClusterType.LOCAL,
+            cluster_config={"n_workers": 1, "processes": False, "threads_per_worker": 1, "memory_limit": "10Mb"},
+        ) as ctx:
+            print(ctx)
             x = da.arange(10, chunks=10)
             result = x.sum().compute()
-            client.close()
             return result
 
     # test that the disabled decorator does override the return of the decorated function

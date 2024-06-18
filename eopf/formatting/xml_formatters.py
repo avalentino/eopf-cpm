@@ -1,4 +1,3 @@
-import warnings
 from re import search
 from typing import Any, List
 
@@ -13,7 +12,7 @@ from .abstract import EOAbstractXMLFormatter
 class ToBands(EOAbstractXMLFormatter):
     name = "to_bands"
 
-    def format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
         bands_set = set()
         for element in xpath_input:
             band_id = int(element.attrib["bandId"])
@@ -24,7 +23,7 @@ class ToBands(EOAbstractXMLFormatter):
 class ToDetectors(EOAbstractXMLFormatter):
     name = "to_detectors"
 
-    def format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
         detectors_set = set()
         for element in xpath_input:
             detector_id = int(element.attrib["detectorId"])
@@ -36,21 +35,21 @@ class ToDetectors(EOAbstractXMLFormatter):
 class ToMean(EOAbstractXMLFormatter):
     name = "to_mean"
 
-    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return numpy.mean([float(element.text) for element in xpath_input])
 
 
 class ToList(EOAbstractXMLFormatter):
     name = "to_list"
 
-    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return [float(element.text) for element in xpath_input]
 
 
 class ToListStr(EOAbstractXMLFormatter):
     name = "to_list_str"
 
-    def format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
         return [element for element in xpath_input]
 
 
@@ -63,7 +62,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             childs = node.xpath(path, namespaces=self.namespaces)
         except lxml.etree.XPathEvalError:
             childs = []
-            warnings.warn("The product history is probaly missing namespaces.")
+            self._logger.warning("The product history is probaly missing namespaces.")
         if len(childs) > 0:
             return str(childs[0])
         else:
@@ -81,15 +80,17 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 childs = node.xpath(f"{self.safe_namespace}:resource", namespaces=self.namespaces)
             except lxml.etree.XPathEvalError:
                 childs = []
-                warnings.warn("The product history is probaly missing namespaces.")
+                self._logger.warning("The product history is probaly missing namespaces.")
             for child in childs:
                 role = self.get_attr(child, "@role")
                 input = self.transform(
                     self.get_attr(child, "@name"),
                     self.get_attr(child, "@role"),
-                    child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)[0]
-                    if len(child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)) > 0
-                    else None,
+                    (
+                        child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)[0]
+                        if len(child.xpath(f"{self.safe_namespace}:processing", namespaces=self.namespaces)) > 0
+                        else None
+                    ),
                     accu,
                 )
                 if input == "":
@@ -123,7 +124,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             pass
         return output
 
-    def format(self, packed_data) -> Any:  # type: ignore
+    def _format(self, packed_data) -> Any:  # type: ignore
         """
 
         Parameters
@@ -183,7 +184,7 @@ class ToBoolInt(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_bool_int"
 
-    def format(self, xpath_input: Any) -> int:
+    def _format(self, xpath_input: Any) -> int:
         low_input = xpath_input[0].lower()
         if low_input in ["true"]:
             return 1

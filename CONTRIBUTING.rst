@@ -44,7 +44,7 @@ Testing
 Test are written using `pytest`_ and provided in the ``tests`` folder.
 To run all the tests, be sure to have the needed data or filter them by marks (described below).
 
-Also, we use marking to categorize tests, thus we are able to run unit tests and integration tests.
+Also, we use marking to categorise tests, thus we are able to run unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
@@ -113,7 +113,11 @@ To ensure that our code follows the coding guide lines, we use:
 Typing
 ======
 
-To check that our python code is well typed, we use `mypy`_, with the configuration provide in the ``.mypy.ini`` file.
+Please find a few guidelines for typing:
+- If you can't use a precise type for some reason, use keyword ``Any``
+- Try to limit the use of keyword ``ignore`` (use it only if it is necessary and if no other types can be used)
+
+To check that your python code is well typed, use `mypy`_, with the configuration provided in the ``.mypy.ini`` file.
 
 Documentation
 =============

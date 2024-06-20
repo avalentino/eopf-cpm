@@ -500,8 +500,8 @@
                 ],
                 "attributes": {
                     "standard_name": "time",
-                    "long_name": "Synthesis time",
-                    "units": "minutes since start_time",
+                    "long_name": "Synthesis time since start time",
+                    "units": "minutes",
                     "fill_value": 4294967295,
                     "short_name": "tg",
                     "dimensions": "latitude longitude"

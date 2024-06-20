@@ -295,7 +295,7 @@
                 "attributes": {
                     "standard_name": "total_column_ozone",
                     "long_name": "Total column ozone",
-                    "units": "atm.cm",
+                    "units": "cm",
                     "valid_min": 0,
                     "valid_max": 254,
                     "fill_value": 255,
@@ -386,7 +386,7 @@
                 ],
                 "attributes": {
                     "standard_name": "solar_azimuth_angle",
-                    "long_name": "Solar azimuth angle",
+                    "long_name": "Sun azimuth angle",
                     "units": "degrees",
                     "valid_min": -120,
                     "valid_max": 120,
@@ -409,7 +409,7 @@
                 ],
                 "attributes": {
                     "standard_name": "solar_zenith_angle",
-                    "long_name": "Solar zenith angle",
+                    "long_name": "Sun zenith angle",
                     "units": "degrees",
                     "valid_min": 0,
                     "valid_max": 180,

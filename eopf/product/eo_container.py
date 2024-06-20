@@ -1,11 +1,11 @@
 from typing import (
-    TYPE_CHECKING,
     Any,
     ItemsView,
     Iterable,
     Iterator,
     KeysView,
     Optional,
+    Self,
     Union,
     ValuesView,
 )
@@ -17,10 +17,8 @@ from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreMissingAttr
 from eopf.product.eo_object import EOObject
+from eopf.product.eo_product import EOProduct
 from eopf.product.rendering import renderer
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_product import EOProduct
 
 
 class EOContainer(EOObject):
@@ -30,7 +28,7 @@ class EOContainer(EOObject):
     """
 
     @staticmethod
-    def create_from_products(name: str, products: Iterable["EOProduct"]) -> "EOContainer":
+    def create_from_products(name: str, products: Iterable["EOProduct" | Self]) -> "EOContainer":
         """
 
         Parameters
@@ -57,8 +55,8 @@ class EOContainer(EOObject):
         **kwargs: Any,
     ) -> None:
         super().__init__(name, **kwargs)
-        self._prod_dict: dict[str, "EOProduct"] = {}
-        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else dict()
+        self._prod_dict: dict[str, "EOProduct" | Self] = {}
+        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         if type is not None:
             self._attrs["stac_discovery"]["eopf:type"] = type
         self._declare_as_container()
@@ -69,13 +67,13 @@ class EOContainer(EOObject):
             self._add_product_to_links(prod)
         return self._attrs
 
-    def __setitem__(self, key: str, value: "EOProduct") -> None:
+    def __setitem__(self, key: str, value: "EOProduct" | Self) -> None:
         from eopf.product import EOProduct
 
         if len(key) == 0:
             raise KeyError("Empty key is not accepted in eocontainer")
-        if not isinstance(value, EOProduct):
-            raise TypeError(f"Only EOProducts accepted in EOContainer not {type(value)}")
+        if not isinstance(value, (EOProduct | EOContainer)):
+            raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
         if len(value.name) == 0:
             raise KeyError("Products with empty name are not accepted in eocontainer")
 
@@ -97,14 +95,14 @@ class EOContainer(EOObject):
         self._prod_dict[key] = value
         self._add_product_to_links(value)
 
-    def __getitem__(self, item: str) -> "EOProduct":
+    def __getitem__(self, item: str) -> "EOProduct" | Self:
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
         self._remove_product_to_links(self._prod_dict[key])
         del self._prod_dict[key]
 
-    def __iter__(self) -> Iterator["EOProduct"]:
+    def __iter__(self) -> Iterator["EOProduct" | Self]:
         yield from iter(self._prod_dict)
 
     def __len__(self) -> int:
@@ -114,7 +112,7 @@ class EOContainer(EOObject):
         return self.__repr__()
 
     def __repr__(self) -> str:
-        return f"[EOProduct]{hex(id(self))}"
+        return f"[EOContainer]{hex(id(self))}"
 
     def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current container displaying the tree.
@@ -149,16 +147,19 @@ class EOContainer(EOObject):
         else:
             indent = ""
         for v in cont.items():
-            print(f"{indent}└───Products {v[0]}")
+            if isinstance(v[1], EOProduct):
+                print(f"{indent}└───Product {v[0]}")
+            else:
+                print(f"{indent}└───Container {v[0]}")
             v[1]._print_tree_structure(v, level + 1, detailed)
 
-    def items(self) -> ItemsView[str, "EOProduct"]:
+    def items(self) -> ItemsView[str, "EOProduct" | Self]:
         yield from self._prod_dict.items()
 
     def keys(self) -> KeysView[str]:
         yield from self._prod_dict.keys()
 
-    def values(self) -> ValuesView["EOProduct"]:
+    def values(self) -> ValuesView["EOProduct" | Self]:
         yield from self._prod_dict.values()
 
     def validate(self) -> None:
@@ -242,12 +243,12 @@ class EOContainer(EOObject):
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         self._attrs.setdefault("other_metadata", dict()).setdefault("eopf:category", "eocontainer")
 
-    def _add_product_to_links(self, prod: "EOProduct") -> None:
+    def _add_product_to_links(self, prod: "EOProduct" | Self) -> None:
         link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         if prod.name not in link_list:
             link_list.append(prod.name)
 
-    def _remove_product_to_links(self, prod: "EOProduct") -> None:
+    def _remove_product_to_links(self, prod: "EOProduct" | Self) -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
 
     @staticmethod

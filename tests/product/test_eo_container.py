@@ -84,6 +84,27 @@ def container(product) -> EOContainer:
     return cont
 
 
+@pytest.fixture
+def nested_container(product) -> EOContainer:
+    cont = EOContainer.create_from_products("test", [product])
+    cont.attrs["stac_discovery"] = {
+        "properties": {
+            "eopf:type": "S02MSIL1C",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "eopf:timeline": "NR",
+        },
+    }
+    nest_cont = EOContainer("nested")
+    nest_twice = EOContainer("nested_twice")
+    nest_cont["sub"] = cont
+    nest_cont["produ"] = product
+    nest_twice["twice"] = nest_cont
+    return nest_twice
+
+
 @pytest.mark.unit
 def test_empty_container():
     eocontainer = EOContainer("test")
@@ -93,12 +114,16 @@ def test_empty_container():
 
 
 @pytest.mark.unit
-def test_add_product_container(product):
+def test_add_product_container(product, container):
     with pytest.raises(TypeError):
         eocontainer = EOContainer("test")
         eocontainer["test"] = "string"
     eocontainer = EOContainer("test")
     eocontainer["test"] = product
+    eocontainer["nest"] = container
+    assert len(eocontainer) == 2
+    assert isinstance(eocontainer["nest"], EOContainer)
+    assert isinstance(eocontainer["test"], EOProduct)
 
 
 @pytest.mark.unit
@@ -266,3 +291,14 @@ def test_hierarchy_html(container: EOContainer):
     print("-------------------------------------------------------------")
     print(result_structure)
     assert tree_structure == result_structure
+
+
+@pytest.mark.unit
+def test_nested_container(nested_container):
+    assert "twice" in nested_container
+    assert isinstance(nested_container["twice"], EOContainer)
+    assert "produ" in nested_container["twice"]
+    assert isinstance(nested_container["twice"]["produ"], EOProduct)
+    assert "sub" in nested_container["twice"]
+    assert isinstance(nested_container["twice"]["sub"], EOContainer)
+    print(nested_container.tree())

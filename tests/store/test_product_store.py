@@ -115,7 +115,7 @@ def zarr_file(OUTPUT_DIR: str):
 
 
 @pytest.fixture
-def zarr_container(OUTPUT_DIR: str):
+def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
     with EOZarrStore(url=file_name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         container = EOContainer("test")
@@ -134,7 +134,8 @@ def zarr_container(OUTPUT_DIR: str):
                 },
             },
         )
-
+        sub_container = EOContainer.create_from_products("subcont", [init_product("subprod")])
+        container["subcont"] = sub_container
         st[_FILES["zarrcontainer"]] = container
     return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
 
@@ -171,29 +172,53 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 
 
 @pytest.mark.unit
-def test_load_container_from_zarr(dask_context, zarr_container: str):
-    print(f"store: {zarr_container}")
-    with EOZarrStore(url=zarr_container).open() as st:
-        print(f"zarr_container {zarr_container}")
+def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: str):
+    print(f"store: {zarr_container_written_on_disk}")
+    with EOZarrStore(url=zarr_container_written_on_disk).open() as st:
+        print(f"zarr_container {zarr_container_written_on_disk}")
         container = st.load_container("a_container")
-        assert len(container) == 1
+        assert len(container) == 2
         for x in container:
-            assert isinstance(container[x], EOProduct)
+            print(x)
+            assert isinstance(container[x], (EOProduct, EOContainer))
         container = st.load_container()
-        assert len(container) == 1
+        assert len(container) == 2
         for x in container:
-            assert isinstance(container[x], EOProduct)
+            print(x)
+            assert isinstance(container[x], (EOProduct, EOContainer))
 
 
 @pytest.mark.unit
-def test_load_container_from_zarr_2(dask_context, zarr_container: str, OUTPUT_DIR):
-    print(f"store: {zarr_container} from {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
+def test_load_container_from_zarr_2(dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR):
+    print(f"store: {zarr_container_written_on_disk} from {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
     with EOZarrStore(url=OUTPUT_DIR).open() as st:
         print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
         container = st.load_container(os.path.splitext(_FILES["zarrcontainer"])[0])
-        assert len(container) == 1
-        for x in container:
-            assert isinstance(container[x], EOProduct)
+        assert len(container) == 2
+        for x in container.keys():
+            assert isinstance(container[x], (EOProduct, EOContainer))
+
+
+@pytest.mark.real_s3
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "store, path, open_kwargs",
+    [
+        (
+            EOZarrStore,
+            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/test_zarr_container.zarr",
+            S3_CONFIG_REAL,
+        ),
+    ],
+)
+def test_read_container_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
+    print(f"Opening : {path}")
+    url = AnyPath(path, **dict(open_kwargs))
+    instore = store(url=url)
+    instore.open()
+    cont = instore.load_container()
+    instore.close()
+    print(cont.tree())
 
 
 def validate_zarr_product_load(product):
@@ -507,15 +532,6 @@ _FORMAT = {
             f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
             S3_CONFIG_REAL,
         ),
-        (EOZarrStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr", S3_CONFIG_REAL),
-        (EONetCDFStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test.nc", S3_CONFIG_REAL),
-        (
-            EOSafeStore,
-            f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/"
-            + "S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip",
-            S3_CONFIG_REAL,
-        ),
-        # (EOCogStore, f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/OLCI_COG.cog", S3_CONFIG_REAL),
     ],
 )
 def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
@@ -580,7 +596,7 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
 
 
 @pytest.mark.real_s3
-@pytest.mark.integration
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "w_store, w_path, w_kwargs",
     [

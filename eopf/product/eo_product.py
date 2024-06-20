@@ -84,7 +84,7 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        # incoming attrs doesn't have the eopf:type tag
+        # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
         self._name: str = name
@@ -155,7 +155,7 @@ class EOProduct(EOGroup):
     def get_default_file_name_no_extension(self) -> str:
         """
         get the default filename using the convention :
-            - Take eopf:type or internal product_type (8 characters, see #97)
+            - Take product:type or internal product_type (8 characters, see #97)
             - Add "_"
             - Take start_datetime as YYYYMMDDTHHMMSS
             - Add "_"
@@ -185,9 +185,9 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "eopf:type" not in attributes_dict["stac_discovery"]:
-                raise StoreMissingAttr("Missing product type and eopf:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+            if "product:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and product:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["product:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -263,16 +263,16 @@ class EOProduct(EOGroup):
 
         Returns
         -------
-        product type coming from attribute ["stac_discovery"]["properties"]["eopf:type"]
+        product type coming from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["eopf:type"] = intype
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
     def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
         self._logger.warning(

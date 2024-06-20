@@ -205,7 +205,7 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S03HKML0_)",
+                "product:type": "Text(S03HKML0_)",
                 "eopf:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
                 "processing:software": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software/@name",

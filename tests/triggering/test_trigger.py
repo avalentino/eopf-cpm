@@ -100,7 +100,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
         )
         print(units_classes)
         print(parameters)
-        assert all((unit.processing_unit.__class__.__name__ in units_classes) for unit in processing_unit.workflow)
+        assert all((unit.eoqc_unit.__class__.__name__ in units_classes) for unit in processing_unit.workflow)
 
         for unit in processing_unit.workflow:
             for unit_payload in payload["workflow"]:
@@ -113,7 +113,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
                     )
 
     else:
-        assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
+        assert processing_unit.workflow[0].eoqc_unit.__class__.__name__ == payload["workflow"].get(
             "processing_unit",
         )
         assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
@@ -158,11 +158,12 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
+        mrun.return_value = {"out": init_product("")}
         with mock.patch(
             "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
+        ) as mmand:
+            mmand.return_value = ["in1"]
             r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     print(r.output)
@@ -359,11 +360,11 @@ def test_extract_payload(trigger_class, payload):
             *[(unit["processing_unit"], unit.get("parameters", {})) for unit in payload["workflow"]],
         )
         assert all(
-            (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
+            (unit.eoqc_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
             for unit in processing_unit.workflow
         )
     else:
-        assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
+        assert processing_unit.workflow[0].eoqc_unit.__class__.__name__ == payload["workflow"].get(
             "processing_unit",
         )
         assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})

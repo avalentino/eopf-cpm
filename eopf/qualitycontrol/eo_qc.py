@@ -217,7 +217,7 @@ class EOQCProcessingUnitRunner(EOQC):
         The message if the quality check fail.
     module: str
         Path to the module to execute.
-    processing_unit: str
+    eoqc_unit: str
         Processing unit to be executed int the module.
     parameters: dict[str, Any]
         Parameters use by the processing unit.
@@ -238,7 +238,7 @@ class EOQCProcessingUnitRunner(EOQC):
         Status of the quality check, true if it is ok, false if not or if the quality check was not executed.
     module: str
         Path to the module to execute.
-    processing_unit: str
+    eoqc_unit: str
         Processing unit to be executed int the module.
     parameters: dict[str, Any]
         Parameters use by the processing unit.
@@ -253,23 +253,23 @@ class EOQCProcessingUnitRunner(EOQC):
         message_if_passed: str,
         message_if_failed: str,
         module: str,
-        processing_unit: str,
+        eoqc_unit: str,
         parameters: dict[str, Any],
         aux_data: dict[str, Any],
     ) -> None:
         super().__init__(check_id, check_version, message_if_passed, message_if_failed)
         self.module = module
-        self.processing_unit = processing_unit
+        self.eoqc_unit = eoqc_unit
         self.parameters = parameters
         self.aux_data = aux_data
 
     # docstr-coverage: inherited
     def check(self, eoproduct: EOProduct) -> bool:
         module = importlib.import_module(self.module)
-        punit_class = getattr(module, self.processing_unit)
+        punit_class = getattr(module, self.eoqc_unit)
         pu = punit_class()
         if not isinstance(pu, EOQCUnit):
-            raise TypeError(f"{self.module}/{self.processing_unit} is not a valid EOQCUnit")
+            raise TypeError(f"{self.module}/{self.eoqc_unit} is not a valid EOQCUnit")
         output = pu.run(input=eoproduct, parameters=self.parameters, aux_data=self.aux_data)
-        self._status = output.attrs[self.processing_unit]["status"]
+        self._status = output.attrs[self.eoqc_unit]["status"]
         return self.status

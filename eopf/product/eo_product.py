@@ -164,12 +164,12 @@ class EOProduct(EOGroup):
             - Take the last character of "platform"  (A or B)
             - Take sat:relative_orbit (between 000 and 999)
             - Add "_"
-            - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Take product:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
             - Add "."
             - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
         """
-        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
+        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "product:timeline"]
         filename = ""
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -203,14 +203,14 @@ class EOProduct(EOGroup):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
+        if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif attributes_dict_properties["product:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
+        elif attributes_dict_properties["product:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr("Unrecognized product:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"

@@ -891,7 +891,7 @@ as defined in the next section.
 The product type in the file name is linked to the corresponding json
 mapping data structure in the eopf-cpm.
 
-The product type is also available in the STAC discovery metadata eopf:type.
+The product type is also available in the STAC discovery metadata product:type.
 
  
 
@@ -921,10 +921,10 @@ RRR relative orbit number or pass/track number for MWR&SRAL, 000..999
 X auxiliary data consolidation level, T (forecasT) or S (analysiS),
 (S and T are used instead of A and F to distinguish them from the
 hexadecimal number and from the platform identifier); note that this
-field is based on the eopf:timeline metadata.
-- eopf:timeline = NRT  <==>  X = T
-- eopf:timeline = STC  <==>  X = _
-- eopf:timeline = NTC  <==>  X = S
+field is based on the product:timeline metadata.
+- product:timeline = NRT  <==>  X = T
+- product:timeline = STC  <==>  X = _
+- product:timeline = NTC  <==>  X = S
 
 For product types where the auxiliary data quality level is not applicable, X is‘\_’.
 
@@ -3329,11 +3329,11 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - {"F1": 1000, "stripe A": 500, "stripe B": 500}
      - list of ground resolutions in m
      - EO
-   * - eopf:type
+   * - product:type
      - S03SLSLST
      - EOPF product type
      - ER
-   * - eopf:timeline
+   * - product:timeline
      - STC
      - processing timeline (e.g. STC, NTC, NRT)
      - EO

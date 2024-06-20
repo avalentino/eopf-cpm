@@ -549,7 +549,7 @@
     </metadataObject>
     <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">Not Available<metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">Not Available<xmlData>Not Available<ns2:generalProductInformation>Not Available<ns2:productName>{{ PRODUCT['stac_discovery']['id'] }}</ns2:productName>
             <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['product:type'] }}</ns2:productType>
-            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns2:timeliness>
+            <ns2:timeliness>{{ PRODUCT['stac_discovery']['properties']['product:timeline'] }}</ns2:timeliness>
             <ns2:baselineCollection>{{ PRODUCT['stac_discovery']['collection'] }}</ns2:baselineCollection>
             <ns2:processingBaseline>{{ PRODUCT['stac_discovery']['properties']['eopf:baseline'] }}</ns2:processingBaseline>
             <ns2:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns2:creationTime>

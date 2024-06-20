@@ -52,9 +52,9 @@ class EOExtractRoiUnit(EOProcessingUnit):
         import ast
 
         # return the ROI
-        ret: dict[str, EOProduct | EOContainer] = {}
+        ret: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
         for key, eoproduct in inputs.items():
-            if isinstance(eoproduct, EOContainer):
+            if isinstance(eoproduct, (EOContainer, DataTree)):
                 raise TypeError("EOContainer not allowed on this processing Unit")
             ret[key] = eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
         return ret
@@ -92,12 +92,16 @@ class EORechunkingUnit(EOProcessingUnit):
         """
         chunks: Dict[str, int] = kwargs["chunks"]
         for key, eoproduct in inputs.items():
-            if isinstance(eoproduct, EOContainer):
-                for prod_keys in eoproduct.keys():
-                    self.rechunk_all_variables(eoproduct[prod_keys], chunks)
-            elif isinstance(inputs, EOProduct):
-                self.rechunk_all_variables(eoproduct, chunks)
+            if not isinstance(eoproduct, DataTree):
+                self.rechunk_product(eoproduct, chunks)
         return inputs
+
+    def rechunk_product(self, prod: EOProduct | EOContainer, chunks: Dict[str, int]) -> None:
+        if isinstance(prod, EOContainer):
+            for prod_keys in prod.keys():
+                self.rechunk_product(prod[prod_keys], chunks)
+        elif isinstance(prod, EOProduct):
+            self.rechunk_all_variables(prod, chunks)
 
     def rechunk_all_variables(
         self,

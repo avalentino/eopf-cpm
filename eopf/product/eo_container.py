@@ -229,6 +229,10 @@ class EOContainer(EOObject):
         )
         return filename
 
+    def export_dask_graph(self, folder: AnyPath) -> None:
+        for v in self:
+            v.export_dask_graph(folder)
+
     @property
     def is_root(self) -> "bool":
         """

@@ -137,7 +137,7 @@ class EORunner(ABC):
 
             if EOConfiguration().triggering__validate_run:
                 logger.info("Starting workflow run_validating")
-                outputs: dict[str, EOProduct | EOContainer] = processing_workflow.run_validating(
+                outputs: dict[str, EOProduct | EOContainer | DataTree[Any]] = processing_workflow.run_validating(
                     inputs=io_opened_products,
                     adfs=io_interpreted_adf,
                 )

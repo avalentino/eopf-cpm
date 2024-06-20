@@ -1,12 +1,14 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any, Optional, Union
 
 from datatree import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
+
+DataType = Union[EOProduct, DataTree[Any]]
 
 
 @dataclass
@@ -133,10 +135,10 @@ class EOProcessingUnit(EOProcessingBase):
     @abstractmethod
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
+        inputs: dict[str, DataType],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:  # pragma: no cover
+    ) -> dict[str, DataType]:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
@@ -157,11 +159,11 @@ class EOProcessingUnit(EOProcessingBase):
 
     def run_validating(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
+        inputs: dict[str, DataType],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
-        """Transforms input products into a new valid EOProduct with new variables.
+    ) -> dict[str, DataType]:
+        """Transforms input products into a new valid EOProduct/EOContainer/DataTree with new variables.
 
         Parameters
         ----------
@@ -194,7 +196,7 @@ class EOProcessingUnit(EOProcessingBase):
         self.validate_output_products(result_product)
         return result_product
 
-    def validate_output_products(self, products: dict[str, EOProduct | DataTree[Any]]) -> None:
+    def validate_output_products(self, products: dict[str, DataType]) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

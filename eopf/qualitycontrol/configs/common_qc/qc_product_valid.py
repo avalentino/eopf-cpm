@@ -1,25 +1,21 @@
-from typing import Any, Optional
+from typing import Any
 
-from datatree import DataTree
-
-from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import ADF
 from eopf.product import EOProduct
+from eopf.qualitycontrol.abstract import EOQCUnit
 
 
-class QC_Product_Valid(EOProcessingUnit):
+class QC_Product_Valid(EOQCUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        input: EOProduct,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
+    ) -> EOProduct:
         ret = False
 
-        if inputs["in"].is_valid():
+        if input.is_valid():
             ret = True
 
         output = EOProduct(QC_Product_Valid.__name__)
         output.attrs[QC_Product_Valid.__name__] = {"status": ret}
 
-        return {"out": output}
+        return output

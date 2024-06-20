@@ -159,28 +159,28 @@ class EOSafeStore(EOProductStore):
 
         coords_dict = dict()
 
-        for coord_description in self._coords_list:
-            if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
-                # TBD, harmonisation, attributes should be under transform not directly under the eoeo_obj_description
-                coord_dims = coord_description["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["transform"]["attributes"]:
-                coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["transform"]:
-                coord_dims = coord_description["transform"]["dimensions"]
-            else:
-                self._logger.warning(
-                    f'{coord_description["source_path"]} is missing dimensions',
-                    MappingMissingDimensionsWarning,
-                )
-                return eov
-
-            if self._is_coord(eov.dims, coord_dims):
-                _, coord_name = coord_description["target_path"].split(":")
-                coord = self._get_eo_obj(coord_description)
-                if coord is not None and isinstance(coord, EOVariable):
-                    coords_dict[coord_name] = (coord_dims, coord.data.data)
-
         try:
+            for coord_description in self._coords_list:
+                if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
+                    # TBD, harmonisation, attributes should be under transform not directly under the eo_obj_description
+                    coord_dims = coord_description["attributes"]["dimensions"].split(" ")
+                elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
+                    coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
+                elif "dimensions" in coord_description["transform"]:
+                    coord_dims = coord_description["transform"]["dimensions"]
+                else:
+                    self._logger.warning(
+                        f'{coord_description["source_path"]} is missing dimensions',
+                        MappingMissingDimensionsWarning,
+                    )
+                    return eov
+
+                if self._is_coord(eov.dims, coord_dims):
+                    _, coord_name = coord_description["target_path"].split(":")
+                    coord = self._get_eo_obj(coord_description)
+                    if coord is not None and isinstance(coord, EOVariable):
+                        coords_dict[coord_name] = (coord_dims, coord.data.data)
+
             data_with_coord = eov._data.assign_coords(coords_dict)
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')

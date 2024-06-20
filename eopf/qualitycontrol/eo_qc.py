@@ -6,6 +6,7 @@ from typing import Any
 
 from eopf.product import EOProduct
 from eopf.product.eo_variable import EOVariable
+from eopf.qualitycontrol.abstract import EOQCUnit
 
 
 class EOQC(ABC):
@@ -267,6 +268,8 @@ class EOQCProcessingUnitRunner(EOQC):
         module = importlib.import_module(self.module)
         punit_class = getattr(module, self.processing_unit)
         pu = punit_class()
-        output = pu.run(inputs={"in": eoproduct}, parameters=self.parameters, aux_data=self.aux_data)["out"]
+        if not isinstance(pu, EOQCUnit):
+            raise TypeError(f"{self.module}/{self.processing_unit} is not a valid EOQCUnit")
+        output = pu.run(input=eoproduct, parameters=self.parameters, aux_data=self.aux_data)
         self._status = output.attrs[self.processing_unit]["status"]
         return self.status

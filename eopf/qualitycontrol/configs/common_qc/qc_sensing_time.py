@@ -1,26 +1,22 @@
-from typing import Any, Optional
+from typing import Any
 
-from datatree import DataTree
-
-from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import ADF
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
+from eopf.qualitycontrol.abstract import EOQCUnit
 
 logger = EOLogging().get_logger()
 
 
-class QC_Sensing_Time(EOProcessingUnit):
+class QC_Sensing_Time(EOQCUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        input: EOProduct,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
+    ) -> EOProduct:
         ret = False
         try:
-            t_start = inputs["in"].attrs["properties"]["start_datetime"]
-            t_stop = inputs["in"].attrs["properties"]["end_datetime"]
+            t_start = input.attrs["properties"]["start_datetime"]
+            t_stop = input.attrs["properties"]["end_datetime"]
 
             if t_stop >= t_start:
                 ret = True
@@ -30,4 +26,4 @@ class QC_Sensing_Time(EOProcessingUnit):
         output = EOProduct(QC_Sensing_Time.__name__)
         output.attrs[QC_Sensing_Time.__name__] = {"status": ret}
 
-        return {"out": output}
+        return output

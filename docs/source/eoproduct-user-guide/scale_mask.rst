@@ -65,8 +65,7 @@ Default behaviour for EOVariable is to encode and mask data when such attributes
 Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
 However the user has the capability to change the default behaviour in two ways:
 
-- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale`` and
-  ``product__mask_and_scale``, on by default.
+- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale``, this parameter being on by default.
 - via mappings, where the user can individually add or remove scaling and masking attributes.
 - via ``mask_and_scale`` parameter passed to EOPF Stores, i.e. ``EOSafeStore``, ``EOZarrStore``.
 - via ``mask_and_scale`` parameter passed to ``convert`` function from ``eopf.store.convert``.
@@ -77,7 +76,6 @@ Usage examples
 
 .. jupyter-execute::
 
-
     import numpy as np
     from eopf.product import EOVariable
 
@@ -85,11 +83,17 @@ Usage examples
     eov = EOVariable(name="", data=np.array([1, 2, 3, -1, 5]), attrs={"valid_min":0, "valid_max":4, "fill_value":10, "scale_factor":10, "add_offset": 1000})
     eov
 
+.. jupyter-execute::
+
     # check masking
     eov.is_masked
 
+.. jupyter-execute::
+
     # check scaling
     eov.is_scaled
+
+.. jupyter-execute::
 
     # mask and scale
     eov.mask()
@@ -98,20 +102,28 @@ Usage examples
     # observe the removal of attributes specific to mask and scale from EOVariable._data.attrs (Xarray specific attrs)
     eov
 
+.. jupyter-execute::
+
     # data has been masked and scaled
     eov.data.compute()
 
     # check masking
     eov.is_masked
 
+.. jupyter-execute::
+
     # check scaling
     eov.is_scaled
+
+.. jupyter-execute::
 
     # unscale
     eov.unscale()
 
     # observe the re-adding of scale specific attributes to EOVariable._data.attrs (Xarray specific attrs)
     eov
+
+.. jupyter-execute::
 
     # data is only masked
     eov.data.compute()

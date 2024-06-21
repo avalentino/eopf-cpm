@@ -158,11 +158,12 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
+        mrun.return_value = {"out": init_product("")}
         with mock.patch(
             "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
+        ) as mmand:
+            mmand.return_value = ["in1"]
             r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     print(r.output)

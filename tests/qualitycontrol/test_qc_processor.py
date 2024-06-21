@@ -1,15 +1,14 @@
 import json
 import os
-from typing import Any, Optional
+from typing import Any
 from unittest import mock
 
 import pytest
-from datatree import DataTree
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
+from eopf.qualitycontrol.abstract import EOQCUnit
 from eopf.qualitycontrol.eo_qc import (
     EOQCFormula,
     EOQCProcessingUnitRunner,
@@ -20,16 +19,15 @@ from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.safe import EOSafeStore
 
 
-class QC01Unit(EOProcessingUnit):
+class QC01Unit(EOQCUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree],
-        adfs: Optional[dict[str, ADF]] = None,
+        input: EOProduct,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree]:  # pragma: no cover
-        eoproduct = inputs["in"]
+    ) -> EOProduct:
+        eoproduct = input
         eoproduct.attrs["QC01Unit"] = {"status": True}
-        return {"out": eoproduct}
+        return eoproduct
 
 
 @pytest.fixture
@@ -97,11 +95,11 @@ def check_data(id):
             "message_if_passed": "PASSED",
             "message_if_failed": "FAILED",
         },
-        "qc_unit": {
+        "eoqc_units": {
             "check_id": "check_3",
             "check_version": "0.0.1",
             "module": "tests.test_qc_processor",
-            "processing_unit": "QC01Unit",
+            "eoqc_unit": "QC01Unit",
             "parameters": {"threshold": 23, "param_2": 65},
             "aux_data": [
                 {"path": "path_to_the_needed_aux_data", "format": "json"},
@@ -145,7 +143,7 @@ Unit tests
     [
         EOQCFormula(**check_data("valid_formula")),
         EOQCValidRange(**check_data("valid_valid_range")),
-        EOQCProcessingUnitRunner(**check_data("qc_unit")),
+        EOQCProcessingUnitRunner(**check_data("eoqc_units")),
     ],
 )
 def test_eoqcstatus(qc):

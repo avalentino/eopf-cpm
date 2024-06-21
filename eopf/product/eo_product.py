@@ -169,7 +169,13 @@ class EOProduct(EOGroup):
             - Add "."
             - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
         """
-        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "product:timeline"]
+        _req_attr_in_properties = [
+            "start_datetime",
+            "end_datetime",
+            "platform",
+            "sat:relative_orbit",
+            "product:timeline",
+        ]
         filename = ""
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs

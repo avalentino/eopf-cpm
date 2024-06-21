@@ -284,4 +284,3 @@ It contains record structures or simple tabular data.
 Default storage for EOPF product is ZARR.
 However, other formats can be optionnaly chosen in EOPF: SAFE, COG and NetCDF.
 More details on the different storages and comparisons are available in another chapter.
-

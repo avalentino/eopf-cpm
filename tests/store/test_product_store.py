@@ -141,6 +141,27 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
         validate_zarr_product_load(product)
 
 
+@pytest.mark.unit
+def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
+    print(f"store: {zarr_file}")
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a single variable
+        st["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["columns"])
+        # write a group which already exists
+        grp = EOGroup("test")
+        grp["b_coord"] = EOVariable(data=[4, 5, 6], dims=["columns"])
+        st["coordinates"] = grp
+        # override an existing variable
+        st["coordinates/grid/radiance"] = EOVariable(data=np.ones((2, 3)), dims=["rows", "columns"])
+
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+        assert_contain(product.coordinates, "a_coord", EOVariable, "/coordinates/")
+        assert_contain(product.coordinates, "b_coord", EOVariable, "/coordinates/")
+        assert np.all(np.array(product.coordinates.grid["radiance"].data) == np.ones((2, 3)))
+
+
 def validate_zarr_product_load(product):
     assert product.attrs["top_level"]
     assert_contain(product, "measurements", EOGroup)

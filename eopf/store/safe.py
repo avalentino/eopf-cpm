@@ -595,9 +595,9 @@ class EOSafeStore(EOProductStore):
             # add each variable to the EOProduct
             for var_path in self.iter(""):
                 if var_path not in self._eop:
-                    self._logger.debug(f"Getting  : {var_path}")
+                    # self._logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
-                    self._logger.debug(f"Got  : {eov!r}")
+                    # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = eov
         except Exception as err:

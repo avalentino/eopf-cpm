@@ -86,8 +86,8 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
 
         logging = EOLogging().get_logger()
         logging.debug(f"RUN with {yaml_data_file}")
-
-        EORunner.run(yaml_data_file)
+        runner = EORunner()
+        runner.run(yaml_data_file)
 
 
 class EORequestCLITrigger(EOPFPluginCommandCLI):

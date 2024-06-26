@@ -316,7 +316,11 @@ class EOProduct(EOGroup):
         EOProduct.is_valid
         """
         if not self.is_valid():
-            raise InvalidProductError(f"Invalid product {self}, missing mandatory groups.")
+            groups = [gr for gr in self.groups]
+            raise InvalidProductError(
+                f"Invalid product {self}, missing mandatory groups. "
+                f"Available {groups} while mandatory : {self.MANDATORY_FIELD}",
+            )
 
     # docstr-coverage: inherited
 

@@ -853,9 +853,9 @@ def TRIGGER_YAML_FILE_FILLED(
         data = yaml.safe_load(f)
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
-    data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
+    data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
-        data["breakpoints"][0]["storage_dict"]["out"]["storage"],
+        data["breakpoints"]["folder"],
     )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
@@ -884,9 +884,9 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["I/O"]["output_products"][0][
         "path"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/olci_zarr_test_cpy_trigg.zarr"
-    data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
+    data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
-        data["breakpoints"][0]["storage_dict"]["out"]["storage"],
+        data["breakpoints"]["folder"],
     )
     data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
     data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"

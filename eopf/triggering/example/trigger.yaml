@@ -14,6 +14,8 @@ general_configuration: # Optional
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
+  # breakpoin folder
+  breakpoints__folder: ./breakpoints
 # external modules allows to import needed modules in the global scope
 external_modules: # Optional
   - name : math # Name of the module
@@ -22,36 +24,11 @@ external_modules: # Optional
   - name : tests.store.empty_test_store
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
-# WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
-# FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
-# RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
-# SKIP mode: do nothing
 breakpoints: # Optional
-# name of the step in workflow>name
-- related_step_name: example_processor_1
-  # see eopf.computing.breakpoint.BreakMode
-  break_mode: WRITE
-  storage_dict:
-    # Will write the "out" output of the processing unit to this storage
-    out:
-      storage: breakpoint.zarr
-      store_params:
-      # s3 params taken from the secret files, see EOConfiguration().secrets
-        s3_secret_alias : common
-- related_step_name: example_processor_2
-  break_mode: WRITE
-  storage_dict:
-    # Will write the "out" output of the processing unit to this storage
-    out:
-      storage: breakpoint_2.zarr
-      store_params:
-      # storage options taken from env vars
-        storage_options :
-          key : $S3_KEY
-          secret : $S3_SECRET
-          client_kwargs :
-            endpoint_url : $S3_URL
-            region_name : $S3_REGION
+  all : true # Activate all breakpoints
+  ids:
+  - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
+  folder: ./breakpoints # define the breakpoint folder
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:

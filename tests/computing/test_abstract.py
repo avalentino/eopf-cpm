@@ -1,4 +1,4 @@
-from typing import Any, Type
+from typing import Any, Optional, Type
 from unittest import mock
 
 import numpy as np
@@ -9,6 +9,8 @@ from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.computing import EOProcessingStep, EOProcessingUnit
+from eopf.computing.abstract import ADF, DataType
+from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -33,10 +35,17 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
 
 
+@eopf_class_breakpoint_decorator("test_abstract_processor")
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        return {"out": init_product("")}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []

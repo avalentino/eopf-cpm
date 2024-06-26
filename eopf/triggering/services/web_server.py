@@ -55,7 +55,7 @@ class EOWebServer(FastAPI, EOPFPluginCommandCLI):
         try:
             payload_json = await request.json()
             logger.info(f"Triggered with {payload_json}")
-            EORunner.run(payload_json)
+            EORunner().run(payload_json)
         except Exception as e:
             logger.exception(e)
             import sys

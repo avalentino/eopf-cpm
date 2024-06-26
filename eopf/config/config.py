@@ -390,7 +390,7 @@ class EOConfiguration(metaclass=Singleton):
         """
         return param_name in self.param_list_available
 
-    def get(self, param_name: str, throws: bool = False) -> Optional[Any]:
+    def get(self, param_name: str, default: Any = None, throws: bool = False) -> Optional[Any]:
         """
         Get the value of a param.
         If throws==True and no value is available then will throw a MissingConfigurationParameter error
@@ -398,6 +398,7 @@ class EOConfiguration(metaclass=Singleton):
 
         Parameters
         ----------
+        default : default value to return if not found, will also set the value
         param_name: The name of the param in canonical form i.e with subgroup separated by __
         throws: flag to throw or not in case of unavailable value
 
@@ -413,7 +414,8 @@ class EOConfiguration(metaclass=Singleton):
             if throws:
                 raise
             else:
-                return None
+                self[param_name] = default
+                return default
 
     def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """

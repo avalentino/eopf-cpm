@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 import xarray
 import zarr
+from dask.distributed import Client
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import OpeningMode
@@ -112,14 +113,12 @@ def zarr_file(OUTPUT_DIR: str):
 
 @pytest.mark.unit
 def test_iter_zarr_store(dask_context, OUTPUT_DIR, zarr_file: str):
-    print(f"store: {zarr_file}")
     with EOZarrStore(url=OUTPUT_DIR).open() as st:
         assert os.path.splitext(_FILES["zarr"])[0] in st
 
 
 @pytest.mark.unit
 def test_load_product_from_zarr(dask_context, zarr_file: str):
-    print(f"store: {zarr_file}")
     with EOZarrStore(url=zarr_file).open() as st:
         product = st.load("a_product")
         validate_zarr_product_load(product)
@@ -127,7 +126,6 @@ def test_load_product_from_zarr(dask_context, zarr_file: str):
 
 @pytest.mark.unit
 def test_load_product_from_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
-    print(f"store: {zarr_file}")
     with EOZarrStore(url=zarr_file).open() as st:
         product = st.load(os.path.splitext(_FILES["zarr"])[0])
         validate_zarr_product_load(product)
@@ -135,7 +133,6 @@ def test_load_product_from_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str)
 
 @pytest.mark.unit
 def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str):
-    print(f"store: {zarr_file}")
     with EOZarrStore(url=zarr_file).open() as st:
         product = st.load()
         validate_zarr_product_load(product)
@@ -143,7 +140,6 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 
 @pytest.mark.unit
 def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
-    print(f"store: {zarr_file}")
     with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
         # write a single variable
         st["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["columns"])
@@ -160,6 +156,45 @@ def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
         assert_contain(product.coordinates, "a_coord", EOVariable, "/coordinates/")
         assert_contain(product.coordinates, "b_coord", EOVariable, "/coordinates/")
         assert np.all(np.array(product.coordinates.grid["radiance"].data) == np.ones((2, 3)))
+
+
+@pytest.mark.unit
+def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
+
+    # define fake processing step storing to zarr
+    def worker_step(zarr_file: str, idx: int):
+        with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND, delayed_writing=False) as st:
+            st[f"new_group/var_{idx}"] = EOVariable(data=[idx, idx, idx], dims=["columns"])
+
+    # Setup local cluster
+    local_config = {"n_workers": 2, "processes": True, "threads_per_worker": 1}
+    client = Client(**local_config)
+
+    # set delayed_writing to False, embed the store update in a worker function, submit it as a future
+    results = [client.submit(worker_step, zarr_file, idx) for idx in range(1, 20)]
+
+    # gather results and release the tasks
+    outputs = []
+    for res in results:
+        outputs.append(res.result())
+        res.release()
+
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND, delayed_writing=True) as st:
+        # set delayed writing to True, add another group with several variables
+        grp = EOGroup("test")
+        for idx in range(1, 20):
+            grp[f"var_{idx}"] = EOVariable(data=[idx, idx, idx], dims=["columns"])
+        st["another_group"] = grp
+
+    client.close()
+
+    # Check the content of the zarr dataset
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        assert np.all(np.array(product.new_group["var_1"].data) == np.ones((3,)))
+        assert np.all(np.array(product.new_group["var_2"].data) == 2 * np.ones((3,)))
+        assert np.all(np.array(product.another_group["var_3"].data) == 3 * np.ones((3,)))
+        assert np.all(np.array(product.another_group["var_4"].data) == 4 * np.ones((3,)))
 
 
 def validate_zarr_product_load(product):

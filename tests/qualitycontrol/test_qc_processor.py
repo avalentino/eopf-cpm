@@ -95,11 +95,11 @@ def check_data(id):
             "message_if_passed": "PASSED",
             "message_if_failed": "FAILED",
         },
-        "qc_unit": {
+        "eoqc_units": {
             "check_id": "check_3",
             "check_version": "0.0.1",
             "module": "tests.test_qc_processor",
-            "processing_unit": "QC01Unit",
+            "eoqc_unit": "QC01Unit",
             "parameters": {"threshold": 23, "param_2": 65},
             "aux_data": [
                 {"path": "path_to_the_needed_aux_data", "format": "json"},
@@ -143,7 +143,7 @@ Unit tests
     [
         EOQCFormula(**check_data("valid_formula")),
         EOQCValidRange(**check_data("valid_valid_range")),
-        EOQCProcessingUnitRunner(**check_data("qc_unit")),
+        EOQCProcessingUnitRunner(**check_data("eoqc_units")),
     ],
 )
 def test_eoqcstatus(qc):

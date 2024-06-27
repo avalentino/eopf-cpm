@@ -36,12 +36,12 @@
                 "message_if_failed": "Message if the check is failed"
             }
         ],
-        "processing_units": [
+        "eoqc_units": [
             {
                 "check_id": "commun_check_2",
                 "check_version": "0.0.1",
                 "module": "tests.qualitycontrol.test_qc_processor",
-                "processing_unit": "QC01Unit",
+                "eoqc_unit": "QC01Unit",
                 "parameters": {
                     "threshold": 23,
                     "param_2": 65

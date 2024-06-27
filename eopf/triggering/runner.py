@@ -15,6 +15,7 @@ from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
 from eopf.exceptions.errors import (
     MissingConfigurationParameterError,
+    StoreLoadFailure,
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
@@ -125,15 +126,19 @@ class EORunner(ABC):
             if dask_context is not None:
                 self.logger.info(f"Dask context : {dask_context}")
             # Open input products
-            io_opened_products: dict[str, EOProduct | DataTree[Any]] = self.open_input_products(inputs_io_products)
+            io_opened_products: dict[str, EOProduct | DataTree[Any]] = self.open_input_products(
+                inputs_io_products,
+                parsers_results.processing_workflow,
+            )
             # List ADFs
-            io_interpreted_adf = self.list_input_adfs(inputs_io_adfs)
+            io_interpreted_adf = self.list_input_adfs(inputs_io_adfs, parsers_results.processing_workflow)
             # Run the workflow
             outputs = self.run_workflow(io_interpreted_adf, io_opened_products, parsers_results.processing_workflow)
             # Write results
             self.write_outputs(output_io_products, outputs)
             # End of computation part
             self.logger.info("Computation finished and output products written !")
+
             # Wait to let the user check the local dask dashboard
             self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
@@ -209,7 +214,11 @@ class EORunner(ABC):
             outputs = processing_workflow.run(inputs=io_opened_products, adfs=io_interpreted_adf)
         return outputs
 
-    def list_input_adfs(self, inputs_io_adfs: dict[str, Any]) -> dict[str, ADF]:
+    def list_input_adfs(
+        self,
+        inputs_io_adfs: dict[str, Any],
+        processing_workflow: EOProcessorWorkFlow,
+    ) -> dict[str, ADF]:
         """
         Convert ADF definition from TT to ADF structures
         Parameters
@@ -222,12 +231,22 @@ class EORunner(ABC):
         """
         io_interpreted_adf: dict[str, ADF] = {}
         for adf in inputs_io_adfs.values():
-            new_adf = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
-            io_interpreted_adf[adf["id"]] = new_adf
+            adf_id = adf["id"]
+            new_adf = ADF(name=adf_id, path=adf["path"], store_params=adf["store_params"])
+            if not new_adf.path.exists() and adf_id in processing_workflow.requested_io_adfs:
+                raise TriggerInvalidWorkflow(
+                    f"{adf_id} adf is requested for {processing_workflow.requested_io_adfs[adf_id]}"
+                    f" but is not able to open it",
+                )
+            io_interpreted_adf[adf_id] = new_adf
             self.logger.info(f"Adding ADF : {new_adf}")
         return io_interpreted_adf
 
-    def open_input_products(self, inputs_io_products: dict[str, Any]) -> dict[str, EOProduct | DataTree[Any]]:
+    def open_input_products(
+        self,
+        inputs_io_products: dict[str, Any],
+        processing_workflow: EOProcessorWorkFlow,
+    ) -> dict[str, EOProduct | DataTree[Any]]:
         """
         Open the input products defined in the TT
         Parameters
@@ -242,20 +261,28 @@ class EORunner(ABC):
         for input_product in inputs_io_products.values():
             self.logger.info(f"Opening product : {input_product}")
             input_produt_anypath: AnyPath = input_product["path"]
-            self.logger.debug(f"{input_produt_anypath}")
-
-            if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                dt = open_datatree(input_produt_anypath)
-                io_opened_products[input_product["id"]] = dt
-                continue
-
-            product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-            if EOConfiguration().triggering__use_datatree:
-                dt = product.to_datatree()
-                io_opened_products[input_product["id"]] = dt
-            else:
-                product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                io_opened_products[input_product["id"]] = product
+            self.logger.debug(f"{input_produt_anypath.__repr__()}")
+            product_id = input_product["id"]
+            try:
+                if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
+                    dt = open_datatree(input_produt_anypath)
+                    io_opened_products[product_id] = dt
+                    continue
+                product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(
+                    input_product["id"],
+                )
+                if EOConfiguration().triggering__use_datatree:
+                    dt = product.to_datatree()
+                    io_opened_products[product_id] = dt
+                else:
+                    product = input_product["store_class"](url=input_produt_anypath).load(product_id)
+                    io_opened_products[product_id] = product
+            except StoreLoadFailure as err:
+                if product_id in processing_workflow.requested_io_inputs:
+                    raise TriggerInvalidWorkflow(
+                        f"{product_id} input is requested for {processing_workflow.requested_io_inputs[product_id]}"
+                        f" but is not able to open it",
+                    ) from err
         return io_opened_products
 
     def validate_workflow(

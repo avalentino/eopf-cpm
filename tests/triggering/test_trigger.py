@@ -1,5 +1,6 @@
 import datetime
 import logging
+import re
 import time
 import traceback
 from contextlib import nullcontext
@@ -18,6 +19,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
+from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EOCLITrigger, EOKafkaServer, EOWebServer
@@ -163,11 +165,13 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch(
-        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        return_value=["in1"],
-    ):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
+        mrun.return_value = {"out": init_product("")}
+        with mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        ) as mmand:
+            mmand.return_value = ["in1"]
+            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -196,6 +200,35 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
             with EOZarrStore(url=pf).open() as st:
                 loaded_prod = st.load("test")
                 assert "measurements" in loaded_prod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [
+        (
+            ["local"],
+            r".*foobar input is requested for.*",
+        ),
+    ],
+)
+def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, match_output):
+    runner = CliRunner()
+    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
+        mrun.return_value = {"out": init_product("")}
+        with mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        ) as mmand:
+            mmand.return_value = ["in1", "in2"]
+            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(match_output)
+    print(r.exception)
+    assert re.match(match_output, str(r.exception)) is not None
+    assert r.exception is not None
+    assert r.exit_code != 0
 
 
 @pytest.mark.real_s3
@@ -416,7 +449,7 @@ def test_extract_payload(trigger_class, payload):
 @pytest.mark.unit
 @pytest.mark.parametrize("trigger_class", [EORunner])
 @pytest.mark.parametrize(
-    "payload, exception",
+    "payload, exception, cause",
     [
         (
             {
@@ -431,6 +464,7 @@ def test_extract_payload(trigger_class, payload):
                 },
             },
             TriggeringConfigurationError,
+            ".*Class  not found in module tests.computing.*",
         ),
         (
             {
@@ -445,6 +479,7 @@ def test_extract_payload(trigger_class, payload):
                 },
             },
             TriggeringConfigurationError,
+            "Error while importing module  : <class 'ValueError'> Empty module name",
         ),
         (
             {
@@ -459,6 +494,7 @@ def test_extract_payload(trigger_class, payload):
                 },
             },
             TriggeringConfigurationError,
+            ".*Error while importing module aaaa.*",
         ),
         (
             {
@@ -474,12 +510,35 @@ def test_extract_payload(trigger_class, payload):
                 },
             },
             TriggeringConfigurationError,
+            "missing .* in .* section",
+        ),
+        (
+            {
+                "workflow": {
+                    "name": "truc",
+                    "module": "tests.computing.test_abstract",
+                    "processing_unit": "TestAbstractProcessor",
+                    "parameters": {"key": "value"},
+                },
+                "I/O": {
+                    "input_products": [{"id": "OLCI", "path": ".product_path.SAFE", "store_type": "safe"}],
+                    "output_products": [{"id": "output", "path": "output.zarr", "store_type": "zarr"}],
+                },
+            },
+            TriggerInvalidWorkflow,
+            ".*Missing input for unit tests.computing.test_abstract.TestAbstractProcesso.*",
         ),
     ],
 )
-def test_failed_extract_payload(trigger_class, payload, exception):
-    with pytest.raises(exception):
-        trigger_class().extract_from_payload_and_init_conf_logging(payload)
+def test_failed_extract_payload(trigger_class, payload, exception, cause):
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        return_value=["in1"],
+    ):
+        with pytest.raises(exception) as r:
+            trigger_class.extract_from_payload(payload)
+
+        assert re.match(cause, str(r.value)) is not None
 
 
 @pytest.mark.unit

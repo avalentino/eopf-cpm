@@ -43,10 +43,16 @@ workflow:
   inputs: # Optional
     # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
     l1a: OLCI
+    # An input is considered optional and will not trigger exception either if not in the payload or if can't be read
+    # if the processing unit doesn't declare it as mandatory in the pu.get_mandatory_input_list()
+    tci: NotAvailable
   # Input auxiliary files
   adfs: # Optional
     # ADFS I/O Id
     dem: DEM
+    # An ADF is considered optional and will not trigger exception either if not in the payload or doesn't exists
+    # if the processing unit doesn't declare it as mandatory in the pu.get_mandatory_adf_list()
+    pod: NotAvailable
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.5

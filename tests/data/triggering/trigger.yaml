@@ -12,8 +12,10 @@ workflow:
   name: test_abstract_processor
   inputs:
     in1: OLCI
+    in2: foobar
   adfs:
     dem : DEM
+    tes: pasla
   parameters:
     variables_paths:
     - "/measurements/image/oa01_radiance"

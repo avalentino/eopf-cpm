@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.2.0 - Due date: 17/06/2024
+## Release 2.2.1 - Due date: 25/06/2024
 
 ### Description
 
@@ -19,36 +19,11 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 494 | closed | Dep vulnerability for Authlib & jupyter_server_proxy |
-| 488 | closed | Replace Python warning with eopf.logging.warning |
-| 481 | closed | Upgrade xarray dependency |
-| 462 | closed | Streaming mode for the L0 CADU processing component. |
-| 442 | closed | Add a `map_overlap` function that accepts Xarray data structures instead of Dask ones |
-| 438 | closed | ADFs Management |
-| 373 | closed | Suspicious gps_time_days coordinates in S3 SLSTR L0 product |
-| 356 | closed | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
-| 299 | closed | S3 L0 ALT is failling integration tests due to history |
-| 268 | closed | Enable the copy of EOProduct or EOGroup or EOVariables |
-| 198 | closed | size of created zarr is different from convert and from write |
+| 461 | closed | Being able to use xarray "Datatree/Dataset" Data Structure |
 
 
 
 # Future/unreleased milestones
-
-## Milestone 2.2.1 - Due date: 2024-06-21
-
-### Description
-
-
-Corrective updates to 2.2.0 and DataTree implementation
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 461 | opened | Being able to use xarray "Datatree/Dataset" Data Structure |
-
-
 
 ## Milestone 2.3.0 - Due date: 2024-07-01
 
@@ -78,10 +53,17 @@ Corrective updates to 2.2.0 and DataTree implementation
 
 | id | state | title |
 |-----|-----|-----|
+| 501 | opened | STAC change : eopf:type becomes product:type |
 | 490 | opened | Update Mapping for Product templates |
 | 471 | opened | NETCDF EOProduct format definition |
 | 470 | opened | COG EOProduct format definition |
 | 463 | opened | Specifications on mapping template |
+| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
+| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 448 | opened | ZarrStore should support Update an existing product |
+| 443 | opened | EOVariable short names  and EOProduct mappings dependency. |
+| 439 | opened | Product Data Structure Template |
+| 433 | opened | Update/Enhance breakpoints mechanism |
 | 381 | opened | Add the possibility to dirclty write an EOProduct to Safe without convert() |
 | 372 | opened | Add EOPF container structure to wrap EOProducts |
 | 360 | opened | Investigate compatibility with zarr version3.0 |
@@ -91,6 +73,14 @@ Corrective updates to 2.2.0 and DataTree implementation
 | 252 | opened | Refactor netcdfaccessor |
 | 233 | opened | Add Mapping/Product versioning system |
 | 176 | opened | NCDF files in COG conversion |
+
+
+
+## Milestone 2.4.0 - Due date: 2024-07-31
+
+### Description
+
+
 
 
 
@@ -126,6 +116,37 @@ Corrective updates to 2.2.0 and DataTree implementation
 
 
 # Past releases
+
+## Release 2.2.0 - Release date: 17/06/2024
+
+### Description
+
+
+* Upgrade of xarray and dask dependencies
+* Improvement of some warning messages
+* Possibility to copy EOvariable, EOGroup and EOProduct
+* Conversion of all common ADF into xarray datasets
+* Creation of the CADU store
+* Creation of map_overlap function for xarray dataset
+* Compatibility with xarray datatree
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 494 | closed | Dep vulnerability for Authlib & jupyter_server_proxy |
+| 488 | closed | Replace Python warning with eopf.logging.warning |
+| 481 | closed | Upgrade xarray dependency |
+| 462 | closed | Streaming mode for the L0 CADU processing component. |
+| 442 | closed | Add a `map_overlap` function that accepts Xarray data structures instead of Dask ones |
+| 438 | closed | ADFs Management |
+| 373 | closed | Suspicious gps_time_days coordinates in S3 SLSTR L0 product |
+| 356 | closed | Unexpected dims and missing coords for user_data with a S3 SLSTR L0 Product |
+| 299 | closed | S3 L0 ALT is failling integration tests due to history |
+| 268 | closed | Enable the copy of EOProduct or EOGroup or EOVariables |
+| 198 | closed | size of created zarr is different from convert and from write |
+
+
 
 ## Release 2.1.0 - Release date: 31/05/2024
 

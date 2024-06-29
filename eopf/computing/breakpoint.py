@@ -1,16 +1,15 @@
 import logging
 import os
 from functools import wraps
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Type
 
-from eopf import EOConfiguration
+import xarray
+
+from eopf import EOConfiguration, EOGroup, EOVariable
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
-
-__all__ = ["eopf_breakpoint_decorator", "eopf_class_breakpoint_decorator"]
-
 
 """
  Parameter
@@ -34,12 +33,10 @@ EOConfiguration().register_requested_parameter(
 """
 
 
-def __write_product(
+def write_product(
     product: EOProduct,
     path: AnyPath,
-    mode: OpeningMode = OpeningMode.CREATE_OVERWRITE,
-    **store_params: Any,
-) -> EOProduct:
+) -> None:
     """Write a product in zarr.
 
     Parameters
@@ -53,37 +50,88 @@ def __write_product(
 
     Returns
     -------
-    EOProduct
+    None
     """
     store_driver = EOZarrStore
     logger = logging.getLogger("eopf.breakpoint.write_product")
-    path = AnyPath.cast(path, **store_params.get("storage_options", {}))
     dir_path = path.dirname()
     if not dir_path.exists():
         dir_path.mkdir()
-    with store_driver(url=dir_path, **store_params).open(mode=mode, **store_params) as st:
+    with store_driver(url=dir_path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         logger.info(f"WRITE BREAKPOINT EOPRODUCT {path.basename} in {dir_path}")
         st[path.basename] = product
-    product_path = AnyPath.cast(dir_path / (os.path.splitext(path.basename)[0] + store_driver.EXTENSION))
-    return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
-def __write_products(
-    products: Dict[str, EOProduct],
+def write_eogroup(
+    eogroup: EOGroup,
     path: AnyPath,
-    func_name: str,
-    mode: OpeningMode = OpeningMode.CREATE_OVERWRITE,
-    **store_params: Any,
-) -> Dict[str, EOProduct]:
-    logger = logging.getLogger("eopf.breakpoint.write_products")
-    output_dict = {}
-    for o in products.items():
-        output_id: str = o[0]
-        product_path = path / f"{func_name}_{output_id}"
-        logger.info(f"WRITE BREAKPOINT FROM DICT {output_id} in {product_path}")
-        output_dict[output_id] = __write_product(o[1], product_path, mode=mode, **store_params)
-        output_dict[output_id].validate()
-    return output_dict
+) -> None:
+    store_driver = EOZarrStore
+    logger = logging.getLogger("eopf.breakpoint.write_group")
+    dir_path = path.dirname()
+    if not dir_path.exists():
+        dir_path.mkdir()
+    with store_driver(url=dir_path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        logger.info(f"WRITE BREAKPOINT EOGROUP {path.basename} in {dir_path}")
+        st[path.basename] = eogroup
+
+
+def write_eovar(
+    eovar: EOVariable,
+    path: AnyPath,
+) -> None:
+    logger = logging.getLogger("eopf.breakpoint.write_group")
+    logger.info(f"WRITE BREAKPOINT EOVariable {path / eovar.name}")
+    eovar.data.to_netcdf((path / eovar.name).path)
+
+
+def write_xarray_dataarray(
+    da: xarray.DataArray,
+    path: AnyPath,
+) -> None:
+    logger = logging.getLogger("eopf.breakpoint.write_xarray_dataarray")
+    logger.info(f"WRITE BREAKPOINT XARRAY DATAARRAY {path / da.name}")
+    da.to_netcdf((path / da.name).path)
+
+
+"""
+ function writer registry
+
+"""
+
+
+class TypeFunctionWritersDispatcher:
+    _type_function_map: dict[Type[Any], Callable[..., Any]] = {
+        EOProduct: write_product,
+        EOGroup: write_eogroup,
+        EOVariable: write_eovar,
+    }
+
+    @staticmethod
+    def register_handler(type_: Type[Any], func: Callable[..., Any]) -> None:
+        if not isinstance(type_, type):
+            raise TypeError("The first argument must be a type.")
+        if not callable(func):
+            raise TypeError("The second argument must be a callable.")
+        if type_ in TypeFunctionWritersDispatcher._type_function_map:
+            raise ValueError(f"A handler for type {type_} is already registered.")
+
+        TypeFunctionWritersDispatcher._type_function_map[type_] = func
+
+    @staticmethod
+    def handle_value(value: Any, path: AnyPath) -> None:
+        value_type = type(value)
+        if value_type == dict:
+            for v, k in value.items:
+                TypeFunctionWritersDispatcher.handle_value(v, path / f"{k}_")
+        elif value_type == list:
+            for v, k in enumerate(value):
+                TypeFunctionWritersDispatcher.handle_value(v, path / f"n{k}_")
+        elif value_type in TypeFunctionWritersDispatcher._type_function_map:
+            handler = TypeFunctionWritersDispatcher._type_function_map[value_type]
+            handler(value, path)
+        else:
+            raise Exception("No handler for this type")
 
 
 """
@@ -151,80 +199,13 @@ def eopf_breakpoint_decorator(
 
             logger.info(f"WRITE Breakpoint for {func_in.__name__} in {breakpoint_folder}")
             obj = func_in(*args, **kwargs)
-            if isinstance(obj, dict):
-                __write_products(obj, breakpoint_folder, func_in.__name__, mode=OpeningMode.CREATE_OVERWRITE)
-            elif isinstance(obj, EOProduct):
-                __write_product(
-                    obj,
-                    breakpoint_folder / f"{func_in.__name__}_{obj.name}",
-                    mode=OpeningMode.CREATE_OVERWRITE,
-                )
-            else:
-                logger.error("Wrapped data ")
+            try:
+                TypeFunctionWritersDispatcher.handle_value(obj, breakpoint_folder)
+            except Exception as err:
+                logger.error(err)
 
             return obj
 
         return _method_wrapper
 
     return decorator
-
-
-def eopf_class_breakpoint_decorator(
-    identifier: str,
-    methods: Optional[list[str]] = None,
-) -> Callable[..., Any]:
-    """
-    A decorator use to wrap the run method of a processing unit with break point mechanism
-
-    After applying this decorator, the run wrapped method will take 3 additional named parameters:
-
-
-    Parameters
-    ----------
-    identifier : identifier of the breakpoint
-    methods: Optional[list[str]]
-        list of methods name to wrap, if empty, "run" method is wrapped if found
-
-    Returns
-    -------
-    callable
-
-    Examples
-    --------
-    >>> from eopf.computing import EOProcessingUnit
-    >>> from eopf.computing.breakpoint import eopf_breakpoint_decorator
-    >>> from eopf.product import EOGroup, EOProduct
-    >>> @eopf_class_breakpoint_decorator
-    ... class MyProcessingUnit(EOProcessingUnit):
-    ...    def run(self, inputs: dict[str, EOProduct], **kwargs: Any) -> dict[str, EOProduct]:
-    ...     outputs:  = {}
-    ...     for inp in inputs.items():
-    ...         product = EOProduct("new_product")
-    ...         for var_name, variable in inp[1].measurements:
-    ...             product.measurements[var_name] = variable
-    ...         outputs[inp[0]] = product
-    ...     return outputs
-    """
-
-    def class_decorator(klass: type) -> type:
-        # No methods asked to be modified
-        local_methods = methods
-        if not local_methods:
-            local_methods = ["run"]
-        for method_name in local_methods:
-            if (
-                (method_name == "__call__" or not method_name.startswith("_"))
-                and hasattr(klass, method_name)
-                and callable(getattr(klass, method_name))
-            ):
-                original_method = getattr(klass, method_name)
-                setattr(
-                    klass,
-                    method_name,
-                    eopf_breakpoint_decorator(identifier=identifier)(
-                        original_method,
-                    ),
-                )
-        return klass
-
-    return class_decorator

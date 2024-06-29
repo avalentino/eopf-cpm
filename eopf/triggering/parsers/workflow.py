@@ -166,14 +166,18 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 if pu_id in processing_units_names:
                     processing_units_graph.add_edge(punits_indices[workflow_unit.identifier], punits_indices[pu_id])
                 else:
-                    self.requested_io_inputs[input_product_id] = self.requested_io_inputs.get(input_product_id, [])
-                    self.requested_io_inputs.get(input_product_id, []).append(
-                        f"{workflow_unit.identifier}.{unit_input_name}",
-                    )
+                    if unit_input_name in workflow_unit.processing_unit.get_mandatory_input_list(
+                        **workflow_unit.parameters,
+                    ):
+                        self.requested_io_inputs[input_product_id] = self.requested_io_inputs.get(input_product_id, [])
+                        self.requested_io_inputs.get(input_product_id, []).append(
+                            f"{workflow_unit.identifier}.{unit_input_name}",
+                        )
             # create the list of adfs that will be requested
             for adf_name, adf_id in workflow_unit.adfs.items():
-                self.requested_io_adfs[adf_id] = self.requested_io_adfs.get(adf_id, [])
-                self.requested_io_adfs[adf_id].append(f"{workflow_unit.identifier}.{adf_name}")
+                if adf_name in workflow_unit.processing_unit.get_mandatory_adf_list(**workflow_unit.parameters):
+                    self.requested_io_adfs[adf_id] = self.requested_io_adfs.get(adf_id, [])
+                    self.requested_io_adfs[adf_id].append(f"{workflow_unit.identifier}.{adf_name}")
             # create the list of outputs that will be provided
             for output_name, output_id in workflow_unit.outputs.items():
                 self.requested_io_outputs[output_id] = self.requested_io_outputs.get(output_id, [])
@@ -204,20 +208,27 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 self.logger.info(f"{unit_description.processing_unit.identifier} is not activated")
                 break
             self.logger.info(f"RUN {unit_description.processing_unit.identifier}")
-            try:
-                unit_inputs = {
-                    prod_name: available_products[prod_id] for prod_name, prod_id in unit_description.inputs.items()
-                }
-            except KeyError as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing input in payload : {e} for ProcessingUnit {unit_description.identifier}",
-                )
-            try:
-                unit_adfs = {adf_name: available_adfs[adf_id] for adf_name, adf_id in unit_description.adfs.items()}
-            except KeyError as e:
-                raise TriggerInvalidWorkflow(
-                    f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
-                )
+            unit_inputs = {}
+            for prod_name, prod_id in unit_description.inputs.items():
+                try:
+                    unit_inputs[prod_name] = available_products[prod_id]
+                except KeyError as e:
+                    if prod_id in unit_description.processing_unit.get_mandatory_input_list(
+                        **unit_description.parameters,
+                    ):
+                        raise TriggerInvalidWorkflow(
+                            f"Missing input in pointers list : {e} for ProcessingUnit {unit_description.identifier}",
+                        )
+            unit_adfs = {}
+            for adf_name, adf_id in unit_description.adfs.items():
+                try:
+                    unit_adfs[adf_name] = available_adfs[adf_id]
+                except KeyError as e:
+                    if adf_id in unit_description.processing_unit.get_mandatory_adf_list(**unit_description.parameters):
+                        raise TriggerInvalidWorkflow(
+                            f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
+                        )
+
             unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
                 adfs=unit_adfs,

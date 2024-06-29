@@ -1,30 +1,25 @@
-from typing import Any, Optional
+from typing import Any
 
-from datatree import DataTree
-
-from eopf import EOContainer
-from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import ADF
 from eopf.logging import EOLogging
 from eopf.product import EOProduct
+from eopf.qualitycontrol.abstract import EOQCUnit
 
 logger = EOLogging().get_logger()
 
 
-class QC_Relative_orbit(EOProcessingUnit):
+class QC_Relative_orbit(EOQCUnit):
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        input: EOProduct,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> EOProduct:
         ret = False
 
         try:
             if "parameters" in kwargs:
                 parameters = kwargs["parameters"]
 
-            val_relative_orbit = int(inputs["in"].attrs["properties"]["eopf:product"]["relative_orbit_number"])
+            val_relative_orbit = int(input.attrs["properties"]["eopf:product"]["relative_orbit_number"])
             val_relative_orbit_min = int(parameters["v_min"])
             val_relative_orbit_max = int(parameters["v_max"])
             if val_relative_orbit > val_relative_orbit_min and val_relative_orbit < val_relative_orbit_max:
@@ -35,4 +30,4 @@ class QC_Relative_orbit(EOProcessingUnit):
         output = EOProduct(QC_Relative_orbit.__name__)
         output.attrs[QC_Relative_orbit.__name__] = {"status": ret}
 
-        return {"out": output}
+        return output

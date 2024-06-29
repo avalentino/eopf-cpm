@@ -39,6 +39,7 @@ def pytest_addoption(parser):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_s3: mark test as requiring real s3")
+    config.addinivalue_line("markers", "no_autouse_fixture: no autouse on this test")
 
 
 def pytest_collection_modifyitems(config, items):
@@ -867,6 +868,34 @@ def TRIGGER_YAML_FILE_FILLED(
 
 
 @pytest.fixture
+def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
+        OUTPUT_DIR,
+        data["breakpoints"][0]["storage_dict"]["out"]["storage"],
+    )
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
 def TRIGGER_YAML_S3_FILE_FILLED(
     EMBEDED_TEST_DATA_FOLDER,
     FOLDER_WITH_LOGGING_CONFIGS,
@@ -915,7 +944,12 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.fixture(autouse=True, scope="module")
-def setup_log_and_conf(FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+
+    if "no_autouse_fixture" in request.keywords:
+        # Skip applying the fixture for this test
+        yield
+        return
     print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 

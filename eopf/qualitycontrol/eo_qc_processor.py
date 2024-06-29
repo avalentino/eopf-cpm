@@ -5,14 +5,13 @@ from datetime import datetime
 from typing import Any, Optional
 
 from eopf import EOGroup
-from eopf.computing.abstract import EOProcessingUnit
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 
 
-class EOQCProcessor(EOProcessingUnit):
-    """Main class of the quality control module
+class EOQCProcessor:
+    """Class to implement custom checks on products
 
     Parameters
     ----------
@@ -28,11 +27,22 @@ class EOQCProcessor(EOProcessingUnit):
     """
 
     def __init__(self, identifier: Optional[int] = None, config_path: Optional[str] = None) -> None:
-        super().__init__(identifier=identifier)
+        self._identifier = identifier or str(id(self))
         self._logger = logging.getLogger("eopf.quality_control")
         self.qc_config: Optional[EOQCConfig] = None
         if config_path is not None:
             self.set_config(config_path=config_path)
+
+    @property
+    def identifier(self) -> Any:
+        """Identifier of the processing step"""
+        return self._identifier
+
+    def __str__(self) -> str:
+        return f"{self.__class__.__name__}<{self.identifier}>"
+
+    def __repr__(self) -> str:
+        return f"[{id(self)}]{str(self)}"
 
     def set_config(self, config_path: str) -> None:
         """A qc_config setter.
@@ -44,7 +54,7 @@ class EOQCProcessor(EOProcessingUnit):
         """
         self.qc_config = EOQCConfig(config_path=config_path)
 
-    def run(  # type: ignore[override]
+    def run(
         self,
         inputs: dict[str, EOProduct],
         update_attrs: bool = True,
@@ -78,7 +88,7 @@ class EOQCProcessor(EOProcessingUnit):
         for name, eoproduct in inputs.items():
             # If no given configuration in Processor, it get the default one.
             if not eoproduct.product_type:
-                raise InvalidProductError(f"Missing product type for {eoproduct.name} in {self}")
+                raise InvalidProductError(f"Missing product type for {eoproduct.name} in {name}")
             qc_config = EOQCConfig(config_path) if config_path else self.qc_config
             if qc_config is None:
                 qc_config = EOPQCConfigFactory().get_default(eoproduct.product_type)
@@ -152,7 +162,7 @@ class EOQCProcessor(EOProcessingUnit):
         try:
             report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
             report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]
-        except Exception as e:
+        except KeyError as e:
             report["Start_sensing_time"] = ""
             report["Stop_sensing_time"] = ""
             self._logger.warning(
@@ -161,7 +171,7 @@ class EOQCProcessor(EOProcessingUnit):
 
         try:
             report["Relative_orbit_number"] = eoproduct.attrs["properties"]["eopf:product"]["relative_orbit_number"]
-        except Exception as e:
+        except KeyError as e:
             report["Relative_orbit_number"] = ""
             self._logger.warning(
                 f"relative_orbit_number is missing in the global attributes of {eoproduct.name} due to {e}",
@@ -169,7 +179,7 @@ class EOQCProcessor(EOProcessingUnit):
 
         try:
             report["Absolute_orbit_number"] = eoproduct.attrs["absolute_orbit_number"]
-        except Exception as e:
+        except KeyError as e:
             report["Absolute_orbit_number"] = ""
             self._logger.warning(
                 f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}",
@@ -177,14 +187,16 @@ class EOQCProcessor(EOProcessingUnit):
 
         report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         for qc in qc_config.qclist.values():
-            if qc.status:
-                report[qc.id] = {"version": qc.version, "status": qc.status, "message": qc.message_if_passed}
-            else:
-                report[qc.id] = {"version": qc.version, "status": qc.status, "message": qc.message_if_failed}
+            report[qc.id] = {
+                "version": qc.version,
+                "status": qc.status,
+                "message": qc.message_if_passed if qc.status else qc.message_if_failed,
+            }
+
         try:
             with open(report_path, "w") as outfile:
                 json.dump(report, outfile, indent=4)
                 return True
-        except Exception as e:
+        except IOError as e:
             self._logger.warning(f"An error is occured while trying to write the QC Report : {e}")
             raise e

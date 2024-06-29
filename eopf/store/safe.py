@@ -69,7 +69,7 @@ class EOSafeStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: Any,
@@ -98,7 +98,9 @@ class EOSafeStore(EOProductStore):
         """
         super().__init__(url, *args, **kwargs)
         self._logger = EOLogging().get_logger("eopf.store.safe")
-        self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
+        self._mapping_manager: EOPFAbstractMappingManager = (
+            mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        )
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
@@ -160,28 +162,28 @@ class EOSafeStore(EOProductStore):
 
         coords_dict = dict()
 
-        for coord_description in self._coords_list:
-            if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
-                # TBD, harmonisation, attributes should be under transform not directly under the eoeo_obj_description
-                coord_dims = coord_description["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["transform"]["attributes"]:
-                coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
-            elif "dimensions" in coord_description["transform"]:
-                coord_dims = coord_description["transform"]["dimensions"]
-            else:
-                self._logger.warning(
-                    f'{coord_description["source_path"]} is missing dimensions',
-                    MappingMissingDimensionsWarning,
-                )
-                return eov
-
-            if self._is_coord(eov.dims, coord_dims):
-                _, coord_name = coord_description["target_path"].split(":")
-                coord = self._get_eo_obj(coord_description)
-                if coord is not None and isinstance(coord, EOVariable):
-                    coords_dict[coord_name] = (coord_dims, coord.data.data)
-
         try:
+            for coord_description in self._coords_list:
+                if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
+                    # TBD, harmonisation, attributes should be under transform not directly under the eo_obj_description
+                    coord_dims = coord_description["attributes"]["dimensions"].split(" ")
+                elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
+                    coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
+                elif "dimensions" in coord_description["transform"]:
+                    coord_dims = coord_description["transform"]["dimensions"]
+                else:
+                    self._logger.warning(
+                        f'{coord_description["source_path"]} is missing dimensions',
+                        MappingMissingDimensionsWarning,
+                    )
+                    return eov
+
+                if self._is_coord(eov.dims, coord_dims):
+                    _, coord_name = coord_description["target_path"].split(":")
+                    coord = self._get_eo_obj(coord_description)
+                    if coord is not None and isinstance(coord, EOVariable):
+                        coords_dict[coord_name] = (coord_dims, coord.data.data)
+
             data_with_coord = eov._data.assign_coords(coords_dict)
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
@@ -604,7 +606,7 @@ class EOSafeStore(EOProductStore):
                 if var_path not in self._eop:
                     self._logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
-                    self._logger.debug(f"Got  : {eov!r}")
+                    # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = eov
         except Exception as err:

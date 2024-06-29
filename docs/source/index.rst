@@ -43,7 +43,7 @@ Table of contents
    Processor orchestration guide <processor-orchestration-guide/index>
    How to use Dask in eopf-cpm ? <dask>
    API Reference <api/eopf>
-   Product Structure and Format Definition <PSFDjan2024>
+   Product Structure and Format Definition <PSFD/index>
    Exceptions/Warnings <exceptions>
    Troubleshooting <troubleshooting>
    Design Justification File <djf>

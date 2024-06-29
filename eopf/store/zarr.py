@@ -64,7 +64,7 @@ class EOZarrStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
-        mapping_manager: EOPFAbstractMappingManager = EOPFMappingManager(),
+        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
         *args: Any,
         **kwargs: dict[str, Any],
@@ -106,7 +106,9 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
         self._short_names_map: dict[str, str] = dict()
-        self._mapping_manager: EOPFAbstractMappingManager = mapping_manager
+        self._mapping_manager: EOPFAbstractMappingManager = (
+            mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        )
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
         if mask_and_scale is None:
             eopf_config = EOConfiguration()
@@ -483,7 +485,7 @@ class EOZarrStore(EOProductStore):
                     **self._read_zarr_kwargs,
                 )
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
-                tmp_prod[str(group_eopath)] = EOGroup(name=str(group_eopath), attrs=ds.attrs)
+                tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
 
                 # secondary coords are those coords composed of primary coords
                 # for example a coord which is actually composed of two primary coords

@@ -41,10 +41,19 @@
     {% endif %}
 
     {% for product_name, product in obj.items() %}
-            <li class="eopf-section-item">
+            {% if product | iscontainer() %}
+                <li class="eopf-section-item">
+                {% with container=product, class_name=product_name, flag_for_svg=flag_for_svg %}
+                    {% include "container.html" %}
+                {% endwith %}
+                </li>
+            {% else %}
+                <li class="eopf-section-item">
                 {% with product=product, class_name=product_name, flag_for_svg=flag_for_svg %}
                     {% include "product.html" %}
                 {% endwith %}
-            </li>
+                </li>
+            {% endif %}
+
     {% endfor %}
 {% endblock %}

@@ -33,10 +33,17 @@ def renderer(template_name: str, **parameters: Any) -> str:
         # printable_dict.pop("_ARRAY_DIMENSIONS", None)
         return pprint.pformat(convert_to_native_python_type(printable_dict), indent=4)
 
+    def iscontainer_filter(value: Any) -> bool:
+        try:
+            return value.is_container(value)
+        except (AttributeError, NameError):
+            return False
+
     dir_path = Path(__file__).resolve().parent
     file_loader = FileSystemLoader(os.path.join(dir_path, "templates"))
     env = Environment(loader=file_loader, autoescape=True)
     env.filters["human_readable_attrs"] = human_readable_attrs
+    env.filters["iscontainer"] = iscontainer_filter
     template = env.get_template(template_name)
     html = template.render({**parameters, "is_top": True})
     return html

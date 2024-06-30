@@ -846,7 +846,8 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         """
 
         try:
-            self._data.plot(**kwargs)
+            # TODO check type
+            self._data.plot(**kwargs)  # type: ignore
         except Exception as e:
             self._logger.warning(f"Cannot display plot. Error {e}")
 

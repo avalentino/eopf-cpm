@@ -4,21 +4,29 @@ default_stages:
 - commit
 repos:
 - hooks:
+  - id: check-added-large-files
   - id: check-merge-conflict
   - id: end-of-file-fixer
   - id: trailing-whitespace
   - id: check-toml
-  - exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
+    exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
       \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
-    id: check-json
-  - args:
+  - id: check-json
+    args:
     - --no-sort-keys
     - --indent=4
     - --autofix
     exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
-    id: pretty-format-json
+  - id: pretty-format-json
+  - id: check-yaml
+    exclude: templates/.*\.yaml$
   repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.5.0
+  rev: v4.6.0
+- hooks:
+  - id: commitizen
+    stages: [commit-msg]
+  repo: https://github.com/commitizen-tools/commitizen
+  rev: v3.27.0
 - hooks:
   - args:
     - --line-length
@@ -27,7 +35,7 @@ repos:
     - py310
     id: black
   repo: https://github.com/psf/black
-  rev: 24.2.0
+  rev: 24.4.2
 - hooks:
   - args:
     - -c
@@ -39,7 +47,7 @@ repos:
   - exclude: "(?x)^(\n  eopf/store/safe2\\.py\n)$\n"
     id: flake8
   repo: https://github.com/PyCQA/flake8
-  rev: 7.0.0
+  rev: 7.1.0
 - hooks:
   - id: isort
   repo: https://github.com/PyCQA/isort
@@ -104,7 +112,7 @@ repos:
     exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
     id: mypy
   repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v1.7.0
+  rev: v1.10.0
 - hooks:
   - entry: ./pre-commit-hook/check-print.sh
     files: \.py$

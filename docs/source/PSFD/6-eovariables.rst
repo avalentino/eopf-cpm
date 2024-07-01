@@ -871,6 +871,3 @@ Table 6‑7-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
    * - removed_pixels
      - 122
      - 0
-
-
-

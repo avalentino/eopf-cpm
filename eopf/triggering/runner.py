@@ -112,7 +112,7 @@ class EORunner(ABC):
                 product_id = input_product["id"]
                 try:
                     if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                        dt = open_datatree(input_produt_anypath)
+                        dt = open_datatree(input_produt_anypath, input_product["id"])
                         io_opened_products[product_id] = dt
                         continue
                     product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(

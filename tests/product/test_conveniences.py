@@ -1,6 +1,7 @@
 import os
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
+import datatree
 import numpy as np
 import pytest
 import xarray as xr
@@ -8,6 +9,7 @@ import zarr
 import zarr.hierarchy
 from datatree import DataTree
 
+from eopf.common.constants import ROOT_PATH_DATATREE
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import (
     create_dtree_from_zarr_group,
@@ -60,31 +62,74 @@ def create_mock_zarr_group(is_group=True, num_children=0):
     return group
 
 
+# Sample fixture to create a mock Zarr group and dataset
+@pytest.fixture
+def mock_zarr_group(tmp_path):
+    zarr_group_path = tmp_path / "test_zarr_group.zarr"
+    zgroup = zarr.group(str(zarr_group_path))
+    # Create some subgroups and datasets
+    zgroup.create_group("subgroup1")
+    zgroup.create_group("subgroup2")
+    ds = xr.Dataset({"data": ("dim", [1, 2, 3])})
+    ds.to_zarr(str(zarr_group_path / "subgroup1"), mode="w")
+    ds.to_zarr(str(zarr_group_path / "subgroup2"), mode="w")
+    return str(zarr_group_path)
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "is_group,num_children,expected_names",
+    "product_path,product_name,expected_group_names,expected_data_vars,expect_error",
     [
-        (True, 0, ["sample"]),
-        (True, 2, ["sample", "child_0", "child_1"]),
-        (True, 3, ["sample", "child_0", "child_1", "child_2"]),
-        (False, 0, ["sample"]),
+        (
+            pytest.lazy_fixture("mock_zarr_group"),
+            "product1",
+            [ROOT_PATH_DATATREE, "subgroup1", "subgroup2"],
+            "data",
+            None,
+        ),
+        ("non_existent_path.zarr", "product2", None, None, pytest.raises(zarr.errors.GroupNotFoundError)),
+        (pytest.lazy_fixture("mock_zarr_group"), "", [ROOT_PATH_DATATREE, "subgroup1", "subgroup2"], "data", None),
+        (
+            pytest.lazy_fixture("mock_zarr_group"),
+            "product3",
+            [ROOT_PATH_DATATREE, "subgroup1", "subgroup2"],
+            "data",
+            None,
+        ),
     ],
 )
-@patch("xarray.open_zarr")
-@patch("datatree.DataTree")
-def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, num_children, expected_names):
-    mock_open_zarr.return_value = xr.Dataset()
-    root_group = create_mock_zarr_group(is_group=is_group, num_children=num_children)
-    root_name = "sample"
-
-    data_tree = create_dtree_from_zarr_group(root_group, root_name)
-    assert isinstance(data_tree, MagicMock)
-
-    if is_group and num_children == 0:
-        mock_datatree.assert_called_once_with(children={}, name="sample")
+def test_create_dtree_from_zarr_group(
+    product_path,
+    product_name,
+    expected_group_names,
+    expected_data_vars,
+    expect_error,
+):
+    if expect_error:
+        with expect_error:
+            create_dtree_from_zarr_group(product_path, product_name)
     else:
-        for call in mock_datatree.call_args_list:
-            assert call.kwargs["name"] in expected_names
+        tree = create_dtree_from_zarr_group(product_path, product_name)
+
+        # Check the tree root name
+        assert tree.name == product_name
+
+        # Extract group names excluding the root
+        group_names = [node.name for node in tree.subtree if node.name != tree.name]
+        expected_group_names = [name for name in expected_group_names if name != ROOT_PATH_DATATREE]
+
+        # Check the presence of the expected groups in the tree
+        assert set(group_names) == set(expected_group_names)
+
+        # Check if data variables are present in the dataset
+        for node in tree.subtree:
+            if node.get("data", None) is not None:
+                assert node.data.name == expected_data_vars
+
+        for node in tree.subtree:
+            if node.get("data", None) is None:
+                assert isinstance(node, datatree.datatree.DataTree)
+                assert len(node) > 0
 
 
 @pytest.mark.unit
@@ -97,7 +142,7 @@ def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, n
 )
 def test_open_datatree(url, config):
     path_obj = AnyPath(url, **dict(config))
-    dt = open_datatree(path_obj)
+    dt = open_datatree(path_obj, "olci_zarr_test")
 
     # Define the expected structure
     expected_datatree = DataTree(name="olci_zarr_test")

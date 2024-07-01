@@ -63,7 +63,7 @@ def path_leaf(path: str) -> str:
     return os.path.splitext(base_filename)[0]
 
 
-def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str, **kwargs: Any) -> DataTree[Any]:
+def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree[Any]:
     """
     Recursively creates a DataTree from a Zarr group.
 
@@ -86,25 +86,26 @@ def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str, **
     encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset
     is returned immediately, as only one Dataset per group is desired.
     """
-    children = {}
-    for key, item in zarr_group.items():
-        if isinstance(item, zarr.hierarchy.Group):
-            children[key] = create_dtree_from_zarr_group(item, key, **kwargs)
-        else:
-            # If it's an array, load all arrays in the same group into an xarray Dataset
-            ds = xr.open_zarr(zarr_group.store, group=zarr_group.path, **kwargs)
-            dt: DataTree[Any] = datatree.DataTree(
-                data=ds,
-                name=name,
-            )  # Return immediately since we only want one Dataset per group
-            dt.attrs = ds.attrs
-            return dt
-    data_tree: DataTree[Any] = datatree.DataTree(children=children, name=name)
-    data_tree.attrs = zarr_group.attrs
-    return data_tree
+
+    def create_tree_from_group(group: zarr.Group, path: str = "", **kwargs: Any) -> DataTree[Any]:
+        try:
+            ds = xr.open_dataset(group.store, group=group.path, engine="zarr", **kwargs)
+        except ValueError:  # Handle the case where the group does not contain a dataset
+            ds = xr.Dataset()
+
+        node: DataTree[Any] = datatree.DataTree(name=path.split("/")[-1] if path else name, data=ds)
+
+        for key, value in group.groups():
+            subpath = f"{path}/{key}" if path else key
+            child_node = create_tree_from_group(value, subpath)
+            node[key] = child_node
+
+        return node
+
+    return create_tree_from_group(zarr_group, **kwargs)
 
 
-def open_datatree(produt_anypath: AnyPath, **kwargs: Any) -> DataTree[Any]:
+def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree[Any]:
     """Open and decode a EOPF-like Zarr product
 
     Parameters
@@ -121,9 +122,10 @@ def open_datatree(produt_anypath: AnyPath, **kwargs: Any) -> DataTree[Any]:
     # Open the Zarr root group
     root_group = zarr.open_group(zarr_store, mode="r")
 
-    root_name = path_leaf(produt_anypath.path)
+    # root_name = path_leaf(produt_anypath.path)
 
     # Create the DataTree from the Zarr root group
-    data_tree = create_dtree_from_zarr_group(root_group, root_name, **kwargs)
+    # data_tree = create_dtree_from_zarr_group(root_group, root_name, **kwargs)
+    data_tree = create_dtree_from_zarr_group(root_group, product_id, **kwargs)
 
     return data_tree

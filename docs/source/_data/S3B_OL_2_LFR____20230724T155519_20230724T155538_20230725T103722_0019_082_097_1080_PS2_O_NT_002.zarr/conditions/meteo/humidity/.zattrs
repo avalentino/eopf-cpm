@@ -1,0 +1,25 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "tp_rows",
+        "tp_columns"
+    ],
+    "eov_attrs": {
+        "coordinates": [
+            "tp_rows",
+            "tp_columns"
+        ],
+        "dimensions": [
+            "tp_rows",
+            "tp_columns"
+        ],
+        "dtype": "<f4",
+        "fill_value": -1.0,
+        "long_name": "relative humidity",
+        "short_name": "humidity",
+        "standard_name": "relative_humidity",
+        "units": "%",
+        "valid_max": 100.0,
+        "valid_min": 0.0
+    },
+    "units": "%"
+}

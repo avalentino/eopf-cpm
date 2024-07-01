@@ -1,0 +1,19 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "bands",
+        "bands2"
+    ],
+    "eov_attrs": {
+        "coordinates": [
+            "bands",
+            "bands2"
+        ],
+        "dimensions": [
+            "bands",
+            "bands2"
+        ],
+        "dtype": "<f4",
+        "long_name": "relative spectral covariance matrix",
+        "short_name": "relative_spectral_covariance"
+    }
+}

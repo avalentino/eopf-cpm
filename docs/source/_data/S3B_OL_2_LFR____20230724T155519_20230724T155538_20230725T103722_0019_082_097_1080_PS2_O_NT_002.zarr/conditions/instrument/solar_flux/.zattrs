@@ -1,0 +1,24 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "bands",
+        "detectors"
+    ],
+    "eov_attrs": {
+        "coordinates": [
+            "bands",
+            "detectors"
+        ],
+        "dimensions": [
+            "bands",
+            "detectors"
+        ],
+        "dtype": "<f4",
+        "fill_value": -1.0,
+        "long_name": "in-band solar irradiance, seasonally corrected",
+        "short_name": "solar_flux",
+        "units": "mW.m-2.nm-1",
+        "valid_max": 2500.0,
+        "valid_min": 500.0
+    },
+    "units": "mW.m-2.nm-1"
+}

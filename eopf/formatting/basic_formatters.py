@@ -203,6 +203,6 @@ class ToMicromFromNanom(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return float(input) * 1000
+            return float(input) * float(0.001)
         except Exception as e:
             raise FormattingError(f"{e}")

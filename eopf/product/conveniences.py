@@ -1,4 +1,3 @@
-import os
 from typing import Any
 
 import datatree
@@ -45,49 +44,40 @@ def init_product(
 # -----------------------------------------------
 
 
-def path_leaf(path: str) -> str:
-    """
-    Extracts the filename without its extension from a given path.
-
-    Parameters
-    ----------
-    path : str
-        The file path from which to extract the filename.
-
-    Returns
-    -------
-    str
-        The filename without its extension.
-    """
-    base_filename = os.path.basename(path)
-    return os.path.splitext(base_filename)[0]
-
-
 def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree[Any]:
-    """
-    Recursively creates a DataTree from a Zarr group.
+    """Constructs a DataTree from a given Zarr group
 
     Parameters
     ----------
-    zarr_group : zarr.hierarchy.Group
-        The Zarr group from which to create the DataTree.
-    name : str
-        The name to assign to the root of the DataTree.
+    zarr_group: zarr.Group
+        The root Zarr group from which the DataTree will be constructed.
+        A Zarr group is a collection of arrays and nested groups.
+    name: str
+        The name to be assigned to the root node of the DataTree.
+    kwargs: Any
+        Additional keyword arguments passed to xr.open_dataset
 
     Returns
     -------
-    datatree.DataTree
-        The constructed DataTree object.
-
-    Notes
-    -----
-    This function traverses the given Zarr group recursively. For each subgroup within
-    the Zarr group, it creates a corresponding subtree in the DataTree. If an array is
-    encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset
-    is returned immediately, as only one Dataset per group is desired.
+    DataTree[Any]
+        The constructed DataTree object with nodes corresponding to datasets and groups within the Zarr hierarchy.
     """
 
     def create_tree_from_group(group: zarr.Group, path: str = "", **kwargs: Any) -> DataTree[Any]:
+        """Recursive function that performs the construction of the DataTree by traversing the Zarr group hierarchy.
+
+        Parameters
+        ----------:
+        group: zarr.Group
+            The current Zarr group being processed
+        path: str, optional
+            The path within the Zarr hierarchy for the current group
+
+        Returns
+        -------
+        DataTree:
+            A subtree corresponding to the current Zarr group, with child nodes for each nested group or dataset.
+        """
         try:
             ds = xr.open_dataset(group.store, group=group.path, engine="zarr", **kwargs)
         except ValueError:  # Handle the case where the group does not contain a dataset
@@ -112,6 +102,8 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
     ----------
     produt_anypath: AnyPath
         Path to directory in file system or name of zip file (as an AnyPath object)
+    product_id: str
+        Id of the product as passed in the payload
 
     Returns
     -------
@@ -122,10 +114,7 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
     # Open the Zarr root group
     root_group = zarr.open_group(zarr_store, mode="r")
 
-    # root_name = path_leaf(produt_anypath.path)
-
     # Create the DataTree from the Zarr root group
-    # data_tree = create_dtree_from_zarr_group(root_group, root_name, **kwargs)
     data_tree = create_dtree_from_zarr_group(root_group, product_id, **kwargs)
 
     return data_tree

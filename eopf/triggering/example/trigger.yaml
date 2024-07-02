@@ -14,7 +14,7 @@ general_configuration: # Optional
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
-  # breakpoin folder
+  # breakpoints folder
   breakpoints__folder: ./breakpoints
 # external modules allows to import needed modules in the global scope
 external_modules: # Optional
@@ -25,7 +25,7 @@ external_modules: # Optional
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
 breakpoints: # Optional
-  all : true # Activate all breakpoints
+  all : true # Optional : Activate all breakpoints
   ids:
   - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
@@ -63,16 +63,18 @@ workflow:
 - name: example_processor_2
   active: false # Optional
   module: eopf.computing.utils
-  processing_unit: EOExtractRoiUnit
+  processing_unit: FullProcessor
   inputs: # Optional
     # in this example we put in input the previous output of the other ProcessingUnit
+    internal_l1a: l1a_output
     l1b: example_processor_1.out
   adfs: # Optional
     dem: DEM
   # outputs : Optional , will write the designated outputs using the I/O output Id
   outputs: # Optional
     # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
-    l1*: output
+    internal_l1a: l1a_output
+    l1b : l1b_output
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.7

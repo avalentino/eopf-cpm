@@ -154,6 +154,10 @@ class MappingConfigurationError(EOStoreException):
     """Raised when an error occurs while retrieving an accessor config from the mapping"""
 
 
+class TemplateMissingError(EOStoreException):
+    """Raised when no template has been found for a product type"""
+
+
 class EOSafeStoreInvalidPathError(EOStoreException):
     """Raised when a requested path does not exist in the store"""
 

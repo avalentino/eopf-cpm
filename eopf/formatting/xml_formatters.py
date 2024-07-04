@@ -190,3 +190,14 @@ class ToBoolInt(EOAbstractXMLFormatter):
             return 1
         else:
             return 0
+
+
+class ToProcessingSoftware(EOAbstractXMLFormatter):
+    """Formatter for extracting processing software from xml"""
+
+    # docstr-coverage: inherited
+    name = "to_processing_software"
+
+    def _format(self, xpath_input: Any) -> None:
+        # not implemented since the logic is in XmlManifestAccessor
+        pass

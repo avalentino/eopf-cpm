@@ -745,6 +745,7 @@ class XMLManifestAccessor(EOAccessor):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
         if formatter_name is not None and formatter is not None:
+
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
             if formatter_name in [procesing_history_name]:
@@ -756,8 +757,17 @@ class XMLManifestAccessor(EOAccessor):
                         self.url.path,
                     ),
                 )
-            if formatter_name == text_formatter_name:
+            elif formatter_name == text_formatter_name:
                 return formatter.format(xpath)
+            elif formatter_name == "to_processing_software":
+                try:
+                    data = self._get_single_xml_raw_data(xpath).attrib
+                except Exception as e:
+                    self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+                    data = None
+
+                return data
+
             elif formatter_name == optional_formatter_name:
                 try:
                     data = self._get_single_xml_data(xpath)

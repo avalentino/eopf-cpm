@@ -100,10 +100,12 @@ def test_breakpoint_on_func(setup_breakpoint_configuration, breakpoints_dir):
 @pytest.mark.unit
 def test_breakpoint_on_data(setup_breakpoint_configuration, breakpoints_dir):
     data = init_product("testdata")
-    declare_as_breakpoint("testko", data)
+    brkp_tri = declare_as_breakpoint(data, "testko")
+    brkp_tri()
     brk_result = AnyPath.cast(breakpoints_dir).ls()
     assert len(brk_result) == 0
-    declare_as_breakpoint("test", data)
+    brkp_tri = declare_as_breakpoint(data, "test")
+    brkp_tri()
     brk_result = AnyPath.cast(breakpoints_dir).ls()
     assert len(brk_result) != 0
 

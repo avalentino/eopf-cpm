@@ -27,7 +27,11 @@ EOConfiguration().register_requested_parameter(
     param_is_optional=True,
     description="Folder to put breakpoints in",
 )
-
+EOConfiguration().register_requested_parameter(
+    name="breakpoints__storage_options",
+    param_is_optional=True,
+    description="storage options in case of S3",
+)
 
 """
  Data writing functions
@@ -227,12 +231,22 @@ class TypeFunctionWritersDispatcher:
 
 
 def declare_as_breakpoint(
-    identifier: str,
     data: Any,
+    identifier: str,
     description: Optional[str] = None,
     filename_prefix: Optional[str] = None,
-) -> None:
+) -> Callable[..., Any]:
     """
+    Declare a data as a breakpoint.
+     Examples
+    --------
+    >>> from eopf.computing.breakpoint import declare_as_breakpoint
+    >>> pu_out = EOProduct("toto")
+    >>> brkp_trigger = declare_as_breakpoint(pu_out, "brkp", "brpk for toto data", "brkp_")
+    >>> # ... some other code
+    >>> # ... some other code
+    >>> brkp_trigger()
+
 
     Parameters
     ----------
@@ -243,14 +257,14 @@ def declare_as_breakpoint(
     filename_prefix : Prefix to add to the filename
     Returns
     -------
-
+    A callable with no params to trigger the writing when desired
     """
-    eopf_breakpoint_decorator(identifier, description=description, filename_prefix=filename_prefix)(lambda x: x)(data)
+    return eopf_breakpoint_decorator(identifier, description=description, filename_prefix=filename_prefix)(lambda: data)
 
 
 def get_breakpoints_config() -> dict[str, Any]:
     """
-    Get the breakpoints configuration
+    Get the breakpoints configuration from EOConfiguration
     Returns
     -------
     The breakpoints configuration
@@ -258,10 +272,12 @@ def get_breakpoints_config() -> dict[str, Any]:
     list_of_breakpoints = EOConfiguration().optional_list("breakpoints")
     list_of_breakpoints.discard("breakpoints.activate_all")
     list_of_breakpoints.discard("breakpoints.folder")
+    list_of_breakpoints.discard("breakpoints.storage_options")
 
     return {
         "activate_all": EOConfiguration().get("breakpoints__activate_all", False),
         "folder": EOConfiguration().get("breakpoints__folder", "./breakpoints"),
+        "storage_options": EOConfiguration().get("breakpoints__storage_options", ""),
         "ids": {
             k.replace("breakpoints.", ""): EOConfiguration().requested_params_description()["optional"][k][
                 "description"
@@ -283,14 +299,13 @@ def eopf_breakpoint_decorator(
 ) -> Callable[..., Any]:
     """A decorator use to wrap callable with break point mechanism
 
-    After applying this decorator, the wrapped callable will take 3 named parameters:
 
     Parameters
     ----------
-    filename_prefix: prefix for the filename
     description: Description of the breakpoint
     identifier: name of the breakpoint, you can decorate as many functions as you want with the same identifier
                 as long as they write different data
+    filename_prefix: prefix for the filename, filenaming convention is up to the data handler
 
 
 
@@ -329,7 +344,7 @@ def eopf_breakpoint_decorator(
 
             if not bool(EOConfiguration().get("breakpoints__activate_all", default=False)):
                 if not bool(EOConfiguration().get(f"breakpoints__{identifier}", default=False)):
-                    logger.debug(f"Breakpoint {identifier} is deactived")
+                    logger.debug(f"Breakpoint {identifier} is deactivated")
                     return func_in(*args, **kwargs)
 
             if EOConfiguration().has_value("breakpoints__folder"):

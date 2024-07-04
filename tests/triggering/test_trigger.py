@@ -536,7 +536,7 @@ def test_failed_extract_payload(trigger_class, payload, exception, cause):
         return_value=["in1"],
     ):
         with pytest.raises(exception) as r:
-            trigger_class.extract_from_payload(payload)
+            trigger_class().extract_from_payload_and_init_conf_logging(payload)
 
         assert re.match(cause, str(r.value)) is not None
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_params
 
 
 class EOBreakPointParser(EOTriggeringKeyParser):
@@ -8,7 +8,7 @@ class EOBreakPointParser(EOTriggeringKeyParser):
 
     KEY = "breakpoints"
     MANDATORY_KEYS = ("ids",)
-    OPTIONAL_KEYS = ("folder", "all")
+    OPTIONAL_KEYS = ("folder", "all", "store_params")
     OPTIONAL = True
     DEFAULT: dict[str, Any] = {}
 
@@ -24,6 +24,7 @@ class EOBreakPointParser(EOTriggeringKeyParser):
             "ids": ids,
             "all": data_to_parse.get("all", False),
             "folder": data_to_parse.get("folder", None),
+            "store_params": parse_store_params(data_to_parse.get("store_params", {}))["storage_options"],
         }, errors
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:

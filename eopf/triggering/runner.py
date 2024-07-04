@@ -448,6 +448,8 @@ class EORunner(ABC):
             EOConfiguration()[f"breakpoints__{brkp}"] = True
         if io_breakpoint["folder"] is not None:
             EOConfiguration()["breakpoints__folder"] = io_breakpoint["folder"]
+        if io_breakpoint["store_params"] is not None:
+            EOConfiguration()["breakpoints__storage_options"] = io_breakpoint["store_params"]
 
     def import_external_modules(self, module_list: list[dict[str, str]]) -> None:
         """

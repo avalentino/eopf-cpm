@@ -392,9 +392,10 @@ class EOConfiguration(metaclass=Singleton):
         True if either a file or a user has fill a value for this param
 
         """
-        return EOConfiguration.to_internal_naming_convention(param_name) in [
+        res = EOConfiguration.to_internal_naming_convention(param_name) in [
             EOConfiguration.to_internal_naming_convention(x) for x in self.param_list_available
         ]
+        return res
 
     def get(self, param_name: str, default: Any = None, throws: bool = False) -> Optional[Any]:
         """

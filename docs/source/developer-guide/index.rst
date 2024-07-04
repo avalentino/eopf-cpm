@@ -16,6 +16,6 @@ cpm library in a processor.
    How to configure eopf-cpm  ?  <configuration>
    How to configure logging with eopf-cpm ? <logging>
    How to develop and orchestrate a new processor ? <computing_impl>
-   How to use breakpoint objects (intermediate outputs) ? <breakpoint>
+   How to use breakpoint objects (debugging output data) ? <breakpoint>
    How to use stores, accessors and mapping files ? <store-developer-guide/index>
    Other modules <additional-modules/index>

@@ -1,0 +1,29 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "rows",
+        "columns"
+    ],
+    "add_offset": 0.0,
+    "coordinates": "detector_index latitude longitude row_time",
+    "eov_attrs": {
+        "add_offset": 0.0,
+        "coordinates": [
+            "rows",
+            "columns",
+            "latitude",
+            "longitude",
+            "detector_index",
+            "row_time"
+        ],
+        "dimensions": [
+            "rows",
+            "columns"
+        ],
+        "dtype": "<u1",
+        "fill_value": 255,
+        "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+        "scale_factor": 0.025590552,
+        "short_name": "otci"
+    },
+    "scale_factor": 0.025590552
+}

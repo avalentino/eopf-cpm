@@ -1,16 +1,6 @@
 import copy
 from pathlib import Path
-from types import TracebackType
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    Iterable,
-    MutableMapping,
-    Optional,
-    Type,
-    cast,
-)
+from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
 from warnings import warn
 
 # TODO replace by something in compute or common utils
@@ -28,7 +18,6 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
-from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -91,7 +80,6 @@ class EOProduct(EOGroup):
         self._strict = strict
         self.__short_names: dict[str, str] = {}
         self.__short_names_origin_type: Optional[str] = None
-        self._status = StorageStatus.OPEN
         if "storage" in kwargs or "storage_driver" in kwargs:
             self._logger.warning(
                 "The EOProduct has no store attached since version 2.0.0",
@@ -145,10 +133,20 @@ class EOProduct(EOGroup):
         return self.__repr__()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+
         key = self.short_names.get(name, name)
         return super().add_group(key, attrs, dims)
 
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        warn(
+            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            DeprecationWarning,
+        )
+
         key = self.short_names.get(name, name)
         return super().add_variable(key, data, **kwargs)
 
@@ -185,9 +183,9 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "eopf:type" not in attributes_dict["stac_discovery"]:
+            if "eopf:type" not in attributes_dict["stac_discovery"]["properties"]:
                 raise StoreMissingAttr("Missing product type and eopf:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+            product_type: str = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -364,17 +362,6 @@ class EOProduct(EOGroup):
         reference: Optional[str] = "",
     ) -> "EOProduct":
         return cast(EOProduct, super().subset(region, reference))
-
-    def __enter__(self) -> "EOProduct":
-        return self
-
-    def __exit__(
-        self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        self._status = StorageStatus.CLOSE
 
     def to_datatree(self) -> DataTree[Any]:
         """

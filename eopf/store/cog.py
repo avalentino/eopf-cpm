@@ -10,10 +10,12 @@ import rio_cogeo
 import rioxarray
 import xarray
 
+from eopf import EOContainer
 from eopf.common.constants import DIMENSIONS_NAME, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
+from eopf.exceptions.errors import EOStoreCantLoadContainerError
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
@@ -35,6 +37,9 @@ class EOCogStore(EOProductStore):
         TBD
         """
         return EOProduct("")
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
+        raise EOStoreCantLoadContainerError("EOContainer not supported in EOCogStore")
 
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"

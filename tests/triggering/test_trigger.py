@@ -12,7 +12,7 @@ import yaml
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
-from eopf import EOZarrStore
+from eopf import EOContainer, EOZarrStore
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -259,6 +259,46 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     with EOZarrStore(url=output_breakpoing).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+)
+def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
+    runner = CliRunner()
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.run",
+        return_value={"out": EOContainer.create_from_products("test", [init_product("product_name")])},
+    ):
+        with mock.patch(
+            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+            return_value=["in1"],
+        ):
+            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+
+    print(r.output)
+    print(r.stdout)
+    print(r.exception)
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    # assert re.match(match_output, r.output) is not None, r.output
+    assert r.exception is None
+    assert r.exit_code == 0
+    # We then try to open the output product and breakpoint
+    with open(TRIGGER_YAML_FILE_FILLED) as f:
+        data = yaml.safe_load(f)
+    output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
+    assert output_product.exists()
+    with EOZarrStore(url=output_product).open() as st:
+        loaded_prod = st.load_container("test")
+        assert len(loaded_prod) > 0
+    output_breakpoing = AnyPath.cast(data["breakpoints"][0]["storage_dict"]["out"]["storage"])
+    assert output_breakpoing.exists()
+    with EOZarrStore(url=output_breakpoing).open() as st:
+        loaded_prod = st.load_container("test")
+        assert len(loaded_prod) > 0
 
 
 @pytest.mark.unit

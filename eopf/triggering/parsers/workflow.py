@@ -1,4 +1,3 @@
-import enum
 import importlib
 import re
 from collections import defaultdict
@@ -7,6 +6,7 @@ from typing import Any, List, Optional, Sequence, Union
 
 from datatree import DataTree
 
+from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
 from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
@@ -14,11 +14,6 @@ from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
-
-
-class InputOrigin(enum.Enum):
-    IO = "I/O"
-    PROC = "PROC"
 
 
 class Graph:
@@ -196,13 +191,12 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
+        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
         adfs: Optional[dict[str, ADF]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
-        prod: dict[str, EOProduct | DataTree[Any]] = {}
-
-        available_products: dict[str, EOProduct | DataTree[Any]] = {
+    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+        prod: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
+        available_products: dict[str, EOProduct | EOContainer | DataTree[Any]] = {
             product.name: product for product in inputs.values()
         }
         if adfs is not None:

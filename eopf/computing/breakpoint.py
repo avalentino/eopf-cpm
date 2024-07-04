@@ -5,8 +5,10 @@ import warnings
 from functools import wraps
 from typing import Any, Callable, Optional, Tuple, Union
 
+from eopf import EOContainer
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.exceptions.errors import EOStoreCantLoadContainerError
 from eopf.product import EOProduct
 from eopf.store.zarr import EOZarrStore
 
@@ -22,7 +24,7 @@ class BreakMode(enum.Enum):
     SKIP = "SKIP"
 
 
-def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[EOProduct]:
+def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[EOProduct | EOContainer]:
     """Try to retrieve a zarr product from storage information.
 
     If the product can't be reach, return None.
@@ -45,18 +47,25 @@ def __retrieve_product(storage: str | AnyPath, **store_params: Any) -> Optional[
 
     logger = logging.getLogger("eopf.breakpoint")
     try:
-        return store_driver(url=storage, **store_params).open().load(os.path.splitext(storage.basename)[0])
+        try:
+            # First try to open it as container
+            return (
+                store_driver(url=storage, **store_params).open().load_container(os.path.splitext(storage.basename)[0])
+            )
+        except EOStoreCantLoadContainerError:
+            # Try EOProduct then
+            return store_driver(url=storage, **store_params).open().load(os.path.splitext(storage.basename)[0])
     except Exception as e:
         logger.debug(f"The breakpoint is not found due to: {e}")
         return None
 
 
 def __write_product(
-    product: EOProduct,
+    product: EOProduct | EOContainer,
     path: str | AnyPath,
     mode: OpeningMode = OpeningMode.CREATE_OVERWRITE,
     **store_params: Any,
-) -> EOProduct:
+) -> EOProduct | EOContainer:
     """Write a product in zarr.
 
     Parameters
@@ -81,7 +90,12 @@ def __write_product(
     with store_driver(url=dir_path, **store_params).open(mode=mode, **store_params) as st:
         st[path.basename] = product
     product_path = AnyPath.cast(dir_path / (os.path.splitext(path.basename)[0] + store_driver.EXTENSION))
-    return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
+    if isinstance(product, EOContainer):
+        return (
+            EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load_container()
+        )
+    else:
+        return EOZarrStore(url=product_path, **store_params).open(mode=OpeningMode.OPEN, **store_params).load()
 
 
 def eopf_breakpoint_decorator(

@@ -97,6 +97,16 @@ def product() -> EOProduct:
             )
             product["measurements/group1/group2b/group3b"] = EOGroup()
 
+            product.attrs["stac_discovery"] = {
+                "properties": {
+                    "eopf:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            }
     return product
 
 
@@ -591,6 +601,8 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
+                        "eopf:type": "S02MSIL1C",
+                        "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "eopf:timeline": "NR",
                         "eopf:type": "S02MSIL1C",

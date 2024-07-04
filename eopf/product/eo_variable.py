@@ -47,7 +47,7 @@ from eopf.exceptions.errors import (
 )
 from eopf.logging import EOLogging
 from eopf.product.eo_mixins import EOVariableOperatorsMixin
-from eopf.product.eo_object import EOObject
+from eopf.product.eo_object import EOObject, EOObjectWithDims
 
 # EOVar attrs that are gathered from xarray attrs
 XARRAY_TO_EOV_ATTRS = [
@@ -68,7 +68,7 @@ XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XA
 EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
 
 
-class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
+class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
     """Wrapper around xarray.DataArray to provide Multi dimensional Array (Tensor)
     in earth observation context
 
@@ -148,7 +148,7 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
         if parent is not None and not isinstance(parent, EOGroup):
             raise TypeError("Only eogroup accepted as parent of variable")
 
-        EOObject.__init__(self, name, parent, dims=tuple(dims))
+        super().__init__(name, parent, dims=tuple(dims))
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         # let the current data working with their dimensions
@@ -956,6 +956,30 @@ class EOVariable(EOObject, EOVariableOperatorsMixin["EOVariable"]):
                 f"    {self._data}",
             ],
         )
+
+    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+        if isinstance(obj, tuple):
+            variable = obj[1]
+        else:
+            variable = obj
+        if not isinstance(variable, EOVariable):
+            return
+
+        if level > 0:
+            indent = "|" + " " * level
+        else:
+            indent = ""
+        # display details about variables
+        if detailed:
+            print(f"{indent}     Attributes:")
+            for name, value in variable.attrs.items():
+                print(f"{indent}        {name}:{value}")
+            print(f"{indent}     Data:")
+            print(f"{indent}        {variable.data}")
+            print(f"{indent}     Coordinates:")
+            print(f"{indent}        {variable.coords}")
+            print(f"{indent}     Dimensions:")
+            print(f"{indent}        {variable.dims}")
 
     def __repr__(self) -> str:
         return str(self)

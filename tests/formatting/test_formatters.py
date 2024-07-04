@@ -18,13 +18,13 @@ from eopf.formatting.formatters_factory import EOFormatterFactory
         ("to_int(10)", 10),
         ("to_bool(true)", True),
         ("is_optional(machin)", "machin"),
-        ("to_microm_from_nanom(100)", 100000),
+        ("to_microm_from_nanom(1000)", 1),
         ("to_str(machin)", "machin"),
         ("to_str_lower(to_str(MACHIN))", "machin"),
         ("to_int(to_float(1.23))", 1),
         ("to_str(to_int(10))", "10"),
         ("to_int(to_bool(true))", 1),
-        ("to_str(to_microm_from_nanom(100))", "100000.0"),
+        ("to_str(to_microm_from_nanom(100))", "0.1"),
     ],
 )
 def test_basic_formatters(string: str, result: Any):

@@ -51,7 +51,7 @@ dependencies = [
     "starlette[full] ==0.36.3",
     "fastapi ==0.110.0",
     "uvicorn[standard] ==0.29.0",
-    "requests ==2.31.0",
+    "requests ==2.32.2",
     "aiokafka ==0.8.1",
     "pytz ==2024.1",
     "Shapely ==2.0.2",

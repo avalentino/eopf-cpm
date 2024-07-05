@@ -130,16 +130,17 @@ class EOConfiguration(metaclass=Singleton):
     def __setitem__(self, key: str, value: Any) -> None:
         key = EOConfiguration.to_internal_naming_convention(key)
         keys = key.split(".")
-        self.__assign(keys, value, self._config_internal)
+        EOConfiguration.__assign(keys, value, self._config_internal)
 
-    def __assign(self, keys: Sequence[str], value: Any, d: dict[str, Any]) -> None:
+    @staticmethod
+    def __assign(keys: Sequence[str], value: Any, d: dict[str, Any], policy: Literal["old", "new"] = "new") -> None:
         key = EOConfiguration.to_internal_naming_convention(keys[0])
 
-        if len(keys) == 1:
+        if len(keys) == 1 and (policy == "new" or key not in d):
             d[key] = value
         else:
             d.setdefault(key, {})
-            self.__assign(keys[1:], value, d[key])
+            EOConfiguration.__assign(keys[1:], value, d[key])
 
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         """
@@ -309,8 +310,7 @@ class EOConfiguration(metaclass=Singleton):
                     policy=policy,
                 )
             else:
-                if policy == "new" or k not in config_to_update:
-                    config_to_update[k] = v
+                EOConfiguration.__assign(k.split("."), v, config_to_update, policy)
 
         return config_to_update
 

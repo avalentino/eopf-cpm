@@ -368,7 +368,6 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
-                self._logger.debug(f"eo_obj_description: {eo_obj_description}")
                 # retrieve short name from mapping and put it into transformation attributes
                 if "short_name" in eo_obj_description:
                     if "transform" not in eo_obj_description:

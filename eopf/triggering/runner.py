@@ -367,6 +367,7 @@ class EORunner(ABC):
         """
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
+        EOConfiguration().clear_loaded_configurations()
 
         # first load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
@@ -380,19 +381,19 @@ class EORunner(ABC):
         # register the provided secret files
         for sec in secret_files:
             EOConfiguration().load_secret_file(sec)
-        # first load the config
+        # load the general config
         result = EOProcessParser(EOGeneralConfigurationParser).parse(payload)
         general_config = result["general_configuration"]
         for d in general_config:
             # register the dict
             EOConfiguration().load_dict(d)
         # basic config ?
-        if EOConfiguration().triggering__use_basic_logging:
+        if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()
         # then load the logging
         result = EOProcessParser(EOLoggingConfParser).parse(payload)
         logging_config = result["logging"]
-        if EOConfiguration().triggering__load_default_logging:
+        if EOConfiguration().get("triggering__load_default_logging", default=False):
             EOLogging().enable_default_conf()
         # register the provided logging_config
         for log_conf in logging_config:

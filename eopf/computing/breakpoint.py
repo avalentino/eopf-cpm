@@ -356,7 +356,8 @@ def eopf_breakpoint_decorator(
             else:
                 breakpoint_folder = AnyPath.cast(os.getcwd()) / "breakpoints" / identifier
             breakpoint_folder.mkdir(exist_ok=True)
-            (breakpoint_folder / "placeholder.txt").touch()
+            if not breakpoint_folder.islocal():
+                (breakpoint_folder / "placeholder.txt").touch()
             logger.info(f"WRITE Breakpoint for {func_in.__name__} in {breakpoint_folder}")
             obj = func_in(*args, **kwargs)
             try:

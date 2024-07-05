@@ -10,6 +10,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import ADF, DataType
+from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -37,6 +38,7 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
+    @eopf_breakpoint_decorator(identifier="test_abstract_processor")
     def run(
         self,
         inputs: dict[str, DataType],

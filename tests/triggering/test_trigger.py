@@ -165,13 +165,11 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
-        mrun.return_value = {"out": init_product("")}
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        ) as mmand:
-            mmand.return_value = ["in1"]
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+    ) as mmand:
+        mmand.return_value = ["in1"]
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -197,9 +195,10 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
         prod_brkp = brpf.ls()
         assert len(prod_brkp) != 0
         for pf in prod_brkp:
-            with EOZarrStore(url=pf).open() as st:
-                loaded_prod = st.load("test")
-                assert "measurements" in loaded_prod
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -214,13 +213,11 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 )
 def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
-        mrun.return_value = {"out": init_product("")}
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        ) as mmand:
-            mmand.return_value = ["in1", "in2"]
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+    ) as mmand:
+        mmand.return_value = ["in1", "in2"]
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)

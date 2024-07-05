@@ -2,6 +2,10 @@
 general_configuration:
   logging:
     level: DEBUG
+  # Export the dask graph for variables at writing time
+  dask__export_graphs: ./graphs/
+  # breakpoints folder
+  breakpoints__folder: ./breakpoints
 breakpoints:
   ids:
   - test_abstract_processor

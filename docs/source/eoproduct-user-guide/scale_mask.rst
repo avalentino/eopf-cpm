@@ -65,8 +65,7 @@ Default behaviour for EOVariable is to encode and mask data when such attributes
 Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
 However the user has the capability to change the default behaviour in two ways:
 
-- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale`` and
-  ``product__mask_and_scale``, on by default.
+- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale``, this parameter being on by default.
 - via mappings, where the user can individually add or remove scaling and masking attributes.
 - via ``mask_and_scale`` parameter passed to EOPF Stores, i.e. ``EOSafeStore``, ``EOZarrStore``.
 - via ``mask_and_scale`` parameter passed to ``convert`` function from ``eopf.store.convert``.
@@ -77,7 +76,6 @@ Usage examples
 
 .. jupyter-execute::
 
-
     import numpy as np
     from eopf.product import EOVariable
 
@@ -85,11 +83,17 @@ Usage examples
     eov = EOVariable(name="", data=np.array([1, 2, 3, -1, 5]), attrs={"valid_min":0, "valid_max":4, "fill_value":10, "scale_factor":10, "add_offset": 1000})
     eov
 
+.. jupyter-execute::
+
     # check masking
     eov.is_masked
 
+.. jupyter-execute::
+
     # check scaling
     eov.is_scaled
+
+.. jupyter-execute::
 
     # mask and scale
     eov.mask()
@@ -98,14 +102,20 @@ Usage examples
     # observe the removal of attributes specific to mask and scale from EOVariable._data.attrs (Xarray specific attrs)
     eov
 
+.. jupyter-execute::
+
     # data has been masked and scaled
     eov.data.compute()
 
     # check masking
     eov.is_masked
 
+.. jupyter-execute::
+
     # check scaling
     eov.is_scaled
+
+.. jupyter-execute::
 
     # unscale
     eov.unscale()
@@ -113,13 +123,74 @@ Usage examples
     # observe the re-adding of scale specific attributes to EOVariable._data.attrs (Xarray specific attrs)
     eov
 
+.. jupyter-execute::
+
     # data is only masked
     eov.data.compute()
 
     # check scaling
     eov.is_scaled
 
+Example for EOSafeStore:
 
+.. jupyter-execute::
+
+    from eopf.store.safe import EOSafeStore
+
+    url = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3"
+    ss = EOSafeStore(url, mask_and_scale=True)
+
+    product = ss.load()
+
+    # checking if a variable from the product is masked
+    product.measurements.iwv.is_masked
+
+.. jupyter-execute::
+
+    # checking if a variable from the product is scaled
+    product.measurements.iwv.is_scaled
+
+In case for the specific variable there are no attributes for mask and scale, even though we apply the parameter as True, the scaling and masking will not be applied
+
+.. jupyter-execute::
+
+    product.quality.lqsf.is_masked
+
+.. jupyter-execute::
+
+    product.quality.lqsf.is_scaled
+
+Example for convert function can be seen below.
+Having the flag as False, it will not apply the masking and scalling when converting from SAFE to ZARR
+
+.. jupyter-execute::
+
+    from eopf.store.convert import convert
+
+    url = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3/"
+    url_zarr = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_new.zarr/"
+
+    # convert from a legacy product to zarr format with passing the parameter for mask and scale
+    convert(url, url_zarr, mask_and_scale=False)
+
+Example for EOZarrStore:
+
+.. jupyter-execute::
+
+    from eopf.store.zarr import EOZarrStore
+
+    url_zarr = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr/"
+    zs = EOZarrStore(url_zarr, mask_and_scale=True)
+
+    product = zs.load()
+
+    # checking if a variable from the product is masked
+    product.measurements.gifapar.is_masked
+
+.. jupyter-execute::
+
+    # checking if a variable from the product is scaled
+    product.measurements.gifapar.is_scaled
 
 
 

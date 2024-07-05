@@ -142,6 +142,10 @@ class EOStoreProductAlreadyExistsError(EOStoreException):
     """When creating an already existing eostore"""
 
 
+class EOStoreCantLoadContainerError(EOStoreException):
+    """When enable to open a product as container"""
+
+
 class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
 

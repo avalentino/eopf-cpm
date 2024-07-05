@@ -5,11 +5,13 @@ from typing import Any, Callable, Optional, Type
 
 import xarray
 
-from eopf import EOConfiguration, EOGroup, EOVariable
+from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidConfigurationError
 from eopf.product import EOProduct
+from eopf.product.eo_group import EOGroup
+from eopf.product.eo_variable import EOVariable
 from eopf.store.zarr import EOZarrStore
 
 """

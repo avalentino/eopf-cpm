@@ -1,6 +1,6 @@
 from typing import Any, Dict, Iterator, MutableMapping
 
-from eopf import EOProduct
+from eopf import EOContainer, EOProduct
 from eopf.common.file_utils import AnyPath
 from eopf.product.conveniences import init_product
 from eopf.store import EOProductStore
@@ -12,6 +12,9 @@ class EmptyTestStore(EOProductStore):
     """
     Act like an always empty store
     """
+
+    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+        return EOContainer(name)
 
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
         return init_product(name, **kwargs)

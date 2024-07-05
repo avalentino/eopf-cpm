@@ -40,7 +40,7 @@ class EOFormatterFactory(object):
                 ToFloat,
                 ToInt,
                 ToLowerStr,
-                ToNanom,
+                ToMicromFromNanom,
                 ToStr,
             )
             from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
@@ -59,7 +59,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToStr)
             self.register_formatter(ToLowerStr)
             self.register_formatter(ToFloat)
-            self.register_formatter(ToNanom)
+            self.register_formatter(ToMicromFromNanom)
             self.register_formatter(ToBool)
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)

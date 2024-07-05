@@ -1,3 +1,4 @@
+import os
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 
@@ -8,6 +9,7 @@ from eopf.common.file_utils import AnyPath
 # Warning : do not remove this is the factory registry mecanism
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
+    EOStoreCantLoadContainerError,
     EOStoreInvalidRequestError,
     MappingMissingError,
     StoreInvalidMode,
@@ -39,6 +41,7 @@ from ..product.eo_object import EOObject
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor import EOAccessor
+    from eopf.product.eo_container import EOContainer
 
 
 @EOStoreFactory.register_store("safe")
@@ -529,7 +532,10 @@ class EOSafeStore(EOProductStore):
 
         return dict_a
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+        raise EOStoreCantLoadContainerError("EOContainer not supported in EOSafeStore")
+
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
         """
         Creates and returns an EOProduct
 
@@ -549,6 +555,9 @@ class EOSafeStore(EOProductStore):
         -------
         EOProduct
         """
+        # Default name to basename no ext if not provided
+        name = os.path.splitext(self.url.basename)[0] if name is None else name
+
         if not self.is_open():
             open_kwargs = kwargs.get("open_kwargs", {})
             self.open(mode=OpeningMode.OPEN, **open_kwargs)

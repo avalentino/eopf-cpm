@@ -151,7 +151,7 @@ Table 7‑1-2-1: STAC Item elements
      - SR
    * - collection
      - C002
-     - (re)processing collection or baseline identification 
+     - (re)processing collection or baseline identification
      - SR
    * - geometry
      - GeoJSON polygon
@@ -341,8 +341,8 @@ The mission field contains short descriptive name of the
 satellite mission.
 
 The field **gsd** provides the spatial data resolution
-(ground sample distance) in meters (the best resolution in case of several 
-resolutions in the product). 
+(ground sample distance) in meters (the best resolution in case of several
+resolutions in the product).
 
 
 7.1.2.3       EOPF STAC Extension
@@ -353,7 +353,7 @@ extension for the standard suitable for Sentinel data has been
 developed. See TBD
 
 The name of the structure consists of the extension name and the
-field name, separated by a colon. This matches the STAC specifications. 
+field name, separated by a colon. This matches the STAC specifications.
 
 
 7.1.2.4       Other STAC Extensions

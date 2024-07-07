@@ -117,7 +117,7 @@ class EORunner(ABC):
                 try:
                     # DataTree prevails in case of zarr store and datatree activated
                     if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                        dt = open_datatree(input_produt_anypath)
+                        dt = open_datatree(input_produt_anypath, input_product["id"])
                         io_opened_products[product_id] = dt
                         continue
                     if EOConfiguration().triggering__use_datatree:

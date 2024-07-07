@@ -12,7 +12,7 @@ import yaml
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
-from eopf import EOContainer, EOZarrStore
+from eopf import EOZarrStore
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -280,17 +280,13 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
-def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
+def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch(
-        "tests.computing.test_abstract.TestAbstractProcessor.run",
-        return_value={"out": EOContainer.create_from_products("test", [init_product("product_name")])},
+        "tests.computing.test_abstract.TestAbstractContainerProcessor.get_mandatory_input_list",
+        return_value=["in1"],
     ):
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -301,7 +297,7 @@ def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
     assert r.exception is None
     assert r.exit_code == 0
     # We then try to open the output product and breakpoint
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
+    with open(TRIGGER_YAML_CONTAINER_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
     assert output_product.exists()
@@ -318,8 +314,8 @@ def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
         for pf in prod_brkp:
             if EOZarrStore.guess_can_read(pf):
                 with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load("test")
-                    assert "measurements" in loaded_prod
+                    loaded_prod = st.load_container("test")
+                    assert len(loaded_prod) != 0
 
 
 @pytest.mark.unit

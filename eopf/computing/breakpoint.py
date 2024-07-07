@@ -5,7 +5,7 @@ from typing import Any, Callable, Optional, Type
 
 import xarray
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOContainer
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import InvalidConfigurationError
@@ -67,6 +67,35 @@ def write_product(
         out_name = f"{filename_prefix}{product.name}" if filename_prefix is not None else product.name
         logger.info(f"WRITE BREAKPOINT EOPRODUCT {path.basename} in {path}")
         st[out_name] = product
+
+
+def write_container(
+    container: EOContainer,
+    path: AnyPath,
+    filename_prefix: Optional[str] = None,
+) -> None:
+    """Write a product in zarr.
+
+    Parameters
+    ----------
+    filename_prefix: Optional[str] filename prefix
+    container: EOContainer
+        container to write
+    path: str
+        uri to the zarr object
+    store_params: Any
+        parameters to access to the zarr
+
+    Returns
+    -------
+    None
+    """
+    store_driver = EOZarrStore
+    logger = logging.getLogger("eopf.breakpoint.write_product")
+    with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        out_name = f"{filename_prefix}{container.name}" if filename_prefix is not None else container.name
+        logger.info(f"WRITE BREAKPOINT EOContainer {path.basename} in {path}")
+        st[out_name] = container
 
 
 def write_eogroup(
@@ -164,6 +193,7 @@ class TypeFunctionWritersDispatcher:
     """
 
     _type_function_map: dict[Type[Any], Callable[..., Any]] = {
+        EOContainer: write_container,
         EOProduct: write_product,
         EOGroup: write_eogroup,
         EOVariable: write_eovar,

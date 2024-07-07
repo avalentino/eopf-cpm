@@ -308,11 +308,18 @@ def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load_container("test")
         assert len(loaded_prod) > 0
-    output_breakpoing = AnyPath.cast(data["breakpoints"][0]["storage_dict"]["out"]["storage"])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
-    with EOZarrStore(url=output_breakpoing).open() as st:
-        loaded_prod = st.load_container("test")
-        assert len(loaded_prod) > 0
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit

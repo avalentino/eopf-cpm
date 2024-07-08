@@ -280,19 +280,24 @@ class EOProduct(EOGroup):
     def product_type(self, intype: str) -> None:
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
-    def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+    def set_type(
+        self,
+        intype: str,
+        url: Optional[AnyPath] = None,
+        short_names: Optional[dict[str, str]] = None,
+    ) -> None:
         self._logger.warning(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
         warn(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
-        self.product_type = type
+        self.product_type = intype
         if short_names is not None:
             self.__short_names = short_names
-            self.__short_names_origin_type = type
+            self.__short_names_origin_type = intype
 
     @property
     def short_names(self) -> dict[str, str]:

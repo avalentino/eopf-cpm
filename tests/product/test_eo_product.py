@@ -234,6 +234,9 @@ def test_get_getattr(product):
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
     assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
+    assert product.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
+    product.mission_specific = "T248"
+    assert product.get_default_file_name_no_extension().endswith("_T248")
 
 
 @pytest.mark.unit

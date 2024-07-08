@@ -57,6 +57,7 @@ class EOContainer(EOObject):
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, "EOProduct" | Self] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
+        self._mission_specific: Optional[str] = None
         if type is not None:
             self._attrs["stac_discovery"]["eopf:type"] = type
         self._declare_as_container()
@@ -66,6 +67,14 @@ class EOContainer(EOObject):
         for prod in self.values():
             self._add_product_to_links(prod)
         return self._attrs
+
+    @property
+    def mission_specific(self) -> Optional[str]:
+        return self._mission_specific
+
+    @mission_specific.setter
+    def mission_specific(self, amission_specific: str) -> None:
+        self._mission_specific = amission_specific
 
     def __setitem__(self, key: str, value: "EOProduct" | Self) -> None:
         from eopf.product import EOProduct
@@ -166,7 +175,7 @@ class EOContainer(EOObject):
         for pro in self._prod_dict.items():
             pro[1].validate()
 
-    def get_default_file_name_no_extension(self) -> str:
+    def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
             - Take eopf:type or internal product_type (8 characters, see #97)
@@ -180,8 +189,11 @@ class EOContainer(EOObject):
             - Add "_"
             - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
-            - Add "."
-            - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
+            if mission specific provided :
+            - Add "_"
+            - Add <mission_specific>
+
+
         """
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
@@ -223,9 +235,15 @@ class EOContainer(EOObject):
         else:
             raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
+        if mission_specific is not None:
+            mission_specific = f"_{mission_specific}"
+        elif self.mission_specific is not None:
+            mission_specific = f"_{self.mission_specific}"
+        else:
+            mission_specific = ""
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}"
+            f"{timeline_tag}{crc}{mission_specific}"
         )
         return filename
 

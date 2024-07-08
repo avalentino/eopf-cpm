@@ -80,6 +80,7 @@ class EOProduct(EOGroup):
         self._strict = strict
         self.__short_names: dict[str, str] = {}
         self.__short_names_origin_type: Optional[str] = None
+        self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
             self._logger.warning(
                 "The EOProduct has no store attached since version 2.0.0",
@@ -150,7 +151,7 @@ class EOProduct(EOGroup):
         key = self.short_names.get(name, name)
         return super().add_variable(key, data, **kwargs)
 
-    def get_default_file_name_no_extension(self) -> str:
+    def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
             - Take eopf:type or internal product_type (8 characters, see #97)
@@ -164,8 +165,9 @@ class EOProduct(EOGroup):
             - Add "_"
             - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
-            - Add "."
-            - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
+            if mission specific provided :
+            - Add "_"
+            - Add <mission_specific>
         """
         _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
         filename = ""
@@ -210,9 +212,15 @@ class EOProduct(EOGroup):
         else:
             raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
+        if mission_specific is not None:
+            mission_specific = f"_{mission_specific}"
+        elif self.mission_specific is not None:
+            mission_specific = f"_{self.mission_specific}"
+        else:
+            mission_specific = ""
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}"
+            f"{timeline_tag}{crc}{mission_specific}"
         )
         return filename
 
@@ -285,6 +293,14 @@ class EOProduct(EOGroup):
         if short_names is not None:
             self.__short_names = short_names
             self.__short_names_origin_type = type
+
+    @property
+    def mission_specific(self) -> Optional[str]:
+        return self._mission_specific
+
+    @mission_specific.setter
+    def mission_specific(self, amission_specific: str) -> None:
+        self._mission_specific = amission_specific
 
     @property
     def short_names(self) -> dict[str, str]:

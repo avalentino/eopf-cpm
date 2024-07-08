@@ -384,8 +384,8 @@ class EOProduct(EOGroup):
         dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
 
         for obj in self.walk():
-            if isinstance(obj, EOVariable) and obj._data is not None:
-                dt[str(obj.path)] = obj._data
+            if isinstance(obj, EOVariable) and obj.data is not None:
+                dt[str(obj.path)] = obj.data
             else:
                 dt[str(obj.path)] = DataTree(name=obj.name)
 

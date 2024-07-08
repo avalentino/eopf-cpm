@@ -4,8 +4,8 @@ import zarr
 import zarr.hierarchy
 from datatree import DataTree
 
+from eopf.common.dtree_utils import create_dtree_from_zarr_group, open_datatree
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import create_dtree_from_zarr_group, open_datatree
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,

@@ -8,6 +8,7 @@ from typing import Any, Dict
 from datatree import DataTree
 
 from eopf import EOConfiguration, EOContainer
+from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
@@ -19,7 +20,6 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
-from eopf.product.conveniences import open_datatree
 from eopf.product.eo_product import EOProduct
 from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser

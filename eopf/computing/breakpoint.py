@@ -376,7 +376,7 @@ def eopf_breakpoint_decorator(
 
             if not bool(EOConfiguration().get("breakpoints__activate_all", default=False)):
                 if not bool(EOConfiguration().get(f"breakpoints__{identifier}", default=False)):
-                    logger.debug(f"Breakpoint {identifier} is deactivated")
+                    logger.info(f"Breakpoint {identifier} is deactivated")
                     return func_in(*args, **kwargs)
 
             if EOConfiguration().has_value("breakpoints__folder"):

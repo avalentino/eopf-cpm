@@ -236,12 +236,11 @@ def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, mat
 )
 def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        return_value=["in1"],
+    ):
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)

@@ -1,0 +1,30 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "rows",
+        "columns"
+    ],
+    "coordinates": "detector_index latitude longitude row_time",
+    "eov_attrs": {
+        "coordinates": [
+            "rows",
+            "columns",
+            "latitude",
+            "longitude",
+            "detector_index",
+            "row_time"
+        ],
+        "dimensions": [
+            "rows",
+            "columns"
+        ],
+        "dtype": "<i2",
+        "fill_value": -32768,
+        "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+        "short_name": "altitude",
+        "standard_name": "altitude",
+        "units": "m",
+        "valid_max": 9000,
+        "valid_min": -1000
+    },
+    "units": "m"
+}

@@ -1,0 +1,28 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "pressure_level",
+        "tp_rows",
+        "tp_columns"
+    ],
+    "eov_attrs": {
+        "coordinates": [
+            "tp_rows",
+            "tp_columns",
+            "pressure_level"
+        ],
+        "dimensions": [
+            "pressure_level",
+            "tp_rows",
+            "tp_columns"
+        ],
+        "dtype": "<f4",
+        "fill_value": -1.0,
+        "long_name": "air temperature vertical profile",
+        "short_name": "atmospheric_temperature_profile",
+        "standard_name": "air_temperature",
+        "units": "K",
+        "valid_max": 400.0,
+        "valid_min": 0.0
+    },
+    "units": "K"
+}

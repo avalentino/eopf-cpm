@@ -1,0 +1,27 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "rows",
+        "columns"
+    ],
+    "coordinates": "detector_index latitude longitude row_time",
+    "eov_attrs": {
+        "coordinates": [
+            "rows",
+            "columns",
+            "latitude",
+            "longitude",
+            "detector_index",
+            "row_time"
+        ],
+        "dimensions": [
+            "rows",
+            "columns"
+        ],
+        "dtype": "<i1",
+        "fill_value": -128,
+        "long_name": "resampling along-track frame offset",
+        "short_name": "frame_offset",
+        "valid_max": 15,
+        "valid_min": -15
+    }
+}

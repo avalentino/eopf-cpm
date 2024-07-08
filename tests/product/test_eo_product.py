@@ -97,6 +97,16 @@ def product() -> EOProduct:
             )
             product["measurements/group1/group2b/group3b"] = EOGroup()
 
+            product.attrs["stac_discovery"] = {
+                "properties": {
+                    "eopf:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "eopf:timeline": "NR",
+                },
+            }
     return product
 
 
@@ -224,6 +234,9 @@ def test_get_getattr(product):
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
     assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
+    assert product.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
+    product.mission_specific = "T248"
+    assert product.get_default_file_name_no_extension().endswith("_T248")
 
 
 @pytest.mark.unit
@@ -591,6 +604,8 @@ def test_hierarchy_html(product: EOProduct):
             "attrs": {
                 "stac_discovery": {
                     "properties": {
+                        "eopf:type": "S02MSIL1C",
+                        "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "product:timeline": "NR",
                         "product:type": "S02MSIL1C",

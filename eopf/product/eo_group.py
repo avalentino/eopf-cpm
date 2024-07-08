@@ -7,7 +7,7 @@ from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.logging import EOLogging
-from eopf.product.eo_object import EOObject
+from eopf.product.eo_object import EOObject, EOObjectWithDims
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import (
@@ -21,7 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
 
 
-class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
+class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     """Abstract class implemented by EOProduct and EOGroup.
     Storage of EOVariable and EOGroup, linked to their EOProduct's EOProductStore (if existing).
     Read and write both dynamically, or on demand to the EOProductStore.
@@ -157,7 +157,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
-        # fixme should probably register_requested_parameter the product and path
+        # fixme should probably register the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             if key in self._groups:
@@ -230,6 +230,28 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         final_str = css_str + rendered_template
 
         return final_str
+
+    def _print_tree_structure(
+        self,
+        group: Union["EOObject", tuple[str, "EOObject"]],
+        level: int,
+        detailed: bool,
+    ) -> None:
+        if isinstance(group, tuple):
+            group = group[1]
+        if not isinstance(group, EOGroup):
+            return
+        if level > 0:
+            indent = "|" + " " * level
+        else:
+            indent = ""
+        for v in group.variables:
+            print(f"{indent}└───Variable {v[0]}")
+            v[1]._print_tree_structure(v[1], level + 1, detailed)
+
+        for g in group.groups:
+            print(f"{indent}├───Group {g[0]}")
+            self._print_tree_structure(g[1], level + 2, detailed)
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product
@@ -421,7 +443,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         self._logger.warning(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
-            DeprecationWarning,
         )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
@@ -461,7 +482,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         self._logger.warning(
             "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
-            DeprecationWarning,
         )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
@@ -471,35 +491,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
 
         # We want the method of the subtype.
         return cast(EOVariable, self[name])
-
-    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
-        """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable, print to console (STDOUT).
-
-        Parameters
-        ----------
-        interactive: bool, optional
-            prefer an interactive html representation to a console print.
-        """
-        try:  # pragma: no cover
-            from IPython import display, get_ipython
-            from IPython.terminal.interactiveshell import TerminalInteractiveShell
-
-            py_type = get_ipython()  # Recover python environment from which this is used
-            if interactive and py_type and not isinstance(py_type, TerminalInteractiveShell):
-                # Return EOProduct if environment is interactive
-                display.display(display.HTML(self._repr_html_()))
-                return
-        except ModuleNotFoundError:  # pragma: no cover
-            self._logger.warning("IPython not found")
-
-        # Iterate and print EOProduct structure otherwise (CLI)
-        if detailed:
-            self._create_structure(self, level=0, detailed=True)
-        else:
-            self._create_structure(self, level=0, detailed=False)
-        return
 
     def compute(self) -> None:
         """

@@ -51,7 +51,7 @@ dependencies = [
     "starlette[full] ==0.36.3",
     "fastapi ==0.110.0",
     "uvicorn[standard] ==0.29.0",
-    "requests ==2.31.0",
+    "requests ==2.32.2",
     "aiokafka ==0.8.1",
     "pytz ==2024.1",
     "Shapely ==2.0.2",
@@ -77,10 +77,10 @@ tests = [
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==7.0.0"
+    "flake8 ==7.1.0"
 ]
 typing = [
-    "mypy ==1.7.0",
+    "mypy ==1.10.0",
     "types-python-dateutil ==2.8.19.14",
     "types-pytz ==2023.3.1.1",
     "types-setuptools ==68.2.0.1",
@@ -88,11 +88,11 @@ typing = [
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==24.3.0",
-    "isort ==5.12.0",
+    "black ==24.4.2",
+    "isort ==5.13.2",
 ]
 security = [
-    "bandit ==1.7.8",
+    "bandit ==1.7.9",
     "safety ==3.1.0",
 ]
 notebook = [

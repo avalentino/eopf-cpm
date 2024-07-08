@@ -1,0 +1,31 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "rows",
+        "columns"
+    ],
+    "add_offset": 0.0,
+    "coordinates": "detector_index latitude longitude row_time",
+    "eov_attrs": {
+        "add_offset": 0.0,
+        "coordinates": [
+            "rows",
+            "columns",
+            "latitude",
+            "longitude",
+            "detector_index",
+            "row_time"
+        ],
+        "dimensions": [
+            "rows",
+            "columns"
+        ],
+        "dtype": "<u2",
+        "fill_value": 65535,
+        "long_name": "rectified reflectance for the band 17 on the current land pixel",
+        "scale_factor": 1.5259255e-05,
+        "short_name": "rc865",
+        "units": "mW.m-2.sr-1.nm-1"
+    },
+    "scale_factor": 1.5259255e-05,
+    "units": "mW.m-2.sr-1.nm-1"
+}

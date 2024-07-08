@@ -6,13 +6,17 @@ from typing import Any, Dict
 
 from datatree import DataTree
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOContainer
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import ADF
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.daskconfig.dask_context_manager import DaskContext
-from eopf.exceptions.errors import TriggerInvalidWorkflow
+from eopf.exceptions.errors import (
+    EOStoreCantLoadContainerError,
+    StoreLoadFailure,
+    TriggerInvalidWorkflow,
+)
 from eopf.logging import EOLogging
 from eopf.product.conveniences import open_datatree
 from eopf.product.eo_product import EOProduct
@@ -90,7 +94,7 @@ class EORunner(ABC):
             config,
             secret_files,
         ) = EORunner.extract_from_payload(payload)
-        # Worflow verifications
+        # Workflow verifications
         if dask_context is None:
             logger.info("No Dask context provided in payload, using EOConfiguration")
             dask_context = init_from_eo_configuration()
@@ -98,37 +102,63 @@ class EORunner(ABC):
         inputs_io_products = {p["id"]: p for p in io_config["input_products"]}
         inputs_io_adfs = {p["id"]: p for p in io_config["adfs"]}
         output_io_products = {p["id"]: p for p in io_config["output_products"]}
-        # Validate the workflow
+        # Validate the workflow statically
         EORunner.validate_workflow(inputs_io_adfs, inputs_io_products, output_io_products, processing_workflow)
 
         with dask_context:
             if dask_context is not None:
                 logger.info(f"Dask context : {dask_context}")
-            io_opened_products: dict[str, EOProduct | DataTree[Any]] = {}
+            io_opened_products: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
             for input_product in inputs_io_products.values():
                 logger.info(f"Opening product : {input_product}")
                 input_produt_anypath: AnyPath = input_product["path"]
                 logger.debug(f"{input_produt_anypath.__repr__()}")
-
-                if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                    dt = open_datatree(input_produt_anypath)
-                    io_opened_products[input_product["id"]] = dt
-                    continue
-
-                product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                if EOConfiguration().triggering__use_datatree:
-                    dt = product.to_datatree()
-                    io_opened_products[input_product["id"]] = dt
-                else:
-                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                    io_opened_products[input_product["id"]] = product
+                product_id = input_product["id"]
+                try:
+                    # DataTree prevails in case of zarr store and datatree activated
+                    if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
+                        dt = open_datatree(input_produt_anypath, input_product["id"])
+                        io_opened_products[product_id] = dt
+                        continue
+                    if EOConfiguration().triggering__use_datatree:
+                        product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(
+                            product_id,
+                        )
+                        dt = product.to_datatree()
+                        io_opened_products[product_id] = dt
+                    else:
+                        try:
+                            # First try to open it as container
+                            product = input_product["store_class"](url=input_produt_anypath).load_container(
+                                input_product["id"],
+                            )
+                        except EOStoreCantLoadContainerError:
+                            # Then try to open it as product
+                            product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                            io_opened_products[product_id] = product
+                except StoreLoadFailure as err:
+                    if product_id in processing_workflow.requested_io_inputs:
+                        raise TriggerInvalidWorkflow(
+                            f"{product_id} input is requested for {processing_workflow.requested_io_inputs[product_id]}"
+                            f" but is not able to open it",
+                        ) from err
             io_interpreted_adf: dict[str, ADF] = {}
-            for adf in inputs_io_adfs.values():
-                io_interpreted_adf[adf["id"]] = ADF(name=adf["id"], path=adf["path"], store_params=adf["store_params"])
+            for adf_def in inputs_io_adfs.values():
+                adf_id = adf_def["id"]
+                adf = ADF(name=adf_id, path=adf_def["path"], store_params=adf_def["store_params"])
+                if not adf.path.exists() and adf_id in processing_workflow.requested_io_adfs:
+                    raise TriggerInvalidWorkflow(
+                        f"{adf_id} adf is requested for {processing_workflow.requested_io_adfs[adf_id]}"
+                        f" but is not able to open it",
+                    )
+                io_interpreted_adf[adf_id] = adf
 
             if EOConfiguration().triggering__validate_run:
                 logger.info("Starting workflow run_validating")
-                outputs = processing_workflow.run_validating(inputs=io_opened_products, adfs=io_interpreted_adf)
+                outputs: dict[str, EOProduct | EOContainer | DataTree[Any]] = processing_workflow.run_validating(
+                    inputs=io_opened_products,
+                    adfs=io_interpreted_adf,
+                )
             else:
                 logger.info("Starting workflow run")
                 outputs = processing_workflow.run(inputs=io_opened_products, adfs=io_interpreted_adf)
@@ -172,7 +202,11 @@ class EORunner(ABC):
                 if EOConfiguration().has_value("dask__export_graphs"):
                     folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
                     logger.info("EOVariables Dask graphs export requested in {folder}")
-                    eoproduct.export_dask_graph(folder)
+                    if isinstance(eoproduct, EOContainer):
+                        for prod in eoproduct:
+                            prod.export_dask_graph(folder)
+                    else:
+                        eoproduct.export_dask_graph(folder)
                 output_store[product_name] = eoproduct
             logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard

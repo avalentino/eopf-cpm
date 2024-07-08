@@ -23,11 +23,6 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
-    def dims(self) -> tuple[str, ...]:
-        """tuple[str, ...]: dimensions"""
-
-    @property
-    @abstractmethod
     def name(self) -> str:
         """str: Name of this object. Empty string if unnamed."""
 

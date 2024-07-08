@@ -1,0 +1,22 @@
+{
+    "chunks": [
+        21,
+        3700
+    ],
+    "compressor": {
+        "blocksize": 0,
+        "clevel": 3,
+        "cname": "zstd",
+        "id": "blosc",
+        "shuffle": 2
+    },
+    "dtype": "<f4",
+    "fill_value": -1.0,
+    "filters": null,
+    "order": "C",
+    "shape": [
+        21,
+        3700
+    ],
+    "zarr_format": 2
+}

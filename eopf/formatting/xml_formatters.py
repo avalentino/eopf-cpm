@@ -5,6 +5,7 @@ import lxml.etree
 import numpy
 
 from eopf.exceptions import FormattingError
+from eopf.logging import EOLogging
 
 from .abstract import EOAbstractXMLFormatter
 
@@ -56,6 +57,7 @@ class ToListStr(EOAbstractXMLFormatter):
 class ToProcessingHistory(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
     def get_attr(self, node: Any, path: str) -> Any:
         try:
@@ -197,7 +199,15 @@ class ToProcessingSoftware(EOAbstractXMLFormatter):
 
     # docstr-coverage: inherited
     name = "to_processing_software"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> None:
-        # not implemented since the logic is in XmlManifestAccessor
-        pass
+    def _format(self, xpath_input: Any) -> str:
+        # retrieve the name and version of the xml node xpath_input
+
+        try:
+            data = xpath_input.attrib
+        except Exception as e:
+            self._logger.warning(f"Can not retrieve processing:software : {e}")
+            data = {"name": "", "version": ""}
+
+        return str(data)

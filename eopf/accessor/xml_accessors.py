@@ -32,7 +32,7 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional
 from eopf.formatting.misc_formatters import Text, ToImageSize
-from eopf.formatting.xml_formatters import ToProcessingHistory
+from eopf.formatting.xml_formatters import ToProcessingHistory, ToProcessingSoftware
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -737,10 +737,6 @@ class XMLManifestAccessor(EOAccessor):
         Any:
             output of the data getters either xml, netCDF
         """
-        image_size_formatter_name = ToImageSize.name
-        text_formatter_name = Text.name
-        optional_formatter_name = IsOptional.name
-        procesing_history_name = ToProcessingHistory.name
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
@@ -748,7 +744,7 @@ class XMLManifestAccessor(EOAccessor):
 
             # Handle special formatters parameters (text, netcdf)
             # Use match from 3.10
-            if formatter_name in [procesing_history_name]:
+            if formatter_name in [ToProcessingHistory.name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
@@ -757,18 +753,18 @@ class XMLManifestAccessor(EOAccessor):
                         self.url.path,
                     ),
                 )
-            elif formatter_name == text_formatter_name:
+            elif formatter_name == Text.name:
                 return formatter.format(xpath)
-            elif formatter_name == "to_processing_software":
+            elif formatter_name in [ToProcessingSoftware.name]:
                 try:
                     data = self._get_single_xml_raw_data(xpath).attrib
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
-                    data = None
+                    data = {"name": "", "version": ""}
 
-                return data
+                return str(data)
 
-            elif formatter_name == optional_formatter_name:
+            elif formatter_name == IsOptional.name:
                 try:
                     data = self._get_single_xml_data(xpath)
                 except Exception as e:
@@ -792,7 +788,7 @@ class XMLManifestAccessor(EOAccessor):
                     return formatter.format(None)
                 # Return data if found
                 return data
-            elif formatter_name == image_size_formatter_name:
+            elif formatter_name == ToImageSize.name:
                 return formatter.format(self._get_nc_data(xpath))
             # if formatter is defined, return it
             try:

@@ -1,9 +1,12 @@
+import ast
+import collections.abc
 import importlib
 import json
 import re
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
 import xarray as xr
@@ -19,7 +22,12 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import MissingArgumentError, TemplateMissingError
 from eopf.logging import EOLogging
 
-EOConfiguration().register_requested_parameter("template_folder", param_is_optional=True)
+EOConfiguration().register_requested_parameter(
+    "template_folder",
+    "eopf/product/templates/jinja_template",
+    description="Path to the template folder",
+    param_is_optional=True,
+)
 
 
 class EOPFAbstractTemplateFactory(ABC):
@@ -68,7 +76,8 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         self,
         file_path: Optional[str] = None,
         product_type: Optional[str] = None,
-    ) -> Optional[dict[str, Any]]:
+        context_overcharge: Dict[str, Any] = {},
+    ) -> Optional[Dict[str, Any]]:
         """
         :param file_path: file path if provided uses regex pattern matching to get the template
         :param product_type: if no path provided will try with the product type
@@ -91,13 +100,28 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         for json_template_path in self.template_set:
             json_template_data = EOPFTemplateFactory.load_jinja_template(json_template_path)
             if self.guess_can_read(json_template_data, recognised, reco):
+                if len(context_overcharge) > 0:
+                    json_template_data = EOPFTemplateFactory.load_jinja_template(json_template_path, context_overcharge)
                 self.LOGGER.debug(f"Found {json_template_path} for file {file_path} and product type {product_type}")
                 return json_template_data
 
         raise TemplateMissingError(f"No template was found for product: {file_path} and product_type {product_type}")
 
     @staticmethod
-    def process_dict_root_attrs(d: dict[str, Any]) -> dict[str, Any] | None:
+    def process_dict_root_attrs(d: Dict[str, Any]) -> Dict[str, Any] | None:
+        """
+        Process a dictionary by handling 'required', 'value', and 'dtype' attributes.
+
+        Parameters
+        ----------
+        d : Dict[str, Any]
+            The dictionary to process.
+
+        Returns
+        -------
+        Dict[str, Any] | None
+            Processed dictionary or None if the 'required' attribute is False.
+        """
         if isinstance(d, dict):
             # Check if the dict has the required structure
             if "required" in d and "value" in d and "dtype" in d:
@@ -125,11 +149,54 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             return d
 
     @staticmethod
-    def load_jinja_template(jinja_template_path: str) -> dict[str, Any]:
+    def update_dict_recursively(
+        original_dict: Dict[str, Any],
+        dict_used_to_update: Mapping[Any, Any],
+    ) -> Dict[str, Any]:
+        """
+        Recursively update a dictionary with another dictionary's values.
+
+        Parameters
+        ----------
+        original_dict : dict
+            The original dictionary to update.
+        dict_used_to_update : dict
+            The dictionary with updates.
+
+        Returns
+        -------
+        dict
+            The updated dictionary.
+        """
+        for k, v in dict_used_to_update.items():
+            if isinstance(v, collections.abc.Mapping):
+                original_dict[k] = EOPFTemplateFactory.update_dict_recursively(original_dict.get(k, {}), v)
+            else:
+                original_dict[k] = v
+        return original_dict
+
+    @staticmethod
+    def load_jinja_template(jinja_template_path: str, context_overcharge: Dict[str, Any] = {}) -> Dict[str, Any]:
+        """
+        Load and render a Jinja template with a given context, then process the root attributes.
+
+        Parameters
+        ----------
+        jinja_template_path : str
+            The path to the Jinja template file.
+        context_overcharge : dict, optional
+            Additional context to merge with the template's context.
+
+        Returns
+        -------
+        Dict[str, Any]
+            The rendered template as a dictionary.
+        """
         with open(jinja_template_path, "r") as fd:
             template = Template(fd.read())
 
         context = EOPFTemplateFactory.get_context_template(jinja_template_path)
+        context = EOPFTemplateFactory.update_dict_recursively(context, context_overcharge)
         rendered = template.render(context)
         rendered_json = json.loads(rendered)
         for attr_dictionary in ["stac_discovery", "other_metadata"]:
@@ -139,7 +206,20 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         return rendered_json
 
     @staticmethod
-    def get_context_template(jinja_template_path: str) -> dict[str, Any]:
+    def get_context_template(jinja_template_path: str) -> Dict[str, Any]:
+        """
+        Extract the context dictionary from a Jinja template file.
+
+        Parameters
+        ----------
+        jinja_template_path : str
+            The path to the Jinja template file.
+
+        Returns
+        -------
+        Dict[str, Any]
+            The context dictionary extracted from the template.
+        """
         lines = []
         with open(jinja_template_path, "r") as file:
             lines = file.readlines()
@@ -171,7 +251,24 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         return context_dict
 
     @staticmethod
-    def guess_can_read(json_template_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
+    def guess_can_read(json_template_data: Dict[str, Any], recognised: str, recogniton_key: str) -> bool:
+        """
+        Determine if a given string matches a recognition pattern in the template data.
+
+        Parameters
+        ----------
+        json_template_data : Dict[str, Any]
+            The JSON template data containing recognition patterns.
+        recognised : str
+            The string to check against the recognition pattern.
+        recognition_key : str
+            The key in the template data where the recognition pattern is stored.
+
+        Returns
+        -------
+        bool
+            True if the string matches the recognition pattern, False otherwise.
+        """
         pattern = json_template_data.get("recognition", {}).get(recogniton_key)
         if pattern:
             return re.match(pattern, recognised) is not None
@@ -248,8 +345,8 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
                         for coord_name, coord_info in coords.items():
                             dtype = np.dtype(coord_info["attrs"]["dtype"])
                             coord_data[coord_name] = xr.DataArray(
-                                data=EOPFTemplateFactory.create_nd_array(len(coord_info["dims"]), dtype),
-                                dims=coord_info["dims"],
+                                data=EOPFTemplateFactory.create_nd_array(coord_info["dims"].values(), dtype),
+                                dims=coord_info["dims"].keys(),
                                 attrs=coord_info["attrs"],
                             )
 
@@ -257,8 +354,8 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
                         for var_name, var_info in data_vars.items():
                             dtype = np.dtype(var_info["attrs"]["dtype"])
                             data_var_data[var_name] = xr.DataArray(
-                                data=EOPFTemplateFactory.create_nd_array(len(var_info["dims"]), dtype),
-                                dims=var_info["dims"],
+                                data=EOPFTemplateFactory.create_nd_array(var_info["dims"].values(), dtype),
+                                dims=var_info["dims"].keys(),
                                 attrs=var_info["attrs"],
                             )
 
@@ -280,9 +377,52 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         return root
 
     @staticmethod
-    def create_nd_array(num_dimensions: int, dtype: np.dtype[Any]) -> np.ndarray[Any, Any]:
-        # Create a tuple with `num_dimensions` number of 1s
-        shape = (1,) * num_dimensions
+    def get_attrs_by_short_name(template: Dict[str, Any], short_name: str) -> Dict[str, Any]:
+        """
+        Retrieve attributes by the short name from the template.
+
+        Parameters
+        ----------
+        template : Dict[str, Any]
+            The template containing the data structure.
+        short_name : str
+            The short name to search for.
+
+        Returns
+        -------
+        Dict[str, Any]
+            The attributes dictionary corresponding to the given short name.
+            Returns an empty dictionary if no match is found.
+        """
+        for group, group_data in template["data"].items():
+            if group != "/":
+                for var, var_data in group_data["data_vars"].items():
+                    if var_data["attrs"]["short_name"] == short_name:
+                        return var_data["attrs"]
+        return {}
+
+    def create_nd_array(shape: List[Union[str, ast.AST]], dtype: np.dtype[Any]) -> np.ndarray[Any, Any]:
+        """
+        Create an n-dimensional array with the specified shape and data type.
+
+        Parameters
+        ----------
+        shape : list of str or ast.AST
+            The shape of the array as a list of strings. Each string is evaluated to determine the dimension size.
+        dtype : np.dtype
+            The data type of the array.
+
+        Returns
+        -------
+        np.ndarray
+            The created n-dimensional array.
+        """
+        # Evaluate each element in the shape list to an integer
+        evaluated_shape = [ast.literal_eval(dim) if isinstance(dim, str) else dim for dim in shape]
+
+        # Convert all elements to integers if they are not already
+        shape_tuple = tuple(int(dim) for dim in evaluated_shape)
+
         # Create an array with the specified shape
-        array = np.zeros(shape, dtype=dtype)
+        array = np.zeros(shape_tuple, dtype=dtype)
         return array

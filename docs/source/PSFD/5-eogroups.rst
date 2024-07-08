@@ -271,4 +271,3 @@ Details on groups and variables for the different EOPF product types
 are available in :
 
 https://eopf.copernicus.eu/eopf-products-and-adfs/
-

@@ -138,7 +138,6 @@ class EORunner(ABC):
             self.write_outputs(output_io_products, outputs)
             # End of computation part
             self.logger.info("Computation finished and output products written !")
-
             # Wait to let the user check the local dask dashboard
             self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
@@ -276,7 +275,7 @@ class EORunner(ABC):
             try:
                 # DataTree prevails in case of zarr store and datatree activated
                 if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                    dt = open_datatree(input_produt_anypath)
+                    dt = open_datatree(input_produt_anypath, product_id)
                     io_opened_products[product_id] = dt
                     continue
                 if EOConfiguration().triggering__use_datatree:

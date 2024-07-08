@@ -151,9 +151,10 @@ def test_get_getattr(container, product):
 
 @pytest.mark.unit
 def test_get_default_file_name_no_extension(container):
-    print(container.attrs)
-    print(container.get_default_file_name_no_extension())
     assert container.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
+    assert container.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
+    container.mission_specific = "T248"
+    assert container.get_default_file_name_no_extension().endswith("_T248")
 
 
 @pytest.mark.unit

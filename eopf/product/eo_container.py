@@ -59,7 +59,7 @@ class EOContainer(EOObject):
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
         if type is not None:
-            self._attrs["stac_discovery"]["eopf:type"] = type
+            self._attrs["stac_discovery"]["product:type"] = type
         self._declare_as_container()
 
     @property
@@ -91,8 +91,8 @@ class EOContainer(EOObject):
             try:
                 initial_type: str = self._prod_dict[list(self._prod_dict.keys())[0]].attrs["stac_discovery"][
                     "properties"
-                ]["eopf:type"]
-                incoming_type: str = value.attrs["stac_discovery"]["properties"]["eopf:type"]
+                ]["product:type"]
+                incoming_type: str = value.attrs["stac_discovery"]["properties"]["product:type"]
                 if initial_type != incoming_type:
                     raise TypeError(
                         f"Can't have different product types in container, "
@@ -178,7 +178,7 @@ class EOContainer(EOObject):
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
-            - Take eopf:type or internal product_type (8 characters, see #97)
+            - Take product:type or internal product_type (8 characters, see #97)
             - Add "_"
             - Take start_datetime as YYYYMMDDTHHMMSS
             - Add "_"
@@ -187,7 +187,7 @@ class EOContainer(EOObject):
             - Take the last character of "platform"  (A or B)
             - Take sat:relative_orbit (between 000 and 999)
             - Add "_"
-            - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Take product:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
             if mission specific provided :
             - Add "_"
@@ -195,7 +195,13 @@ class EOContainer(EOObject):
 
 
         """
-        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
+        _req_attr_in_properties = [
+            "start_datetime",
+            "end_datetime",
+            "platform",
+            "sat:relative_orbit",
+            "product:timeline",
+        ]
         filename = ""
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -210,9 +216,9 @@ class EOContainer(EOObject):
                     f"Missing one required property in product to generate default filename : {attrib}",
                 )
         # get the product type
-        if "eopf:type" not in attributes_dict["stac_discovery"]["properties"]:
-            raise StoreMissingAttr("Missing eopf:type attributes")
-        product_type: str = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
+        if "product:type" not in attributes_dict["stac_discovery"]["properties"]:
+            raise StoreMissingAttr("Missing product:type attributes")
+        product_type: str = attributes_dict["stac_discovery"]["properties"]["product:type"]
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
             date_utils.get_datetime_from_utc(start_datetime),
@@ -226,14 +232,14 @@ class EOContainer(EOObject):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
+        if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif attributes_dict_properties["product:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
+        elif attributes_dict_properties["product:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr("Unrecognized product:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
         if mission_specific is not None:
             mission_specific = f"_{mission_specific}"

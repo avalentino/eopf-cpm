@@ -57,12 +57,12 @@ def product() -> EOProduct:
 
             product.attrs["stac_discovery"] = {
                 "properties": {
-                    "eopf:type": "S02MSIL1C",
+                    "product:type": "S02MSIL1C",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
+                    "product:timeline": "NR",
                 },
             }
     return product
@@ -73,12 +73,12 @@ def container(product) -> EOContainer:
     cont = EOContainer.create_from_products("test", [product])
     cont.attrs["stac_discovery"] = {
         "properties": {
-            "eopf:type": "S02MSIL1C",
+            "product:type": "S02MSIL1C",
             "start_datetime": "2021-01-01T01:01:01",
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+            "product:timeline": "NR",
         },
     }
     return cont
@@ -89,12 +89,12 @@ def nested_container(product) -> EOContainer:
     cont = EOContainer.create_from_products("test", [product])
     cont.attrs["stac_discovery"] = {
         "properties": {
-            "eopf:type": "S02MSIL1C",
+            "product:type": "S02MSIL1C",
             "start_datetime": "2021-01-01T01:01:01",
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+            "product:timeline": "NR",
         },
     }
     nest_cont = EOContainer("nested")
@@ -259,8 +259,8 @@ def test_hierarchy_html(container: EOContainer):
                     "stac_discovery": {
                         "properties": {
                             "end_datetime": "2021-01-01T01:01:01",
-                            "eopf:timeline": "NR",
-                            "eopf:type": "S02MSIL1C",
+                            "product:timeline": "NR",
+                            "product:type": "S02MSIL1C",
                             "platform": "S2B",
                             "sat:relative_orbit": 128,
                             "start_datetime": "2021-01-01T01:01:01",
@@ -276,8 +276,8 @@ def test_hierarchy_html(container: EOContainer):
                     "links": ["product_name"],
                     "properties": {
                         "end_datetime": "2021-01-01T01:01:01",
-                        "eopf:timeline": "NR",
-                        "eopf:type": "S02MSIL1C",
+                        "product:timeline": "NR",
+                        "product:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,
                         "start_datetime": "2021-01-01T01:01:01",

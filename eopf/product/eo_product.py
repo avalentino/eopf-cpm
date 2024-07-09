@@ -73,7 +73,7 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        # incoming attrs doesn't have the eopf:type tag
+        # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
         self._name: str = name
@@ -154,7 +154,7 @@ class EOProduct(EOGroup):
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
-            - Take eopf:type or internal product_type (8 characters, see #97)
+            - Take product:type or internal product_type (8 characters, see #97)
             - Add "_"
             - Take start_datetime as YYYYMMDDTHHMMSS
             - Add "_"
@@ -163,13 +163,19 @@ class EOProduct(EOGroup):
             - Take the last character of "platform"  (A or B)
             - Take sat:relative_orbit (between 000 and 999)
             - Add "_"
-            - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Take product:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
             if mission specific provided :
             - Add "_"
             - Add <mission_specific>
         """
-        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
+        _req_attr_in_properties = [
+            "start_datetime",
+            "end_datetime",
+            "platform",
+            "sat:relative_orbit",
+            "product:timeline",
+        ]
         filename = ""
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -185,9 +191,9 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "eopf:type" not in attributes_dict["stac_discovery"]["properties"]:
-                raise StoreMissingAttr("Missing product type and eopf:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
+            if "product:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and product:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["product:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -203,14 +209,14 @@ class EOProduct(EOGroup):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
+        if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif attributes_dict_properties["product:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
+        elif attributes_dict_properties["product:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr("Unrecognized product:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
         if mission_specific is not None:
             mission_specific = f"_{mission_specific}"
@@ -269,30 +275,35 @@ class EOProduct(EOGroup):
 
         Returns
         -------
-        product type coming from attribute ["stac_discovery"]["properties"]["eopf:type"]
+        product type coming from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["eopf:type"] = intype
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
-    def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+    def set_type(
+        self,
+        intype: str,
+        url: Optional[AnyPath] = None,
+        short_names: Optional[dict[str, str]] = None,
+    ) -> None:
         self._logger.warning(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
         warn(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
-        self.product_type = type
+        self.product_type = intype
         if short_names is not None:
             self.__short_names = short_names
-            self.__short_names_origin_type = type
+            self.__short_names_origin_type = intype
 
     @property
     def mission_specific(self) -> Optional[str]:

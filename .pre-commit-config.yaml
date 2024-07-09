@@ -12,14 +12,12 @@ repos:
     exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
       \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
   - id: check-json
-    args:
-    - --no-sort-keys
-    - --indent=4
-    - --autofix
     exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
   - id: pretty-format-json
+    args: ["--no-sort-keys", "--indent=4", "--autofix"]
+    exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
   - id: check-yaml
-    exclude: templates/.*\.yaml$
+    exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
   repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v4.6.0
 - hooks:

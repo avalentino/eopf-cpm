@@ -53,7 +53,7 @@ def group() -> EOGroup:
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+            "product:timeline": "NR",
         },
     }
     return group

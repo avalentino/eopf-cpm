@@ -1981,8 +1981,8 @@
                         "FR": null,
                         "RR": null
                     },
-                    "eopf:timeline": "NT",
-                    "eopf:type": "S03OLCLFR",
+                    "product:timeline": "NT",
+                    "product:type": "S03OLCLFR",
                     "gsd": "270",
                     "instrument": "olci",
                     "mission": "Sentinel-3",

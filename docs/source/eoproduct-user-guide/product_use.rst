@@ -171,14 +171,14 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. You c
 | **Adding/Retrieving EOVariables using short_names**
 
 The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write EOProduct variables.
-Each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
+Each EOProduct tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
 
     # The OLCI L1 product is supported by eopf-cpm,
     # so we can provide a product type and start using the short name facility.
-    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
     # adding a new variable using short_names
     olci_l1['measurements/image/oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
@@ -186,12 +186,12 @@ so the short names are introduced like keywords to facilitate referencing paths 
 | **Global Attributes**
 
 An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be
-defined in a similar way as the "eopf:type" attribute defined before via the attributes dictionary.
+defined in a similar way as the "product:type" attribute defined before via the attributes dictionary.
 
 .. jupyter-execute::
 
     # The OLCI L1 product is supported by eopf-cpm,
-    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1

@@ -100,8 +100,8 @@
         <xmlData>
           <ns3:generalProductInformation>
             <ns3:productName>{{ PRODUCT['stac_discovery']['properties']['providers']['name'] }}</ns3:productName>
-            <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns3:productType>
-            <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns3:timeliness>
+            <ns3:productType>{{ PRODUCT['stac_discovery']['properties']['product:type'] }}</ns3:productType>
+            <ns3:timeliness>{{ PRODUCT['stac_discovery']['properties']['product:timeline'] }}</ns3:timeliness>
             <ns3:baselineCollection>{{ PRODUCT['stac_discovery']['properties']['eopf:collection'] }}</ns3:baselineCollection>
             <ns3:creationTime>{{ PRODUCT['stac_discovery']['properties']['created'][:-1].replace('-','').replace(':','') }}</ns3:creationTime>
             <ns3:productSize>Not Available</ns3:productSize>

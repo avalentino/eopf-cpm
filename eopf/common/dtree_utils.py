@@ -51,7 +51,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
 
         for key, value in group.groups():
             subpath = f"{path}/{key}" if path else key
-            child_node = create_tree_from_group(value, subpath)
+            child_node = create_tree_from_group(value, subpath, **kwargs)
             node[key] = child_node
 
         return node

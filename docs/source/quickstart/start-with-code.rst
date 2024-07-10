@@ -58,12 +58,12 @@ Create your first product
      # add attributes to your product
      new_eoproduct.attrs["stac_discovery"] = {
                 "properties": {
-                    "eopf:type": "S02MSIL1C",
+                    "product:type": "S02MSIL1C",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "eopf:timeline": "NR",
+                    "product:timeline": "NR",
                 },
             }
 

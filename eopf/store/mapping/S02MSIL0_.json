@@ -387,11 +387,11 @@
                         ]
                     }
                 ],
-                "eopf:type": "Text(S02MSIL0_)",
+                "product:type": "Text(S02MSIL0_)",
                 "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
                 "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
                 "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-                "eopf:timeline": "Text(NRT)",
+                "product:timeline": "Text(NRT)",
                 "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
                 "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
                 "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",

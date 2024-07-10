@@ -66,10 +66,10 @@
                 "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number))",
                 "instrument": "Text(sar)",
                 "mission": "Text(Sentinel-1)",
-                "eopf:timeline": "Text(NRT)",
+                "product:timeline": "Text(NRT)",
                 "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:mode",
                 "eopf:instrument_swath": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:instrument/s1-level0:extension/s1sar:instrumentMode/s1sar:swathNumber",
-                "eopf:type": "Text(S01SSMRAW)",
+                "product:type": "Text(S01SSMRAW)",
                 "eopf:data_take_id": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(128,160):scalar_uint32",
                 "providers": [
                     {

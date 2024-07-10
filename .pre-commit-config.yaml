@@ -8,21 +8,25 @@ repos:
   - id: check-merge-conflict
   - id: end-of-file-fixer
   - id: trailing-whitespace
-  - id: check-toml
-    exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
+  - exclude: "(?x)^(\n  tests/data/malformed.json|\n  eopf/store/mapping/S1_L1_SLC_mapping.json|\n\
       \  eopf/store/mapping/S1_OCN_IW_mapping.json|\n)$\n"
-  - id: check-json
+    id: check-toml
+  - exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
+    id: check-json
+  - args:
+    - --no-sort-keys
+    - --indent=4
+    - --autofix
     exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
-  - id: pretty-format-json
-    args: ["--no-sort-keys", "--indent=4", "--autofix"]
-    exclude: "(?x)^(\n  tests/data/.+\\.json\n)$\n"
-  - id: check-yaml
-    exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
+    id: pretty-format-json
+  - exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/data/.+\\.yaml\n)$\n"
+    id: check-yaml
   repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v4.6.0
 - hooks:
   - id: commitizen
-    stages: [commit-msg]
+    stages:
+    - commit-msg
   repo: https://github.com/commitizen-tools/commitizen
   rev: v3.27.0
 - hooks:
@@ -94,7 +98,7 @@ repos:
     - starlette[full] ==0.36.3
     - fastapi ==0.110.0
     - uvicorn[standard] ==0.29.0
-    - requests ==2.31.0
+    - requests ==2.32.2
     - aiokafka ==0.8.1
     - pytz ==2024.1
     - Shapely ==2.0.2

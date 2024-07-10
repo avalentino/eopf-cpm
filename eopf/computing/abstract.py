@@ -20,6 +20,9 @@ class ADF:
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
+    def __repr__(self) -> str:
+        return f"ADF {self.name} : {self.path} : {self.data_ptr}"
+
 
 class EOProcessingBase(ABC):
     """

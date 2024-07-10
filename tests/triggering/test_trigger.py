@@ -12,7 +12,7 @@ import yaml
 from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
-from eopf import EOContainer, EOZarrStore
+from eopf import EOZarrStore
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -89,7 +89,7 @@ def client():
 @pytest.mark.unit
 def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
-    (general_config, processing_unit, io_config, ctx, log_conf, config, secrets) = EORunner.extract_from_payload(
+    parser_results = EORunner().extract_from_payload_and_init_conf_logging(
         payload,
     )
     payload = resolve_env_vars(payload)
@@ -102,9 +102,12 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
         )
         print(units_classes)
         print(parameters)
-        assert all((unit.processing_unit.__class__.__name__ in units_classes) for unit in processing_unit.workflow)
+        assert all(
+            (unit.processing_unit.__class__.__name__ in units_classes)
+            for unit in parser_results.processing_workflow.workflow
+        )
 
-        for unit in processing_unit.workflow:
+        for unit in parser_results.processing_workflow.workflow:
             for unit_payload in payload["workflow"]:
                 if unit_payload["name"] == unit.identifier:
                     print(unit_payload["parameters"])
@@ -115,13 +118,15 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
                     )
 
     else:
-        assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
+        assert parser_results.processing_workflow.workflow[0].processing_unit.__class__.__name__ == payload[
+            "workflow"
+        ].get(
             "processing_unit",
         )
-        assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parser_results.processing_workflow.workflow[0].parameters == payload["workflow"].get("parameters", {})
 
     inputs_products_data = payload["I/O"].get("input_products")
-    inputs_products = io_config["input_products"]
+    inputs_products = parser_results.io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product["store_class"]
         assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
@@ -130,13 +135,13 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 
     output_product_data = payload["I/O"].get("output_products")
 
-    print(io_config["output_products"])
-    output_store_driver = io_config["output_products"][0]["store_class"]
+    print(parser_results.io_config["output_products"])
+    output_store_driver = parser_results.io_config["output_products"][0]["store_class"]
 
     assert (
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
-    assert io_config["output_products"][0]["store_params"] == parse_store_params(
+    assert parser_results.io_config["output_products"][0]["store_params"] == parse_store_params(
         payload["I/O"]
         .get("output_products", {})[0]
         .get(
@@ -150,7 +155,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
     print(empty_store)
     assert empty_store is not None
 
-    assert isinstance(ctx, DaskContext)
+    assert isinstance(parser_results.dask_context, DaskContext)
 
 
 @pytest.mark.unit
@@ -160,13 +165,11 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
-        mrun.return_value = {"out": init_product("")}
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        ) as mmand:
-            mmand.return_value = ["in1"]
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+    ) as mmand:
+        mmand.return_value = ["in1"]
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -184,11 +187,18 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
-    output_breakpoing = AnyPath.cast(data["breakpoints"][0]["storage_dict"]["out"]["storage"])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
-    with EOZarrStore(url=output_breakpoing).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -203,13 +213,11 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 )
 def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run") as mrun:
-        mrun.return_value = {"out": init_product("")}
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-        ) as mmand:
-            mmand.return_value = ["in1", "in2"]
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+    ) as mmand:
+        mmand.return_value = ["in1", "in2"]
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
@@ -228,12 +236,11 @@ def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, mat
 )
 def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     runner = CliRunner()
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+        return_value=["in1"],
+    ):
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -254,11 +261,17 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
-    output_breakpoing = AnyPath.cast(data["breakpoints"][0]["storage_dict"]["out"]["storage"])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
-    with EOZarrStore(url=output_breakpoing).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            with EOZarrStore(url=pf).open() as st:
+                loaded_prod = st.load("test")
+                assert "measurements" in loaded_prod
 
 
 @pytest.mark.unit
@@ -266,17 +279,13 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     "args, match_output",
     [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
-def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
+def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_output):
     runner = CliRunner()
     with mock.patch(
-        "tests.computing.test_abstract.TestAbstractProcessor.run",
-        return_value={"out": EOContainer.create_from_products("test", [init_product("product_name")])},
+        "tests.computing.test_abstract.TestAbstractContainerProcessor.get_mandatory_input_list",
+        return_value=["in1"],
     ):
-        with mock.patch(
-            "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-            return_value=["in1"],
-        ):
-            r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -287,18 +296,25 @@ def test_cli_trigger_container(TRIGGER_YAML_FILE_FILLED, args, match_output):
     assert r.exception is None
     assert r.exit_code == 0
     # We then try to open the output product and breakpoint
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
+    with open(TRIGGER_YAML_CONTAINER_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load_container("test")
         assert len(loaded_prod) > 0
-    output_breakpoing = AnyPath.cast(data["breakpoints"][0]["storage_dict"]["out"]["storage"])
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
-    with EOZarrStore(url=output_breakpoing).open() as st:
-        loaded_prod = st.load_container("test")
-        assert len(loaded_prod) > 0
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load_container("test")
+                    assert len(loaded_prod) != 0
 
 
 @pytest.mark.unit
@@ -423,7 +439,7 @@ def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     ],
 )
 def test_extract_payload(trigger_class, payload):
-    (general_config, processing_unit, io_config, ctx, log_conf, config, secrets) = trigger_class.extract_from_payload(
+    parsers_results = trigger_class().extract_from_payload_and_init_conf_logging(
         payload,
     )
     if isinstance(payload["workflow"], list):
@@ -432,15 +448,17 @@ def test_extract_payload(trigger_class, payload):
         )
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes and unit.parameters in parameters)
-            for unit in processing_unit.workflow
+            for unit in parsers_results.processing_workflow.workflow
         )
     else:
-        assert processing_unit.workflow[0].processing_unit.__class__.__name__ == payload["workflow"].get(
+        assert parsers_results.processing_workflow.workflow[0].processing_unit.__class__.__name__ == payload[
+            "workflow"
+        ].get(
             "processing_unit",
         )
-        assert processing_unit.workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parsers_results.processing_workflow.workflow[0].parameters == payload["workflow"].get("parameters", {})
     inputs_products_data = payload["I/O"].get("input_products")
-    inputs_products = io_config["input_products"]
+    inputs_products = parsers_results.io_config["input_products"]
     for product, input_product_data in zip(inputs_products, inputs_products_data):
         store_class = product["store_class"]
         assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
@@ -449,13 +467,13 @@ def test_extract_payload(trigger_class, payload):
 
     output_product_data = payload["I/O"].get("output_products")
 
-    print(io_config["output_products"])
-    output_store_driver = io_config["output_products"][0]["store_class"]
+    print(parsers_results.io_config["output_products"])
+    output_store_driver = parsers_results.io_config["output_products"][0]["store_class"]
 
     assert (
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
-    assert io_config["output_products"][0]["store_params"] == parse_store_params(
+    assert parsers_results.io_config["output_products"][0]["store_params"] == parse_store_params(
         payload["I/O"]
         .get("output_products", {})[0]
         .get(
@@ -464,7 +482,7 @@ def test_extract_payload(trigger_class, payload):
         ),
     )
 
-    assert isinstance(ctx, nullcontext)
+    assert isinstance(parsers_results.dask_context, nullcontext)
 
 
 @pytest.mark.unit
@@ -557,7 +575,7 @@ def test_failed_extract_payload(trigger_class, payload, exception, cause):
         return_value=["in1"],
     ):
         with pytest.raises(exception) as r:
-            trigger_class.extract_from_payload(payload)
+            trigger_class().extract_from_payload_and_init_conf_logging(payload)
 
         assert re.match(cause, str(r.value)) is not None
 

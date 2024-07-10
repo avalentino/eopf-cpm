@@ -474,7 +474,6 @@ class EOZarrStore(EOProductStore):
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
-
             # iterate over each group and add eogroup/eovariable
             for group_fspath in self._iter_subgroups(product_url):
                 # decode_cf will drop eopf attrs if set to True
@@ -486,7 +485,6 @@ class EOZarrStore(EOProductStore):
                 )
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
-
                 # secondary coords are those coords composed of primary coords
                 # for example a coord which is actually composed of two primary coords
                 # is defined as a secondary coord

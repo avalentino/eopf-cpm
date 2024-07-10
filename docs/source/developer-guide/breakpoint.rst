@@ -1,6 +1,6 @@
 .. _breakpoint-usage:
 
-Intermediate Output - BreakPoint Object
+Debugging data - BreakPoint Object
 =======================================
 
 .. spelling:word-list::
@@ -8,36 +8,56 @@ Intermediate Output - BreakPoint Object
     params
 
 
-Sometimes when a developper implements a functionality or a processor, it may want to produce some intermediate output to support
-debugging or to facilitate next execution.
+Sometimes when a developer implements a functionality or a processor, it may want to produce some intermediate output to support
+debugging.
+This can also be useful in systematic production to have intermediate data for debugging without the need to do step by step debugging
 
 For this, eopf-cpm provide the :py:func:`~eopf.computing.breakpoint.eopf_breakpoint` decorator,
-and the :py:func:`~eopf.computing.breakpoint.eopf_class_breakpoint` decorator, that can be used to wrap function (resp. class) to manage
-breakpoint mode.
+and the :py:func:`~eopf.computing.breakpoint.declare_as_breakpoint` function, that can be used to wrap function (resp. data) to manage
+breakpoints.
+Each breakpoint has an identifier, an optional description and an optional prefix to add to the output filename.
+Identifier can be used for multiple times if the data belong to the same debuging context.
 
-Decorators can be applied to any eopf-cpm processors and to any functions returning a dictionary of EOProduct as long as it has the same
-format as return data from EOProcessingUnits.
+Breakpoint configuration
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-These wrappers add some parameters to the wrapped elements to manage them as follows:
+Breakpoint activation and configuration is using EOConfiguration in the `breakpoints` topic :
 
-break_mode:
-    parameter used to establish what is needed
+- **breakpoints__activate_all** : bool flag to activate all breakpoints, default to False
+- **breakpoints__folder** : folder to write the breakpoints to, default to ./breakpoints
+- **breakpoints__storage_options** : storage options in case of S3
 
-    * :py:obj:`BreakMode.RETRIEVE` to get an already written element
-    * :py:obj:`BreakMode.FORCE_WRITE` to write an element, even if it already exists
-    * :py:obj:`BreakMode.WRITE` to write an element
-    * :py:obj:`BreakMode.SKIP` to ignore breakpoint wrapper and just execute the function (default)
+Then for each breakpoint a dedicated flag can be set in configuration:
 
-storage_dict:
-    map of the output to a storage, which contains:
-    * "storage" : uri of the element to retrieve or write
-    * "store_params": a dictionary of elements to be given to the `open` method used. Basically S3 information.
+- **breakpoints__<identifier>** : bool flag to activate the <identifier> breakpoint, default False
+
+The whole breakpoint configuration can be retrieved using :py:func:`~eopf.computing.breakpoint.get_breakpoints_config`
+
+
+Breakpoint data writing
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Breakpoint data writing is delegated to handler functions registered in :py:class:`~eopf.computing.breakpoint.TypeFunctionWritersDispatcher`
+List of elements will be treated element by element and dict elements will be treated independently and a "<key>_" prefix will be added on the filename.
+By default CPM provides a default implementation for:
+
+- EOProduct
+- EOGroup
+- EOVariable
+- Xarray.dataArray
+
+Additional handler can be registered on the fly by using the register_handler() method of :py:class:`~eopf.computing.breakpoint.TypeFunctionWritersDispatcher`
+
+Decorators can be applied to any functions returning a data or on any data by using :py:func:`~eopf.computing.breakpoint.declare_as_breakpoint`.
+
+Examples
+~~~~~~~~~
 
 .. code-block:: python
 
-    from eopf.computing.breakpoint import eopf_breakpoint, BreakMode
+    from eopf.computing.breakpoint import eopf_breakpoint
 
-    @eopf_breakpoint(allowed_mode=[BreakMode.RETRIEVE, BreakMode.FORCE_WRITE])
+    @eopf_breakpoint("my_function", description="my_function breakpoint", filename_prefix="myfct_")
     def my_function(eoproduct: EOProduct) -> dict[str,EOProduct]:
         new_eo_product = EOProduct("new_one")
         new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"]
@@ -47,20 +67,16 @@ storage_dict:
 
 .. code-block:: python
 
-    from eopf.computing.breakpoint import eopf_class_breakpoint, BreakMode
+    from eopf.computing.breakpoint import declare_as_breakpoint
     from eopf.computing import EOProcessor
 
-    @eopf_class_breakpoint(allowed_mode=[BreakMode.RETRIEVE, BreakMode.FORCE_WRITE], methods=["run"])
+
     class MyProcessor(eoproduct: EOProduct):
 
         def run(eoproduct: EOProduct) -> dict[str,EOProduct]:
             new_eo_product = EOProduct("new_one")
+            brkp_trigger = declare_as_breakpoint(new_eo_product, identifier="my_function", description="my_function breakpoint", filename_prefix="myfct_")
             new_eo_product["measurements/a_variable"] = eoproduct["measurements/image/oa10_radiance"])
             new_eo_product["measurements/an_other_variable"] = EOVariable(data=eoproduct["measurements/orphans/oa10_radiance"])
+            brkp_trigger()
             return {"out":eo_product}
-
-..
-    .. toctree::
-        :maxdepth: 3
-
-        ../_notebooks/demo_breakpoint

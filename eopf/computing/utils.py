@@ -5,6 +5,7 @@ import numpy as np
 from datatree import DataTree
 
 from eopf import EOContainer
+from eopf.computing import eopf_breakpoint_decorator
 from eopf.computing.abstract import ADF, EOProcessingUnit
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
@@ -14,6 +15,7 @@ from eopf.product.eo_variable import EOVariable
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
 
+    @eopf_breakpoint_decorator(identifier="EOExtractRoiUnit")
     def run(
         self,
         inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
@@ -171,4 +173,35 @@ class EOConstantUnit(EOProcessingUnit):
             if isinstance(eoproduct, (EOContainer, DataTree)):
                 raise TypeError("EOContainer not allowed on this ProcessingUnit")
             eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
+        return inputs
+
+
+class EODummyUnit(EOProcessingUnit):
+    """Dummy unit that returns the inputs"""
+
+    @eopf_breakpoint_decorator(
+        identifier="dummy",
+        description="Dummy breakpoint for tutorial purpose",
+        filename_prefix="Dummy_",
+    )
+    def run(
+        self,
+        inputs: dict[str, EOProduct | DataTree[Any]],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, EOProduct | DataTree[Any]]:
+        """
+        Return the input
+        ----------
+        inputs: dict[str, EOProduct|DataTree]
+            The product that is going to be modified.
+
+        adfs: dict[str,ADF]
+            all the ADFs needed to process
+
+        Returns
+        -------
+        dict[str, EOProduct|DataTree]
+            inputs
+        """
         return inputs

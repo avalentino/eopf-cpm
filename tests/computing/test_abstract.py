@@ -1,4 +1,4 @@
-from typing import Any, Type
+from typing import Any, Optional, Type
 from unittest import mock
 
 import numpy as np
@@ -8,7 +8,10 @@ from datatree import DataTree
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 
+from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit
+from eopf.computing.abstract import ADF, DataType
+from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -36,7 +39,30 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
+    @eopf_breakpoint_decorator(identifier="test_abstract_processor")
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        return {"out": init_product("")}
+
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        return []
+
+
+class TestAbstractContainerProcessor(EOProcessingUnit):
+    __test__ = False
+
+    @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, ADF]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []

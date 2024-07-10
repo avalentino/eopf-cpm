@@ -1694,13 +1694,16 @@
                 },
                 "elevation": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+                        "scale_factor": 1.0,
                         "short_name": "elevation",
                         "standard_name": "surface_altitude",
                         "units": "m",
                         "valid_max": 9000,
                         "valid_min": -450,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary.rows }}",
@@ -1709,12 +1712,15 @@
                 },
                 "fraction": {
                     "attrs": {
+                        "add_offset": 0.5,
                         "long_name": "Gridded fractional vegetation cover",
+                        "scale_factor": 1.9999999494757503e-05,
                         "short_name": "fraction",
                         "standard_name": "vegetation_area_fraction",
                         "valid_max": 25000,
                         "valid_min": -25000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary.rows }}",
@@ -1723,12 +1729,15 @@
                 },
                 "ndvi": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded Normalized Difference Vegetation Index",
+                        "scale_factor": 4.999999873689376e-05,
                         "short_name": "ndvi",
                         "standard_name": "normalized_difference_vegetation_index",
                         "valid_max": 25000,
                         "valid_min": -25000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary.rows }}",
@@ -1737,13 +1746,16 @@
                 },
                 "tcwv": {
                     "attrs": {
+                        "add_offset": 30.0,
                         "long_name": "Gridded Total Column Water Vapour",
+                        "scale_factor": 0.0010000000474974513,
                         "short_name": "tcwv",
                         "standard_name": "atmosphere_mass_content_of_water_vapor",
                         "units": "kg m-2",
                         "valid_max": 32767,
                         "valid_min": -30000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary.rows }}",
@@ -1793,13 +1805,16 @@
                 },
                 "elevation": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+                        "scale_factor": 1.0,
                         "short_name": "elevation_auxiliary_orphan",
                         "standard_name": "surface_altitude",
                         "units": "m",
                         "valid_max": 9000,
                         "valid_min": -450,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary_orphan.rows }}",
@@ -1808,12 +1823,15 @@
                 },
                 "fraction": {
                     "attrs": {
+                        "add_offset": 0.5,
                         "long_name": "Ungridded fractional vegetation cover",
+                        "scale_factor": 1.9999999494757503e-05,
                         "short_name": "fraction_auxiliary_orphan",
                         "standard_name": "vegetation_area_fraction",
                         "valid_max": 25000,
                         "valid_min": -25000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary_orphan.rows }}",
@@ -1822,12 +1840,15 @@
                 },
                 "ndvi": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded Normalized Difference Vegetation Index",
+                        "scale_factor": 4.999999873689376e-05,
                         "short_name": "ndvi_auxiliary_orphan",
                         "standard_name": "normalized_difference_vegetation_index",
                         "valid_max": 25000,
                         "valid_min": -25000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary_orphan.rows }}",
@@ -1836,13 +1857,16 @@
                 },
                 "tcwv": {
                     "attrs": {
+                        "add_offset": 30.0,
                         "long_name": "Ungridded Total Column Water Vapour",
+                        "scale_factor": 0.0010000000474974513,
                         "short_name": "tcwv_auxiliary_orphan",
                         "standard_name": "atmosphere_mass_content_of_water_vapor",
                         "units": "kg m-2",
                         "valid_max": 32767,
                         "valid_min": -30000,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_auxiliary_orphan.rows }}",
@@ -1863,6 +1887,7 @@
                         "short_name": "sat_azimuth_tn",
                         "standard_name": "satellite_azimuth_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1875,6 +1900,7 @@
                         "long_name": "Distance from satellite to surface",
                         "short_name": "sat_path_tn",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1889,6 +1915,7 @@
                         "short_name": "sat_zenith_tn",
                         "standard_name": "satellite_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1902,6 +1929,7 @@
                         "short_name": "solar_azimuth_tn",
                         "standard_name": "solar_azimuth_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1914,6 +1942,7 @@
                         "long_name": "Distance from sun to surface",
                         "short_name": "solar_path_tn",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1928,6 +1957,7 @@
                         "short_name": "solar_zenith_tn",
                         "standard_name": "solar_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1942,6 +1972,7 @@
                         "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
                         "short_name": "x_geometry",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1955,6 +1986,7 @@
                         "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
                         "short_name": "y_geometry",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1978,6 +2010,7 @@
                         "parameter": "164",
                         "short_name": "cloud_fraction_tp",
                         "standard_name": "cloud_area_fraction",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1994,6 +2027,7 @@
                         "short_name": "dew_point_tp",
                         "standard_name": "dew_point_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2011,6 +2045,7 @@
                         "short_name": "east_west_stress_tp",
                         "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
                         "units": "N m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2027,6 +2062,7 @@
                         "short_name": "latent_heat_tp",
                         "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2043,6 +2079,7 @@
                         "short_name": "north_south_stress_tp",
                         "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
                         "units": "N m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2058,6 +2095,7 @@
                         "parameter": "31",
                         "short_name": "sea_ice_fraction_tp",
                         "standard_name": "sea_ice_fraction",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2074,6 +2112,7 @@
                         "short_name": "sea_surface_temperature_tp",
                         "standard_name": "sea_surface_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2090,6 +2129,7 @@
                         "short_name": "sensible_heat_tp",
                         "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2106,6 +2146,7 @@
                         "short_name": "skin_temperature_tp",
                         "standard_name": "surface_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2121,6 +2162,7 @@
                         "parameter": "32",
                         "short_name": "snow_albedo_tp",
                         "standard_name": "snow_albedo",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2137,6 +2179,7 @@
                         "short_name": "snow_depth_tx",
                         "standard_name": "lwe_thickness_of_surface_snow_amount",
                         "units": "metre",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2153,6 +2196,7 @@
                         "short_name": "soil_wetness_tp",
                         "standard_name": "moisture_content_of_soil_layer",
                         "units": "m",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2169,6 +2213,7 @@
                         "short_name": "solar_radiation_tp",
                         "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2185,6 +2230,7 @@
                         "short_name": "specific_humidity_tp",
                         "standard_name": "specific_humidity",
                         "units": "kg/kg",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2202,6 +2248,7 @@
                         "short_name": "surface_pressure_tp",
                         "standard_name": "surface_air_pressure",
                         "units": "hPa",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2218,6 +2265,7 @@
                         "short_name": "temperature_profile_tp",
                         "standard_name": "air_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2235,6 +2283,7 @@
                         "short_name": "temperature_tp",
                         "standard_name": "air_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2252,6 +2301,7 @@
                         "short_name": "thermal_radiation_tp",
                         "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2268,6 +2318,7 @@
                         "short_name": "total_column_ozone_tp",
                         "standard_name": "atmosphere_mass_content_of_ozone",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2284,6 +2335,7 @@
                         "short_name": "total_column_water_vapour_tp",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2300,6 +2352,7 @@
                         "short_name": "u_wind_tp",
                         "standard_name": "eastward_wind",
                         "units": "m s-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2317,6 +2370,7 @@
                         "short_name": "v_wind_tp",
                         "standard_name": "northward_wind",
                         "units": "m s-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2336,6 +2390,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2351,6 +2406,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2365,7 +2421,8 @@
                         "short_name": "p_atmos",
                         "standard_name": "air_pressure",
                         "units": "hPa",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "p_atmos": "{{ context._conditions_meteorology.p_atmos }}"
@@ -2378,6 +2435,7 @@
                         "long_name": "Synoptic times of time series fields",
                         "short_name": "t_series",
                         "standard_name": "time",
+                        "_FillValue": -32768,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2390,6 +2448,7 @@
                         "long_name": "Synoptic time of single time fields",
                         "short_name": "t_single",
                         "standard_name": "time",
+                        "_FillValue": -32768,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2404,7 +2463,8 @@
                         "short_name": "z_atmos",
                         "standard_name": "height",
                         "units": "metre",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "z_atmos": "{{ context._conditions_meteorology.z_atmos }}"
@@ -2418,7 +2478,8 @@
                         "short_name": "z_wind",
                         "standard_name": "height",
                         "units": "metre",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "z_wind": "{{ context._conditions_meteorology.z_wind }}"
@@ -2441,8 +2502,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing.rows }}",
@@ -2453,8 +2515,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing.rows }}",
@@ -2465,8 +2528,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing.rows }}",
@@ -2485,8 +2549,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector_processing_orphan",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_orphan.rows }}",
@@ -2497,8 +2562,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel_processing_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_orphan.rows }}",
@@ -2509,8 +2575,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan_processing_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_orphan.rows }}",
@@ -2531,8 +2598,9 @@
                         "short_name": "nadir_first_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time.rows }}"
@@ -2544,8 +2612,9 @@
                         "short_name": "nadir_last_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time.rows }}"
@@ -2556,6 +2625,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                         "short_name": "nadir_maximal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2567,6 +2637,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                         "short_name": "nadir_minimal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2579,8 +2650,9 @@
                         "short_name": "oblique_first_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time.rows }}"
@@ -2592,8 +2664,9 @@
                         "short_name": "oblique_last_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time.rows }}"
@@ -2604,6 +2677,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                         "short_name": "oblique_maximal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2615,6 +2689,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                         "short_name": "oblique_minimal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2626,6 +2701,7 @@
                         "long_name": "Time at which the sub-satellite point crosses the image row",
                         "short_name": "time_stamp_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2641,13 +2717,16 @@
             "data_vars": {
                 "lst": {
                     "attrs": {
+                        "add_offset": 290.0,
                         "long_name": "Gridded Land Surface Temperature",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst",
                         "standard_name": "surface_temperature",
                         "units": "K",
                         "valid_max": 32767,
                         "valid_min": -32767,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -2658,13 +2737,16 @@
             "coords": {
                 "latitude": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Latitude of detector FOV centre on the earth's surface",
+                        "scale_factor": 1e-06,
                         "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -2673,13 +2755,16 @@
                 },
                 "longitude": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Longitude of detector FOV centre on the earth's surface",
+                        "scale_factor": 1e-06,
                         "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -2688,13 +2773,16 @@
                 },
                 "x": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "x",
                         "units": "m",
                         "valid_max": 1000000,
                         "valid_min": -500000,
+                        "_FillValue": -1000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -2703,13 +2791,16 @@
                 },
                 "y": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "y",
                         "units": "m",
                         "valid_max": 50000000,
                         "valid_min": -1000000,
+                        "_FillValue": -5000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -2726,13 +2817,16 @@
             "data_vars": {
                 "lst": {
                     "attrs": {
+                        "add_offset": 290.0,
                         "long_name": "Ungridded Land Surface Temperature",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_orphan",
                         "standard_name": "surface_temperature",
                         "units": "K",
                         "valid_max": 32767,
                         "valid_min": -32767,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_orphan.rows }}",
@@ -2743,13 +2837,16 @@
             "coords": {
                 "latitude": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Latitude of detector FOV centre on the earth's surface",
+                        "scale_factor": 9.999999974752427e-07,
                         "short_name": "latitude_orphan",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_orphan.rows }}",
@@ -2758,13 +2855,16 @@
                 },
                 "longitude": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Longitude of detector FOV centre on the earth's surface",
+                        "scale_factor": 9.999999974752427e-07,
                         "short_name": "longitude_orphan",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_orphan.rows }}",
@@ -2773,13 +2873,16 @@
                 },
                 "x": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "x_orphan",
                         "units": "m",
                         "valid_max": 1000000,
                         "valid_min": -500000,
+                        "_FillValue": -1000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_orphan.rows }}",
@@ -2788,13 +2891,16 @@
                 },
                 "y": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "y_orphan",
                         "units": "m",
                         "valid_max": 50000000,
                         "valid_min": -1000000,
+                        "_FillValue": -5000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_orphan.rows }}",
@@ -2897,13 +3003,16 @@
                 },
                 "lst_uncertainty": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded Land Surface Temperature estimated total uncertainty",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2912,13 +3021,16 @@
                 },
                 "lst_uncertainty_atm": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded locally correlated LST uncertainties due to atmospheric fitting",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_atm",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2927,13 +3039,16 @@
                 },
                 "lst_uncertainty_geo": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded locally correlated LST uncertainties due to geolocation",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_geo",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2942,13 +3057,16 @@
                 },
                 "lst_uncertainty_random": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded uncorrelated LST uncertainties from on-board calibration",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_random",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2957,13 +3075,16 @@
                 },
                 "lst_uncertainty_sf": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded locally correlated LST uncertainties due to fractional vegetation",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_sf",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2972,13 +3093,16 @@
                 },
                 "lst_uncertainty_sys": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded large systematic LST uncertainties",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_sys",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -2987,13 +3111,16 @@
                 },
                 "lst_uncertainty_t": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Gridded locally correlated LST uncertainties from pre-launch calibration",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_t",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -3118,13 +3245,16 @@
                 },
                 "lst_uncertainty": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded Land Surface Temperature estimated total uncertainty",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3133,13 +3263,16 @@
                 },
                 "lst_uncertainty_atm": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded locally correlated LST uncertainties due to atmospheric fitting",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_atm_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3148,13 +3281,16 @@
                 },
                 "lst_uncertainty_geo": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded locally correlated LST uncertainties due to geolocation",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_geo_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3163,13 +3299,16 @@
                 },
                 "lst_uncertainty_random": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded uncorrelated LST uncertainties from on-board calibration",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_random_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3178,13 +3317,16 @@
                 },
                 "lst_uncertainty_sf": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded locally correlated LST uncertainties due to fractional vegetation",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_sf_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3193,13 +3335,16 @@
                 },
                 "lst_uncertainty_sys": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded large systematic LST uncertainties",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_sys_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",
@@ -3208,13 +3353,16 @@
                 },
                 "lst_uncertainty_t": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Ungridded locally correlated LST uncertainties from pre-lauch calibration",
+                        "scale_factor": 0.0020000000949949026,
                         "short_name": "lst_uncertainty_t_orphan",
                         "standard_name": "surface_temperature_standard_error",
                         "units": "K",
                         "valid_max": 4000,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_orphan.rows }}",

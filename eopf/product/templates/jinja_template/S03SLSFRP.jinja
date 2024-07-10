@@ -1658,13 +1658,16 @@
                 {% for index in context._conditions.data_vars.elevation_ %}
                 "elevation_{{ index }}": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Surface elevation of detector FOV centre above reference ellipsoid",
+                        "scale_factor": 1.0,
                         "short_name": "elevation_{{ index }}",
                         "standard_name": "surface_altitude",
                         "units": "m",
                         "valid_max": 9000,
                         "valid_min": -450,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions.rows }}",
@@ -1687,6 +1690,7 @@
                         "short_name": "sat_azimuth_tn",
                         "standard_name": "satellite_azimuth_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1699,6 +1703,7 @@
                         "long_name": "Distance from satellite to surface",
                         "short_name": "sat_path_tn",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1713,6 +1718,7 @@
                         "short_name": "sat_zenith_tn",
                         "standard_name": "satellite_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1726,6 +1732,7 @@
                         "short_name": "solar_azimuth_tn",
                         "standard_name": "solar_azimuth_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1738,6 +1745,7 @@
                         "long_name": "Distance from sun to surface",
                         "short_name": "solar_path_tn",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1752,6 +1760,7 @@
                         "short_name": "solar_zenith_tn",
                         "standard_name": "solar_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1766,6 +1775,7 @@
                         "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
                         "short_name": "x_geometry",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1779,6 +1789,7 @@
                         "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
                         "short_name": "y_geometry",
                         "units": "m",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -1802,6 +1813,7 @@
                         "parameter": "164",
                         "short_name": "cloud_fraction_tp",
                         "standard_name": "cloud_area_fraction",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1818,6 +1830,7 @@
                         "short_name": "dew_point_tp",
                         "standard_name": "dew_point_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1835,6 +1848,7 @@
                         "short_name": "east_west_stress_tp",
                         "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
                         "units": "N m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1851,6 +1865,7 @@
                         "short_name": "latent_heat_tp",
                         "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1867,6 +1882,7 @@
                         "short_name": "north_south_stress_tp",
                         "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
                         "units": "N m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1882,6 +1898,7 @@
                         "parameter": "31",
                         "short_name": "sea_ice_fraction_tp",
                         "standard_name": "sea_ice_fraction",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1898,6 +1915,7 @@
                         "short_name": "sea_surface_temperature_tp",
                         "standard_name": "sea_surface_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1914,6 +1932,7 @@
                         "short_name": "sensible_heat_tp",
                         "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1930,6 +1949,7 @@
                         "short_name": "skin_temperature_tp",
                         "standard_name": "surface_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1945,6 +1965,7 @@
                         "parameter": "32",
                         "short_name": "snow_albedo_tp",
                         "standard_name": "snow_albedo",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1961,6 +1982,7 @@
                         "short_name": "snow_depth_tp",
                         "standard_name": "lwe_thickness_of_surface_snow_amount",
                         "units": "metre",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1977,6 +1999,7 @@
                         "short_name": "soil_wetness_tp",
                         "standard_name": "moisture_content_of_soil_layer",
                         "units": "m",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1993,6 +2016,7 @@
                         "short_name": "solar_radiation_tp",
                         "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2009,6 +2033,7 @@
                         "short_name": "specific_humidity_tp",
                         "standard_name": "specific_humidity",
                         "units": "kg/kg",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2026,6 +2051,7 @@
                         "short_name": "surface_pressure_tp",
                         "standard_name": "surface_air_pressure",
                         "units": "hPa",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2042,6 +2068,7 @@
                         "short_name": "temperature_profile_tp",
                         "standard_name": "air_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2059,6 +2086,7 @@
                         "short_name": "temperature_tp",
                         "standard_name": "air_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2076,6 +2104,7 @@
                         "short_name": "thermal_radiation_tp",
                         "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
                         "units": "W m-2 s",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2092,6 +2121,7 @@
                         "short_name": "total_column_ozone_tp",
                         "standard_name": "atmosphere_mass_content_of_ozone",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2108,6 +2138,7 @@
                         "short_name": "total_column_water_vapour_tp",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2124,6 +2155,7 @@
                         "short_name": "u_wind_tp",
                         "standard_name": "eastward_wind",
                         "units": "m s-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2141,6 +2173,7 @@
                         "short_name": "v_wind_tp",
                         "standard_name": "northward_wind",
                         "units": "m s-2",
+                        "_FillValue": NaN,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -2160,6 +2193,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2175,6 +2209,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2189,7 +2224,8 @@
                         "short_name": "p_atmos",
                         "standard_name": "air_pressure",
                         "units": "hPa",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "p_atmos": "{{ context._conditions_meteorology.p_atmos }}"
@@ -2202,6 +2238,7 @@
                         "long_name": "Synoptic times of time series fields",
                         "short_name": "t_series",
                         "standard_name": "time",
+                        "_FillValue": -32768,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2214,6 +2251,7 @@
                         "long_name": "Synoptic time of single time fields",
                         "short_name": "t_single",
                         "standard_name": "time",
+                        "_FillValue": -32768,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2228,7 +2266,8 @@
                         "short_name": "z_atmos",
                         "standard_name": "height",
                         "units": "metre",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "z_atmos": "{{ context._conditions_meteorology.z_atmos }}"
@@ -2242,7 +2281,8 @@
                         "short_name": "z_wind",
                         "standard_name": "height",
                         "units": "metre",
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "z_wind": "{{ context._conditions_meteorology.z_wind }}"
@@ -2265,8 +2305,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir.rows }}",
@@ -2277,8 +2318,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir.rows }}",
@@ -2289,8 +2331,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir.rows }}",
@@ -2309,8 +2352,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector_processing_fnadir_orphan",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir_orphan.rows }}",
@@ -2321,8 +2365,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel_processing_fnadir_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir_orphan.rows }}",
@@ -2333,8 +2378,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan_processing_fnadir_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_fnadir_orphan.rows }}",
@@ -2353,8 +2399,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector_processing_inadir",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir.rows }}",
@@ -2365,8 +2412,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel_processing_inadir",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir.rows }}",
@@ -2377,8 +2425,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan_processing_inadir",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir.rows }}",
@@ -2397,8 +2446,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel detector number",
                         "short_name": "detector_processing_inadir_orphan",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir_orphan.rows }}",
@@ -2409,8 +2459,9 @@
                     "attrs": {
                         "long_name": "Gridded pixel number",
                         "short_name": "pixel_processing_inadir_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir_orphan.rows }}",
@@ -2421,8 +2472,9 @@
                     "attrs": {
                         "long_name": "Pixel scan number",
                         "short_name": "scan_processing_inadir_orphan",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_processing_inadir_orphan.rows }}",
@@ -2443,8 +2495,9 @@
                         "short_name": "nadir_first_scan_a",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_an.rows }}"
@@ -2456,8 +2509,9 @@
                         "short_name": "nadir_last_scan_a",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_an.rows }}"
@@ -2468,6 +2522,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                         "short_name": "nadir_maximal_ts_a",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2479,6 +2534,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                         "short_name": "nadir_minimal_ts_a",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2491,8 +2547,9 @@
                         "short_name": "oblique_first_scan_a",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_an.rows }}"
@@ -2504,8 +2561,9 @@
                         "short_name": "oblique_last_scan_a",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_an.rows }}"
@@ -2516,6 +2574,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                         "short_name": "oblique_maximal_ts_a",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2527,6 +2586,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                         "short_name": "oblique_minimal_ts_a",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2538,6 +2598,7 @@
                         "long_name": "Time at which the sub-satellite point crosses the image row",
                         "short_name": "time_stamp_a",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2557,8 +2618,9 @@
                         "short_name": "nadir_first_scan_b",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_bn.rows }}"
@@ -2570,8 +2632,9 @@
                         "short_name": "nadir_last_scan_b",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_bn.rows }}"
@@ -2582,6 +2645,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                         "short_name": "nadir_maximal_ts_b",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2593,6 +2657,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                         "short_name": "nadir_minimal_ts_b",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2605,8 +2670,9 @@
                         "short_name": "oblique_first_scan_b",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_bn.rows }}"
@@ -2618,8 +2684,9 @@
                         "short_name": "oblique_last_scan_b",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_bn.rows }}"
@@ -2630,6 +2697,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                         "short_name": "oblique_maximal_ts_b",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2641,6 +2709,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                         "short_name": "oblique_minimal_ts_b",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2652,6 +2721,7 @@
                         "long_name": "Time at which the sub-satellite point crosses the image row",
                         "short_name": "time_stamp_b",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2671,8 +2741,9 @@
                         "short_name": "nadir_first_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_in.rows }}"
@@ -2684,8 +2755,9 @@
                         "short_name": "nadir_last_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_in.rows }}"
@@ -2696,6 +2768,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each nadir image row",
                         "short_name": "nadir_maximal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2707,6 +2780,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each nadir image row",
                         "short_name": "nadir_minimal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2719,8 +2793,9 @@
                         "short_name": "oblique_first_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_in.rows }}"
@@ -2732,8 +2807,9 @@
                         "short_name": "oblique_last_scan_i",
                         "valid_max": 19353,
                         "valid_min": 0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_time_in.rows }}"
@@ -2744,6 +2820,7 @@
                         "long_name": "Time at SCANSYNC of the last scan contributing to each oblique image row",
                         "short_name": "oblique_maximal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2755,6 +2832,7 @@
                         "long_name": "Time at SCANSYNC of the first scan contributing to each oblique image row",
                         "short_name": "oblique_minimal_ts_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2766,6 +2844,7 @@
                         "long_name": "Time at which the sub-satellite point crosses the image row",
                         "short_name": "time_stamp_i",
                         "standard_name": "time",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -2857,6 +2936,7 @@
                         "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
                         "short_name": "frp_mwir_anadir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2869,6 +2949,7 @@
                         "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
                         "short_name": "frp_swir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2881,6 +2962,7 @@
                         "long_name": "Fire radiative power total uncertainty computed from SWIR channels",
                         "short_name": "frp_uncertainty_swir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2904,6 +2986,7 @@
                         "long_name": "Projected area of detector IFOV on surface",
                         "short_name": "ifov_area_anadir",
                         "units": "m2",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2928,6 +3011,7 @@
                         "short_name": "radiance_window_s6",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2938,6 +3022,7 @@
                     "attrs": {
                         "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
                         "short_name": "ratio_s56",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2964,6 +3049,7 @@
                         "short_name": "s5_fire_pixel_radiance",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2976,6 +3062,7 @@
                         "short_name": "s6_fire_pixel_radiance",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2989,6 +3076,7 @@
                         "source": "ECMWF files",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3010,6 +3098,7 @@
                     "attrs": {
                         "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)",
                         "short_name": "transmittance_swir",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3040,6 +3129,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3054,6 +3144,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3147,6 +3238,7 @@
                         "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
                         "short_name": "frp_mwir_bnadir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3159,6 +3251,7 @@
                         "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
                         "short_name": "frp_swir_bnadir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3171,6 +3264,7 @@
                         "long_name": "Fire radiative power total uncertainty computed from SWIR channels (S6)",
                         "short_name": "frp_uncertainty_swir_bnadir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3194,6 +3288,7 @@
                         "long_name": "Projected area of detector IFOV on surface",
                         "short_name": "ifov_area_bnadir",
                         "units": "m2",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3218,6 +3313,7 @@
                         "short_name": "radiance_window_s6_bnadir",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3228,6 +3324,7 @@
                     "attrs": {
                         "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)",
                         "short_name": "ratio_s56_bnadir",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3254,6 +3351,7 @@
                         "short_name": "s5_fire_pixel_radiance_bnadir",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3266,6 +3364,7 @@
                         "short_name": "s6_fire_pixel_radiance_bnadir",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3279,6 +3378,7 @@
                         "source": "ECMWF files",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3300,6 +3400,7 @@
                     "attrs": {
                         "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)",
                         "short_name": "transmittance_swir_bnadir",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3330,6 +3431,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3344,6 +3446,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3365,6 +3468,7 @@
                         "short_name": "bt_mir",
                         "standard_name": "toa_brightness_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3377,6 +3481,7 @@
                         "short_name": "bt_window",
                         "standard_name": "toa_brightness_temperature",
                         "units": "K",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3434,6 +3539,7 @@
                         "short_name": "f1_fire_pixel_radiance",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3512,6 +3618,7 @@
                         "long_name": "Fire radiative power computed from MWIR channels (S7 and F1)",
                         "short_name": "frp_mwir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3524,6 +3631,7 @@
                         "long_name": "Fire radiative power total uncertainty computed from MWIR channels (S7 and F1)",
                         "short_name": "frp_uncertainty_mwir",
                         "units": "MW",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3536,6 +3644,7 @@
                         "long_name": "Angle between SLSTR viewing direction and the direction of the sun rays specifically reflected from the horizontal surface",
                         "short_name": "glint_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3559,6 +3668,7 @@
                         "long_name": "Projected area of detector IFOV on surface",
                         "short_name": "ifov_area",
                         "units": "m2",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3616,6 +3726,7 @@
                         "short_name": "radiance_window",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3628,6 +3739,7 @@
                         "short_name": "s7_fire_pixel_radiance",
                         "standard_name": "toa_radiance",
                         "units": "W.m-2.sr-1.\u00b5m-1",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3639,6 +3751,7 @@
                         "long_name": "Satellite View Zenith angle",
                         "short_name": "satellite_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3651,6 +3764,7 @@
                         "long_name": "Solar Zenith angle",
                         "short_name": "sun_zenith_angle",
                         "units": "degrees",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3665,6 +3779,7 @@
                         "source": "ECMWF files",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg m-2",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3686,6 +3801,7 @@
                     "attrs": {
                         "long_name": "Transmittance of path to fire computed from MWIR channels (S7 and F1)",
                         "short_name": "transmittance_mwir",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float64"
                     },
@@ -3716,6 +3832,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3730,6 +3847,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -3738,13 +3856,16 @@
                 },
                 "x": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated x (across track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "x_inadir",
                         "units": "m",
                         "valid_max": 1000000,
                         "valid_min": -500000,
+                        "_FillValue": -1000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_inadir.rows }}",
@@ -3753,13 +3874,16 @@
                 },
                 "y": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Geolocated y (along track) coordinate of detector FOV centre",
+                        "scale_factor": 1.0,
                         "short_name": "y_inadir",
                         "units": "m",
                         "valid_max": 50000000,
                         "valid_min": -1000000,
+                        "_FillValue": -5000000,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements_inadir.rows }}",
@@ -4202,12 +4326,15 @@
                 },
                 "probability_cloud_dual_in": {
                     "attrs": {
+                        "add_offset": 0.5,
                         "long_name": "Probability of cloud in pixel (dual view)",
+                        "scale_factor": 0.005,
                         "short_name": "probability_cloud_dual_in",
                         "valid_max": 19900,
                         "valid_min": -20100,
+                        "_FillValue": -32768,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_inadir.rows }}",
@@ -4216,12 +4343,15 @@
                 },
                 "probability_cloud_single_in": {
                     "attrs": {
+                        "add_offset": 0.5,
                         "long_name": "Probability of cloud in pixel (single view)",
+                        "scale_factor": 0.005,
                         "short_name": "probability_cloud_single_in",
                         "valid_max": 19900,
                         "valid_min": -20100,
+                        "_FillValue": -32768,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._quality_inadir.rows }}",

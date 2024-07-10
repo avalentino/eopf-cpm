@@ -737,12 +737,14 @@
                 "oaa": {
                     "attrs": {
                         "long_name": "Observation (Viewing) Azimuth Angle",
+                        "scale_factor": 1e-06,
                         "short_name": "oaa",
                         "units": "degrees",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
+                        "_FillValue": -2147483648,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -752,12 +754,14 @@
                 "oza": {
                     "attrs": {
                         "long_name": "Observation (Viewing) Zenith Angle",
+                        "scale_factor": 1e-06,
                         "short_name": "oza",
                         "units": "degrees",
                         "valid_max": 180000000,
                         "valid_min": 0,
+                        "_FillValue": 4294967295,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -767,12 +771,14 @@
                 "saa": {
                     "attrs": {
                         "long_name": "Sun Azimuth Angle",
+                        "scale_factor": 1e-06,
                         "short_name": "saa",
                         "units": "degrees",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
+                        "_FillValue": -2147483648,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -782,12 +788,14 @@
                 "sza": {
                     "attrs": {
                         "long_name": "Sun Zenith Angle",
+                        "scale_factor": 1e-06,
                         "short_name": "sza",
                         "units": "degrees",
                         "valid_max": 180000000,
                         "valid_min": 0,
+                        "_FillValue": 4294967295,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -799,12 +807,14 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "Latitude",
+                        "scale_factor": 1e-06,
                         "short_name": "latitude_geometry",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -814,12 +824,14 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "Longitude",
+                        "scale_factor": 1e-06,
                         "short_name": "longitude_geometry",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
@@ -840,8 +852,9 @@
                         "short_name": "detector_index",
                         "valid_max": 3699,
                         "valid_min": 0,
+                        "_FillValue": -1,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_image.rows }}",
@@ -854,8 +867,9 @@
                         "short_name": "frame_offset",
                         "valid_max": 15,
                         "valid_min": -15,
+                        "_FillValue": -128,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "int8"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_image.rows }}",
@@ -872,7 +886,8 @@
                         "units": "m",
                         "valid_max": 9000,
                         "valid_min": -1000,
-                        "dtype": "float32"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_image.rows }}",
@@ -882,12 +897,14 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "DEM corrected latitude",
+                        "scale_factor": 1e-06,
                         "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_image.rows }}",
@@ -897,12 +914,14 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "DEM corrected longitude",
+                        "scale_factor": 1e-06,
                         "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
-                        "dtype": "float64"
+                        "_FillValue": -2147483648,
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_image.rows }}",
@@ -925,6 +944,7 @@
                         "units": "nm",
                         "valid_max": 650.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "standard_name": "undefined",
                         "dtype": "float32"
                     },
@@ -941,6 +961,7 @@
                         "units": "nm",
                         "valid_max": 1040.0,
                         "valid_min": 390.0,
+                        "_FillValue": -1.0,
                         "standard_name": "undefined",
                         "dtype": "float32"
                     },
@@ -952,6 +973,7 @@
                 "relative_spectral_covariance": {
                     "attrs": {
                         "short_name": "relative_spectral_covariance",
+                        "_FillValue": NaN,
                         "standard_name": "undefined",
                         "dtype": "float32"
                     },
@@ -968,6 +990,7 @@
                         "units": "mW.m-2.nm-1",
                         "valid_max": 2500.0,
                         "valid_min": 500.0,
+                        "_FillValue": -1.0,
                         "standard_name": "undefined",
                         "dtype": "float32"
                     },
@@ -993,6 +1016,7 @@
                         "units": "m.s-1",
                         "valid_max": 100.0,
                         "valid_min": -100.0,
+                        "_FillValue": 9.969209968386869e+36,
                         "standard_name": "undefined",
                         "dtype": "float32"
                     },
@@ -1010,6 +1034,7 @@
                         "units": "%",
                         "valid_max": 100.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1025,6 +1050,7 @@
                         "units": "hPa",
                         "valid_max": 1500.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1041,6 +1067,7 @@
                         "units": "K",
                         "valid_max": 400.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1057,6 +1084,7 @@
                         "units": "kg.m-2",
                         "valid_max": 100.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1072,6 +1100,7 @@
                         "units": "kg.m-2",
                         "valid_max": 100.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1089,6 +1118,7 @@
                         "units": "hPa",
                         "valid_max": 1500.0,
                         "valid_min": 0.0,
+                        "_FillValue": -1.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1110,6 +1140,7 @@
                         "long_name": "Elapsed time since 01 Jan 2000 0h",
                         "short_name": "row_time",
                         "standard_name": "time",
+                        "_FillValue": -1,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -1125,10 +1156,13 @@
             "data_vars": {
                 "gifapar": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
+                        "scale_factor": 0.003937007859349251,
                         "short_name": "gifapar",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1137,11 +1171,14 @@
                 },
                 "iwv": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Integrated water vapour column above the current pixel",
+                        "scale_factor": 0.29999998211860657,
                         "short_name": "iwv",
                         "units": "kg.m-2",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1150,10 +1187,13 @@
                 },
                 "otci": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                        "scale_factor": 0.025590552017092705,
                         "short_name": "otci",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1162,11 +1202,14 @@
                 },
                 "rc681": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Rectified reflectance for the band O10 on the current land pixel",
+                        "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc681",
                         "units": "mW.m-2.sr-1.nm-1",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1175,11 +1218,14 @@
                 },
                 "rc865": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Rectified reflectance for the band O17 on the current land pixel",
+                        "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc865",
                         "units": "mW.m-2.sr-1.nm-1",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1191,12 +1237,14 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "DEM corrected latitude",
+                        "scale_factor": 1e-06,
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
+                        "_FillValue": -2147483648,
                         "short_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1206,12 +1254,14 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "DEM corrected longitude",
+                        "scale_factor": 1e-06,
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
+                        "_FillValue": -2147483648,
                         "short_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1228,10 +1278,13 @@
             "data_vars": {
                 "gifapar_unc": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty estimate for the GIFAPAR of the current land pixel",
+                        "scale_factor": 0.003937007859349251,
                         "short_name": "gifapar_unc",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1240,11 +1293,14 @@
                 },
                 "iwv_unc": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty estimate for the Integrated water vapour column above the current pixel",
+                        "scale_factor": 0.29999998211860657,
                         "short_name": "iwv_unc",
                         "units": "kg.m-2",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1315,10 +1371,13 @@
                 },
                 "otci_unc": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty estimate for the OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                        "scale_factor": 0.025590552017092705,
                         "short_name": "otci_unc",
+                        "_FillValue": 255,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1327,11 +1386,14 @@
                 },
                 "rc681_unc": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty estimate for the Rectified reflectance for the band O10 on the current land pixel",
+                        "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc681_unc",
                         "units": "mW.m-2.sr-1.nm-1",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1340,11 +1402,14 @@
                 },
                 "rc865_unc": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty estimate for Rectified reflectance for the band O17 on the current land pixel",
+                        "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc865_unc",
                         "units": "mW.m-2.sr-1.nm-1",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1356,12 +1421,14 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "DEM corrected latitude",
+                        "scale_factor": 1e-06,
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
+                        "_FillValue": -2147483648,
                         "short_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1371,12 +1438,14 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "DEM corrected longitude",
+                        "scale_factor": 1e-06,
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
+                        "_FillValue": -2147483648,
                         "short_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "int32"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",

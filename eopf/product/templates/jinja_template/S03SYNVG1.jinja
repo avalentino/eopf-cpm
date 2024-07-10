@@ -1625,11 +1625,13 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "Aerosol optical thickness at 550 nm",
+                        "scale_factor": 0.004000000189989805,
                         "short_name": "ag",
                         "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                         "valid_max": 254,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_auxiliary.latitude }}",
@@ -1641,6 +1643,7 @@
                         "long_name": "latitude cell boundaries",
                         "short_name": "lat_bnds_auxiliary",
                         "standard_name": "latitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1653,6 +1656,7 @@
                         "long_name": "longitude cell boundaries",
                         "short_name": "lon_bnds_auxiliary",
                         "standard_name": "longitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1662,13 +1666,16 @@
                 },
                 "ndvi": {
                     "attrs": {
+                        "add_offset": -0.07999999821186066,
                         "grid_mapping": "crs",
                         "long_name": "Normalized difference vegetation index, computed from surface reflectances",
+                        "scale_factor": 0.004000000189989805,
                         "short_name": "ndvi",
                         "standard_name": "normalized_difference_vegetation_index",
                         "valid_max": 250,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_auxiliary.latitude }}",
@@ -1679,12 +1686,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "Total column ozone",
+                        "scale_factor": 0.004000000189989805,
                         "short_name": "og",
                         "standard_name": "total_column_ozone",
                         "units": "atm.cm",
                         "valid_max": 254,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_auxiliary.latitude }}",
@@ -1693,13 +1702,16 @@
                 },
                 "toa_ndvi": {
                     "attrs": {
+                        "add_offset": -0.07999999821186066,
                         "grid_mapping": "crs",
                         "long_name": "Normalized difference vegetation index, computed from TOA reflectances",
+                        "scale_factor": 0.004000000189989805,
                         "short_name": "toa_ndvi",
                         "standard_name": "normalized_difference_vegetation_index",
                         "valid_max": 250,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_auxiliary.latitude }}",
@@ -1710,12 +1722,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "Total Column Water Vapor",
+                        "scale_factor": 0.03999999910593033,
                         "short_name": "wvg",
                         "standard_name": "total_column_water_vapor",
                         "units": "g cm-2",
                         "valid_max": 254,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_auxiliary.latitude }}",
@@ -1733,6 +1747,7 @@
                         "units": "degrees_north",
                         "valid_max": 75.0,
                         "valid_min": -56.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1748,6 +1763,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1768,6 +1784,7 @@
                         "long_name": "latitude cell boundaries",
                         "short_name": "lat_bnds_geometry",
                         "standard_name": "latitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1780,6 +1797,7 @@
                         "long_name": "longitude cell boundaries",
                         "short_name": "lon_bnds_geometry",
                         "standard_name": "longitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1791,12 +1809,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "Solar azimuth angle",
+                        "scale_factor": 1.5,
                         "short_name": "saa",
                         "standard_name": "solar_azimuth_angle",
                         "units": "degrees",
                         "valid_max": 120,
                         "valid_min": -120,
-                        "dtype": "float64"
+                        "_FillValue": -128,
+                        "dtype": "int8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_geometry.latitude }}",
@@ -1807,12 +1827,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "Solar zenith angle",
+                        "scale_factor": 0.5,
                         "short_name": "sza",
                         "standard_name": "solar_zenith_angle",
                         "units": "degrees",
                         "valid_max": 180,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_geometry.latitude }}",
@@ -1823,12 +1845,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "View azimuth angle",
+                        "scale_factor": 1.5,
                         "short_name": "vaa",
                         "standard_name": "view_azimuth_angle",
                         "units": "degrees",
                         "valid_max": 120,
                         "valid_min": -120,
-                        "dtype": "float64"
+                        "_FillValue": -128,
+                        "dtype": "int8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_geometry.latitude }}",
@@ -1839,12 +1863,14 @@
                     "attrs": {
                         "grid_mapping": "crs",
                         "long_name": "view zenith angle",
+                        "scale_factor": 0.5,
                         "short_name": "vza",
                         "standard_name": "view_zenith_angle",
                         "units": "degrees",
                         "valid_max": 180,
                         "valid_min": 0,
-                        "dtype": "float64"
+                        "_FillValue": 255,
+                        "dtype": "uint8"
                     },
                     "dims": {
                         "latitude": "{{ context._conditions_geometry.latitude }}",
@@ -1862,6 +1888,7 @@
                         "units": "degrees_north",
                         "valid_max": 75.0,
                         "valid_min": -56.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1877,6 +1904,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1897,12 +1925,14 @@
                         "bandwidth": 20.0,
                         "grid_mapping": "crs",
                         "long_name": "Surface reflectance for B0 channel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "b0",
                         "standard_name": "surface_reflectance_for_b0_channel",
                         "valid_max": 10000,
                         "valid_min": 0,
                         "wavelength": 450.0,
-                        "dtype": "float64"
+                        "_FillValue": -10000,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "latitude": "{{ context._measurements.latitude }}",
@@ -1914,12 +1944,14 @@
                         "bandwidth": 35.0,
                         "grid_mapping": "crs",
                         "long_name": "Surface reflectance for B2 channel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "b2",
                         "standard_name": "surface_reflectance_for_b2_channel",
                         "valid_max": 10000,
                         "valid_min": 0,
                         "wavelength": 645.0,
-                        "dtype": "float64"
+                        "_FillValue": -10000,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "latitude": "{{ context._measurements.latitude }}",
@@ -1931,12 +1963,14 @@
                         "bandwidth": 55.0,
                         "grid_mapping": "crs",
                         "long_name": "Surface reflectance for B3 channel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "b3",
                         "standard_name": "surface_reflectance_for_b3_channel",
                         "valid_max": 10000,
                         "valid_min": 0,
                         "wavelength": 835.0,
-                        "dtype": "float64"
+                        "_FillValue": -10000,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "latitude": "{{ context._measurements.latitude }}",
@@ -1948,6 +1982,7 @@
                         "long_name": "latitude cell boundaries",
                         "short_name": "lat_bnds",
                         "standard_name": "latitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1960,6 +1995,7 @@
                         "long_name": "longitude cell boundaries",
                         "short_name": "lon_bnds",
                         "standard_name": "longitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -1972,12 +2008,14 @@
                         "bandwidth": 85.0,
                         "grid_mapping": "crs",
                         "long_name": "Surface reflectance for MIR channel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "mir",
                         "standard_name": "surface_reflectance_for_mir_channel",
                         "valid_max": 10000,
                         "valid_min": 0,
                         "wavelength": 1665.0,
-                        "dtype": "float64"
+                        "_FillValue": -10000,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "latitude": "{{ context._measurements.latitude }}",
@@ -1995,6 +2033,7 @@
                         "units": "degrees_north",
                         "valid_max": 75.0,
                         "valid_min": -56.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2010,6 +2049,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "dtype": "float64"
                     },
                     "dims": {
@@ -2029,6 +2069,7 @@
                     "attrs": {
                         "long_name": "latitude cell boundaries",
                         "standard_name": "latitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "short_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2041,6 +2082,7 @@
                     "attrs": {
                         "long_name": "longitude cell boundaries",
                         "standard_name": "longitude_cell_boundaries",
+                        "_FillValue": NaN,
                         "short_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2086,7 +2128,8 @@
                         "long_name": "Status flag",
                         "short_name": "sm",
                         "standard_name": "status_flag",
-                        "dtype": "float32"
+                        "_FillValue": 1,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "latitude": "{{ context._quality.latitude }}",
@@ -2103,6 +2146,7 @@
                         "units": "degrees_north",
                         "valid_max": 75.0,
                         "valid_min": -56.0,
+                        "_FillValue": NaN,
                         "short_name": "undefined",
                         "dtype": "float64"
                     },
@@ -2118,6 +2162,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": NaN,
                         "short_name": "undefined",
                         "dtype": "float64"
                     },

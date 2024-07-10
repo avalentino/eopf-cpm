@@ -643,6 +643,7 @@
                         "long_name": "Acquisition time of the sub-satellite point included in each line",
                         "short_name": "time_reference_a",
                         "standard_name": "time_reference_a",
+                        "_FillValue": -9223372036854775808,
                         "dtype": "datetime64[ns]"
                     },
                     "dims": {
@@ -658,6 +659,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -675,6 +677,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -692,6 +695,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": -999.0,
                         "short_name": "undefined",
                         "dtype": "float32"
                     },
@@ -707,6 +711,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": -999.0,
                         "short_name": "undefined",
                         "dtype": "float32"
                     },
@@ -725,13 +730,16 @@
             "data_vars": {
                 "relative_azimuth_nadir": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "nadir relative azimuth angle at pixel center",
+                        "scale_factor": 0.003000000026077032,
                         "short_name": "relative_azimuth_nadir",
                         "units": "degrees",
                         "valid_max": 180.0,
                         "valid_min": 0.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_geometry.rows }}",
@@ -740,13 +748,16 @@
                 },
                 "satellite_zenith_nadir": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "nadir satellite zenith angle at pixel center",
+                        "scale_factor": 0.003000000026077032,
                         "short_name": "satellite_zenith_nadir",
                         "standard_name": "zenith_angle",
                         "units": "degrees",
                         "valid_max": 90.0,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_geometry.rows }}",
@@ -755,13 +766,16 @@
                 },
                 "sun_zenith_nadir": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "nadir solar zenith angle at pixel center",
+                        "scale_factor": 0.003000000026077032,
                         "short_name": "sun_zenith_nadir",
                         "standard_name": "solar_zenith_angle",
                         "units": "degrees",
                         "valid_max": 90.0,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._conditions_geometry.rows }}",
@@ -778,6 +792,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -793,6 +808,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -810,12 +826,15 @@
             "data_vars": {
                 "aaod550": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Aerosol absorption optical thickness at 550 nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "aaod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                         "valid_max": 4.000999927520752,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -824,12 +843,15 @@
                 },
                 "ang550_865": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Aerosol Angstrom exponent between 550 and 865 nm",
+                        "scale_factor": 0.00019999999494757503,
                         "short_name": "ang550_865",
                         "standard_name": "angstrom_exponent_of_ambient_aerosol_in_air",
                         "valid_max": 6.0,
                         "valid_min": -6.0,
-                        "dtype": "float64"
+                        "_FillValue": -32768,
+                        "dtype": "int16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -838,12 +860,15 @@
                 },
                 "d_aod550": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Dust aerosol optical thickness at 550 nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "d_aod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                         "valid_max": 4.000999927520752,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -852,12 +877,15 @@
                 },
                 "fm_aod550": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Fine-mode aerosol optical depth at 550 nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "fm_aod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                         "valid_max": 4.000999927520752,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -866,14 +894,17 @@
                 },
                 "surface_reflectance_1600": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 60.0,
                         "long_name": "Surface directional reflectance (BRF) at 1600 nm ",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_1600",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 1600.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -882,14 +913,17 @@
                 },
                 "surface_reflectance_2250": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 50.0,
                         "long_name": "Surface directional reflectance (BRF) at 2250 nm ",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_2250",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 2250.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -898,14 +932,17 @@
                 },
                 "surface_reflectance_440": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 10.0,
                         "long_name": "Surface directional reflectance (BRF) at 440 nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_440",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 440.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -914,14 +951,17 @@
                 },
                 "surface_reflectance_550": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 20.0,
                         "long_name": "Surface directional reflectance (BRF) at 550 nm ",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_550",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 550.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -930,14 +970,17 @@
                 },
                 "surface_reflectance_670": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 20.0,
                         "long_name": "Surface directional reflectance (BRF) at 670 nm ",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_670",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 670.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -946,14 +989,17 @@
                 },
                 "surface_reflectance_865": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "bandwidth": 20.0,
                         "long_name": "Surface directional reflectance (BRF) at 865 nm ",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_865",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
                         "wavelength": 865.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -963,12 +1009,15 @@
                 {% for index in context._measurements.data_vars.aod_ %}
                 "aod_{{ index }}": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Aerosol optical thickness at {{ index }} nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "aod_{{ index }}",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                         "valid_max": 4.000999927520752,
                         "valid_min": 0.0,
-                        "dtype": "float64"
+                        "_FillValue": 65535,
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -979,12 +1028,15 @@
                 {% for index in context._measurements.data_vars.ssa_ %}
                 "ssa_{{ index }}": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Aerosol single scattering albedo at {{ index }} nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "ssa_{{ index }}",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._measurements.rows }}",
@@ -1002,6 +1054,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1017,6 +1070,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": -999.0,
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1055,8 +1109,9 @@
                         "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
                         "long_name": "Global aerosol retrieval quality flags",
                         "short_name": "aod_quality_flags",
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float32"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1065,12 +1120,15 @@
                 },
                 "cloud_fraction_nadir": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "fraction of cloudy instrument nadir pixels in super-pixel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "cloud_fraction_nadir",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1079,12 +1137,15 @@
                 },
                 "cloud_fraction_oblique": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "fraction of cloudy instrument oblique pixels in super-pixel",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "cloud_fraction_oblique",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1189,12 +1250,15 @@
                 {% for index in context._quality.data_vars.aod__uncertainty %}
                 "aod_{{ index }}_uncertainty": {
                     "attrs": {
+                        "add_offset": 0.0,
                         "long_name": "Uncertainty of aerosol optical thickness at {{ index }} nm",
+                        "scale_factor": 9.999999747378752e-05,
                         "short_name": "aod_{{ index }}_uncertainty",
                         "valid_max": 6.0,
                         "valid_min": 0.0,
+                        "_FillValue": 65535,
                         "standard_name": "undefined",
-                        "dtype": "float64"
+                        "dtype": "uint16"
                     },
                     "dims": {
                         "rows": "{{ context._quality.rows }}",
@@ -1211,6 +1275,7 @@
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
+                        "_FillValue": -999.0,
                         "short_name": "undefined",
                         "dtype": "float32"
                     },
@@ -1226,6 +1291,7 @@
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
+                        "_FillValue": -999.0,
                         "short_name": "undefined",
                         "dtype": "float32"
                     },

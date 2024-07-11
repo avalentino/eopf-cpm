@@ -516,8 +516,13 @@ class EOZarrStore(EOProductStore):
                     # the cpm does not allow nan in fill_value, hence if present it is due to xarray
                     # when mask_and_scale paramter of open_zarr is set to false
                     # this will break the logic of is_masked, hence we need to pop it
-                    if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
-                        data.attrs.pop("_FillValue")
+                    if XARRAY_FILL_VALUE in data.attrs:
+                        try:
+                            if isnan(data.attrs[XARRAY_FILL_VALUE]):
+                                data.attrs.pop(XARRAY_FILL_VALUE)
+                        except Exception as e:
+                            # isnan might fail on some data types, e.g., b"-"
+                            self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
 
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray

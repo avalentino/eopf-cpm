@@ -453,12 +453,12 @@
                             -82.1525,
                             -68.0758
                         ],
-                        "dtype": "list[float32]"
+                        "dtype": "list[<f8]"
                     },
                     "collection": {
                         "required": true,
                         "value": "004",
-                        "dtype": "str"
+                        "dtype": "<U3"
                     },
                     "geometry": {
                         "coordinates": {
@@ -751,18 +751,18 @@
                                     ]
                                 ]
                             ],
-                            "dtype": "list[list[list[float32]]]"
+                            "dtype": "list[list[list[<f8]]]"
                         },
                         "type": {
                             "required": true,
                             "value": "Polygon",
-                            "dtype": "str"
+                            "dtype": "<U7"
                         }
                     },
                     "id": {
                         "required": true,
                         "value": "S3B_SL_1_RBT____20230315T095847_20230315T100147_20230316T030042_0179_077_150_4320_PS2_O_NT_004.SEN3",
-                        "dtype": "str"
+                        "dtype": "<U99"
                     },
                     "properties": {
                         "assets": {
@@ -773,92 +773,92 @@
                         "created": {
                             "required": true,
                             "value": "2023-03-16T03:00:42Z",
-                            "dtype": "str"
+                            "dtype": "<U20"
                         },
                         "datetime": {
                             "required": true,
                             "value": "null",
-                            "dtype": "str"
+                            "dtype": "<U4"
                         },
                         "end_datetime": {
                             "required": true,
                             "value": "2023-03-15T10:01:47.234359Z",
-                            "dtype": "str"
+                            "dtype": "<U27"
                         },
                         "eo:bands": [
                             {
                                 "center_wavelength": {
                                     "required": true,
                                     "value": 555660.0,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 },
                                 "full_width_half_max": {
                                     "required": true,
                                     "value": 19260.0,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 },
                                 "name": {
                                     "required": true,
                                     "value": "s1",
-                                    "dtype": "str"
+                                    "dtype": "<U2"
                                 }
                             }
                         ],
                         "eopf:baseline": {
                             "required": true,
                             "value": "SL__L1_.004.05.00",
-                            "dtype": "str"
+                            "dtype": "<U17"
                         },
                         "eopf:image_size": [
                             {
                                 "columns": {
                                     "required": true,
                                     "value": 3000,
-                                    "dtype": "int32"
+                                    "dtype": "<i8"
                                 },
                                 "name": {
                                     "required": true,
                                     "value": "nadir 0.5 km stripe A",
-                                    "dtype": "str"
+                                    "dtype": "<U21"
                                 },
                                 "rows": {
                                     "required": true,
                                     "value": 2400,
-                                    "dtype": "int32"
+                                    "dtype": "<i8"
                                 },
                                 "start_offset": {
                                     "required": true,
                                     "value": 138448,
-                                    "dtype": "int32"
+                                    "dtype": "<i8"
                                 },
                                 "track_offset": {
                                     "required": true,
                                     "value": 1996,
-                                    "dtype": "int32"
+                                    "dtype": "<i8"
                                 }
                             }
                         ],
                         "eopf:instrument_mode": {
                             "required": true,
                             "value": "Earth Observation",
-                            "dtype": "str"
+                            "dtype": "<U17"
                         },
                         "eopf:pixel_classification": [
                             {
                                 "count": {
                                     "required": true,
                                     "value": 3202483,
-                                    "dtype": "int32"
+                                    "dtype": "<i8"
                                 },
                                 "name": {
                                     "required": true,
                                     "value": "0.5km stripe A cosmetic",
-                                    "dtype": "str"
+                                    "dtype": "<U23"
                                 },
                                 "percent": {
                                     "required": true,
                                     "value": 27.799332,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 }
                             }
                         ],
@@ -866,128 +866,128 @@
                             "0.5 km stripe A": {
                                 "required": true,
                                 "value": 500,
-                                "dtype": "int32"
+                                "dtype": "<i8"
                             },
                             "0.5 km stripe B": {
                                 "required": true,
                                 "value": 500,
-                                "dtype": "int32"
+                                "dtype": "<i8"
                             },
                             "1 km": {
                                 "required": true,
                                 "value": 1000,
-                                "dtype": "int32"
+                                "dtype": "<i8"
                             },
                             "F1": {
                                 "required": true,
                                 "value": 1000,
-                                "dtype": "int32"
+                                "dtype": "<i8"
                             },
                             "Tie Points": {
                                 "required": true,
                                 "value": 16000,
-                                "dtype": "int32"
+                                "dtype": "<i8"
                             }
                         },
                         "eopf:timeline": {
                             "required": true,
                             "value": "NT",
-                            "dtype": "str"
+                            "dtype": "<U2"
                         },
                         "eopf:type": {
                             "required": true,
                             "value": "S3SLSRBT",
-                            "dtype": "str"
+                            "dtype": "<U8"
                         },
                         "instrument": {
                             "required": true,
                             "value": "SLSTR",
-                            "dtype": "str"
+                            "dtype": "<U5"
                         },
                         "links": [
                             {
                                 "href": {
                                     "required": true,
                                     "value": "./.zattrs.json",
-                                    "dtype": "str"
+                                    "dtype": "<U14"
                                 },
                                 "rel": {
                                     "required": true,
                                     "value": "self",
-                                    "dtype": "str"
+                                    "dtype": "<U4"
                                 },
                                 "type": {
                                     "required": true,
                                     "value": "application/json",
-                                    "dtype": "str"
+                                    "dtype": "<U16"
                                 }
                             }
                         ],
                         "mission": {
                             "required": true,
                             "value": "Sentinel-3",
-                            "dtype": "str"
+                            "dtype": "<U10"
                         },
                         "platform": {
                             "required": true,
                             "value": "Sentinel-3B",
-                            "dtype": "str"
+                            "dtype": "<U11"
                         },
                         "processing:facility": {
                             "required": true,
                             "value": "OPE",
-                            "dtype": "str"
+                            "dtype": "<U3"
                         },
                         "processing:level": {
                             "required": true,
                             "value": "L1",
-                            "dtype": "str"
+                            "dtype": "<U2"
                         },
                         "processing:software": {
                             "required": true,
                             "value": "IPF-SL-1",
-                            "dtype": "str"
+                            "dtype": "<U8"
                         },
                         "providers": [
                             {
                                 "name": {
                                     "required": true,
                                     "value": "Copernicus Ground Segment",
-                                    "dtype": "str"
+                                    "dtype": "<U25"
                                 },
                                 "roles": {
                                     "required": true,
                                     "value": [
                                         "processor"
                                     ],
-                                    "dtype": "list[str]"
+                                    "dtype": "list[<U9]"
                                 }
                             }
                         ],
                         "sat:absolute_orbit": {
                             "required": true,
                             "value": 25447,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "sat:orbit_state": {
                             "required": true,
                             "value": "descending",
-                            "dtype": "str"
+                            "dtype": "<U10"
                         },
                         "sat:platform_international_designator": {
                             "required": true,
                             "value": "2018-039A",
-                            "dtype": "str"
+                            "dtype": "<U9"
                         },
                         "sat:relative_orbit": {
                             "required": true,
                             "value": 150,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "start_datetime": {
                             "required": true,
                             "value": "2023-03-15T09:58:47.234359Z",
-                            "dtype": "str"
+                            "dtype": "<U27"
                         }
                     },
                     "stac_extensions": [
@@ -1001,320 +1001,320 @@
                     "stac_version": {
                         "required": true,
                         "value": "1.0.0",
-                        "dtype": "str"
+                        "dtype": "<U5"
                     },
                     "type": {
                         "required": true,
                         "value": "Feature",
-                        "dtype": "str"
+                        "dtype": "<U7"
                     }
                 },
                 "other_metadata": {
                     "L0_offset_between_scan_index_and_ISP_scan_count_an": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_ao": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_bn": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_bo": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_fn": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_fo": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_in": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "L0_offset_between_scan_index_and_ISP_scan_count_io": {
                         "required": true,
                         "value": 7190,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "a_nadir_first_pixel_acquisition": {
                         "required": true,
                         "value": 4938,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "a_oblique_first_pixel_acquisition": {
                         "required": true,
                         "value": 2248,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "adjustable_integration_time_in_microseconds_f1_fn": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_f1_fo": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_f2_in": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_f2_io": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s4_an": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s4_ao": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s4_bn": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s4_bo": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s5_an": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s5_ao": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s5_bn": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s5_bo": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s6_an": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s6_ao": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s6_bn": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s6_bo": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s7_in": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s7_io": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s8_in": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s8_io": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s9_in": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "adjustable_integration_time_in_microseconds_s9_io": {
                         "required": true,
                         "value": 70.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "an_scan_period_in_microseconds": {
                         "required": true,
                         "value": 299985,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "b_nadir_first_pixel_acquisition": {
                         "required": true,
                         "value": 4938,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "b_oblique_first_pixel_acquisition": {
                         "required": true,
                         "value": 2248,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "band_description": {
                         "s1": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 267.068,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 266.895,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s2": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 266.606,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 266.425,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s3": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 266.09,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 265.926,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s4": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 87.5989,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 87.5334,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s5": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 87.6448,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 87.5893,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s6": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 88.6263,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 88.5577,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s7": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 87.2464,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 87.1779,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s8": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 87.117,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 87.0579,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         },
                         "s9": {
                             "detector_temperature_max": {
                                 "required": true,
                                 "value": 87.4098,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             },
                             "detector_temperature_min": {
                                 "required": true,
                                 "value": 87.3476,
-                                "dtype": "float32"
+                                "dtype": "<f8"
                             }
                         }
                     },
                     "bn_scan_period_in_microseconds": {
                         "required": true,
                         "value": 299985,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "calibration_time": {
                         "required": true,
                         "value": 1678880827013632,
-                        "dtype": "int64"
+                        "dtype": "<i8"
                     },
                     "data_information": {
                         "accuracy_reference": {
                             "required": true,
                             "value": "[PDS-SL]",
-                            "dtype": "str"
+                            "dtype": "<U8"
                         },
                         "measurement_accuracy": {
                             "required": true,
                             "value": "~2% S1-S6, ~0.1K S7-S9, ~1K F1-F2",
-                            "dtype": "str"
+                            "dtype": "<U33"
                         }
                     },
                     "history": [
@@ -1322,272 +1322,272 @@
                             "output": {
                                 "required": true,
                                 "value": "S3__AX___CLM_AX_20000101T000000_20991231T235959_20151214T120000___________________MPC_O_AL_001.SEN3",
-                                "dtype": "str"
+                                "dtype": "<U99"
                             },
                             "processingCentre": {
                                 "required": true,
                                 "value": "ESA Mission Performance Coordinating Centre (MPC), ESA Mission Performance Coordinating Centre",
-                                "dtype": "str"
+                                "dtype": "<U94"
                             },
                             "processor": {
                                 "required": true,
                                 "value": "ADC",
-                                "dtype": "str"
+                                "dtype": "<U3"
                             },
                             "type": {
                                 "required": true,
                                 "value": "Coastline Mask file",
-                                "dtype": "str"
+                                "dtype": "<U19"
                             },
                             "version": {
                                 "required": true,
                                 "value": "1.0",
-                                "dtype": "str"
+                                "dtype": "<U3"
                             }
                         }
                     ],
                     "i_nadir_first_pixel_acquisition": {
                         "required": true,
                         "value": 2469,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "i_oblique_first_pixel_acquisition": {
                         "required": true,
                         "value": 1124,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "in_scan_period_in_microseconds": {
                         "required": true,
                         "value": 299985,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "integration_start_delay_in_microseconds_f1_fn": {
                         "required": true,
                         "value": 0.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_f1_fo": {
                         "required": true,
                         "value": 0.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_f2_in": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_f2_io": {
                         "required": true,
                         "value": 35.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s1_an": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s1_ao": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s2_an": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s2_ao": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s3_an": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s3_ao": {
                         "required": true,
                         "value": 10.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s4_an": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s4_ao": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s4_bn": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s4_bo": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s5_an": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s5_ao": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s5_bn": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s5_bo": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s6_an": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s6_ao": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s6_bn": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s6_bo": {
                         "required": true,
                         "value": 2.3000000000000003,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s7_in": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s7_io": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s8_in": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s8_io": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s9_in": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "integration_start_delay_in_microseconds_s9_io": {
                         "required": true,
                         "value": 5.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "meteo": {
                         "missing_time": {
                             "required": true,
                             "value": 0,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "source": {
                             "required": true,
                             "value": "ECMWF",
-                            "dtype": "str"
+                            "dtype": "<U5"
                         },
                         "type": {
                             "required": true,
                             "value": "ANALYSIS",
-                            "dtype": "str"
+                            "dtype": "<U8"
                         }
                     },
                     "monitor_diode_average_counts": {
                         "required": true,
                         "value": 0,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "monitor_diode_noise_counts": {
                         "required": true,
                         "value": 0,
-                        "dtype": "int32"
+                        "dtype": "<i8"
                     },
                     "orbit_reference": {
                         "absolute_pass_number": {
                             "required": true,
                             "value": 50895,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "cycle_number": {
                             "required": true,
                             "value": 77,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "ephemeris": {
                             "start": {
                                 "TAI": {
                                     "required": true,
                                     "value": "2023-03-15T08:47:24.234359",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UT1": {
                                     "required": true,
                                     "value": "2023-03-15T08:46:47.215098",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UTC": {
                                     "required": true,
                                     "value": "2023-03-15T08:46:47.234359Z",
-                                    "dtype": "str"
+                                    "dtype": "<U27"
                                 },
                                 "position": {
                                     "x": {
                                         "required": true,
                                         "value": -6816941.331,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": -2266538.092,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": -0.0,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 },
                                 "velocity": {
                                     "x": {
                                         "required": true,
                                         "value": -509.261813,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": 1559.03211,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 7366.365813,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 }
                             },
@@ -1595,50 +1595,50 @@
                                 "TAI": {
                                     "required": true,
                                     "value": "2023-03-15T10:28:23.409399",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UT1": {
                                     "required": true,
                                     "value": "2023-03-15T10:27:46.390161",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UTC": {
                                     "required": true,
                                     "value": "2023-03-15T10:27:46.409399Z",
-                                    "dtype": "str"
+                                    "dtype": "<U27"
                                 },
                                 "position": {
                                     "x": {
                                         "required": true,
                                         "value": -7132508.674,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": 857568.201,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 0.003,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 },
                                 "velocity": {
                                     "x": {
                                         "required": true,
                                         "value": 204.344508,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": 1627.418658,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 7366.346541,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 }
                             }
@@ -1646,80 +1646,80 @@
                         "phase_identifier": {
                             "required": true,
                             "value": 4,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "relative_pass_number": {
                             "required": true,
                             "value": 301,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         }
                     },
                     "pixel_time_sampling_interval_along_scan_a_in_microseconds": {
                         "required": true,
                         "value": 40.869998931884766,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "pixel_time_sampling_interval_along_scan_b_in_microseconds": {
                         "required": true,
                         "value": 40.869998931884766,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "pixel_time_sampling_interval_along_scan_i_in_microseconds": {
                         "required": true,
                         "value": 81.73999786376953,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "product_type": {
                         "required": true,
                         "value": "S3SLSRBT",
-                        "dtype": "str"
+                        "dtype": "<U8"
                     },
                     "product_unit": {
                         "alongtrack_coordinate": {
                             "required": true,
                             "value": 4320,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "duration": {
                             "required": true,
                             "value": 179,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "type": {
                             "required": true,
                             "value": "FRAME",
-                            "dtype": "str"
+                            "dtype": "<U5"
                         }
                     },
                     "voltage_gain_applied_to_detector_signal_s1_an": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "voltage_gain_applied_to_detector_signal_s1_ao": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "voltage_gain_applied_to_detector_signal_s2_an": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "voltage_gain_applied_to_detector_signal_s2_ao": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "voltage_gain_applied_to_detector_signal_s3_an": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     },
                     "voltage_gain_applied_to_detector_signal_s3_ao": {
                         "required": true,
                         "value": 1.0,
-                        "dtype": "float32"
+                        "dtype": "<f8"
                     }
                 }
             }

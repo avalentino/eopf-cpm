@@ -424,5 +424,5 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         shape_tuple = tuple(int(dim) for dim in evaluated_shape)
 
         # Create an array with the specified shape
-        array = np.zeros(shape_tuple, dtype=dtype)
+        array = np.full(shape_tuple, np.nan, dtype=dtype)
         return array

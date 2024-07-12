@@ -33,12 +33,12 @@
                             -10.9911,
                             75.0
                         ],
-                        "dtype": "list[float32]"
+                        "dtype": "list[<f8]"
                     },
                     "collection": {
                         "required": true,
                         "value": "002",
-                        "dtype": "str"
+                        "dtype": "<U3"
                     },
                     "geometry": {
                         "coordinates": {
@@ -1235,51 +1235,51 @@
                                     ]
                                 ]
                             ],
-                            "dtype": "list[list[list[float32]]]"
+                            "dtype": "list[list[list[<f8]]]"
                         },
                         "type": {
                             "required": true,
                             "value": "Polygon",
-                            "dtype": "str"
+                            "dtype": "<U7"
                         }
                     },
                     "id": {
                         "required": true,
                         "value": "S3A_SY_2_V10____20231221T000000_20231231T235959_20240102T232539_EUROPE____________PS1_O_NT_002.SEN3",
-                        "dtype": "str"
+                        "dtype": "<U99"
                     },
                     "properties": {
                         "created": {
                             "required": true,
                             "value": "2024-01-02T23:25:39Z",
-                            "dtype": "str"
+                            "dtype": "<U20"
                         },
                         "datetime": {
                             "required": true,
                             "value": "null",
-                            "dtype": "str"
+                            "dtype": "<U4"
                         },
                         "end_datetime": {
                             "required": true,
                             "value": "2023-12-31T23:59:59.000000Z",
-                            "dtype": "str"
+                            "dtype": "<U27"
                         },
                         "eo:bands": [
                             {
                                 "center_wavelength": {
                                     "required": true,
                                     "value": 450000.0,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 },
                                 "full_width_half_max": {
                                     "required": true,
                                     "value": 20000.0,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 },
                                 "name": {
                                     "required": true,
                                     "value": "b0-oa02,oa03",
-                                    "dtype": "str"
+                                    "dtype": "<U12"
                                 }
                             }
                         ],
@@ -1289,117 +1289,117 @@
                                     "latitude": {
                                         "required": true,
                                         "value": 5601,
-                                        "dtype": "int32"
+                                        "dtype": "<i8"
                                     }
                                 },
                                 "longitude": {
                                     "longitude": {
                                         "required": true,
                                         "value": 8176,
-                                        "dtype": "int32"
+                                        "dtype": "<i8"
                                     }
                                 },
                                 "name": {
                                     "required": true,
                                     "value": "FR",
-                                    "dtype": "str"
+                                    "dtype": "<U2"
                                 }
                             }
                         ],
                         "eopf:instrument_mode": {
                             "required": true,
                             "value": "Earth Observation",
-                            "dtype": "str"
+                            "dtype": "<U17"
                         },
                         "eopf:pixel_classification": [
                             {
                                 "name": {
                                     "required": true,
                                     "value": "snow_or_ice",
-                                    "dtype": "str"
+                                    "dtype": "<U11"
                                 },
                                 "percent": {
                                     "required": true,
                                     "value": 3.260133,
-                                    "dtype": "float32"
+                                    "dtype": "<f8"
                                 }
                             }
                         ],
                         "eopf:processing_baseline": {
                             "required": true,
                             "value": "SYN_L2V.002.09.01",
-                            "dtype": "str"
+                            "dtype": "<U17"
                         },
                         "eopf:timeline": {
                             "required": true,
                             "value": "NT",
-                            "dtype": "str"
+                            "dtype": "<U2"
                         },
                         "eopf:type": {
                             "required": true,
                             "value": "S3SYNVGP",
-                            "dtype": "str"
+                            "dtype": "<U8"
                         },
                         "instrument": {
                             "required": true,
                             "value": "SYNERGY",
-                            "dtype": "str"
+                            "dtype": "<U7"
                         },
                         "mission": {
                             "required": true,
                             "value": "Sentinel-3",
-                            "dtype": "str"
+                            "dtype": "<U10"
                         },
                         "platform": {
                             "required": true,
                             "value": "Sentinel-3A",
-                            "dtype": "str"
+                            "dtype": "<U11"
                         },
                         "processing:level": {
                             "required": true,
                             "value": "L2",
-                            "dtype": "str"
+                            "dtype": "<U2"
                         },
                         "providers": [
                             {
                                 "name": {
                                     "required": true,
                                     "value": "Copernicus Ground Segment",
-                                    "dtype": "str"
+                                    "dtype": "<U25"
                                 },
                                 "roles": {
                                     "required": true,
                                     "value": [
                                         "processor"
                                     ],
-                                    "dtype": "list[str]"
+                                    "dtype": "list[<U9]"
                                 }
                             }
                         ],
                         "sat:absolute_orbit": {
                             "required": true,
                             "value": 40783,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "sat:orbit_state": {
                             "required": true,
                             "value": "descending,descending",
-                            "dtype": "str"
+                            "dtype": "<U21"
                         },
                         "sat:platform_international_designator": {
                             "required": true,
                             "value": "2016-011A",
-                            "dtype": "str"
+                            "dtype": "<U9"
                         },
                         "sat:relative_orbit": {
                             "required": true,
                             "value": 0,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "start_datetime": {
                             "required": true,
                             "value": "2023-12-21T00:00:00.000000Z",
-                            "dtype": "str"
+                            "dtype": "<U27"
                         }
                     },
                     "stac_extensions": [
@@ -1413,12 +1413,12 @@
                     "stac_version": {
                         "required": true,
                         "value": "1.0.0",
-                        "dtype": "str"
+                        "dtype": "<U5"
                     },
                     "type": {
                         "required": true,
                         "value": "Feature",
-                        "dtype": "str"
+                        "dtype": "<U7"
                     }
                 },
                 "other_metadata": {
@@ -1427,107 +1427,107 @@
                             "output": {
                                 "required": true,
                                 "value": "S3A_AX___FRO_AX_20231219T000000_20231229T000000_20231222T070027___________________EUM_O_AL_001.SEN3",
-                                "dtype": "str"
+                                "dtype": "<U99"
                             },
                             "processingCentre": {
                                 "required": true,
                                 "value": "MAR, European Organisation for the Exploitation of Meteorological Satellites",
-                                "dtype": "str"
+                                "dtype": "<U76"
                             },
                             "processor": {
                                 "required": true,
                                 "value": "ADC",
-                                "dtype": "str"
+                                "dtype": "<U3"
                             },
                             "type": {
                                 "required": true,
                                 "value": "FOS Orbit File (Restituted)",
-                                "dtype": "str"
+                                "dtype": "<U27"
                             },
                             "version": {
                                 "required": true,
                                 "value": "2.0",
-                                "dtype": "str"
+                                "dtype": "<U3"
                             }
                         }
                     ],
                     "horizontal_CRS_code": {
                         "required": true,
                         "value": "EPSG:4326",
-                        "dtype": "str"
+                        "dtype": "<U9"
                     },
                     "horizontal_CRS_name": {
                         "required": true,
                         "value": "WGS 84",
-                        "dtype": "str"
+                        "dtype": "<U6"
                     },
                     "meteo": {
                         "source": {
                             "required": true,
                             "value": "ECMWF",
-                            "dtype": "str"
+                            "dtype": "<U5"
                         }
                     },
                     "orbit_reference": {
                         "absolute_pass_number": {
                             "required": true,
                             "value": 81625,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "cycle_number": {
                             "required": true,
                             "value": 107,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "ephemeris": {
                             "start": {
                                 "TAI": {
                                     "required": true,
                                     "value": "2023-12-20T23:35:36.061993",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UT1": {
                                     "required": true,
                                     "value": "2023-12-20T23:34:59.061993",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UTC": {
                                     "required": true,
                                     "value": "2023-12-20T23:34:59.061993Z",
-                                    "dtype": "str"
+                                    "dtype": "<U27"
                                 },
                                 "position": {
                                     "x": {
                                         "required": true,
                                         "value": 6578536.884,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": -2885944.157,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 0.0,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 },
                                 "velocity": {
                                     "x": {
                                         "required": true,
                                         "value": -666.973328,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": -1499.120735,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 7366.402739,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 }
                             },
@@ -1535,50 +1535,50 @@
                                 "TAI": {
                                     "required": true,
                                     "value": "2023-12-21T01:16:35.282772",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UT1": {
                                     "required": true,
                                     "value": "2023-12-21T01:15:58.282772",
-                                    "dtype": "str"
+                                    "dtype": "<U26"
                                 },
                                 "UTC": {
                                     "required": true,
                                     "value": "2023-12-21T01:15:58.282772Z",
-                                    "dtype": "str"
+                                    "dtype": "<U27"
                                 },
                                 "position": {
                                     "x": {
                                         "required": true,
                                         "value": 4719244.893,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": -5416137.816,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 0.0,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 },
                                 "velocity": {
                                     "x": {
                                         "required": true,
                                         "value": -1242.664788,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "y": {
                                         "required": true,
                                         "value": -1071.44791,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     },
                                     "z": {
                                         "required": true,
                                         "value": 7366.402739,
-                                        "dtype": "float32"
+                                        "dtype": "<f8"
                                     }
                                 }
                             }
@@ -1586,34 +1586,34 @@
                         "phase_identifier": {
                             "required": true,
                             "value": 1,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "relative_pass_number": {
                             "required": true,
                             "value": 59,
-                            "dtype": "int32"
+                            "dtype": "<i8"
                         },
                         "type": {
                             "required": true,
                             "value": "start,stop",
-                            "dtype": "str"
+                            "dtype": "<U10"
                         }
                     },
                     "product_type": {
                         "required": true,
                         "value": "S3SYNV10",
-                        "dtype": "str"
+                        "dtype": "<U8"
                     },
                     "product_unit": {
                         "tile_identifier": {
                             "required": true,
                             "value": "EUROPE___________",
-                            "dtype": "str"
+                            "dtype": "<U17"
                         },
                         "type": {
                             "required": true,
                             "value": "TILE",
-                            "dtype": "str"
+                            "dtype": "<U4"
                         }
                     }
                 }

@@ -27,7 +27,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
         The constructed DataTree object with nodes corresponding to datasets and groups within the Zarr hierarchy.
     """
 
-    def create_tree_from_group(group: zarr.Group, path: str = "", **kwargs: Any) -> DataTree[Any]:
+    def create_tree_from_group(group: zarr.Group, node_path: AnyPath, **kwargs: Any) -> DataTree[Any]:
         """Recursive function that performs the construction of the DataTree by traversing the Zarr group hierarchy.
 
         Parameters
@@ -47,16 +47,19 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
         except ValueError:  # Handle the case where the group does not contain a dataset
             ds = xr.Dataset()
 
-        node: DataTree[Any] = datatree.DataTree(name=path.split("/")[-1] if path else name, data=ds)
+        node: DataTree[Any] = datatree.DataTree(name=node_path.basename if node_path.original_url else name, data=ds)
 
         for key, value in group.groups():
-            subpath = f"{path}/{key}" if path else key
-            child_node = create_tree_from_group(value, subpath)
+            node_subpath = (
+                AnyPath(f"{node_path.original_url}{node_path.sep}{key}") if node_path.original_url else AnyPath(key)
+            )
+            child_node = create_tree_from_group(value, node_subpath, **kwargs)
             node[key] = child_node
 
         return node
 
-    return create_tree_from_group(zarr_group, **kwargs)
+    root_node_path = AnyPath("")
+    return create_tree_from_group(zarr_group, root_node_path, **kwargs)
 
 
 def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree[Any]:

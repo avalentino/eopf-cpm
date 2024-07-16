@@ -1,3 +1,4 @@
+from ast import literal_eval
 from typing import Any, Union
 
 import numpy
@@ -204,5 +205,34 @@ class ToMicromFromNanom(EOAbstractFormatter):
         """
         try:
             return float(input) * float(0.001)
+        except Exception as e:
+            raise FormattingError(f"{e}")
+
+
+class ToNumber(EOAbstractFormatter):
+    """Formatter for number representation"""
+
+    # docstr-coverage: inherited
+    name = "to_number"
+
+    def _format(self, input: Any) -> Union[int, float]:
+        """Formatter converting a string which represents a number to a specific data type. eg: '12' int(12)
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        Union[int, float]:
+            Int, Float .. whatever the number type might be
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return literal_eval(input)
         except Exception as e:
             raise FormattingError(f"{e}")

@@ -140,7 +140,7 @@ def test_load_product_from_zarr_getitem(dask_context, OUTPUT_DIR, zarr_file: str
 
 @pytest.mark.unit
 def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
-    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.UPDATE) as st:
         # write a single variable
         st["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["columns"])
         # write a group which already exists
@@ -163,14 +163,15 @@ def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
 
     # define fake processing step storing to zarr
     def worker_step(zarr_file: str, idx: int):
-        with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND, delayed_writing=False) as st:
+        # set delayed_writing to False
+        with EOZarrStore(url=zarr_file).open(mode=OpeningMode.UPDATE, delayed_writing=False) as st:
             st[f"new_group/var_{idx}"] = EOVariable(data=[idx, idx, idx], dims=["columns"])
 
     # Setup local cluster
     local_config = {"n_workers": 2, "processes": True, "threads_per_worker": 1}
     client = Client(**local_config)
 
-    # set delayed_writing to False, embed the store update in a worker function, submit it as a future
+    # embed the store update in a worker function, submit it as a future
     results = [client.submit(worker_step, zarr_file, idx) for idx in range(1, 20)]
 
     # gather results and release the tasks
@@ -179,7 +180,7 @@ def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
         outputs.append(res.result())
         res.release()
 
-    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND, delayed_writing=True) as st:
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
         # set delayed writing to True, add another group with several variables
         grp = EOGroup("test")
         for idx in range(1, 20):

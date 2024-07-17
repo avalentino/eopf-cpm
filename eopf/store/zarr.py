@@ -273,7 +273,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
 
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -490,7 +490,7 @@ class EOZarrStore(EOProductStore):
         coords_vars: dict[str, Any] = dict()
 
         zmode: ZarrWriteModes | None = None
-        if self._mode == OpeningMode.APPEND:
+        if self._mode == OpeningMode.UPDATE:
             zmode = "a"
 
         try:
@@ -566,7 +566,7 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.APPEND]:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
                 EOZarrStoreWarning,

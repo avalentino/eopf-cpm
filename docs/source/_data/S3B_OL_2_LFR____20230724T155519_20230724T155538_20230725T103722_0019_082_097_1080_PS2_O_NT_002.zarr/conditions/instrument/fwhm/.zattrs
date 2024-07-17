@@ -1,0 +1,24 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "bands",
+        "detectors"
+    ],
+    "eov_attrs": {
+        "coordinates": [
+            "bands",
+            "detectors"
+        ],
+        "dimensions": [
+            "bands",
+            "detectors"
+        ],
+        "dtype": "<f4",
+        "fill_value": -1.0,
+        "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
+        "short_name": "fwhm",
+        "units": "nm",
+        "valid_max": 650.0,
+        "valid_min": 0.0
+    },
+    "units": "nm"
+}

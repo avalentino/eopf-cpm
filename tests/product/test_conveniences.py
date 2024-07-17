@@ -1,19 +1,11 @@
-import os
-from unittest.mock import MagicMock, patch
-
 import numpy as np
 import pytest
-import xarray as xr
 import zarr
 import zarr.hierarchy
 from datatree import DataTree
 
+from eopf.common.dtree_utils import create_dtree_from_zarr_group, open_datatree
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import (
-    create_dtree_from_zarr_group,
-    open_datatree,
-    path_leaf,
-)
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -22,69 +14,42 @@ from tests.data_retrieval import (
 
 
 @pytest.mark.unit
+@pytest.mark.real_s3
 @pytest.mark.parametrize(
-    "path, expected, environment",
+    "url, config, id, dict_empty_children_expect",
     [
-        ("/path/to/file.txt", "file", "posix"),
-        ("/another/path/to/file", "file", "posix"),
-        ("file.txt", "file", "posix"),
-        ("file", "file", "posix"),
-        ("/path/to/directory/", "", "posix"),
-        ("C:\\path\\to\\file.txt", "file", "nt"),
-        ("C:\\path\\to\\file", "file", "nt"),
-        ("C:\\path\\to\\directory\\", "", "nt"),
-        ("/path/to/.hiddenfile", ".hiddenfile", "posix"),
-        ("/path/to/.hiddenfile.ext", ".hiddenfile", "posix"),
-        ("", "", "posix"),
-        ("/", "", "posix"),
-        ("relative/path/to/file.txt", "file", "posix"),
-        ("relative/path/to/file", "file", "posix"),
+        (
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr",
+            S3_CONFIG_REAL,
+            "product1",
+            {"product1": True, "coordinates": True, "measurements": True, "radiances": False},
+        ),
+        (
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/S03SLSRBT_20191227T124111_0179_A109_T248.zarr",
+            S3_CONFIG_REAL,
+            "product2",
+            {
+                "product2": False,
+                "conditions": True,
+                "processing": True,
+                "anadir": False,
+                "orphan": False,
+                "quality": True,
+            },
+        ),
     ],
 )
-def test_path_leaf(path, expected, environment):
-    if os.name != environment:
-        print(f"Skipping test on {os.name} environment, required: {environment}")
-    else:
-        assert path_leaf(path) == expected
+def test_create_dtree_from_zarr_group2(url, config, id, dict_empty_children_expect):
+    path_obj = AnyPath(url, **dict(config))
+    zarr_store = path_obj._fs.get_mapper(path_obj.path)
+    root_group = zarr.open_group(zarr_store, mode="r")
 
-
-# Helper function to create a mock zarr group
-def create_mock_zarr_group(is_group=True, num_children=0):
-    group = MagicMock(spec=zarr.hierarchy.Group)
-    if is_group:
-        group.items.return_value = {
-            f"child_{i}": create_mock_zarr_group(is_group=(i % 2 == 0)) for i in range(num_children)
-        }.items()
-    else:
-        group.items.return_value = {}
-    return group
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "is_group,num_children,expected_names",
-    [
-        (True, 0, ["sample"]),
-        (True, 2, ["sample", "child_0", "child_1"]),
-        (True, 3, ["sample", "child_0", "child_1", "child_2"]),
-        (False, 0, ["sample"]),
-    ],
-)
-@patch("xarray.open_zarr")
-@patch("datatree.DataTree")
-def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, num_children, expected_names):
-    mock_open_zarr.return_value = xr.Dataset()
-    root_group = create_mock_zarr_group(is_group=is_group, num_children=num_children)
-    root_name = "sample"
-
-    data_tree = create_dtree_from_zarr_group(root_group, root_name)
-    assert isinstance(data_tree, MagicMock)
-
-    if is_group and num_children == 0:
-        mock_datatree.assert_called_once_with(children={}, name="sample")
-    else:
-        for call in mock_datatree.call_args_list:
-            assert call.kwargs["name"] in expected_names
+    data_tree = create_dtree_from_zarr_group(root_group, id)
+    dict_empty_children_from_datatree = dict()
+    for node in data_tree.subtree:
+        dict_empty_children_from_datatree[node.name] = node.is_empty
+    for node_name, is_node_empty in dict_empty_children_expect.items():
+        assert dict_empty_children_from_datatree[node_name] == is_node_empty
 
 
 @pytest.mark.unit
@@ -97,7 +62,7 @@ def test_create_dtree_from_zarr_group(mock_datatree, mock_open_zarr, is_group, n
 )
 def test_open_datatree(url, config):
     path_obj = AnyPath(url, **dict(config))
-    dt = open_datatree(path_obj)
+    dt = open_datatree(path_obj, "olci_zarr_test")
 
     # Define the expected structure
     expected_datatree = DataTree(name="olci_zarr_test")
@@ -124,3 +89,28 @@ def test_open_datatree(url, config):
     for var in dt["measurements"]["radiances"].data_vars:
         assert dt["measurements"]["radiances"][var].shape == expected_datatree["measurements"]["radiances"][var].shape
         assert dt["measurements"]["radiances"][var].dtype == expected_datatree["measurements"]["radiances"][var].dtype
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, config, id",
+    [
+        (
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/S03SLSRBT_20191227T124111_0179_A109_T248.zarr",
+            S3_CONFIG_REAL,
+            "product",
+        ),
+    ],
+)
+def test_create_dtree_from_zarr_group3(url, config, id):
+    path_obj = AnyPath(url, **dict(config))
+    zarr_store = path_obj._fs.get_mapper(path_obj.path)
+    root_group = zarr.open_group(zarr_store, mode="r")
+    data_tree = create_dtree_from_zarr_group(root_group, id, mask_and_scale=False)
+
+    for gp in data_tree.groups:
+        group = data_tree[gp]
+        for var in group.data_vars:
+            variable = group.data_vars[var]
+            assert variable.attrs.get("_FillValue", None) is not None

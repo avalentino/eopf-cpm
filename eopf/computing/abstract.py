@@ -4,11 +4,12 @@ from typing import Any, Optional, Union
 
 from datatree import DataTree
 
+from eopf import EOContainer
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
-DataType = Union[EOProduct, DataTree[Any]]
+DataType = Union[EOProduct, EOContainer, DataTree[Any]]
 
 
 @dataclass
@@ -18,6 +19,9 @@ class ADF:
     store_params: Optional[dict[str, Any]] = None
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
+
+    def __repr__(self) -> str:
+        return f"ADF {self.name} : {self.path} : {self.data_ptr}"
 
 
 class EOProcessingBase(ABC):
@@ -144,7 +148,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct|DataTree]
+        inputs: dict[str,EOProduct | EOContainer | DataTree]
             all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
@@ -154,7 +158,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct|DataTree]
+        dict[str, EOProduct | EOContainer | DataTree ]
         """
 
     def run_validating(
@@ -167,7 +171,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct|DataTree]
+        inputs: dict[str,EOProduct | EOContainer | DataTree]
             all the products to process in this processing unit
         adfs: Optional[dict[str,ADF]]
             all the ADFs needed to process
@@ -177,7 +181,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct|DataTree]
+        dict[str, EOProduct | EOContainer | DataTree]
         """
         # verify that the input list is complete
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(**kwargs)):

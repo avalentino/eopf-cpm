@@ -179,14 +179,14 @@ class IsOptional(EOAbstractFormatter):
             return input
 
 
-class ToNanom(EOAbstractFormatter):
-    """Formatter for float conversion"""
+class ToMicromFromNanom(EOAbstractFormatter):
+    """Formatter converting nanometers to micrometers"""
 
     # docstr-coverage: inherited
     name = "to_microm_from_nanom"
 
     def _format(self, input: Any) -> float:
-        """Convert input to float
+        """Convert nanometers to micrometers
 
         Parameters
         ----------
@@ -203,6 +203,6 @@ class ToNanom(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return float(input) * 1000
+            return float(input) * float(0.001)
         except Exception as e:
             raise FormattingError(f"{e}")

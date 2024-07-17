@@ -2,21 +2,24 @@
 general_configuration:
   logging:
     level: DEBUG
+  # Export the dask graph for variables at writing time
+  dask__export_graphs: ./graphs/
+  # breakpoints folder
+  breakpoints__folder: ./breakpoints
 breakpoints:
-- related_step_name: test_abstract_processor
-  break_mode: FORCE_WRITE
-  storage_dict:
-    out:
-      storage: breakpoint.zarr
-      store_params: {}
+  ids:
+  - test_abstract_processor
+  folder: breakpoint
 workflow:
 - module: tests.computing.test_abstract
   processing_unit: TestAbstractProcessor
   name: test_abstract_processor
   inputs:
     in1: OLCI
+    in2: foobar
   adfs:
     dem : DEM
+    tes: pasla
   parameters:
     variables_paths:
     - "/measurements/image/oa01_radiance"

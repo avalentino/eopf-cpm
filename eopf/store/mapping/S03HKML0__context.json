@@ -1,0 +1,22 @@
+{
+    "context": {
+        "_conditions": {
+            "coords": {
+                "gps_time_": [
+                    "days",
+                    "microseconds",
+                    "seconds"
+                ]
+            }
+        },
+        "_measurements": {
+            "coords": {
+                "gps_time_": [
+                    "days",
+                    "microseconds",
+                    "seconds"
+                ]
+            }
+        }
+    }
+}

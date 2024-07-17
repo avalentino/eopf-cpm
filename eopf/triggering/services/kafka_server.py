@@ -44,7 +44,7 @@ class EOKafkaServer(EOPFPluginCommandCLI):
             async for msg in consumer:
                 logger.info(f"Consume message {msg} for {kafka_server}/{kafka_topic}")
                 try:
-                    EORunner.run(yaml.safe_load(msg.value))
+                    EORunner().run(yaml.safe_load(msg.value))
                 except Exception as e:
                     logger.exception(e)
         finally:

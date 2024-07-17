@@ -1,0 +1,27 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "tp_rows",
+        "tp_columns"
+    ],
+    "coordinates": "tp_latitude tp_longitude",
+    "eov_attrs": {
+        "coordinates": [
+            "tp_rows",
+            "tp_columns"
+        ],
+        "dimensions": [
+            "tp_rows",
+            "tp_columns"
+        ],
+        "dtype": "<i4",
+        "fill_value": -2147483648,
+        "long_name": "sun azimuth angle",
+        "scale_factor": 1e-06,
+        "short_name": "saa",
+        "units": "degrees",
+        "valid_max": 180000000,
+        "valid_min": -180000000
+    },
+    "scale_factor": 1e-06,
+    "units": "degrees"
+}

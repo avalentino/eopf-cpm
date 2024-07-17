@@ -62,6 +62,9 @@ class EOConfiguration(metaclass=Singleton):
     To load_file an additional configuration file:
      conf.load_file("file.ini", ConfigType.INI)
 
+     Internal naming convention is with . for sub elements
+
+
     """
 
     _reserved_parameters: list[str] = ["CONFIGURATION_FOLDER"]
@@ -106,7 +109,7 @@ class EOConfiguration(metaclass=Singleton):
             ) from e
 
     def __getitem__(self, item: str) -> Any:
-        keys = EOConfiguration.to_canonical(item).split(".")
+        keys = EOConfiguration.to_internal_naming_convention(item).split(".")
         result = self._config_internal
         try:
             for k in keys:
@@ -116,7 +119,7 @@ class EOConfiguration(metaclass=Singleton):
         return result
 
     def __delitem__(self, key: str) -> None:
-        keys = EOConfiguration.to_canonical(key).split(".")
+        keys = EOConfiguration.to_internal_naming_convention(key).split(".")
         result = self._config_internal
         for i, k in enumerate(keys):
             if i == len(keys) - 1:
@@ -125,18 +128,19 @@ class EOConfiguration(metaclass=Singleton):
                 result = result[k]
 
     def __setitem__(self, key: str, value: Any) -> None:
-        key = EOConfiguration.to_canonical(key)
+        key = EOConfiguration.to_internal_naming_convention(key)
         keys = key.split(".")
-        self.__assign(keys, value, self._config_internal)
+        EOConfiguration.__assign(keys, value, self._config_internal)
 
-    def __assign(self, keys: Sequence[str], value: Any, d: dict[str, Any]) -> None:
-        key = EOConfiguration.to_canonical(keys[0])
+    @staticmethod
+    def __assign(keys: Sequence[str], value: Any, d: dict[str, Any], policy: Literal["old", "new"] = "new") -> None:
+        key = EOConfiguration.to_internal_naming_convention(keys[0])
 
-        if len(keys) == 1:
+        if len(keys) == 1 and (policy == "new" or key not in d):
             d[key] = value
         else:
             d.setdefault(key, {})
-            self.__assign(keys[1:], value, d[key])
+            EOConfiguration.__assign(keys[1:], value, d[key])
 
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         """
@@ -174,6 +178,7 @@ class EOConfiguration(metaclass=Singleton):
     def param_list_available(self) -> Set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
+        Convention is with __ for sub dicts
 
         Returns
         -------
@@ -290,7 +295,7 @@ class EOConfiguration(metaclass=Singleton):
 
         """
         for k, v in new_dict.items():
-            k = EOConfiguration.to_canonical(k)
+            k = EOConfiguration.to_internal_naming_convention(k)
 
             if isinstance(v, dict):
                 if (
@@ -305,8 +310,7 @@ class EOConfiguration(metaclass=Singleton):
                     policy=policy,
                 )
             else:
-                if policy == "new" or k not in config_to_update:
-                    config_to_update[k] = v
+                EOConfiguration.__assign(k.split("."), v, config_to_update, policy)
 
         return config_to_update
 
@@ -325,7 +329,7 @@ class EOConfiguration(metaclass=Singleton):
         """
         config_dict_to_modify = self._config_internal
         if prefix != "":
-            for key in EOConfiguration.to_canonical(prefix).split("."):
+            for key in EOConfiguration.to_internal_naming_convention(prefix).split("."):
                 config_dict_to_modify.setdefault(key, {})
                 config_dict_to_modify = config_dict_to_modify[key]
 
@@ -351,30 +355,30 @@ class EOConfiguration(metaclass=Singleton):
         -------
         Nothing
         """
-        canonical_name = EOConfiguration.to_canonical(name)
-        if canonical_name in self._registered_params:
-            self._param_list_requested_optional.discard(canonical_name)
-            self._param_list_requested_mandatory.discard(canonical_name)
+        internal_name = EOConfiguration.to_internal_naming_convention(name)
+        if internal_name in self._registered_params:
+            self._param_list_requested_optional.discard(internal_name)
+            self._param_list_requested_mandatory.discard(internal_name)
         param_tuple = (
-            canonical_name,
+            internal_name,
             default_value,
             param_is_optional or default_value is not None,
-            description,
+            description if description is not None else "",
         )
         # Keep the track of user setting not to clean them at reset
-        self._registered_params[canonical_name] = param_tuple
+        self._registered_params[internal_name] = param_tuple
         # No default values
         if default_value is None:
             if param_is_optional:
-                self._param_list_requested_optional.add(canonical_name)
+                self._param_list_requested_optional.add(internal_name)
             else:
-                self._param_list_requested_mandatory.add(canonical_name)
+                self._param_list_requested_mandatory.add(internal_name)
         else:
             # params with default value are always considered optional
-            self._param_list_requested_optional.add(canonical_name)
+            self._param_list_requested_optional.add(internal_name)
             # Happens that there is already a provider of this one, so don't overload
-            if not self.has_value(canonical_name):
-                self[canonical_name] = default_value
+            if not self.has_value(internal_name):
+                self[internal_name] = default_value
 
     def has_value(self, param_name: str) -> bool:
         """
@@ -388,9 +392,12 @@ class EOConfiguration(metaclass=Singleton):
         True if either a file or a user has fill a value for this param
 
         """
-        return param_name in self.param_list_available
+        res = EOConfiguration.to_internal_naming_convention(param_name) in [
+            EOConfiguration.to_internal_naming_convention(x) for x in self.param_list_available
+        ]
+        return res
 
-    def get(self, param_name: str, throws: bool = False) -> Optional[Any]:
+    def get(self, param_name: str, default: Any = None, throws: bool = False) -> Optional[Any]:
         """
         Get the value of a param.
         If throws==True and no value is available then will throw a MissingConfigurationParameter error
@@ -398,6 +405,7 @@ class EOConfiguration(metaclass=Singleton):
 
         Parameters
         ----------
+        default : default value to return if not found, will also set the value
         param_name: The name of the param in canonical form i.e with subgroup separated by __
         throws: flag to throw or not in case of unavailable value
 
@@ -413,7 +421,8 @@ class EOConfiguration(metaclass=Singleton):
             if throws:
                 raise
             else:
-                return None
+                self[param_name] = default
+                return default
 
     def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """
@@ -527,5 +536,15 @@ class EOConfiguration(metaclass=Singleton):
         self.load_dict(base_config_data, prefix)
 
     @staticmethod
-    def to_canonical(name: str) -> str:
+    def to_internal_naming_convention(name: str) -> str:
+        """
+        internal naming convention is with . for sub elements
+        Parameters
+        ----------
+        name
+
+        Returns
+        -------
+
+        """
         return name.replace("-", "_").replace(SUB_DICT_SEPARATOR, ".")

@@ -10,7 +10,7 @@ SAMPLE
        - variable
 """
 
-product_attrs = {"eopf:type": "ptype"}
+product_attrs = {"product:type": "ptype"}
 
 group_attrs = {
     "dimensions": (),

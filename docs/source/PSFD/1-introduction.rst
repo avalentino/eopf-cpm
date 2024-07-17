@@ -238,4 +238,3 @@ section 7
 defines common metadata structures for EO product types. It defines
 specific metadata attributes for selected types and provides examples of
 metadata records.
-

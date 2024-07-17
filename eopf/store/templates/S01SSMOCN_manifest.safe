@@ -75,8 +75,8 @@
             <ns2:productClass>{{ PRODUCT['other_metadata']['class'] }}</ns2:productClass>
             <ns2:productClassDescription>{{ PRODUCT['stac_discovery']['id'] }}</ns2:productClassDescription>
             <ns2:productComposition>{{ PRODUCT['other_metadata']['composition'] }}</ns2:productComposition>
-            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['eopf:type'] }}</ns2:productType>
-            <ns2:productTimelinessCategory>{{ PRODUCT['stac_discovery']['properties']['eopf:timeline'] }}</ns2:productTimelinessCategory>
+            <ns2:productType>{{ PRODUCT['stac_discovery']['properties']['product:type'] }}</ns2:productType>
+            <ns2:productTimelinessCategory>{{ PRODUCT['stac_discovery']['properties']['product:timeline'] }}</ns2:productTimelinessCategory>
             {% if PRODUCT['other_metadata']['slice_product_flag'] is true %} <ns2:sliceProductFlag>true</ns2:sliceProductFlag> {% else %} <ns2:sliceProductFlag>false</ns2:sliceProductFlag> {% endif %}
             </ns2:standAloneProductInformation>
         </xmlData>

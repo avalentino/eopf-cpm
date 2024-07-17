@@ -40,7 +40,7 @@ class EOFormatterFactory(object):
                 ToFloat,
                 ToInt,
                 ToLowerStr,
-                ToNanom,
+                ToMicromFromNanom,
                 ToStr,
             )
             from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
@@ -54,12 +54,13 @@ class EOFormatterFactory(object):
                 ToListStr,
                 ToMean,
                 ToProcessingHistory,
+                ToProcessingSoftware,
             )
 
             self.register_formatter(ToStr)
             self.register_formatter(ToLowerStr)
             self.register_formatter(ToFloat)
-            self.register_formatter(ToNanom)
+            self.register_formatter(ToMicromFromNanom)
             self.register_formatter(ToBool)
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
@@ -76,6 +77,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToListStr)
             self.register_formatter(ToBoolInt)
+            self.register_formatter(ToProcessingSoftware)
         else:
             # to implement another logic of importing formatters
             pass

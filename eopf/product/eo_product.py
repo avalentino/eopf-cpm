@@ -1,16 +1,6 @@
 import copy
 from pathlib import Path
-from types import TracebackType
-from typing import (
-    TYPE_CHECKING,
-    Any,
-    Dict,
-    Iterable,
-    MutableMapping,
-    Optional,
-    Type,
-    cast,
-)
+from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
 from warnings import warn
 
 # TODO replace by something in compute or common utils
@@ -28,7 +18,6 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
-from eopf.store import StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -84,14 +73,14 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        # incoming attrs doesn't have the eopf:type tag
+        # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
         self._name: str = name
         self._strict = strict
         self.__short_names: dict[str, str] = {}
         self.__short_names_origin_type: Optional[str] = None
-        self._status = StorageStatus.OPEN
+        self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
             self._logger.warning(
                 "The EOProduct has no store attached since version 2.0.0",
@@ -145,17 +134,27 @@ class EOProduct(EOGroup):
         return self.__repr__()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+
         key = self.short_names.get(name, name)
         return super().add_group(key, attrs, dims)
 
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
+        warn(
+            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            DeprecationWarning,
+        )
+
         key = self.short_names.get(name, name)
         return super().add_variable(key, data, **kwargs)
 
-    def get_default_file_name_no_extension(self) -> str:
+    def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
-            - Take eopf:type or internal product_type (8 characters, see #97)
+            - Take product:type or internal product_type (8 characters, see #97)
             - Add "_"
             - Take start_datetime as YYYYMMDDTHHMMSS
             - Add "_"
@@ -164,12 +163,19 @@ class EOProduct(EOGroup):
             - Take the last character of "platform"  (A or B)
             - Take sat:relative_orbit (between 000 and 999)
             - Add "_"
-            - Take eopf:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Take product:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
-            - Add "."
-            - Add "cog" or "nc" or "zarr" or "SAFE" depending of the chosen format
+            if mission specific provided :
+            - Add "_"
+            - Add <mission_specific>
         """
-        _req_attr_in_properties = ["start_datetime", "end_datetime", "platform", "sat:relative_orbit", "eopf:timeline"]
+        _req_attr_in_properties = [
+            "start_datetime",
+            "end_datetime",
+            "platform",
+            "sat:relative_orbit",
+            "product:timeline",
+        ]
         filename = ""
         # get the properties attribute dict
         attributes_dict: dict[str, Any] = self.attrs
@@ -185,9 +191,9 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "eopf:type" not in attributes_dict["stac_discovery"]:
-                raise StoreMissingAttr("Missing product type and eopf:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["eopf:type"]
+            if "product:type" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and product:type attributes")
+            product_type: str = attributes_dict["stac_discovery"]["product:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -203,18 +209,24 @@ class EOProduct(EOGroup):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["eopf:timeline"] in ["NR", "NRT", "NRT-3h"]:
+        if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["eopf:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif attributes_dict_properties["product:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["eopf:timeline"] in ["NTC", "NT"]:
+        elif attributes_dict_properties["product:timeline"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized eopf:timeline attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr("Unrecognized product:timeline attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
+        if mission_specific is not None:
+            mission_specific = f"_{mission_specific}"
+        elif self.mission_specific is not None:
+            mission_specific = f"_{self.mission_specific}"
+        else:
+            mission_specific = ""
         filename = (
             f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}"
+            f"{timeline_tag}{crc}{mission_specific}"
         )
         return filename
 
@@ -263,30 +275,43 @@ class EOProduct(EOGroup):
 
         Returns
         -------
-        product type coming from attribute ["stac_discovery"]["properties"]["eopf:type"]
+        product type coming from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["eopf:type"] = intype
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
-    def set_type(self, type: str, url: Optional[AnyPath] = None, short_names: Optional[dict[str, str]] = None) -> None:
+    def set_type(
+        self,
+        intype: str,
+        url: Optional[AnyPath] = None,
+        short_names: Optional[dict[str, str]] = None,
+    ) -> None:
         self._logger.warning(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
         warn(
-            "eoproduct.set_type(type, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
-        self.product_type = type
+        self.product_type = intype
         if short_names is not None:
             self.__short_names = short_names
-            self.__short_names_origin_type = type
+            self.__short_names_origin_type = intype
+
+    @property
+    def mission_specific(self) -> Optional[str]:
+        return self._mission_specific
+
+    @mission_specific.setter
+    def mission_specific(self, amission_specific: str) -> None:
+        self._mission_specific = amission_specific
 
     @property
     def short_names(self) -> dict[str, str]:
@@ -316,7 +341,11 @@ class EOProduct(EOGroup):
         EOProduct.is_valid
         """
         if not self.is_valid():
-            raise InvalidProductError(f"Invalid product {self}, missing mandatory groups.")
+            groups = [gr for gr in self.groups]
+            raise InvalidProductError(
+                f"Invalid product {self}, missing mandatory groups. "
+                f"Available {groups} while mandatory : {self.MANDATORY_FIELD}",
+            )
 
     # docstr-coverage: inherited
 
@@ -365,17 +394,6 @@ class EOProduct(EOGroup):
     ) -> "EOProduct":
         return cast(EOProduct, super().subset(region, reference))
 
-    def __enter__(self) -> "EOProduct":
-        return self
-
-    def __exit__(
-        self,
-        exc_type: Optional[Type[BaseException]],
-        exc_value: Optional[BaseException],
-        traceback: Optional[TracebackType],
-    ) -> None:
-        self._status = StorageStatus.CLOSE
-
     def to_datatree(self) -> DataTree[Any]:
         """
         Converts the current object into a DataTree.
@@ -393,8 +411,8 @@ class EOProduct(EOGroup):
         dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
 
         for obj in self.walk():
-            if isinstance(obj, EOVariable) and obj._data is not None:
-                dt[str(obj.path)] = obj._data
+            if isinstance(obj, EOVariable) and obj.data is not None:
+                dt[str(obj.path)] = obj.data
             else:
                 dt[str(obj.path)] = DataTree(name=obj.name)
 

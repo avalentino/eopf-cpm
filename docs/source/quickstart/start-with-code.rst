@@ -55,6 +55,17 @@ Create your first product
      new_eoproduct['measurements/image/sensor2'] = np.random.randint(0,100,(1024,1024))
      new_eoproduct["measurements/orphans/orphans_oa03_radiance"] = \
          EOVariable(data = np.random.randint(0,65535,(1024,1024)))
+     # add attributes to your product
+     new_eoproduct.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeline": "NR",
+                },
+            }
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)
@@ -118,10 +129,9 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.product.eo_product.EOProduct.open` and specify
-  as parameters the store you want to use (e.g. EOZarrStore to write the product on ``zarr`` format), the path where you want to create your
-  product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`). Use the following snippet to write
-  your product:
+- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EOZarrStore.open`
+  the path where you want to create your product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`).
+  Use the following snippet to write your product:
 
   .. jupyter-execute::
 
@@ -185,6 +195,69 @@ Open an existing product
          for p in st:
             print(f"Available product: {p}")
 
+Write your new product in an EOContainer
+--------------------------------------------
+
+- To add your new product in an EOContainer and write it to disc use the following snippet :
+
+  .. jupyter-execute::
+
+    from eopf.product import EOContainer
+
+    # Create a container from existing products, key in dict will be the product name
+    new_eocontainer = EOContainer.create_from_products("new_zarr_container",[new_eoproduct])
+    # Container will copy the product attributes
+    print(new_eocontainer.attrs)
+
+     # Edit the following path
+    DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+    # write an EOProduct in zarr format
+    # Edit url with an existing path to make it work
+    # Edit the opening mode
+    with EOZarrStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
+        mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
+    ) as st:
+        # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
+        st["new_zarr_container"] = new_eocontainer
+        # the store will be automatically closed as it is a context manager
+        # but you can manually use st.close()
+
+Open an existing container
+------------------------
+
+- Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
+  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
+
+  .. jupyter-execute::
+
+     from eopf.product import EOProduct
+     from eopf.store.zarr import EOZarrStore
+     import eopf.common.constants
+
+     # input is a product in zarr format on local disk
+     input_container_id = "new_container" # select a name for your product
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
+
+     with EOZarrStore(url=input_dir).open(
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as st:
+         new_eocontainer = st.load_container(input_product_id)
+         # You can now read and use you product
+         new_eocontainer.tree()
+
+     # Opening with the parent dir
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
+
+     with EOZarrStore(url=input_dir).open(
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as st:
+         # name of the folder without .zarr extension
+         new_eocontainer = st.load_container('new_zarr_container')
+         # You can now read and use you product
+         new_eocontainer.tree()
+         # you can print the available products in this container
+         for p in new_eocontainer:
+            print(f"Available product: {p}")
 
 
 Use an existing processor with your product

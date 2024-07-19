@@ -202,7 +202,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_n_tp",
                     "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
@@ -222,7 +222,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_n_tp",
                     "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
@@ -242,7 +242,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_o_tp",
                     "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
@@ -262,7 +262,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_o_tp",
                     "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
@@ -1867,7 +1867,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_n_tp",
                     "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
                     "long_name": "slstr nadir viewing incidence azimuth angle",
@@ -1890,7 +1890,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_n_tp",
                     "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
                     "long_name": "slstr nadir viewing incidence zenith angle",
@@ -1913,7 +1913,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_o_tp",
                     "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
                     "long_name": "slstr oblique viewing incidence azimuth angle",
@@ -1936,7 +1936,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "fill_value": "999",
+                    "fill_value": 999,
                     "dimensions": "slstr_o_tp",
                     "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
                     "long_name": "slstr oblique viewing incidence zenith angle",

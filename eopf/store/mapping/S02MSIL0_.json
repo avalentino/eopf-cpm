@@ -410,8 +410,8 @@
     "other_metadata": {
         "other_metadata": {
             "NUC_table_ID": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
-            "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",
-            "onboard_equalization_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE",
+            "onboard_compression_flag": "to_bool(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE)",
+            "onboard_equalization_flag": "to_bool(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/EQUALIZATION_MODE)",
             "receiving_ground_station": "n1:General_Info/Downlink_Info/RECEPTION_STATION",
             "sensor_configuration": {
                 "aquisition_configuration": {

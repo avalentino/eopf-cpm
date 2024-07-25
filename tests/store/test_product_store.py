@@ -231,13 +231,12 @@ def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
 
 @pytest.mark.real_s3
 @pytest.mark.unit
-def test_update_product_from_remote_workers():
+def test_update_product_from_remote_workers(dask_context, zarr_file: str):
     path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
     url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
     remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
 
-    in_path = AnyPath(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **S3_CONFIG_REAL)
-    in_store = EOZarrStore(in_path)
+    in_store = EOZarrStore(url=zarr_file)
     in_store.open()
     eop = in_store.load()
 

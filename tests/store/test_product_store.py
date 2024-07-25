@@ -1,5 +1,6 @@
 import os
 import os.path
+import random
 import shutil
 import tempfile
 from typing import Any, Type
@@ -226,6 +227,43 @@ def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
         assert np.all(np.array(product.new_group["var_2"].data) == 2 * np.ones((3,)))
         assert np.all(np.array(product.another_group["var_3"].data) == 3 * np.ones((3,)))
         assert np.all(np.array(product.another_group["var_4"].data) == 4 * np.ones((3,)))
+
+
+@pytest.mark.real_s3
+@pytest.mark.unit
+def test_update_product_from_remote_workers():
+    path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
+    url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
+    remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
+
+    in_path = AnyPath(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **S3_CONFIG_REAL)
+    in_store = EOZarrStore(in_path)
+    in_store.open()
+    eop = in_store.load()
+
+    # only for initialization
+    with EOZarrStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["test_update_product_from_remote_workers"] = eop
+
+    in_store.close()
+
+    # choose a random value for this test
+    rand_value = random.random()
+    data_array = xarray.DataArray(
+        data=np.full((6, 3), rand_value, dtype="float64"),
+        coords={"rows": np.arange(6), "columns": np.arange(3)},
+        dims=["rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    chunked_var = EOVariable(data=data_da, dims=["rows", "columns"])
+
+    with EOZarrStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
+        st["measurement/chunked_var"] = chunked_var
+
+    # check the written zarr
+    with EOZarrStore(url=remote_zarr_path).open() as st:
+        product = st.load()
+        assert np.all(np.array(product.measurement["chunked_var"].data) == rand_value)
 
 
 @pytest.mark.unit

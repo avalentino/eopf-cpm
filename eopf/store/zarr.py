@@ -14,6 +14,7 @@ from zarr.errors import GroupNotFoundError
 from eopf.common.constants import (
     ADD_OFFSET,
     SCALE_FACTOR,
+    SHORT_NAME,
     VALID_MAX,
     VALID_MIN,
     XARRAY_FILL_VALUE,
@@ -45,6 +46,30 @@ from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 EOV_ATTRS = "eov_attrs"
+
+
+def dump_short_names_to_attrs(prod: EOProduct) -> None:
+    """
+    Dump the shortnames directly to the corresponding variable attributes
+
+    :param prod: EOProduct to modify
+    """
+
+    for key in prod.short_names:
+        prod[key].attrs[SHORT_NAME] = key
+
+
+def clean_short_names_in_attrs(prod: EOGroup) -> None:
+    """
+    Remove any short_name attribute in variables
+
+    :param prod: current group, where variables are processed
+    """
+    for var_name, var in prod.variables:
+        var.attrs.pop(SHORT_NAME, None)
+
+    for sub_group_name, sub_group in prod.groups:
+        clean_short_names_in_attrs(sub_group)
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -498,6 +523,7 @@ class EOZarrStore(EOProductStore):
 
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+                    short_name = eov_attrs.pop(SHORT_NAME, None)
                     # eov data should already have coords attached, there is no need to keep coordinates attr
                     # this is also done to keep eov representation harmonised over different data types
                     if "coordinates" in ds[var_name].attrs:
@@ -534,6 +560,10 @@ class EOZarrStore(EOProductStore):
                         eov.scale(scale_apply=self._mask_and_scale)
 
                     tmp_prod[var_eopath] = eov
+
+                    # register short_name if any
+                    if short_name:
+                        tmp_prod.short_names[short_name] = str(var_eopath)
 
                 ds.close()
             self._loaded_eops[name] = tmp_prod
@@ -670,7 +700,9 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
+                dump_short_names_to_attrs(prod)
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
+                clean_short_names_in_attrs(prod)
             else:
                 # Nested container
                 self._write_eoc(group_fspath, prod)
@@ -722,7 +754,9 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(__value, EOProduct):
+                dump_short_names_to_attrs(__value)
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+                clean_short_names_in_attrs(__value)
             else:
                 self._write_eoc(group_fspath, __value)
         elif isinstance(__value, EOGroup):

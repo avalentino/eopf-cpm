@@ -889,3 +889,57 @@ def test_to_datatree(product: EOProduct):
     expected_datatree["group0"] = DataTree(name="group0")
 
     assert product.to_datatree() == expected_datatree
+
+
+@pytest.mark.unit
+def test_custom_short_names():
+    # Build custom product
+    product = EOProduct("MY_CUSTOM_PRODUCT")
+    product["measurements/group1"] = EOGroup(
+        "measurements/group1",
+        dims=("c1", "c2", "group2"),
+    )
+    product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+
+    product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+    product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+        "/measurements/group1/group2/variable_c",
+        np.array([[1, 2, 3], [4, 5, 6]]),
+        dims=("c1", "c2"),
+    )
+    product.measurements.group1.group2.assign_dims(["c1"])
+
+    # Set custom short names
+    ref_short_names = {
+        "var_a": "measurements/group1/variable_a",
+        "var_b": "measurements/group1/group2/variable_b",
+        "var_c": "measurements/group1/group2/variable_c",
+    }
+    product.short_names.update(ref_short_names)
+
+    # Set a product type with short names that must be ignored (deprecated way)
+    product.set_type("S03OLCEFR", short_names={"foo": "bar"})
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+    # Set product type
+    product.product_type = "S02MSIL1C"
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+
+@pytest.mark.unit
+def test_mapping_short_names():
+    # Build custom product
+    product = EOProduct("MY_CUSTOM_PRODUCT")
+    assert len(product.short_names) == 0
+
+    # Set product type
+    product.product_type = "S02MSIL1C"
+
+    # check short names is not empty
+    assert len(product.short_names) > 0
+
+    # build second product with a type, and check short_names is not empty
+    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
+    assert len(product.short_names) > 0

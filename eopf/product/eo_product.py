@@ -73,13 +73,12 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
+        self.__short_names: dict[str, str] = {}
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
         self._name: str = name
         self._strict = strict
-        self.__short_names: dict[str, str] = {}
-        self.__short_names_origin_type: Optional[str] = None
         self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
             self._logger.warning(
@@ -286,6 +285,10 @@ class EOProduct(EOGroup):
     def product_type(self, intype: str) -> None:
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
+        if len(self.__short_names) == 0:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(intype)
+
     def set_type(
         self,
         intype: str,
@@ -294,16 +297,21 @@ class EOProduct(EOGroup):
     ) -> None:
         self._logger.warning(
             "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
-            DeprecationWarning,
         )
         warn(
             "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
         self.product_type = intype
-        if short_names is not None:
+        if len(self.__short_names) > 0:
+            # shortname already present: keep them
+            pass
+        elif short_names is not None:
+            # shortnames given in input
             self.__short_names = short_names
-            self.__short_names_origin_type = intype
+        else:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type)
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -321,10 +329,6 @@ class EOProduct(EOGroup):
         -------
 
         """
-        if self.product_type is not None and self.__short_names_origin_type != self.product_type:
-            # Product type have been changed or was shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(self.product_type)
-            self.__short_names_origin_type = self.product_type
 
         return self.__short_names
 

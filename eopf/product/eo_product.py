@@ -77,6 +77,9 @@ class EOProduct(EOGroup):
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
+        if self.product_type is not None and len(self.__short_names) == 0:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type)
         self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None

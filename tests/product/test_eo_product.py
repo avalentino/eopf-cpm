@@ -52,7 +52,7 @@ def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-            product: EOProduct = st.load("product_name")
+            product: EOProduct = st.load("product_name", product_type="S02MSIL1C")
 
             product.attrs["stac_discovery"] = {
                 "properties": {
@@ -249,9 +249,10 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.unit
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
-    new_prod.product_type = "not_defined"
+    # remove previous short name to allow automatic detection from mapping
+    new_prod.short_names.clear()
     with pytest.warns(NoMappingFile):
-        new_prod.short_names
+        new_prod.product_type = "not_defined"
 
 
 @pytest.mark.unit
@@ -690,6 +691,8 @@ def test_short_name(product, mapping_filename, expected_invalid):
         mapping_count = len(mappin_data["data_mapping"])
         type = mappin_data["recognition"]["product_type"]
 
+    # remove previous short_names to allow automatic detection from mapping and type
+    product.short_names.clear()
     product.product_type = type
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")

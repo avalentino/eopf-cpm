@@ -10,7 +10,7 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit
-from eopf.computing.abstract import ADF, DataType
+from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
@@ -43,7 +43,7 @@ class TestAbstractProcessor(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         return {"out": init_product("")}
@@ -59,7 +59,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}

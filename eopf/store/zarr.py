@@ -50,13 +50,16 @@ EOV_ATTRS = "eov_attrs"
 
 def dump_short_names_to_attrs(prod: EOProduct) -> None:
     """
-    Dump the shortnames directly to the corresponding variable attributes
+    Dump the shortnames directly to the corresponding variable attributes. Missing variables are
+    simply ignored.
 
     :param prod: EOProduct to modify
     """
 
     for key in prod.short_names:
-        prod[key].attrs[SHORT_NAME] = key
+        eo_var = prod.get(key)
+        if eo_var is not None:
+            eo_var.attrs[SHORT_NAME] = key
 
 
 def clean_short_names_in_attrs(prod: EOGroup) -> None:

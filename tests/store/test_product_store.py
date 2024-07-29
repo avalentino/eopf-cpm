@@ -190,7 +190,7 @@ def test_update_product_from_zarr(OUTPUT_DIR, zarr_file: str):
 
 
 @pytest.mark.unit
-def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
+def test_update_product_from_local_workers(dask_context, OUTPUT_DIR, zarr_file: str):
 
     # define fake processing step storing to zarr
     def worker_step(zarr_file: str, idx: int):
@@ -230,8 +230,9 @@ def test_update_product_from_local_workers(OUTPUT_DIR, zarr_file: str):
 
 
 @pytest.mark.real_s3
+@pytest.mark.only_ci
 @pytest.mark.unit
-def test_update_product_from_remote_workers(dask_context, zarr_file: str):
+def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str):
     path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
     url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
     remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"

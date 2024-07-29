@@ -1043,7 +1043,7 @@ def dask_gateway_context(
         cluster_type=ClusterType.GATEWAY,
         cluster_config={
             "address": dask_gateway_address,
-            "auth": {"auth": "jupyterhub", "api_token": jupyterhub_api_token},
+            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
             "worker_memory": 4,
             "workers": 8,

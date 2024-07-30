@@ -4,8 +4,8 @@ import zarr
 import zarr.hierarchy
 from datatree import DataTree
 
+from eopf.common.dtree_utils import create_dtree_from_zarr_group, open_datatree
 from eopf.common.file_utils import AnyPath
-from eopf.product.conveniences import create_dtree_from_zarr_group, open_datatree
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -89,3 +89,28 @@ def test_open_datatree(url, config):
     for var in dt["measurements"]["radiances"].data_vars:
         assert dt["measurements"]["radiances"][var].shape == expected_datatree["measurements"]["radiances"][var].shape
         assert dt["measurements"]["radiances"][var].dtype == expected_datatree["measurements"]["radiances"][var].dtype
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "url, config, id",
+    [
+        (
+            f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/S03SLSRBT_20191227T124111_0179_A109_T248.zarr",
+            S3_CONFIG_REAL,
+            "product",
+        ),
+    ],
+)
+def test_create_dtree_from_zarr_group3(url, config, id):
+    path_obj = AnyPath(url, **dict(config))
+    zarr_store = path_obj._fs.get_mapper(path_obj.path)
+    root_group = zarr.open_group(zarr_store, mode="r")
+    data_tree = create_dtree_from_zarr_group(root_group, id, mask_and_scale=False)
+
+    for gp in data_tree.groups:
+        group = data_tree[gp]
+        for var in group.data_vars:
+            variable = group.data_vars[var]
+            assert variable.attrs.get("_FillValue", None) is not None

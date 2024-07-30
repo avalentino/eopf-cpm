@@ -7,6 +7,7 @@ from dask.delayed import Delayed
 from numcodecs import Blosc
 from numpy import isnan
 from xarray import Dataset, open_zarr
+from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
 from zarr.errors import GroupNotFoundError
@@ -279,7 +280,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
 
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -474,7 +475,6 @@ class EOZarrStore(EOProductStore):
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
-
             # iterate over each group and add eogroup/eovariable
             for group_fspath in self._iter_subgroups(product_url):
                 # decode_cf will drop eopf attrs if set to True
@@ -486,7 +486,6 @@ class EOZarrStore(EOProductStore):
                 )
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
-
                 # secondary coords are those coords composed of primary coords
                 # for example a coord which is actually composed of two primary coords
                 # is defined as a secondary coord
@@ -518,8 +517,13 @@ class EOZarrStore(EOProductStore):
                     # the cpm does not allow nan in fill_value, hence if present it is due to xarray
                     # when mask_and_scale paramter of open_zarr is set to false
                     # this will break the logic of is_masked, hence we need to pop it
-                    if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
-                        data.attrs.pop("_FillValue")
+                    if XARRAY_FILL_VALUE in data.attrs:
+                        try:
+                            if isnan(data.attrs[XARRAY_FILL_VALUE]):
+                                data.attrs.pop(XARRAY_FILL_VALUE)
+                        except Exception as e:
+                            # isnan might fail on some data types, e.g., b"-"
+                            self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
 
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
@@ -594,6 +598,10 @@ class EOZarrStore(EOProductStore):
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
 
+        zmode: ZarrWriteModes | None = None
+        if self._mode == OpeningMode.UPDATE:
+            zmode = "a"
+
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
             # serialise eov as xarray.dataarray
@@ -608,10 +616,15 @@ class EOZarrStore(EOProductStore):
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
 
         # create writing or delayed objects
-        encoding = {var_name: {"compressor": self._compressor} for var_name in ds.variables}
+        encoding = {
+            var_name: {"compressor": self._compressor}
+            for var_name in ds.variables
+            if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
+        }
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
                 store=group_fsstore,
+                mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
                 consolidated=False,
@@ -622,6 +635,7 @@ class EOZarrStore(EOProductStore):
         else:
             ds.to_zarr(
                 store=group_fsstore,
+                mode=zmode,
                 group=sub_group_prefix,
                 encoding=encoding,
                 consolidated=False,
@@ -691,7 +705,7 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
             self.LOGGER.warning(
                 f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
                 EOZarrStoreWarning,
@@ -728,10 +742,24 @@ class EOZarrStore(EOProductStore):
             else:
                 group_fspath = self.url
             self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+        elif isinstance(__value, EOVariable):
+            if __key == "":
+                raise KeyError("Missing name for EOVariable")
+            dummy_group = EOGroup()
+            var_eopath = PurePosixPath(__key)
+            var_name = var_eopath.name
+            group_eopath = str(var_eopath.parent)
+            if group_eopath != ".":
+                group_fspath = self.url / group_eopath
+            else:
+                group_fspath = self.url
+            dummy_group[var_name] = __value
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), dummy_group)
         else:
             self.LOGGER.warning("Only EOProducts, EOContainer and EOGroup can be written")
 
-    def _zgroup_exists(self, path: str) -> bool:
+    @staticmethod
+    def _zgroup_exists(path: AnyPath) -> bool:
         """
         Check if the path has a file .zgroup under url/path/
 
@@ -744,10 +772,10 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        zgroup_fspath: AnyPath = self.url / path / ".zgroup"
-        return zgroup_fspath.exists()
+        return (path / ".zgroup").exists()
 
-    def _zarray_exists(self, path: str) -> bool:
+    @staticmethod
+    def _zarray_exists(path: AnyPath) -> bool:
         """
         Check if the path has a file .zarray file under url/path/
 
@@ -760,8 +788,7 @@ class EOZarrStore(EOProductStore):
         -------
         bool
         """
-        zarray_fspath: AnyPath = self.url / path / ".zarray"
-        return zarray_fspath.exists()
+        return (path / ".zarray").exists()
 
     def _is_valid_zarr(self, path: str, has_extension: bool = True) -> bool:
         """
@@ -811,7 +838,7 @@ class EOZarrStore(EOProductStore):
             )
             return False
 
-        return self._zgroup_exists(path)
+        return self._zgroup_exists(self.url / path)
 
     def is_variable(self, path: str) -> bool:
         """
@@ -835,7 +862,8 @@ class EOZarrStore(EOProductStore):
             )
             return False
 
-        return not self._zgroup_exists(path) and self._zarray_exists(path)
+        zarray_fspath: AnyPath = self.url / path
+        return not self._zgroup_exists(zarray_fspath) and self._zarray_exists(zarray_fspath)
 
     def is_product(self, path: str, has_extension: bool = True) -> bool:
         """Check if the given path under root corresponding to a product representation

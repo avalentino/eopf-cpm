@@ -3,10 +3,7 @@ homogeneous API implementing advanced parallelism features whatever the executio
 """
 
 from eopf.computing.abstract import ADF, EOProcessingStep, EOProcessingUnit
-from eopf.computing.breakpoint import (
-    eopf_breakpoint_decorator,
-    eopf_class_breakpoint_decorator,
-)
+from eopf.computing.breakpoint import declare_as_breakpoint, eopf_breakpoint_decorator
 from eopf.computing.overlap import map_overlap
 
 __all__ = [
@@ -14,6 +11,6 @@ __all__ = [
     "EOProcessingUnit",
     "ADF",
     "eopf_breakpoint_decorator",
-    "eopf_class_breakpoint_decorator",
+    "declare_as_breakpoint",
     "map_overlap",
 ]

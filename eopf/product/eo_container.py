@@ -111,7 +111,7 @@ class EOContainer(EOObject):
         self._remove_product_to_links(self._prod_dict[key])
         del self._prod_dict[key]
 
-    def __iter__(self) -> Iterator["EOProduct" | Self]:
+    def __iter__(self) -> Iterator["str"]:
         yield from iter(self._prod_dict)
 
     def __len__(self) -> int:
@@ -255,7 +255,7 @@ class EOContainer(EOObject):
 
     def export_dask_graph(self, folder: AnyPath) -> None:
         for v in self:
-            v.export_dask_graph(folder)
+            self[v].export_dask_graph(folder)
 
     @property
     def is_root(self) -> "bool":

@@ -9,7 +9,6 @@ from datatree import DataTree
 from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import ADF
-from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
@@ -259,7 +258,6 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     """workflow section Parser"""
 
     KEY: str = "workflow"
-    NEEDS = ["breakpoints"]
     MANDATORY_KEYS = ("name", "module", "processing_unit")
     OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active")
 
@@ -270,7 +268,6 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     def _parse(
         self,
         data_to_parse: Any,
-        breakpoints: dict[str, Any] = {},
         **kwargs: Any,
     ) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
@@ -290,9 +287,6 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 module = importlib.import_module(module_name)
                 try:
                     unit_class = getattr(module, class_name)
-                    if breakpoint_config := breakpoints.get(processing_name, {}):
-                        unit_class = eopf_class_breakpoint_decorator(methods=["run"])(unit_class)
-                        parameters |= breakpoint_config
                     unit = unit_class(processing_name)
                 except AttributeError:
                     return None, [f"Class {class_name} not found in module {module_name} for workflow"]

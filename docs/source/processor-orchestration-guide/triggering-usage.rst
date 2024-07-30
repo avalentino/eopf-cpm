@@ -44,6 +44,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
       dask__export_graphs: ./graphs/
+      # breakpoints folder
+      breakpoints__folder: ./breakpoints
     # external modules allows to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -52,36 +54,11 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : tests.store.empty_test_store
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
-    # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
-    # FORCE_WRITE mode : Same as WRITE but overload exvec les gens de mon projet ce midi, et demain midi aussiisting breakpoint
-    # RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
-    # SKIP mode: do nothing
     breakpoints: # Optional
-    # name of the step in workflow>name
-    - related_step_name: example_processor_1
-      # see eopf.computing.breakpoint.BreakMode
-      break_mode: WRITE
-      storage_dict:
-        # Will write the "out" output of the processing unit to this storage
-        out:
-          storage: breakpoint.zarr
-          store_params:
-          # s3 params taken from the secret files, see EOConfiguration().secrets
-            s3_secret_alias : common
-    - related_step_name: example_processor_2
-      break_mode: WRITE
-      storage_dict:
-        # Will write the "out" output of the processing unit to this storage
-        out:
-          storage: breakpoint_2.zarr
-          store_params:
-          # storage options taken from env vars
-            storage_options :
-              key : $S3_KEY
-              secret : $S3_SECRET
-              client_kwargs :
-                endpoint_url : $S3_URL
-                region_name : $S3_REGION
+    all : false # Optional : Activate all breakpoints if true
+    ids:
+    - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
+    folder: ./breakpoints # define the breakpoint folder
     # > worflow : define the processing unit orchestration workflow
     # the workflow should describe an acyclic graph
     workflow:
@@ -240,11 +217,11 @@ external_modules:
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
-    * **"related_unit"**: reference name of the processing unit concern by this breakpoint
-    * **"break_mode"**: one of *RETRIEVE* *SKIP* *RETRIEVE* *FORCE_WRITE*.
-    * **"storage_dict"**: dictionary to setup the breakpoint products
-        - **"storage"**: uri to retrieve or write the breakpoint product
-        - **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
+    * **"activate_all"**: activate all breakpoints
+    * **"folder"**: Folder to put the breakpoints
+    * **"storage_options"**: S3 options
+    * **"ids"**: list of activated breakpoint ids
+
 
 workflow:
     can be an item or a list of

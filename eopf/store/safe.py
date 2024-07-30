@@ -371,7 +371,6 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
-                self._logger.debug(f"eo_obj_description: {eo_obj_description}")
                 # retrieve short name from mapping and put it into transformation attributes
                 if "short_name" in eo_obj_description:
                     if "transform" not in eo_obj_description:
@@ -604,7 +603,7 @@ class EOSafeStore(EOProductStore):
             # add each variable to the EOProduct
             for var_path in self.iter(""):
                 if var_path not in self._eop:
-                    self._logger.debug(f"Getting  : {var_path}")
+                    # self._logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
                     # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):

@@ -341,7 +341,11 @@ class EOProduct(EOGroup):
         EOProduct.is_valid
         """
         if not self.is_valid():
-            raise InvalidProductError(f"Invalid product {self}, missing mandatory groups.")
+            groups = [gr for gr in self.groups]
+            raise InvalidProductError(
+                f"Invalid product {self}, missing mandatory groups. "
+                f"Available {groups} while mandatory : {self.MANDATORY_FIELD}",
+            )
 
     # docstr-coverage: inherited
 
@@ -407,8 +411,8 @@ class EOProduct(EOGroup):
         dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
 
         for obj in self.walk():
-            if isinstance(obj, EOVariable) and obj._data is not None:
-                dt[str(obj.path)] = obj._data
+            if isinstance(obj, EOVariable) and obj.data is not None:
+                dt[str(obj.path)] = obj.data
             else:
                 dt[str(obj.path)] = DataTree(name=obj.name)
 

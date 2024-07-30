@@ -103,6 +103,31 @@ def test_date_formatters(string: str, result: Any):
 
 
 """
+To_number format
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
+        ("to_number(342423.54)", 342423.54),
+        ("to_number(124)", 124),
+        ("to_number(0)", 0),
+        ("to_number(1.65765)", 1.65765),
+        ("to_number(22132)", 22132),
+    ],
+)
+def test_to_number_formatters(string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    print(name)
+    print(formatter)
+    print(subpath)
+    if formatter:
+        assert formatter.format(subpath) == result
+
+
+"""
  geometry formatters
 """
 

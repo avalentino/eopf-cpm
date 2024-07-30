@@ -233,6 +233,11 @@ class ToNumber(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return literal_eval(input)
+            data = literal_eval(input)
+            data + data, data - data, data * data, data**2, data / data
+        except ZeroDivisionError:
+            return data
         except Exception as e:
             raise FormattingError(f"{e}")
+        else:
+            return data

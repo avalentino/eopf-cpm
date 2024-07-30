@@ -1,0 +1,125 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE03_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*",
+        "product_type": "SAMPLE03_S03OLCLFR"
+    },
+    "data_mapping": [
+        {
+            "target_path": "coords:rows",
+            "source_path": "geo_coordinates.nc:rows",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ],
+                "attributes": {
+                    "long_name": "rows of images"
+                }
+            }
+        },
+        {
+            "target_path": "coords:columns",
+            "source_path": "geo_coordinates.nc:columns",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "columns"
+                ],
+                "attributes": {
+                    "long_name": "columns of images"
+                }
+            }
+        },
+        {
+            "target_path": "coords:latitude",
+            "source_path": "geo_coordinates.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "DEM corrected latitude",
+                    "scale_factor": 1e-06,
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_max": 90000000,
+                    "valid_min": -90000000
+                }
+            }
+        },
+        {
+            "target_path": "coords:longitude",
+            "source_path": "geo_coordinates.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "attributes": {
+                    "fill_value": -2147483648,
+                    "long_name": "DEM corrected longitude",
+                    "scale_factor": 1e-06,
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_max": 180000000,
+                    "valid_min": -180000000
+                }
+            }
+        },
+        {
+            "target_path": "coords:row_time",
+            "source_path": "time_coordinates.nc:time_stamp",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ],
+                "attributes": {
+                    "fill_value": 9999,
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "units": "microseconds"
+                }
+            }
+        },
+        {
+            "target_path": "coords:detector_index",
+            "source_path": "instrument_data.nc:detector_index",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "attributes": {
+                    "fill_value": 9999,
+                    "long_name": "detector index for each pixel",
+                    "valid_max": 3699,
+                    "valid_min": 0
+                }
+            }
+        },
+        {
+            "short_name": "otci",
+            "target_path": "/measurements/otci",
+            "source_path": "otci.nc:OTCI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "attributes": {
+                    "fill_value": 255,
+                    "add_offset": 0.0,
+                    "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                    "scale_factor": 0.025590552
+                }
+            }
+        }
+    ]
+}

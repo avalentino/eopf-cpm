@@ -184,7 +184,7 @@ class EOSafeStore(EOProductStore):
                     coord = self._get_eo_obj(coord_description)
                     if coord is not None and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
-                        coords_attrs[coord_name] = coord.attrs # coord.data.attrs or coord.attrs
+                        coords_attrs[coord_name] = coord.attrs  # coord.data.attrs or coord.attrs
 
             data_with_coord = eov._data.assign_coords(coords_dict)
             # update coordinates attributes when empty

@@ -161,6 +161,7 @@ class EOSafeStore(EOProductStore):
         from eopf.exceptions.warnings import MappingMissingDimensionsWarning
 
         coords_dict = dict()
+        coords_attrs = dict()
 
         try:
             for coord_description in self._coords_list:
@@ -183,8 +184,14 @@ class EOSafeStore(EOProductStore):
                     coord = self._get_eo_obj(coord_description)
                     if coord is not None and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
+                        coords_attrs[coord_name] = coord.attrs # coord.data.attrs or coord.attrs
 
             data_with_coord = eov._data.assign_coords(coords_dict)
+            # update coordinates attributes when empty
+            for coord_name, _ in data_with_coord.coords.items():
+                if not data_with_coord[coord_name].attrs:
+                    data_with_coord[coord_name].attrs = coords_attrs[coord_name]
+
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 

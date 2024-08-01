@@ -499,7 +499,7 @@ class EOZarrStore(EOProductStore):
 
                     var_eopath = PurePosixPath(group_eopath) / var_name
                     eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
-                    short_name = eov_attrs.pop(SHORT_NAME, None)
+                    short_name = eov_attrs.get(SHORT_NAME)
                     # eov data should already have coords attached, there is no need to keep coordinates attr
                     # this is also done to keep eov representation harmonised over different data types
                     if "coordinates" in ds[var_name].attrs:
@@ -676,9 +676,9 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
+                prod.clean_short_names_in_variables()
                 prod.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
-                prod.clean_short_names_in_variables()
             else:
                 # Nested container
                 self._write_eoc(group_fspath, prod)
@@ -730,9 +730,9 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(__value, EOProduct):
+                __value.clean_short_names_in_variables()
                 __value.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
-                __value.clean_short_names_in_variables()
             else:
                 self._write_eoc(group_fspath, __value)
         elif isinstance(__value, EOGroup):

@@ -247,7 +247,7 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
 
     # check the short name is not present in variable attributes
     for key in ref_short_names:
-        assert SHORT_NAME not in product[key].attrs
+        assert SHORT_NAME in product[key].attrs
 
 
 @pytest.mark.real_s3
@@ -342,9 +342,9 @@ def validate_zarr_product_load(product):
     for key, target in ref_shn.items():
         assert shn.get(key) == target
 
-    # check the short name is not present in variable attributes
+    # check the short name is present in variable attributes
     for key in ref_shn:
-        assert SHORT_NAME not in product[key].attrs
+        assert SHORT_NAME in product[key].attrs
 
 
 @pytest.mark.unit

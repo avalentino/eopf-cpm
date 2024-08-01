@@ -48,33 +48,6 @@ ZARR_PRODUCT_FORMAT = "zarr"
 EOV_ATTRS = "eov_attrs"
 
 
-def dump_short_names_to_attrs(prod: EOProduct) -> None:
-    """
-    Dump the shortnames directly to the corresponding variable attributes. Missing variables are
-    simply ignored.
-
-    :param prod: EOProduct to modify
-    """
-
-    for key in prod.short_names:
-        eo_var = prod.get(key)
-        if eo_var is not None:
-            eo_var.attrs[SHORT_NAME] = key
-
-
-def clean_short_names_in_attrs(prod: EOGroup) -> None:
-    """
-    Remove any short_name attribute in variables
-
-    :param prod: current group, where variables are processed
-    """
-    for var_name, var in prod.variables:
-        var.attrs.pop(SHORT_NAME, None)
-
-    for sub_group_name, sub_group in prod.groups:
-        clean_short_names_in_attrs(sub_group)
-
-
 # Warning : do not remove this is the factory registry mecanism
 @EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
@@ -703,9 +676,9 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                dump_short_names_to_attrs(prod)
+                prod.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
-                clean_short_names_in_attrs(prod)
+                prod.clean_short_names_in_variables()
             else:
                 # Nested container
                 self._write_eoc(group_fspath, prod)
@@ -757,9 +730,9 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(__value, EOProduct):
-                dump_short_names_to_attrs(__value)
+                __value.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
-                clean_short_names_in_attrs(__value)
+                __value.clean_short_names_in_variables()
             else:
                 self._write_eoc(group_fspath, __value)
         elif isinstance(__value, EOGroup):

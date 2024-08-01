@@ -8,7 +8,7 @@ import numpy as np
 from datatree import DataTree
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE
+from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import EOPathError, MappingMissingError
@@ -466,3 +466,27 @@ class EOProduct(EOGroup):
                     variable = obj[var_name]
                     eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
         return eoproduct
+
+    def dump_short_names_to_variables(self) -> None:
+        """
+        Dump the shortnames directly to the corresponding variable attributes. Missing variables are
+        simply ignored.
+        """
+
+        for key in self.short_names:
+            eo_var = self.get(key)
+            if eo_var is not None:
+                eo_var.attrs[SHORT_NAME] = key
+
+    def clean_short_names_in_variables(self, group: EOGroup | None = None) -> None:
+        """
+        Remove any 'short_name' attribute in variables
+
+        :param group: current group to clean, replaced by this EOProduct if None
+        """
+        cur_group = self if group is None else group
+        for _, var in cur_group.variables:
+            var.attrs.pop(SHORT_NAME, None)
+
+        for _, sub_group in cur_group.groups:
+            self.clean_short_names_in_variables(group=sub_group)

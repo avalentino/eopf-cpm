@@ -260,6 +260,18 @@ class EOProduct(EOGroup):
         return []
 
     def _get_short_names(self, product_type: str) -> dict[str, str]:
+        """
+        Retrieve short_names from mapping based on product_type
+
+        Parameters
+        ----------
+        product_type: str
+
+        Returns
+        -------
+        short names dictionary dict[str, str]
+        """
+
         if product_type not in ["", " ", "\x00"]:
             try:
                 short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
@@ -291,6 +303,7 @@ class EOProduct(EOGroup):
         if len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
             self.__short_names = self._get_short_names(intype)
+            self.dump_short_names_to_variables()
 
     def set_type(
         self,
@@ -315,6 +328,7 @@ class EOProduct(EOGroup):
         else:
             # shortnames where never set -> generate the shortnames
             self.__short_names = self._get_short_names(self.product_type)
+            self.dump_short_names_to_variables()
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -334,6 +348,21 @@ class EOProduct(EOGroup):
         """
 
         return self.__short_names
+
+    @short_names.setter
+    def short_names(self, short_names: dict[str, str]) -> None:
+        """
+        Set EOProduct short_names and dumps them in variables
+
+        Parameters
+        -------
+        short_names:  dict[str, str]
+
+        Returns
+        -------
+        """
+        self.__short_names = short_names
+        self.dump_short_names_to_variables()
 
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one

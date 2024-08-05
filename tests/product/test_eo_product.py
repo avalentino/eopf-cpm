@@ -24,7 +24,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store.mapping_manager import FindFormatter
+from eopf.store.mapping_manager import EOPFMappingManager, FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.product.test_samples import (
     TEST_EOPRODUCT,
@@ -932,7 +932,7 @@ def test_custom_short_names():
 
 
 @pytest.mark.unit
-def test_mapping_short_names():
+def test_short_names_with_standard_eop():
     # Build custom product
     product = EOProduct("MY_CUSTOM_PRODUCT")
     assert len(product.short_names) == 0
@@ -942,7 +942,43 @@ def test_mapping_short_names():
 
     # check short names is not empty
     assert len(product.short_names) > 0
+    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
 
     # build second product with a type, and check short_names is not empty
     product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
     assert len(product.short_names) > 0
+    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+
+
+@pytest.mark.unit
+def test_short_names_with_non_standard_eop():
+    # custom EOP built in memory
+    eop = EOProduct("test1")
+    assert eop.short_names == {}
+
+    # add some EOVariables and EOGroups
+    eop["g1/v1"] = EOVariable("v1")
+    eop["g2/v2"] = EOVariable("v2")
+    eop["g1/g3/v3"] = EOVariable("v3")
+
+    # add short_names with custom dictionary
+    eop.short_names = {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+
+    # test short_names created by add
+    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+
+    # check propagation of short_names in variables
+    eop["v1"].attrs["short_name"] = "v1"
+    eop.v2.attrs["short_name"] = "v2"
+    eop.g1.g3.v3.attrs["short_name"] = "v3"
+
+    # check clean of short_names variables
+    eop.clean_short_names_in_variables()
+    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+    with pytest.raises(KeyError):
+        eop.g1.g3.v3.attrs["short_name"]
+
+    # When short_names are removed variable should not be able to be accessed with them
+    eop.short_names = {}
+    with pytest.raises(KeyError):
+        eop["v1"]

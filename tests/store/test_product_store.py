@@ -234,7 +234,7 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
         "var_b": "measurements/group1/group2/variable_b",
         "var_c": "measurements/group1/group2/variable_c",
     }
-    product.short_names.update(ref_short_names)
+    product.short_names = ref_short_names
 
     out_name = "test_write_custom_product.zarr"
     with EOZarrStore(url=OUTPUT_DIR).open(mode=OpeningMode.CREATE_OVERWRITE) as st:

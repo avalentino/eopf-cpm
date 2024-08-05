@@ -43,7 +43,7 @@ One can configure a Dask cluster context in different ways:
 
 #. Use eopf-cpm method :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`
    in :py:class:`~eopf.daskconfig.dask_utils`: this method instantiates a DaskContext using the Dask parameters available in EOConfiguration.
-   This method is best suited to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case, one just needs to load the adapted EOconfiguration.
+   This method is best suited to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case, one just needs to load the adapted EOConfiguration.
 
 #. Manually instantiate an eopf-cpm :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext`.
    This method is the most suitable for a developer who wants to quickly execute tests with DaskContext without having to use a configuration file.

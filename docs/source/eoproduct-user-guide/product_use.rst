@@ -183,6 +183,72 @@ so the short names are introduced like keywords to facilitate referencing paths 
     olci_l1['measurements/image/oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
 
+| **Setting EOProduct short_names**
+
+EOProduct short_names can be set either by setting the product_type or via providing a custom dictionary.
+Once the EOP.short_names are computed, we will also update the "short_name" attribute of each EOVariable
+
+The product_type can be set at the creating of the EOProduct.
+
+.. jupyter-execute::
+
+    from eopf.product import EOProduct
+    eop = EOProduct("ex_short_names", product_type="S03NATL0_")
+    eop.short_names
+
+The product_type can be set anytime after the creation of the EOProduct.
+
+.. jupyter-execute::
+
+    eop = EOProduct("ex_short_names")
+    eop.short_names
+    eop.product_type = "S03NATL0_"
+    eop.short_names
+
+The user can provide a custom dictionary of short_names.
+
+.. jupyter-execute::
+
+    eop = EOProduct("ex_short_names")
+    eop["group1/variable1"] = EOVariable("var1")
+    eop["group2/variable2"] = EOVariable("var2")
+    eop["group1/group3/variable3"] = EOVariable("var3")
+    eop.tree()
+
+At this point not short_names exist
+
+.. jupyter-execute::
+
+    eop.short_names
+
+Set the short_names with custom dictionary
+
+.. jupyter-execute::
+
+    eop.short_names = {
+        "v1": "group1/variable1",
+        "v2": "group2/variable2",
+        "v3": "group1/group3/variable3"
+    }
+    eop.short_names
+
+User newly update short_names to access an EOVariable
+
+.. jupyter-execute::
+
+    eop.v1
+
+The short_name attribute of each EOVariable is automatically updated/created when setting EOProduct short_names
+
+.. jupyter-execute::
+
+    eop.v1.attrs["short_name"]
+
+
+
+
+
+
 | **Global Attributes**
 
 An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be

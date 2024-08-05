@@ -2166,7 +2166,7 @@
                 "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
                 "processing:lineage": "Text(IPF L1C processor)",
                 "processing:facility": "Text(ESA)",
-                "processing:software": "Text(Sentinel-2 IPF)",
+                "processing:software": "Text({'name':'Sentinel-2 IPF', 'version':''})",
                 "processing:level": "Text(L1C)",
                 "eopf:resolutions": {
                     "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",

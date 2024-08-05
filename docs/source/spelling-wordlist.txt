@@ -308,3 +308,16 @@ pyrsistent
 kopf
 np
 da
+eocontainer
+coords
+dataArray
+datatree
+xr
+DataTree
+datatake
+datastrip
+tiepoint
+quicklooks
+quicklook
+zarray
+zattrs

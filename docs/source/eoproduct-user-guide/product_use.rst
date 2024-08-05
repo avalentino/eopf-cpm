@@ -200,17 +200,15 @@ The product_type can be set anytime after the creation of the EOProduct.
 
 .. jupyter-execute::
 
-    from eopf.product import EOProduct
     eop = EOProduct("ex_short_names")
     eop.short_names
-    eop.product_type("S03NATL0_")
+    eop.product_type = "S03NATL0_"
     eop.short_names
 
 The user can provide a custom dictionary of short_names.
 
 .. jupyter-execute::
 
-    from eopf.product import EOProduct
     eop = EOProduct("ex_short_names")
     eop["group1/variable1"] = EOVariable("var1")
     eop["group2/variable2"] = EOVariable("var2")
@@ -238,7 +236,7 @@ User newly update short_names to access an EOVariable
 
 .. jupyter-execute::
 
-    eop.
+    eop.v1
 
 The short_name attribute of each EOVariable is automatically updated/created when setting EOProduct short_names
 

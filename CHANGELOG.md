@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.3.0 - Due date: 19/07/2024
+## Release 2.3.1 - Due date: 07/08/2024
 
 ### Description
 
@@ -19,37 +19,26 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 463 | opened | Specifications on mapping template |
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
-| 524 | closed | Incorrect conversion nanometer <-> micrometer in the mappings |
-| 518 | closed | Unable to open S1 IW_OCN__2S Products with EOZarrStore after conversion from SAFE to ZARR |
-| 516 | closed | Upgrade Mypy dependency 1.7.0 -> 1.10.0 |
-| 501 | closed | STAC change : eopf:type becomes product:type |
-| 433 | closed | Update/Enhance breakpoints mechanism |
-| 372 | closed | Add EOPF container structure to wrap EOProducts |
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
 
 
 
 # Future/unreleased milestones
 
-## Milestone 2.4.0 - Due date: 2024-07-31
+## Milestone 2.3.1 - Due date: Unknown
 
 ### Description
 
 
-
+Fix 2.3.0 issues
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
-| 490 | opened | Update Mapping for Product templates |
-| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
-| 448 | opened | ZarrStore should support Update an existing product |
-| 443 | opened | EOVariable short names  and EOProduct mappings dependency. |
-| 439 | opened | Product Data Structure Template |
-| 254 | opened | Product validation |
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
 
 
 
@@ -85,6 +74,26 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 # Past releases
+
+## Release 2.3.0 - Release date: 19/07/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 524 | closed | Incorrect conversion nanometer <-> micrometer in the mappings |
+| 518 | closed | Unable to open S1 IW_OCN__2S Products with EOZarrStore after conversion from SAFE to ZARR |
+| 516 | closed | Upgrade Mypy dependency 1.7.0 -> 1.10.0 |
+| 501 | closed | STAC change : eopf:type becomes product:type |
+| 433 | closed | Update/Enhance breakpoints mechanism |
+| 372 | closed | Add EOPF container structure to wrap EOProducts |
+
+
 
 ## Release 2.2.1 - Release date: 25/06/2024
 

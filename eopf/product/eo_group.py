@@ -453,6 +453,26 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         # We want the method of the subtype.
         return cast(EOGroup, self[name])
 
+    def __enter__(self) -> "EOGroup":
+        self._logger.warning(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+        )
+        warn(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            DeprecationWarning,
+        )
+        return self
+
+    def __exit__(self, *args: Any) -> None:
+        self._logger.warning(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+        )
+        warn(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            DeprecationWarning,
+        )
+        pass
+
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
         """Construct and add an EOVariable to this container.
 

@@ -66,9 +66,8 @@ The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from 
     # Take a Safe product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-   # Open the Safe product
-   with EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id) as input_product:
-    # Use your product inside the "with" statement
+    # Open the Safe product
+    input_product = EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
     input_product
 
 The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and

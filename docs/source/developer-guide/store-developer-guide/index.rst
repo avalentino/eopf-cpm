@@ -85,6 +85,9 @@ Let's start this tutorial !
    :maxdepth: 2
    :caption: Handle a new legacy product in eopf-cpm
 
-   Better understand a mapping file <mapping_file_structure>
+   Better understand mapping files <mapping_file_structure>
+   Examples for mapping files <mapping_file_samples_a>
+   Examples for mapping files <mapping_file_samples_b>
+   Registering new mapping files <mapping_file_registering>
    Integrate your new legacy product into eopf-cpm <mapping_accessor_tutorial>
    Implement a store <store_impl>

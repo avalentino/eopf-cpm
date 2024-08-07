@@ -1,0 +1,15 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE10_S2._MSIL1C_.*SAFE|S02MSIL1C.*",
+        "product_type": "SAMPLE10_S02MSIL1C"
+    },
+    "data_mapping": [
+        {
+            "short_name": "b01_60m",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
+            "target_path": "/measurements/reflectances_60m/b01_60m",
+            "accessor_id": "jp2",
+            "local_path": "value"
+        }
+    ]
+}

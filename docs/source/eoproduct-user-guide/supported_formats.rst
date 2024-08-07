@@ -16,17 +16,18 @@ As a reminder:
 - Writing means taking information of the current EOProduct and write it on local disk or  on an S3 bucket with a specific format
   (Safe, Zarr, Cog,...)
 
-- When regarding supporting products we have defined 3 phases:
-  - 0: not supported
-  - 1: supported with product structure definition still under consolidation
-  - 2: supported with mature product strucutre definition
+Product support status:
+
+- 0: not supported
+- 1: supported with product structure definition still under consolidation
+- 2: supported with mature product strucutre definition
 
 .. note::
 
    Functionalities that are not implemented but planned for the near future are marked with the sign ``(+)``
 
 ========================  =============  =============  ===============  ============  ============
-Product type              EOSafeStore    EOZarrStore    EONetCDFStore    EOCogStore     Phase
+Product type              EOSafeStore    EOZarrStore    EONetCDFStore    EOCogStore     Status
 ========================  =============  =============  ===============  ============  ============
 S01SEWRAW                  R W             R W                                          0
 S01SIWRAW                  R W             R W                                          0
@@ -48,18 +49,18 @@ S02MSIL1A                  R W             R W                                  
 S02MSIL1B                  R W             R W                                          0
 S02MSIL1C                  R W             R W            R(+) W(+)        R(+) W(+)    1
 S02MSIL2A                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03AHRL1B                  R W             R W                                          2
-S03AHRL2H                  R W             R W                                          2
-S03ALTL0\_                 R W             R W                                          2
-S03DORDOP                  R W             R W                                          2
-S03DORNAV                  R W             R W                                          2
-S03GNSL0\_                 R W             R W                                          2
-S03HKM2L0                  R W             R W                                          2
-S03HKML0\_                 R W             R W                                          2
-S03MWRL0\_                 R W             R W                                          2
-S03NATL0\_                 R W             R W                                          2
-S03OLCCR0                  R W             R W                                          2
-S03OLCCR1                  R W             R W                                          2
+S03AHRL1B                  R W             R W                                          1
+S03AHRL2H                  R W             R W                                          1
+S03ALTL0\_                 R W             R W                                          1
+S03DORDOP                  R W             R W                                          1
+S03DORNAV                  R W             R W                                          1
+S03GNSL0\_                 R W             R W                                          1
+S03HKM2L0                  R W             R W                                          1
+S03HKML0\_                 R W             R W                                          1
+S03MWRL0\_                 R W             R W                                          1
+S03NATL0\_                 R W             R W                                          1
+S03OLCCR0                  R W             R W                                          1
+S03OLCCR1                  R W             R W                                          1
 S03OLCEFR                  R W             R W            R(+) W(+)        R(+) W(+)    1
 S03OLCERR                  R W             R W            R(+) W(+)        R(+) W(+)    1
 S03SLSRBT                  R W             R W            R(+) W(+)        R(+) W(+)    1

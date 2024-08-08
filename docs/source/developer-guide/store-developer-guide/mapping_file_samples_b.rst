@@ -54,9 +54,19 @@ SAMPLE02_S03OLCLFR
 .. jupyter-execute::
 
     from eopf.common.file_utils import AnyPath
+    from eopf.store.mapping_factory import EOPFMappingFactory
+    from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.store.safe import EOSafeStore
-    path = AnyPath("../../eopf_data/mappings/SAMPLE10_S2A_MSIL1C_20220306T100031_N0400_R122_T32TQQ_20220306T105713_VARIANT01.SAFE")
-    safe_store = EOSafeStore(path, mask_and_scale=False) # legacy store to access a file on the given URL
+
+    #add tutorial mapping files to mapping manager
+    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
+    mf = EOPFMappingFactory(default_mappings=False)
+    mm = EOPFMappingManager(mf)
+    for p in mappings_path.glob("*.json"):
+        mf.register_mapping(str(p))
+
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_20220306T100031_N0400_R122_T32TQQ_20220306T105713_VARIANT01.SAFE")
+    safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE10_S2A_MSIL1C") # Create and return the EOProduct
     eop
 

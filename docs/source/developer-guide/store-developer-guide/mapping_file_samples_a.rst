@@ -36,7 +36,7 @@ Let's say you want to use the following safe product:
     import os.path as osp
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
-                               'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
+                               '_data', 'mapping_tutorial'))
     path = osp.join(path_to_mapping_tutorial, 'SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3')
 
     from pathlib import Path
@@ -74,9 +74,19 @@ We load it with the following code:
 .. jupyter-execute::
 
     from eopf.common.file_utils import AnyPath
+    from eopf.store.mapping_factory import EOPFMappingFactory
+    from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.store.safe import EOSafeStore
-    product_path = AnyPath("../../eopf_data/mappings/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False) # legacy store to access a file on the given URL
+
+    #add tutorial mapping files to mapping manager
+    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
+    mf = EOPFMappingFactory(default_mappings=False)
+    mm = EOPFMappingManager(mf)
+    for p in mappings_path.glob("*.json"):
+        mf.register_mapping(str(p))
+
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
+    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
     eop
 
@@ -123,8 +133,8 @@ This new product now contains the changes applied by the "transform" set of modi
 
     from eopf.common.file_utils import AnyPath
     from eopf.store.safe import EOSafeStore
-    product_path = AnyPath("../../eopf_data/mappings/SAMPLE02_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False) # legacy store to access a file on the given URL
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE02_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
+    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE02_S03OLCLFR") # create and return the EOProduct
     eop
 
@@ -142,7 +152,7 @@ Here is the structure of the legacy product:
     import os.path as osp
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
-                               'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
+                               '_data', 'mapping_tutorial'))
     path = osp.join(path_to_mapping_tutorial, 'SAMPLE03_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT02.SEN3')
 
     from pathlib import Path
@@ -313,8 +323,8 @@ As you can see now the new eoproduct has data in the Coordinates property of the
 
     from eopf.common.file_utils import AnyPath
     from eopf.store.safe import EOSafeStore
-    product_path = AnyPath("../../eopf_data/mappings/SAMPLE03_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT02.SEN3")
-    safe_store = EOSafeStore(product_path, mask_and_scale=False) # legacy store to access a file on the given URL
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE03_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT02.SEN3")
+    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE03_S03OLCLFR") # create and return the EOProduct
     eop
 

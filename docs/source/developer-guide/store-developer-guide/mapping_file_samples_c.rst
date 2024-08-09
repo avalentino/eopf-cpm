@@ -1,8 +1,8 @@
 .. _mapping_file_samples_c:
 
 
-Dimension rename when name in EOProduct and the legacy product differ
----------------------------------------------------------------------
+Dimensions rename when name in EOProduct and the legacy product differ
+----------------------------------------------------------------------
 
 When the name of dimensions in the new EOProduct (for a particular variable) is desired to be different than the name used in the legacy product, it can be specified in the "transform":"dimensions" section of the JSON mapping file. For example:
 

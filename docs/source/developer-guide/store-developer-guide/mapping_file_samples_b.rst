@@ -2,8 +2,9 @@
 
 
 Adding attributes to an EOVariable
----------------------------------------------
+----------------------------------
 
+To add attributes to the items described in the data_mapping list "attributes" section is needed under "transform" definitions. See the example bellow:
 
 .. code-block:: json
 
@@ -154,5 +155,4 @@ Adding attributes to an EOVariable
     eop = safe_store.load(name = "SAMPLE04_S03OLCLFR") # create and return the EOProduct
     eop
 
-.. note:: Some note with *mappings* and
-   *other_mappings*
+.. note:: The "dtype" attribute is only necessary for the invers conversion to legacy product, as the used data type for the new EOProduct is the actual type of the data.

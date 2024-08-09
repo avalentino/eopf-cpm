@@ -99,8 +99,8 @@ These coordinates (like latitude, longitude) are essential for mapping the obser
 .. toctree::
    :maxdepth: 2
 
-   Adding coordinates to an EOVariable <mapping_file_samples_a>
+   Renaming dimensions and adding coordinates to an EOVariable <mapping_file_samples_a>
    Adding attributes to an EOVariable <mapping_file_samples_b>
-   Dimension rename with eopf-safe <mapping_file_samples_c>
+   Dimensions rename when name in EOProduct and the legacy product differ <mapping_file_samples_c>
    Rechunk with chunk_sizes attr <mapping_file_samples_d>
    Mapping manager functions:find <mapping_file_samples_e>

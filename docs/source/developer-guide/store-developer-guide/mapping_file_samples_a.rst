@@ -2,7 +2,7 @@
 
 
 Renaming dimensions and adding coordinates to an EOVariable
------------------------------------
+-----------------------------------------------------------
 
 Let's see in the following examples how this info can be described in JSON to be extracted in the new EOProduct.
 First we need to add a new attribute to the ``JSON`` mapping file :``transform`` (that allows to change the dimension of the current variable).
@@ -190,7 +190,6 @@ The new JSON file that takes into account the georeferencing, temporal and instr
 
 
 As you can see now the new EOProduct has data in the Coordinates property of the "otci" variable. 
-The matching between coordinates and variables is based on dimensions.
 
 
 .. jupyter-execute::
@@ -203,4 +202,4 @@ The matching between coordinates and variables is based on dimensions.
     eop
 
 
-.. note:: Some note with *mappings*
+.. note:: The matching between coordinates (items that start with "coords:" for target path) and variables is based on the dimensions specified in "transform":"dimensions" section of the JSON mapping file.

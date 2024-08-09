@@ -1,0 +1,25 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*",
+        "product_type": "SAMPLE06_S03OLCLFR"
+    },
+    "chunk_sizes": {
+        "rows": 512,
+        "columns": 512
+    },
+    "data_mapping": [
+        {
+            "short_name": "otci",
+            "target_path": "/measurements/otci",
+            "source_path": "otci.nc:OTCI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        }
+    ]
+}

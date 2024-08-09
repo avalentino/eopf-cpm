@@ -4,6 +4,7 @@
 Rechunk with chunk_sizes attr
 -----------------------------
 
+(Mapping manager functions : copy)
 
 .. code-block:: json
 
@@ -15,5 +16,72 @@ Rechunk with chunk_sizes attr
     }
 
 
-.. note:: Some note with *mappings* and
-   *other_mappings*
+Mapping file :
+
+
+.. code-block:: json
+
+    {
+        "recognition": {
+            "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*",
+            "product_type": "SAMPLE06_S03OLCLFR"
+        },
+        "chunk_sizes": {
+            "rows": 512,
+            "columns": 512
+        },
+        "data_mapping": [
+            {
+                "short_name": "otci",
+                "target_path": "/measurements/otci",
+                "source_path": "otci.nc:OTCI",
+                "accessor_id": "netcdf"
+                "transform": {
+                    "dimensions": [
+                        "rows",
+                        "columns"
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
+            }
+        ]
+    }
+
+
+As comparison we load the EOProduct with no rechunk option in mapping:
+
+
+.. jupyter-execute::
+
+    from eopf.common.file_utils import AnyPath
+    from eopf.store.mapping_factory import EOPFMappingFactory
+    from eopf.store.mapping_manager import EOPFMappingManager
+    from eopf.store.safe import EOSafeStore
+
+    #add tutorial mapping files to mapping manager
+    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
+    mf = EOPFMappingFactory(default_mappings=False)
+    mm = EOPFMappingManager(mf)
+    for p in mappings_path.glob("*.json"):
+        mf.register_mapping(str(p))
+
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
+    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
+    eop
+
+
+And than the EOProduct with rechunk option in mapping :
+
+
+.. jupyter-execute::
+
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE06_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
+    safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
+    eop = safe_store.load(name = "SAMPLE06_S03OLCLFR") # create and return the EOProduct
+    eop
+
+
+Rechunk only works if dimensions is renamed. Why ?
+
+.. note:: Some note with *mappings* and *other_mappings*

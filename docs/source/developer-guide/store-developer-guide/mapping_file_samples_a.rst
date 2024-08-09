@@ -1,7 +1,7 @@
 .. _mapping_file_samples_a:
 
 
-Adding coordinates to an EOVariable
+Renaming dimensions and adding coordinates to an EOVariable
 -----------------------------------
 
 Let's see in the following examples how this info can be described in JSON to be extracted in the new EOProduct.

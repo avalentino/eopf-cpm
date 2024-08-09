@@ -126,7 +126,8 @@ Adding attributes to an EOVariable
                         "fill_value": 255,
                         "add_offset": 0.0,
                         "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
-                        "scale_factor": 0.025590552
+                        "scale_factor": 0.025590552,
+                        "dtype": "<u1"
                     }
                 }
             }

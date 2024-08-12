@@ -332,6 +332,13 @@ class EOSafeStore(EOProductStore):
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
                 eo_obj.replace_attrs({})
+            # remove legacy coords from data
+            if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
+                legacy_coords = [k for k in eo_obj.coords]
+                new_data = eo_obj.data
+                for coord in legacy_coords:
+                    new_data = new_data.drop(coord)
+                eo_obj = EOVariable("", data=new_data)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

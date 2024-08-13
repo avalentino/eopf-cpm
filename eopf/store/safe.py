@@ -47,8 +47,8 @@ if TYPE_CHECKING:  # pragma: no cover
 
 COORDS_TAG = "coords:"
 ATTRS_TAG = "attrs:"
-COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}\w+:\w+$"
-COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}\w+$"
+COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+):(\w+)$"
+COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
 DEFAULT_COORDS_NAMESPACE = "global"
 EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
 
@@ -191,7 +191,18 @@ class EOSafeStore(EOProductStore):
                     return eov
 
                 if self._is_coord(eov.dims, coord_dims):
-                    _, coord_name = coord_description["target_path"].split(":")
+                    target_path = coord_description["target_path"]
+                    coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
+                    coord_without_namespace = match(COORDS_WITHOUT_NAMESPACE_PATTERN, target_path)
+                    if coord_with_namespace is not None:
+
+                        coord_name = coord_with_namespace[2]
+                    elif coord_without_namespace is not None:
+                        coord_name = coord_without_namespace[1]
+                    else:
+                        raise MappingDefinitionError(
+                            f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                        )
                     coord = self._get_eo_obj(coord_description)
                     if coord is not None and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)

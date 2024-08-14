@@ -423,7 +423,7 @@ class EOSafeStore(EOProductStore):
                 if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
                     # in case we want all attrs related that be retrieved from the specified eo_path
                     for k in self._attrs_map[eo_path]:
-                        list_eo_obj_description.extend(self._attrs_map[eo_path])
+                        list_eo_obj_description.extend(self._attrs_map[eo_path][k])
                 else:
                     list_eo_obj_description.extend(self._attrs_map[eo_path][dict_path])
 
@@ -705,10 +705,7 @@ class EOSafeStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # compute the EOP attrs
-        eop_attrs: Dict[str, Any] = dict()
-        for key in self._attrs_map.keys():
-            cur_attr = self.__getitem__(key).attrs
-            _ = self._merge_dict_attrs(eop_attrs, cur_attr)
+        eop_attrs = self.__getitem__("attrs:/:/").attrs
 
         # determine EOProduct type
         if (

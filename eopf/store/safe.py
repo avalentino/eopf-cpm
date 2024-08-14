@@ -20,7 +20,7 @@ from eopf.exceptions.errors import (
     StoreReadFailure,
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning
-from eopf.product import EOProduct, EOVariable
+from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
     transformation_astype,
@@ -45,12 +45,18 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor import EOAccessor
     from eopf.product.eo_container import EOContainer
 
-COORDS_TAG = "coords:"
+TARGET_PATH_SEPARATOR = ":"
+EO_PATH_SEPARATOR = "/"
+COORDS_TAG = f"coords{TARGET_PATH_SEPARATOR}"
 ATTRS_TAG = "attrs:"
-COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+):(\w+)$"
+COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)(\w+)$"
 COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
 DEFAULT_COORDS_NAMESPACE = "global"
 EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
+ATTRS_TARGET_PATH_PATTERN = f"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+/]+)$"
+DEFAULT_ATTRS_TARGET = "/"
+ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
+DICT_PATH_DELIMITER = "/"
 
 
 @EOStoreFactory.register_store("safe")
@@ -113,7 +119,7 @@ class EOSafeStore(EOProductStore):
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
         self._short_names_map: dict[str, str] = dict()
-        self._attrs_map: dict[str, Any] = dict()
+        self._attrs_map: dict[str, dict[str, Any]] = dict()
         self._data_map: dict[str, Any] = dict()
         self._coords_dict: dict[str, list[Any]] = dict()
         self._eop: Optional[EOProduct] = None
@@ -395,12 +401,59 @@ class EOSafeStore(EOProductStore):
 
         self.check_is_opened()
 
-        if key.startswith("attrs:"):
-            # this is an attribute of the eop
-            eo_obj_description = self._attrs_map[key]
-            eo_obj = self._get_eo_obj(eo_obj_description)
-            if not is_None_EOObj(eo_obj):
-                return eo_obj
+        if key.startswith(ATTRS_TAG):
+
+            attrs_pattern_match = match(ATTRS_TARGET_PATH_PATTERN, key)
+            if attrs_pattern_match is not None:
+                eo_path = attrs_pattern_match[1]
+                dict_path = attrs_pattern_match[2]
+
+                # check existence of the eo_path and dictionary path in the mapping
+                if eo_path not in self._attrs_map:
+                    raise KeyError(
+                        f"attributes' eo_path: {eo_path}; is not defined in the mapping",  # noqa: E501
+                    )
+                if dict_path not in self._attrs_map[eo_path] and dict_path != DEFAULT_ATTRS_TARGET:
+                    raise KeyError(
+                        f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
+                    )
+
+                # retrieve all necessary eo_obj descriptions
+                list_eo_obj_description: list[Any] = list()
+                if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
+                    # in case we want all attrs related that be retrieved from the specified eo_path
+                    for k in self._attrs_map[eo_path]:
+                        list_eo_obj_description.extend(self._attrs_map[eo_path])
+                else:
+                    list_eo_obj_description.extend(self._attrs_map[eo_path][dict_path])
+
+                attrs: dict[str, Any] = {}
+                for eo_obj_description in list_eo_obj_description:
+                    dict_path = eo_obj_description["target_path"].split(TARGET_PATH_SEPARATOR)[2]
+                    if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
+                        cur_attrs = self._get_eo_obj(eo_obj_description).attrs
+                    else:
+                        cur_attrs = {}
+                        dict_path_keys = dict_path.split(DICT_PATH_DELIMITER)
+                        reference = cur_attrs
+                        for k in dict_path_keys:
+                            if k == "":
+                                continue
+                            if k not in reference:
+                                reference[k] = dict()
+                            reference = reference[k]
+
+                        eo_obj = self._get_eo_obj(eo_obj_description)
+                        for k in eo_obj.attrs:
+                            reference[k] = eo_obj.attrs[k]
+                    _ = self._merge_dict_attrs(attrs, cur_attrs)
+
+                return EOGroup(attrs=attrs)
+
+            else:
+                raise MappingDefinitionError(
+                    f"attributes' target_path: {key}; need to match: {ATTRS_TARGET_PATH_PATTERN}",  # noqa: E501
+                )
 
         if not key.endswith("/"):
             if key in self._data_map or key in self._short_names_map:
@@ -489,14 +542,29 @@ class EOSafeStore(EOProductStore):
                 if not self.url.islocal():
                     self._original_url = (
                         self.url
-                    )  # The tmp_dir is kept by this instance, is deleted then garbage collect ...
+                    )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
                     self.url = AnyPath.cast(self.url.get(recursive=True))
 
                 # build internal data structures
                 for eo_obj_description in self._mapping["data_mapping"]:
                     target_path = eo_obj_description["target_path"]
+
                     if target_path.startswith(ATTRS_TAG):
-                        self._attrs_map[target_path] = eo_obj_description
+                        # check and identify patterns of defining attrs
+                        attrs_pattern_match = match(ATTRS_TARGET_PATH_PATTERN, target_path)
+                        if attrs_pattern_match is not None:
+                            eo_path = attrs_pattern_match[1]
+                            dict_path = attrs_pattern_match[2]
+                        else:
+                            raise MappingDefinitionError(
+                                f"attributes' target_path: {target_path}; need to match: {ATTRS_TARGET_PATH_PATTERN}",  # noqa: E501
+                            )
+                        if eo_path not in self._attrs_map:
+                            self._attrs_map[eo_path] = dict()
+                        if dict_path not in self._attrs_map[eo_path]:
+                            self._attrs_map[eo_path][dict_path] = list()
+                        self._attrs_map[eo_path][dict_path].append(eo_obj_description)
+
                     elif target_path.startswith(COORDS_TAG):
                         # check and identify patterns of defining coords
                         coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
@@ -637,10 +705,10 @@ class EOSafeStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # compute the EOP attrs
-        attrs: Dict[str, Any] = dict()
+        eop_attrs: Dict[str, Any] = dict()
         for key in self._attrs_map.keys():
             cur_attr = self.__getitem__(key).attrs
-            _ = self._merge_dict_attrs(attrs, cur_attr)
+            _ = self._merge_dict_attrs(eop_attrs, cur_attr)
 
         # determine EOProduct type
         if (
@@ -656,7 +724,7 @@ class EOSafeStore(EOProductStore):
         try:
             self._eop = EOProduct(
                 name=name,
-                attrs=attrs,
+                attrs=eop_attrs,
                 product_type=product_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,

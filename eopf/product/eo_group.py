@@ -583,6 +583,10 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         """dict[str, Any]: Attributes defined by this object"""
         return self._attrs
 
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
+
     @property
     def data(self) -> Any:
         from xarray import Dataset

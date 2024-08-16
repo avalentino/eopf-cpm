@@ -359,7 +359,7 @@ class EOSafeStore(EOProductStore):
             eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
-                eo_obj.replace_attrs({})
+                eo_obj.attrs = {}
             # remove legacy coords from data
             if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
                 legacy_coords = [k for k in eo_obj.coords]
@@ -746,12 +746,7 @@ class EOSafeStore(EOProductStore):
                     try:
                         # suppose the eo_path exists
                         eo_obj = self._eop[eo_path]
-                        if isinstance(eo_obj, EOVariable):
-                            eo_obj._attrs = self._merge_dict_attrs(eo_obj.attrs, new_attrs)
-                        elif isinstance(eo_obj, EOGroup):
-                            eo_obj.attrs = self._merge_dict_attrs(eo_obj.attrs, new_attrs)
-                        else:
-                            pass
+                        eo_obj.attrs = self._merge_dict_attrs(eo_obj.attrs, new_attrs)
                     except KeyError:
                         # if the eo_obj at eo_path does not exist
                         # add a new EOGroup with the given attrs

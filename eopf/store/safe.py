@@ -705,7 +705,7 @@ class EOSafeStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # compute the EOP attrs
-        eop_attrs = self.__getitem__("attrs:/:/").attrs
+        # eop_attrs = self.__getitem__("attrs:/:/").attrs
 
         # determine EOProduct type
         if (
@@ -721,7 +721,7 @@ class EOSafeStore(EOProductStore):
         try:
             self._eop = EOProduct(
                 name=name,
-                attrs=eop_attrs,
+                attrs={},
                 product_type=product_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
@@ -735,6 +735,28 @@ class EOSafeStore(EOProductStore):
                     # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = eov
+
+            # update each eo_object with attrs
+            for eo_path in self._attrs_map:
+                new_attrs = self.__getitem__(f"attrs:{eo_path}:/").attrs
+                if eo_path == "/":
+                    # update eop attrs
+                    self._eop._attrs = self._merge_dict_attrs(self._eop.attrs, new_attrs)
+                else:
+                    try:
+                        # suppose the eo_path exists
+                        eo_obj = self._eop[eo_path]
+                        if isinstance(eo_obj, EOVariable):
+                            eo_obj._attrs = self._merge_dict_attrs(eo_obj.attrs, new_attrs)
+                        elif isinstance(eo_obj, EOGroup):
+                            eo_obj.attrs = self._merge_dict_attrs(eo_obj.attrs, new_attrs)
+                        else:
+                            pass
+                    except KeyError:
+                        # if the eo_obj at eo_path does not exist
+                        # add a new EOGroup with the given attrs
+                        self._eop[eo_path] = EOGroup(attrs=new_attrs)
+
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
         finally:

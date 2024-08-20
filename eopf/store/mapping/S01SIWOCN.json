@@ -2081,7 +2081,7 @@
                 "product:type": "Text(S01SIWOCN)",
                 "product:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
                 "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility",
-                "processing:sofware": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software",
+                "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
                 "processing:level": "Text(L2)",
                 "providers": [
                     {

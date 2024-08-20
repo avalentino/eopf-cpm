@@ -24,7 +24,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store.mapping_manager import FindFormatter
+from eopf.store.mapping_manager import EOPFMappingManager, FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.product.test_samples import (
     TEST_EOPRODUCT,
@@ -52,7 +52,7 @@ def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-            product: EOProduct = st.load("product_name")
+            product: EOProduct = st.load("product_name", product_type="S02MSIL1C")
 
             product.attrs["stac_discovery"] = {
                 "properties": {
@@ -249,9 +249,10 @@ def test_get_default_file_name_no_extension_error_case(product):
 @pytest.mark.unit
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
-    new_prod.product_type = "not_defined"
+    # remove previous short name to allow automatic detection from mapping
+    new_prod.short_names.clear()
     with pytest.warns(NoMappingFile):
-        new_prod.short_names
+        new_prod.product_type = "not_defined"
 
 
 @pytest.mark.unit
@@ -690,6 +691,8 @@ def test_short_name(product, mapping_filename, expected_invalid):
         mapping_count = len(mappin_data["data_mapping"])
         type = mappin_data["recognition"]["product_type"]
 
+    # remove previous short_names to allow automatic detection from mapping and type
+    product.short_names.clear()
     product.product_type = type
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
@@ -889,3 +892,93 @@ def test_to_datatree(product: EOProduct):
     expected_datatree["group0"] = DataTree(name="group0")
 
     assert product.to_datatree() == expected_datatree
+
+
+@pytest.mark.unit
+def test_custom_short_names():
+    # Build custom product
+    product = EOProduct("MY_CUSTOM_PRODUCT")
+    product["measurements/group1"] = EOGroup(
+        "measurements/group1",
+        dims=("c1", "c2", "group2"),
+    )
+    product.measurements["group1"]["variable_a"] = EOVariable("variable_a")
+
+    product["measurements/group1/group2/variable_b"] = EOVariable("group2/variable_b")
+    product["measurements/group1"]["group2"]["/measurements/group1/group2/variable_c"] = EOVariable(
+        "/measurements/group1/group2/variable_c",
+        np.array([[1, 2, 3], [4, 5, 6]]),
+        dims=("c1", "c2"),
+    )
+    product.measurements.group1.group2.assign_dims(["c1"])
+
+    # Set custom short names
+    ref_short_names = {
+        "var_a": "measurements/group1/variable_a",
+        "var_b": "measurements/group1/group2/variable_b",
+        "var_c": "measurements/group1/group2/variable_c",
+    }
+    product.short_names.update(ref_short_names)
+
+    # Set a product type with short names that must be ignored (deprecated way)
+    product.set_type("S03OLCEFR", short_names={"foo": "bar"})
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+    # Set product type
+    product.product_type = "S02MSIL1C"
+    for key, target in product.short_names.items():
+        assert ref_short_names[key] == target
+
+
+@pytest.mark.unit
+def test_short_names_with_standard_eop():
+    # Build custom product
+    product = EOProduct("MY_CUSTOM_PRODUCT")
+    assert len(product.short_names) == 0
+
+    # Set product type
+    product.product_type = "S02MSIL1C"
+
+    # check short names is not empty
+    assert len(product.short_names) > 0
+    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+
+    # build second product with a type, and check short_names is not empty
+    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
+    assert len(product.short_names) > 0
+    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+
+
+@pytest.mark.unit
+def test_short_names_with_non_standard_eop():
+    # custom EOP built in memory
+    eop = EOProduct("test1")
+    assert eop.short_names == {}
+
+    # add some EOVariables and EOGroups
+    eop["g1/v1"] = EOVariable("v1")
+    eop["g2/v2"] = EOVariable("v2")
+    eop["g1/g3/v3"] = EOVariable("v3")
+
+    # add short_names with custom dictionary
+    eop.short_names = {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+
+    # test short_names created by add
+    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+
+    # check propagation of short_names in variables
+    eop["v1"].attrs["short_name"] = "v1"
+    eop.v2.attrs["short_name"] = "v2"
+    eop.g1.g3.v3.attrs["short_name"] = "v3"
+
+    # check clean of short_names variables
+    eop.clean_short_names_in_variables()
+    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+    with pytest.raises(KeyError):
+        eop.g1.g3.v3.attrs["short_name"]
+
+    # When short_names are removed variable should not be able to be accessed with them
+    eop.short_names = {}
+    with pytest.raises(KeyError):
+        eop["v1"]

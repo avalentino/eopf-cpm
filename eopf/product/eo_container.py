@@ -15,9 +15,11 @@ import numpy as np
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import StoreMissingAttr
+from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
+from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
+from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 
 
@@ -55,10 +57,12 @@ class EOContainer(EOObject):
         **kwargs: Any,
     ) -> None:
         super().__init__(name, **kwargs)
-        self._prod_dict: dict[str, "EOProduct" | Self] = {}
+        self._prod_dict: dict[str, EOProduct | EOContainer] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
         if type is not None:
+            if "stac_discovery" not in self._attrs:
+                self._attrs["stac_discovery"] = dict()
             self._attrs["stac_discovery"]["product:type"] = type
         self._declare_as_container()
 
@@ -76,35 +80,70 @@ class EOContainer(EOObject):
     def mission_specific(self, amission_specific: str) -> None:
         self._mission_specific = amission_specific
 
-    def __setitem__(self, key: str, value: "EOProduct" | Self) -> None:
-        from eopf.product import EOProduct
+    def __setitem__(self, key: str, value: EOProduct | "EOContainer" | EOGroup | EOVariable) -> None:
 
         if len(key) == 0:
             raise KeyError("Empty key is not accepted in eocontainer")
-        if not isinstance(value, (EOProduct | EOContainer)):
-            raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
-        if len(value.name) == 0:
-            raise KeyError("Products with empty name are not accepted in eocontainer")
 
-        # Test the incoming product type
-        if len(self._prod_dict) != 0:
-            try:
-                initial_type: str = self._prod_dict[list(self._prod_dict.keys())[0]].attrs["stac_discovery"][
-                    "properties"
-                ]["product:type"]
-                incoming_type: str = value.attrs["stac_discovery"]["properties"]["product:type"]
-                if initial_type != incoming_type:
-                    raise TypeError(
-                        f"Can't have different product types in container, "
-                        f"contained {initial_type} while putting {incoming_type}",
-                    )
-            except KeyError:
+        try:
+            sub_key = key.lstrip("/").rstrip("/").split("/")
+
+            if isinstance(value, (EOVariable, EOGroup)):
+                # EOVariables can not be attached to EOContainers
+                # hence, we need to discover a descendant EOProduct and attach the EOV to it
+
+                i = 0
+                sub_obj: EOContainer | EOProduct = self
+                while not isinstance(sub_obj, EOProduct) and i < len(sub_key):
+                    # recursively search for an EOProduct
+                    sub_obj = sub_obj[sub_key[i]]
+                    i += 1
+
+                if i == len(sub_key):
+                    # when there is no EOProduct we can not attach the EOV
+                    raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
+
+                # attach the EOV to the EOP
+                eop_path = "/".join(sub_key[i:])
+                sub_obj[eop_path] = value
+
+            elif isinstance(value, (EOContainer, EOProduct)):
+                if len(sub_key) > 1:
+                    # recursively add the EOProduct/EOContainer
+                    sub_path = "/".join(sub_key[1:])
+                    sub_obj = self[sub_key[0]]
+                    sub_obj[sub_path] = value
+
+                else:
+                    # add the EOProduct/EOContainer under current EOProduct
+
+                    # if len(value.name) == 0:
+                    #     #raise KeyError("Products with empty name are not accepted in eocontainer")
+                    #     pass
+
+                    # Test the incoming product type
+                    if len(self._prod_dict) != 0:
+                        initial_type: str = self._prod_dict[list(self._prod_dict.keys())[0]].attrs["stac_discovery"][
+                            "properties"
+                        ]["product:type"]
+                        incoming_type: str = value.attrs["stac_discovery"]["properties"]["product:type"]
+                        if initial_type != incoming_type:
+                            raise TypeError(
+                                f"Can't have different product types in container, "
+                                f"contained {initial_type} while putting {incoming_type}",
+                            )
+
+                    # add product/container to current object
+                    self._prod_dict[key] = value
+                    self._add_product_to_links(value)
+            else:
+                # EOGroup
                 pass
 
-        self._prod_dict[key] = value
-        self._add_product_to_links(value)
+        except Exception as err:
+            raise EOContainerSetitemError(f"EOContainer setitem error: {err}")
 
-    def __getitem__(self, item: str) -> "EOProduct" | Self:
+    def __getitem__(self, item: str) -> EOProduct | "EOContainer":
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
@@ -271,12 +310,12 @@ class EOContainer(EOObject):
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         self._attrs.setdefault("other_metadata", dict()).setdefault("eopf:category", "eocontainer")
 
-    def _add_product_to_links(self, prod: "EOProduct" | Self) -> None:
+    def _add_product_to_links(self, prod: EOProduct | "EOContainer") -> None:
         link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         if prod.name not in link_list:
             link_list.append(prod.name)
 
-    def _remove_product_to_links(self, prod: "EOProduct" | Self) -> None:
+    def _remove_product_to_links(self, prod: EOProduct | "EOContainer") -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
 
     @staticmethod

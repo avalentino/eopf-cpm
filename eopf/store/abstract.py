@@ -13,6 +13,7 @@ from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
+    from eopf.product.eo_group import EOGroup
     from eopf.product.eo_object import EOObject
     from eopf.product.eo_product import EOProduct
 
@@ -81,13 +82,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             )
 
     def __del__(self) -> None:
-        if self._status != StorageStatus.CLOSE:
-            try:
-                self.close()
-            except StoreNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = StorageStatus.CLOSE
-                pass
+        self.close()
 
     def __enter__(self) -> "EOProductStore":
         return self
@@ -98,13 +93,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         exc_value: Optional[BaseException],
         traceback: Optional[TracebackType],
     ) -> None:
-        if self._status != StorageStatus.CLOSE:
-            try:
-                self.close()
-            except StoreNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = StorageStatus.CLOSE
-                pass
+        self.close()
 
     def __delitem__(self, key: str) -> None:  # pragma: no cover
         raise NotImplementedError()
@@ -150,7 +139,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOGroup | EOContainer:
         """
         Load the entire EOProduct hierarchy.
         Since all variables are dask lazy loaded elements this should be fast
@@ -200,9 +189,13 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     def close(self) -> None:
         """Close the store"""
-        if self._status == StorageStatus.CLOSE:
-            self._logger.warning(StoreNotOpen())
-        self._status = StorageStatus.CLOSE
+
+        if hasattr(self, "_status"):
+            # errors might araise before the initialisation
+            # thus we need to check for the _status existence
+            if self._status == StorageStatus.CLOSE:
+                self._logger.warning(StoreNotOpen())
+            self._status = StorageStatus.CLOSE
 
     @property
     def is_erasable(self) -> bool:

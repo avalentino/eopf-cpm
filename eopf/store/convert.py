@@ -9,7 +9,7 @@ from eopf.config import EOConfiguration
 from eopf.daskconfig import init_from_eo_configuration
 from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
 from eopf.logging import EOLogging
-from eopf.product import EOProduct
+from eopf.product import EOContainer, EOGroup, EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -119,7 +119,7 @@ def convert(
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
-        eop: EOProduct = source_store.load()
+        eop: EOProduct | EOContainer | EOGroup = source_store.load()
         source_store.close()
 
         LOGGER.info(f"EOproduct {eop} succesfully loaded, starting to write")

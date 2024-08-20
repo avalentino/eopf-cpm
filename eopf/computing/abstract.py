@@ -10,6 +10,7 @@ from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree[Any]]
+MappingDataType: TypeAlias = Mapping[str, DataType]
 
 
 @dataclass
@@ -25,6 +26,7 @@ class AuxiliaryDataFile:
 
 
 ADF: TypeAlias = AuxiliaryDataFile
+MappingAuxiliary: TypeAlias = Mapping[str, AuxiliaryDataFile]
 
 
 class EOProcessingBase(ABC):
@@ -142,10 +144,10 @@ class EOProcessingUnit(EOProcessingBase):
     @abstractmethod
     def run(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, DataType]:  # pragma: no cover
+    ) -> MappingDataType:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
@@ -166,10 +168,10 @@ class EOProcessingUnit(EOProcessingBase):
 
     def run_validating(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, DataType]:
+    ) -> MappingDataType:
         """Transforms input products into a new valid EOProduct/EOContainer/DataTree with new variables.
 
         Parameters
@@ -203,7 +205,7 @@ class EOProcessingUnit(EOProcessingBase):
         self.validate_output_products(result_product)
         return result_product
 
-    def validate_output_products(self, products: Mapping[str, DataType]) -> None:
+    def validate_output_products(self, products: MappingDataType) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

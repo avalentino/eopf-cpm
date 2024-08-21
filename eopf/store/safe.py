@@ -204,7 +204,7 @@ class EOSafeStore(EOProductStore):
                             f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
                         )
                     coord = self._get_eo_obj(coord_description)
-                    if coord is not None and isinstance(coord, EOVariable):
+                    if coord is not NONE_EOObj and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
                         coords_attrs[coord_name] = coord.attrs
 

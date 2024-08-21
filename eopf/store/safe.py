@@ -1,4 +1,6 @@
+import importlib
 import os
+from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 
@@ -42,6 +44,120 @@ from ..product.eo_object import EOObject
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor import EOAccessor
     from eopf.product.eo_container import EOContainer
+
+
+class EOSafeInit(ABC):
+    """
+    Init class abstract to fill the init_function section in the mappings
+
+        "recognition": {
+            "filename_pattern": "test_product.SEN3",
+            "product_type": "new_product_type"
+        },
+        "chunk_sizes": {
+            "rows": 1024,
+            "columns": 1024
+        },
+        "init_function": {
+            "module" : "tests.store.fake_init_function",
+            "class" : "default_init_function" >>> Class implementing this interface
+        },
+        "finalize_function": {
+            "module" : "tests.store.fake_init_function",
+            "function" : "default_finalize_function"
+        },
+        "data_mapping": [
+            {
+            ...
+
+    """
+
+    @abstractmethod
+    def __call__(
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> EOProduct:
+        """
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        name : name of the product
+        attrs : attribute dict loaded from the attr section in the mapping
+        product_type : product type
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        An EOProduct
+        """
+        pass
+
+
+class EOSafeFinalize(ABC):
+    """
+    Finalize class abstract to fill the finalize_function section in the mappings
+
+        "recognition": {
+            "filename_pattern": "test_product.SEN3",
+            "product_type": "new_product_type"
+        },
+        "chunk_sizes": {
+            "rows": 1024,
+            "columns": 1024
+        },
+        "init_function": {
+            "module" : "tests.store.fake_init_function",
+            "class" : "default_init_function"
+        },
+        "finalize_function": {
+            "module" : "tests.store.fake_init_function",
+            "function" : "default_finalize_function" >>> Class implementing this interface
+        },
+        "data_mapping": [
+            {
+            ...
+
+    """
+
+    @abstractmethod
+    def __call__(
+        self,
+        eop: EOProduct,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> EOProduct:
+        """
+
+        Parameters
+        ----------
+        eop: EOProduct input eoproduct to finalize
+        url : AnyPath, path to the product on disc
+        name : name of the product
+        attrs : attribute dict loaded from the attr section in the mapping
+        product_type : product type
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        An EOProduct
+        """
+        pass
 
 
 @EOStoreFactory.register_store("safe")
@@ -97,6 +213,8 @@ class EOSafeStore(EOProductStore):
         -------
         """
         super().__init__(url, *args, **kwargs)
+        self._original_url: Optional[AnyPath] = None
+        self._accessor_factory = EOAccessorFactory()
         self._logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
@@ -110,6 +228,8 @@ class EOSafeStore(EOProductStore):
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()
+        self._eo_init_function: Optional[EOSafeInit] = None
+        self._eo_finalize_function: Optional[EOSafeFinalize] = None
         if mask_and_scale is None:
             eopf_config = EOConfiguration()
             self._mask_and_scale = eopf_config.get("product__mask_and_scale")
@@ -433,7 +553,6 @@ class EOSafeStore(EOProductStore):
         EOProductStore
         """
         super().open(mode=mode, **kwargs)
-        self._accessor_factory = EOAccessorFactory()
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
@@ -471,8 +590,62 @@ class EOSafeStore(EOProductStore):
                     else:
                         self._data_map[target_path] = eo_obj_description
 
+                # detect eo init function
+                if "init_function" in self._mapping:
+                    module_name: str = self._mapping["init_function"]["module"]
+                    # python function to import from the module
+                    class_name: str = self._mapping["init_function"]["class"]
+                    try:
+                        module = importlib.import_module(module_name)
+                        try:
+                            init_class = getattr(module, class_name)
+                        except AttributeError as exc:
+                            raise StoreOpenFailure(
+                                f"Class {class_name} not found in module {module_name} for init function",
+                            ) from exc
+                    except (
+                        ImportError,
+                        ModuleNotFoundError,
+                        SyntaxError,
+                        AttributeError,
+                        PermissionError,
+                        ValueError,
+                        TypeError,
+                        OSError,
+                        NameError,
+                    ) as e:
+                        raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
+                    self._eo_init_function = init_class()
+
+                # detect eo finalize function
+                if "finalize_function" in self._mapping:
+                    module_name = self._mapping["finalize_function"]["module"]
+                    # python function to import from the module
+                    class_name = self._mapping["finalize_function"]["class"]
+                    try:
+                        module = importlib.import_module(module_name)
+                        try:
+                            finalize_class = getattr(module, class_name)
+                        except AttributeError as exc:
+                            raise StoreOpenFailure(
+                                f"Class {class_name} not found in module {module_name} for finalize function",
+                            ) from exc
+                    except (
+                        ImportError,
+                        ModuleNotFoundError,
+                        SyntaxError,
+                        AttributeError,
+                        PermissionError,
+                        ValueError,
+                        TypeError,
+                        OSError,
+                        NameError,
+                    ) as e:
+                        raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
+                    self._eo_finalize_function = finalize_class()
+
             except Exception as err:
-                raise StoreOpenFailure(f"{err}")
+                raise StoreOpenFailure(f"{err}") from err
 
         else:
             raise StoreInvalidMode(f"EOSafeStore does not support mode: {mode}")
@@ -606,13 +779,27 @@ class EOSafeStore(EOProductStore):
         self._logger.info(f"Found product type : {product_type}")
 
         try:
-            self._eop = EOProduct(
-                name=name,
-                attrs=attrs,
-                product_type=product_type,
-                mapping_manager=eop_mapping_manager,
-                **eop_kwargs,
-            )
+            if self._eo_init_function is not None:
+                self._logger.debug(f"Applying init function {self._eo_init_function}")
+                self._eop = self._eo_init_function(
+                    url=self.url,
+                    name=name,
+                    attrs=attrs,
+                    product_type=product_type,
+                    mapping=self._mapping,
+                    mapping_manager=eop_mapping_manager,
+                    **eop_kwargs,
+                )
+                if not isinstance(self._eop, (EOProduct)):
+                    raise TypeError("Expected EOProduct in init_function output")
+            else:
+                self._eop = EOProduct(
+                    name=name,
+                    attrs=attrs,
+                    product_type=product_type,
+                    mapping_manager=eop_mapping_manager,
+                    **eop_kwargs,
+                )
 
             # add each variable to the EOProduct
             for var_path in self.iter(""):
@@ -622,8 +809,21 @@ class EOSafeStore(EOProductStore):
                     # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                         self._eop[var_path] = eov
+
+            if self._eo_finalize_function is not None:
+                self._logger.debug(f"Applying finalizing function {self._eo_finalize_function}")
+                self._eo_finalize_function(
+                    eop=self._eop,
+                    url=self.url,
+                    name=name,
+                    attrs=attrs,
+                    product_type=product_type,
+                    mapping=self._mapping,
+                    mapping_manager=eop_mapping_manager,
+                    **eop_kwargs,
+                )
         except Exception as err:
-            raise StoreLoadFailure(f"{err}")
+            raise StoreLoadFailure(f"{err}") from err
         finally:
             # mark product as beeing loaded
             self._is_loaded = True

@@ -15,6 +15,14 @@ Let's first look to how a mapping file looks like. Here is an example:
         "recognition": {
             "filename_pattern": "S2._MSIL1C_.*SAFE",
         },
+        "init_function": {
+            "module" : "a_module",
+            "class" : "an_init_function_implementing_EOSafeInit"
+        },
+        "finalize_function": {
+            "module" : "a_module",
+            "class" : "an_init_function_implementing_EOSafeFinalize"
+        },
         "data_mapping": [
             {
                 "source_path": "GRANULE/[^/]*/AUX_DATA/AUX_ECMWFT:tcwv",
@@ -83,6 +91,8 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 
    {
         "recognition": {},
+        "init_function": {},
+        "finalize_function": {},
         "data_mapping": [],
         "xml_mapping": {},
         "stac_discovery": {},
@@ -108,6 +118,39 @@ Let's try to understand the purpose of each of these attributes:
   The main parameter to provide is:
 
   *filename_pattern*:  A regex pattern to match the right safe data folder
+
+- **init_function:** This optional attribute define the location of an init class implementing the :py:class:`~eopf.store.safe.EOSafeInit`
+  interface. This init class will be used to initialize the EOProduct before filling the data_mapping data elements. Attrs will already be
+  available at this point.
+
+  This attribute is a dictionary containing sub-attributes:
+
+  .. code-block:: json
+     {
+            "module" : "a_module",
+            "class" : "an_init_function_implementing_EOSafeInit"
+     }
+
+  Let's quickly describe the most important attributes:
+
+  * **module:** module name accessible in the python env
+  * **class:** class name to use in the module
+
+- **finalize_function:** This optional attribute define the location of a finalizing class implementing the :py:class:`~eopf.store.safe.EOSafeFinalize`
+  interface. This init class will be used to finalize the EOProduct after all the initialization and data_mapping filling.
+
+  This attribute is a dictionary containing sub-attributes:
+
+  .. code-block:: json
+     {
+            "module" : "a_module",
+            "class" : "an_init_function_implementing_EOSafeFinalize"
+     }
+
+  Let's quickly describe the most important attributes:
+
+  * **module:** module name accessible in the python env
+  * **class:** class name to use in the module
 
 - **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get
   each data of your input product, that's to say where to find it in the input product, which accessor to use in order to

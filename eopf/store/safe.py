@@ -12,6 +12,7 @@ from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreCantLoadContainerError,
     EOStoreInvalidRequestError,
+    EOVariableAssignCoordsError,
     MappingDefinitionError,
     MappingMissingError,
     StoreInvalidMode,
@@ -19,7 +20,7 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import EOSafeStoreWarning
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
@@ -168,8 +169,6 @@ class EOSafeStore(EOProductStore):
         -------
         EOVariable
         """
-        from eopf.exceptions.errors import EOVariableAssignCoordsError
-        from eopf.exceptions.warnings import MappingMissingDimensionsWarning
 
         coords_dict = dict()
         coords_attrs = dict()
@@ -207,6 +206,14 @@ class EOSafeStore(EOProductStore):
                     if coord is not NONE_EOObj and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
                         coords_attrs[coord_name] = coord.attrs
+
+            # warn if no coordinate is assigned, probably the mapping as been defined wrong
+            if len(coords_dict) == 0:
+                self._logger.warning(
+                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned",
+                    MappingMissingDimensionsWarning,
+                )
+                return eov
 
             data_with_coord = eov._data.assign_coords(coords_dict)
             # update coordinates attributes when empty - temporary fix for issue #543
@@ -420,7 +427,14 @@ class EOSafeStore(EOProductStore):
 
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
-                        return self._eov_assign_coords(eo_obj, coords_namespace)
+                        if len(eo_obj.dims) == 0:
+                            self._logger.warning(
+                                f"EOVariable with description:{eo_obj_description}; is missing dimensions",
+                                MappingMissingDimensionsWarning,
+                            )
+                            return eo_obj
+                        else:
+                            return self._eov_assign_coords(eo_obj, coords_namespace)
                     else:
                         return eo_obj
             else:

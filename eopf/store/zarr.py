@@ -33,11 +33,11 @@ from eopf.exceptions.errors import (
     StoreInvalidMode,
     StoreLoadFailure,
 )
-from eopf.exceptions.warnings import AlreadyClose, EOZarrStoreWarning
+from eopf.exceptions.warnings import EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
-from eopf.store.abstract import EOProductStore, StorageStatus
+from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
@@ -299,8 +299,7 @@ class EOZarrStore(EOProductStore):
         """
         Closes the store
         """
-        if self._status == StorageStatus.CLOSE:
-            self.LOGGER.warning("Store already closed", AlreadyClose)
+        super().close()
 
         self._compressor = None
         self._delayed_writing = True
@@ -311,8 +310,6 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs = {}
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
-
-        self._status = StorageStatus.CLOSE
 
     def load_container(self, name: Optional[str] = None, **kwargs: Any) -> EOContainer:
         """

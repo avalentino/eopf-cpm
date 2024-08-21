@@ -80,34 +80,16 @@ class EOContainer(EOObject):
     def mission_specific(self, amission_specific: str) -> None:
         self._mission_specific = amission_specific
 
-    def __setitem__(self, key: str, value: EOProduct | "EOContainer" | EOGroup | EOVariable) -> None:
+    def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
 
         if len(key) == 0:
             raise KeyError("Empty key is not accepted in eocontainer")
 
         try:
             sub_key = key.lstrip("/").rstrip("/").split("/")
+            sub_obj: EOContainer | EOProduct
 
-            if isinstance(value, (EOVariable, EOGroup)):
-                # EOVariables can not be attached to EOContainers
-                # hence, we need to discover a descendant EOProduct and attach the EOV to it
-
-                i = 0
-                sub_obj: EOContainer | EOProduct = self
-                while not isinstance(sub_obj, EOProduct) and i < len(sub_key):
-                    # recursively search for an EOProduct
-                    sub_obj = sub_obj[sub_key[i]]
-                    i += 1
-
-                if i == len(sub_key):
-                    # when there is no EOProduct we can not attach the EOV
-                    raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
-
-                # attach the EOV to the EOP
-                eop_path = "/".join(sub_key[i:])
-                sub_obj[eop_path] = value
-
-            elif isinstance(value, (EOContainer, EOProduct)):
+            if isinstance(value, (EOContainer, EOProduct)):
                 if len(sub_key) > 1:
                     # recursively add the EOProduct/EOContainer
                     sub_path = "/".join(sub_key[1:])
@@ -136,14 +118,33 @@ class EOContainer(EOObject):
                     # add product/container to current object
                     self._prod_dict[key] = value
                     self._add_product_to_links(value)
+
+            elif isinstance(value, (EOVariable, EOGroup)):
+                # EOVariables can not be attached to EOContainers
+                # hence, we need to discover a descendant EOProduct and attach the EOV to it
+                i = 0
+                sub_obj = self
+                while not isinstance(sub_obj, EOProduct) and i < len(sub_key):
+                    # recursively search for an EOProduct
+                    sub_obj = sub_obj[sub_key[i]]
+                    i += 1
+
+                if i == len(sub_key):
+                    # when there is no EOProduct we can not attach the EOV
+                    raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
+
+                # attach the EOV to the EOP
+                eop_path = "/".join(sub_key[i:])
+                sub_obj[eop_path] = value
+
             else:
-                # EOGroup
-                pass
+                # not treated
+                raise NotImplementedError(f"Can not add obj of type {type(value)} to an EOContainer")
 
         except Exception as err:
             raise EOContainerSetitemError(f"EOContainer setitem error: {err}")
 
-    def __getitem__(self, item: str) -> EOProduct | "EOContainer":
+    def __getitem__(self, item: str) -> Union["EOProduct", "EOContainer"]:
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
@@ -310,12 +311,12 @@ class EOContainer(EOObject):
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         self._attrs.setdefault("other_metadata", dict()).setdefault("eopf:category", "eocontainer")
 
-    def _add_product_to_links(self, prod: EOProduct | "EOContainer") -> None:
+    def _add_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
         link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         if prod.name not in link_list:
             link_list.append(prod.name)
 
-    def _remove_product_to_links(self, prod: EOProduct | "EOContainer") -> None:
+    def _remove_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
 
     @staticmethod

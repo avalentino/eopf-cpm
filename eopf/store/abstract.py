@@ -2,7 +2,7 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -139,9 +139,9 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOGroup | EOContainer:
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOGroup", "EOContainer"]:
         """
-        Load the entire EOProduct hierarchy.
+        Load an entire hierarchy of EOObj.
         Since all variables are dask lazy loaded elements this should be fast
 
         """

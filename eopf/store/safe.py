@@ -739,8 +739,18 @@ class EOSafeStore(EOProductStore):
             else:
                 self._eop = EOGroup(name=name, attrs=root_obj.attrs)
 
+            # determine the length of each attrs eopath
+            attrs_eopath_len = dict()
+            for attr_key in self._attrs_map.keys():
+                key_length = len(attr_key.lstrip("/").rstrip("/").split("/"))
+                attrs_eopath_len[attr_key] = key_length
+
+            # sort the eopaths by length
+            # attributes need to be processed in a hierarhical manner
+            sorted_attrs_eopath_len = {k: v for k, v in sorted(attrs_eopath_len.items(), key=lambda item: item[1])}
+
             # update each eo_object with attrs
-            for eo_path in self._attrs_map:
+            for eo_path in sorted_attrs_eopath_len:
                 if eo_path == "/":
                     continue
 

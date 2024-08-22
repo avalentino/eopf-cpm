@@ -349,3 +349,7 @@ class MappingFormatterError(Exception):
 
 class MissingArgumentsMappingFormatterError(Exception):
     """Raised when arguments are missing for a specific Mapping Formatter"""
+
+
+class MappingDefinitionError(Exception):
+    """When elements of a mapping are not correctly defined or missing"""

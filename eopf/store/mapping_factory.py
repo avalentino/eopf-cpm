@@ -1,19 +1,17 @@
-import importlib
 import re
 from abc import ABC, abstractmethod
-from pathlib import Path
 from typing import Any, Optional
 
-from eopf.common import file_utils
+from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import (
-    EOQCConfigFactoryNoDefaultConfiguration,
-    MissingConfigurationParameterError,
-)
-from eopf.exceptions.errors import MappingMissingError, MissingArgumentError
+from eopf.exceptions.errors import MappingDefinitionError, MappingMissingError
 from eopf.logging import EOLogging
 
-EOConfiguration().register_requested_parameter("mapping_folder", param_is_optional=True)
+FILENAME_RECO = "filename_pattern"
+FUNCTION_RECO = "function_name"
+MAPPING_RECOGNITION_SECTION = "recognition"
+MAPPING_FILE_PATTERN = "*.json"
 
 
 class EOPFAbstractMappingFactory(ABC):
@@ -28,107 +26,81 @@ class EOPFAbstractMappingFactory(ABC):
 
 
 class EOPFMappingFactory(EOPFAbstractMappingFactory):
-    FILENAME_RECO = "filename_pattern"
-    TYPE_RECO = "product_type"
-    RECO = "recognition"
+    """"""
 
-    def __init__(self, default_mappings: bool = True) -> None:
-        self.LOGGER = EOLogging().get_logger("eopf.mapping_factory")
-        self.mapping_set: set[str] = set()
-        if default_mappings:
-            self._load_default_mapping()
+    def __init__(self, mapping_folder: Optional[AnyPath] = None) -> None:
+        """"""
+        self._logger = EOLogging().get_logger("eopf.mapping_factory")
+        self.mapping_set: set[AnyPath] = set()
+        if mapping_folder is None:
+            eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
+            default_mapping_path = EOConfiguration().mapping["folder"]
+            mapping_folder = eopf_cpm_path / default_mapping_path
 
-    def _load_default_mapping(self) -> None:
-        """
+        self._register_folder(mapping_folder)
 
-        :return:
-        """
+    def _register_folder(self, mapping_folder: AnyPath) -> None:
+        """"""
+        if not mapping_folder.isdir():
+            raise FileNotFoundError(f"Given mapping folder does not exist: {str(mapping_folder)}")
         try:
-            path_directory = Path(EOConfiguration().mapping_folder)
-            for mapping_path in path_directory.glob("*.json"):
-                self._register_mapping_internal(str(mapping_path))
-        except (MissingConfigurationParameterError, EOQCConfigFactoryNoDefaultConfiguration):
-            # mapping has not been provided in configuration
-            pass
-        for resource in importlib.metadata.entry_points(group="eopf.store.mapping_folder"):
-            resources_path_dir = importlib.resources.files(resource.value)
-            for mapping_file in resources_path_dir.iterdir():
-                if mapping_file.is_file():
-                    with importlib.resources.as_file(mapping_file) as file:
-                        if file.suffix == ".json":
-                            self._register_mapping_internal(str(file))
-        self._verify_mappings()
+            map_paths = mapping_folder.glob(MAPPING_FILE_PATTERN)
+            if len(map_paths) == 0:
+                raise (
+                    f"No file inside the mapping_folder {str(mapping_folder)}",
+                    f" match the required file pattern {MAPPING_FILE_PATTERN}",
+                )
 
-    def get_mapping(
-        self,
-        file_path: Optional[str] = None,
-        product_type: Optional[str] = None,
-    ) -> Optional[dict[str, Any]]:
-        """
-        :param file_path: file path if provided uses regex pattern matching to get the mapping
-        :param product_type: if no path provided will try with the product type
-        :return:
-        the mapping
+            for map_path in map_paths:
+                self._register_file(map_path)
+        except Exception as err:
+            raise KeyError(f"{err}")
 
-        :exception:
-        MissingArgumentError if no file_name or product type provided
-        MappingMissingError if not mapping is found
-        """
-        if product_type:
-            recognised = product_type
-            reco = self.TYPE_RECO
-        elif file_path:
-            recognised = file_path
-            reco = self.FILENAME_RECO
-        else:
-            raise MissingArgumentError("Must provide either file_path or product_type.")
+    def _register_file(self, map_path: AnyPath) -> None:
+        """"""
+        json_data = load_json_file(map_path)
+        if MAPPING_RECOGNITION_SECTION not in json_data:
+            raise MappingDefinitionError(f"Map at: {str(map_path)}; does not have the mandatory recognition section")
+        file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+        recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
+        if not file_name_pattern_present and not recognition_function_present:
+            raise MappingDefinitionError(
+                f"Map at: {str(map_path)}; doest not have any product recognition method specified",
+            )
+        self.mapping_set.add(map_path)
 
+    def get_mapping(self, product_path: str | AnyPath, **kwargs: Any) -> Optional[dict[str, Any]]:
+        """"""
+        product_path = AnyPath.cast(product_path, kwargs=kwargs)
         for json_mapping_path in self.mapping_set:
-            json_mapping_data = file_utils.load_json_file(json_mapping_path)
-            if self.guess_can_read(json_mapping_data, recognised, reco):
-                self.LOGGER.debug(f"Found {json_mapping_path} for file {file_path} and product type {product_type}")
+            json_mapping_data = load_json_file(json_mapping_path)
+            if self.guess_can_read(json_mapping_data, product_path):
+                self._logger.debug(f"Found {json_mapping_path} for product {product_path}")
                 return json_mapping_data
 
-        raise MappingMissingError(f"No mapping was found for product: {file_path} and product_type {product_type}")
+        raise MappingMissingError(f"No mapping was found for product: {product_path}")
 
     @staticmethod
-    def guess_can_read(json_mapping_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
-        pattern = json_mapping_data.get("recognition", {}).get(recogniton_key)
-        if pattern:
-            return re.match(pattern, recognised) is not None
-        return False
-
-    def _register_mapping_internal(self, store_class: str) -> None:
-        """
-        Internal placeholder
-        :param store_class:
-        :return:
-        """
-        self.mapping_set.add(store_class)
-
-    def register_mapping(self, store_class: str) -> None:
-        """
-        Can be call by user to add custom mappings other then the defaults
-        :param store_class: A path to a json file
-        :return:
-        """
-        self._register_mapping_internal(store_class)
-        # In case someone register from outside
-        self._verify_mappings()
-
-    def _verify_mappings(self) -> None:
-        """
-        Verify the integrity of loaded mappings
-        :return:
-        """
-        # Verify that we don't have two time the same product type
-        product_types_availables = []
-        for json_mapping_path in self.mapping_set:
-            json_mapping_data = file_utils.load_json_file(json_mapping_path)
-            product_type = json_mapping_data.get("recognition", {}).get(self.TYPE_RECO)
-            if product_type in product_types_availables:
-                self.LOGGER.warning(
-                    f"Found multiple mappings for product type {product_type} for example in {json_mapping_path}",
-                )
+    def guess_can_read(json_mapping_data: dict[str, Any], product_path: str | AnyPath, **kwargs: Any) -> bool:
+        """"""
+        product_path = AnyPath.cast(product_path, kwargs=kwargs)
+        try:
+            if FILENAME_RECO in json_mapping_data[MAPPING_RECOGNITION_SECTION]:
+                filename_pattern = json_mapping_data[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
+                return re.match(filename_pattern, product_path.basename) is not None
+            elif FUNCTION_RECO in json_mapping_data[MAPPING_RECOGNITION_SECTION]:
+                # TBD Mathieu
+                return False
             else:
-                product_types_availables.append(product_type)
+                return False
+        except Exception:
+            return False
+
+    def register_mapping(self, path: str | AnyPath, **kwargs: Any) -> None:
+        """"""
+        path = AnyPath.cast(path, kwargs=kwargs)
+        if path.isdir():
+            self._register_folder(path)
+        else:
+            # should be a file
+            self._register_file(path)

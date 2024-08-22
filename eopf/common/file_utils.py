@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
-from typing import Any, Self
+from typing import Any, Self, Union
 
 import fsspec
 import s3fs
@@ -20,11 +20,13 @@ PROTOCOL_MARK = "://"
 PROTOCOL_SEP = "::"
 
 
-def load_json_file(json_path: str) -> Any:
+def load_json_file(json_path: Union[str, "AnyPath"]) -> Any:
     """
     Load a json file and raise exception if not correctly read
     """
-    with open(json_path) as json_file:
+    json_path = AnyPath.cast(json_path)
+
+    with json_path.open() as json_file:
         try:
             json_data = json.load(json_file)
             return json_data

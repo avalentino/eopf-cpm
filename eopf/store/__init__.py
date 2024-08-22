@@ -4,9 +4,11 @@ All stores are based on the main abstract EOProductStore class.
 """
 
 from eopf.store.abstract import EOProductStore, EOReadOnlyStore, StorageStatus
+from eopf.store.regexp_product_recognition import EORegexpProductRecognition 
 
 __all__ = [
     "EOProductStore",
     "StorageStatus",
     "EOReadOnlyStore",
+    "EORegexpProductRecognition"
 ]

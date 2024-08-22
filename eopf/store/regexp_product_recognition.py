@@ -1,26 +1,22 @@
 from eopf.store.product_recognition_factory import EOPFProductRecognitionFactory
+from eopf.store.product_recognition import EOProductRecognition
 from abc import abstractmethod
 import re
 
 
-class EOProductRecognition:
-    def __init__():
-        pass
-    
-    @abstractmethod
-    def apply_recognition():
-        """
-        Function that should contain the code for a mapping to recognize a given input product
-        """
-
-@EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
 class EORegexpProductRecognition(EOProductRecognition):
-    def __init__():
+    def __init__(self):
         pass
     
-    def apply_recognition(product_path):
+    @EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
+    def apply_recognition(self, product_path):
         """
         Example function that checks if the product name matches a filename pattern
         """
-        filename_pattern = "S3._OL_1_EFR.*SEN3|S03OLCEFR.*"
-        return re.match(filename_pattern, product_path) is not None
+        from eopf.logging import EOLogging
+        logger = EOLogging().get_logger("eopf.mapping_factory") ###
+        logger.info(f"INSIDE FUNCTION: {product_path}")
+        
+        filename_pattern = "S3._OL_0_EFR.*SEN3|S03OLCEFR.*"
+        product_name = product_path.path.split("/")[-1]
+        return re.match(filename_pattern, product_name) is not None

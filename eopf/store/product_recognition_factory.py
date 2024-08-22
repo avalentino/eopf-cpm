@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 from typing import Callable, Optional, Type
-from eopf.exceptions import RecognitionFunctionNotDefinedError
-from eopf.store.regexp_product_recognition import EOProductRecognition
+from eopf.exceptions.errors import RecognitionFunctionNotDefinedError
+from eopf.store.product_recognition import EOProductRecognition
 
 
 class EOPFAbstractProductRecognitionFactory(ABC):
@@ -18,7 +18,6 @@ class EOPFAbstractProductRecognitionFactory(ABC):
 
 class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     function_uids: dict[str, Type[EOProductRecognition]] = dict()
-
     @classmethod
     def register_recognition_function(cls, *args: str) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
         def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
@@ -31,7 +30,6 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     @classmethod
     def get_recognition_function(
         cls,
-        file_path: str,
         function_uid: Optional[str] = None,
     ) -> Type[EOProductRecognition]:
         if function_uid is not None:

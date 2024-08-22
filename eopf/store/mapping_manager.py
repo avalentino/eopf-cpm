@@ -378,16 +378,13 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         """
         self._type = product_type
         # retrieve the product name from the path
-        product_name = None
         if product_url is not None:
             self._url = AnyPath.cast(product_url, kwargs=kwargs)
-            product_name = self._url.basename
 
         # get the unparsed map from the factory
         try:
             unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
-                file_path=product_name,
-                product_type=self._type,
+                product_path=self._url,
             )
         except MappingMissingError:
             unparsed_map = None
@@ -408,7 +405,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         self._type = product_type
         # get the unparsed map from the factory, we only have the type in our case
         try:
-            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(product_type=self._type)
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(product_path=self._url)
         except MappingMissingError:
             unparsed_map = None
 

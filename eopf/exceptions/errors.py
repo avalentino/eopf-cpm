@@ -150,10 +150,6 @@ class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
 
 
-class MappingMissingError(EOStoreException):
-    """Raised when no mapping has been found for a product type"""
-
-
 class MappingConfigurationError(EOStoreException):
     """Raised when an error occurs while retrieving an accessor config from the mapping"""
 
@@ -353,3 +349,16 @@ class MissingArgumentsMappingFormatterError(Exception):
 
 class MappingDefinitionError(Exception):
     """When elements of a mapping are not correctly defined or missing"""
+
+
+# MappingFactory errors
+class EOPFMappingFactory(Exception):
+    """Base EOPFMappingFactory error"""
+
+
+class MappingRegistrationError(EOPFMappingFactory):
+    """When registration of mappings fails"""
+
+
+class MappingMissingError(EOPFMappingFactory):
+    """When no mapping is found"""

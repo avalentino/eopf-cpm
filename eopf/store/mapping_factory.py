@@ -18,6 +18,8 @@ MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
 
+EOConfiguration().register_requested_parameter("mapping__folder", default_value="/store/mapping/")
+
 
 class EOPFAbstractMappingFactory(ABC):
 
@@ -51,7 +53,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         self.mapping_set: set[AnyPath] = set()
         if mapping_dir is None:
             eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
-            default_mapping_path = EOConfiguration().mapping["folder"]
+            default_mapping_path = EOConfiguration().get("mapping__folder")
             dir_path = eopf_cpm_path / default_mapping_path
         else:
             dir_path = AnyPath.cast(mapping_dir, kwargs=kwargs)

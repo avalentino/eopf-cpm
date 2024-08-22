@@ -3,14 +3,19 @@ from abc import ABC, abstractmethod
 from typing import Any, Optional, TypeAlias, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath, load_json_file
+
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
     MappingMissingError,
     MappingRegistrationError,
+    MappingRecognitionMissingError,
+    MissingArgumentError
 )
 from eopf.logging import EOLogging
+from eopf.store.product_recognition_factory import EOPFProductRecognitionFactory
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_name"
@@ -177,6 +182,37 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 return False
         except Exception:
             return False
+        
+        """
+        pattern = json_mapping_data.get("recognition", {}).get(recogniton_key)
+        function_uid = json_mapping_data.get("recognition", {}).get("function_uid")
+        
+        if pattern:
+            return re.match(pattern, recognised) is not None
+        
+        # If there is no "filename_pattern" or "product_type" in the recognition part of the mapping, 
+        # check if there is a "function_uid" which will allow to get a function to do test if the current mapping 
+        # matches with the input product 
+        elif function_uid:
+            logger = EOLogging().get_logger("eopf.mapping_factory")
+            logger.info("LAUNCHING FUNCTION RECOGNITION...")
+            # Initialize product recognition factory
+            my_pr_factory = EOPFProductRecognitionFactory()
+            return my_pr_factory.get_recognition_function(AnyPath(file_path), function_uid)
+        
+        else:
+            raise MappingRecognitionMissingError(f"Recognition data are missing in the current mapping")
+        
+        # TODO
+        ### Recognition pattern or function
+        ### function -> pass path of the input product
+
+        # Check if recognition pattern
+        # check if recog pattern -> Call the factory, get name of function, call function, return boolean
+        # Define recog function using regexp
+        # Add documentation on this
+        # Else error -> No recog way
+        """
 
     def register_mapping(self, path: str | AnyPath, **kwargs: Any) -> None:
         """

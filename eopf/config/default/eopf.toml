@@ -12,8 +12,8 @@ level = "INFO"
 packet_cache_size = 30000
 
 [mapping]
-# relative to eopf under eopf-cpm
-folder = "/store/mapping"
+# relative to eopf-cpm folder
+folder = "store/mapping/"
 
 [product]
 mask_and_scale = true

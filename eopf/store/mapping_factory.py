@@ -23,7 +23,7 @@ MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
 
-EOConfiguration().register_requested_parameter("mapping__folder", default_value="/store/mapping/")
+EOConfiguration().register_requested_parameter("mapping__folder", default_value="store/mapping/")
 
 
 class EOPFAbstractMappingFactory(ABC):
@@ -42,28 +42,33 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
     Class allowing the matching of legacy products with mappings
     """
 
-    def __init__(self, mapping_dir: Optional[Union[AnyPath, str]] = None, **kwargs: Any) -> None:
+    def __init__(self, mapping_path: Optional[Union[AnyPath, str]] = "default", **kwargs: Any) -> None:
         """
         Initialisation of mapping set from a folder
 
         Parameters
         ----------
-        mapping_dir : Optional[Union[AnyPath, str]]
-            path to the mapping folder
+        mapping_path : Optional[Union[AnyPath, str]]
+            path to the mapping folder/file
         kwargs: Any
             kwargs related to AnyPath
 
         """
         self._logger = EOLogging().get_logger("eopf.mapping_factory")
         self.mapping_set: set[AnyPath] = set()
-        if mapping_dir is None:
+        if mapping_path == "default":
+            # use the default mappings
             eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
             default_mapping_path = EOConfiguration().get("mapping__folder")
             dir_path = eopf_cpm_path / default_mapping_path
+            self.register_mapping(dir_path)
+        elif mapping_path is not None:
+            # use mappings under a dir provided by user
+            path = AnyPath.cast(mapping_path, kwargs=kwargs)
+            self.register_mapping(path)
         else:
-            dir_path = AnyPath.cast(mapping_dir, kwargs=kwargs)
-
-        self._register_dir(dir_path)
+            # allow the user to have an empty mapping_set
+            pass
 
     def _register_dir(self, mapping_dir: AnyPath) -> None:
         """
@@ -76,15 +81,16 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
         Raises
         ----------
+        FileNotFoundError
         MappingMissingError
         MappingRegistrationError
         """
         if not mapping_dir.isdir():
-            raise FileNotFoundError(f"Given mapping folder does not exist: {str(mapping_dir)}")
+            raise FileNotFoundError(f"Given mapping_dir is not a directory: {str(mapping_dir)}")
         try:
             map_paths = mapping_dir.glob(MAPPING_FILE_PATTERN)
             if len(map_paths) == 0:
-                raise MappingMissingError(
+                raise MappingRegistrationError(
                     f"No file inside the mapping_dir {str(mapping_dir)}",
                     f" match the required mapping pattern: {MAPPING_FILE_PATTERN}",
                 )
@@ -105,9 +111,12 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
         Raises
         ----------
+        FileNotFoundError
         MappingRegistrationError
         MappingDefinitionError
         """
+        if not map_path.isfile():
+            raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
         try:
             json_data = load_json_file(map_path)
             if MAPPING_RECOGNITION_SECTION not in json_data:

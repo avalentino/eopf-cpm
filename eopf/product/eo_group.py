@@ -219,8 +219,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
-        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
+        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

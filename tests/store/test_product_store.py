@@ -278,6 +278,45 @@ def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str
 
 
 @pytest.mark.unit
+def test_append_product_from_zarr(OUTPUT_DIR, zarr_file: str):
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a new chunk of data
+        st["coordinates/grid/radiance"] = EOVariable(data=np.ones((2, 3)), dims=["rows", "columns"])
+        # write an other chunk of data
+        st["coordinates/grid/radiance"] = EOVariable(data=2.0 * np.ones((2, 3)), dims=["rows", "columns"])
+
+    full_data = np.array(
+        [
+            [0, 0, 0],
+            [0, 0, 0],
+            [1, 1, 1],
+            [1, 1, 1],
+            [2, 2, 2],
+            [2, 2, 2],
+        ],
+        dtype="float64",
+    )
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        assert np.all(np.array(product.coordinates.grid["radiance"].data) == full_data)
+
+
+@pytest.mark.unit
+def test_append_product_from_zarr_new_var(OUTPUT_DIR, zarr_file: str):
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a new variable
+        st["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["columns"])
+
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        assert np.all(np.array(product.coordinates["a_coord"].data) == [1, 2, 3])
+
+
+@pytest.mark.unit
 def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: str):
     print(f"store: {zarr_container_written_on_disk}")
     with EOZarrStore(url=zarr_container_written_on_disk).open() as st:

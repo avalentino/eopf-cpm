@@ -4,7 +4,7 @@
 Adding attributes to an EOVariable
 ----------------------------------
 
-To add attributes to the items described in the data_mapping list "attributes" section is needed under "transform" definitions. See the example bellow:
+To add attributes to the items described in the "data_mapping" list "attributes" section is needed under "transform" definitions. See the example bellow:
 
 .. code-block:: json
 
@@ -134,6 +134,9 @@ To add attributes to the items described in the data_mapping list "attributes" s
             }
         ]
     }
+
+
+These attributes will be added under the Attributes field of the concerned EOVariable / Coordinates. See the following code snippet result.
 
 
 .. jupyter-execute::

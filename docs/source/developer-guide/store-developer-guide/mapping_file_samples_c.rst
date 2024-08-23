@@ -123,7 +123,7 @@ The new EOProduct is created:
     eop
 
 
-As can be seen in the created EOProduct the value for 'dimensions' is ('tp_rows', 'tp_columns'). If we look at the original legacy product, the dimmensions are the ones specified in "safe" attribute.
+As can be seen in the created EOProduct the value for 'dimensions' is ('tp_rows', 'tp_columns'). If we look at the original legacy product, the dimensions are the ones specified in "safe" attribute: (‘tie_rows’, ‘tie_columns’).
 
 
 .. jupyter-execute::
@@ -132,6 +132,6 @@ As can be seen in the created EOProduct the value for 'dimensions' is ('tp_rows'
     ds = nc.Dataset(path+"/tie_geometries.nc")
     ds['OAA'].get_dims()
 
-
-.. note:: Some note with *mappings* and
-   *other_mappings*
+.. note:: This attribute definition is needed only when a conversion from EOProduct to safe format is done, since for safe to new EOProduct the mapping manager will only rename the dimensions with the ones specified in the "eopf" sub-attribute if exists. 
+          No verification is done if "safe" definition is as per the legacy product dimensions. 
+          If "dimensions" attribute in "data_mapping" contains only a list of dimensions and no "safe" / "eopf" fields are present, then these dimensions naming applies to both new and legacy format.

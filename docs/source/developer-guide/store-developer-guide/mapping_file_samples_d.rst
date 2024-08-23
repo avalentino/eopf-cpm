@@ -1,22 +1,12 @@
 .. _mapping_file_samples_d:
 
 
-Rechunk with chunk_sizes attr
------------------------------
+Rechunk a dataset
+-----------------
 
-(Mapping manager functions : copy)
-
-.. code-block:: json
-
-    {
-        "chunk_sizes": {
-            "rows": 1024,
-            "columns": 1024
-        }
-    }
-
-
-Mapping file :
+To perform a rechunk for an existing dataset (EOVariable) the "rechunk" attribute must be present in "transform" section of "data_mapping".
+This uses the "copy" formater in the mapping manager to get the new chunk sizes from "chunk_sizes" attribute : "@#copy{'map':'<SELF[chunk_sizes]>'}#@" .
+Here is an example of a JSON mapping file with rechunk option for "otci" variable.
 
 
 .. code-block:: json
@@ -82,6 +72,4 @@ And than the EOProduct with rechunk option in mapping :
     eop
 
 
-Rechunk only works if dimensions is renamed. Why ?
-
-.. note:: Some note with *mappings* and *other_mappings*
+.. note:: Rechunk only works if dimensions is renamed. Why ?

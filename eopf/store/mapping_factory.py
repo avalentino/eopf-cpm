@@ -1,21 +1,17 @@
 import re
 from abc import ABC, abstractmethod
-from typing import Any, Optional, TypeAlias, Union
+from typing import Any, Callable, Optional, Type, TypeAlias, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath, load_json_file
-
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
     MappingMissingError,
     MappingRegistrationError,
-    MappingRecognitionMissingError,
-    MissingArgumentError
+    RecognitionFunctionNotDefinedError,
 )
 from eopf.logging import EOLogging
-from eopf.store.product_recognition_factory import EOPFProductRecognitionFactory
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
@@ -26,8 +22,73 @@ MappingContentType: TypeAlias = dict[str, Any]
 EOConfiguration().register_requested_parameter("mapping__folder", default_value="store/mapping/")
 
 
-class EOPFAbstractMappingFactory(ABC):
+class EOProductRecognition(ABC):
+    @staticmethod
+    def guess_can_read(*args: Any, **kwargs: Any) -> Any:
+        """
+        Function that should contain the code for a mapping to recognize a given input product.
 
+        args should contain the path to the input product
+        """
+
+
+class EOPFAbstractProductRecognitionFactory(ABC):
+    @abstractmethod
+    def get_recognition_function(self, *args: Any, **kwargs: Any) -> Any:
+        pass
+
+    @abstractmethod
+    def register_recognition_function(self, *args: Any, **kwargs: Any) -> Any:
+        pass
+
+
+class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
+    function_uids: dict[str, Type[EOProductRecognition]] = dict()
+
+    @classmethod
+    def register_recognition_function(
+        cls,
+        *args: str,
+    ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
+        def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
+            for mapping in args:
+                cls.function_uids[mapping] = wrapped
+            return wrapped
+
+        return inner_register
+
+    @classmethod
+    def get_recognition_function(  # type: ignore
+        cls,
+        function_uid: Optional[str] = None,
+    ) -> Type[EOProductRecognition]:
+        if function_uid is not None:
+            if function_uid in cls.function_uids:
+                return cls.function_uids[function_uid]
+            raise RecognitionFunctionNotDefinedError(
+                f"Recognition function with uid : {function_uid} is not registered in the RecognitionFactory",
+            )
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
+class EORegexpProductRecognition(EOProductRecognition):
+    """
+    Example of a class with a product recognition function
+    """
+
+    def __init__(self) -> None:
+        pass
+
+    def guess_can_read(product_path) -> Any:  # type: ignore
+        """
+        Example function that checks if the product name matches a filename pattern
+        """
+        filename_pattern = "S3._OL_1_EFR.*SEN3|S03OLCEFR.*"
+        product_name = product_path.path.split("/")[-1]  # type: ignore
+        return re.match(filename_pattern, product_name) is not None
+
+
+class EOPFAbstractMappingFactory(ABC):
     @abstractmethod
     def get_mapping(self, *args: Any, **kwargs: Any) -> Any:
         pass
@@ -41,6 +102,9 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
     """
     Class allowing the matching of legacy products with mappings
     """
+
+    # Initialize the product recognition factory
+    my_pr_factory = EOPFProductRecognitionFactory()
 
     def __init__(self, mapping_path: Optional[Union[AnyPath, str]] = "default", **kwargs: Any) -> None:
         """
@@ -155,14 +219,19 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         product_path = AnyPath.cast(product_path, kwargs=kwargs)
         for json_mapping_path in self.mapping_set:
             mapping_content = load_json_file(json_mapping_path)
-            if self.guess_can_read(mapping_content, product_path, json_mapping_path):
+            if self.guess_can_read(mapping_content, product_path):
                 self._logger.debug(f"Found {json_mapping_path} for product {product_path}")
                 return mapping_content
 
         raise MappingMissingError(f"No mapping was found for product: {product_path}")
 
-    @staticmethod
-    def guess_can_read(mapping_content: MappingContentType, product_path: str | AnyPath, json_mapping_path, **kwargs: Any) -> bool:
+    @classmethod
+    def guess_can_read(
+        cls,
+        mapping_content: MappingContentType,
+        product_path: str | AnyPath,
+        **kwargs: Any,
+    ) -> bool:
         """
         Determine if a product given at product_path matches the current map contents given as mapping_content
 
@@ -181,23 +250,17 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         """
         product_path = AnyPath.cast(product_path, kwargs=kwargs)
         try:
-            logger = EOLogging().get_logger("eopf.mapping_factory") ###
             if FILENAME_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                logger.info(f"Current mapping: {json_mapping_path.path.split('/')[-1]} -> use regexp") ###
                 filename_pattern = mapping_content[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
                 return re.match(filename_pattern, product_path.basename) is not None
             elif FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                logger.info(f"Current mapping: {json_mapping_path.path.split('/')[-1]} -> use recognition function !!!!!")
-                # Initialize product recognition factory
                 function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
-                my_pr_factory = EOPFProductRecognitionFactory()
-                return my_pr_factory.get_recognition_function(function_uid)(product_path)
-        
+                return cls.my_pr_factory.get_recognition_function(function_uid).guess_can_read(product_path)
+
             else:
                 return False
         except Exception:
             return False
-        
 
     def register_mapping(self, path: str | AnyPath, **kwargs: Any) -> None:
         """

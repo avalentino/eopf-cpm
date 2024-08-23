@@ -197,16 +197,15 @@ class StoreWriteFailure(EOStoreException):
 class StoreReadFailure(EOStoreException):
     """Raised when a product can not be read by Store"""
 
+
 class RecognitionFunctionNotDefinedError(EOStoreException):
     """Raised when a product can not be read by Store"""
-
-class MappingRecognitionMissingError(EOStoreException):
-    """Raised when no mapping recognition data has been found"""
 
 
 """
 Accessors exceptions
 """
+
 
 class AccessorError(Exception):
     """Parent exception on all accessor exceptions"""

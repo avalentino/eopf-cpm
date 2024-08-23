@@ -20,18 +20,35 @@ def test_recognize_s3_product_with_pr_factory():
     function to see if the current mapping matches the input product and then return a boolean according 
     to the result.
     """
-    input_product = AnyPath("/home/mcolinde/Documents/DPR/CPM/data/products_to_validate/S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3")
+    USE_REMOTE_PRODUCT = False
 
+    product_name = "S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3"
+
+    if USE_REMOTE_PRODUCT:
+        path = osp.join("s3://cpm-input/cpm/s03", product_name)
+        S3_CONFIG = dict(
+            key=os.environ.get("S3_KEY"),
+            secret=os.environ.get("S3_SECRET"),
+            client_kwargs=dict(endpoint_url="https://s3.sbg.perf.cloud.ovh.net", region_name="sbg"),
+        )
+        product_url = AnyPath(path, **dict(S3_CONFIG))
+    else:
+        local_path = "/home/mcolinde/Documents/DPR/CPM/data/products_to_validate/"
+        product_url = osp.join(local_path, product_name)
+    
     path_to_fake_mapping_file =  osp.abspath(os.path.join(os.getcwd(), 'tests', 'data', 'test_mapping', 'S03OLCEFR.json'))
     
     # Register the test mapping file in a mapping factory
     my_mapping_factory = EOPFMappingFactory(default_mappings=False)
     my_mapping_factory.register_mapping(path_to_fake_mapping_file)
     
+    ss = EOSafeStore(product_url, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
+    product = ss.load("S3A_OL_1_EFR")
+    
     # Create a new SafeStore based on this mapping factory and then open input product with this new SafeStore
-    with EOSafeStore(url=input_product, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory)).open(
-        mode=eopf.common.constants.OpeningMode.OPEN
-    ) as st:
-        product = st.load("S3B_OL_1_EFR")
+    # with EOSafeStore(url=product_url, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory)).open(
+    #     mode=eopf.common.constants.OpeningMode.OPEN
+    # ) as st:
+    #     product = st.load("S3B_OL_1_EFR")
     
     assert product

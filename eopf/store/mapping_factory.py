@@ -146,14 +146,14 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         product_path = AnyPath.cast(product_path, kwargs=kwargs)
         for json_mapping_path in self.mapping_set:
             mapping_content = load_json_file(json_mapping_path)
-            if self.guess_can_read(mapping_content, product_path):
+            if self.guess_can_read(mapping_content, product_path, json_mapping_path):
                 self._logger.debug(f"Found {json_mapping_path} for product {product_path}")
                 return mapping_content
 
         raise MappingMissingError(f"No mapping was found for product: {product_path}")
 
     @staticmethod
-    def guess_can_read(mapping_content: MappingContentType, product_path: str | AnyPath, **kwargs: Any) -> bool:
+    def guess_can_read(mapping_content: MappingContentType, product_path: str | AnyPath, json_mapping_path, **kwargs: Any) -> bool:
         """
         Determine if a product given at product_path matches the current map contents given as mapping_content
 
@@ -174,13 +174,11 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         try:
             logger = EOLogging().get_logger("eopf.mapping_factory") ###
             if FILENAME_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                logger.info("USING REGEXP FROM MAPPING...") ###
+                logger.info(f"Current mapping: {json_mapping_path.path.split('/')[-1]} -> use regexp") ###
                 filename_pattern = mapping_content[MAPPING_RECOGNITION_SECTION][FILENAME_RECO]
                 return re.match(filename_pattern, product_path.basename) is not None
             elif FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
-                # TBD Mathieu
-                logger.info(f"PRODUCT PATH: {product_path}")
-                logger.info("LAUNCHING FUNCTION RECOGNITION...") ###
+                logger.info(f"Current mapping: {json_mapping_path.path.split('/')[-1]} -> use recognition function !!!!!")
                 # Initialize product recognition factory
                 function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
                 my_pr_factory = EOPFProductRecognitionFactory()

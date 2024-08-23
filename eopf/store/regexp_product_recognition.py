@@ -9,14 +9,11 @@ class EORegexpProductRecognition(EOProductRecognition):
         pass
     
     @EOPFProductRecognitionFactory.register_recognition_function("regexp_recognition")
-    def apply_recognition(self, product_path):
+    def apply_recognition(product_path):
         """
         Example function that checks if the product name matches a filename pattern
         """
-        from eopf.logging import EOLogging
-        logger = EOLogging().get_logger("eopf.mapping_factory") ###
-        logger.info(f"INSIDE FUNCTION: {product_path}")
-        
+        print("Test inside recognition function !!!")
         filename_pattern = "S3._OL_0_EFR.*SEN3|S03OLCEFR.*"
         product_name = product_path.path.split("/")[-1]
         return re.match(filename_pattern, product_name) is not None

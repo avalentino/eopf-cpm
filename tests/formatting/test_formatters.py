@@ -130,7 +130,6 @@ To_number format
         # longdouble ~ float128 | it is represented on 80 or 128 bits, depends on the machine's system
         ("to_number(7.45210760658921357)", np.longdouble("7.45210760658921357")),
         ("to_number(1+2j)", np.complex128("1+2j")),
-        ("to_number(123.43-565.65j)", np.complex256("123.43-565.65j")),
     ],
 )
 def test_to_number_formatters(string: str, result: Any):

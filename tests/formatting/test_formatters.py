@@ -1,6 +1,7 @@
 import os
 from typing import Any
 
+import numpy as np
 import pytest
 
 from eopf.common import xml_utils
@@ -112,17 +113,28 @@ To_number format
     "string, result",
     [
         ("to_number(342423.54)", 342423.54),
+        ("to_number(22132)", 22132),
         ("to_number(124)", 124),
         ("to_number(0)", 0),
-        ("to_number(1.65765)", 1.65765),
-        ("to_number(22132)", 22132),
+        ("to_number(255)", np.uint8("255")),
+        ("to_number(65535)", np.uint16("65535")),
+        ("to_number(4294967295)", np.uint32("4294967295")),
+        ("to_number(18446744073709551615)", np.uint64("18446744073709551615")),
+        ("to_number(-127)", np.int8("-127")),
+        ("to_number(-32767)", np.int16("-32767")),
+        ("to_number(-2147483647)", np.int32("-2147483647")),
+        ("to_number(-9223372036854775807)", np.int64("-9223372036854775807")),
+        ("to_number(-6.104e-05)", np.float16("-6.104e-05")),
+        ("to_number(1.65765)", np.float32("1.65765")),
+        ("to_number(5.326789641462432)", np.float64("5.326789641462432")),
+        # longdouble ~ float128 | it is represented on 80 or 128 bits, depends on the machine's system
+        ("to_number(7.45210760658921357)", np.longdouble("7.45210760658921357")),
+        ("to_number(1+2j)", np.complex128("1+2j")),
+        ("to_number(123.43-565.65j)", np.complex256("123.43-565.65j")),
     ],
 )
 def test_to_number_formatters(string: str, result: Any):
     name, formatter, subpath = EOFormatterFactory().get_formatter(string)
-    print(name)
-    print(formatter)
-    print(subpath)
     if formatter:
         assert formatter.format(subpath) == result
 

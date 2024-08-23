@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import zarr
 import zarr.hierarchy
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.common.dtree_utils import create_dtree_from_zarr_group, open_datatree
 from eopf.common.file_utils import AnyPath

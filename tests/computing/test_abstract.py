@@ -4,9 +4,9 @@ from unittest import mock
 import numpy as np
 import pytest
 from dask import array as da
-from datatree import DataTree
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit

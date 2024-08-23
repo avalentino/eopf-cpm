@@ -4,7 +4,7 @@ from typing import Any, Dict, Optional, cast
 
 import dask.array as da
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 import eopf.common.constants
 from eopf.computing.abstract import (

@@ -5,7 +5,7 @@ from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME

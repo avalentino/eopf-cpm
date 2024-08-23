@@ -2,7 +2,7 @@ from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import eopf_breakpoint_decorator

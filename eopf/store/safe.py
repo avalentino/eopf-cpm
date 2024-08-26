@@ -116,7 +116,7 @@ class EOSafeStore(EOProductStore):
         self._short_names_map: dict[str, str] = dict()
         self._attrs_map: dict[str, Any] = dict()
         self._data_map: dict[str, Any] = dict()
-        self._coords_dict: dict[str, list[Any]] = dict()
+        self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: list()}
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()

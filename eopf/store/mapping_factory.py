@@ -23,12 +23,11 @@ EOConfiguration().register_requested_parameter("mapping__folder", default_value=
 
 
 class EOProductRecognition(ABC):
-    @staticmethod
-    def guess_can_read(*args: Any, **kwargs: Any) -> Any:
+
+    @abstractmethod
+    def guess_can_read(self, product_path: AnyPath) -> bool:
         """
         Function that should contain the code for a mapping to recognize a given input product.
-
-        args should contain the path to the input product
         """
 
 
@@ -79,13 +78,69 @@ class EORegexpProductRecognition(EOProductRecognition):
     def __init__(self) -> None:
         pass
 
-    def guess_can_read(product_path) -> Any:  # type: ignore
+    def guess_can_read(self, product_path: AnyPath) -> bool:
         """
         Example function that checks if the product name matches a filename pattern
         """
         filename_pattern = "S3._OL_1_EFR.*SEN3|S03OLCEFR.*"
-        product_name = product_path.path.split("/")[-1]  # type: ignore
+        product_name = product_path.path.split("/")[-1]
         return re.match(filename_pattern, product_name) is not None
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD14")
+class EOS02MSIL2APSD14Recognition(EOProductRecognition):
+    """
+    Example of a class with a product recognition function
+    """
+
+    def __init__(self) -> None:
+        pass
+
+    def guess_can_read(self, product_path: AnyPath) -> bool:
+        """
+        Recognise L2A as defined by PSD 14
+        """
+        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
+        mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
+        if mtd_msil2a_path.exists():
+            import xml.etree.ElementTree as ET
+
+            tree = ET.parse(str(mtd_msil2a_path))
+            root = tree.getroot()
+            if "psd-14" in root.tag:
+                return True
+            else:
+                return False
+        else:
+            raise KeyError(f"Can not recognise product {product_path}")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD15")
+class EOS02MSIL2APSD15Recognition(EOProductRecognition):
+    """
+    Example of a class with a product recognition function
+    """
+
+    def __init__(self) -> None:
+        pass
+
+    def guess_can_read(self, product_path: AnyPath) -> bool:
+        """
+        Recognise L2A as defined by PSD 14
+        """
+        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
+        mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
+        if mtd_msil2a_path.exists():
+            import xml.etree.ElementTree as ET
+
+            tree = ET.parse(str(mtd_msil2a_path))
+            root = tree.getroot()
+            if "psd-15" in root.tag:
+                return True
+            else:
+                return False
+        else:
+            raise KeyError(f"Can not recognise product {product_path}")
 
 
 class EOPFAbstractMappingFactory(ABC):
@@ -225,9 +280,8 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
         raise MappingMissingError(f"No mapping was found for product: {product_path}")
 
-    @classmethod
     def guess_can_read(
-        cls,
+        self,
         mapping_content: MappingContentType,
         product_path: str | AnyPath,
         **kwargs: Any,
@@ -255,8 +309,8 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 return re.match(filename_pattern, product_path.basename) is not None
             elif FUNCTION_RECO in mapping_content[MAPPING_RECOGNITION_SECTION]:
                 function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
-                return cls.my_pr_factory.get_recognition_function(function_uid).guess_can_read(product_path)
-
+                recognition_cls = self.my_pr_factory.get_recognition_function(function_uid)
+                return recognition_cls().guess_can_read(product_path)
             else:
                 return False
         except Exception:

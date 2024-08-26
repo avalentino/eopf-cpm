@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S2._MSIL2A_.*SAFE|S02MSIL2A.*",
+        "function_uid": "rec_S02MSIL2A_PSD15",
         "product_type": "S02MSIL2A",
         "version": "04.00"
     },
@@ -3259,7 +3259,7 @@
     },
     "xml_mapping": {
         "namespace": {
-            "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
+            "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
         },
         "xmltp_angles": {
             "step_x_angle": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/COL_STEP",
@@ -3272,18 +3272,18 @@
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "tile_namespaces": {
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
     },
     "datastrip_namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gpython -m mypyml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Datastrip_Metadata.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "manifest_template_path": {

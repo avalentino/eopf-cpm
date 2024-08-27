@@ -93,9 +93,6 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
     Example of a class with a product recognition function
     """
 
-    def __init__(self) -> None:
-        pass
-
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
         Recognise L2A as defined by PSD 14
@@ -103,11 +100,13 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
         if mtd_msil2a_path.exists():
-            import xml.etree.ElementTree as ET
+            from lxml import etree
 
-            tree = ET.parse(str(mtd_msil2a_path))
-            root = tree.getroot()
-            if "psd-14" in root.tag:
+            with mtd_msil2a_path.open() as xml_fobj:
+                xml_str = xml_fobj.read()
+
+            tree = etree.fromstring(xml_str)
+            if "psd-14" in tree.tag:
                 return True
             else:
                 return False
@@ -131,11 +130,13 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
         if mtd_msil2a_path.exists():
-            import xml.etree.ElementTree as ET
+            from lxml import etree
 
-            tree = ET.parse(str(mtd_msil2a_path))
-            root = tree.getroot()
-            if "psd-15" in root.tag:
+            with mtd_msil2a_path.open() as xml_fobj:
+                xml_str = xml_fobj.read()
+
+            tree = etree.fromstring(xml_str)
+            if "psd-15" in tree.tag:
                 return True
             else:
                 return False

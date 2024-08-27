@@ -858,11 +858,43 @@ def TRIGGER_YAML_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
+    )
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_DATATREE_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["general_configuration"]["triggering__use_datatree"] = True
+    data["general_configuration"]["triggering__validate_run"] = True
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["breakpoints"]["folder"] = os.path.join(
+        OUTPUT_DIR,
+        data["breakpoints"]["folder"] + "_datatree",
     )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
@@ -886,11 +918,12 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
-        data["breakpoints"]["folder"],
+        data["breakpoints"]["folder"] + "_container",
     )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
@@ -914,6 +947,7 @@ def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
@@ -941,6 +975,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
     data["I/O"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
     data["I/O"]["input_products"][0]["store_type"] = "zarr"

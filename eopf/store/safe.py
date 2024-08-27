@@ -437,7 +437,6 @@ class EOSafeStore(EOProductStore):
                         if len(eo_obj.dims) == 0:
                             self._logger.warning(
                                 f"EOVariable with description:{eo_obj_description}; is missing dimensions",
-                                MappingMissingDimensionsWarning,
                             )
                             return eo_obj
                         else:
@@ -768,15 +767,15 @@ class EOSafeStore(EOProductStore):
         """
         Closes the store
         """
-        super().close()
-
-        self._is_loaded = False
-        self._mapping = {}
-        self._eov_kwargs = {}
-        self._mapping_manager = EOPFMappingManager()
-        self._short_names_map = {}
-        self._attrs_map = {}
-        self._data_map = {}
-        self._coords_dict = {}
-        self._eop = None
-        self.close_accessors()
+        if self.is_open():
+            super().close()
+            self._is_loaded = False
+            self._mapping = {}
+            self._eov_kwargs = {}
+            self._mapping_manager = EOPFMappingManager()
+            self._short_names_map = {}
+            self._attrs_map = {}
+            self._data_map = {}
+            self._coords_dict = {}
+            self._eop = None
+            self.close_accessors()

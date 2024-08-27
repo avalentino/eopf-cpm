@@ -190,13 +190,16 @@ class EOPFAbstractMappingManager(ABC):
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]: ...
 
     @abstractmethod
     def parse_shortnames(
         self,
+        product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
         **kwargs: Any,
     ) -> Optional[dict[str, str]]: ...
 
@@ -359,6 +362,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         self,
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
         **kwargs: Any,
     ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]:
         """
@@ -370,6 +374,10 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             path to the product, needed for the find formatters in the mapping
         product_type: Optional[str] = None
             the type of the product
+        processing_version: Optional[str] = None
+            the processing_version of the product_type
+        kwargs:
+            kwargs relevant to AnyPath
 
         Returns
         -------
@@ -385,6 +393,8 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         try:
             unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
                 product_path=self._url,
+                product_type=product_type,
+                processing_version=processing_version,
             )
         except MappingMissingError:
             unparsed_map = None
@@ -399,13 +409,41 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
     def parse_shortnames(
         self,
+        product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
         **kwargs: Any,
     ) -> Optional[dict[str, str]]:
+        """
+        Retrieve the map and return short_names dict
+
+        Parameters
+        ----------
+        product_url : Optional[Union[AnyPath, str]]
+            path to the product, needed for the find formatters in the mapping
+        product_type: Optional[str] = None
+            the type of the product
+        processing_version: Optional[str] = None
+            the processing_version of the product_type
+        kwargs:
+            kwargs relevant to AnyPath
+
+        Returns
+        -------
+        Optional[dict[str, str]]
+
+        """
+        # retrieve the product name from the path
+        if product_url is not None:
+            self._url = AnyPath.cast(product_url, kwargs=kwargs)
         self._type = product_type
         # get the unparsed map from the factory, we only have the type in our case
         try:
-            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(product_path=self._url)
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
+                product_path=self._url,
+                product_type=product_type,
+                processing_version=processing_version,
+            )
         except MappingMissingError:
             unparsed_map = None
 

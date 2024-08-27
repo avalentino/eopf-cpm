@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SL_2_LST.*SEN3|S03SLSLST.*",
         "product_type": "S03SLSLST",
-        "version": "004"
+        "processing_version": "004"
     },
     "chunk_sizes": {
         "rows_in": 601,

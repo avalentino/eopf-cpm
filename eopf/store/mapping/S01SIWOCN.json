@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S1._IW_OCN__2S.*SAFE|S01SIWOCN.*",
         "product_type": "S01SIWOCN",
-        "version": "003.40"
+        "processing_version": "003.40"
     },
     "data_mapping": [
         {

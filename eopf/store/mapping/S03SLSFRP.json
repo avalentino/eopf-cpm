@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SL_2_FRP.*SEN3|S03SLSFRP.*",
         "product_type": "S03SLSFRP",
-        "version": "001"
+        "processing_version": "001"
     },
     "chunk_sizes": {
         "rows_an": 1200,

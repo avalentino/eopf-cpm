@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._DO_0_DOP.*SEN3|S03DORDOP.*",
         "product_type": "S03DORDOP",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

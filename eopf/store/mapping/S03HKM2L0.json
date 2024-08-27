@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._TM_0_HKM2.*SEN3|S03HKM2L0.*",
         "product_type": "S03HKM2L0",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

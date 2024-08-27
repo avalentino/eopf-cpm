@@ -1,5 +1,6 @@
 import re
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from typing import Any, Callable, Optional, Type, TypeAlias, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
@@ -9,17 +10,43 @@ from eopf.exceptions.errors import (
     MappingDefinitionError,
     MappingMissingError,
     MappingRegistrationError,
+    MissingArgumentError,
     RecognitionFunctionNotDefinedError,
 )
 from eopf.logging import EOLogging
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
+PRODUCT_TYPE_REGOCNITION = "product_type"
+VERSION_RECOGNITION = "processing_version"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
 
 EOConfiguration().register_requested_parameter("mapping__folder", default_value="store/mapping/")
+
+
+@dataclass()
+class MapDescription:
+    """Class to define the description of a mapping"""
+
+    path: AnyPath
+    product_type: str
+    processing_version: str
+
+    def __init__(self, path: AnyPath, product_type: str, processing_version: str):
+        self.path = path
+        self.product_type = product_type
+        self.processing_version = processing_version
+
+    def __eq__(self, other: Any) -> bool:
+        return other and self.path == other.path and self.processing_version == other.processing_version
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
+
+    def __hash__(self) -> int:
+        return hash((self.product_type, self.processing_version))
 
 
 class EOProductRecognition(ABC):
@@ -125,7 +152,7 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
-        Recognise L2A as defined by PSD 14
+        Recognise L2A as defined by PSD 15
         """
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
@@ -175,7 +202,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
         """
         self._logger = EOLogging().get_logger("eopf.mapping_factory")
-        self.mapping_set: set[AnyPath] = set()
+        self.mapping_set: set[MapDescription] = set()
         if mapping_path == "default":
             # use the default mappings
             eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
@@ -249,11 +276,33 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 raise MappingDefinitionError(
                     f"Map at: {str(map_path)}; doest not have any product recognition method specified",
                 )
-            self.mapping_set.add(map_path)
+
+            if PRODUCT_TYPE_REGOCNITION not in json_data[MAPPING_RECOGNITION_SECTION]:
+                raise MappingDefinitionError(
+                    f"Map at: {str(map_path)}; doest not have any product_type defined",
+                )
+
+            if VERSION_RECOGNITION not in json_data[MAPPING_RECOGNITION_SECTION]:
+                raise MappingDefinitionError(
+                    f"Map at: {str(map_path)}; does not have any processing_version defined",
+                )
+
+            map_description = MapDescription(
+                path=map_path,
+                product_type=json_data[MAPPING_RECOGNITION_SECTION][PRODUCT_TYPE_REGOCNITION],
+                processing_version=json_data[MAPPING_RECOGNITION_SECTION][VERSION_RECOGNITION],
+            )
+            self.mapping_set.add(map_description)
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}")
 
-    def get_mapping(self, product_path: str | AnyPath, **kwargs: Any) -> Optional[MappingContentType]:
+    def get_mapping(
+        self,
+        product_path: Optional[str | AnyPath] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[MappingContentType]:
         """
         Get the mapping contents assoaciated with a product at product_path
 
@@ -272,12 +321,28 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         ----------
         mapping contents Optional[MappingContentType]
         """
-        product_path = AnyPath.cast(product_path, kwargs=kwargs)
-        for json_mapping_path in self.mapping_set:
-            mapping_content = load_json_file(json_mapping_path)
-            if self.guess_can_read(mapping_content, product_path):
-                self._logger.debug(f"Found {json_mapping_path} for product {product_path}")
-                return mapping_content
+        if product_path is not None:
+            product_path = AnyPath.cast(product_path, kwargs=kwargs)
+        for mapping_description in self.mapping_set:
+            if product_path is not None:
+                mapping_content = load_json_file(mapping_description.path)
+                if self.guess_can_read(mapping_content, product_path):
+                    self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
+                    return mapping_content
+            elif (product_type is not None) and (processing_version is not None):
+                if (product_type == mapping_description.product_type) and (
+                    processing_version == mapping_description.processing_version
+                ):
+                    mapping_content = load_json_file(mapping_description.path)
+                    self._logger.debug(
+                        f"Found {mapping_description.path} for product_type {product_type}",
+                        f" with processing_version {processing_version}",
+                    )
+                    return mapping_content
+            else:
+                raise MissingArgumentError(
+                    "One must provider the product_path or the product_type and processing_version",
+                )
 
         raise MappingMissingError(f"No mapping was found for product: {product_path}")
 

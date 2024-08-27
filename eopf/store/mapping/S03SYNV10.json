@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SY_2_V10.*SEN3|S3SYNV10.*",
         "product_type": "S03SYNV10",
-        "version": "001"
+        "processing_version": "001"
     },
     "chunk_sizes": {
         "latitude": 10080,

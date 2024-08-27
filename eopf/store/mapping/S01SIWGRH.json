@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S1._IW_GRDH_1.*SAFE|S01SIWGRH.*",
         "product_type": "S01SIWGRH",
-        "version": "003.51"
+        "processing_version": "003.51"
     },
     "data_mapping": [
         {

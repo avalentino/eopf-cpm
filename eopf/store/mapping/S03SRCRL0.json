@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SR_0_CAL.*SEN3|S03SRCRL0.*",
         "product_type": "S03SRCRL0",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

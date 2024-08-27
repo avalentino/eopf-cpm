@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\\.[0-9]{2}|S02MSIL0_*",
         "product_type": "S02MSIL0_",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

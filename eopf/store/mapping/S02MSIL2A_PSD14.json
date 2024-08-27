@@ -2,7 +2,7 @@
     "recognition": {
         "function_uid": "rec_S02MSIL2A_PSD14",
         "product_type": "S02MSIL2A",
-        "version": "04.00"
+        "processing_version": "04.00"
     },
     "chunk_sizes": {
         "y_10m": 1830,

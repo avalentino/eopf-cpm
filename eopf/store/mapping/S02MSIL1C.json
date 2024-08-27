@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S2._MSIL1C_.*SAFE|S02MSIL1C.*",
         "product_type": "S02MSIL1C",
-        "version": "04.00"
+        "processing_version": "04.00"
     },
     "chunk_sizes": {
         "y_10m": 1830,

@@ -164,6 +164,7 @@ class EOSafeStore(EOProductStore):
         Raises
         -------
         EOVariableAssignCoordsError
+        MappingDefinitionError
 
         Returns
         -------
@@ -172,6 +173,8 @@ class EOSafeStore(EOProductStore):
 
         coords_dict = dict()
         coords_attrs = dict()
+        if namespace not in self._coords_dict:
+            raise MappingDefinitionError(f"Coordinates namespace: {namespace} was not defined")
 
         try:
             for coord_description in self._coords_dict[namespace]:

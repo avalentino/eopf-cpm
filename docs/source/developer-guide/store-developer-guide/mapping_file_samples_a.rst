@@ -203,3 +203,15 @@ As you can see now the new EOProduct has data in the Coordinates property of the
 
 
 .. note:: The matching between coordinates (items that start with "coords:" for target path) and variables is based on the dimensions specified in "transform":"dimensions" section of the JSON mapping file.
+
+The mapping mechanism supports having multiple coordinates with the same name, but not multiple dimensions with the same name.
+To handle this, is possible to use different namespaces when the target path of a **coord** is specified.
+
+The target_path of a coordinate description needs to follow these patterns: 
+
+- **without namespace:** coords:coord_name; where coord_name is defined as regex \w+
+
+- **with namespace:** coords:namespace:coord_name; where coord_name and namespace are defined as regex \w+
+
+For example you could use "target_path": "coords:measurements/burst_1:latitude", then the EOSafeStore will store the latitude coordinate under a list  given by the name of the namespace measurements/burst_1.
+If no namespace is specified a default namespace called "global" is inferred. Using "target_path": "coords:latitude" , latitude coord will be stored in "global" namespace.

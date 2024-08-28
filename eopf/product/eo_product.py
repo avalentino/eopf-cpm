@@ -1,5 +1,5 @@
 import copy
-from pathlib import Path
+from pathlib import Path, PosixPath
 from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
 from warnings import warn
 
@@ -55,6 +55,8 @@ class EOProduct(EOGroup):
         product_type: Optional[str] = None,
         strict: bool = False,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
+        parent: Optional["EOObject"] = None,
+        eo_path: Optional["str"] = None,
         **kwargs: Any,
     ) -> None:
         """
@@ -71,6 +73,9 @@ class EOProduct(EOGroup):
         kwargs
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
+        if parent is not None:
+            self.parent = parent
+        self.eo_path: str | None = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
         self.__short_names: dict[str, str] = {}
@@ -277,7 +282,23 @@ class EOProduct(EOGroup):
                 short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
                 if short_names is None:
                     raise KeyError(f"No shortnames found for type {product_type}")
-                return short_names
+                if self.eo_path is None:
+                    return short_names
+                else:
+                    eop_eo_path = PosixPath(self.eo_path)
+                    cur_prod_short_names = dict()
+                    for k, v in short_names.items():
+                        cur_path = PosixPath(v)
+
+                        try:
+                            prod_rel_path = cur_path.relative_to(eop_eo_path)
+                        except ValueError:
+                            prod_rel_path = None
+                        if prod_rel_path is not None:
+                            cur_prod_short_names[k] = str(prod_rel_path)
+
+                    return cur_prod_short_names
+
             except (KeyError, MappingMissingError):
                 self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
                 warn(NoMappingFile(f"No mapping for {product_type}"))

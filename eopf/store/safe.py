@@ -732,6 +732,7 @@ class EOSafeStore(EOProductStore):
                         attrs=root_obj.attrs,
                         product_type=product_type,
                         mapping_manager=eop_mapping_manager,
+                        parent=None,
                         **eop_kwargs,
                     )
                 else:
@@ -764,6 +765,7 @@ class EOSafeStore(EOProductStore):
                             attrs=new_attrs,
                             product_type=product_type,
                             mapping_manager=eop_mapping_manager,
+                            eo_path=eo_path,
                             **eop_kwargs,
                         )
                     else:

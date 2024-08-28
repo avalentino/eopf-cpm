@@ -347,6 +347,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         self._recognize_child_group(group, new_group_name)
         # Add it to the memory group list
         self._groups[new_group_name] = group
+        group.parent = self
         return group
 
     def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
@@ -406,6 +407,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                 self._recognize_child_variable(data, name)
                 variable = data
         self._variables[name] = variable
+        variable.parent = self
 
         return variable
 

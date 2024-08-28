@@ -92,6 +92,11 @@ class EOObject(EOAbstract, ABC):
         """
         return self._parent
 
+    @parent.setter
+    def parent(self, parent: "EOObject") -> None:
+        """Set parent of current EOObject"""
+        self._parent = parent
+
     # docstr-coverage: inherited
     @property
     def path(self) -> str:

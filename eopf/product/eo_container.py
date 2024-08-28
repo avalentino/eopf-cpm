@@ -117,6 +117,7 @@ class EOContainer(EOObject):
 
                     # add product/container to current object
                     self._prod_dict[key] = value
+                    value.parent = self
                     self._add_product_to_links(value)
 
             elif isinstance(value, (EOVariable, EOGroup)):

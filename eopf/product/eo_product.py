@@ -278,30 +278,37 @@ class EOProduct(EOGroup):
         """
 
         if product_type not in ["", " ", "\x00"]:
+
+            mapping_short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
+            if mapping_short_names is None:
+                self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
+                return {}
+
             try:
-                short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
-                if short_names is None:
-                    raise KeyError(f"No shortnames found for type {product_type}")
                 if self.eo_path is None:
-                    return short_names
+                    return mapping_short_names
                 else:
-                    eop_eo_path = PosixPath(self.eo_path)
+                    eop_path = PosixPath(self.eo_path)
                     cur_prod_short_names = dict()
-                    for k, v in short_names.items():
-                        cur_path = PosixPath(v)
+                    for k, v in mapping_short_names.items():
+                        short_name_path = PosixPath(v)
 
                         try:
-                            prod_rel_path = cur_path.relative_to(eop_eo_path)
+                            # mapping short names have absolute path to the root defined in the mapping
+                            # EOProduct might not be the root, hence we have to retrieve the short_names
+                            # which are related to the current EOProduct
+                            cur_prod_path = short_name_path.relative_to(eop_path)
                         except ValueError:
-                            prod_rel_path = None
-                        if prod_rel_path is not None:
-                            cur_prod_short_names[k] = str(prod_rel_path)
+                            cur_prod_path = None
+                        if cur_prod_path is not None:
+                            cur_prod_short_names[k] = str(cur_prod_path)
 
                     return cur_prod_short_names
 
             except (KeyError, MappingMissingError):
                 self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
                 warn(NoMappingFile(f"No mapping for {product_type}"))
+
         return {}
 
     @property

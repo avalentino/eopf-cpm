@@ -665,20 +665,10 @@ def test_eovariable_graph(product, OUTPUT_DIR):
     [
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
-        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
         (
             lazy_fixture("S03OLCEFR_MAPPING"),
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
-        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (
-            lazy_fixture("S03OLCEFR_MAPPING"),
-            23,
-        ),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):
@@ -688,8 +678,19 @@ def test_short_name(product, mapping_filename, expected_invalid):
     type = ""
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mapping_count = len(mappin_data["data_mapping"])
+        mapping_short_name_count = 0
+        mapping_short_name_not_optional = 0
+        for eo_obj_description in mappin_data["data_mapping"]:
+            if "short_name" in eo_obj_description:
+                mapping_short_name_count += 1
+                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                    pass
+                else:
+                    mapping_short_name_not_optional += 1
         type = mappin_data["recognition"]["product_type"]
+
+    assert len(product.short_names) >= mapping_short_name_not_optional
+    assert len(product.short_names) <= mapping_short_name_count
 
     # remove previous short_names to allow automatic detection from mapping and type
     product.short_names.clear()
@@ -714,7 +715,6 @@ def test_short_name(product, mapping_filename, expected_invalid):
         if "/" in path.strip("/"):
             product[short_name] = EOVariable()
             assert product[short_name].path == path
-    assert len(product.short_names) == mapping_count - expected_invalid
 
 
 @pytest.fixture

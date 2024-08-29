@@ -85,6 +85,9 @@ class EOContainer(EOObject):
         if len(key) == 0:
             raise KeyError("Empty key is not accepted in eocontainer")
 
+        if not isinstance(value, (EOProduct, EOContainer, EOVariable, EOGroup)):
+            raise NotImplementedError("Only EOProduct, EOContainer, EOVariable, EOGroup can be added to an EOContainer")
+
         try:
             sub_key = key.lstrip("/").rstrip("/").split("/")
             sub_obj: EOContainer | EOProduct
@@ -99,9 +102,15 @@ class EOContainer(EOObject):
                 else:
                     # add the EOProduct/EOContainer under current EOProduct
 
-                    # if len(value.name) == 0:
-                    #     #raise KeyError("Products with empty name are not accepted in eocontainer")
-                    #     pass
+                    if (
+                        ("stac_discovery" not in value.attrs)
+                        or ("properties" not in value.attrs["stac_discovery"])
+                        or ("product:type" not in value.attrs["stac_discovery"]["properties"])
+                    ):
+                        raise KeyError("Products/Containers must have product:type attr defined")
+
+                    if len(value.name) == 0:
+                        raise KeyError("Products/Container with empty name are not accepted in eocontainer")
 
                     # Test the incoming product type
                     if len(self._prod_dict) != 0:
@@ -120,7 +129,8 @@ class EOContainer(EOObject):
                     value.parent = self
                     self._add_product_to_links(value)
 
-            elif isinstance(value, (EOVariable, EOGroup)):
+            else:
+                # isinstance(value, (EOVariable, EOGroup)):
                 # EOVariables can not be attached to EOContainers
                 # hence, we need to discover a descendant EOProduct and attach the EOV to it
                 i = 0
@@ -137,10 +147,6 @@ class EOContainer(EOObject):
                 # attach the EOV to the EOP
                 eop_path = "/".join(sub_key[i:])
                 sub_obj[eop_path] = value
-
-            else:
-                # not treated
-                raise NotImplementedError(f"Can not add obj of type {type(value)} to an EOContainer")
 
         except Exception as err:
             raise EOContainerSetitemError(f"EOContainer setitem error: {err}")

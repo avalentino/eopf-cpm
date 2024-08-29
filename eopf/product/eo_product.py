@@ -330,8 +330,18 @@ class EOProduct(EOGroup):
 
         if len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(intype)
-            self.dump_short_names_to_variables()
+            short_names = self._get_short_names(intype)
+            if short_names == {}:
+                self._logger.warning(
+                    f"No mapping file found for product_type {intype}",
+                )
+                warn(
+                    "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
+                    NoMappingFile,
+                )
+            else:
+                self.__short_names = short_names
+                self.dump_short_names_to_variables()
 
     def set_type(
         self,

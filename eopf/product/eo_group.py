@@ -292,8 +292,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
-        if is_absolute_eo_path(key):
-            raise KeyError("__contains__ can't take an absolute path as argument")
         direct_key, subkey = downsplit_eo_path(key)
         if direct_key in self._variables:
             return subkey is None

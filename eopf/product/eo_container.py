@@ -4,6 +4,7 @@ from typing import (
     Iterable,
     Iterator,
     KeysView,
+    List,
     Optional,
     Self,
     Union,
@@ -15,6 +16,7 @@ import numpy as np
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import is_last
 from eopf.exceptions import StoreMissingAttr
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
@@ -117,12 +119,6 @@ class EOContainer(EOObject):
     def __len__(self) -> int:
         return len(self._prod_dict)
 
-    def __str__(self) -> str:
-        return self.__repr__()
-
-    def __repr__(self) -> str:
-        return f"[EOContainer]{hex(id(self))}"
-
     def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current container displaying the tree.
 
@@ -144,23 +140,26 @@ class EOContainer(EOObject):
 
         return final_str
 
-    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+    def _print_tree_structure(
+        self,
+        buffer: List[str],
+        obj: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
+        level: int,
+        detailed: bool,
+    ) -> None:
         if isinstance(obj, tuple):
             cont = obj[1]
         else:
             cont = obj
         if not isinstance(cont, EOContainer):
             return
-        if level > 0:
-            indent = "|" + " " * level
-        else:
-            indent = ""
-        for v in cont.items():
-            if isinstance(v[1], EOProduct):
-                print(f"{indent}└───Product {v[0]}")
-            else:
-                print(f"{indent}└───Container {v[0]}")
-            v[1]._print_tree_structure(v, level + 1, detailed)
+
+        fill, pre = EOObject._compute_tree_indents(continues)
+        buffer.append(f"{pre}Container({cont.name})")
+        level += 1
+        for var, last in is_last(cont.values()):
+            var._print_tree_structure(var, continues + (not last,), level, detailed)
 
     def items(self) -> ItemsView[str, "EOProduct" | Self]:
         yield from self._prod_dict.items()

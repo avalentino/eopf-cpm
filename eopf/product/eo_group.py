@@ -5,6 +5,7 @@ from warnings import warn
 
 from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import is_last
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.logging import EOLogging
 from eopf.product.eo_object import EOObject, EOObjectWithDims
@@ -205,12 +206,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     def __len__(self) -> int:
         return len(set(self))
 
-    def __str__(self) -> str:
-        return self.__repr__()
-
-    def __repr__(self) -> str:
-        return f"[EOGroup]{hex(id(self))}"
-
     def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
         """Returns the html representation of the current group displaying the tree.
 
@@ -233,25 +228,33 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
     def _print_tree_structure(
         self,
+        buffer: List[str],
         group: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
         level: int,
         detailed: bool,
     ) -> None:
+
         if isinstance(group, tuple):
             group = group[1]
         if not isinstance(group, EOGroup):
             return
-        if level > 0:
-            indent = "|" + " " * level
-        else:
-            indent = ""
-        for v in group.variables:
-            print(f"{indent}└───Variable {v[0]}")
-            v[1]._print_tree_structure(v[1], level + 1, detailed)
 
-        for g in group.groups:
-            print(f"{indent}├───Group {g[0]}")
-            self._print_tree_structure(g[1], level + 2, detailed)
+        fill, pre = EOObject._compute_tree_indents(continues)
+
+        if self.is_root:
+            buffer.append(f"{pre}{group.name}")
+        else:
+            buffer.append(f"{pre}Group({group.name})")
+
+        # Do we print the attributes in case of detailed ?
+        level += 1
+
+        for var, last in is_last(group._variables.values()):
+            var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
+
+        for grp, last in is_last(group._groups.values()):
+            self._print_tree_structure(buffer, grp, continues + (not last,), level, detailed)
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product

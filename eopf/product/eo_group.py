@@ -1,9 +1,10 @@
 import copy
+import pprint
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
+from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH, Style
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
 from eopf.exceptions.errors import EOGroupInvalidRequestError
@@ -234,7 +235,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         level: int,
         detailed: bool,
     ) -> None:
-
+        style = Style()
         if isinstance(group, tuple):
             group = group[1]
         if not isinstance(group, EOGroup):
@@ -242,12 +243,23 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         fill, pre = EOObject._compute_tree_indents(continues)
 
-        if self.is_root:
+        if group.is_root:
             buffer.append(f"{pre}{group.name}")
         else:
             buffer.append(f"{pre}Group({group.name})")
 
         # Do we print the attributes in case of detailed ?
+        if detailed:
+            if len(group.attrs) != 0:
+                if len(group._variables) != 0 or len(group._groups) != 0:
+                    buffer.append(f"{fill}{style.cont}Attributes:")
+                else:
+                    buffer.append(f"{fill}{style.end}Attributes:")
+                pretty_attrs = pprint.pformat(group.attrs)
+                if len(group._variables) != 0 or len(group._groups) != 0:
+                    buffer.extend([f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()])
+                else:
+                    buffer.extend([f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()])
         level += 1
 
         for var, last in is_last(group._variables.values()):

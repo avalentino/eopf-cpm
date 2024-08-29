@@ -1,6 +1,7 @@
 import ast
 import copy
 import os
+import pprint
 from typing import (
     Any,
     Callable,
@@ -967,8 +968,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         # display details about variables
         if detailed:
             buffer.append(f"{fill}{style.cont}Attributes:")
-            for name, value in variable.attrs.items():
-                buffer.append(f"{fill}{style.vertical}{style.empty}{name}:{value}")
+            pretty_attrs = pprint.pformat(variable.attrs)
+            buffer.extend([f"{fill}{style.vertical}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+            # for name, value in variable.attrs.items():
+            #    buffer.append(f"{fill}{style.vertical}{style.empty}{name}:{value}")
             buffer.append(f"{fill}{style.end}Data:")
             str_data = str(variable.data)
             for dat in str_data.splitlines():

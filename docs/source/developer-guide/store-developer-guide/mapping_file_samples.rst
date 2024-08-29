@@ -104,3 +104,4 @@ These coordinates (like latitude, longitude) are essential for mapping the obser
    Dimensions rename when name in EOProduct and the legacy product differ <mapping_file_samples_c>
    Rechunk with chunk_sizes attr <mapping_file_samples_d>
    Mapping manager functions:find <mapping_file_samples_e>
+   Dimension transpose transformation <mapping_file_samples_f>

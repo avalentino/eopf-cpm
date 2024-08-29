@@ -1,4 +1,4 @@
-.. _mapping_file_samples_b:
+.. _mapping_file_samples_e:
 
 
 Mapping manager functions : find

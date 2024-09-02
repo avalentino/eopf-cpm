@@ -164,29 +164,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
     [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
-    runner = CliRunner()
-    with mock.patch(
-        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
-    ) as mmand:
-        mmand.return_value = ["in1"]
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
-
-    print(r.output)
-    print(r.stdout)
-    print(r.exception)
-    if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
-    # assert re.match(match_output, r.output) is not None, r.output
-    assert r.exception is None
-    assert r.exit_code == 0
-    # We then try to open the output product and breakpoint
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = yaml.safe_load(f)
-    output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
-    assert output_product.exists()
-    with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load("test")
-        assert "measurements" in loaded_prod
+    data = run_cli_trigger(TRIGGER_YAML_FILE_FILLED, args)
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()
@@ -199,6 +177,53 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
                 with EOZarrStore(url=pf).open() as st:
                     loaded_prod = st.load("test")
                     assert "measurements" in loaded_prod
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "args, match_output",
+    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+)
+def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
+    data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
+    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
+    assert output_breakpoing.exists()
+    breakpoints_folder = output_breakpoing.ls()
+    assert len(breakpoints_folder) != 0
+    for brpf in breakpoints_folder:
+        prod_brkp = brpf.ls()
+        assert len(prod_brkp) != 0
+        for pf in prod_brkp:
+            if EOZarrStore.guess_can_read(pf):
+                with EOZarrStore(url=pf).open() as st:
+                    loaded_prod = st.load("test")
+                    assert "measurements" in loaded_prod
+
+
+def run_cli_trigger(yaml_file, args):
+    runner = CliRunner()
+    with mock.patch(
+        "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
+    ) as mmand:
+        mmand.return_value = ["in1"]
+        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, yaml_file]))
+    print(r.output)
+    print(r.stdout)
+    print(r.exception)
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    # assert re.match(match_output, r.output) is not None, r.output
+    assert r.exception is None
+    assert r.exit_code == 0
+    # We then try to open the output product and breakpoint
+    with open(yaml_file) as f:
+        data = yaml.safe_load(f)
+    output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
+    assert output_product.exists()
+    with EOZarrStore(url=output_product).open() as st:
+        loaded_prod = st.load("test")
+        assert "measurements" in loaded_prod
+    return data
 
 
 @pytest.mark.unit

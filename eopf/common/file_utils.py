@@ -3,7 +3,8 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
-from typing import Any, Self
+from typing import Any, Self, Union
+from warnings import warn
 
 import fsspec
 import s3fs
@@ -18,87 +19,6 @@ from eopf.exceptions import JSONParsingError
 PROTOCOL_MARK = "://"
 
 PROTOCOL_SEP = "::"
-
-
-def load_json_file(json_path: str) -> Any:
-    """
-    Load a json file and raise exception if not correctly read
-    """
-    with open(json_path) as json_file:
-        try:
-            json_data = json.load(json_file)
-            return json_data
-        except json.JSONDecodeError as e:
-            raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
-
-
-def load_yaml_file(yaml_path: str) -> Any:
-    """
-    Load a json file and raise exception if not correctly read
-    """
-    with open(yaml_path) as yaml_file:
-        yaml_data = yaml.safe_load(yaml_file)
-        return yaml_data
-
-
-def exists(url: Any, **storage_options: dict[str, Any]) -> bool:
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.exists(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_dir(url: Any, **storage_options: dict[str, Any]) -> bool:
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isdir(url_stripped)
-        except FileNotFoundError:
-            return False
-
-
-def is_file(url: Any, **storage_options: dict[str, Any]) -> bool:
-    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
-    if not isinstance(url, str) or isinstance(url, Path):
-        return True
-    if url.startswith("s3:") or url.startswith("zip::s3:"):
-        try:
-            url_stripped = url.replace("zip::", "")
-            s3_filesystem = fsspec.filesystem("s3", **storage_options)
-            return s3_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False
-    else:
-        try:
-            url_stripped = url.replace("zip::", "")
-            local_filesystem = fsspec.filesystem("file")
-            return local_filesystem.isfile(url_stripped)
-        except FileNotFoundError:
-            return False
 
 
 class AnyPath:
@@ -636,3 +556,89 @@ class AnyPath:
             out._path = self._path + other
             return out
         return NotImplemented
+
+
+def load_json_file(json_path: Union[str, AnyPath]) -> Any:
+    """
+    Load a json file and raise exception if not correctly read
+    """
+    json_path = AnyPath.cast(json_path)
+    with json_path.open() as json_file:
+        try:
+            json_data = json.load(json_file)
+            return json_data
+        except json.JSONDecodeError as e:
+            raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
+
+
+def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:
+    """
+    Load a json file and raise exception if not correctly read
+    """
+    yaml_path = AnyPath.cast(yaml_path)
+    with yaml_path.open() as yaml_file:
+        yaml_data = yaml.safe_load(yaml_file)
+        return yaml_data
+
+
+def exists(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
+    warn("exist() is deprecated, use Anypath instead", DeprecationWarning)
+    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
+    if not isinstance(url, str) or isinstance(url, Path):
+        return True
+    if url.startswith("s3:") or url.startswith("zip::s3:"):
+        try:
+            url_stripped = url.replace("zip::", "")
+            s3_filesystem = fsspec.filesystem("s3", **storage_options)
+            return s3_filesystem.exists(url_stripped)
+        except FileNotFoundError:
+            return False
+    else:
+        try:
+            url_stripped = url.replace("zip::", "")
+            local_filesystem = fsspec.filesystem("file")
+            return local_filesystem.exists(url_stripped)
+        except FileNotFoundError:
+            return False
+
+
+def is_dir(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
+    warn("is_dir() is deprecated, use Anypath instead", DeprecationWarning)
+    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
+    if not isinstance(url, str) or isinstance(url, Path):
+        return True
+    if url.startswith("s3:") or url.startswith("zip::s3:"):
+        try:
+            url_stripped = url.replace("zip::", "")
+            s3_filesystem = fsspec.filesystem("s3", **storage_options)
+            return s3_filesystem.isdir(url_stripped)
+        except FileNotFoundError:
+            return False
+    else:
+        try:
+            url_stripped = url.replace("zip::", "")
+            local_filesystem = fsspec.filesystem("file")
+            return local_filesystem.isdir(url_stripped)
+        except FileNotFoundError:
+            return False
+
+
+def is_file(url: Union[str, AnyPath], **storage_options: dict[str, Any]) -> bool:
+    warn("is_file() is deprecated, use Anypath instead", DeprecationWarning)
+    # If the url is not an str or a Path it is most likely a memory mapper like zapp.memory
+    if not isinstance(url, str) or isinstance(url, Path):
+        return True
+    if url.startswith("s3:") or url.startswith("zip::s3:"):
+        try:
+            url_stripped = url.replace("zip::", "")
+            s3_filesystem = fsspec.filesystem("s3", **storage_options)
+            return s3_filesystem.isfile(url_stripped)
+        except FileNotFoundError:
+            return False
+    else:
+        try:
+            url_stripped = url.replace("zip::", "")
+            local_filesystem = fsspec.filesystem("file")
+            return local_filesystem.isfile(url_stripped)
+        except FileNotFoundError:
+            return False

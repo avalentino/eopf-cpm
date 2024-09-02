@@ -105,7 +105,11 @@ class EORunner(ABC):
 
         self.logger.debug(f" >> {EORunner.run.__qualname__}")
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
-        # Worflow verifications
+        # If datatree option then deactivate validation
+        if bool(EOConfiguration().triggering__use_datatree):
+            self.logger.info("Datatree mode activated, deactivating validation")
+            EOConfiguration().load_dict({"triggering": {"validate_run": False}})
+        # Dask instance
         if parsers_results.dask_context is None:
             self.logger.info("No Dask context provided in payload, using EOConfiguration")
             dask_context = init_from_eo_configuration()
@@ -163,7 +167,7 @@ class EORunner(ABC):
         """
         self.logger.info("Starting outputs gathering")
         for output_unit_id, eoproduct in outputs.items():
-            if EOConfiguration().triggering__use_datatree:
+            if bool(EOConfiguration().triggering__use_datatree):
                 if isinstance(eoproduct, DataTree):
                     eoproduct = EOProduct.from_datatree(eoproduct)
                 else:
@@ -199,7 +203,8 @@ class EORunner(ABC):
             )
             if EOConfiguration().has_value("dask__export_graphs"):
                 folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
-                self.logger.info("EOVariables Dask graphs export requested in {folder}")
+                self.logger.info(f"EOVariables Dask graphs export requested in {folder}")
+                folder.mkdir(exist_ok=True)
                 eoproduct.export_dask_graph(folder)
             output_store[product_name] = eoproduct
 
@@ -275,22 +280,26 @@ class EORunner(ABC):
             product_id = input_product["id"]
             try:
                 # DataTree prevails in case of zarr store and datatree activated
-                if EOConfiguration().triggering__use_datatree and input_product["store_class"] == EOZarrStore:
-                    dt = open_datatree(input_produt_anypath, product_id)
-                    io_opened_products[product_id] = dt
-                    continue
-                if EOConfiguration().triggering__use_datatree:
-                    product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(
-                        product_id,
-                    )
-                    dt = product.to_datatree()
-                    io_opened_products[product_id] = dt
+                self.logger.info(f"Input read : {bool(EOConfiguration().triggering__use_datatree)}")
+                if bool(EOConfiguration().triggering__use_datatree):
+                    if input_product["store_class"] == EOZarrStore:
+                        dt = open_datatree(input_produt_anypath, product_id)
+                        io_opened_products[product_id] = dt
+                    else:
+                        product: EOProduct = input_product["store_class"](url=input_produt_anypath).load(
+                            product_id,
+                        )
+                        dt = product.to_datatree()
+                        io_opened_products[product_id] = dt
                 else:
                     try:
-                        # First try to open it as container
-                        product = input_product["store_class"](url=input_produt_anypath).load_container(
-                            input_product["id"],
-                        )
+                        # First try to open it as container only if zarr store
+                        if input_product["store_class"] == EOZarrStore:
+                            product = input_product["store_class"](url=input_produt_anypath).load_container(
+                                input_product["id"],
+                            )
+                        else:
+                            product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
                     except EOStoreCantLoadContainerError:
                         # Then try to open it as product
                         product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])

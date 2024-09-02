@@ -6,7 +6,7 @@ from collections import namedtuple
 from types import MappingProxyType
 from typing import Any, Mapping
 
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOConfiguration, EOContainer
 from eopf.common.dtree_utils import open_datatree

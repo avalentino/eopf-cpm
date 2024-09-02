@@ -189,7 +189,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     def close(self) -> None:
         """Close the store"""
-
         if hasattr(self, "_status"):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence

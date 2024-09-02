@@ -1,6 +1,6 @@
 from typing import Any
 
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.computing import EOProcessingUnit
 from eopf.product import EOProduct

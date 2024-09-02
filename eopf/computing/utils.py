@@ -1,12 +1,17 @@
-from typing import Any, Dict, Mapping, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import eopf_breakpoint_decorator
-from eopf.computing.abstract import AuxiliaryDataFile, DataType, EOProcessingUnit
+from eopf.computing.abstract import (
+    DataType,
+    EOProcessingUnit,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
@@ -18,10 +23,10 @@ class EOExtractRoiUnit(EOProcessingUnit):
     @eopf_breakpoint_decorator(identifier="EOExtractRoiUnit")
     def run(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, DataType]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Processing unit implementation method for ROI filtering.
         EOContainer are not allowed
@@ -67,10 +72,10 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
@@ -134,10 +139,10 @@ class EOConstantUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, DataType]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Add a new variable with the given name to an EOProduct
         EOContainer are not allowed
@@ -186,10 +191,10 @@ class EODummyUnit(EOProcessingUnit):
     )
     def run(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Return the input
         ----------

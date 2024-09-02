@@ -9,9 +9,9 @@ import numpy as np
 import pytest
 import xarray
 from dask.array import Array
-from datatree import DataTree
 from lxml import etree
 from pytest_lazyfixture import lazy_fixture
+from xarray.core.datatree import DataTree
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath

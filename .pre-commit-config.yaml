@@ -68,7 +68,7 @@ repos:
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
   - additional_dependencies:
-    - cryptography >= 42.0.5
+    - cryptography >= 42.0.6
     - aiohttp >= 3.8.6
     - aiobotocore >= 2.7.1
     - certifi >= 2023.07.22

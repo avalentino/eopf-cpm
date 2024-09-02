@@ -1,9 +1,8 @@
 from typing import Any
 
-import datatree
 import xarray as xr
 import zarr
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.common.file_utils import AnyPath
 
@@ -47,7 +46,10 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
         except ValueError:  # Handle the case where the group does not contain a dataset
             ds = xr.Dataset()
 
-        node: DataTree[Any] = datatree.DataTree(name=node_path.basename if node_path.original_url else name, data=ds)
+        node: DataTree[Any] = DataTree(
+            name=node_path.basename if node_path.original_url else name,
+            data=ds,
+        )
 
         for key, value in group.groups():
             node_subpath = (

@@ -1,11 +1,13 @@
 import ast
 import copy
 import os
+import pprint
 from typing import (
     Any,
     Callable,
     Hashable,
     Iterator,
+    List,
     Mapping,
     MutableMapping,
     Optional,
@@ -37,6 +39,7 @@ from eopf.common.constants import (
     VALID_MAX,
     VALID_MIN,
     XARRAY_FILL_VALUE,
+    Style,
 )
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
@@ -941,23 +944,16 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
     def __len__(self) -> int:
         return len(self._data)
 
-    def __str__(self) -> str:
-        attrs = [f"    {key}: {value}" for key, value in self.attrs.items()]
-        if attrs:
-            attributes = "\n".join([*attrs])
-        else:
-            attributes = ""
-        return "\n".join(
-            [
-                f"<eopf.product.EOVariable {self.path}>",
-                "Attributes:",
-                *filter(lambda x: x != "", [attributes]),
-                "Data:",
-                f"    {self._data}",
-            ],
-        )
+    def _print_tree_structure(
+        self,
+        buffer: List[str],
+        obj: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
+        level: int,
+        detailed: bool,
+    ) -> None:
 
-    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+        style = Style()
         if isinstance(obj, tuple):
             variable = obj[1]
         else:
@@ -965,24 +961,21 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if not isinstance(variable, EOVariable):
             return
 
-        if level > 0:
-            indent = "|" + " " * level
-        else:
-            indent = ""
+        fill, pre = EOObject._compute_tree_indents(continues)
+
+        buffer.append(f"{pre}Variable({variable.name})")
+
         # display details about variables
         if detailed:
-            print(f"{indent}     Attributes:")
-            for name, value in variable.attrs.items():
-                print(f"{indent}        {name}:{value}")
-            print(f"{indent}     Data:")
-            print(f"{indent}        {variable.data}")
-            print(f"{indent}     Coordinates:")
-            print(f"{indent}        {variable.coords}")
-            print(f"{indent}     Dimensions:")
-            print(f"{indent}        {variable.dims}")
-
-    def __repr__(self) -> str:
-        return str(self)
+            buffer.append(f"{fill}{style.cont}Attributes:")
+            pretty_attrs = pprint.pformat(variable.attrs)
+            buffer.extend([f"{fill}{style.vertical}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+            # for name, value in variable.attrs.items():
+            #    buffer.append(f"{fill}{style.vertical}{style.empty}{name}:{value}")
+            buffer.append(f"{fill}{style.end}Data:")
+            str_data = str(variable.data)
+            for dat in str_data.splitlines():
+                buffer.append(f"{fill}{style.empty}{style.empty}{dat}")
 
     def __copy__(self) -> "EOObject":
         cls = type(self)

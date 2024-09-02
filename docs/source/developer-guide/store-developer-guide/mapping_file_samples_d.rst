@@ -61,7 +61,7 @@ As comparison we load the EOProduct with no rechunk option in mapping:
     eop
 
 
-And than the EOProduct with rechunk option in mapping :
+And than the EOProduct with rechunk option in mapping (dask array chunksize has been modified as per "chunk_sizes" attribute):
 
 
 .. jupyter-execute::
@@ -70,6 +70,3 @@ And than the EOProduct with rechunk option in mapping :
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE06_S03OLCLFR") # create and return the EOProduct
     eop
-
-
-.. note:: Rechunk only works if dimensions is renamed. Why ?

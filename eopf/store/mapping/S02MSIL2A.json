@@ -14,17 +14,17 @@
     },
     "data_mapping": [
         {
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
-            "target_path": "coords:y_10m",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
+            "target_path": "coords:another_namespace:y_60m",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_10m"
+                    "y_60Modif"
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of the image at 10m in meters from up-left pixel",
-                    "dimensions": "y_10m",
+                    "long_name": "y coordinates of the image at 60m in meters from up-left pixel",
+                    "dimensions": "y_60Modif",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -32,53 +32,17 @@
             "local_path": "coordinates/y"
         },
         {
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
-            "target_path": "coords:x_10m",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
+            "target_path": "coords:another_namespace:x_60m",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_10m"
+                    "x_60Modif"
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of the image at 10m in meters from up-left pixel",
-                    "dimensions": "x_10m",
-                    "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "coordinates/x"
-        },
-        {
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
-            "target_path": "coords:y_20m",
-            "accessor_id": "jp2",
-            "transform": {
-                "dimensions": [
-                    "y_20m"
-                ],
-                "attributes": {
-                    "units": "m",
-                    "long_name": "y coordinates of the image at 20m in meters from up-left pixel",
-                    "dimensions": "y_20m",
-                    "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "coordinates/y"
-        },
-        {
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
-            "target_path": "coords:x_20m",
-            "accessor_id": "jp2",
-            "transform": {
-                "dimensions": [
-                    "x_20m"
-                ],
-                "attributes": {
-                    "units": "m",
-                    "long_name": "x coordinates of the image at 20m in meters from up-left pixel",
-                    "dimensions": "x_20m",
+                    "long_name": "x coordinates of the image at 60m in meters from up-left pixel",
+                    "dimensions": "x_60m",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -293,17 +257,18 @@
             "local_path": "value"
         },
         {
-            "short_name": "b01_90m",
+            "short_name": "b01_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B01_60m.jp2'}#@",
-            "target_path": "c/prod2/measurements/rasters_60m/b01_90m",
+            "target_path": "c/prod2/measurements/rasters_60m/b01_60m",
             "accessor_id": "jp2",
+            "coords_namespace": "another_namespace",
             "transform": {
                 "sub_array": {
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y_60Modif",
+                    "x_60Modif"
                 ],
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 01 443 nm",

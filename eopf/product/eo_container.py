@@ -159,7 +159,7 @@ class EOContainer(EOObject):
         buffer.append(f"{pre}Container({cont.name})")
         level += 1
         for var, last in is_last(cont.values()):
-            var._print_tree_structure(var, continues + (not last,), level, detailed)
+            var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
 
     def items(self) -> ItemsView[str, "EOProduct" | Self]:
         yield from self._prod_dict.items()

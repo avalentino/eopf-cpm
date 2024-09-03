@@ -366,11 +366,9 @@ class EOSafeStore(EOProductStore):
                 eo_obj.replace_attrs({})
             # remove legacy coords from data
             if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
-                legacy_coords = [k for k in eo_obj.coords]
-                new_data = eo_obj.data
-                for coord in legacy_coords:
-                    new_data = new_data.drop(coord)
-                eo_obj = EOVariable("", data=new_data)
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:

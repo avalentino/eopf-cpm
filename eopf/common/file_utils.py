@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
-from typing import Any, Self, Union
+from typing import Any, Self, Union, cast
 from warnings import warn
 
 import fsspec
@@ -50,7 +50,7 @@ class AnyPath:
 
         path: str = url
         self._original_url = url
-        self._parent: AnyPath | None = None
+        self._parent: Self | None = None
         self._fs = fsspec.filesystem("file")
         self._auto_open_archives = auto_open_archives
         self._trim_archive_component = trim_archive_component
@@ -191,7 +191,7 @@ class AnyPath:
             source_fs = self._fs
             source_url = self._path
 
-            next_parent = AnyPath("")
+            next_parent = cast(Self, type(self)(""))
             next_parent._path = self._path
             next_parent._fs = self._fs
             next_parent._parent = self._parent
@@ -241,7 +241,7 @@ class AnyPath:
         return self._path
 
     @property
-    def parent(self) -> "AnyPath" | None:
+    def parent(self) -> Self | None:
         """
         Get parent filesystem
         """

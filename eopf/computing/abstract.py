@@ -215,4 +215,6 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.items():
-            p[1].validate()
+            # Can't validate a datatree
+            if isinstance(p[1], (EOProduct, EOContainer)):
+                p[1].validate()

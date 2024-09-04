@@ -366,11 +366,9 @@ class EOSafeStore(EOProductStore):
                 eo_obj.replace_attrs({})
             # remove legacy coords from data
             if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
-                legacy_coords = [k for k in eo_obj.coords]
-                new_data = eo_obj.data
-                for coord in legacy_coords:
-                    new_data = new_data.drop(coord)
-                eo_obj = EOVariable("", data=new_data)
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -440,7 +438,6 @@ class EOSafeStore(EOProductStore):
                         if len(eo_obj.dims) == 0:
                             self._logger.warning(
                                 f"EOVariable with description:{eo_obj_description}; is missing dimensions",
-                                MappingMissingDimensionsWarning,
                             )
                             return eo_obj
                         else:
@@ -771,15 +768,15 @@ class EOSafeStore(EOProductStore):
         """
         Closes the store
         """
-        super().close()
-
-        self._is_loaded = False
-        self._mapping = {}
-        self._eov_kwargs = {}
-        self._mapping_manager = EOPFMappingManager()
-        self._short_names_map = {}
-        self._attrs_map = {}
-        self._data_map = {}
-        self._coords_dict = {}
-        self._eop = None
-        self.close_accessors()
+        if self.is_open():
+            super().close()
+            self._is_loaded = False
+            self._mapping = {}
+            self._eov_kwargs = {}
+            self._mapping_manager = EOPFMappingManager()
+            self._short_names_map = {}
+            self._attrs_map = {}
+            self._data_map = {}
+            self._coords_dict = {}
+            self._eop = None
+            self.close_accessors()

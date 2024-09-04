@@ -46,7 +46,13 @@ class TestAbstractProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        return {"out": init_product("")}
+        output_product = init_product("")
+        for i in inputs:
+            if isinstance(inputs[i], (EOProduct, EOContainer)):
+                return {"out": output_product}
+            else:
+                output_product["measurements/image"] = da.zeros_like((100, 100))
+                return {"out": output_product.to_datatree()}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []

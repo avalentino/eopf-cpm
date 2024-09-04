@@ -145,3 +145,21 @@ Here is the JSON mapping used for the product above:
         }
     }
 
+
+Because the parameters for the accessor configuration can become quite substantial the "copy" formatter is used in "data_mapping" for "attrs:/:stac_discovery" to describe the "accessor_config" components. 
+
+The "copy" formatter mechanism in the mapping manager will build the mapping copying the structure from "stac_discovery", "namespaces" respectively.
+
+The "namespaces" attribute is necessary to add the information context to the acccessor as defined by the appropriate XML vocabularies.
+
+Also "stac_discovery" can contain formatters for its attributes. 
+For example:
+
+- **Text** : returns the input as text. In eop.attrs 'type': 'Feature'
+- **to_ISO8601** : formatter for ISO8601 (time) conversion 
+- **bbox** : formatter for computing coordinates of a polygon bounding box
+- **to_str_lower** : formatter for string conversion to lowercase
+- **to_number** : formatter for number representation
+
+Please consult the API documentation on eopf.formatting package for available formatters.
+

@@ -105,3 +105,5 @@ These coordinates (like latitude, longitude) are essential for mapping the obser
    Rechunk with chunk_sizes attr <mapping_file_samples_d>
    Mapping manager functions:find <mapping_file_samples_e>
    Dimension transpose transformation <mapping_file_samples_f>
+   Adding metadata to an EOProduct <mapping_file_samples_g>
+   

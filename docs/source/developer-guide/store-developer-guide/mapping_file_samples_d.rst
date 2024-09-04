@@ -70,3 +70,5 @@ And than the EOProduct with rechunk option in mapping (dask array chunksize has 
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE06_S03OLCLFR") # create and return the EOProduct
     eop
+
+.. note:: Rechunk chunck sizes are defined referring the "dimensions" on which rechunk is performed. Since this option is dimension related, rechunk will only be done if the dimensions are renamed / correlated as per "transform" attribute.

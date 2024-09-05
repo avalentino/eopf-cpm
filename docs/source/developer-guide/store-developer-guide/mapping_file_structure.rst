@@ -64,9 +64,9 @@ Let's try to understand the purpose of each of these attributes:
     }
 
 
-  To use function recognition, one must extend the EOProductRecognition class and implement the "guess_can_read" function in the new class. The new class must be registered within the EOPFProductRecognitionFactory with the "function_uid" that will be used in the JSON mapping.
+  To use function recognition, one must extend the EOProductRecognition class and implement the *guess_can_read* function in the new class. The new class must be registered within the EOPFProductRecognitionFactory with the "function_uid" that will be used in the JSON mapping.
   Please consult the API documentation for eopf.store.mapping_factory module and the implemented examples: EOS02MSIL2APSD14Recognition and EOS02MSIL2APSD15Recognition.
-  There the guess_can_read function is implemented to perform the recognition based on the namespaces in MTD_MSIL2A.xml file included in S02MSIL2A products.
+  There the *guess_can_read* function is implemented to perform the recognition based on the namespaces in MTD_MSIL2A.xml file included in S02MSIL2A products.
 
 
 - **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get each data of the input product, 

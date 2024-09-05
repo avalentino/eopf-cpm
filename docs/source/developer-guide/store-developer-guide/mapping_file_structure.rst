@@ -41,7 +41,33 @@ Let's try to understand the purpose of each of these attributes:
             "product_type": "S03OLCEFR"
         },
 
-  The main parameter to provide is *filename_pattern* that contains the regex pattern to match the right safe (legacy) data folder. The other, *product_type* contains the name for the type of product and will be used when product type is referred (such as the log messages).
+  The main parameter to provide is ``filename_pattern`` that contains the regex pattern to match the right safe (legacy) data folder. The other, *product_type* contains the name for the type of product and will be used when product type is referred (such as the log messages).
+
+  The recognition of the legacy product can be also done with a ``recognition function``. 
+  This approach is used when regexp alone cannot be effective because the legacy products can differ (for the same product type) as per different specification version.
+  
+  Here is an example of recognition attribute defined in two JSON mappings: S02MSIL2A_PSD14.json and S02MSIL2A_PSD15.json (check the eopf.store package for the existing mappings) :
+
+
+  .. code-block:: json
+
+    "recognition": {
+        "function_uid": "rec_S02MSIL2A_PSD14",
+        "product_type": "S02MSIL2A",
+        "processing_version": "04.00"
+    }
+
+    "recognition": {
+        "function_uid": "rec_S02MSIL2A_PSD15",
+        "product_type": "S02MSIL2A",
+        "processing_version": "05.00"
+    }
+
+
+  To use function recognition, one must extend the EOProductRecognition class and implement the "guess_can_read" function in the new class. The new class must be registered within the EOPFProductRecognitionFactory with the "function_uid" that will be used in the JSON mapping.
+  Please consult the API documentation for eopf.store.mapping_factory module and the implemented examples: EOS02MSIL2APSD14Recognition and EOS02MSIL2APSD15Recognition.
+  There the guess_can_read function is implemented to perform the recognition based on the namespaces in MTD_MSIL2A.xml file included in S02MSIL2A products.
+
 
 - **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get each data of the input product, 
   that's to say where to find it in the input product, which accessor to use in order to retrieve the data (and how to configure this accessor) and where to write data in the new EOProduct.

@@ -78,7 +78,7 @@ class EOProduct(EOGroup):
         self.eo_path: str | None = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        self.__short_names: dict[str, str] = {}
+        self.__short_names: dict[str, str] = dict()
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
@@ -282,16 +282,18 @@ class EOProduct(EOGroup):
             mapping_short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
             if mapping_short_names is None:
                 self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
-                return {}
+                return dict()
 
             try:
                 if self.eo_path is None:
-                    return mapping_short_names
+                    return dict()
                 else:
                     eop_path = PosixPath(self.eo_path)
                     cur_prod_short_names = dict()
-                    for k, v in mapping_short_names.items():
-                        short_name_path = PosixPath(v)
+                    for record in mapping_short_names:
+                        short_name = record[0]
+                        abs_path = record[1]
+                        short_name_path = PosixPath(abs_path)
 
                         try:
                             # mapping short names have absolute path to the root defined in the mapping
@@ -301,7 +303,7 @@ class EOProduct(EOGroup):
                         except ValueError:
                             cur_prod_path = None
                         if cur_prod_path is not None:
-                            cur_prod_short_names[k] = str(cur_prod_path)
+                            cur_prod_short_names[short_name] = str(cur_prod_path)
 
                     return cur_prod_short_names
 
@@ -309,7 +311,7 @@ class EOProduct(EOGroup):
                 self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
                 warn(NoMappingFile(f"No mapping for {product_type}"))
 
-        return {}
+        return dict()
 
     @property
     def product_type(self) -> Optional[str]:

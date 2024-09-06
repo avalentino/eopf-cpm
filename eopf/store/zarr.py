@@ -68,6 +68,7 @@ class EOZarrStore(EOProductStore):
         url: str | AnyPath,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
+        short_names_map: dict[str, str] = dict(),
         *args: Any,
         **kwargs: dict[str, Any],
     ) -> None:
@@ -107,7 +108,7 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
-        self._short_names_map: dict[str, str] = dict()
+        self._short_names_map: dict[str, str] = short_names_map
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
@@ -264,9 +265,7 @@ class EOZarrStore(EOProductStore):
 
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
-                # in order to use the short names we have to retrieve the mapping
-                _, short_names_map = self._mapping_manager.parse_mapping(self.url)
-                self._short_names_map = short_names_map if short_names_map is not None else dict()
+                pass
             # The given url is the root dir of zarrs, compatible with the setitem API
             elif not self.url.exists():
                 raise FileNotFoundError(f"{self.url} doesn't exists")

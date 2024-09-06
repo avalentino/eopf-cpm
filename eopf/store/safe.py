@@ -124,7 +124,6 @@ class EOSafeStore(EOProductStore):
         )
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
-        self._short_names_map: dict[str, str] = dict()
         self._attrs_map: dict[str, dict[str, Any]] = dict()
         self._data_map: dict[str, Any] = dict()
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: list()}
@@ -469,9 +468,7 @@ class EOSafeStore(EOProductStore):
                 )
 
         if not key.endswith("/"):
-            if key in self._data_map or key in self._short_names_map:
-                if key not in self._data_map:
-                    key = self._short_names_map[key]
+            if key in self._data_map:
                 eo_obj_description = self._data_map[key]
 
                 # retrieve short name from mapping and put it into transformation attributes
@@ -546,8 +543,7 @@ class EOSafeStore(EOProductStore):
                 raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
             # in order read the product we need the mapping
-            self._mapping, short_names_map = self._mapping_manager.parse_mapping(self.url)
-            self._short_names_map = short_names_map if short_names_map is not None else dict()
+            self._mapping, _ = self._mapping_manager.parse_mapping(self.url)
 
             if self._mapping is None:
                 raise MappingMissingError(f"No mapping found for url : {self.url}")
@@ -891,7 +887,6 @@ class EOSafeStore(EOProductStore):
         self._mapping = {}
         self._eov_kwargs = {}
         self._mapping_manager = EOPFMappingManager()
-        self._short_names_map = {}
         self._attrs_map = {}
         self._data_map = {}
         self._coords_dict = {}

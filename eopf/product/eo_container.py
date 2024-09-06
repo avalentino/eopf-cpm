@@ -1,3 +1,4 @@
+from pathlib import PosixPath
 from typing import (
     Any,
     ItemsView,
@@ -16,6 +17,7 @@ from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
+from eopf.product.conveniences import get_product_type, set_product_type
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
@@ -32,21 +34,57 @@ class EOContainer(EOObject):
     @staticmethod
     def create_from_products(name: str, products: Iterable["EOProduct" | Self]) -> "EOContainer":
         """
+        Create EOContainer from iterable of EOContainers/EOProducts
 
         Parameters
         ----------
-        name
-        products
+        name: str
+            name of EOContainer
+        products: Iterable["EOProduct" | Self]
+            iterable of products
+
+        Raises
+        -------
+        EOContainerSetitemError
 
         Returns
         -------
-
+        EOContainer
         """
-        container = EOContainer(name)
-        for pr in products:
-            if len(pr.name) == 0:
-                raise KeyError("Can't have product without proper name in EOContainer")
-            container[pr.name] = pr
+        container_type: Optional[str] = None
+        for product in products:
+            if len(product.name) == 0:
+                raise EOContainerSetitemError("Product names must be defined properly")
+
+            product_type = get_product_type(product)
+            if product_type is None:
+                if container_type is None:
+                    continue
+                else:
+                    set_product_type(product, container_type)
+            else:
+                # product_type is not None
+                if container_type is None:
+                    container_type = product_type
+                else:
+                    if container_type != product_type:
+                        # diffferent product:type
+                        raise EOContainerSetitemError(
+                            "Different product types are not allowed,"
+                            f" container: {container_type} product: {product_type}",
+                        )
+                    else:
+                        # same product:type
+                        pass
+
+        # create container
+        container = EOContainer(name, type=container_type)
+        container._declare_as_container()
+
+        # iterate over products and add them to the container
+        for product in products:
+            container[product.name] = product
+
         return container
 
     def __init__(
@@ -60,10 +98,11 @@ class EOContainer(EOObject):
         self._prod_dict: dict[str, EOProduct | EOContainer] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
+
+        self._type: Optional[str] = type
         if type is not None:
-            if "stac_discovery" not in self._attrs:
-                self._attrs["stac_discovery"] = dict()
-            self._attrs["stac_discovery"]["product:type"] = type
+            set_product_type(self, type)
+
         self._declare_as_container()
 
     @property
@@ -80,49 +119,73 @@ class EOContainer(EOObject):
     def mission_specific(self, amission_specific: str) -> None:
         self._mission_specific = amission_specific
 
+    @property
+    def type(self) -> Optional[str]:
+        return get_product_type(self)
+
     def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
+        """
+        Add "EOProduct", "EOContainer", "EOGroup", "EOVariable" to an EOContainer
+
+        Parameters
+        ----------
+        key: str
+            path of the value inside the container
+        value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]
+            object to be added
+
+        Raises
+        -------
+        EOContainerSetitemError
+        """
 
         if len(key) == 0:
             raise KeyError("Empty key is not accepted in eocontainer")
 
-        if not isinstance(value, (EOProduct, EOContainer, EOVariable, EOGroup)):
-            raise NotImplementedError("Only EOProduct, EOContainer, EOVariable, EOGroup can be added to an EOContainer")
+        if key == "/":
+            raise KeyError("Key can not be root")
+
+        eopath = PosixPath(key)
 
         try:
-            sub_key = key.lstrip("/").rstrip("/").split("/")
-            sub_obj: EOContainer | EOProduct
+            if eopath.is_absolute():
+                # do not consider root "/" as a part
+                # as it refers to self/current container
+                eopath_parts = eopath.parts[1:]
+            else:
+                eopath_parts = eopath.parts
 
             if isinstance(value, (EOContainer, EOProduct)):
-                if len(sub_key) > 1:
+                if len(eopath_parts) > 1:
                     # recursively add the EOProduct/EOContainer
-                    sub_path = "/".join(sub_key[1:])
-                    sub_obj = self[sub_key[0]]
-                    sub_obj[sub_path] = value
+                    sub_key = "/".join(eopath_parts[1:])
+                    sub_obj = self[eopath_parts[0]]
+                    sub_obj[sub_key] = value
+                    value.parent = self
 
                 else:
                     # add the EOProduct/EOContainer under current EOProduct
 
-                    if (
-                        ("stac_discovery" not in value.attrs)
-                        or ("properties" not in value.attrs["stac_discovery"])
-                        or ("product:type" not in value.attrs["stac_discovery"]["properties"])
-                    ):
-                        raise KeyError("Products/Containers must have product:type attr defined")
-
-                    if len(value.name) == 0:
-                        raise KeyError("Products/Container with empty name are not accepted in eocontainer")
-
-                    # Test the incoming product type
-                    if len(self._prod_dict) != 0:
-                        initial_type: str = self._prod_dict[list(self._prod_dict.keys())[0]].attrs["stac_discovery"][
-                            "properties"
-                        ]["product:type"]
-                        incoming_type: str = value.attrs["stac_discovery"]["properties"]["product:type"]
-                        if initial_type != incoming_type:
+                    value_type = get_product_type(value)
+                    if self._type is None and value_type is None:
+                        # allows users to add non defined products as they please
+                        pass
+                    elif self._type is None and value_type is not None:
+                        # current container gets the type from children
+                        self._type = value_type
+                    elif self._type is not None and value_type is None:
+                        # the child container/product gets the type from current cotainer
+                        set_product_type(value, self._type)
+                    else:
+                        # both current container and child container/product have product:type defined
+                        if self._type != value_type:
                             raise TypeError(
                                 f"Can't have different product types in container, "
-                                f"contained {initial_type} while putting {incoming_type}",
+                                f"contained {self._type} while putting {value_type}",
                             )
+                        else:
+                            # same product:type
+                            pass
 
                     # add product/container to current object
                     self._prod_dict[key] = value
@@ -135,18 +198,21 @@ class EOContainer(EOObject):
                 # hence, we need to discover a descendant EOProduct and attach the EOV to it
                 i = 0
                 sub_obj = self
-                while not isinstance(sub_obj, EOProduct) and i < len(sub_key):
+                while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
                     # recursively search for an EOProduct
-                    sub_obj = sub_obj[sub_key[i]]
+                    sub_obj = sub_obj[eopath_parts[i]]
                     i += 1
 
-                if i == len(sub_key):
+                if i == len(eopath_parts):
                     # when there is no EOProduct we can not attach the EOV
-                    raise TypeError(f"Only EOProducts/EOContainer accepted in EOContainer not {type(value)}")
+                    raise EOContainerSetitemError(
+                        "EOVariables and EOGroups can only be added to an EOProduct,",
+                        f"which does not exist in the given path hierarchy {key}",
+                    )
 
                 # attach the EOV to the EOP
-                eop_path = "/".join(sub_key[i:])
-                sub_obj[eop_path] = value
+                eoproduct_path = "/".join(eopath_parts[i:])
+                sub_obj[eoproduct_path] = value
 
         except Exception as err:
             raise EOContainerSetitemError(f"EOContainer setitem error: {err}")
@@ -312,7 +378,7 @@ class EOContainer(EOObject):
         -------
 
         """
-        return True
+        return self.parent is None
 
     def _declare_as_container(self) -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])

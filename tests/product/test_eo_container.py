@@ -115,9 +115,6 @@ def test_empty_container():
 
 @pytest.mark.unit
 def test_add_product_container(product, container):
-    with pytest.raises(NotImplementedError):
-        eocontainer = EOContainer("test")
-        eocontainer["test"] = "string"
     eocontainer = EOContainer("test")
     eocontainer["test"] = product
     eocontainer["nest"] = container

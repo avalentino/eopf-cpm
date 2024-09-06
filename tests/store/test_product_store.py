@@ -131,23 +131,22 @@ def zarr_file(OUTPUT_DIR: str):
 def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
     with EOZarrStore(url=file_name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        container = EOContainer("test")
-        container["test"] = init_product("test")
-        container["test"].attrs.update(
-            {
-                "stac_discovery": {
-                    "properties": {
-                        "product:type": "S02MSIL1C",
-                        "start_datetime": "2021-01-01T01:01:01",
-                        "end_datetime": "2021-01-01T01:01:01",
-                        "platform": "S2B",
-                        "sat:relative_orbit": 128,
-                        "product:timeline": "NR",
-                    },
+        container = EOContainer("test", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
+        attrs = {
+            "stac_discovery": {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeline": "NR",
                 },
             },
-        )
-        sub_container = EOContainer.create_from_products("subcont", [init_product("subprod")])
+        }
+
+        container["test"] = init_product("test", attrs=attrs)
+        sub_container = EOContainer.create_from_products("subcont", [init_product("subprod", attrs=attrs)])
         container["subcont"] = sub_container
         st[_FILES["zarrcontainer"]] = container
     return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
@@ -296,8 +295,9 @@ def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: 
 
 @pytest.mark.unit
 def test_load_container_from_zarr_2(dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR):
-    print(f"store: {zarr_container_written_on_disk} from {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
-    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+    zarr_container_path = AnyPath.cast(OUTPUT_DIR) / _FILES["zarrcontainer"]
+    print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
+    with EOZarrStore(url=zarr_container_path).open() as st:
         print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
         container = st.load_container(os.path.splitext(_FILES["zarrcontainer"])[0])
         assert len(container) == 2

@@ -57,6 +57,7 @@ class EOProduct(EOGroup):
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         parent: Optional["EOObject"] = None,
         eo_path: Optional["str"] = None,
+        short_names: dict[str, str] = dict(),
         **kwargs: Any,
     ) -> None:
         """
@@ -75,16 +76,19 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         if parent is not None:
             self.parent = parent
-        self.eo_path: str | None = eo_path
+        self.eo_path: Optional[str] = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        self.__short_names: dict[str, str] = dict()
+
+        # set user given short_names
+        if len(short_names) == 0:
+            self.__short_names = dict()
+        else:
+            self.__short_names = short_names
+
         # incoming attrs doesn't have the product:type tag
-        if self.product_type is None and product_type is not None:
-            self.product_type = product_type
-        if self.product_type is not None and len(self.__short_names) == 0:
-            # shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(self.product_type)
+        self.product_type: Optional[str] = product_type
+
         self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None
@@ -100,11 +104,13 @@ class EOProduct(EOGroup):
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
-            self.name,
-            copy.deepcopy(self.attrs),
-            self.product_type if self.product_type is not None else "",
-            self._strict,
-            self._mapping_manager,
+            name=self.name,
+            attrs=copy.deepcopy(self.attrs),
+            product_type=self.product_type if self.product_type is not None else "",
+            strict=self._strict,
+            mapping_manager=self._mapping_manager,
+            eo_path=self.eo_path,
+            short_names=self.short_names,
         )
         self.copy_tree(new_instance)
         memo[id(self)] = new_instance
@@ -276,7 +282,6 @@ class EOProduct(EOGroup):
         -------
         short names dictionary dict[str, str]
         """
-
         if product_type not in ["", " ", "\x00"]:
 
             mapping_short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
@@ -286,7 +291,12 @@ class EOProduct(EOGroup):
 
             try:
                 if self.eo_path is None:
-                    return dict()
+                    tmp_dict = {}
+                    for record in mapping_short_names:
+                        short_name = record[0]
+                        abs_path = record[1]
+                        tmp_dict[short_name] = abs_path
+                    return tmp_dict
                 else:
                     eop_path = PosixPath(self.eo_path)
                     cur_prod_short_names = dict()
@@ -327,23 +337,25 @@ class EOProduct(EOGroup):
             return None
 
     @product_type.setter
-    def product_type(self, intype: str) -> None:
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+    def product_type(self, intype: Optional[str]) -> None:
 
-        if len(self.__short_names) == 0:
-            # shortnames where never set -> generate the shortnames
-            short_names = self._get_short_names(intype)
-            if short_names == {}:
-                self._logger.warning(
-                    f"No mapping file found for product_type {intype}",
-                )
-                warn(
-                    "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
-                    NoMappingFile,
-                )
-            else:
-                self.__short_names = short_names
-                self.dump_short_names_to_variables()
+        if intype is not None:
+            self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+
+            if len(self.__short_names) == 0:
+                # shortnames where never set -> generate the shortnames
+                short_names = self._get_short_names(intype)
+                if len(short_names) == 0:
+                    self._logger.warning(
+                        f"No mapping file found for product_type {intype}",
+                    )
+                    warn(
+                        "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
+                        NoMappingFile,
+                    )
+                else:
+                    self.__short_names = short_names
+                    self.dump_short_names_to_variables()
 
     def set_type(
         self,

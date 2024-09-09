@@ -2998,11 +2998,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/MAX)",
                     "bandwidth": "Text(20.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='0']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='0'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='0']/INTEGRATION_TIME)"
                 },
                 "02": {
                     "units": "Text(nm)",
@@ -3010,11 +3010,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/MAX)",
                     "bandwidth": "Text(65.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='1']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='1'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='1']/INTEGRATION_TIME)"
                 },
                 "03": {
                     "units": "Text(nm)",
@@ -3022,11 +3022,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/MAX)",
                     "bandwidth": "Text(35.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='2']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='2'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='2']/INTEGRATION_TIME)"
                 },
                 "04": {
                     "units": "Text(nm)",
@@ -3034,11 +3034,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/MAX)",
                     "bandwidth": "Text(30.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='3']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='3'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='3']/INTEGRATION_TIME)"
                 },
                 "05": {
                     "units": "Text(nm)",
@@ -3046,11 +3046,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/MAX)",
                     "bandwidth": "Text(15.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='4']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='4'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='4']/INTEGRATION_TIME)"
                 },
                 "06": {
                     "units": "Text(nm)",
@@ -3058,11 +3058,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/MAX)",
                     "bandwidth": "Text(13.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='5']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='5'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='5']/INTEGRATION_TIME)"
                 },
                 "07": {
                     "units": "Text(nm)",
@@ -3070,11 +3070,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/MAX)",
                     "bandwidth": "Text(19.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='6']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='6'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='6']/INTEGRATION_TIME)"
                 },
                 "08": {
                     "units": "Text(nm)",
@@ -3082,11 +3082,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/MAX)",
                     "bandwidth": "Text(105.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='7']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='7'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='7']/INTEGRATION_TIME)"
                 },
                 "8A": {
                     "units": "Text(nm)",
@@ -3094,11 +3094,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/MAX)",
                     "bandwidth": "Text(20.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='8']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='8'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='8']/INTEGRATION_TIME)"
                 },
                 "09": {
                     "units": "Text(nm)",
@@ -3106,11 +3106,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/MAX)",
                     "bandwidth": "Text(20.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='9']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='9'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='9']/INTEGRATION_TIME)"
                 },
                 "10": {
                     "units": "Text(nm)",
@@ -3118,11 +3118,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/MAX)",
                     "bandwidth": "Text(30.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='10']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='10'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='10']/INTEGRATION_TIME)"
                 },
                 "11": {
                     "units": "Text(nm)",
@@ -3130,11 +3130,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/MAX)",
                     "bandwidth": "Text(90.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='11']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='11'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='11']/INTEGRATION_TIME)"
                 },
                 "12": {
                     "units": "Text(nm)",
@@ -3142,11 +3142,11 @@
                     "wavelength_min": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MIN)",
                     "wavelength_max": "to_float(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/MAX)",
                     "bandwidth": "Text(180.0)",
-                    "spectral_response_step": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP",
+                    "spectral_response_step": "auto(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/STEP)",
                     "spectral_response_values": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Spectral_Response/VALUES",
-                    "physical_gain": "n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12']",
-                    "onboard_compression_rate": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE",
-                    "onboard_integration_time": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/INTEGRATION_TIME"
+                    "physical_gain": "auto(n1:General_Info/Product_Image_Characteristics/PHYSICAL_GAINS[@bandId='12'])",
+                    "onboard_compression_rate": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/COMPRESSION_RATE)",
+                    "onboard_integration_time": "auto(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/Spectral_Band_Info/Spectral_Band_Information[@bandId='12']/INTEGRATION_TIME)"
                 }
             },
             "geometric_refinement": {

@@ -304,6 +304,56 @@ def test_append_product_from_zarr(OUTPUT_DIR, zarr_file: str):
 
 
 @pytest.mark.unit
+def test_append_product_with_chunks(OUTPUT_DIR, zarr_file: str):
+
+    rand_value = random.random()
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), rand_value, dtype="float64"),
+        coords={"time": np.array([1.2]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), 2.0 * rand_value, dtype="float64"),
+        coords={"time": np.array([1.4]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    sec_chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a first chunk of data
+        st["measurements/grid/reflectance"] = chunked_var
+        # write an other chunk of data
+        st["measurements/grid/reflectance"] = sec_chunked_var
+
+    full_data = rand_value * np.stack([np.ones((6, 3)), 2 * np.ones((6, 3))])
+
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        merged_var = product.measurements.grid["reflectance"]
+        assert np.all(np.array(merged_var.data) == full_data[np.newaxis, ...])
+        assert np.all(merged_var._data.coords["time"] == [1.2, 1.4])
+
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), 3.0 * rand_value, dtype="float64"),
+        coords={"time": np.array([1.8]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 3})
+    ter_chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write new chunk of data with different chunking
+        with pytest.raises(ValueError):
+            st["measurements/grid/reflectance"] = ter_chunked_var
+
+
+@pytest.mark.unit
 def test_append_product_from_zarr_new_var(OUTPUT_DIR, zarr_file: str):
     with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
         # write a new variable

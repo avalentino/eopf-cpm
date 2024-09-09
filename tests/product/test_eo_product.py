@@ -942,12 +942,17 @@ def test_short_names_with_standard_eop():
 
     # check short names is not empty
     assert len(product.short_names) > 0
-    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+    tmp_dict = dict()
+    for record in EOPFMappingManager().parse_shortnames("S02MSIL1C"):
+        short_name = record[0]
+        abs_path = record[1]
+        tmp_dict[short_name] = abs_path
+    assert tmp_dict == product.short_names
 
     # build second product with a type, and check short_names is not empty
     product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
     assert len(product.short_names) > 0
-    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+    assert product.short_names == tmp_dict
 
 
 @pytest.mark.unit

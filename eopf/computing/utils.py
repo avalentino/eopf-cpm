@@ -2,11 +2,16 @@ from typing import Any, Dict, Optional, Tuple
 
 import dask.array as da
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import eopf_breakpoint_decorator
-from eopf.computing.abstract import ADF, EOProcessingUnit
+from eopf.computing.abstract import (
+    DataType,
+    EOProcessingUnit,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
@@ -18,19 +23,19 @@ class EOExtractRoiUnit(EOProcessingUnit):
     @eopf_breakpoint_decorator(identifier="EOExtractRoiUnit")
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Processing unit implementation method for ROI filtering.
         EOContainer are not allowed
         Parameters
         ----------
-        inputs: dict[str, EOProduct| EOContainer| DataTree]
+        inputs: Mapping[str, DataType]
             The products from which we want to extract the region of interest.
 
-        adfs: dict[str,ADF]
+        adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
 
         region: Str
@@ -46,7 +51,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct|EOContainer|DataTree]
+        Mapping[str, DataType]
             containing the ROI processed
         """
         region: str = kwargs["region"]
@@ -54,7 +59,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
         import ast
 
         # return the ROI
-        ret: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
+        ret: dict[str, DataType] = {}
         for key, eoproduct in inputs.items():
             if isinstance(eoproduct, (EOContainer, DataTree)):
                 raise TypeError("EOContainer not allowed on this processing Unit")
@@ -67,20 +72,20 @@ class EORechunkingUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Processing unit implementation method for the rechunking.
         Works inplace and modifies the input eoproducts
 
         Parameters
         ----------
-        inputs: dict[str, EOProduct | EOContainer | DataTree]
+        inputs: Mapping[str, EOProduct | EOContainer | DataTree]
             The product that is going to be re-chunked.
 
-        adfs: dict[str,ADF]
+        adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
 
         chunks: Dict
@@ -89,7 +94,7 @@ class EORechunkingUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct|DataTree]
+        Mapping[str, EOProduct|DataTree]
             rechunked inputs using the provided dimensions sizes
         """
         chunks: Dict[str, int] = kwargs["chunks"]
@@ -98,7 +103,7 @@ class EORechunkingUnit(EOProcessingUnit):
                 self.rechunk_product(eoproduct, chunks)
         return inputs
 
-    def rechunk_product(self, prod: EOProduct | EOContainer, chunks: Dict[str, int]) -> None:
+    def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
         if isinstance(prod, EOContainer):
             for prod_keys in prod.keys():
                 self.rechunk_product(prod[prod_keys], chunks)
@@ -134,19 +139,19 @@ class EOConstantUnit(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Add a new variable with the given name to an EOProduct
         EOContainer are not allowed
         Parameters
         ----------
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]]
+        inputs: Mapping[str, DataType]
             The product that is going to be modified.
 
-        adfs: dict[str,ADF]
+        adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
 
         value: np.float64
@@ -163,7 +168,7 @@ class EOConstantUnit(EOProcessingUnit):
 
         Returns
         -------
-        dict[str, EOProduct| EOContainer | DataTree]
+        Mapping[str, EOProduct| EOContainer | DataTree]
             input with the new variable added
         """
         value: np.float64 = kwargs["value"]
@@ -186,22 +191,22 @@ class EODummyUnit(EOProcessingUnit):
     )
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
+    ) -> MappingDataType:  # pragma: no cover
         """
         Return the input
         ----------
-        inputs: dict[str, EOProduct|DataTree]
+        inputs: Mapping[str, DataType]
             The product that is going to be modified.
 
-        adfs: dict[str,ADF]
+        adfs: Mapping[str,ADF]
             all the ADFs needed to process
 
         Returns
         -------
-        dict[str, EOProduct|DataTree]
+        Mapping[str, DataType]
             inputs
         """
         return inputs

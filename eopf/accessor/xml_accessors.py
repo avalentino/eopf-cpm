@@ -30,7 +30,7 @@ from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
-from eopf.formatting.basic_formatters import IsOptional
+from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import ToProcessingHistory, ToProcessingSoftware
 from eopf.product.eo_variable import EOVariable
@@ -794,7 +794,7 @@ class XMLManifestAccessor(EOAccessor):
             try:
                 xml_data = self._get_xml_data(xpath)
                 if xml_data:
-                    if isinstance(formatter, EOAbstractXMLFormatter):
+                    if isinstance(formatter, (EOAbstractXMLFormatter, ToLowerStr)):
                         return formatter.format(xml_data)
                     else:
                         if len(xml_data) > 0:

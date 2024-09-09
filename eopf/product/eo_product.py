@@ -5,10 +5,10 @@ from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE
+from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import EOPathError, MappingMissingError
@@ -73,13 +73,15 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
+        self.__short_names: dict[str, str] = {}
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
+        if self.product_type is not None and len(self.__short_names) == 0:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type)
         self._name: str = name
         self._strict = strict
-        self.__short_names: dict[str, str] = {}
-        self.__short_names_origin_type: Optional[str] = None
         self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
             self._logger.warning(
@@ -122,16 +124,10 @@ class EOProduct(EOGroup):
         key = self.short_names.get(key, key)
         return super().__getitem__(key)
 
-    def __repr__(self) -> str:
-        return f"[EOProduct]{hex(id(self))}"
-
     def __setitem__(self, key: str, value: "EOObject") -> None:
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
-
-    def __str__(self) -> str:
-        return self.__repr__()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         warn(
@@ -258,6 +254,18 @@ class EOProduct(EOGroup):
         return []
 
     def _get_short_names(self, product_type: str) -> dict[str, str]:
+        """
+        Retrieve short_names from mapping based on product_type
+
+        Parameters
+        ----------
+        product_type: str
+
+        Returns
+        -------
+        short names dictionary dict[str, str]
+        """
+
         if product_type not in ["", " ", "\x00"]:
             try:
                 short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
@@ -286,6 +294,11 @@ class EOProduct(EOGroup):
     def product_type(self, intype: str) -> None:
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
+        if len(self.__short_names) == 0:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(intype)
+            self.dump_short_names_to_variables()
+
     def set_type(
         self,
         intype: str,
@@ -294,16 +307,22 @@ class EOProduct(EOGroup):
     ) -> None:
         self._logger.warning(
             "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
-            DeprecationWarning,
         )
         warn(
             "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
             DeprecationWarning,
         )
         self.product_type = intype
-        if short_names is not None:
+        if len(self.__short_names) > 0:
+            # shortname already present: keep them
+            pass
+        elif short_names is not None:
+            # shortnames given in input
             self.__short_names = short_names
-            self.__short_names_origin_type = intype
+        else:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type)
+            self.dump_short_names_to_variables()
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -321,12 +340,23 @@ class EOProduct(EOGroup):
         -------
 
         """
-        if self.product_type is not None and self.__short_names_origin_type != self.product_type:
-            # Product type have been changed or was shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(self.product_type)
-            self.__short_names_origin_type = self.product_type
 
         return self.__short_names
+
+    @short_names.setter
+    def short_names(self, short_names: dict[str, str]) -> None:
+        """
+        Set EOProduct short_names and dumps them in variables
+
+        Parameters
+        -------
+        short_names:  dict[str, str]
+
+        Returns
+        -------
+        """
+        self.__short_names = short_names
+        self.dump_short_names_to_variables()
 
     def validate(self) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one
@@ -459,3 +489,27 @@ class EOProduct(EOGroup):
                     variable = obj[var_name]
                     eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
         return eoproduct
+
+    def dump_short_names_to_variables(self) -> None:
+        """
+        Dump the shortnames directly to the corresponding variable attributes. Missing variables are
+        simply ignored.
+        """
+
+        for key in self.short_names:
+            eo_var = self.get(key)
+            if eo_var is not None:
+                eo_var.attrs[SHORT_NAME] = key
+
+    def clean_short_names_in_variables(self, group: EOGroup | None = None) -> None:
+        """
+        Remove any 'short_name' attribute in variables
+
+        :param group: current group to clean, replaced by this EOProduct if None
+        """
+        cur_group = self if group is None else group
+        for _, var in cur_group.variables:
+            var.attrs.pop(SHORT_NAME, None)
+
+        for _, sub_group in cur_group.groups:
+            self.clean_short_names_in_variables(group=sub_group)

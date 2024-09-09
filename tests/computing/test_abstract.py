@@ -4,13 +4,13 @@ from unittest import mock
 import numpy as np
 import pytest
 from dask import array as da
-from datatree import DataTree
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit
-from eopf.computing.abstract import ADF, DataType
+from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
@@ -43,10 +43,16 @@ class TestAbstractProcessor(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        return {"out": init_product("")}
+        output_product = init_product("")
+        for i in inputs:
+            if isinstance(inputs[i], (EOProduct, EOContainer)):
+                return {"out": output_product}
+            else:
+                output_product["measurements/image"] = da.zeros_like((100, 100))
+                return {"out": output_product.to_datatree()}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -59,7 +65,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}

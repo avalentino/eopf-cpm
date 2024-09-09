@@ -1,19 +1,20 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, Optional, Union
+from typing import Any, Mapping, Optional, TypeAlias, Union
 
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
-DataType = Union[EOProduct, EOContainer, DataTree[Any]]
+DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree[Any]]
+MappingDataType: TypeAlias = Mapping[str, DataType]
 
 
 @dataclass
-class ADF:
+class AuxiliaryDataFile:
     name: str
     path: AnyPath
     store_params: Optional[dict[str, Any]] = None
@@ -22,6 +23,10 @@ class ADF:
 
     def __repr__(self) -> str:
         return f"ADF {self.name} : {self.path} : {self.data_ptr}"
+
+
+ADF: TypeAlias = AuxiliaryDataFile
+MappingAuxiliary: TypeAlias = Mapping[str, AuxiliaryDataFile]
 
 
 class EOProcessingBase(ABC):
@@ -139,18 +144,18 @@ class EOProcessingUnit(EOProcessingBase):
     @abstractmethod
     def run(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
+    ) -> MappingDataType:  # pragma: no cover
         """
         Abstract method to provide an interface for algorithm implementation
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct | EOContainer | DataTree]
+        inputs: Mapping[str,DataType]
             all the products to process in this processing unit
-        adfs: Optional[dict[str,ADF]]
+        adfs: Optional[Mapping[str,AuxiliaryDataFile]]
             all the ADFs needed to process
 
         **kwargs: any
@@ -158,22 +163,22 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct | EOContainer | DataTree ]
+        Mapping[str, DataType ]
         """
 
     def run_validating(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:
+    ) -> MappingDataType:
         """Transforms input products into a new valid EOProduct/EOContainer/DataTree with new variables.
 
         Parameters
         ----------
-        inputs: dict[str,EOProduct | EOContainer | DataTree]
+        inputs: dict[str,DataType]
             all the products to process in this processing unit
-        adfs: Optional[dict[str,ADF]]
+        adfs: Optional[dict[str,AuxiliaryDataFile]]
             all the ADFs needed to process
 
         **kwargs: any
@@ -181,7 +186,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Returns
         -------
-        dict[str, EOProduct | EOContainer | DataTree]
+        dict[str, DataType]
         """
         # verify that the input list is complete
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(**kwargs)):
@@ -200,7 +205,7 @@ class EOProcessingUnit(EOProcessingBase):
         self.validate_output_products(result_product)
         return result_product
 
-    def validate_output_products(self, products: dict[str, DataType]) -> None:
+    def validate_output_products(self, products: MappingDataType) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.
@@ -210,4 +215,6 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.items():
-            p[1].validate()
+            # Can't validate a datatree
+            if isinstance(p[1], (EOProduct, EOContainer)):
+                p[1].validate()

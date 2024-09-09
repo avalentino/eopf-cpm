@@ -1,5 +1,6 @@
 import os
 from collections.abc import MutableMapping
+from re import match
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
 
 from eopf.accessor import EOAccessorFactory
@@ -11,13 +12,15 @@ from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreCantLoadContainerError,
     EOStoreInvalidRequestError,
+    EOVariableAssignCoordsError,
+    MappingDefinitionError,
     MappingMissingError,
     StoreInvalidMode,
     StoreLoadFailure,
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import EOSafeStoreWarning
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
@@ -42,6 +45,13 @@ from ..product.eo_object import EOObject
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor import EOAccessor
     from eopf.product.eo_container import EOContainer
+
+COORDS_TAG = "coords:"
+ATTRS_TAG = "attrs:"
+COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+):(\w+)$"
+COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
+DEFAULT_COORDS_NAMESPACE = "global"
+EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
 
 
 @EOStoreFactory.register_store("safe")
@@ -106,7 +116,7 @@ class EOSafeStore(EOProductStore):
         self._short_names_map: dict[str, str] = dict()
         self._attrs_map: dict[str, Any] = dict()
         self._data_map: dict[str, Any] = dict()
-        self._coords_list: list[Any] = list()
+        self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: list()}
         self._eop: Optional[EOProduct] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()
@@ -140,30 +150,34 @@ class EOSafeStore(EOProductStore):
 
         return True
 
-    def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
+    def _eov_assign_coords(self, eov: EOVariable, namespace: str) -> EOVariable:
         """
-        Assign coordinate to the given EOVariable by seaching in the coords_list
+        Assign coordinate to the given EOVariable by seaching in the coords_dict
 
         Parameters
         ----------
         eov: EOVariable
             given EOVariable
+        namespace: str
+            coordinates namespace
 
         Raises
         -------
         EOVariableAssignCoordsError
+        MappingDefinitionError
 
         Returns
         -------
         EOVariable
         """
-        from eopf.exceptions.errors import EOVariableAssignCoordsError
-        from eopf.exceptions.warnings import MappingMissingDimensionsWarning
 
         coords_dict = dict()
+        coords_attrs = dict()
+        if namespace not in self._coords_dict:
+            raise MappingDefinitionError(f"Coordinates namespace: {namespace} was not defined")
 
         try:
-            for coord_description in self._coords_list:
+            for coord_description in self._coords_dict[namespace]:
                 if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
                     # TBD, harmonisation, attributes should be under transform not directly under the eo_obj_description
                     coord_dims = coord_description["attributes"]["dimensions"].split(" ")
@@ -179,12 +193,37 @@ class EOSafeStore(EOProductStore):
                     return eov
 
                 if self._is_coord(eov.dims, coord_dims):
-                    _, coord_name = coord_description["target_path"].split(":")
+                    target_path = coord_description["target_path"]
+                    coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
+                    coord_without_namespace = match(COORDS_WITHOUT_NAMESPACE_PATTERN, target_path)
+                    if coord_with_namespace is not None:
+
+                        coord_name = coord_with_namespace[2]
+                    elif coord_without_namespace is not None:
+                        coord_name = coord_without_namespace[1]
+                    else:
+                        raise MappingDefinitionError(
+                            f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                        )
                     coord = self._get_eo_obj(coord_description)
-                    if coord is not None and isinstance(coord, EOVariable):
+                    if coord is not NONE_EOObj and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
+                        coords_attrs[coord_name] = coord.attrs
+
+            # warn if no coordinate is assigned, probably the mapping as been defined wrong
+            if len(coords_dict) == 0:
+                self._logger.warning(
+                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned",
+                    MappingMissingDimensionsWarning,
+                )
+                return eov
 
             data_with_coord = eov._data.assign_coords(coords_dict)
+            # update coordinates attributes when empty - temporary fix for issue #543
+            for coord_name, _ in data_with_coord.coords.items():
+                if not data_with_coord[coord_name].attrs:
+                    data_with_coord[coord_name].attrs = coords_attrs[coord_name]
+
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
@@ -325,6 +364,11 @@ class EOSafeStore(EOProductStore):
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
                 eo_obj.replace_attrs({})
+            # remove legacy coords from data
+            if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -371,6 +415,7 @@ class EOSafeStore(EOProductStore):
                 if key not in self._data_map:
                     key = self._short_names_map[key]
                 eo_obj_description = self._data_map[key]
+
                 # retrieve short name from mapping and put it into transformation attributes
                 if "short_name" in eo_obj_description:
                     if "transform" not in eo_obj_description:
@@ -378,11 +423,25 @@ class EOSafeStore(EOProductStore):
                     if "attributes" not in eo_obj_description["transform"]:
                         eo_obj_description["transform"]["attributes"] = {}
                     eo_obj_description["transform"]["attributes"]["short_name"] = eo_obj_description["short_name"]
+
                 # retrieve eo_obj based on its description
                 eo_obj = self._get_eo_obj(eo_obj_description)
+
+                # retrieve coords namespace
+                if EO_OBJ_DESCRIPTION_COORDS_NAMESPACE in eo_obj_description:
+                    coords_namespace = eo_obj_description[EO_OBJ_DESCRIPTION_COORDS_NAMESPACE]
+                else:
+                    coords_namespace = DEFAULT_COORDS_NAMESPACE
+
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
-                        return self._eov_assign_coords(eo_obj)
+                        if len(eo_obj.dims) == 0:
+                            self._logger.warning(
+                                f"EOVariable with description:{eo_obj_description}; is missing dimensions",
+                            )
+                            return eo_obj
+                        else:
+                            return self._eov_assign_coords(eo_obj, coords_namespace)
                     else:
                         return eo_obj
             else:
@@ -450,10 +509,27 @@ class EOSafeStore(EOProductStore):
                 # build internal data structures
                 for eo_obj_description in self._mapping["data_mapping"]:
                     target_path = eo_obj_description["target_path"]
-                    if target_path.startswith("attrs:"):
+                    if target_path.startswith(ATTRS_TAG):
                         self._attrs_map[target_path] = eo_obj_description
-                    elif target_path.startswith("coords:"):
-                        self._coords_list.append(eo_obj_description)
+                    elif target_path.startswith(COORDS_TAG):
+                        # check and identify patterns of defining coords
+                        coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
+                        coord_without_namespace = match(COORDS_WITHOUT_NAMESPACE_PATTERN, target_path)
+                        if coord_with_namespace is not None:
+                            coord_namespace = coord_with_namespace[1]
+                        elif coord_without_namespace is not None:
+                            coord_namespace = DEFAULT_COORDS_NAMESPACE
+                        else:
+                            raise MappingDefinitionError(
+                                f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                            )
+
+                        # create namespace operations
+                        if coord_namespace not in self._coords_dict:
+                            self._coords_dict[coord_namespace] = []
+
+                        # add coordinate to namespace
+                        self._coords_dict[coord_namespace].append(eo_obj_description)
                     else:
                         self._data_map[target_path] = eo_obj_description
 
@@ -692,15 +768,15 @@ class EOSafeStore(EOProductStore):
         """
         Closes the store
         """
-        super().close()
-
-        self._is_loaded = False
-        self._mapping = {}
-        self._eov_kwargs = {}
-        self._mapping_manager = EOPFMappingManager()
-        self._short_names_map = {}
-        self._attrs_map = {}
-        self._data_map = {}
-        self._coords_list = []
-        self._eop = None
-        self.close_accessors()
+        if self.is_open():
+            super().close()
+            self._is_loaded = False
+            self._mapping = {}
+            self._eov_kwargs = {}
+            self._mapping_manager = EOPFMappingManager()
+            self._short_names_map = {}
+            self._attrs_map = {}
+            self._data_map = {}
+            self._coords_dict = {}
+            self._eop = None
+            self.close_accessors()

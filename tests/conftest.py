@@ -8,7 +8,7 @@ from hypothesis import HealthCheck, settings
 
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
-from eopf.daskconfig import init_from_eo_configuration
+from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
 
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
@@ -35,21 +35,28 @@ os.environ["EOPF_CONFIG"] = os.path.join(EMBEDED_TEST_DATA_PATH, "config")
 
 def pytest_addoption(parser):
     parser.addoption("--s3", action="store_true", default=False, help="run real s3 tests")
+    parser.addoption("--ci", action="store_true", default=False, help="run tests only possible on CI")
 
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_s3: mark test as requiring real s3")
     config.addinivalue_line("markers", "no_autouse_fixture: no autouse on this test")
+    config.addinivalue_line("markers", "only_ci: only possible on CI")
 
 
 def pytest_collection_modifyitems(config, items):
-    if config.getoption("--s3"):
-        # option given: do not skip  tests
+    s3_opt = config.getoption("--s3")
+    ci_opt = config.getoption("--ci")
+    if s3_opt and ci_opt:
+        # options given: do not skip  tests
         return
     skip_s3 = pytest.mark.skip(reason="need --s3 option to run")
+    skip_ci = pytest.mark.skip(reason="need --ci option to run")
     for item in items:
-        if "real_s3" in item.keywords:
+        if "real_s3" in item.keywords and not s3_opt:
             item.add_marker(skip_s3)
+        if "only_ci" in item.keywords and not ci_opt:
+            item.add_marker(skip_ci)
 
 
 # ----------------------------------#
@@ -851,11 +858,43 @@ def TRIGGER_YAML_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
+    )
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_DATATREE_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S3_OL_1,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["general_configuration"]["triggering__use_datatree"] = True
+    data["general_configuration"]["triggering__validate_run"] = True
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["breakpoints"]["folder"] = os.path.join(
+        OUTPUT_DIR,
+        data["breakpoints"]["folder"] + "_datatree",
     )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
@@ -879,11 +918,12 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
-        data["breakpoints"]["folder"],
+        data["breakpoints"]["folder"] + "_container",
     )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
@@ -907,6 +947,7 @@ def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S3_OL_1
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
@@ -934,6 +975,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zarr"
     data["I/O"]["input_products"][0]["store_params"] = {"storage_options": S3_CONFIG_REAL}
     data["I/O"]["input_products"][0]["store_type"] = "zarr"
@@ -1010,9 +1052,39 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Finished log and conf setup")
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
     with init_from_eo_configuration() as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
+@pytest.fixture(scope="function")
+def dask_gateway_context(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
+    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
+
+    if dask_gateway_address is None or jupyterhub_api_token is None:
+        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
+
+    with DaskContext(
+        cluster_type=ClusterType.GATEWAY,
+        cluster_config={
+            "address": dask_gateway_address,
+            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+            "worker_memory": 4,
+            "workers": 8,
+        },
+        client_config={"timeout": "320s"},
+    ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated

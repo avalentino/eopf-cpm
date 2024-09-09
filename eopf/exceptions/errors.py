@@ -158,6 +158,10 @@ class MappingConfigurationError(EOStoreException):
     """Raised when an error occurs while retrieving an accessor config from the mapping"""
 
 
+class MappingDefinitionError(EOStoreException):
+    """Raised when an element of the mapping is not correctly defined"""
+
+
 class EOSafeStoreInvalidPathError(EOStoreException):
     """Raised when a requested path does not exist in the store"""
 

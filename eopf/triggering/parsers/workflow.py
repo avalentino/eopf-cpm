@@ -2,16 +2,13 @@ import importlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, List, Optional, Sequence, Union
+from types import MappingProxyType
+from typing import Any, List, Mapping, Optional, Sequence, Union
 
-from datatree import DataTree
-
-from eopf import EOContainer
 from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import ADF
+from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
-from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
 
 
@@ -190,23 +187,21 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | EOContainer | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: Mapping[str, DataType],
+        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | EOContainer | DataTree[Any]]:
-        prod: dict[str, EOProduct | EOContainer | DataTree[Any]] = {}
-        available_products: dict[str, EOProduct | EOContainer | DataTree[Any]] = {
-            product.name: product for product in inputs.values()
-        }
+    ) -> Mapping[str, DataType]:
+        prod: dict[str, DataType] = {}
+        available_products: dict[str, DataType] = {product.name: product for product in inputs.values()}
         if adfs is not None:
-            available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
+            available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
         else:
             available_adfs = {}
         for unit_description in self.workflow:
             if not unit_description.active:
                 self.logger.info(f"{unit_description.processing_unit.identifier} is not activated")
                 break
-            self.logger.info(f"RUN {unit_description.processing_unit.identifier}")
+
             unit_inputs = {}
             for prod_name, prod_id in unit_description.inputs.items():
                 try:
@@ -227,6 +222,10 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                         raise TriggerInvalidWorkflow(
                             f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
                         )
+            self.logger.debug(
+                f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
+                f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
+            )
 
             unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
@@ -234,7 +233,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 **unit_description.parameters,
             )
             if not isinstance(unit_outputs, dict):
-                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
+                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputting a dict")
             for output_payload_regex, output_payload_id in unit_description.outputs.items():
                 matched: bool = False
                 for output_name in unit_outputs.keys():
@@ -251,7 +250,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                     )
             for unit_output in unit_outputs.items():
                 available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
-        return prod
+        return MappingProxyType(prod)
 
 
 class EOTriggerWorkflowParser(EOTriggeringKeyParser):

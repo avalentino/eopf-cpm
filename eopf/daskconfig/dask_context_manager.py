@@ -3,6 +3,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Optional, Union
 
+import dask.config
 from dask.distributed import Client
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
@@ -201,9 +202,9 @@ class DaskContext:
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
             auth_kwargs = self._cluster_config.pop("auth", {})
             workers = self._cluster_config.pop("workers", 1)
-            auth_type = auth_kwargs.pop("auth")
-            auth_class = get_auth(auth_type)
-            auth = auth_class(**auth_kwargs)
+            auth_type = auth_kwargs.pop("type")
+            dask.config.set(gateway__auth__kwargs=auth_kwargs)
+            auth = get_auth(auth_type)
             # setup gateway
             gateway_url = self._cluster_config.pop("address")
             gateway = Gateway(address=gateway_url, auth=auth)

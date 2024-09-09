@@ -120,6 +120,7 @@ unit-tests:
     --junit-xml=${REPORTS}/TEST-pytests.xml
     --cov-report=xml:${REPORTS}/coverage.xml
     --s3
+    --ci
     -m unit
     --durations=0
     --error-for-skips
@@ -154,6 +155,7 @@ integration-tests-s1:
     --cov-report=term-missing
     --cov-append
     --s3
+    --ci
     -v tests/store/test_safe_store_mappings.py
     -m integration
     -k "S1_ and not S2_ and not S3_" -v
@@ -179,6 +181,7 @@ integration-tests-s2:
     --cov-report=term-missing
     --cov-append
     --s3
+    --ci
     -v tests/store/test_safe_store_mappings.py
     -m integration
     -k "S2_ and not S1_ and not S3_" -v
@@ -204,6 +207,7 @@ integration-tests-s3:
     --cov-report=term-missing
     --cov-append
     --s3
+    --ci
     -v tests/store/test_safe_store_mappings.py
     -m integration
     -k "S3_ and not S1_ and not S2_" -v

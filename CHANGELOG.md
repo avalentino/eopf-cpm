@@ -8,7 +8,71 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.2.1 - Due date: 25/06/2024
+## Release 2.3.2 - Due date: 23/08/2024
+
+### Description
+
+Corrective updates to 2.3.1 and support for coordinates with namespaces
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 548 | closed | Some metadata are not extracted correctly |
+| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
+| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
+| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
+| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
+| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
+| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
+| 504 | closed | Support: assign coordinates on group dimensions |
+| 387 | closed | Bad exception raised when missing coordinates group in mapping |
+
+
+
+# Future/unreleased milestones
+
+
+# Past releases
+
+## Release 2.3.1 - Release date: 07/08/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
+
+
+
+## Release 2.3.0 - Release date: 19/07/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 524 | closed | Incorrect conversion nanometer <-> micrometer in the mappings |
+| 518 | closed | Unable to open S1 IW_OCN__2S Products with EOZarrStore after conversion from SAFE to ZARR |
+| 516 | closed | Upgrade Mypy dependency 1.7.0 -> 1.10.0 |
+| 501 | closed | STAC change : eopf:type becomes product:type |
+| 433 | closed | Update/Enhance breakpoints mechanism |
+| 372 | closed | Add EOPF container structure to wrap EOProducts |
+
+
+
+## Release 2.2.1 - Release date: 25/06/2024
 
 ### Description
 
@@ -22,100 +86,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 461 | closed | Being able to use xarray "Datatree/Dataset" Data Structure |
 
 
-
-# Future/unreleased milestones
-
-## Milestone 2.3.0 - Due date: 2024-07-01
-
-### Description
-
-
-<table>
-<tr>
-<td>
-
-<table>
-<tr>
-<td>S1 / S2/ S3 L0 processors V1</td>
-</tr>
-<tr>
-<td>S2 and S3 L1/L2 optical processors V1</td>
-</tr>
-</table>
-
-</td>
-</tr>
-</table>
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 501 | opened | STAC change : eopf:type becomes product:type |
-| 490 | opened | Update Mapping for Product templates |
-| 471 | opened | NETCDF EOProduct format definition |
-| 470 | opened | COG EOProduct format definition |
-| 463 | opened | Specifications on mapping template |
-| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
-| 448 | opened | ZarrStore should support Update an existing product |
-| 443 | opened | EOVariable short names  and EOProduct mappings dependency. |
-| 439 | opened | Product Data Structure Template |
-| 433 | opened | Update/Enhance breakpoints mechanism |
-| 381 | opened | Add the possibility to dirclty write an EOProduct to Safe without convert() |
-| 372 | opened | Add EOPF container structure to wrap EOProducts |
-| 360 | opened | Investigate compatibility with zarr version3.0 |
-| 341 | opened | EOCog conversions in 1.5.0 are either deselected or failing |
-| 266 | opened | To COG conversion high memory leak with Dask |
-| 254 | opened | Product validation |
-| 252 | opened | Refactor netcdfaccessor |
-| 233 | opened | Add Mapping/Product versioning system |
-| 176 | opened | NCDF files in COG conversion |
-
-
-
-## Milestone 2.4.0 - Due date: 2024-07-31
-
-### Description
-
-
-
-
-
-## Milestone 2.0.2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 455 | closed | test.zarr file inside output.zarr directory |
-
-
-
-## Milestone 1.5.3 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
-| 404 | closed | CI gitlab : deps-sec failed |
-
-
-
-# Past releases
 
 ## Release 2.2.0 - Release date: 17/06/2024
 

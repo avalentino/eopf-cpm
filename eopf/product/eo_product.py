@@ -87,6 +87,11 @@ class EOProduct(EOGroup):
             self.__short_names = short_names
 
         # incoming attrs doesn't have the product:type tag
+        if product_type is None and attrs is not None:
+            try:
+                product_type = attrs["stac_discovery"]["properties"]["product:type"]
+            except KeyError:
+                product_type = None
         self.product_type: Optional[str] = product_type
 
         self._name: str = name
@@ -204,9 +209,11 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "product:type" not in attributes_dict["stac_discovery"]:
+            type = attributes_dict["stac_discovery"]["properties"]["product:type"]
+            if type is None:
                 raise StoreMissingAttr("Missing product type and product:type attributes")
-            product_type: str = attributes_dict["stac_discovery"]["product:type"]
+            else:
+                product_type: str = type
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]

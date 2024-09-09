@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Iterable, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, TypeVar
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
@@ -18,7 +18,7 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
-    def attrs(self) -> dict[str, Any]:
+    def attrs(self) -> MutableMapping[str, Any]:
         """dict[str, Any]: Dictionary of this EOObject attributes."""
 
     @property

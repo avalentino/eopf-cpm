@@ -4,7 +4,6 @@ from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 
 if TYPE_CHECKING:  # pragma: no cover
-
     from eopf.product.eo_container import EOContainer
 
 
@@ -59,7 +58,7 @@ def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]
         return None
 
 
-def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], type: str) -> None:
+def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], type: Optional[str]) -> None:
     """Convenience function to retrieve product:type from EOProduct/EOContainer
 
     Parameters
@@ -70,12 +69,13 @@ def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], type: str) -> No
         product:type
 
     """
-    if "stac_discovery" not in eo_obj.attrs:
-        eo_obj.attrs["stac_discovery"] = dict()
-    if "properties" not in eo_obj.attrs["stac_discovery"]:
-        eo_obj.attrs["stac_discovery"]["properties"] = dict()
-    if "product:type" not in eo_obj.attrs["stac_discovery"]["properties"]:
-        eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = type
+    if type is not None:
+        if "stac_discovery" not in eo_obj.attrs:
+            eo_obj.attrs["stac_discovery"] = dict()
+        if "properties" not in eo_obj.attrs["stac_discovery"]:
+            eo_obj.attrs["stac_discovery"]["properties"] = dict()
+        if "product:type" not in eo_obj.attrs["stac_discovery"]["properties"]:
+            eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = type
 
 
 # -----------------------------------------------

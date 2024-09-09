@@ -5,6 +5,7 @@ from typing import (
     Iterable,
     Iterator,
     KeysView,
+    MutableMapping,
     Optional,
     Self,
     Union,
@@ -90,23 +91,32 @@ class EOContainer(EOObject):
     def __init__(
         self,
         name: str,
-        attrs: Optional[dict[str, Any]] = None,
+        attrs: Optional[MutableMapping[str, Any]] = None,
         type: Optional[str] = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, EOProduct | EOContainer] = {}
-        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
+        self._attrs: MutableMapping[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
 
-        self._type: Optional[str] = type
-        if type is not None:
-            set_product_type(self, type)
+        if type is None:
+            if attrs is None:
+                product_type = None
+            else:
+                try:
+                    product_type = attrs["stac_discovery"]["properties"]["product:type"]
+                except KeyError:
+                    product_type = None
+        else:
+            product_type = type
+
+        set_product_type(self, product_type)
 
         self._declare_as_container()
 
     @property
-    def attrs(self) -> dict[str, Any]:
+    def attrs(self) -> MutableMapping[str, Any]:
         for prod in self.values():
             self._add_product_to_links(prod)
         return self._attrs
@@ -167,21 +177,21 @@ class EOContainer(EOObject):
                     # add the EOProduct/EOContainer under current EOProduct
 
                     value_type = get_product_type(value)
-                    if self._type is None and value_type is None:
+                    if self.type is None and value_type is None:
                         # allows users to add non defined products as they please
                         pass
-                    elif self._type is None and value_type is not None:
+                    elif self.type is None and value_type is not None:
                         # current container gets the type from children
-                        self._type = value_type
-                    elif self._type is not None and value_type is None:
+                        set_product_type(self, value_type)
+                    elif self.type is not None and value_type is None:
                         # the child container/product gets the type from current cotainer
-                        set_product_type(value, self._type)
+                        set_product_type(value, self.type)
                     else:
                         # both current container and child container/product have product:type defined
-                        if self._type != value_type:
+                        if self.type != value_type:
                             raise TypeError(
                                 f"Can't have different product types in container, "
-                                f"contained {self._type} while putting {value_type}",
+                                f"contained {self.type} while putting {value_type}",
                             )
                         else:
                             # same product:type
@@ -317,7 +327,7 @@ class EOContainer(EOObject):
         ]
         filename = ""
         # get the properties attribute dict
-        attributes_dict: dict[str, Any] = self.attrs
+        attributes_dict: MutableMapping[str, Any] = self.attrs
         if "stac_discovery" not in attributes_dict:
             raise StoreMissingAttr("Missing [stac_discovery] in attributes")
         if "properties" not in attributes_dict["stac_discovery"]:
@@ -329,9 +339,11 @@ class EOContainer(EOObject):
                     f"Missing one required property in product to generate default filename : {attrib}",
                 )
         # get the product type
-        if "product:type" not in attributes_dict["stac_discovery"]["properties"]:
-            raise StoreMissingAttr("Missing product:type attributes")
-        product_type: str = attributes_dict["stac_discovery"]["properties"]["product:type"]
+        type = attributes_dict["stac_discovery"]["properties"]["product:type"]
+        if type is None:
+            raise StoreMissingAttr("Missing product type and product:type attributes")
+        else:
+            product_type: str = type
         start_datetime = attributes_dict_properties["start_datetime"]
         start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
             date_utils.get_datetime_from_utc(start_datetime),

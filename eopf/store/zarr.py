@@ -461,14 +461,10 @@ class EOZarrStore(EOProductStore):
                     "container opened as EOProduct, use load_container instead",
                 )
 
-            # Find Type
-            eo_type = self._mapping["recognition"]["product_type"] if len(self._mapping) > 0 else ""
-
             # create EOProduct
             tmp_prod = EOProduct(
                 name=name,
                 attrs=eop_attrs,
-                product_type=eo_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )

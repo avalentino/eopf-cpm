@@ -3389,7 +3389,7 @@
         "assets": []
     },
     "other_metadata": {
-        "eopf:category": "Text(eoproduct)",
+        "eopf_category": "Text(eoproduct)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "data_information": {
             "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",

@@ -734,10 +734,10 @@ class EOSafeStore(EOProductStore):
 
         try:
             root_obj = self.__getitem__("attrs:/:/")
-            if "other_metadata" in root_obj.attrs and "eopf:category" in root_obj.attrs["other_metadata"]:
-                if root_obj.attrs["other_metadata"]["eopf:category"] == "eocontainer":
+            if "other_metadata" in root_obj.attrs and "eopf_category" in root_obj.attrs["other_metadata"]:
+                if root_obj.attrs["other_metadata"]["eopf_category"] == "eocontainer":
                     self._eop = EOContainer(name=name, type=product_type, attrs=root_obj.attrs)
-                elif root_obj.attrs["other_metadata"]["eopf:category"] == "eoproduct":
+                elif root_obj.attrs["other_metadata"]["eopf_category"] == "eoproduct":
                     self._eop = EOProduct(
                         name=name,
                         attrs=root_obj.attrs,
@@ -771,10 +771,10 @@ class EOSafeStore(EOProductStore):
                 else:
                     name = eo_path.split("/")[-1]
                 new_attrs = self.__getitem__(f"attrs:{eo_path}:/").attrs
-                if "other_metadata" in new_attrs and "eopf:category" in new_attrs["other_metadata"]:
-                    if new_attrs["other_metadata"]["eopf:category"] == "eocontainer":
+                if "other_metadata" in new_attrs and "eopf_category" in new_attrs["other_metadata"]:
+                    if new_attrs["other_metadata"]["eopf_category"] == "eocontainer":
                         self._eop[eo_path] = EOContainer(name=name, attrs=new_attrs)
-                    elif new_attrs["other_metadata"]["eopf:category"] == "eoproduct":
+                    elif new_attrs["other_metadata"]["eopf_category"] == "eoproduct":
                         self._eop[eo_path] = EOProduct(
                             name=name,
                             attrs=new_attrs,

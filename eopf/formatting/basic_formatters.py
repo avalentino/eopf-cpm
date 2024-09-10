@@ -1,4 +1,3 @@
-import logging
 from ast import literal_eval
 from typing import Any, Union
 
@@ -275,8 +274,7 @@ class ToNumber(EOAbstractFormatter):
                     data = num_type(input)
                     data + data, data - data, data * data, data**2, data / data  # type: ignore
                     break
-                except Exception as e:
-                    logging.warn(f"Received: {e}")
+                except Exception as _:  # nosec # noqa: F841
                     continue
             if data is None:
                 data = literal_eval(input)

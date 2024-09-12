@@ -287,3 +287,32 @@ class ToNumber(EOAbstractFormatter):
             raise FormattingError(f"{e}")
         else:
             return data
+
+
+class ToAuto(EOAbstractFormatter):
+    """Formatter for converting data to what it is supposed to be"""
+
+    # docstr-coverage: inherited
+    name = "auto"
+
+    def _format(self, input: Any) -> Any:
+        """Convert input to whatever it should be
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        Any:
+            Output with data type as what it supposed to be
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return literal_eval(input)
+        except Exception as e:
+            raise FormattingError(f"{e}")

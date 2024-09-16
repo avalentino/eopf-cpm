@@ -51,6 +51,33 @@ class ProductType(Enum):
     S03SYNSDR = "S03SYNSDR"
 
 
+class Style:
+    """
+    Base class holding the style in rendering text
+
+    inspired by datatree_render in xarray datatree
+
+    """
+
+    def __init__(self) -> None:
+        """
+        Tree Render Style.
+        Args:
+            vertical: Sign for vertical line.
+            cont: Chars for a continued branch.
+            end: Chars for the last branch.
+        """
+        super().__init__()
+        self.vertical = "\u2502   "
+        self.cont = "\u251c\u2500\u2500 "
+        self.end = "\u2514\u2500\u2500 "
+        self.empty = "    "
+        if len(self.cont) != len(self.vertical) != len(self.end) != len(self.empty):
+            raise Exception(
+                f"'{self.vertical}', '{self.cont}', '{self.empty}' and '{self.end}' need to have equal length",
+            )
+
+
 VALID_MIN = "valid_min"
 VALID_MAX = "valid_max"
 FILL_VALUE = "fill_value"

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, List, Optional, Tuple, Union
 
-from eopf.common.constants import DIMENSIONS_NAME
+from eopf.common.constants import DIMENSIONS_NAME, Style
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
@@ -158,36 +158,67 @@ class EOObject(EOAbstract, ABC):
         """
         return self.attrs["stac_discovery"]["eopf:type"]
 
-    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
+    def tree(self, interactive: bool = True, detailed: bool = False) -> str:
         """Display the hierarchy of the product.
         Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable, print to console (STDOUT).
+        If unavailable, print to console (STDOUT) and returns the str representation.
 
         Parameters
         ----------
         detailed
         interactive: bool, optional
             prefer an interactive html representation to a console print.
+
+        Returns
+        -------
+        The tree in str in case of non interactive call
         """
-        try:  # pragma: no cover
-            from IPython import display, get_ipython
-            from IPython.terminal.interactiveshell import TerminalInteractiveShell
+        if interactive:
+            try:  # pragma: no cover
+                from IPython import display, get_ipython
+                from IPython.terminal.interactiveshell import TerminalInteractiveShell
 
-            py_type = get_ipython()  # Recover python environment from which this is used
-            if interactive and py_type and not isinstance(py_type, TerminalInteractiveShell):
-                # Return EOProduct if environment is interactive
-                display.display(display.HTML(self._repr_html_()))
-                return
-        except ModuleNotFoundError:  # pragma: no cover
-            import warnings
+                py_type = get_ipython()  # Recover python environment from which this is used
+                if py_type and not isinstance(py_type, TerminalInteractiveShell):
+                    # Return EOProduct if environment is interactive
+                    display.display(display.HTML(self._repr_html_()))
+            except ModuleNotFoundError:  # pragma: no cover
+                import warnings
 
-            warnings.warn("IPython not found")
+                warnings.warn("IPython not found")
+            return ""
+        else:
+            # Iterate and print EOProduct structure otherwise (CLI)
+            buffer: List[str] = []
+            self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
+            # To print or not to print ?
+            indent = ""
+            print(f"{indent}\n".join(buffer))
+            return "\n".join(buffer)
+
+    def __repr__(self) -> str:
         # Iterate and print EOProduct structure otherwise (CLI)
-        self._print_tree_structure(self, level=0, detailed=detailed)
-        return
+        buffer: List[str] = []
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=True)
+        # To print or not to print ?
+        return "\n".join(buffer)
+
+    def __str__(self) -> str:
+        # Iterate and print EOProduct structure otherwise (CLI)
+        buffer: List[str] = []
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
+        # To print or not to print ?
+        return "\n".join(buffer)
 
     @abstractmethod
-    def _print_tree_structure(self, obj: Union["EOObject", tuple[str, "EOObject"]], level: int, detailed: bool) -> None:
+    def _print_tree_structure(
+        self,
+        buffer: List[str],
+        obj: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
+        level: int,
+        detailed: bool,
+    ) -> None:
         """
 
         Parameters
@@ -200,6 +231,20 @@ class EOObject(EOAbstract, ABC):
         -------
 
         """
+
+    @staticmethod
+    def _compute_tree_indents(continues: tuple[bool, ...]) -> tuple[str, str]:
+        style = Style()
+        if not continues:
+            pre = ""
+            fill = ""
+        else:
+            items = [style.vertical if cont else style.empty for cont in continues]
+            indent = "".join(items[:-1])
+            branch = style.cont if continues[-1] else style.end
+            pre = indent + branch
+            fill = "".join(items)
+        return fill, pre
 
     @abstractmethod
     def _repr_html_(self) -> str:  # pragma: no cover

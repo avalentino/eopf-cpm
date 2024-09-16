@@ -1,5 +1,5 @@
 import os.path
-from typing import Any, Callable, Mapping, Optional, TypeVar
+from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, TypeVar
 
 T = TypeVar("T")
 
@@ -31,3 +31,33 @@ def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
         else:
             out_dict[key] = os.path.expandvars(indict[key])
     return out_dict
+
+
+def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
+    """
+    Utility function to iterate on collections and having the info if it is the last one or not
+    in case you need to do something different on the last element
+
+    Parameters
+    ----------
+    iterable : an iterable to iterate on
+
+    Returns
+    -------
+    generate tuple of (item, is_last) on the iterable
+    """
+    iter_ = iter(iterable)
+    try:
+        nextitem = next(iter_)
+    except StopIteration:
+        pass
+    else:
+        item = nextitem
+        while True:
+            try:
+                nextitem = next(iter_)
+                yield item, False
+            except StopIteration:
+                yield nextitem, True
+                break
+            item = nextitem

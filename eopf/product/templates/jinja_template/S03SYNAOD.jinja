@@ -289,8 +289,8 @@
                     "properties": {
                         "created": {
                             "required": true,
-                            "value": "2023-06-16T17:00:45Z",
-                            "dtype": "<U20"
+                            "value": "2023-06-16T17:00:45+00:00",
+                            "dtype": "<U25"
                         },
                         "datetime": {
                             "required": true,
@@ -299,19 +299,19 @@
                         },
                         "end_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:43:11.000000Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:43:11+00:00",
+                            "dtype": "<U25"
                         },
                         "eo:bands": [
                             {
                                 "center_wavelength": {
                                     "required": true,
-                                    "value": 442500.0,
+                                    "value": 0.4425,
                                     "dtype": "<f8"
                                 },
                                 "full_width_half_max": {
                                     "required": true,
-                                    "value": 10000.0,
+                                    "value": 0.01,
                                     "dtype": "<f8"
                                 },
                                 "name": {
@@ -364,16 +364,6 @@
                             "value": "AOD_NTC.002.08.01",
                             "dtype": "<U17"
                         },
-                        "eopf:timeline": {
-                            "required": true,
-                            "value": "NR",
-                            "dtype": "<U2"
-                        },
-                        "eopf:type": {
-                            "required": true,
-                            "value": "S3SYNAOD",
-                            "dtype": "<U8"
-                        },
                         "instrument": {
                             "required": true,
                             "value": "SYNERGY",
@@ -386,13 +376,23 @@
                         },
                         "platform": {
                             "required": true,
-                            "value": "Sentinel-3A",
+                            "value": "sentinel-3a",
                             "dtype": "<U11"
                         },
                         "processing:level": {
                             "required": true,
                             "value": "L2",
                             "dtype": "<U2"
+                        },
+                        "product:timeline": {
+                            "required": true,
+                            "value": "NR",
+                            "dtype": "<U2"
+                        },
+                        "product:type": {
+                            "required": true,
+                            "value": "S03SYNAOD",
+                            "dtype": "<U9"
                         },
                         "providers": [
                             {
@@ -432,8 +432,8 @@
                         },
                         "start_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:42:11.000000Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:42:11+00:00",
+                            "dtype": "<U25"
                         }
                     },
                     "stac_extensions": [
@@ -616,11 +616,6 @@
                             "dtype": "<U5"
                         }
                     },
-                    "product_type": {
-                        "required": true,
-                        "value": "S3SYNAOD",
-                        "dtype": "<U8"
-                    },
                     "product_unit": {
                         "duration": {
                             "required": true,
@@ -640,7 +635,7 @@
             "data_vars": {
                 "time_reference_a": {
                     "attrs": {
-                        "long_name": "Acquisition time of the sub-satellite point included in each line",
+                        "long_name": "acquisition time of the sub-satellite point included in each line",
                         "short_name": "time_reference_a",
                         "standard_name": "time_reference_a",
                         "_FillValue": -9223372036854775808,
@@ -653,7 +648,7 @@
                 {% for index in context._conditions.data_vars.pixel_corner_latitude_corner_ %}
                 "pixel_corner_latitude_corner_{{ index }}": {
                     "attrs": {
-                        "long_name": "Latitude at pixel corner Corner_{{ index }}",
+                        "long_name": "latitude at pixel corner corner_1",
                         "short_name": "pixel_corner_latitude_corner_{{ index }}",
                         "standard_name": "latitude",
                         "units": "degrees_north",
@@ -671,7 +666,7 @@
                 {% for index in context._conditions.data_vars.pixel_corner_longitude_corner_ %}
                 "pixel_corner_longitude_corner_{{ index }}": {
                     "attrs": {
-                        "long_name": "Longitude at pixel corner Corner_{{ index }}",
+                        "long_name": "longitude at pixel corner corner_1",
                         "short_name": "pixel_corner_longitude_corner_{{ index }}",
                         "standard_name": "longitude",
                         "units": "degrees_east",
@@ -691,12 +686,12 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "Latitude at pixel centre",
+                        "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
                         "_FillValue": -999.0,
-                        "short_name": "undefined",
                         "dtype": "float32"
                     },
                     "dims": {
@@ -707,12 +702,12 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "Longitude at pixel centre",
+                        "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
                         "_FillValue": -999.0,
-                        "short_name": "undefined",
                         "dtype": "float32"
                     },
                     "dims": {
@@ -827,7 +822,7 @@
                 "aaod550": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Aerosol absorption optical thickness at 550 nm",
+                        "long_name": "aerosol absorption optical thickness at 550 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "aaod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
@@ -844,7 +839,7 @@
                 "ang550_865": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Aerosol Angstrom exponent between 550 and 865 nm",
+                        "long_name": "aerosol angstrom exponent between 550 and 865 nm",
                         "scale_factor": 0.00019999999494757503,
                         "short_name": "ang550_865",
                         "standard_name": "angstrom_exponent_of_ambient_aerosol_in_air",
@@ -861,7 +856,7 @@
                 "d_aod550": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Dust aerosol optical thickness at 550 nm",
+                        "long_name": "dust aerosol optical thickness at 550 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "d_aod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
@@ -878,7 +873,7 @@
                 "fm_aod550": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Fine-mode aerosol optical depth at 550 nm",
+                        "long_name": "fine-mode aerosol optical depth at 550 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "fm_aod550",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
@@ -895,13 +890,11 @@
                 "surface_reflectance_1600": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 60.0,
-                        "long_name": "Surface directional reflectance (BRF) at 1600 nm ",
+                        "long_name": "surface directional reflectance (brf) at 1600 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_1600",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 1600.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -914,13 +907,11 @@
                 "surface_reflectance_2250": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 50.0,
-                        "long_name": "Surface directional reflectance (BRF) at 2250 nm ",
+                        "long_name": "surface directional reflectance (brf) at 2250 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_2250",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 2250.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -933,13 +924,11 @@
                 "surface_reflectance_440": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance (BRF) at 440 nm",
+                        "long_name": "surface directional reflectance (brf) at 440 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_440",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 440.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -952,13 +941,11 @@
                 "surface_reflectance_550": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance (BRF) at 550 nm ",
+                        "long_name": "surface directional reflectance (brf) at 550 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_550",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 550.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -971,13 +958,11 @@
                 "surface_reflectance_670": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance (BRF) at 670 nm ",
+                        "long_name": "surface directional reflectance (brf) at 670 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_670",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 670.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -990,13 +975,11 @@
                 "surface_reflectance_865": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance (BRF) at 865 nm ",
+                        "long_name": "surface directional reflectance (brf) at 865 nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "surface_reflectance_865",
                         "valid_max": 1.0,
                         "valid_min": 0.0,
-                        "wavelength": 865.0,
                         "_FillValue": 65535,
                         "standard_name": "undefined",
                         "dtype": "uint16"
@@ -1010,7 +993,7 @@
                 "aod_{{ index }}": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Aerosol optical thickness at {{ index }} nm",
+                        "long_name": "aerosol optical thickness at {{ index }} nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "aod_{{ index }}",
                         "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
@@ -1029,7 +1012,7 @@
                 "ssa_{{ index }}": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Aerosol single scattering albedo at {{ index }} nm",
+                        "long_name": "aerosol single scattering albedo at {{ index }} nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "ssa_{{ index }}",
                         "valid_max": 1.0,
@@ -1049,12 +1032,12 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "Latitude at pixel centre",
-                        "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90.0,
                         "valid_min": -90.0,
                         "_FillValue": -999.0,
+                        "short_name": "undefined",
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1065,12 +1048,12 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "Longitude at pixel centre",
-                        "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180.0,
                         "valid_min": -180.0,
                         "_FillValue": -999.0,
+                        "short_name": "undefined",
                         "dtype": "float32"
                     },
                     "dims": {
@@ -1107,7 +1090,7 @@
                             32768
                         ],
                         "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
-                        "long_name": "Global aerosol retrieval quality flags",
+                        "long_name": "global aerosol retrieval quality flags",
                         "short_name": "aod_quality_flags",
                         "_FillValue": 65535,
                         "standard_name": "undefined",
@@ -1166,8 +1149,8 @@
                             256,
                             512
                         ],
-                        "flag_meanings": "OLC_summary_saturated OLC_dubious OLC_sun_glint_risk OLC_cosmetic OLC_invalid OLC_bright OLC_tidal_region OLC_fresh_inland_water OLC_coastline OLC_land ",
-                        "long_name": "Original L1b quality flags associated with OLCI Instrument",
+                        "flag_meanings": "olc_summary_saturated olc_dubious olc_sun_glint_risk olc_cosmetic olc_invalid olc_bright olc_tidal_region olc_fresh_inland_water olc_coastline olc_land",
+                        "long_name": "original l1b quality flags associated with OLCI instrument",
                         "short_name": "ol_l1b_quality_flags",
                         "standard_name": "undefined",
                         "dtype": "uint32"
@@ -1201,8 +1184,8 @@
                             262144,
                             524288
                         ],
-                        "flag_meanings": "SLN_summary_ISP_absent SLN_summary_pixel_absent SLN_summary_not_decompressed SLN_summary_no_signal SLN_summary_saturation SLN_summary_invalid_radiance SLN_summary_no_parameters SLN_summary_unfilled_pixel SLN_coastline SLN_ocean SLN_tidal SLN_land SLN_inland_water SLN_cosmetic SLN_day SLN_twilight SLN_sun_glint SLN_snow SLN_summary_cloud SLN_summary_pointing ",
-                        "long_name": "Original L1b quality flags associated with SLSTR Nadir view",
+                        "flag_meanings": "sln_summary_isp_absent sln_summary_pixel_absent sln_summary_not_decompressed sln_summary_no_signal sln_summary_saturation sln_summary_invalid_radiance sln_summary_no_parameters sln_summary_unfilled_pixel sln_coastline sln_ocean sln_tidal sln_land sln_inland_water sln_cosmetic sln_day sln_twilight sln_sun_glint sln_snow sln_summary_cloud sln_summary_pointing",
+                        "long_name": "original l1b quality flags associated with SLSTR nadir view",
                         "short_name": "sln_l1b_quality_flags",
                         "standard_name": "undefined",
                         "dtype": "uint32"
@@ -1236,8 +1219,8 @@
                             262144,
                             524288
                         ],
-                        "flag_meanings": "SLO_summary_ISP_absent SLO_summary_pixel_absent SLO_summary_not_decompressed SLO_summary_no_signal SLO_summary_saturation SLO_summary_invalid_radiance SLO_summary_no_parameters SLO_summary_unfilled_pixel SLO_coastline SLO_ocean SLO_tidal SLO_land SLO_inland_water SLO_cosmetic SLO_day SLO_twilight SLO_sun_glint SLO_snow SLO_summary_cloud SLO_summary_pointing ",
-                        "long_name": "Original L1b quality flags associated with SLSTR Oblique view",
+                        "flag_meanings": "slo_summary_isp_absent slo_summary_pixel_absent slo_summary_not_decompressed slo_summary_no_signal slo_summary_saturation slo_summary_invalid_radiance slo_summary_no_parameters slo_summary_unfilled_pixel slo_coastline slo_ocean slo_tidal slo_land slo_inland_water slo_cosmetic slo_day slo_twilight slo_sun_glint slo_snow slo_summary_cloud slo_summary_pointing",
+                        "long_name": "original l1b quality flags associated with SLSTR oblique view",
                         "short_name": "slo_l1b_quality_flags",
                         "standard_name": "undefined",
                         "dtype": "uint32"
@@ -1251,7 +1234,7 @@
                 "aod_{{ index }}_uncertainty": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty of aerosol optical thickness at {{ index }} nm",
+                        "long_name": "uncertainty of aerosol optical thickness at {{ index }} nm",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "aod_{{ index }}_uncertainty",
                         "valid_max": 6.0,

@@ -306,8 +306,8 @@
                     "properties": {
                         "created": {
                             "required": true,
-                            "value": "2023-04-03T13:05:23Z",
-                            "dtype": "<U20"
+                            "value": "2023-04-03T13:05:23+00:00",
+                            "dtype": "<U25"
                         },
                         "datetime": {
                             "required": true,
@@ -316,19 +316,19 @@
                         },
                         "end_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:43:10.966304Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:43:10.966304+00:00",
+                            "dtype": "<U32"
                         },
                         "eo:bands": [
                             {
                                 "center_wavelength": {
                                     "required": true,
-                                    "value": 400000.0,
+                                    "value": 0.4,
                                     "dtype": "<f8"
                                 },
                                 "full_width_half_max": {
                                     "required": true,
-                                    "value": 15000.0,
+                                    "value": 0.015,
                                     "dtype": "<f8"
                                 },
                                 "name": {
@@ -338,10 +338,15 @@
                                 }
                             }
                         ],
+                        "eopf:baseline": {
+                            "required": true,
+                            "value": "SYN_L2_.002.18.00",
+                            "dtype": "<U17"
+                        },
                         "eopf:image_size": [
                             {
                                 "columns": {
-                                    "columns": {
+                                    "dim_1": {
                                         "required": true,
                                         "value": 4865,
                                         "dtype": "<i8"
@@ -353,7 +358,7 @@
                                     "dtype": "<U2"
                                 },
                                 "rows": {
-                                    "rows": {
+                                    "dim_0": {
                                         "required": true,
                                         "value": 1363,
                                         "dtype": "<i8"
@@ -380,24 +385,9 @@
                                 }
                             }
                         ],
-                        "eopf:processing_baseline": {
-                            "required": true,
-                            "value": "SYN_L2_.002.18.00",
-                            "dtype": "<U17"
-                        },
-                        "eopf:timeline": {
-                            "required": true,
-                            "value": "NR",
-                            "dtype": "<U2"
-                        },
-                        "eopf:type": {
-                            "required": true,
-                            "value": "S3SYNSDR",
-                            "dtype": "<U8"
-                        },
                         "instrument": {
                             "required": true,
-                            "value": "SYNERGY",
+                            "value": "synergy",
                             "dtype": "<U7"
                         },
                         "mission": {
@@ -407,13 +397,23 @@
                         },
                         "platform": {
                             "required": true,
-                            "value": "Sentinel-3A",
+                            "value": "sentinel-3a",
                             "dtype": "<U11"
                         },
                         "processing:level": {
                             "required": true,
                             "value": "L2",
                             "dtype": "<U2"
+                        },
+                        "product:timeline": {
+                            "required": true,
+                            "value": "NR",
+                            "dtype": "<U2"
+                        },
+                        "product:type": {
+                            "required": true,
+                            "value": "S03SYNSDR",
+                            "dtype": "<U9"
                         },
                         "providers": [
                             {
@@ -448,8 +448,8 @@
                         },
                         "start_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:42:11.036641Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:42:11.036641+00:00",
+                            "dtype": "<U32"
                         }
                     },
                     "stac_extensions": [
@@ -472,6 +472,120 @@
                     }
                 },
                 "other_metadata": {
+                    "absolute_pass_number": {
+                        "required": true,
+                        "value": 40204,
+                        "dtype": "<i8"
+                    },
+                    "cycle_number": {
+                        "required": true,
+                        "value": 53,
+                        "dtype": "<i8"
+                    },
+                    "ephemeris": {
+                        "start": {
+                            "TAI": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:40.100954",
+                                "dtype": "<U26"
+                            },
+                            "UT1": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:03.100954",
+                                "dtype": "<U26"
+                            },
+                            "UTC": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:03.100954Z",
+                                "dtype": "<U27"
+                            },
+                            "position": {
+                                "x": {
+                                    "required": true,
+                                    "value": -6455348.639,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 3151871.69,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 0.0,
+                                    "dtype": "<f8"
+                                }
+                            },
+                            "velocity": {
+                                "x": {
+                                    "required": true,
+                                    "value": 727.565288,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 1470.668267,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 7366.402739,
+                                    "dtype": "<f8"
+                                }
+                            }
+                        },
+                        "stop": {
+                            "TAI": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:39.321733",
+                                "dtype": "<U26"
+                            },
+                            "UT1": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:02.321733",
+                                "dtype": "<U26"
+                            },
+                            "UTC": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:02.321733Z",
+                                "dtype": "<U27"
+                            },
+                            "position": {
+                                "x": {
+                                    "required": true,
+                                    "value": -4494400.931,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 5604121.829,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": -0.0,
+                                    "dtype": "<f8"
+                                }
+                            },
+                            "velocity": {
+                                "x": {
+                                    "required": true,
+                                    "value": 1285.333487,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 1019.86971,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 7366.402739,
+                                    "dtype": "<f8"
+                                }
+                            }
+                        }
+                    },
                     "history": [
                         {
                             "output": {
@@ -518,141 +632,10 @@
                             "dtype": "<U8"
                         }
                     },
-                    "orbit_reference": {
-                        "absolute_pass_number": {
-                            "required": true,
-                            "value": 40204,
-                            "dtype": "<i8"
-                        },
-                        "cycle_number": {
-                            "required": true,
-                            "value": 53,
-                            "dtype": "<i8"
-                        },
-                        "ephemeris": {
-                            "start": {
-                                "TAI": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:40.100954",
-                                    "dtype": "<U26"
-                                },
-                                "UT1": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:03.100954",
-                                    "dtype": "<U26"
-                                },
-                                "UTC": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:03.100954Z",
-                                    "dtype": "<U27"
-                                },
-                                "position": {
-                                    "x": {
-                                        "required": true,
-                                        "value": -6455348.639,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 3151871.69,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 0.0,
-                                        "dtype": "<f8"
-                                    }
-                                },
-                                "velocity": {
-                                    "x": {
-                                        "required": true,
-                                        "value": 727.565288,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 1470.668267,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 7366.402739,
-                                        "dtype": "<f8"
-                                    }
-                                }
-                            },
-                            "stop": {
-                                "TAI": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:39.321733",
-                                    "dtype": "<U26"
-                                },
-                                "UT1": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:02.321733",
-                                    "dtype": "<U26"
-                                },
-                                "UTC": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:02.321733Z",
-                                    "dtype": "<U27"
-                                },
-                                "position": {
-                                    "x": {
-                                        "required": true,
-                                        "value": -4494400.931,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 5604121.829,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": -0.0,
-                                        "dtype": "<f8"
-                                    }
-                                },
-                                "velocity": {
-                                    "x": {
-                                        "required": true,
-                                        "value": 1285.333487,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 1019.86971,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 7366.402739,
-                                        "dtype": "<f8"
-                                    }
-                                }
-                            }
-                        },
-                        "phase_identifier": {
-                            "required": true,
-                            "value": 1,
-                            "dtype": "<i8"
-                        },
-                        "relative_pass_number": {
-                            "required": true,
-                            "value": 218,
-                            "dtype": "<i8"
-                        },
-                        "type": {
-                            "required": true,
-                            "value": "start",
-                            "dtype": "<U5"
-                        }
-                    },
-                    "product_type": {
+                    "phase_identifier": {
                         "required": true,
-                        "value": "S3SYNSDR",
-                        "dtype": "<U8"
+                        "value": 1,
+                        "dtype": "<i8"
                     },
                     "product_unit": {
                         "duration": {
@@ -665,6 +648,11 @@
                             "value": "STRIPE",
                             "dtype": "<U6"
                         }
+                    },
+                    "relative_pass_number": {
+                        "required": true,
+                        "value": 218,
+                        "dtype": "<i8"
                     }
                 }
             }
@@ -673,9 +661,9 @@
             "data_vars": {
                 "time": {
                     "attrs": {
-                        "long_name": "Time of measurement",
+                        "long_name": "time of measurement",
                         "short_name": "time",
-                        "standard_name": "time_of_measurement",
+                        "standard_name": "time",
                         "valid_max": 9223372036854775807,
                         "valid_min": 0,
                         "_FillValue": -1,
@@ -694,7 +682,7 @@
             "data_vars": {
                 "saa": {
                     "attrs": {
-                        "long_name": "Sun Azimuth Angle",
+                        "long_name": "sun azimuth angle",
                         "scale_factor": 9.999999974752427e-07,
                         "short_name": "saa",
                         "standard_name": "solar_azimuth_angle",
@@ -710,7 +698,7 @@
                 },
                 "sza": {
                     "attrs": {
-                        "long_name": "Sun Zenith Angle",
+                        "long_name": "sun zenith angle",
                         "scale_factor": 9.999999974752427e-07,
                         "short_name": "sza",
                         "standard_name": "solar_zenith_angle",
@@ -761,13 +749,13 @@
                 "latitude": {
                     "attrs": {
                         "long_name": "Latitude (WGS-84)",
-                        "short_name": "latitude_geometry_olci",
+                        "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
                         "_FillValue": NaN,
-                        "dtype": "float64"
+                        "dtype": "float32"
                     },
                     "dims": {
                         "olc_number_tp": "{{ context._conditions_geometry_olci.olc_number_tp }}"
@@ -776,13 +764,13 @@
                 "longitude": {
                     "attrs": {
                         "long_name": "Longitude (WGS-84)",
-                        "short_name": "longitude_geometry_olci",
+                        "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
                         "_FillValue": NaN,
-                        "dtype": "float64"
+                        "dtype": "float32"
                     },
                     "dims": {
                         "olc_number_tp": "{{ context._conditions_geometry_olci.olc_number_tp }}"
@@ -960,7 +948,7 @@
             "data_vars": {
                 "air_pressure": {
                     "attrs": {
-                        "long_name": "Mean air pressure at sea-level",
+                        "long_name": "mean air pressure at sea-level",
                         "short_name": "air_pressure",
                         "standard_name": "air_pressure_at_sea_level",
                         "units": "hPa",
@@ -975,7 +963,7 @@
                 },
                 "ozone": {
                     "attrs": {
-                        "long_name": "Total columnar ozone",
+                        "long_name": "total columnar ozone",
                         "short_name": "ozone",
                         "standard_name": "atmosphere_mass_content_of_ozone",
                         "units": "Kg.m-2",
@@ -988,7 +976,7 @@
                 },
                 "water_vapour": {
                     "attrs": {
-                        "long_name": "Total column water vapour",
+                        "long_name": "total column water vapour",
                         "short_name": "water_vapour",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "g.cm-2",
@@ -1009,13 +997,12 @@
                 "aae550": {
                     "attrs": {
                         "add_offset": -1.0,
-                        "long_name": "Aerosol Angstrom exponent at 550 nm",
+                        "long_name": "aerosol angstrom exponent at 550 nm",
                         "scale_factor": 0.014999999664723873,
                         "short_name": "aae550",
-                        "standard_name": "atmosphere_angstrom_exponent",
+                        "standard_name": "aerosol_angstrom_exponent",
                         "valid_max": 255,
                         "valid_min": 1,
-                        "wavelength": 550.0,
                         "_FillValue": 0,
                         "dtype": "uint8"
                     },
@@ -1026,7 +1013,7 @@
                 },
                 "amin": {
                     "attrs": {
-                        "long_name": "Aerosol Model Index Number",
+                        "long_name": "aerosol model index number",
                         "short_name": "amin",
                         "standard_name": "aerosol_model_index_number",
                         "valid_max": 40,
@@ -1041,14 +1028,12 @@
                 },
                 "aot550": {
                     "attrs": {
-                        "ancillary_variables": "T550_err",
-                        "long_name": "Aerosol optical Thickness",
+                        "long_name": "aerosol optical thickness",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "aot550",
                         "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                         "valid_max": 32767,
                         "valid_min": 0,
-                        "wavelength": 550.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1059,15 +1044,12 @@
                 },
                 "sdr_oa01": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa01_err",
-                        "bandwidth": 15.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 01",
+                        "long_name": "surface directional reflectance associated with OLCI channel 01",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa01",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 400.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1078,15 +1060,12 @@
                 },
                 "sdr_oa02": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa02_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 02",
+                        "long_name": "surface directional reflectance associated with OLCI channel 02",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa02",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 412.5,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1097,15 +1076,12 @@
                 },
                 "sdr_oa03": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa03_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 03",
+                        "long_name": "surface directional reflectance associated with OLCI channel 03",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa03",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 442.5,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1116,15 +1092,12 @@
                 },
                 "sdr_oa04": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa04_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 04",
+                        "long_name": "surface directional reflectance associated with OLCI channel 04",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa04",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 490.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1135,15 +1108,12 @@
                 },
                 "sdr_oa05": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa05_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 05",
+                        "long_name": "surface directional reflectance associated with OLCI channel 05",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa05",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 510.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1154,15 +1124,12 @@
                 },
                 "sdr_oa06": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa06_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 06",
+                        "long_name": "surface directional reflectance associated with OLCI channel 06",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa06",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 560.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1173,15 +1140,12 @@
                 },
                 "sdr_oa07": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa07_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 07",
+                        "long_name": "surface directional reflectance associated with OLCI channel 07",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa07",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 620.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1192,15 +1156,12 @@
                 },
                 "sdr_oa08": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa08_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 08",
+                        "long_name": "surface directional reflectance associated with OLCI channel 08",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa08",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 665.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1211,15 +1172,12 @@
                 },
                 "sdr_oa09": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa09_err",
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 09",
+                        "long_name": "surface directional reflectance associated with OLCI channel 09",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa09",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 673.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1230,15 +1188,12 @@
                 },
                 "sdr_oa10": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa10_err",
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 10",
+                        "long_name": "surface directional reflectance associated with OLCI channel 10",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa10",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 681.25,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1249,15 +1204,12 @@
                 },
                 "sdr_oa11": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa11_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 11",
+                        "long_name": "surface directional reflectance associated with OLCI channel 11",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa11",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 708.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1268,15 +1220,12 @@
                 },
                 "sdr_oa12": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa12_err",
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 12",
+                        "long_name": "surface directional reflectance associated with OLCI channel 12",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa12",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 753.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1287,15 +1236,12 @@
                 },
                 "sdr_oa16": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa16_err",
-                        "bandwidth": 15.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 16",
+                        "long_name": "surface directional reflectance associated with OLCI channel 16",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa16",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 778.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1306,15 +1252,12 @@
                 },
                 "sdr_oa17": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa17_err",
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 17",
+                        "long_name": "surface directional reflectance associated with OLCI channel 17",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa17",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 865.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1325,15 +1268,12 @@
                 },
                 "sdr_oa18": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa18_err",
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 18",
+                        "long_name": "surface directional reflectance associated with OLCI channel 18",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa18",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 885.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1344,15 +1284,12 @@
                 },
                 "sdr_oa21": {
                     "attrs": {
-                        "ancillary_variables": "SDR_Oa21_err",
-                        "bandwidth": 40.0,
-                        "long_name": "Surface directional reflectance associated with OLCI channel 21",
+                        "long_name": "surface directional reflectance associated with OLCI channel 21",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa21",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 1020.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1364,15 +1301,12 @@
                 {% for index in context._measurements.data_vars.sdr_s1 %}
                 "sdr_s1{{ index }}": {
                     "attrs": {
-                        "ancillary_variables": "SDR_S1{{ index }}_err",
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s1{{ index }}",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 555.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1385,15 +1319,12 @@
                 {% for index in context._measurements.data_vars.sdr_s2 %}
                 "sdr_s2{{ index }}": {
                     "attrs": {
-                        "ancillary_variables": "SDR_S2{{ index }}_err",
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s2{{ index }}",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 659.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1406,15 +1337,12 @@
                 {% for index in context._measurements.data_vars.sdr_s3 %}
                 "sdr_s3{{ index }}": {
                     "attrs": {
-                        "ancillary_variables": "SDR_S3{{ index }}_err",
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s3{{ index }}",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 865.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1427,15 +1355,12 @@
                 {% for index in context._measurements.data_vars.sdr_s5 %}
                 "sdr_s5{{ index }}": {
                     "attrs": {
-                        "ancillary_variables": "SDR_S5{{ index }}_err",
-                        "bandwidth": 60.0,
-                        "long_name": "Surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s5{{ index }}",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 1610.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1448,15 +1373,12 @@
                 {% for index in context._measurements.data_vars.sdr_s6 %}
                 "sdr_s6{{ index }}": {
                     "attrs": {
-                        "ancillary_variables": "SDR_S6{{ index }}_err",
-                        "bandwidth": 50.0,
-                        "long_name": "Surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s6{{ index }}",
                         "standard_name": "surface_directional_reflectance",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 2250.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1472,12 +1394,12 @@
                     "attrs": {
                         "long_name": "DEM corrected latitude",
                         "scale_factor": 9.999999974752427e-07,
-                        "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
                         "valid_min": -90000000,
                         "_FillValue": -2147483648,
+                        "short_name": "undefined",
                         "dtype": "int32"
                     },
                     "dims": {
@@ -1489,12 +1411,12 @@
                     "attrs": {
                         "long_name": "DEM corrected longitude",
                         "scale_factor": 9.999999974752427e-07,
-                        "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
                         "valid_min": -180000000,
                         "_FillValue": -2147483648,
+                        "short_name": "undefined",
                         "dtype": "int32"
                     },
                     "dims": {
@@ -1518,8 +1440,8 @@
                             4,
                             8
                         ],
-                        "flag_meanings": "CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE",
-                        "long_name": "Synergy cloud flags",
+                        "flag_meanings": "cloud cloud_ambiguous cloud_margin snow_ice",
+                        "long_name": "synergy cloud flags",
                         "short_name": "cloud_flags",
                         "standard_name": "synergy_cloud_flags",
                         "dtype": "uint8"
@@ -1543,8 +1465,8 @@
                             2,
                             1
                         ],
-                        "flag_meanings": "OLC_land OLC_coastline OLC_fresh_inland_water OLC_tidal_region OLC_bright OLC_invalid OLC_cosmetic OLC_sun_glint_risk OLC_dubious OLC_summary_saturated ",
-                        "long_name": "Selected quality and classification flags for OLCI SYN channels",
+                        "flag_meanings": "olc_land olc_coastline olc_fresh_inland_water olc_tidal_region olc_bright olc_invalid olc_cosmetic olc_sun_glint_risk olc_dubious olc_summary_saturated",
+                        "long_name": "selected quality and classification flags for OLCI SYN channels",
                         "short_name": "olci_flags",
                         "standard_name": "Selected_quality_and_classification_flags_for_olci_syn_channels",
                         "dtype": "uint16"
@@ -1578,8 +1500,8 @@
                             2,
                             1
                         ],
-                        "flag_meanings": "SLN_summary_pointing SLN_summary_cloud SLN_snow SLN_sun_glint SLN_twilight SLN_day SLN_cosmetic SLN_inland_water SLN_land SLN_tidal SLN_ocean SLN_coastline SLN_summary_unfilled_pixel SLN_summary_no_parameters SLN_summary_invalid_radiance SLN_summary_saturation SLN_summary_no_signal SLN_summary_not_decompressed SLN_summary_pixel_absent SLN_summary_ISP_absent",
-                        "long_name": "Exception summary and confidence flags for SLSTR nadir-view SYN channels",
+                        "flag_meanings": "sln_summary_pointing sln_summary_cloud sln_snow sln_sun_glint sln_twilight sln_day sln_cosmetic sln_inland_water sln_land sln_tidal sln_ocean sln_coastline sln_summary_unfilled_pixel sln_summary_no_parameters sln_summary_invalid_radiance sln_summary_saturation sln_summary_no_signal sln_summary_not_decompressed sln_summary_pixel_absent sln_summary_isp_absent",
+                        "long_name": "exception summary and confidence flags for SLSTR nadir-view SYN channels",
                         "short_name": "slstr_n_flags",
                         "standard_name": "exception_summary_and_confidence_flags_for_slstr_nadir_view_syn_channels",
                         "dtype": "uint32"
@@ -1613,8 +1535,8 @@
                             2,
                             1
                         ],
-                        "flag_meanings": "SLO_summary_pointing SLO_summary_cloud SLO_snow SLO_sun_glint SLO_twilight SLO_day SLO_cosmetic SLO_inland_water SLO_land SLO_tidal SLO_ocean SLO_coastline SLO_summary_unfilled_pixel SLO_summary_no_parameters SLO_summary_invalid_radiance SLO_summary_saturation SLO_summary_no_signal SLO_summary_not_decompressed SLO_summary_pixel_absent SLO_summary_ISP_absent",
-                        "long_name": "Exception summary and confidence flags for SLSTR oblique-view SYN channels",
+                        "flag_meanings": "slo_summary_pointing slo_summary_cloud slo_snow slo_sun_glint slo_twilight slo_day slo_cosmetic slo_inland_water slo_land slo_tidal slo_ocean slo_coastline slo_summary_unfilled_pixel slo_summary_no_parameters slo_summary_invalid_radiance slo_summary_saturation slo_summary_no_signal slo_summary_not_decompressed slo_summary_pixel_absent slo_summary_isp_absent",
+                        "long_name": "exception summary and confidence flags for SLSTR oblique-view SYN channels",
                         "short_name": "slstr_o_flags",
                         "standard_name": "exception_summary_and_confidence_flags_for_slstr_oblique_view_syn_channels",
                         "dtype": "uint32"
@@ -1644,8 +1566,8 @@
                             2,
                             1
                         ],
-                        "flag_meanings": "SYN_high_error SYN_too_low SYN_negative_curvature SYN_success SYN_aerosol_filled SYN_border SYN_partly_water SYN_partly_cloudy SYN_no_slo SYN_no_sln SYN_no_olc SYN_land SYN_AOT_climato SYN_SDR_OOR SYN_snow_risk SYN_cloud",
-                        "long_name": "Synergy classification and aerosol retrieval flags",
+                        "flag_meanings": "syn_high_error syn_too_low syn_negative_curvature syn_success syn_aerosol_filled syn_border syn_partly_water syn_partly_cloudy syn_no_slo syn_no_sln syn_no_olc syn_land syn_aot_climato syn_sdr_oor syn_snow_risk syn_cloud",
+                        "long_name": "synergy classification and aerosol retrieval flags",
                         "short_name": "syn_flags",
                         "standard_name": "synergy_classification_and_aerosol_retrieval_flags",
                         "dtype": "uint16"
@@ -1665,13 +1587,12 @@
             "data_vars": {
                 "aot550_err": {
                     "attrs": {
-                        "long_name": "Aerosol optical Thickness standard error",
+                        "long_name": "aerosol optical thickness standard error",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "aot550_err",
                         "standard_name": "atmosphere_optical_thickness_due_to_aerosol_standard_error",
                         "valid_max": 32767,
                         "valid_min": 0,
-                        "wavelength": 550.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1682,14 +1603,12 @@
                 },
                 "sdr_oa01_err": {
                     "attrs": {
-                        "bandwidth": 15.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 01",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 01",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa01_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 400.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1700,14 +1619,12 @@
                 },
                 "sdr_oa02_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 02",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 02",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa02_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 412.5,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1718,14 +1635,12 @@
                 },
                 "sdr_oa03_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 03",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 03",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa03_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 442.5,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1736,14 +1651,12 @@
                 },
                 "sdr_oa04_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 04",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 04",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa04_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 490.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1754,14 +1667,12 @@
                 },
                 "sdr_oa05_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 05",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 05",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa05_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 510.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1772,14 +1683,12 @@
                 },
                 "sdr_oa06_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 06",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 06",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa06_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 560.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1790,14 +1699,12 @@
                 },
                 "sdr_oa07_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 07",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 07",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa07_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 620.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1808,14 +1715,12 @@
                 },
                 "sdr_oa08_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 08",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 08",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa08_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 665.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1826,14 +1731,12 @@
                 },
                 "sdr_oa09_err": {
                     "attrs": {
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 09",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 09",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa09_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 673.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1844,14 +1747,12 @@
                 },
                 "sdr_oa10_err": {
                     "attrs": {
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 10",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 10",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa10_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 681.25,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1862,14 +1763,12 @@
                 },
                 "sdr_oa11_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 11",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 11",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa11_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 708.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1880,14 +1779,12 @@
                 },
                 "sdr_oa12_err": {
                     "attrs": {
-                        "bandwidth": 7.5,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 12",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 12",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa12_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 753.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1898,14 +1795,12 @@
                 },
                 "sdr_oa16_err": {
                     "attrs": {
-                        "bandwidth": 15.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 16",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 16",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa16_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 778.75,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1916,14 +1811,12 @@
                 },
                 "sdr_oa17_err": {
                     "attrs": {
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 17",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 17",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa17_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 865.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1934,14 +1827,12 @@
                 },
                 "sdr_oa18_err": {
                     "attrs": {
-                        "bandwidth": 10.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 18",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 18",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa18_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 885.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1952,14 +1843,12 @@
                 },
                 "sdr_oa21_err": {
                     "attrs": {
-                        "bandwidth": 40.0,
-                        "long_name": "Surface directional reflectance error estimate associated with OLCI channel 21",
+                        "long_name": "surface directional reflectance error estimate associated with OLCI channel 21",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_oa21_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 1020.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1971,14 +1860,12 @@
                 {% for index in context._quality_uncertainties.data_vars.sdr_s1_err %}
                 "sdr_s1{{ index }}_err": {
                     "attrs": {
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s1{{ index }}_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 555.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -1991,14 +1878,12 @@
                 {% for index in context._quality_uncertainties.data_vars.sdr_s2_err %}
                 "sdr_s2{{ index }}_err": {
                     "attrs": {
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s2{{ index }}_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 659.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -2011,14 +1896,12 @@
                 {% for index in context._quality_uncertainties.data_vars.sdr_s3_err %}
                 "sdr_s3{{ index }}_err": {
                     "attrs": {
-                        "bandwidth": 20.0,
-                        "long_name": "Surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s3{{ index }}_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 865.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -2031,14 +1914,12 @@
                 {% for index in context._quality_uncertainties.data_vars.sdr_s5_err %}
                 "sdr_s5{{ index }}_err": {
                     "attrs": {
-                        "bandwidth": 60.0,
-                        "long_name": "Surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s5{{ index }}_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 1610.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },
@@ -2051,14 +1932,12 @@
                 {% for index in context._quality_uncertainties.data_vars.sdr_s6_err %}
                 "sdr_s6{{ index }}_err": {
                     "attrs": {
-                        "bandwidth": 50.0,
-                        "long_name": "Surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
+                        "long_name": "surface directional reflectance error estimate associated with SLSTR channel {{ index }} acquired in nadir view",
                         "scale_factor": 9.999999747378752e-05,
                         "short_name": "sdr_s6{{ index }}_err",
                         "standard_name": "surface_directional_reflectance_error_estimate",
                         "valid_max": 10000,
                         "valid_min": 0,
-                        "wavelength": 2250.0,
                         "_FillValue": -10000,
                         "dtype": "int16"
                     },

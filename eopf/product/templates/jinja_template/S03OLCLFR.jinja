@@ -1,8 +1,8 @@
 {
     "context": {
         "_conditions_geometry": {
-            "tie_rows": 4088,
-            "tie_columns": 77
+            "tp_rows": 4088,
+            "tp_columns": 77
         },
         "_conditions_image": {
             "rows": 4088,
@@ -15,13 +15,10 @@
             "bands2": 21
         },
         "_conditions_meteorology": {
-            "tie_rows": 4088,
-            "tie_columns": 77,
-            "wind_vectors": 2,
-            "tie_pressure_levels": 25
-        },
-        "_conditions_time": {
-            "rows": 4088
+            "tp_rows": 4088,
+            "tp_columns": 77,
+            "wind_vector": 2,
+            "pressure_level": 25
         },
         "_measurements": {
             "rows": 4088,
@@ -326,8 +323,8 @@
                     "properties": {
                         "created": {
                             "required": true,
-                            "value": "2022-12-09T13:30:32Z",
-                            "dtype": "<U20"
+                            "value": "2022-12-09T13:30:32+00:00",
+                            "dtype": "<U25"
                         },
                         "datetime": {
                             "required": true,
@@ -336,8 +333,13 @@
                         },
                         "end_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:44:10.741394Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:44:10.741394+00:00",
+                            "dtype": "<U32"
+                        },
+                        "eopf:baseline": {
+                            "required": true,
+                            "value": "OL__L2L.002.11.00",
+                            "dtype": "<U17"
                         },
                         "eopf:image_size": [
                             {
@@ -382,11 +384,6 @@
                                 }
                             }
                         ],
-                        "eopf:processing_baseline": {
-                            "required": true,
-                            "value": "OL__L2L.002.11.00",
-                            "dtype": "<U17"
-                        },
                         "eopf:resolutions": {
                             "FR": {
                                 "required": true,
@@ -399,16 +396,6 @@
                                 "dtype": "unknown"
                             }
                         },
-                        "eopf:timeline": {
-                            "required": true,
-                            "value": "NR",
-                            "dtype": "<U2"
-                        },
-                        "eopf:type": {
-                            "required": true,
-                            "value": "S3OLCLFR",
-                            "dtype": "<U8"
-                        },
                         "gsd": {
                             "required": true,
                             "value": "270.000000",
@@ -416,7 +403,7 @@
                         },
                         "instrument": {
                             "required": true,
-                            "value": "OLCI",
+                            "value": "olci",
                             "dtype": "<U4"
                         },
                         "mission": {
@@ -426,13 +413,23 @@
                         },
                         "platform": {
                             "required": true,
-                            "value": "Sentinel-3A",
+                            "value": "sentinel-3a",
                             "dtype": "<U11"
                         },
                         "processing:level": {
                             "required": true,
                             "value": "L2",
                             "dtype": "<U2"
+                        },
+                        "product:timeline": {
+                            "required": true,
+                            "value": "NR",
+                            "dtype": "<U2"
+                        },
+                        "product:type": {
+                            "required": true,
+                            "value": "S03OLCLFR",
+                            "dtype": "<U9"
                         },
                         "providers": [
                             {
@@ -467,8 +464,8 @@
                         },
                         "start_datetime": {
                             "required": true,
-                            "value": "2019-12-27T12:41:10.908296Z",
-                            "dtype": "<U27"
+                            "value": "2019-12-27T12:41:10.908296+00:00",
+                            "dtype": "<U32"
                         }
                     },
                     "stac_extensions": [
@@ -491,6 +488,16 @@
                     }
                 },
                 "other_metadata": {
+                    "absolute_pass_number": {
+                        "required": true,
+                        "value": 40204,
+                        "dtype": "<i8"
+                    },
+                    "cycle_number": {
+                        "required": true,
+                        "value": 53,
+                        "dtype": "<i8"
+                    },
                     "data_information": {
                         "accuracy_reference": {
                             "required": true,
@@ -527,6 +534,110 @@
                                 "required": true,
                                 "value": 1,
                                 "dtype": "<i8"
+                            }
+                        }
+                    },
+                    "ephemeris": {
+                        "start": {
+                            "TAI": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:40.100954",
+                                "dtype": "<U26"
+                            },
+                            "UT1": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:03.100954",
+                                "dtype": "<U26"
+                            },
+                            "UTC": {
+                                "required": true,
+                                "value": "2019-12-27T11:44:03.100954Z",
+                                "dtype": "<U27"
+                            },
+                            "position": {
+                                "x": {
+                                    "required": true,
+                                    "value": -6455348.639,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 3151871.69,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 0.0,
+                                    "dtype": "<f8"
+                                }
+                            },
+                            "velocity": {
+                                "x": {
+                                    "required": true,
+                                    "value": 727.565288,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 1470.668267,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 7366.402739,
+                                    "dtype": "<f8"
+                                }
+                            }
+                        },
+                        "stop": {
+                            "TAI": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:39.321733",
+                                "dtype": "<U26"
+                            },
+                            "UT1": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:02.321733",
+                                "dtype": "<U26"
+                            },
+                            "UTC": {
+                                "required": true,
+                                "value": "2019-12-27T13:25:02.321733Z",
+                                "dtype": "<U27"
+                            },
+                            "position": {
+                                "x": {
+                                    "required": true,
+                                    "value": -4494400.931,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 5604121.829,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": -0.0,
+                                    "dtype": "<f8"
+                                }
+                            },
+                            "velocity": {
+                                "x": {
+                                    "required": true,
+                                    "value": 1285.333487,
+                                    "dtype": "<f8"
+                                },
+                                "y": {
+                                    "required": true,
+                                    "value": 1019.86971,
+                                    "dtype": "<f8"
+                                },
+                                "z": {
+                                    "required": true,
+                                    "value": 7366.402739,
+                                    "dtype": "<f8"
+                                }
                             }
                         }
                     },
@@ -576,141 +687,10 @@
                             "dtype": "<U8"
                         }
                     },
-                    "orbit_reference": {
-                        "absolute_pass_number": {
-                            "required": true,
-                            "value": 40204,
-                            "dtype": "<i8"
-                        },
-                        "cycle_number": {
-                            "required": true,
-                            "value": 53,
-                            "dtype": "<i8"
-                        },
-                        "ephemeris": {
-                            "start": {
-                                "TAI": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:40.100954",
-                                    "dtype": "<U26"
-                                },
-                                "UT1": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:03.100954",
-                                    "dtype": "<U26"
-                                },
-                                "UTC": {
-                                    "required": true,
-                                    "value": "2019-12-27T11:44:03.100954Z",
-                                    "dtype": "<U27"
-                                },
-                                "position": {
-                                    "x": {
-                                        "required": true,
-                                        "value": -6455348.639,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 3151871.69,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 0.0,
-                                        "dtype": "<f8"
-                                    }
-                                },
-                                "velocity": {
-                                    "x": {
-                                        "required": true,
-                                        "value": 727.565288,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 1470.668267,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 7366.402739,
-                                        "dtype": "<f8"
-                                    }
-                                }
-                            },
-                            "stop": {
-                                "TAI": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:39.321733",
-                                    "dtype": "<U26"
-                                },
-                                "UT1": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:02.321733",
-                                    "dtype": "<U26"
-                                },
-                                "UTC": {
-                                    "required": true,
-                                    "value": "2019-12-27T13:25:02.321733Z",
-                                    "dtype": "<U27"
-                                },
-                                "position": {
-                                    "x": {
-                                        "required": true,
-                                        "value": -4494400.931,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 5604121.829,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": -0.0,
-                                        "dtype": "<f8"
-                                    }
-                                },
-                                "velocity": {
-                                    "x": {
-                                        "required": true,
-                                        "value": 1285.333487,
-                                        "dtype": "<f8"
-                                    },
-                                    "y": {
-                                        "required": true,
-                                        "value": 1019.86971,
-                                        "dtype": "<f8"
-                                    },
-                                    "z": {
-                                        "required": true,
-                                        "value": 7366.402739,
-                                        "dtype": "<f8"
-                                    }
-                                }
-                            }
-                        },
-                        "phase_identifier": {
-                            "required": true,
-                            "value": 1,
-                            "dtype": "<i8"
-                        },
-                        "relative_pass_number": {
-                            "required": true,
-                            "value": 218,
-                            "dtype": "<i8"
-                        },
-                        "type": {
-                            "required": true,
-                            "value": "start",
-                            "dtype": "<U5"
-                        }
-                    },
-                    "product_type": {
+                    "phase_identifier": {
                         "required": true,
-                        "value": "S3OLCLFR",
-                        "dtype": "<U8"
+                        "value": 1,
+                        "dtype": "<i8"
                     },
                     "product_unit": {
                         "alongtrack_coordinate": {
@@ -728,6 +708,16 @@
                             "value": "STRIPE",
                             "dtype": "<U6"
                         }
+                    },
+                    "relative_pass_number": {
+                        "required": true,
+                        "value": 218,
+                        "dtype": "<i8"
+                    },
+                    "type": {
+                        "required": true,
+                        "value": "start",
+                        "dtype": "<U5"
                     }
                 }
             }
@@ -736,7 +726,7 @@
             "data_vars": {
                 "oaa": {
                     "attrs": {
-                        "long_name": "Observation (Viewing) Azimuth Angle",
+                        "long_name": "observation (viewing) azimuth angle",
                         "scale_factor": 1e-06,
                         "short_name": "oaa",
                         "units": "degrees",
@@ -747,13 +737,13 @@
                         "dtype": "int32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 },
                 "oza": {
                     "attrs": {
-                        "long_name": "Observation (Viewing) Zenith Angle",
+                        "long_name": "observation (viewing) zenith angle",
                         "scale_factor": 1e-06,
                         "short_name": "oza",
                         "units": "degrees",
@@ -764,13 +754,13 @@
                         "dtype": "uint32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 },
                 "saa": {
                     "attrs": {
-                        "long_name": "Sun Azimuth Angle",
+                        "long_name": "sun azimuth angle",
                         "scale_factor": 1e-06,
                         "short_name": "saa",
                         "units": "degrees",
@@ -781,13 +771,13 @@
                         "dtype": "int32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 },
                 "sza": {
                     "attrs": {
-                        "long_name": "Sun Zenith Angle",
+                        "long_name": "sun zenith angle",
                         "scale_factor": 1e-06,
                         "short_name": "sza",
                         "units": "degrees",
@@ -798,8 +788,8 @@
                         "dtype": "uint32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 }
             },
@@ -808,7 +798,7 @@
                     "attrs": {
                         "long_name": "Latitude",
                         "scale_factor": 1e-06,
-                        "short_name": "latitude_geometry",
+                        "short_name": "latitude",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
@@ -817,15 +807,15 @@
                         "dtype": "int32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 },
                 "longitude": {
                     "attrs": {
                         "long_name": "Longitude",
                         "scale_factor": 1e-06,
-                        "short_name": "longitude_geometry",
+                        "short_name": "longitude",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
@@ -834,21 +824,21 @@
                         "dtype": "int32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
                     }
                 }
             },
             "dims": {
-                "tie_rows": "{{ context._conditions_geometry.tie_rows }}",
-                "tie_columns": "{{ context._conditions_geometry.tie_columns }}"
+                "tp_rows": "{{ context._conditions_geometry.tp_rows }}",
+                "tp_columns": "{{ context._conditions_geometry.tp_columns }}"
             }
         },
         "/conditions/image": {
             "data_vars": {
                 "detector_index": {
                     "attrs": {
-                        "long_name": "Detector index",
+                        "long_name": "detector index",
                         "short_name": "detector_index",
                         "valid_max": 3699,
                         "valid_min": 0,
@@ -863,7 +853,7 @@
                 },
                 "frame_offset": {
                     "attrs": {
-                        "long_name": "Re-sampling along-track frame offset",
+                        "long_name": "re-sampling along-track frame offset",
                         "short_name": "frame_offset",
                         "valid_max": 15,
                         "valid_min": -15,
@@ -898,7 +888,7 @@
                     "attrs": {
                         "long_name": "DEM corrected latitude",
                         "scale_factor": 1e-06,
-                        "short_name": "latitude",
+                        "short_name": "latitude_image",
                         "standard_name": "latitude",
                         "units": "degrees_north",
                         "valid_max": 90000000,
@@ -915,7 +905,7 @@
                     "attrs": {
                         "long_name": "DEM corrected longitude",
                         "scale_factor": 1e-06,
-                        "short_name": "longitude",
+                        "short_name": "longitude_image",
                         "standard_name": "longitude",
                         "units": "degrees_east",
                         "valid_max": 180000000,
@@ -938,8 +928,7 @@
             "data_vars": {
                 "fwhm": {
                     "attrs": {
-                        "ancillary_variables": "detector_index lambda0",
-                        "long_name": "OLCI bandwidth (Full Widths at Half Maximum)",
+                        "long_name": "OLCI bandwidth (full widths at half maximum)",
                         "short_name": "fwhm",
                         "units": "nm",
                         "valid_max": 650.0,
@@ -955,7 +944,6 @@
                 },
                 "lambda0": {
                     "attrs": {
-                        "ancillary_variables": "detector_index FWHM",
                         "long_name": "OLCI characterised central wavelength",
                         "short_name": "lambda0",
                         "units": "nm",
@@ -984,8 +972,7 @@
                 },
                 "solar_flux": {
                     "attrs": {
-                        "ancillary_variables": "detector_index lambda0",
-                        "long_name": "In-band solar irradiance, seasonally corrected",
+                        "long_name": "in-band solar irradiance, seasonally corrected",
                         "short_name": "solar_flux",
                         "units": "mW.m-2.nm-1",
                         "valid_max": 2500.0,
@@ -1011,7 +998,7 @@
             "data_vars": {
                 "horizontal_wind": {
                     "attrs": {
-                        "long_name": "Horizontal wind vector at 10m altitude",
+                        "long_name": "horizontal wind vector at 10m altitude",
                         "short_name": "horizontal_wind",
                         "units": "m.s-1",
                         "valid_max": 100.0,
@@ -1021,14 +1008,14 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}",
-                        "wind_vectors": "{{ context._conditions_meteorology.wind_vectors }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}",
+                        "wind_vector": "{{ context._conditions_meteorology.wind_vector }}"
                     }
                 },
                 "humidity": {
                     "attrs": {
-                        "long_name": "Relative humidity",
+                        "long_name": "relative humidity",
                         "short_name": "humidity",
                         "standard_name": "relative_humidity",
                         "units": "%",
@@ -1038,13 +1025,13 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}"
                     }
                 },
                 "sea_level_pressure": {
                     "attrs": {
-                        "long_name": "Mean sea level pressure",
+                        "long_name": "mean sea level pressure",
                         "short_name": "sea_level_pressure",
                         "standard_name": "air_pressure_at_sea_level",
                         "units": "hPa",
@@ -1054,14 +1041,13 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}"
                     }
                 },
                 "temperature_profile": {
                     "attrs": {
-                        "ancillary_variables": "reference_pressure_level",
-                        "long_name": "Air temperature profile",
+                        "long_name": "air temperature profile",
                         "short_name": "temperature_profile",
                         "standard_name": "air_temperature",
                         "units": "K",
@@ -1071,14 +1057,14 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}",
-                        "tie_pressure_levels": "{{ context._conditions_meteorology.tie_pressure_levels }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}",
+                        "pressure_level": "{{ context._conditions_meteorology.pressure_level }}"
                     }
                 },
                 "total_columnar_water_vapour": {
                     "attrs": {
-                        "long_name": "Total column water vapour",
+                        "long_name": "total column water vapour",
                         "short_name": "total_columnar_water_vapour",
                         "standard_name": "atmosphere_water_vapor_content",
                         "units": "kg.m-2",
@@ -1088,13 +1074,13 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}"
                     }
                 },
                 "total_ozone": {
                     "attrs": {
-                        "long_name": "Total columnar ozone",
+                        "long_name": "total columnar ozone",
                         "short_name": "total_ozone",
                         "standard_name": "atmosphere_mass_content_of_ozone",
                         "units": "kg.m-2",
@@ -1104,16 +1090,16 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                        "tie_columns": "{{ context._conditions_meteorology.tie_columns }}"
+                        "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                        "tp_columns": "{{ context._conditions_meteorology.tp_columns }}"
                     }
                 }
             },
             "coords": {
-                "tie_pressure_levels": {
+                "pressure_level": {
                     "attrs": {
                         "long_name": "Reference pressure level",
-                        "short_name": "tie_pressure_levels",
+                        "short_name": "pressure_level",
                         "standard_name": "air_pressure",
                         "units": "hPa",
                         "valid_max": 1500.0,
@@ -1122,34 +1108,15 @@
                         "dtype": "float32"
                     },
                     "dims": {
-                        "tie_pressure_levels": "{{ context._conditions_meteorology.tie_pressure_levels }}"
+                        "pressure_level": "{{ context._conditions_meteorology.pressure_level }}"
                     }
                 }
             },
             "dims": {
-                "tie_rows": "{{ context._conditions_meteorology.tie_rows }}",
-                "tie_columns": "{{ context._conditions_meteorology.tie_columns }}",
-                "wind_vectors": "{{ context._conditions_meteorology.wind_vectors }}",
-                "tie_pressure_levels": "{{ context._conditions_meteorology.tie_pressure_levels }}"
-            }
-        },
-        "/conditions/time": {
-            "data_vars": {
-                "row_time": {
-                    "attrs": {
-                        "long_name": "Elapsed time since 01 Jan 2000 0h",
-                        "short_name": "row_time",
-                        "standard_name": "time",
-                        "_FillValue": -1,
-                        "dtype": "datetime64[ns]"
-                    },
-                    "dims": {
-                        "rows": "{{ context._conditions_time.rows }}"
-                    }
-                }
-            },
-            "dims": {
-                "rows": "{{ context._conditions_time.rows }}"
+                "tp_rows": "{{ context._conditions_meteorology.tp_rows }}",
+                "tp_columns": "{{ context._conditions_meteorology.tp_columns }}",
+                "wind_vector": "{{ context._conditions_meteorology.wind_vector }}",
+                "pressure_level": "{{ context._conditions_meteorology.pressure_level }}"
             }
         },
         "/measurements": {
@@ -1157,7 +1124,7 @@
                 "gifapar": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) of the current land pixel",
+                        "long_name": "green instantaneous fraction of absorbed photosynthetically available radiation (gifapar) of the current land pixel",
                         "scale_factor": 0.003937007859349251,
                         "short_name": "gifapar",
                         "_FillValue": 255,
@@ -1172,7 +1139,7 @@
                 "iwv": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Integrated water vapour column above the current pixel",
+                        "long_name": "integrated water vapour column above the current pixel",
                         "scale_factor": 0.29999998211860657,
                         "short_name": "iwv",
                         "units": "kg.m-2",
@@ -1188,7 +1155,7 @@
                 "otci": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                        "long_name": "OLCI terrestrial chlorophyll index of the current land pixel",
                         "scale_factor": 0.025590552017092705,
                         "short_name": "otci",
                         "_FillValue": 255,
@@ -1203,7 +1170,7 @@
                 "rc681": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Rectified reflectance for the band O10 on the current land pixel",
+                        "long_name": "rectified reflectance for the band o10 on the current land pixel",
                         "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc681",
                         "units": "mW.m-2.sr-1.nm-1",
@@ -1219,7 +1186,7 @@
                 "rc865": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Rectified reflectance for the band O17 on the current land pixel",
+                        "long_name": "rectified reflectance for the band o17 on the current land pixel",
                         "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc865",
                         "units": "mW.m-2.sr-1.nm-1",
@@ -1279,7 +1246,7 @@
                 "gifapar_unc": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty estimate for the GIFAPAR of the current land pixel",
+                        "long_name": "uncertainty estimate for the gifapar of the current land pixel",
                         "scale_factor": 0.003937007859349251,
                         "short_name": "gifapar_unc",
                         "_FillValue": 255,
@@ -1294,7 +1261,7 @@
                 "iwv_unc": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty estimate for the Integrated water vapour column above the current pixel",
+                        "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
                         "scale_factor": 0.29999998211860657,
                         "short_name": "iwv_unc",
                         "units": "kg.m-2",
@@ -1336,8 +1303,8 @@
                             1048576,
                             4194304
                         ],
-                        "flag_meanings": "INVALID WATER LAND COASTLINE CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE INLAND_WATER TIDAL COSMETIC SUSPECT HISOLZEN SATURATED WV_FAIL GIFAPAR_FAIL OTCI_FAIL LRAYFAIL GIFAPAR_CLASS_BAD GIFAPAR_CLASS_WS GIFAPAR_CLASS_CSI GIFAPAR_CLASS_BRIGHT GIFAPAR_CLASS_INVAL_REC OTCI_BAD_IN OTCI_CLASS_CLSN",
-                        "long_name": "Classification flags, quality and science flags for Land pixels",
+                        "flag_meanings": "invalid water land coastline cloud cloud_ambiguous cloud_margin snow_ice inland_water tidal cosmetic suspect hisolzen saturated wv_fail gifapar_fail otci_fail lrayfail gifapar_class_bad gifapar_class_ws gifapar_class_csi gifapar_class_bright gifapar_class_inval_rec otci_bad_in otci_class_clsn",
+                        "long_name": "classification flags, quality and science flags for land pixels",
                         "short_name": "lqsf",
                         "standard_name": "undefined",
                         "dtype": "uint32"
@@ -1349,7 +1316,6 @@
                 },
                 "otci_quality_flags": {
                     "attrs": {
-                        "flag_descriptions": "Soil flag bit 1\\tSoil flag bit 2\\tAngle flag bit 1\\tAngle flag bit 2\\tRadiometry flag\\tTCI flag",
                         "flag_masks": [
                             1,
                             2,
@@ -1358,8 +1324,8 @@
                             64,
                             128
                         ],
-                        "flag_meanings": "Soil_flag_1 Soil_flag_2 Angle_flag_1 Angle_flag_2 Radiometry_flag TCI_flag",
-                        "long_name": "OLCI Terrestrial Vegetation Index Quality Flags",
+                        "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
+                        "long_name": "OLCI terrestrial vegetation index quality flags",
                         "short_name": "otci_quality_flags",
                         "standard_name": "undefined",
                         "dtype": "uint8"
@@ -1372,7 +1338,7 @@
                 "otci_unc": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty estimate for the OLCI Terrestrial Chlorophyll Index of the current land pixel",
+                        "long_name": "uncertainty estimate for the OLCI terrestrial chlorophyll index of the current land pixel",
                         "scale_factor": 0.025590552017092705,
                         "short_name": "otci_unc",
                         "_FillValue": 255,
@@ -1387,7 +1353,7 @@
                 "rc681_unc": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty estimate for the Rectified reflectance for the band O10 on the current land pixel",
+                        "long_name": "uncertainty estimate for the rectified reflectance for the band o10 on the current land pixel",
                         "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc681_unc",
                         "units": "mW.m-2.sr-1.nm-1",
@@ -1403,7 +1369,7 @@
                 "rc865_unc": {
                     "attrs": {
                         "add_offset": 0.0,
-                        "long_name": "Uncertainty estimate for Rectified reflectance for the band O17 on the current land pixel",
+                        "long_name": "uncertainty estimate for rectified reflectance for the band o17 on the current land pixel",
                         "scale_factor": 1.5259254723787308e-05,
                         "short_name": "rc865_unc",
                         "units": "mW.m-2.sr-1.nm-1",

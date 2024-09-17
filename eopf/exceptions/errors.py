@@ -122,6 +122,19 @@ Store Exceptions
 """
 
 
+class EOContainerError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+class EOContainerSetitemError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+"""
+Store Exceptions
+"""
+
+
 class EOStoreException(Exception):
     """Parent exception for all store exceptions"""
 

@@ -307,6 +307,12 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         return self._attrs
 
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        # keep only valid CF attrs for eovar and not for the xarray
+        _, eovar_attrs = self._parse_attrs(new_attrs)
+        self._attrs.update(eovar_attrs)
+
     def chunk(
         self,
         chunks: Optional[Chunk] = None,
@@ -921,11 +927,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             return self._subset_variable_x_or_y(region, dim_names)
         else:
             return self._init_similar(self._data.data)
-
-    def update_attrs(self, attrs: dict[str, Any]) -> None:
-        # keep only valid CF attrs for eovar and not for the xarray
-        xarray_attrs, eovar_attrs = self._parse_attrs(attrs)
-        self._attrs.update(eovar_attrs)
 
     def __getitem__(self, key: Any) -> "EOVariable":
         data = self._data[key]

@@ -191,14 +191,14 @@ class EOPFAbstractMappingManager(ABC):
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]: ...
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]: ...
 
     @abstractmethod
     def parse_shortnames(
         self,
         product_type: Optional[str] = None,
         **kwargs: Any,
-    ) -> Optional[dict[str, str]]: ...
+    ) -> Optional[list[tuple[str, str]]]: ...
 
 
 class EOPFMappingManager(EOPFAbstractMappingManager):
@@ -341,8 +341,8 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return parsed_map
 
-    def _get_short_names(self, map: dict[str, Any]) -> dict[str, str]:
-        short_names: dict[str, str] = dict()
+    def _get_short_names(self, map: dict[str, Any]) -> list[tuple[str, str]]:
+        short_names: list[tuple[str, str]] = list()
 
         if "data_mapping" in map:
             for eo_obj_description in map["data_mapping"]:
@@ -351,7 +351,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                         continue
                     elif "short_name" in eo_obj_description:
                         short_name = eo_obj_description["short_name"]
-                        short_names[short_name] = eo_obj_description["target_path"]
+                        short_names.append((short_name, eo_obj_description["target_path"]))
 
         return short_names
 
@@ -360,7 +360,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         product_url: Optional[Union[AnyPath, str]] = None,
         product_type: Optional[str] = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[dict[str, str]]]:
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]:
         """
         Retrieve the map and parse it
 
@@ -395,7 +395,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         if unparsed_map is not None:
             self._map = unparsed_map
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
-            short_names: dict[str, str] = self._get_short_names(parsed_map)
+            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
             return parsed_map, short_names
         else:
             return None, None
@@ -404,7 +404,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         self,
         product_type: Optional[str] = None,
         **kwargs: Any,
-    ) -> Optional[dict[str, str]]:
+    ) -> Optional[list[tuple[str, str]]]:
         self._type = product_type
         # get the unparsed map from the factory, we only have the type in our case
         try:
@@ -415,7 +415,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         if unparsed_map is not None:
             self._map = unparsed_map
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
-            short_names: dict[str, str] = self._get_short_names(parsed_map)
+            short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
             return short_names
         else:
             return None

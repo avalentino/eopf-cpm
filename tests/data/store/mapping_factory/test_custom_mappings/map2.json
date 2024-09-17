@@ -1,5 +1,7 @@
 {
     "recognition":{
-        "filename_pattern": "*"
+        "filename_pattern": "*",
+        "product_type": "_",
+        "processing_version": "0.0"
     }
 }

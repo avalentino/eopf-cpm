@@ -17,7 +17,7 @@ def test_init_default_mappings():
     default_mapping_path = EOConfiguration().get("mapping__folder")
     dir_path = EOPF_CPM_PATH / default_mapping_path
     expected_maps = set(dir_path.glob(MAPPING_FILE_PATTERN))
-    mf_maps = mf.mapping_set
+    mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps
 
 
@@ -27,7 +27,7 @@ def test_init_dir_mappings():
     maps_dir = TEST_DATA_FOLDER / "test_custom_mappings"
     expected_maps = set(maps_dir.glob(MAPPING_FILE_PATTERN))
     mf = EOPFMappingFactory(mapping_path=maps_dir)
-    mf_maps = mf.mapping_set
+    mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps
 
 
@@ -46,7 +46,7 @@ def test_init_one_mapping():
     map_path = TEST_DATA_FOLDER / "test_custom_mappings/map1.json"
     expected_maps = set([map_path])
     mf = EOPFMappingFactory(mapping_path=map_path)
-    mf_maps = mf.mapping_set
+    mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps
 
 
@@ -73,7 +73,7 @@ def test_register_empty_dir():
     """Test error is raised when trying to register an non existing dir"""
     dir_path = TEST_DATA_FOLDER / "empty_maps_dir"
     mf = EOPFMappingFactory(mapping_path=None)
-    with pytest.raises(MappingRegistrationError):
+    with pytest.raises(FileNotFoundError):
         mf._register_dir(dir_path)
 
 

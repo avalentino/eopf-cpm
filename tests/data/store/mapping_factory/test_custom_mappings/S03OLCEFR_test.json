@@ -1,7 +1,8 @@
 {
     "recognition": {
         "function_uid": "regexp_recognition",
-        "product_type": "S03OLCEFR"
+        "product_type": "S03OLCEFR",
+        "processing_version": "0.0"
     },
     "chunk_sizes": {
         "rows": 1024,

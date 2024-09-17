@@ -165,9 +165,15 @@ def S02MSIL1C_MAPPING(MAPPING_FOLDER: str):
 
 
 @pytest.fixture(scope="session")
-def S02MSIL2A_MAPPING(MAPPING_FOLDER: str):
+def S02MSIL2A_PSD14_MAPPING(MAPPING_FOLDER: str):
     """Path to a S2 MSIL2A mapping"""
-    return os.path.join(MAPPING_FOLDER, "S02MSIL2A.json")
+    return os.path.join(MAPPING_FOLDER, "S02MSIL2A_PSD14.json")
+
+
+@pytest.fixture(scope="session")
+def S02MSIL2A_PSD15_MAPPING(MAPPING_FOLDER: str):
+    """Path to a S2 MSIL2A mapping"""
+    return os.path.join(MAPPING_FOLDER, "S02MSIL2A_PSD15.json")
 
 
 @pytest.fixture(scope="session")

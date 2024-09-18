@@ -207,7 +207,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             # use the default mappings
             eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
             default_mapping_path = EOConfiguration().get("mapping__folder")
-            dir_path = AnyPath(eopf_cpm_path._join(eopf_cpm_path.path, default_mapping_path))
+            dir_path = AnyPath(eopf_cpm_path._join(eopf_cpm_path.path, str(default_mapping_path)))
             self.register_mapping(dir_path)
         elif mapping_path is not None:
             # use mappings under a dir provided by user

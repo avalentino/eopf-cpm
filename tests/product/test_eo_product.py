@@ -252,7 +252,7 @@ def test_product_ad_type(product):
     # remove previous short name to allow automatic detection from mapping
     new_prod.short_names.clear()
     with pytest.warns(NoMappingFile):
-        new_prod.product_type = "not_defined"
+        new_prod.set_type_and_version("not_defined", "0.0")
 
 
 @pytest.mark.unit
@@ -690,10 +690,11 @@ def test_short_name(product, mapping_filename, expected_invalid):
         mappin_data = json.load(f)
         mapping_count = len(mappin_data["data_mapping"])
         type = mappin_data["recognition"]["product_type"]
+        version = mappin_data["recognition"]["processing_version"]
 
     # remove previous short_names to allow automatic detection from mapping and type
     product.short_names.clear()
-    product.product_type = type
+    product.set_type_and_version(type, version)
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
         if path in product:
@@ -937,15 +938,15 @@ def test_short_names_with_standard_eop():
     product = EOProduct("MY_CUSTOM_PRODUCT")
     assert len(product.short_names) == 0
 
-    # Set product type
-    product.product_type = "S02MSIL1C"
+    # Set product type and version
+    product.set_type_and_version("S02MSIL1C", "04.00")
 
     # check short names is not empty
     assert len(product.short_names) > 0
     assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
 
-    # build second product with a type, and check short_names is not empty
-    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
+    # build second product with a type and version, and check short_names is not empty
+    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C", processing_version="04.00")
     assert len(product.short_names) > 0
     assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
 

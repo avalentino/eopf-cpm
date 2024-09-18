@@ -280,7 +280,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
 
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -597,8 +597,10 @@ class EOZarrStore(EOProductStore):
         coords_vars: dict[str, Any] = dict()
 
         zmode: ZarrWriteModes | None = None
-        if self._mode == OpeningMode.UPDATE:
+        if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
+
+        append_dim = None
 
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
@@ -612,6 +614,20 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+        # Handle the APPEND mode
+        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
+            current_ds = open_zarr(
+                group_anypath.to_zarr_store(),
+                consolidated=False,
+                decode_cf=False,
+                **self._read_zarr_kwargs,
+            )
+            if all([name in current_ds for name in data_vars]):
+                # find the dimension to append (if any): take the first dimension of the new variables added
+                append_dim = list(ds.sizes)[0]
+
+            current_ds = None
 
         # create writing or delayed objects
         encoding = {
@@ -627,6 +643,7 @@ class EOZarrStore(EOProductStore):
                 encoding=encoding,
                 consolidated=False,
                 compute=False,
+                append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
             self._delayed_list.append(delayed_zarr)
@@ -638,6 +655,7 @@ class EOZarrStore(EOProductStore):
                 encoding=encoding,
                 consolidated=False,
                 compute=True,
+                append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
         ds.close()
@@ -705,9 +723,9 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
+                f"Functionality not available in current mode: {self._mode}",
                 EOZarrStoreWarning,
             )
             return

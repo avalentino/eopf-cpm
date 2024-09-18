@@ -52,11 +52,12 @@ def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-            product: EOProduct = st.load("product_name", product_type="S02MSIL1C")
+            product: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
 
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -100,6 +101,7 @@ def product() -> EOProduct:
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -265,10 +267,15 @@ def test_invalids_add(product):
 
 @pytest.mark.unit
 def test_deprecated_add(product):
-    product.add_variable("measurements/group1/group2/variable_foo")
+    with pytest.warns(DeprecationWarning):
+        product.add_variable("measurements/group1/group2/variable_foo")
+    
     with pytest.warns(DeprecationWarning):
         product["measurements/group1/group2"].add_variable("variable_bar")
-    product.add_group("measurements/group1/group2bar")
+    
+    with pytest.warns(DeprecationWarning):
+        product.add_group("measurements/group1/group2bar")
+    
     with pytest.warns(DeprecationWarning):
         product.measurements["group1"].add_group("group2barfoo")
 
@@ -606,6 +613,7 @@ def test_hierarchy_html(product: EOProduct):
                 "stac_discovery": {
                     "properties": {
                         "product:type": "S02MSIL1C",
+                        "processing:version": "04.00",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "product:timeline": "NR",
@@ -922,12 +930,13 @@ def test_custom_short_names():
     product.short_names.update(ref_short_names)
 
     # Set a product type with short names that must be ignored (deprecated way)
-    product.set_type("S03OLCEFR", short_names={"foo": "bar"})
+    with pytest.warns(DeprecationWarning):
+        product.set_type("S03OLCEFR", short_names={"foo": "bar"})
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
     # Set product type
-    product.product_type = "S02MSIL1C"
+    product.set_type_and_version("S02MSIL1C", "4.00")
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 

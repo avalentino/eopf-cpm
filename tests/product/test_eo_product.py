@@ -269,13 +269,10 @@ def test_invalids_add(product):
 def test_deprecated_add(product):
     with pytest.warns(DeprecationWarning):
         product.add_variable("measurements/group1/group2/variable_foo")
-    
     with pytest.warns(DeprecationWarning):
         product["measurements/group1/group2"].add_variable("variable_bar")
-    
     with pytest.warns(DeprecationWarning):
         product.add_group("measurements/group1/group2bar")
-    
     with pytest.warns(DeprecationWarning):
         product.measurements["group1"].add_group("group2barfoo")
 

@@ -23,7 +23,12 @@ MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
 MappingContentType: TypeAlias = dict[str, Any]
 
-EOConfiguration().register_requested_parameter("mapping__folder", default_value="store/mapping/")
+EOConfiguration().register_requested_parameter(
+    name="mapping__folder",
+    default_value="store/mapping/",
+    param_is_optional=False,
+    description="path to the folder where mappings are stored",
+)
 
 
 @dataclass()
@@ -206,8 +211,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         if mapping_path == "default":
             # use the default mappings
             eopf_cpm_path = AnyPath.cast(EOPF_CPM_PATH)
-            #default_mapping_path = AnyPath.cast(EOConfiguration().get("mapping")["folder"])
-            dir_path = AnyPath(eopf_cpm_path._join(eopf_cpm_path.path, "store/mapping/"))
+            dir_path = eopf_cpm_path / EOConfiguration().get("mapping__folder")
             self.register_mapping(dir_path)
         elif mapping_path is not None:
             # use mappings under a dir provided by user

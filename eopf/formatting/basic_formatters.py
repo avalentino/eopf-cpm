@@ -1,3 +1,4 @@
+from ast import literal_eval
 from typing import Any, Union
 
 import numpy
@@ -204,5 +205,112 @@ class ToMicromFromNanom(EOAbstractFormatter):
         """
         try:
             return float(input) * float(0.001)
+        except Exception as e:
+            raise FormattingError(f"{e}")
+
+
+class ToNumber(EOAbstractFormatter):
+    """Formatter for number representation"""
+
+    # docstr-coverage: inherited
+    name = "to_number"
+
+    def _format(self, input: Any) -> Any:
+        """Formatter converting a string which represents a number to a specific data type. eg: '12' int(12)
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        Any:
+            int, float, numpy, complex .. whatever the number type might be
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            data = None
+            num_types = [
+                numpy.uint8,
+                numpy.uint16,
+                numpy.uint32,
+                numpy.uint64,
+                numpy.int8,
+                numpy.int16,
+                numpy.int32,
+                numpy.int64,
+                numpy.float16,
+                numpy.float32,
+                numpy.float64,
+                numpy.longdouble,
+                numpy.complex64,
+                numpy.complex128,
+            ]
+            for num_type in num_types:
+                try:
+                    # check the current dtype that is floating or not
+                    if numpy.issubdtype(num_type, numpy.floating):
+                        type_info: Any = numpy.finfo(num_type)  # type: ignore
+                        # get the maximum possible value of the number
+                        potential_number = float(input)
+                        # check in case we have overflow
+                        if type_info.min <= potential_number <= type_info.max and input == str(num_type(input)):
+                            data = num_type(input)
+                        else:
+                            continue
+                    else:
+                        type_info = numpy.iinfo(num_type)
+                        # get the maximum possible value of the number
+                        potential_number = float(input)
+                        # check in case we have overflow
+                        if type_info.min <= potential_number <= type_info.max and input == str(num_type(input)):
+                            data = num_type(input)
+                        else:
+                            continue
+                    data = num_type(input)
+                    data + data, data - data, data * data, data**2, data / data  # type: ignore
+                    break
+                except Exception as _:  # nosec # noqa: F841
+                    continue
+            if data is None:
+                data = literal_eval(input)
+                data + data, data - data, data * data, data**2, data / data  # type: ignore
+        except ZeroDivisionError:
+            return data
+        except Exception as e:
+            raise FormattingError(f"{e}")
+        else:
+            return data
+
+
+class ToAuto(EOAbstractFormatter):
+    """Formatter for converting data to what it is supposed to be"""
+
+    # docstr-coverage: inherited
+    name = "auto"
+
+    def _format(self, input: Any) -> Any:
+        """Convert input to whatever it should be
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        Any:
+            Output with data type as what it supposed to be
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return literal_eval(input)
         except Exception as e:
             raise FormattingError(f"{e}")

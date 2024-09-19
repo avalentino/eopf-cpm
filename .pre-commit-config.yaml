@@ -68,7 +68,7 @@ repos:
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
   - additional_dependencies:
-    - cryptography >= 42.0.5
+    - cryptography >= 42.0.6
     - aiohttp >= 3.8.6
     - aiobotocore >= 2.7.1
     - certifi >= 2023.07.22
@@ -79,7 +79,6 @@ repos:
     - distributed ==2024.5.2
     - graphviz ==0.20.3
     - xarray ==2024.5.0
-    - xarray-datatree ==0.0.13
     - netcdf4 ==1.6.5
     - numpy ==1.26.4
     - zarr ==2.18.1

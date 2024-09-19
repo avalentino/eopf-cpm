@@ -201,7 +201,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
             if not unit_description.active:
                 self.logger.info(f"{unit_description.processing_unit.identifier} is not activated")
                 break
-            self.logger.info(f"RUN {unit_description.processing_unit.identifier}")
+
             unit_inputs = {}
             for prod_name, prod_id in unit_description.inputs.items():
                 try:
@@ -222,6 +222,10 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                         raise TriggerInvalidWorkflow(
                             f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
                         )
+            self.logger.debug(
+                f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
+                f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
+            )
 
             unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
@@ -229,7 +233,7 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 **unit_description.parameters,
             )
             if not isinstance(unit_outputs, dict):
-                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
+                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputting a dict")
             for output_payload_regex, output_payload_id in unit_description.outputs.items():
                 matched: bool = False
                 for output_name in unit_outputs.keys():

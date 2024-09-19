@@ -8,30 +8,40 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.3.1 - Due date: 07/08/2024
+## Release 2.3.2 - Due date: 23/08/2024
 
 ### Description
 
-
+Corrective updates to 2.3.1 and support for coordinates with namespaces
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
-| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
+| 548 | closed | Some metadata are not extracted correctly |
+| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
+| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
+| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
+| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
+| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
+| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
+| 504 | closed | Support: assign coordinates on group dimensions |
+| 387 | closed | Bad exception raised when missing coordinates group in mapping |
 
 
 
 # Future/unreleased milestones
 
-## Milestone 2.3.1 - Due date: Unknown
+
+# Past releases
+
+## Release 2.3.1 - Release date: 07/08/2024
 
 ### Description
 
 
-Fix 2.3.0 issues
+
 ### Issues
 
 
@@ -41,39 +51,6 @@ Fix 2.3.0 issues
 | 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
 
 
-
-## Milestone 2.0.2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 455 | closed | test.zarr file inside output.zarr directory |
-
-
-
-## Milestone 1.5.3 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
-| 404 | closed | CI gitlab : deps-sec failed |
-
-
-
-# Past releases
 
 ## Release 2.3.0 - Release date: 19/07/2024
 

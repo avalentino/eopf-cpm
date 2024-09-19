@@ -4,6 +4,7 @@ from functools import wraps
 from typing import Any, Callable, Optional, Type
 
 import xarray
+from xarray.core.datatree import DataTree
 
 from eopf import EOConfiguration, EOContainer
 from eopf.common.constants import OpeningMode
@@ -159,7 +160,7 @@ def write_xarray_dataarray(
     filename_prefix: Optional[str] = None,
 ) -> None:
     """
-    Write an xarray datarray in netcdf.
+    Write an xarray datarray in zarr.
 
     Parameters
     ----------
@@ -180,6 +181,33 @@ def write_xarray_dataarray(
     da.to_zarr((path / out_name).to_zarr_store())
 
 
+def write_xarray_datatree(
+    da: DataTree[Any],
+    path: AnyPath,
+    filename_prefix: Optional[str] = None,
+) -> None:
+    """
+    Write an xarray datatree in zarr.
+
+    Parameters
+    ----------
+    filename_prefix: Optional[str] filename prefix
+    da: xarray.DataTree
+        group to write
+    path: AnyPath
+        uri to the zarr object
+
+
+    Returns
+    -------
+    None
+    """
+    logger = logging.getLogger("eopf.breakpoint.write_xarray_datatree")
+    out_name = f"{filename_prefix}{da.name}.zarr" if filename_prefix is not None else f"{da.name}.zarr"
+    logger.info(f"WRITE BREAKPOINT XARRAY DATATREE {path / out_name}")
+    da.to_zarr((path / out_name).to_zarr_store(), mode="w")
+
+
 """
  function writer registry
 
@@ -198,6 +226,7 @@ class TypeFunctionWritersDispatcher:
         EOGroup: write_eogroup,
         EOVariable: write_eovar,
         xarray.DataArray: write_xarray_dataarray,
+        DataTree: write_xarray_datatree,
     }
 
     @staticmethod

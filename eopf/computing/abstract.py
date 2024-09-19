@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Mapping, Optional, TypeAlias, Union
 
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.common.file_utils import AnyPath
@@ -215,4 +215,6 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.items():
-            p[1].validate()
+            # Can't validate a datatree
+            if isinstance(p[1], (EOProduct, EOContainer)):
+                p[1].validate()

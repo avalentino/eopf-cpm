@@ -333,7 +333,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     with open_accessor(manifest_accessor, **config):
         eog = manifest_accessor[""]
         assert isinstance(eog, EOGroup)
-        stac_discovery = eog.attrs["stac_discovery"]
+        stac_discovery = eog.attrs
         expected_type = "Feature"
         expected_instrument = "olci"
         expected_links = [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}]
@@ -372,12 +372,12 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
                 "velocity": {"x": 529.833647, "y": 1553.517139, "z": 7366.523391},
             },
         }
-        assert conditions_metadata["other_metadata"]["ephemeris"] == expected_ephemeris
+        assert conditions_metadata["ephemeris"] == expected_ephemeris
         assert conditions_metadata
         from datetime import datetime
 
         assert datetime.strptime(
-            conditions_metadata["other_metadata"]["ephemeris"]["start"]["TAI"],
+            conditions_metadata["ephemeris"]["start"]["TAI"],
             "%Y-%m-%dT%H:%M:%S.%f",
         )
     with pytest.raises(NotImplementedError):

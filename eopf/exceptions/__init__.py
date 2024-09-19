@@ -4,6 +4,7 @@ from .errors import (
     AccessorNotDefinedError,
     AccessorNotOpenError,
     DaskProfilerError,
+    EOContainerSetitemError,
     EOGroupExistError,
     EOObjectMultipleParentError,
     EOQCConfigFactoryAlreadyDefaultConfiguration,
@@ -58,4 +59,5 @@ __all__ = [
     "ProductNotLoaded",
     "StoreMissingAttr",
     "LoggingDictConfigurationInvalid",
+    "EOContainerSetitemError",
 ]

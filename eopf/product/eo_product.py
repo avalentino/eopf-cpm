@@ -5,7 +5,7 @@ from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
@@ -56,6 +56,9 @@ class EOProduct(EOGroup):
         processing_version: Optional[str] = None,
         strict: bool = False,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
+        parent: Optional["EOObject"] = None,
+        eo_path: Optional["str"] = None,
+        short_names: dict[str, str] = dict(),
         **kwargs: Any,
     ) -> None:
         """
@@ -72,9 +75,18 @@ class EOProduct(EOGroup):
         kwargs: Any
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
+        if parent is not None:
+            self.parent = parent
+        self.eo_path: Optional[str] = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs)
-        self.__short_names: dict[str, str] = {}
+
+        # set user given short_names
+        if len(short_names) == 0:
+            self.__short_names = dict()
+        else:
+            self.__short_names = short_names
+
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
@@ -128,16 +140,10 @@ class EOProduct(EOGroup):
         key = self.short_names.get(key, key)
         return super().__getitem__(key)
 
-    def __repr__(self) -> str:
-        return f"[EOProduct]{hex(id(self))}"
-
     def __setitem__(self, key: str, value: "EOObject") -> None:
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
-
-    def __str__(self) -> str:
-        return self.__repr__()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         warn(
@@ -197,7 +203,8 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            if "product:type" not in attributes_dict["stac_discovery"]:
+            type = attributes_dict["stac_discovery"]["properties"]["product:type"]
+            if type is None:
                 raise StoreMissingAttr("Missing product type and product:type attributes")
             if "processing:version" not in attributes_dict["stac_discovery"]:
                 raise StoreMissingAttr("Missing product type and processing:version attributes")
@@ -279,19 +286,23 @@ class EOProduct(EOGroup):
         -------
         short names dictionary dict[str, str]
         """
-
         if product_type not in ["", " ", "\x00"]:
             try:
-                short_names = self._mapping_manager.parse_shortnames(
+                mapping_short_names = self._mapping_manager.parse_shortnames(
                     product_type=product_type,
                     processing_version=processing_version,
                 )
-                if short_names is None:
+                if mapping_short_names is None:
                     raise KeyError(
                         f"No shortnames found for product_type: {product_type}",
                         f" processing_version: {processing_version}",
                     )
-                return short_names
+
+                eop_short_names: dict[str, str] = dict()
+                for record in mapping_short_names:
+                    eop_short_names[record[0]] = record[1]
+
+                return eop_short_names
             except (KeyError, MappingMissingError):
                 self._logger.warning(
                     NoMappingFile(
@@ -303,7 +314,8 @@ class EOProduct(EOGroup):
                         f"No mapping for product_type: {product_type} processing_version: {processing_version}",
                     ),
                 )
-        return {}
+
+        return dict()
 
     @property
     def product_type(self) -> Optional[str]:

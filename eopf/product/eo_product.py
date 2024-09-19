@@ -107,6 +107,8 @@ class EOProduct(EOGroup):
                 EOPFDeprecated,
             )
 
+        self._declare_as_product()
+
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             name=self.name,
@@ -436,8 +438,10 @@ class EOProduct(EOGroup):
                 f"Available {groups} while mandatory : {self.MANDATORY_FIELD}",
             )
 
-    # docstr-coverage: inherited
+    def _declare_as_product(self) -> None:
+        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf_category", "eoproduct")
 
+    # docstr-coverage: inherited
     def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")

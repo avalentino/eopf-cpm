@@ -127,7 +127,7 @@ class EOSafeStore(EOProductStore):
         self._attrs_map: dict[str, dict[str, Any]] = dict()
         self._data_map: dict[str, Any] = dict()
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: list()}
-        self._eop: Optional[Union[EOProduct, EOContainer, EOGroup]] = None
+        self._root: Optional[Union[EOProduct, EOContainer]] = None
         self._eov_kwargs: dict[str, Any] = dict()
         self._accessors_cache: dict[int, EOAccessor] = dict()
         if mask_and_scale is None:
@@ -678,7 +678,7 @@ class EOSafeStore(EOProductStore):
     def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
         raise EOStoreCantLoadContainerError("EOContainer not supported in EOSafeStore")
 
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOGroup | EOContainer:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
         Creates and returns an EOProduct
 
@@ -696,7 +696,7 @@ class EOSafeStore(EOProductStore):
 
         Returns
         -------
-        EOProduct
+        EOProduct | EOContainer
         """
         # Default name to basename no ext if not provided
         if name is None:
@@ -707,8 +707,8 @@ class EOSafeStore(EOProductStore):
             self.open(mode=OpeningMode.OPEN, **open_kwargs)
 
         # if the EOProduct has already been loaded
-        if self._is_loaded is True and self._eop is not None:
-            return self._eop
+        if self._is_loaded is True and self._root is not None:
+            return self._root
 
         eop_mapping_manager = self._mapping_manager
         eop_kwargs = dict()
@@ -733,9 +733,9 @@ class EOSafeStore(EOProductStore):
             root_obj = self.__getitem__("attrs:/:/")
             if "other_metadata" in root_obj.attrs and "eopf_category" in root_obj.attrs["other_metadata"]:
                 if root_obj.attrs["other_metadata"]["eopf_category"] == "eocontainer":
-                    self._eop = EOContainer(name=name, type=product_type, attrs=root_obj.attrs)
+                    self._root = EOContainer(name=name, type=product_type, attrs=root_obj.attrs)
                 elif root_obj.attrs["other_metadata"]["eopf_category"] == "eoproduct":
-                    self._eop = EOProduct(
+                    self._root = EOProduct(
                         name=name,
                         attrs=root_obj.attrs,
                         product_type=product_type,
@@ -744,9 +744,9 @@ class EOSafeStore(EOProductStore):
                         **eop_kwargs,
                     )
                 else:
-                    self._eop = EOGroup(name=name, attrs=root_obj.attrs)
+                    raise StoreLoadFailure("The root must always be an EOContainer or EOProduct")
             else:
-                self._eop = EOGroup(name=name, attrs=root_obj.attrs)
+                raise StoreLoadFailure("A mapping must always defined top level attr [other_metadata][eopf_category]")
 
             # determine the length of each attrs eopath
             attrs_eopath_len = dict()
@@ -770,9 +770,9 @@ class EOSafeStore(EOProductStore):
                 new_attrs = self.__getitem__(f"attrs:{eo_path}:/").attrs
                 if "other_metadata" in new_attrs and "eopf_category" in new_attrs["other_metadata"]:
                     if new_attrs["other_metadata"]["eopf_category"] == "eocontainer":
-                        self._eop[eo_path] = EOContainer(name=name, attrs=new_attrs)
+                        self._root[eo_path] = EOContainer(name=name, attrs=new_attrs)
                     elif new_attrs["other_metadata"]["eopf_category"] == "eoproduct":
-                        self._eop[eo_path] = EOProduct(
+                        self._root[eo_path] = EOProduct(
                             name=name,
                             attrs=new_attrs,
                             product_type=product_type,
@@ -781,18 +781,18 @@ class EOSafeStore(EOProductStore):
                             **eop_kwargs,
                         )
                     else:
-                        self._eop[eo_path] = EOGroup(name=name, attrs=new_attrs)
+                        self._root[eo_path] = EOGroup(name=name, attrs=new_attrs)
                 else:
-                    self._eop[eo_path] = EOGroup(name=name, attrs=new_attrs)
+                    self._root[eo_path] = EOGroup(name=name, attrs=new_attrs)
 
             # add each variable to the EOProduct
             for var_path in self.iter(""):
-                if var_path not in self._eop:
+                if var_path not in self._root:
                     # self._logger.debug(f"Getting  : {var_path}")
                     eov = self.__getitem__(var_path)
                     # self._logger.debug(f"Got  : {eov!r}")
                     if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = eov
+                        self._root[var_path] = eov
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}")
@@ -800,7 +800,7 @@ class EOSafeStore(EOProductStore):
             # mark product as beeing loaded
             self._is_loaded = True
         self.close_accessors()
-        return self._eop
+        return self._root
 
     # docstr-coverage: inherited
     def __len__(self) -> int:
@@ -886,5 +886,5 @@ class EOSafeStore(EOProductStore):
             self._attrs_map = {}
             self._data_map = {}
             self._coords_dict = {}
-            self._eop = None
+            self._root = None
             self.close_accessors()

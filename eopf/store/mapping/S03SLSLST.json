@@ -10,6 +10,44 @@
     },
     "data_mapping": [
         {
+            "target_path": "coords:p_atmos",
+            "source_path": "met_tx.nc:p_atmos",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "p_atmos"
+                ],
+                "attributes": {
+                    "fill_value": -32768,
+                    "long_name": "atmospheric pressure level coordinates",
+                    "standard_name": "air_pressure",
+                    "dimensions": "p_atmos",
+                    "dtype": "<u2",
+                    "units": "hPa"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:t_series",
+            "source_path": "met_tx.nc:t_series",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "t_series"
+                ],
+                "attributes": {
+                    "fill_value": -32768,
+                    "long_name": "synoptic times of time series meteo fields",
+                    "standard_name": "time",
+                    "dimensions": "t_series",
+                    "dtype": "<M4[h]",
+                    "units": "hours UTC"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "target_path": "coords:rows_tp",
             "source_path": "cartesian_tx.nc:rows",
             "accessor_id": "netcdf-dimension",
@@ -2825,7 +2863,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_io"
+                        "rows_in"
                     ],
                     "safe": [
                         "rows"
@@ -2834,7 +2872,7 @@
                 "attributes": {
                     "fill_value": 65535,
                     "long_name": "scan number of the first oblique scan contributing to each line",
-                    "dimensions": "rows_io",
+                    "dimensions": "rows_in",
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
@@ -2850,7 +2888,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_io"
+                        "rows_in"
                     ],
                     "safe": [
                         "rows"
@@ -2859,7 +2897,7 @@
                 "attributes": {
                     "fill_value": 65535,
                     "long_name": "scan number of the last oblique scan contributing to each line",
-                    "dimensions": "rows_io",
+                    "dimensions": "rows_in",
                     "dtype": "<u2",
                     "valid_max": 19353,
                     "valid_min": 0
@@ -2875,7 +2913,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_io"
+                        "rows_in"
                     ],
                     "safe": [
                         "rows"
@@ -2885,7 +2923,7 @@
                     "fill_value": -9223372036854775808,
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "standard_name": "time",
-                    "dimensions": "rows_io",
+                    "dimensions": "rows_in",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
                 },
@@ -2900,7 +2938,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "rows_io"
+                        "rows_in"
                     ],
                     "safe": [
                         "rows"
@@ -2910,7 +2948,7 @@
                     "fill_value": -9223372036854775808,
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "standard_name": "time",
-                    "dimensions": "rows_io",
+                    "dimensions": "rows_in",
                     "dtype": "<M8[us]",
                     "units": "microseconds UTC"
                 },

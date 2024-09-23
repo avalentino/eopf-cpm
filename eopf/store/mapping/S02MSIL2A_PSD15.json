@@ -1,8 +1,8 @@
 {
     "recognition": {
-        "filename_pattern": "S2._MSIL2A_.*SAFE|S02MSIL2A.*",
+        "function_uid": "rec_S02MSIL2A_PSD15",
         "product_type": "S02MSIL2A",
-        "version": "04.00"
+        "processing_version": "05.00"
     },
     "chunk_sizes": {
         "y_10m": 1830,
@@ -2485,7 +2485,7 @@
         },
         {
             "short_name": "geopotential",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/geopotential",
             "accessor_id": "grib",
             "transform": {
@@ -2505,7 +2505,7 @@
         },
         {
             "short_name": "aod469",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/aod469",
             "accessor_id": "grib",
             "transform": {
@@ -2524,7 +2524,7 @@
         },
         {
             "short_name": "aod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/aod550",
             "accessor_id": "grib",
             "transform": {
@@ -2543,7 +2543,7 @@
         },
         {
             "short_name": "aod670",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/aod670",
             "accessor_id": "grib",
             "transform": {
@@ -2562,7 +2562,7 @@
         },
         {
             "short_name": "aod865",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/aod865",
             "accessor_id": "grib",
             "transform": {
@@ -2581,7 +2581,7 @@
         },
         {
             "short_name": "aod1240",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/aod1240",
             "accessor_id": "grib",
             "transform": {
@@ -2600,7 +2600,7 @@
         },
         {
             "short_name": "bcaod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/bcaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2619,7 +2619,7 @@
         },
         {
             "short_name": "duaod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/duaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2638,7 +2638,7 @@
         },
         {
             "short_name": "omaod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/omaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2657,7 +2657,7 @@
         },
         {
             "short_name": "ssaod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/ssaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2676,7 +2676,7 @@
         },
         {
             "short_name": "suaod550",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
             "target_path": "/conditions/meteo/suaod550",
             "accessor_id": "grib",
             "transform": {
@@ -3284,7 +3284,7 @@
     },
     "xml_mapping": {
         "namespace": {
-            "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
+            "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
         },
         "xmltp_angles": {
             "step_x_angle": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/COL_STEP",
@@ -3297,18 +3297,18 @@
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "tile_namespaces": {
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Tile_Metadata.xsd"
     },
     "datastrip_namespaces": {
         "xfdu": "urn:ccsds:schema:xfdu:1",
         "gpython -m mypyml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Datastrip_Metadata.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-2A_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "manifest_template_path": {

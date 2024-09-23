@@ -719,14 +719,15 @@ class EOSafeStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # determine EOProduct type
-        if (
-            self._mapping is not None
-            and "recognition" in self._mapping
-            and "product_type" in self._mapping["recognition"]
-        ):
-            product_type = self._mapping["recognition"]["product_type"]
-        else:
-            product_type = ""
+        if self._mapping is not None and "recognition" in self._mapping:
+            if "product_type" in self._mapping["recognition"]:
+                product_type = self._mapping["recognition"]["product_type"]
+            else:
+                product_type = ""
+            if "processing_version" in self._mapping["recognition"]:
+                processing_version = self._mapping["recognition"]["processing_version"]
+            else:
+                processing_version = ""
         self._logger.info(f"Found product type : {product_type}")
 
         try:
@@ -739,6 +740,7 @@ class EOSafeStore(EOProductStore):
                         name=name,
                         attrs=root_obj.attrs,
                         product_type=product_type,
+                        processing_version=processing_version,
                         mapping_manager=eop_mapping_manager,
                         parent=None,
                         **eop_kwargs,
@@ -776,6 +778,7 @@ class EOSafeStore(EOProductStore):
                             name=name,
                             attrs=new_attrs,
                             product_type=product_type,
+                            processing_version=processing_version,
                             mapping_manager=eop_mapping_manager,
                             eo_path=eo_path,
                             **eop_kwargs,

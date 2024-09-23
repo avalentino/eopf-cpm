@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S1._SM_SLC__1.*SAFE",
         "product_type": "S01SSMSLC",
-        "version": "003.51"
+        "processing_version": "003.51"
     },
     "data_mapping": [
         {

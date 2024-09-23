@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._SY_2_AOD.*SEN3|S3SYNAOD.*",
         "product_type": "S03SYNAOD",
-        "version": "001"
+        "processing_version": "001"
     },
     "chunk_sizes": {
         "rows": 1024,

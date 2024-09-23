@@ -52,11 +52,12 @@ def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-            product: EOProduct = st.load("product_name", product_type="S02MSIL1C")
+            product: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
 
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -100,6 +101,7 @@ def product() -> EOProduct:
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
@@ -252,7 +254,7 @@ def test_product_ad_type(product):
     # remove previous short name to allow automatic detection from mapping
     new_prod.short_names.clear()
     with pytest.warns(NoMappingFile):
-        new_prod.product_type = "not_defined"
+        new_prod.set_type_and_version("not_defined", "0.0")
 
 
 @pytest.mark.unit
@@ -265,10 +267,12 @@ def test_invalids_add(product):
 
 @pytest.mark.unit
 def test_deprecated_add(product):
-    product.add_variable("measurements/group1/group2/variable_foo")
+    with pytest.warns(DeprecationWarning):
+        product.add_variable("measurements/group1/group2/variable_foo")
     with pytest.warns(DeprecationWarning):
         product["measurements/group1/group2"].add_variable("variable_bar")
-    product.add_group("measurements/group1/group2bar")
+    with pytest.warns(DeprecationWarning):
+        product.add_group("measurements/group1/group2bar")
     with pytest.warns(DeprecationWarning):
         product.measurements["group1"].add_group("group2barfoo")
 
@@ -606,6 +610,7 @@ def test_hierarchy_html(product: EOProduct):
                 "stac_discovery": {
                     "properties": {
                         "product:type": "S02MSIL1C",
+                        "processing:version": "04.00",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
                         "product:timeline": "NR",
@@ -688,13 +693,14 @@ def test_short_name(product, mapping_filename, expected_invalid):
                 else:
                     mapping_short_name_not_optional += 1
         type = mappin_data["recognition"]["product_type"]
+        version = mappin_data["recognition"]["processing_version"]
 
     assert len(product.short_names) >= mapping_short_name_not_optional
     assert len(product.short_names) <= mapping_short_name_count
 
     # remove previous short_names to allow automatic detection from mapping and type
     product.short_names.clear()
-    product.product_type = type
+    product.set_type_and_version(type, version)
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
         if path in product:
@@ -921,12 +927,13 @@ def test_custom_short_names():
     product.short_names.update(ref_short_names)
 
     # Set a product type with short names that must be ignored (deprecated way)
-    product.set_type("S03OLCEFR", short_names={"foo": "bar"})
+    with pytest.warns(DeprecationWarning):
+        product.set_type("S03OLCEFR", short_names={"foo": "bar"})
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
     # Set product type
-    product.product_type = "S02MSIL1C"
+    product.set_type_and_version("S02MSIL1C", "4.00")
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
@@ -937,8 +944,8 @@ def test_short_names_with_standard_eop():
     product = EOProduct("MY_CUSTOM_PRODUCT")
     assert len(product.short_names) == 0
 
-    # Set product type
-    product.product_type = "S02MSIL1C"
+    # Set product type and version
+    product.set_type_and_version("S02MSIL1C", "04.00")
 
     # check short names is not empty
     assert len(product.short_names) > 0
@@ -949,8 +956,8 @@ def test_short_names_with_standard_eop():
         tmp_dict[short_name] = abs_path
     assert tmp_dict == product.short_names
 
-    # build second product with a type, and check short_names is not empty
-    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
+    # build second product with a type and version, and check short_names is not empty
+    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C", processing_version="04.00")
     assert len(product.short_names) > 0
     assert product.short_names == tmp_dict
 

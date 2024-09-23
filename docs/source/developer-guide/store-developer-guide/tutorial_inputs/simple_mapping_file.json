@@ -1,7 +1,8 @@
 {
     "recognition": {
         "filename_pattern": "test_product.SEN3",
-        "product_type": "new_product_type"
+        "product_type": "new_product_type",
+        "processing_version": "TODO"
     },
     "chunk_sizes": {
         "rows": 1024,

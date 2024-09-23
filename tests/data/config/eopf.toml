@@ -12,6 +12,10 @@ title = "My Application"
 version = 1.0
 description = "An example configuration file with complex structures."
 
+[mapping]
+# relative to eopf-cpm folder
+folder = "store/mapping/"
+
 [database]
 host = "localhost"
 port = 5432

@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._TM_0_NAT.*SEN3|S03NATL0_.*",
         "product_type": "S03NATL0_",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

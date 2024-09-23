@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S1[A-D]_IW_RAW__0S.*SAFE|S1SIWRAW.*",
         "product_type": "S01SIWRAW",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "l0_mapping": {
         "types": {

@@ -1,5 +1,5 @@
 import copy
-from pathlib import Path
+from pathlib import Path, PosixPath
 from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
 from warnings import warn
 
@@ -11,7 +11,7 @@ from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
-from eopf.exceptions.errors import EOPathError, MappingMissingError
+from eopf.exceptions.errors import EOPathError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -286,24 +286,15 @@ class EOProduct(EOGroup):
         -------
         short names dictionary dict[str, str]
         """
+
+        eop_short_names: dict[str, str] = dict()
         if product_type not in ["", " ", "\x00"]:
-            try:
-                mapping_short_names = self._mapping_manager.parse_shortnames(
-                    product_type=product_type,
-                    processing_version=processing_version,
-                )
-                if mapping_short_names is None:
-                    raise KeyError(
-                        f"No shortnames found for product_type: {product_type}",
-                        f" processing_version: {processing_version}",
-                    )
 
-                eop_short_names: dict[str, str] = dict()
-                for record in mapping_short_names:
-                    eop_short_names[record[0]] = record[1]
-
-                return eop_short_names
-            except (KeyError, MappingMissingError):
+            mapping_short_names = self._mapping_manager.parse_shortnames(
+                product_type=product_type,
+                processing_version=processing_version,
+            )
+            if mapping_short_names is None:
                 self._logger.warning(
                     NoMappingFile(
                         f"No mapping for product_type: {product_type} processing_version: {processing_version}",
@@ -314,8 +305,21 @@ class EOProduct(EOGroup):
                         f"No mapping for product_type: {product_type} processing_version: {processing_version}",
                     ),
                 )
+                return eop_short_names
 
-        return dict()
+            if self.eo_path is None or self.eo_path == "/":
+                for short_name, abs_path in mapping_short_names:
+                    eop_short_names[short_name] = abs_path
+            else:
+                eop_path = PosixPath(self.eo_path)
+                for short_name, abs_path in mapping_short_names:
+                    try:
+                        rel_path = PosixPath(abs_path).relative_to(eop_path)
+                        eop_short_names[short_name] = str(rel_path)
+                    except ValueError:
+                        pass
+
+        return eop_short_names
 
     @property
     def product_type(self) -> Optional[str]:

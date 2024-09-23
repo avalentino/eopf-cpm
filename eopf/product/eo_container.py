@@ -157,6 +157,9 @@ class EOContainer(EOObject):
         if key == "/":
             raise KeyError("Key can not be root")
 
+        if key.startswith("/"):
+            key = key[1:]
+
         eopath = PosixPath(key)
 
         try:

@@ -778,6 +778,7 @@ class EOSafeStore(EOProductStore):
                             name=name,
                             attrs=new_attrs,
                             product_type=product_type,
+                            processing_version=processing_version,
                             mapping_manager=eop_mapping_manager,
                             eo_path=eo_path,
                             **eop_kwargs,

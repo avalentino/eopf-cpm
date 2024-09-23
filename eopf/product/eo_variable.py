@@ -409,7 +409,9 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 fill_value = self._attrs[FILL_VALUE]
             else:
                 # TBD CPM default values fill_values?
-                self._logger.warning("fill_value is automatically set to numpy default fill value")
+                self._logger.warning(
+                    f"fill_value is automatically set to numpy default fill value for EOVariable: {self.attrs}",
+                )
                 fill_value = np.ma.default_fill_value(self._data.data)
 
         # retrieve valid min and max from EOVar._attrs if not provided via paramters

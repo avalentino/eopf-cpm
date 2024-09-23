@@ -1,16 +1,13 @@
-import os
-import os.path as osp
-
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
-from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
-from eopf.common.file_utils import AnyPath
+from eopf.common.constants import EOPF_CPM_TESTS_PATH
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 
 TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/store/mapping_factory"
+
 
 @pytest.mark.unit
 @pytest.mark.parametrize(

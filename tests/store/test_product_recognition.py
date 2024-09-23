@@ -4,11 +4,13 @@ import os.path as osp
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 
+TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/store/mapping_factory"
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
@@ -26,20 +28,10 @@ def test_recognize_s3_product_with_pr_factory(product_path):
     the current mapping matches the input product and then return a boolean according to the result.
 
     A fake mapping file using the recognition attribute "function_uid" has been created to test the mechanism:
-    -> eopf-cpm/tests/data/store/mapping_factory/test_custom_mappings/S03OLCEFR.json
+    -> eopf-cpm/tests/data/store/mapping_factory/test_custom_mappings/S03OLCEFR_test.json
 
     """
-    path_to_fake_mapping_file = AnyPath(
-        osp.join(
-            os.getcwd(),
-            "tests",
-            "data",
-            "store",
-            "mapping_factory",
-            "test_custom_mappings",
-            "S03OLCEFR_test.json",
-        ),
-    )
+    path_to_fake_mapping_file = TEST_DATA_FOLDER / "test_custom_mappings/S03OLCEFR_test.json"
 
     # Register the test mapping file in a mapping factory
     my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_fake_mapping_file)

@@ -689,6 +689,7 @@ class EOSafeStore(EOProductStore):
         kwargs:
             eop_kwargs: EOProduct init kwargs
             open_kwargs: kwargs for the open function, if open is not called previously
+            metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
 
         Raises
         -------
@@ -709,6 +710,9 @@ class EOSafeStore(EOProductStore):
         # if the EOProduct has already been loaded
         if self._is_loaded is True and self._eop is not None:
             return self._eop
+
+        # only to be used when You want just the EOProduct attrs and EOContainers
+        metadata_only: bool = kwargs.get("metadata_only", False)
 
         eop_mapping_manager = self._mapping_manager
         eop_kwargs = dict()
@@ -788,14 +792,15 @@ class EOSafeStore(EOProductStore):
                 else:
                     self._eop[eo_path] = EOGroup(name=name, attrs=new_attrs)
 
-            # add each variable to the EOProduct
-            for var_path in self.iter(""):
-                if var_path not in self._eop:
-                    # self._logger.debug(f"Getting  : {var_path}")
-                    eov = self.__getitem__(var_path)
-                    # self._logger.debug(f"Got  : {eov!r}")
-                    if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = eov
+            if metadata_only is False:
+                # add each variable to the EOProduct
+                for var_path in self.iter(""):
+                    if var_path not in self._eop:
+                        # self._logger.debug(f"Getting  : {var_path}")
+                        eov = self.__getitem__(var_path)
+                        # self._logger.debug(f"Got  : {eov!r}")
+                        if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                            self._eop[var_path] = eov
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}")

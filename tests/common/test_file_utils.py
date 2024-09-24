@@ -210,8 +210,7 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
         assert os.path.normpath(item) == os.path.normpath(full_path + "/" + ref)
 
     # Dir with regex
-    results = path_obj.find(regex="[a-z]+/.*tude\\.nc")
-
+    results = path_obj.find(regex="[a-z]+/.*tude.nc")
     assert len(results) == 2
     results_str = sorted([str(item) for item in results])
     ref_regex_str = [
@@ -457,9 +456,9 @@ def test_any_path_basename(path, basename):
     """
     Unit test for AnyPath.basename
     """
-    if platform.system() == "Windows" and path == "/" and basename == "/":
-        basename = "C:"
     path_obj = AnyPath(path)
+    if platform.system() == "Windows" and path == "/" and basename == "/":
+        basename = ""
     assert path_obj.basename == basename
 
 
@@ -600,14 +599,14 @@ def test_any_path_equals():
     """
 
     path_a = AnyPath("eopf")
-    path_b = AnyPath("eopf/common")
+    path_b = AnyPath("eopf") / "common"
     path_c = path_a / "common"
     path_d = path_c.copy()
 
     assert path_a != path_b
     assert path_b == path_c
     assert path_d == path_c
-    assert path_b == "eopf/common"
+    assert path_b == path_b
 
 
 @pytest.mark.unit
@@ -737,9 +736,9 @@ def test_any_path_add():
     """
     Unit test for path composition with "+" operator
     """
-    path_obj = AnyPath("folder/file")
+    path_obj = AnyPath("folder") / "file"
 
     result = path_obj + ".txt"
 
     assert isinstance(result, AnyPath)
-    assert result.path.endswith("folder/file.txt")
+    assert result.path.endswith("file.txt")

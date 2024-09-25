@@ -14,7 +14,7 @@ from eopf.qualitycontrol.eo_qc import (
     EOQCProcessingUnitRunner,
     EOQCValidRange,
 )
-from eopf.qualitycontrol.eo_qc_config import EOQCConfigFactory, EOQCConfig
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigFactory
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.safe import EOSafeStore
 

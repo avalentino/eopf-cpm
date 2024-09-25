@@ -7,7 +7,7 @@ from typing import Any, Optional
 from eopf import EOGroup
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
-from eopf.qualitycontrol.eo_qc_config import EOQCConfigFactory, EOQCConfig
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigFactory
 
 
 class EOQCProcessor:

@@ -19,7 +19,6 @@ from eopf.qualitycontrol.eo_qc import (
     EOQCValidRange,
 )
 
-
 EOQCConfig = namedtuple("EOQCConfig", ["identifier", "product_type", "version", "inspection_list"])
 
 

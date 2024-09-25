@@ -451,7 +451,7 @@ def test_read_container_s3(dask_context, store: Type[EOProductStore], path: str,
     url = AnyPath(path, **dict(open_kwargs))
     instore = store(url=url)
     instore.open()
-    cont = instore.load_container()
+    cont = instore.load()
     instore.close()
     print(cont.tree())
 

@@ -620,6 +620,7 @@ def test_hierarchy_html(product: EOProduct):
                         "start_datetime": "2021-01-01T01:01:01",
                     },
                 },
+                "other_metadata": {"eopf_category": "eoproduct"},
             },
             "coords": [],
         },

@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._DO_0_NAV.*SEN3|S03DORNAV.*",
         "product_type": "S03DORNAV",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

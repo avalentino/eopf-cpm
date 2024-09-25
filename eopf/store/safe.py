@@ -689,6 +689,7 @@ class EOSafeStore(EOProductStore):
         kwargs:
             eop_kwargs: EOProduct init kwargs
             open_kwargs: kwargs for the open function, if open is not called previously
+            metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
 
         Raises
         -------
@@ -710,6 +711,9 @@ class EOSafeStore(EOProductStore):
         if self._is_loaded is True and self._root is not None:
             return self._root
 
+        # only to be used when You want just the EOProduct attrs and EOContainers
+        metadata_only: bool = kwargs.get("metadata_only", False)
+
         eop_mapping_manager = self._mapping_manager
         eop_kwargs = dict()
         # get EOProduct kwargs
@@ -719,14 +723,15 @@ class EOSafeStore(EOProductStore):
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         # determine EOProduct type
-        if (
-            self._mapping is not None
-            and "recognition" in self._mapping
-            and "product_type" in self._mapping["recognition"]
-        ):
-            product_type = self._mapping["recognition"]["product_type"]
-        else:
-            product_type = ""
+        if self._mapping is not None and "recognition" in self._mapping:
+            if "product_type" in self._mapping["recognition"]:
+                product_type = self._mapping["recognition"]["product_type"]
+            else:
+                product_type = ""
+            if "processing_version" in self._mapping["recognition"]:
+                processing_version = self._mapping["recognition"]["processing_version"]
+            else:
+                processing_version = ""
         self._logger.info(f"Found product type : {product_type}")
 
         try:
@@ -739,6 +744,7 @@ class EOSafeStore(EOProductStore):
                         name=name,
                         attrs=root_obj.attrs,
                         product_type=product_type,
+                        processing_version=processing_version,
                         mapping_manager=eop_mapping_manager,
                         parent=None,
                         **eop_kwargs,
@@ -776,6 +782,7 @@ class EOSafeStore(EOProductStore):
                             name=name,
                             attrs=new_attrs,
                             product_type=product_type,
+                            processing_version=processing_version,
                             mapping_manager=eop_mapping_manager,
                             eo_path=eo_path,
                             **eop_kwargs,
@@ -785,14 +792,15 @@ class EOSafeStore(EOProductStore):
                 else:
                     self._root[eo_path] = EOGroup(name=name, attrs=new_attrs)
 
-            # add each variable to the EOProduct
-            for var_path in self.iter(""):
-                if var_path not in self._root:
-                    # self._logger.debug(f"Getting  : {var_path}")
-                    eov = self.__getitem__(var_path)
-                    # self._logger.debug(f"Got  : {eov!r}")
-                    if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._root[var_path] = eov
+            if metadata_only is False:
+                # add each variable to the EOProduct
+                for var_path in self.iter(""):
+                    if var_path not in self._root:
+                        # self._logger.debug(f"Getting  : {var_path}")
+                        eov = self.__getitem__(var_path)
+                        # self._logger.debug(f"Got  : {eov!r}")
+                        if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                            self._root[var_path] = eov
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}")

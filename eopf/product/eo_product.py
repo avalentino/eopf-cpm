@@ -11,7 +11,7 @@ from eopf.common import date_utils
 from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
-from eopf.exceptions.errors import EOPathError, MappingMissingError
+from eopf.exceptions.errors import EOPathError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.eo_group import EOGroup
@@ -53,6 +53,7 @@ class EOProduct(EOGroup):
         name: str,
         attrs: Optional[MutableMapping[str, Any]] = None,
         product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
         strict: bool = False,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         parent: Optional["EOObject"] = None,
@@ -61,17 +62,17 @@ class EOProduct(EOGroup):
         **kwargs: Any,
     ) -> None:
         """
+        Initialise an EOProduct
 
         Parameters
         ----------
-        name
-        storage_driver
-        url
-        attrs
-        product_type
-        strict
-        mapping_factory
-        kwargs
+        name: str
+        attrs: Optional[MutableMapping[str, Any]]
+        product_type Optional[str]
+        processing_version Optional[str]
+        strict: bool
+        mapping_manager: Optional[EOPFAbstractMappingManager]
+        kwargs: Any
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         if parent is not None:
@@ -87,13 +88,13 @@ class EOProduct(EOGroup):
             self.__short_names = short_names
 
         # incoming attrs doesn't have the product:type tag
-        if product_type is None and attrs is not None:
-            try:
-                product_type = attrs["stac_discovery"]["properties"]["product:type"]
-            except KeyError:
-                product_type = None
-        self.product_type: Optional[str] = product_type
-
+        if self.product_type is None and product_type is not None:
+            self.product_type = product_type
+        if self.processing_version is None and processing_version is not None:
+            self.processing_version = processing_version
+        if (self.product_type is not None) and (self.processing_version is not None) and len(self.__short_names) == 0:
+            # shortnames where never set -> generate the shortnames
+            self.__short_names = self._get_short_names(self.product_type, self.processing_version)
         self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None
@@ -111,13 +112,12 @@ class EOProduct(EOGroup):
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
-            name=self.name,
-            attrs=copy.deepcopy(self.attrs),
-            product_type=self.product_type if self.product_type is not None else "",
-            strict=self._strict,
-            mapping_manager=self._mapping_manager,
-            eo_path=self.eo_path,
-            short_names=self.short_names,
+            self.name,
+            copy.deepcopy(self.attrs),
+            self.product_type if self.product_type is not None else "",
+            self.processing_version if self.processing_version is not None else "",
+            self._strict,
+            self._mapping_manager,
         )
         self.copy_tree(new_instance)
         memo[id(self)] = new_instance
@@ -208,8 +208,9 @@ class EOProduct(EOGroup):
             type = attributes_dict["stac_discovery"]["properties"]["product:type"]
             if type is None:
                 raise StoreMissingAttr("Missing product type and product:type attributes")
-            else:
-                product_type: str = type
+            if "processing:version" not in attributes_dict["stac_discovery"]:
+                raise StoreMissingAttr("Missing product type and processing:version attributes")
+            product_type: str = attributes_dict["stac_discovery"]["product:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -273,66 +274,63 @@ class EOProduct(EOGroup):
     def relative_path(self) -> Iterable[str]:
         return []
 
-    def _get_short_names(self, product_type: str) -> dict[str, str]:
+    def _get_short_names(self, product_type: str, processing_version: str) -> dict[str, str]:
         """
         Retrieve short_names from mapping based on product_type
 
         Parameters
         ----------
         product_type: str
+        processing_version: str
+            version of product_type
 
         Returns
         -------
         short names dictionary dict[str, str]
         """
+
+        eop_short_names: dict[str, str] = dict()
         if product_type not in ["", " ", "\x00"]:
 
-            mapping_short_names = self._mapping_manager.parse_shortnames(product_type=product_type)
+            mapping_short_names = self._mapping_manager.parse_shortnames(
+                product_type=product_type,
+                processing_version=processing_version,
+            )
             if mapping_short_names is None:
-                self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
-                return dict()
+                self._logger.warning(
+                    NoMappingFile(
+                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                    ),
+                )
+                warn(
+                    NoMappingFile(
+                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                    ),
+                )
+                return eop_short_names
 
-            try:
-                if self.eo_path is None:
-                    tmp_dict = {}
-                    for record in mapping_short_names:
-                        short_name = record[0]
-                        abs_path = record[1]
-                        tmp_dict[short_name] = abs_path
-                    return tmp_dict
-                else:
-                    eop_path = PosixPath(self.eo_path)
-                    cur_prod_short_names = dict()
-                    for record in mapping_short_names:
-                        short_name = record[0]
-                        abs_path = record[1]
-                        short_name_path = PosixPath(abs_path)
+            if self.eo_path is None or self.eo_path == "/":
+                for short_name, abs_path in mapping_short_names:
+                    eop_short_names[short_name] = abs_path
+            else:
+                eop_path = PosixPath(self.eo_path)
+                for short_name, abs_path in mapping_short_names:
+                    try:
+                        rel_path = PosixPath(abs_path).relative_to(eop_path)
+                        eop_short_names[short_name] = str(rel_path)
+                    except ValueError:
+                        pass
 
-                        try:
-                            # mapping short names have absolute path to the root defined in the mapping
-                            # EOProduct might not be the root, hence we have to retrieve the short_names
-                            # which are related to the current EOProduct
-                            cur_prod_path = short_name_path.relative_to(eop_path)
-                        except ValueError:
-                            cur_prod_path = None
-                        if cur_prod_path is not None:
-                            cur_prod_short_names[short_name] = str(cur_prod_path)
-
-                    return cur_prod_short_names
-
-            except (KeyError, MappingMissingError):
-                self._logger.warning(NoMappingFile(f"No mapping for {product_type}"))
-                warn(NoMappingFile(f"No mapping for {product_type}"))
-
-        return dict()
+        return eop_short_names
 
     @property
     def product_type(self) -> Optional[str]:
         """
+        Retrieve product_type
 
         Returns
         -------
-        product type coming from attribute ["stac_discovery"]["properties"]["product:type"]
+        from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
             return self.attrs["stac_discovery"]["properties"]["product:type"]
@@ -340,25 +338,40 @@ class EOProduct(EOGroup):
             return None
 
     @product_type.setter
-    def product_type(self, intype: Optional[str]) -> None:
+    def product_type(self, intype: str) -> None:
+        """
+        Set product_type
 
-        if intype is not None:
-            self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+        Parameters
+        ----------
+        inversion: str
+        """
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
-            if len(self.__short_names) == 0:
-                # shortnames where never set -> generate the shortnames
-                short_names = self._get_short_names(intype)
-                if len(short_names) == 0:
-                    self._logger.warning(
-                        f"No mapping file found for product_type {intype}",
-                    )
-                    warn(
-                        "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
-                        NoMappingFile,
-                    )
-                else:
-                    self.__short_names = short_names
-                    self.dump_short_names_to_variables()
+    @property
+    def processing_version(self) -> Optional[str]:
+        """
+        Retrieve processing_version
+
+        Returns
+        -------
+        from attribute ["stac_discovery"]["properties"]["processing:version"]
+        """
+        try:
+            return self.attrs["stac_discovery"]["properties"]["processing:version"]
+        except KeyError:
+            return None
+
+    @processing_version.setter
+    def processing_version(self, inversion: str) -> None:
+        """
+        Set processing_version
+
+        Parameters
+        ----------
+        inversion: str
+        """
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
     def set_type(
         self,
@@ -366,23 +379,36 @@ class EOProduct(EOGroup):
         url: Optional[AnyPath] = None,
         short_names: Optional[dict[str, str]] = None,
     ) -> None:
+        """
+        (Deprecated) Set the product_type
+        """
         self._logger.warning(
-            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.set_type_and_version instead",
         )
         warn(
-            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.product_type = type instead",
+            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.set_type_and_version instead",
             DeprecationWarning,
         )
-        self.product_type = intype
-        if len(self.__short_names) > 0:
-            # shortname already present: keep them
-            pass
-        elif short_names is not None:
-            # shortnames given in input
-            self.__short_names = short_names
-        else:
+
+    def set_type_and_version(self, product_type: str, processing_version: str) -> None:
+        """
+        Set product_type and processing_version. Retrieve short_names and dump to the EOVariables
+
+        Parameters
+        ----------
+        product_type: str
+        processing_version: str
+
+        """
+
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+            "processing:version"
+        ] = processing_version
+
+        if len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(self.product_type)
+            self.__short_names = self._get_short_names(product_type=product_type, processing_version=processing_version)
             self.dump_short_names_to_variables()
 
     @property
@@ -468,8 +494,7 @@ class EOProduct(EOGroup):
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
 
-        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
-        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
+        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()

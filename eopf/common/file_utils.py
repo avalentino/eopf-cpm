@@ -254,7 +254,7 @@ class AnyPath:
         """
         if self._path == self._fs.root_marker:
             return self._path
-        return self._path.split(self.sep)[-1]
+        return Path(self.path).name
 
     def dirname(self) -> Self:
         """

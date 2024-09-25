@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S3._GN_0_GNS.*SEN3|S03GNSL0_.*",
         "product_type": "S03GNSL0_",
-        "version": "TODO"
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

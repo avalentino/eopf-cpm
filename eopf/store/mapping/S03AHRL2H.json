@@ -1,7 +1,8 @@
 {
     "recognition": {
         "filename_pattern": "S3._SR_2_LAN_HY.*SEN3|S03AHRL2H.*",
-        "product_type": "S03AHRL2H"
+        "product_type": "S03AHRL2H",
+        "processing_version": "TODO"
     },
     "data_mapping": [
         {

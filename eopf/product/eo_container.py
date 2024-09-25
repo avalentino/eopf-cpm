@@ -1,4 +1,4 @@
-from pathlib import PosixPath
+from pathlib import PurePosixPath
 from typing import (
     Any,
     ItemsView,
@@ -160,7 +160,7 @@ class EOContainer(EOObject):
         if key.startswith("/"):
             key = key[1:]
 
-        eopath = PosixPath(key)
+        eopath = PurePosixPath(key)
 
         try:
             if eopath.is_absolute():

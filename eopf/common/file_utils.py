@@ -252,8 +252,6 @@ class AnyPath:
         """
         Return the path basename
         """
-        if self._path == self._fs.root_marker:
-            return self._path
         return Path(self.path).name
 
     def dirname(self) -> Self:
@@ -262,12 +260,7 @@ class AnyPath:
         """
 
         out = self.copy()
-        if out._path == self._fs.root_marker:
-            return out
-        basename_length = len(self.basename)
-        dir_path = self._path[:-basename_length]
-
-        out._path = dir_path.rstrip(self._fs.sep) or self._fs.root_marker
+        out._path = os.path.dirname(self._path)
 
         return out
 

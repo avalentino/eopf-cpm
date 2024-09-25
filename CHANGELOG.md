@@ -8,12 +8,77 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.3.2 - Due date: 23/08/2024
+## Release 2.4.0 - Due date: 25/09/2024
 
 ### Description
 
-Corrective updates to 2.3.1 and support for coordinates with namespaces
 
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 570 | closed | AnyPath.basename doesn't work correclty on windows |
+| 568 | closed | Git repository broken on windows |
+| 567 | closed | Using mapping factory broken between 2.3.0 and "main" |
+| 558 | closed | Missing metadata using EOSafeStore |
+| 557 | closed | CPM doesn't convert Sentinel -2  L2A   old SAFE Products to EOPF Zarr i.e from  2019 |
+| 555 | closed | Size of converted S2  L2A ZARR  products deviates significantly from S2 L2A  and S2 L1C SAFE |
+| 554 | closed | AnyPath.glob() does not identify zip protocol |
+| 541 | closed | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
+| 448 | closed | ZarrStore should support Update an existing product |
+| 443 | closed | EOVariable short names  and EOProduct mappings dependency. |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.5.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
+| 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
+| 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
+| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
+| 490 | opened | Update Mapping for Product templates |
+| 463 | opened | Specifications on mapping template |
+| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
+| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 439 | opened | Product Data Structure Template |
+| 254 | opened | Product validation |
+
+
+
+## Milestone 2.4.1 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.4.1
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 561 | opened | Add CLI command to request Processor tasktable |
+
+
+
+## Milestone 2.3.2 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.3.1  and DataTree implementation
 ### Issues
 
 
@@ -31,10 +96,77 @@ Corrective updates to 2.3.1 and support for coordinates with namespaces
 
 
 
-# Future/unreleased milestones
+## Milestone 2.3.1 - Due date: Unknown
+
+### Description
+
+
+Fix 2.3.0 issues
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
+
+
+
+## Milestone 2.0.2 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 455 | closed | test.zarr file inside output.zarr directory |
+
+
+
+## Milestone 1.5.3 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
+| 404 | closed | CI gitlab : deps-sec failed |
+
 
 
 # Past releases
+
+## Release 2.3.2 - Release date: 26/08/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 548 | closed | Some metadata are not extracted correctly |
+| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
+| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
+| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
+| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
+| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
+| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
+| 504 | closed | Support: assign coordinates on group dimensions |
+| 387 | closed | Bad exception raised when missing coordinates group in mapping |
+
+
 
 ## Release 2.3.1 - Release date: 07/08/2024
 

@@ -24,44 +24,6 @@
     },
     "data_mapping": [
         {
-            "target_path": "coords:t_series",
-            "source_path": "met_tx.nc:t_series",
-            "accessor_id": "netcdf-dimension",
-            "transform": {
-                "dimensions": [
-                    "t_series"
-                ],
-                "attributes": {
-                    "fill_value": -32768,
-                    "long_name": "synoptic times of time series meteo fields",
-                    "standard_name": "time",
-                    "dimensions": "t_series",
-                    "dtype": "<M4[h]",
-                    "units": "hours UTC"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
-            "target_path": "coords:p_atmos",
-            "source_path": "met_tx.nc:p_atmos",
-            "accessor_id": "netcdf-dimension",
-            "transform": {
-                "dimensions": [
-                    "p_atmos"
-                ],
-                "attributes": {
-                    "fill_value": -32768,
-                    "long_name": "atmospheric pressure level coordinates",
-                    "standard_name": "air_pressure",
-                    "dimensions": "p_atmos",
-                    "dtype": "<u2",
-                    "units": "hPa"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
             "target_path": "coords:rows_tp",
             "source_path": "cartesian_tx.nc:rows",
             "accessor_id": "netcdf-dimension",

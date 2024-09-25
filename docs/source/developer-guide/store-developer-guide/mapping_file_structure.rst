@@ -120,7 +120,7 @@ Let's try to understand the purpose of each of these attributes:
   *filename_pattern*:  A regex pattern to match the right safe data folder
 
 - **init_function:** This optional attribute define the location of an init class implementing the :py:class:`~eopf.store.safe.EOSafeInit`
-  interface. This init class will be used to initialize the EOProduct before filling the data_mapping data elements. Attrs will already be
+  interface. This init class will be used to initialize the EOProduct and EOContainer before filling the data_mapping data elements. Attrs will already be
   available at this point.
 
   This attribute is a dictionary containing sub-attributes:
@@ -137,7 +137,7 @@ Let's try to understand the purpose of each of these attributes:
   * **class:** class name to use in the module
 
 - **finalize_function:** This optional attribute define the location of a finalizing class implementing the :py:class:`~eopf.store.safe.EOSafeFinalize`
-  interface. This init class will be used to finalize the EOProduct after all the initialization and data_mapping filling.
+  interface. This init class will be used to finalize the EOProduct or EOContainer after all the initialization and data_mapping filling.
 
   This attribute is a dictionary containing sub-attributes:
 

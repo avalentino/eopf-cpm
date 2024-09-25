@@ -215,8 +215,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
-        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
+        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()
@@ -307,8 +306,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
-        if is_absolute_eo_path(key):
-            raise KeyError("__contains__ can't take an absolute path as argument")
         direct_key, subkey = downsplit_eo_path(key)
         if direct_key in self._variables:
             return subkey is None
@@ -362,6 +359,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         self._recognize_child_group(group, new_group_name)
         # Add it to the memory group list
         self._groups[new_group_name] = group
+        group.parent = self
         return group
 
     def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
@@ -421,6 +419,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                 self._recognize_child_variable(data, name)
                 variable = data
         self._variables[name] = variable
+        variable.parent = self
 
         return variable
 
@@ -597,6 +596,10 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     def attrs(self) -> dict[str, Any]:
         """dict[str, Any]: Attributes defined by this object"""
         return self._attrs
+
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
 
     @property
     def data(self) -> Any:

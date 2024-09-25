@@ -122,6 +122,19 @@ Store Exceptions
 """
 
 
+class EOContainerError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+class EOContainerSetitemError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+"""
+Store Exceptions
+"""
+
+
 class EOStoreException(Exception):
     """Parent exception for all store exceptions"""
 
@@ -150,16 +163,8 @@ class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
 
 
-class MappingMissingError(EOStoreException):
-    """Raised when no mapping has been found for a product type"""
-
-
 class MappingConfigurationError(EOStoreException):
     """Raised when an error occurs while retrieving an accessor config from the mapping"""
-
-
-class MappingDefinitionError(EOStoreException):
-    """Raised when an element of the mapping is not correctly defined"""
 
 
 class EOSafeStoreInvalidPathError(EOStoreException):
@@ -206,8 +211,11 @@ class StoreReadFailure(EOStoreException):
     """Raised when a product can not be read by Store"""
 
 
-"""
+class RecognitionFunctionNotDefinedError(EOStoreException):
+    """Raised when a product can not be read by Store"""
 
+
+"""
 Accessors exceptions
 """
 
@@ -353,3 +361,20 @@ class MappingFormatterError(Exception):
 
 class MissingArgumentsMappingFormatterError(Exception):
     """Raised when arguments are missing for a specific Mapping Formatter"""
+
+
+class MappingDefinitionError(Exception):
+    """When elements of a mapping are not correctly defined or missing"""
+
+
+# MappingFactory errors
+class EOPFMappingFactory(Exception):
+    """Base EOPFMappingFactory error"""
+
+
+class MappingRegistrationError(EOPFMappingFactory):
+    """When registration of mappings fails"""
+
+
+class MappingMissingError(EOPFMappingFactory):
+    """When no mapping is found"""

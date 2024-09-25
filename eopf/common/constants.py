@@ -3,6 +3,7 @@ from enum import Enum
 from xarray.backends import zarr
 
 import eopf
+from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
@@ -117,6 +118,7 @@ EOVAR_CDM_VALID_ATTRS = [
     FLAG_MEANINGS,
     DIMENSIONS,
 ]
-EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
+EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
 
 ROOT_PATH_DATATREE = "/"

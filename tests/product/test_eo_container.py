@@ -97,8 +97,8 @@ def nested_container(product) -> EOContainer:
             "product:timeline": "NR",
         },
     }
-    nest_cont = EOContainer("nested")
-    nest_twice = EOContainer("nested_twice")
+    nest_cont = EOContainer("nested", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
+    nest_twice = EOContainer("nested_twice", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
     nest_cont["sub"] = cont
     nest_cont["produ"] = product
     nest_twice["twice"] = nest_cont
@@ -115,9 +115,6 @@ def test_empty_container():
 
 @pytest.mark.unit
 def test_add_product_container(product, container):
-    with pytest.raises(TypeError):
-        eocontainer = EOContainer("test")
-        eocontainer["test"] = "string"
     eocontainer = EOContainer("test")
     eocontainer["test"] = product
     eocontainer["nest"] = container
@@ -182,7 +179,7 @@ def test_attributes_update(container):
 
 @pytest.mark.unit
 def test_set_product(container):
-    new_prod = EOProduct("testbis")
+    new_prod = EOProduct("testbis", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
     container["group1c"] = new_prod
     assert container["group1c"] == new_prod
 

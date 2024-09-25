@@ -36,6 +36,7 @@ class EOFormatterFactory(object):
         if default_formatters:
             from eopf.formatting.basic_formatters import (
                 IsOptional,
+                ToAuto,
                 ToBool,
                 ToFloat,
                 ToInt,
@@ -79,6 +80,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToListStr)
             self.register_formatter(ToBoolInt)
             self.register_formatter(ToProcessingSoftware)
+            self.register_formatter(ToAuto)
             self.register_formatter(ToNumber)
         else:
             # to implement another logic of importing formatters

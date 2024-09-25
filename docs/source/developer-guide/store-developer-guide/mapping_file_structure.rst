@@ -178,3 +178,4 @@ Other attributes that can be defined in the JSON mapping files are:
    You can use environment variables in your mapping file. In the example above, $EOPF_ROOT will refer to the path of the
    eopf module. For example "$EOPF_ROOT/product/store/templates" would be replaced by the absolute path to the templates
    folder.
+

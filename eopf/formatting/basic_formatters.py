@@ -1,4 +1,3 @@
-import logging
 from ast import literal_eval
 from typing import Any, Union
 
@@ -275,8 +274,7 @@ class ToNumber(EOAbstractFormatter):
                     data = num_type(input)
                     data + data, data - data, data * data, data**2, data / data  # type: ignore
                     break
-                except Exception as e:
-                    logging.warn(f"Received: {e}")
+                except Exception as _:  # nosec # noqa: F841
                     continue
             if data is None:
                 data = literal_eval(input)
@@ -287,3 +285,32 @@ class ToNumber(EOAbstractFormatter):
             raise FormattingError(f"{e}")
         else:
             return data
+
+
+class ToAuto(EOAbstractFormatter):
+    """Formatter for converting data to what it is supposed to be"""
+
+    # docstr-coverage: inherited
+    name = "auto"
+
+    def _format(self, input: Any) -> Any:
+        """Convert input to whatever it should be
+
+        Parameters
+        ----------
+        input: Any
+
+        Returns
+        ----------
+        Any:
+            Output with data type as what it supposed to be
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            return literal_eval(input)
+        except Exception as e:
+            raise FormattingError(f"{e}")

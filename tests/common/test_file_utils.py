@@ -242,6 +242,15 @@ def test_any_path_find(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.mark.unit
+def test_any_path_find_dot_in_path(EMBEDED_TEST_DATA_FOLDER):
+    # Directory
+    full_path = EMBEDED_TEST_DATA_FOLDER + "/./" + "OLCI_COG_light"
+    path_obj = AnyPath(full_path)
+
+    assert len(path_obj.find(".*.nc")) != 0
+
+
+@pytest.mark.unit
 def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
     """
     Unit test for AnyPath.glob()
@@ -271,6 +280,31 @@ def test_any_path_glob(EMBEDED_TEST_DATA_FOLDER):
     results_str = sorted([str(item) for item in results])
     for item, ref in zip(results_str, ref_str):
         assert os.path.normpath(item) == os.path.normpath("OLCI_COG_light/" + ref)
+
+
+@pytest.mark.unit
+def test_any_path_glob_zips(EMBEDED_TEST_DATA_FOLDER):
+    """
+    Unit test for AnyPath.glob()
+    """
+
+    # zips in folder
+    full_path = osp.realpath(osp.join(EMBEDED_TEST_DATA_FOLDER, "zips"))
+    path_obj = AnyPath(full_path)
+
+    results = path_obj.glob("*")
+    assert len(results) == 2
+    assert isinstance(results[0], AnyPath)
+    assert isinstance(results[0].parent, AnyPath)
+    assert results[0].protocol == "zip"
+
+    results_str = sorted([str(item) for item in results])
+    ref_str = [
+        osp.join("test2.txt"),
+        osp.join("try.txt"),
+    ]
+    for item, ref in zip(results_str, ref_str):
+        assert os.path.normpath(item) == os.path.normpath(ref)
 
 
 @pytest.mark.unit

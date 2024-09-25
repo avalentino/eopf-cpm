@@ -308,13 +308,12 @@ There are two ways to do it:
 - Create a EOMappingFactory, register your mapping to it and initialize your SafeStore with it as *mapping_factory*
 
   By default, eopf-cpm uses the following default mapping folder: ``eopf/store/mapping``.
-  If you don't want to use the default mapping folder, you can use parameter default_mappings
+
 
   .. jupyter-execute::
 
      from eopf.store.mapping_factory import EOPFMappingFactory
      from eopf.store.mapping_manager import EOPFMappingManager
-     my_mapping_factory = EOPFMappingFactory(default_mappings=False)
 
   |
 
@@ -322,8 +321,7 @@ There are two ways to do it:
 
   .. jupyter-execute::
 
-     my_mapping_factory = EOPFMappingFactory()
-     my_mapping_factory.register_mapping(path_to_mapping_file)
+     my_mapping_factory = EOPFMappingFactory(mapping_path= path_to_mapping_file)
      safe_store = eopf.EOSafeStore("", mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
 
 

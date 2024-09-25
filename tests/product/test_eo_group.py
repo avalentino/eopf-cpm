@@ -109,10 +109,9 @@ def test_group_bad_subvar_add(group):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
-def test_group_bad_contains(group):
+def test_group_does_not_contain_root_paths(group):
     # Contains with absolute path is not possible on group as it is not root
-    with pytest.raises(KeyError):
-        _ = "/truc/machin" in group
+    assert ("/truc/machin" in group) is False
 
 
 @pytest.mark.unit

@@ -24,7 +24,7 @@ dependencies = [
     "cryptography >= 42.0.6", # deps-sec
     "aiohttp >= 3.8.6", # deps-sec
     "aiobotocore >= 2.7.1", # deps-sec
-    "certifi >= 2023.07.22", # deps-sec
+    "certifi >= 2024.07.4", # deps-sec
     "pydantic >=2.5.0", # deps-sec
     "future == 1.0.0",
     "setuptools ==70.0.0",
@@ -32,7 +32,6 @@ dependencies = [
     "distributed ==2024.5.2",
     "graphviz ==0.20.3",
     "xarray ==2024.5.0",
-    "xarray-datatree ==0.0.13",
     "netcdf4 ==1.6.5",
     "numpy ==1.26.4",
     "zarr ==2.18.1",

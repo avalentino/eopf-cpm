@@ -258,10 +258,9 @@ class AnyPath:
         """
         Returns the parent directory as a AnyPath instance
         """
-        import os.path as osp
 
         out = self.copy()
-        out._path = osp.dirname(self._path)
+        out._path = os.path.dirname(self._path)
 
         return out
 

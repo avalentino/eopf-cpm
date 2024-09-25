@@ -446,7 +446,7 @@ def test_any_path_glob_remote():
         ("foo/bar", "bar"),
         ("foo/bar/", "bar"),
         ("foo/some_archive.zip", "some_archive.zip"),
-        ("/", "/"),
+        ("/", ""),
         (".", osp.basename(os.getcwd())),
         ("s3://foo/bar", "bar"),
     ],
@@ -457,8 +457,6 @@ def test_any_path_basename(path, basename):
     Unit test for AnyPath.basename
     """
     path_obj = AnyPath(path)
-    if platform.system() == "Windows" and path == "/" and basename == "/":
-        basename = ""
     assert path_obj.basename == basename
 
 

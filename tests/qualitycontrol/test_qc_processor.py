@@ -14,7 +14,7 @@ from eopf.qualitycontrol.eo_qc import (
     EOQCProcessingUnitRunner,
     EOQCValidRange,
 )
-from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
+from eopf.qualitycontrol.eo_qc_config import EOQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.safe import EOSafeStore
 
@@ -127,7 +127,7 @@ def eoqcConfig(sample_config_path):
 
 @pytest.fixture
 def eoqcConfigFactory(config_folder):
-    qc_configFactory = EOPQCConfigFactory()
+    qc_configFactory = EOQCConfigFactory()
     return qc_configFactory
 
 

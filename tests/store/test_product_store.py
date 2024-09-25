@@ -447,11 +447,12 @@ def test_write_product_to_zarr_folder(dask_context, OUTPUT_DIR, zarr_file: str):
     ],
 )
 def test_read_container_s3(dask_context, store: Type[EOProductStore], path: str, open_kwargs: dict[str, Any]):
+    breakpoint()
     print(f"Opening : {path}")
     url = AnyPath(path, **dict(open_kwargs))
     instore = store(url=url)
     instore.open()
-    cont = instore.load_container()
+    cont = instore.load()
     instore.close()
     print(cont.tree())
 

@@ -263,12 +263,13 @@ def test_hierarchy_html(container: EOContainer):
                             "start_datetime": "2021-01-01T01:01:01",
                         },
                     },
+                    "other_metadata": {"eopf_category": "eoproduct"},
                 },
                 "coords": [],
             },
             "dims": (),
             "attrs": {
-                "other_metadata": {"eopf:category": "eocontainer"},
+                "other_metadata": {"eopf_category": "eocontainer"},
                 "stac_discovery": {
                     "links": ["product_name"],
                     "properties": {

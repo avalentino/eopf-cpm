@@ -15,7 +15,8 @@ the filename pattern, the paths (source and target) for the variable 'otci' and 
     {
         "recognition": {
             "filename_pattern": "SAMPLE01_S3._OL_2_LFR.*SEN3|SAMPLE01_S03OLCLFR.*",
-            "product_type": "SAMPLE01_S03OLCLFR"
+            "product_type": "SAMPLE01_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -23,6 +24,16 @@ the filename pattern, the paths (source and target) for the variable 'otci' and 
                 "target_path": "/measurements/otci",
                 "source_path": "otci.nc:OTCI",
                 "accessor_id": "netcdf"
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -79,11 +90,9 @@ We load it with the following code:
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mapping_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mapping_path)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL

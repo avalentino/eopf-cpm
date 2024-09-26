@@ -1,4 +1,4 @@
-from pathlib import PosixPath
+from pathlib import PurePosixPath
 from typing import (
     Any,
     ItemsView,
@@ -160,7 +160,7 @@ class EOContainer(EOObject):
         if key.startswith("/"):
             key = key[1:]
 
-        eopath = PosixPath(key)
+        eopath = PurePosixPath(key)
 
         try:
             if eopath.is_absolute():
@@ -395,7 +395,7 @@ class EOContainer(EOObject):
 
     def _declare_as_container(self) -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf:category", "eocontainer")
+        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf_category", "eocontainer")
 
     def _add_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
         link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
@@ -425,7 +425,7 @@ class EOContainer(EOObject):
             return (
                 "links" in objwithattr.attrs["stac_discovery"]
                 and isinstance(objwithattr.attrs["stac_discovery"]["links"], list)
-                and objwithattr.attrs["other_metadata"]["eopf:category"] == "eocontainer"
+                and objwithattr.attrs["other_metadata"]["eopf_category"] == "eocontainer"
             )
         except KeyError:
             return False

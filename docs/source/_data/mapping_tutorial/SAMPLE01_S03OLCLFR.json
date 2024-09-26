@@ -1,7 +1,8 @@
 {
     "recognition": {
         "filename_pattern": "SAMPLE01_S3._OL_2_LFR.*SEN3|SAMPLE01_S03OLCLFR.*",
-        "product_type": "SAMPLE01_S03OLCLFR"
+        "product_type": "SAMPLE01_S03OLCLFR",
+        "processing_version": "0.0"
     },
     "data_mapping": [
         {
@@ -9,6 +10,16 @@
             "target_path": "/measurements/otci",
             "source_path": "otci.nc:OTCI",
             "accessor_id": "netcdf"
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {"eopf_category": "Text(eoproduct)"},
+                "namespaces": {},
+                "path_template": {}
+            }
         }
     ]
 }

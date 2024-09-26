@@ -1,7 +1,8 @@
 {
     "recognition": {
         "filename_pattern": "SAMPLE10_S2._MSIL1C_.*SAFE|S02MSIL1C.*",
-        "product_type": "SAMPLE10_S02MSIL1C"
+        "product_type": "SAMPLE10_S02MSIL1C",
+        "processing_version": "0.0"
     },
     "data_mapping": [
         {
@@ -10,6 +11,16 @@
             "target_path": "/measurements/reflectances_60m/b01_60m",
             "accessor_id": "jp2",
             "local_path": "value"
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {"eopf_category": "Text(eoproduct)"},
+                "namespaces": {},
+                "path_template": {}
+            }
         }
     ]
 }

@@ -1,7 +1,8 @@
 {
     "recognition": {
         "filename_pattern": "SAMPLE02_S3._OL_2_LFR.*SEN3|SAMPLE02_S03OLCLFR.*",
-        "product_type": "SAMPLE02_S03OLCLFR"
+        "product_type": "SAMPLE02_S03OLCLFR",
+        "processing_version": "0.0"
     },
     "data_mapping": [
         {
@@ -14,6 +15,16 @@
                     "rows",
                     "columns"
                 ]
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {"eopf_category": "Text(eoproduct)"},
+                "namespaces": {},
+                "path_template": {}
             }
         }
     ]

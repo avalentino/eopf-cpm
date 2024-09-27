@@ -1,3 +1,6 @@
+import importlib
+import json
+import sys
 import urllib.parse as urlparser
 from typing import Any
 
@@ -50,6 +53,81 @@ def format_server_info(value: Any) -> str:
     return url.geturl()
 
 
+class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
+    """EOTrigger cli command to get tasktable info for a processor.
+
+    Parameters
+    ----------
+    context_settings: dict, optional
+        default values provide to click
+
+    See Also
+    --------
+    click.Command
+    """
+
+    name = "tasktable"
+    cli_params: list[click.Parameter] = [
+        click.Argument(["module_name"]),
+        click.Argument(["pu_name"]),
+        click.Option(["--output-file"]),
+        click.Option(["--mode"]),
+        click.Option(["--list-mode"], is_flag=True, flag_value=True),
+    ]
+    help = "Trigger a specific EOProcessingUnit locally from the given json data"
+
+    @staticmethod
+    def callback_function(
+        module_name: str,
+        pu_name: str,
+        output_file: None | str,
+        mode: None | str,
+        list_mode: None | bool,
+    ) -> Any:
+        """
+
+        Parameters
+        ----------
+        yaml_data_file: dict
+            json data used as payload
+        """
+
+        logging = EOLogging().get_logger()
+        logging.info(f"Retrieving TaskTable for  {module_name}.{pu_name}")
+        try:
+            module = importlib.import_module(module_name)
+            try:
+                unit_class = getattr(module, pu_name)
+            except AttributeError:
+                logging.error(f"Class {pu_name} not found in module {module_name} for workflow")
+                sys.exit(1)
+        except (
+            ImportError,
+            ModuleNotFoundError,
+            SyntaxError,
+            AttributeError,
+            PermissionError,
+            ValueError,
+            TypeError,
+            OSError,
+            NameError,
+        ) as e:
+            logging.error(f"Error while importing module {module_name} : {type(e)} {e}")
+            sys.exit(1)
+        if list_mode:
+            modes_str = ", ".join(unit_class.get_available_modes())
+            logging.info(f"Available modes: {modes_str}")
+            logging.info(f"Default mode: {unit_class.get_default_mode()}")
+            return 0
+        mode = mode if mode else unit_class.get_default_mode()
+        if output_file is not None:
+            with open(output_file, "w+") as f:
+                json.dump(unit_class.get_tasktable_description(mode), f)
+        logging.info(unit_class.get_tasktable_description(mode))
+
+        return 0
+
+
 class EOLocalCLITrigger(EOPFPluginCommandCLI):
     """EOTrigger cli command to run locally an EOProcessingUnit from a specific
     json file.
@@ -75,7 +153,7 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit locally from the given json data"
 
     @staticmethod
-    def callback_function(yaml_data_file: dict[str, Any]) -> None:
+    def callback_function(yaml_data_file: dict[str, Any]) -> Any:
         """Run the EOTrigger.run with the json data
 
         Parameters
@@ -87,7 +165,12 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
         logging = EOLogging().get_logger()
         logging.debug(f"RUN with {yaml_data_file}")
         runner = EORunner()
-        runner.run(yaml_data_file)
+        try:
+            runner.run(yaml_data_file)
+        except Exception:
+            logging.error(f"Error running {yaml_data_file}")
+            return 1
+        return 0
 
 
 class EORequestCLITrigger(EOPFPluginCommandCLI):
@@ -203,6 +286,7 @@ class EOCLITrigger(EOPFPluginGroupCLI):
 
     name = "trigger"
     cli_commands: list[click.Command] = [
+        EOTaskTableCLITrigger(),
         EOLocalCLITrigger(),
         EORequestCLITrigger(),
         EOKafkaCLITrigger(),

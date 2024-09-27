@@ -12,7 +12,8 @@ First we need to add a new attribute to the ``JSON`` mapping file :``transform``
     {
         "recognition": {
             "filename_pattern": "SAMPLE02_S3._OL_2_LFR.*SEN3|SAMPLE02_S03OLCLFR.*",
-            "product_type": "SAMPLE02_S03OLCLFR"
+            "product_type": "SAMPLE02_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -26,12 +27,22 @@ First we need to add a new attribute to the ``JSON`` mapping file :``transform``
                         "columns"
                     ]
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
 
 
-The new product now contains the changes applied by the "transform" to the EOVariable: first dimention name is 'rows' and second dimention name 'columns'. 
+The new product now contains the changes applied by the "transform" to the EOVariable: first dimention name is 'rows' and second dimention name 'columns'.
 This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of ('dim_0', 'dim_1').
 
 .. jupyter-execute::
@@ -42,11 +53,9 @@ This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of 
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE02_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE02_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -54,9 +63,9 @@ This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of 
     eop
 
 
-However to add the georeferencing information we need to add other elements in the data_mapping list of the JSON mapping file, since this kind of information is found in other files inside the legacy product. 
-    * **geo_coordinates.nc** (georeferencing) - provide georeferencing information 
-    * **time_coordinates.nc** and **instrument_data.nc** - providing the necessary temporal and instrumental context to accurately interpret and analyze the observations 
+However to add the georeferencing information we need to add other elements in the data_mapping list of the JSON mapping file, since this kind of information is found in other files inside the legacy product.
+    * **geo_coordinates.nc** (georeferencing) - provide georeferencing information
+    * **time_coordinates.nc** and **instrument_data.nc** - providing the necessary temporal and instrumental context to accurately interpret and analyze the observations
 
 Here is the structure of the legacy product:
 
@@ -107,7 +116,8 @@ The new JSON file that takes into account the georeferencing, temporal and instr
     {
         "recognition": {
             "filename_pattern": "SAMPLE03_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*",
-            "product_type": "SAMPLE03_S03OLCLFR"
+            "product_type": "SAMPLE03_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -184,18 +194,36 @@ The new JSON file that takes into account the georeferencing, temporal and instr
                         "columns"
                     ]
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
 
 
-As you can see now the new EOProduct has data in the Coordinates property of the "otci" variable. 
+As you can see now the new EOProduct has data in the Coordinates property of the "otci" variable.
 
 
 .. jupyter-execute::
 
     from eopf.common.file_utils import AnyPath
+    from eopf.store.mapping_factory import EOPFMappingFactory
+    from eopf.store.mapping_manager import EOPFMappingManager
     from eopf.store.safe import EOSafeStore
+
+    #add tutorial mapping files to mapping manager
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE03_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
+    mm = EOPFMappingManager(mf)
+
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE03_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT02.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE03_S03OLCLFR") # create and return the EOProduct
@@ -207,7 +235,7 @@ As you can see now the new EOProduct has data in the Coordinates property of the
 The mapping mechanism supports having multiple coordinates with the same name, but not multiple dimensions with the same name.
 To handle this, is possible to use different namespaces when the target path of a **coord** is specified.
 
-The target_path of a coordinate description needs to follow these patterns: 
+The target_path of a coordinate description needs to follow these patterns:
 
 - **without namespace:** coords:coord_name; where coord_name is defined as regex \w+
 

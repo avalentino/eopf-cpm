@@ -8,10 +8,10 @@ Better understand mapping files
 What is an eopf-cpm mapping file ?
 ==================================
 
-A mapping file is a ``json`` format file that is used by eopf-cpm to correlate the content of the input product (``e.g.`` safe product) 
-with the content of the new ``EOProduct`` that is to be created. 
-``EOSafeStore`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path), 
-where to store them in the ``EOProduct`` (target path), and which accessor to use for reading them. It selects the appropriate accessor for each variable to extract 
+A mapping file is a ``json`` format file that is used by eopf-cpm to correlate the content of the input product (``e.g.`` safe product)
+with the content of the new ``EOProduct`` that is to be created.
+``EOSafeStore`` uses the mapping file to obtain information on each data variable, including where to locate these variables in the legacy product (source path),
+where to store them in the ``EOProduct`` (target path), and which accessor to use for reading them. It selects the appropriate accessor for each variable to extract
 specific data from the legacy product. After all data have been retrieved by the accessors, ``EOSafeStore`` aggregates this data and creates the ``EOProduct``.
 The ``EOSafeStore`` will use the ``EOMappingFactory`` to select the right mapping file associated to the given input product (based on the file naming pattern).
 
@@ -38,14 +38,16 @@ Let's try to understand the purpose of each of these attributes:
 
     "recognition": {
             "filename_pattern": "S3._OL_1_EFR.*SEN3|S03OLCEFR.*",
-            "product_type": "S03OLCEFR"
+            "product_type": "S03OLCEFR",
+            "processing_version": "01.00"
         },
 
-  The main parameter to provide is ``filename_pattern`` that contains the regex pattern to match the right safe (legacy) data folder. The other, *product_type* contains the name for the type of product and will be used when product type is referred (such as the log messages).
+  The main parameter to provide is ``filename_pattern`` that contains the regex pattern to match the right safe (legacy) data folder. The other, ``product_type`` contains the name for the type of product and will be used when product type is referred (such as the log messages).
+  The parameter ``processing_version`` was added to differentiate between the same type of product for which the structure has updated (or might be updated in the future).
 
-  The recognition of the legacy product can be also done with a ``recognition function``. 
+  The recognition of the legacy product can be also done with a ``recognition function``.
   This approach is used when regexp alone cannot be effective because the legacy products can differ (for the same product type) as per different specification version.
-  
+
   Here is an example of recognition attribute defined in two JSON mappings: S02MSIL2A_PSD14.json and S02MSIL2A_PSD15.json (check the eopf.store package for the existing mappings) :
 
 
@@ -69,7 +71,7 @@ Let's try to understand the purpose of each of these attributes:
   There the *guess_can_read* function is implemented to perform the recognition based on the namespaces in MTD_MSIL2A.xml file included in S02MSIL2A products.
 
 
-- **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get each data of the input product, 
+- **data mapping:** this attribute contains the main content of the mapping file: it provides information about how to get each data of the input product,
   that's to say where to find it in the input product, which accessor to use in order to retrieve the data (and how to configure this accessor) and where to write data in the new EOProduct.
 
   This attribute is a dictionary containing sub-attributes (here is an example):
@@ -178,4 +180,3 @@ Other attributes that can be defined in the JSON mapping files are:
    You can use environment variables in your mapping file. In the example above, $EOPF_ROOT will refer to the path of the
    eopf module. For example "$EOPF_ROOT/product/store/templates" would be replaced by the absolute path to the templates
    folder.
-

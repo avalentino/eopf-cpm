@@ -5,8 +5,8 @@ Adding metadata to an EOProduct
 -------------------------------
 
 In an eopf EOProduct, metadata can be added in the Attributes of the product (attrs field of EOProduct).
-This dictionary can hold "stac_discovery" metadata, that is metadata following the SpatioTemporal Asset Catalogue (STAC) standard for general geospatial information data, 
-or "other_metadata": metadata that are specific to each product. 
+This dictionary can hold "stac_discovery" metadata, that is metadata following the SpatioTemporal Asset Catalogue (STAC) standard for general geospatial information data,
+or "other_metadata": metadata that are specific to each product.
 
 The JSON mapping file describes this metadata structure under "data_mapping" attribute with "target_path": "attrs:/:stac_discovery", "target_path": "attrs:/:other_metadata", respectively.
 
@@ -25,11 +25,9 @@ Let's analyse an EOProduct Attributes that contains 'stac_discovery' data under 
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT02.SEN3")
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -84,7 +82,7 @@ To obtain it, the JSON mapping must have the "attrs:/:stac_discovery" object und
 
 
 The used accessor in this example is XMLManifestAccessor registered as "xmlmetadata", with "accessor_config" parameters "mapping" and "namespaces" set as bellow.
-Attribute "manifest_template_path" is missing from this example, as it is needed only to reconstruct a safe legacy product from a zarr product format. 
+Attribute "manifest_template_path" is missing from this example, as it is needed only to reconstruct a safe legacy product from a zarr product format.
 See the implemented JSON mappings in eopf.store package and the API documentation on existing accessors.
 
 Here is the JSON mapping used for the product above:
@@ -94,7 +92,8 @@ Here is the JSON mapping used for the product above:
     {
         "recognition": {
             "filename_pattern": "SAMPLE08_S3._OL_2_LFR.*SEN3|SAMPLE08_S03OLCLFR.*",
-            "product_type": "SAMPLE08_S03OLCLFR"
+            "product_type": "SAMPLE08_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -116,6 +115,16 @@ Here is the JSON mapping used for the product above:
                 "accessor_config": {
                     "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
                 }
             }
         ],
@@ -146,20 +155,19 @@ Here is the JSON mapping used for the product above:
     }
 
 
-Because the parameters for the accessor configuration can become quite substantial the "copy" formatter is used in "data_mapping" for "attrs:/:stac_discovery" to describe the "accessor_config" components. 
+Because the parameters for the accessor configuration can become quite substantial the "copy" formatter is used in "data_mapping" for "attrs:/:stac_discovery" to describe the "accessor_config" components.
 
 The "copy" formatter mechanism in the mapping manager will build the mapping copying the structure from "stac_discovery", "namespaces" respectively.
 
 The "namespaces" attribute is necessary to add the information context to the acccessor as defined by the appropriate XML vocabularies.
 
-Also "stac_discovery" can contain formatters for its attributes. 
+Also "stac_discovery" can contain formatters for its attributes.
 For example:
 
 - **Text** : returns the input as text. In eop.attrs 'type': 'Feature'
-- **to_ISO8601** : formatter for ISO8601 (time) conversion 
+- **to_ISO8601** : formatter for ISO8601 (time) conversion
 - **bbox** : formatter for computing coordinates of a polygon bounding box
 - **to_str_lower** : formatter for string conversion to lowercase
 - **to_number** : formatter for number representation
 
 Please consult the API documentation on eopf.formatting package for available formatters.
-

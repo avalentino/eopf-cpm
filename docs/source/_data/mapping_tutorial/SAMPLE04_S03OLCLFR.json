@@ -128,7 +128,9 @@
             "source_path": "xfdumanifest.xml",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": {"eopf_category": "Text(eoproduct)"},
+                "mapping": {
+                    "eopf_category": "Text(eoproduct)"
+                },
                 "namespaces": {},
                 "path_template": {}
             }

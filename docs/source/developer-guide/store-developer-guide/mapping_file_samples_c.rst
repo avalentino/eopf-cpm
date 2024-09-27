@@ -75,7 +75,8 @@ Let's consider the following mapping file:
     {
         "recognition": {
             "filename_pattern": "SAMPLE05_S3._OL_2_LFR.*SEN3|SAMPLE05_S03OLCLFR.*",
-            "product_type": "SAMPLE05_S03OLCLFR"
+            "product_type": "SAMPLE05_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -95,6 +96,16 @@ Let's consider the following mapping file:
                         ]
                     }
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -111,11 +122,9 @@ The new EOProduct is created:
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE05_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE05_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT03.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -132,6 +141,6 @@ As can be seen in the created EOProduct the value for 'dimensions' is ('tp_rows'
     ds = nc.Dataset(path+"/tie_geometries.nc")
     ds['OAA'].get_dims()
 
-.. note:: This attribute definition is needed only when a conversion from EOProduct to safe format is done, since for safe to new EOProduct the mapping manager will only rename the dimensions with the ones specified in the "eopf" sub-attribute if exists. 
-          No verification is done if "safe" definition is as per the legacy product dimensions. 
+.. note:: This attribute definition is needed only when a conversion from EOProduct to safe format is done, since for safe to new EOProduct the mapping manager will only rename the dimensions with the ones specified in the "eopf" sub-attribute if exists.
+          No verification is done if "safe" definition is as per the legacy product dimensions.
           If "dimensions" attribute in "data_mapping" contains only a list of dimensions and no "safe" / "eopf" fields are present, then these dimensions naming applies to both new and legacy format.

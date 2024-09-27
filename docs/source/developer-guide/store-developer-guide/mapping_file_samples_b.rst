@@ -11,7 +11,8 @@ To add attributes to the items described in the "data_mapping" list "attributes"
     {
         "recognition": {
             "filename_pattern": "SAMPLE04_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*",
-            "product_type": "SAMPLE04_S03OLCLFR"
+            "product_type": "SAMPLE04_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -131,6 +132,16 @@ To add attributes to the items described in the "data_mapping" list "attributes"
                         "dtype": "<u1"
                     }
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -147,11 +158,9 @@ These attributes will be added under the Attributes field of the concerned EOVar
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE04_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE04_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT02.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL

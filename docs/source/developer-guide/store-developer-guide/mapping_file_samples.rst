@@ -99,10 +99,10 @@ We load it with the following code:
     eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
     eop
 
-What will be noticed looking at this new eop product is that the message "Dimensions without coordinates: dim_0, dim_1" is displayed in Data section of the "otci" variable. 
-Also the _ARRAY_DIMENSIONS property is filled with generic "dim_0" "dim_1". 
-This object lacks at this moment the geospatial coordinate data that describes the geographic locations corresponding to the data points in other related NetCDF files. 
-These coordinates (like latitude, longitude) are essential for mapping the observed data onto the Earth's surface accurately. 
+What will be noticed looking at this new eop product is that the message "Dimensions without coordinates: dim_0, dim_1" is displayed in Data section of the "otci" variable.
+Also the _ARRAY_DIMENSIONS property is filled with generic "dim_0" "dim_1".
+This object lacks at this moment the geospatial coordinate data that describes the geographic locations corresponding to the data points in other related NetCDF files.
+These coordinates (like latitude, longitude) are essential for mapping the observed data onto the Earth's surface accurately.
 
 
 .. toctree::
@@ -115,4 +115,3 @@ These coordinates (like latitude, longitude) are essential for mapping the obser
    Mapping manager functions:find <mapping_file_samples_e>
    Dimension transpose transformation <mapping_file_samples_f>
    Adding metadata to an EOProduct <mapping_file_samples_g>
-   

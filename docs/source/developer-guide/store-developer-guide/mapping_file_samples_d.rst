@@ -14,7 +14,8 @@ Here is an example of a JSON mapping file with rechunk option for "otci" variabl
     {
         "recognition": {
             "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*",
-            "product_type": "SAMPLE06_S03OLCLFR"
+            "product_type": "SAMPLE06_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "chunk_sizes": {
             "rows": 512,
@@ -33,6 +34,16 @@ Here is an example of a JSON mapping file with rechunk option for "otci" variabl
                     ],
                     "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -49,11 +60,9 @@ As comparison we load the EOProduct with no rechunk option in mapping:
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -65,6 +74,11 @@ And than the EOProduct with rechunk option in mapping (dask array chunksize has 
 
 
 .. jupyter-execute::
+
+    #add tutorial mapping files to mapping manager
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE06_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
+    mm = EOPFMappingManager(mf)
 
     product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE06_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL

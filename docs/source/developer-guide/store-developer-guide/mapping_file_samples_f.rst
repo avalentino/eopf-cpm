@@ -67,7 +67,8 @@ Here is a possible JSON mapping file for this example:
     {
         "recognition": {
             "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*",
-            "product_type": "SAMPLE07b_S03OLCLFR"
+            "product_type": "SAMPLE07b_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -101,6 +102,16 @@ Here is a possible JSON mapping file for this example:
                         ]
                     }
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -117,11 +128,9 @@ Let's load and explore the new product:
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     path_b = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store_b = EOSafeStore(path_b, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -147,7 +156,8 @@ To correct this the "transpose" attribute will be added to add the correlation i
     {
         "recognition": {
             "filename_pattern": "SAMPLE07_S3._OL_2_LFR.*SEN3|SAMPLE07_S03OLCLFR.*",
-            "product_type": "SAMPLE07_S03OLCLFR"
+            "product_type": "SAMPLE07_S03OLCLFR",
+            "processing_version": "0.0"
         },
         "data_mapping": [
             {
@@ -193,6 +203,16 @@ To correct this the "transpose" attribute will be added to add the correlation i
                         ]
                     }
                 }
+            },
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
             }
         ]
     }
@@ -209,11 +229,9 @@ The next code snippet loads the legacy product shown above.
     from eopf.store.safe import EOSafeStore
 
     #add tutorial mapping files to mapping manager
-    mappings_path = AnyPath("./docs/source/_data/mapping_tutorial/")
-    mf = EOPFMappingFactory(default_mappings=False)
+    mp = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S03OLCLFR.json")
+    mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
-    for p in mappings_path.glob("*.json"):
-        mf.register_mapping(str(p))
 
     path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3")
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
@@ -233,7 +251,3 @@ as per JSON file above. We can check that the shape of the "atmospheric_temperat
 
     print(eop['atmospheric_temperature_profile'].dims)
     print(eop['atmospheric_temperature_profile'].shape)
-
-
-
-

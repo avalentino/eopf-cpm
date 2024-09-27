@@ -13,7 +13,6 @@ from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
-    from eopf.product.eo_group import EOGroup
     from eopf.product.eo_object import EOObject
     from eopf.product.eo_product import EOProduct
 
@@ -139,7 +138,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOGroup", "EOContainer"]:
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOContainer"]:
         """
         Load an entire hierarchy of EOObj.
         Since all variables are dask lazy loaded elements this should be fast

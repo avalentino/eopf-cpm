@@ -2,6 +2,7 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
+from warnings import warn
 
 from dask.delayed import Delayed
 from numcodecs import Blosc
@@ -33,7 +34,7 @@ from eopf.exceptions.errors import (
     StoreInvalidMode,
     StoreLoadFailure,
 )
-from eopf.exceptions.warnings import EOZarrStoreWarning
+from eopf.exceptions.warnings import EOPFDeprecated, EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
@@ -331,6 +332,9 @@ class EOZarrStore(EOProductStore):
         -------
         EOContainer
         """
+
+        warn("Deprecated method, use load function; ", EOPFDeprecated)
+
         if not self.is_open():
             open_kwargs = kwargs.get("open_kwargs", {})
             self.open(mode=OpeningMode.OPEN, **open_kwargs)
@@ -390,7 +394,7 @@ class EOZarrStore(EOProductStore):
             return tmp_cont
         raise EOStoreCantLoadContainerError("Only EOContainer can be retrieved using load_container")
 
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
         Creates and returns an EOProduct
 
@@ -408,7 +412,7 @@ class EOZarrStore(EOProductStore):
 
         Returns
         -------
-        EOProduct
+        EOProduct | EOContainer
         """
         open_kwargs = kwargs.get("open_kwargs", {})
         self.open(mode=OpeningMode.OPEN, **open_kwargs)
@@ -456,10 +460,7 @@ class EOZarrStore(EOProductStore):
             eop_attrs = ds.attrs
             ds.close()
             if category == "eocontainer":
-                self.LOGGER.warning(
-                    "Only EOProducts can be retrieved using load, "
-                    "container opened as EOProduct, use load_container instead",
-                )
+                return self.load_container(name=name, kwargs=kwargs)
 
             # create EOProduct
             tmp_prod = EOProduct(

@@ -25,7 +25,7 @@ Let's now take a look at the content of a mapping file: all mapping files respec
 
    {
         "recognition": {},
-        "data_mapping": [],
+        "data_mapping": []
    }
 
 Let's try to understand the purpose of each of these attributes:
@@ -180,3 +180,35 @@ Other attributes that can be defined in the JSON mapping files are:
    You can use environment variables in your mapping file. In the example above, $EOPF_ROOT will refer to the path of the
    eopf module. For example "$EOPF_ROOT/product/store/templates" would be replaced by the absolute path to the templates
    folder.
+
+
+To recognize between an ``eoproduct`` or an ``eocontainer`` the attribute "attrs:/:other_metadata" must be defined in "data_mapping".
+This information is encoded in the mapping file under the "accessor_config":"mapping":"eopf_category" as :
+
+- "eopf_category": "Text(eoproduct)" , for EOProduct.
+- "eopf_category": "Text(eocontainer)" , for EOContainer.
+
+Here is an example:
+
+
+.. code-block:: json
+
+    {
+        "data_mapping": [
+            {
+                "target_path": "attrs:/:other_metadata",
+                "source_path": "xfdumanifest.xml",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": {"eopf_category": "Text(eoproduct)"},
+                    "namespaces": {},
+                    "path_template": {}
+                }
+            }
+        ]
+    }
+
+
+The *source_path* and *accessor_id* are not relevant at this moment, but they should be defined with valid values.
+This section is mandatory in a mapping file, and if is missing will raise an exception *'KeyError: attributes' eo_path: /; is not defined in the mapping'*
+More on adding metadata to an EOProduct (via *attrs:/:other_metadata* or *attrs:/:stac_discovery*) in :ref:`Adding metadata to an EOProduct <mapping_file_samples_g>`.

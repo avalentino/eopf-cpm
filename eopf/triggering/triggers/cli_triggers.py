@@ -69,12 +69,22 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
     name = "tasktable"
     cli_params: list[click.Parameter] = [
         click.Argument(["module_name"]),
-        click.Argument(["pu_name"]),
-        click.Option(["--output-file"]),
+        click.Argument(
+            ["pu_name"],
+        ),
+        click.Option(["--output-file"], type=click.Path()),
         click.Option(["--mode"]),
         click.Option(["--list-mode"], is_flag=True, flag_value=True),
     ]
-    help = "Trigger a specific EOProcessingUnit locally from the given json data"
+    help = (
+        "Request the tasktable description from module_name/pu_name\n\n\n"
+        "Args:\n\n"
+        "  module_name = python module to load the ProcessingUnit from\n\n"
+        "  pu_name = python ProcessingUnit\n\n"
+        "  --output-file = File to write tasktable to\n\n"
+        "  --mode = Processing mode to request the tasktable\n\n"
+        "  --list-mode = List the availble mode for the ProcessingUnit and exit ( no Tasktable in this case)"
+    )
 
     @staticmethod
     def callback_function(
@@ -162,14 +172,14 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
             json data used as payload
         """
 
-        logging = EOLogging().get_logger()
-        logging.debug(f"RUN with {yaml_data_file}")
+        logging = EOLogging().get_logger("eopf.trigger.local")
+        logging.info(f"RUN with {yaml_data_file}")
         runner = EORunner()
         try:
             runner.run(yaml_data_file)
-        except Exception:
+        except Exception as err:
             logging.error(f"Error running {yaml_data_file}")
-            return 1
+            raise err
         return 0
 
 

@@ -297,5 +297,8 @@ def test_abstract_processor(
 
 @pytest.mark.unit
 def test_tasktable_description():
-    tasktable = TestAbstractProcessor.get_tasktable_description()
+    modes = TestAbstractProcessor.get_available_modes()
+    assert len(modes) != 0
+    default = TestAbstractProcessor.get_default_mode()
+    tasktable = TestAbstractProcessor.get_tasktable_description(default)
     assert len(tasktable) != 0

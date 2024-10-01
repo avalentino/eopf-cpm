@@ -37,6 +37,7 @@ dependencies = [
     "zarr ==2.18.1",
     "fsspec ==2024.5.0",
     "lxml ==4.9.4",
+    "eccodes == 1.7.1",
     "ecmwflibs ==0.6.3", # Version 0.5.7 not yet on PyPI
     "cfgrib ==0.9.10.4",
     "rioxarray ==0.15.5",

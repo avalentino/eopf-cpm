@@ -4,7 +4,7 @@
 Mapping manager functions : find
 --------------------------------
 
-When the path in the legacy product is not completly known the "find" formatter from the mapping manager can be used in the JSON mapping file to indicate the "source_path" of a variable.
+When the path in the legacy product is not completely known the "find" formatter from the mapping manager can be used in the JSON mapping file to indicate the "source_path" of a variable.
 Here is a safe product to be studied (for simplicity it contains only one .jp2 file):
 
 
@@ -48,7 +48,7 @@ Here is a safe product to be studied (for simplicity it contains only one .jp2 f
 
 
 To get the "b01_60m" variable the "source_path" attribute must be specified using the "find" formatter: "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@"
-Additionaly "local_path": "value" is needed so that the accessor knows to return the data, not the attributes from the source path.
+Additionally "local_path": "value" is needed so that the accessor knows to return the data, not the attributes from the source path.
 Here is the JSON mapping file for this example:
 
 .. code-block:: json

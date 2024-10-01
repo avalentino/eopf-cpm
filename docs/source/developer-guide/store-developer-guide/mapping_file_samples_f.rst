@@ -58,7 +58,7 @@ Looking at "tie_meteo.nc:atmospheric_temperature_profile" variable, its dimensio
     ds['atmospheric_temperature_profile'].get_dims()
 
 
-Let's consider that the dimensions we want to use in the new product will be "pressure_level", "tp_rows" and "tp_columns"; and we want them corelated with the correct dimensions of the legacy product. Otherwise we end up with wrong mapping.
+Let's consider that the dimensions we want to use in the new product will be "pressure_level", "tp_rows" and "tp_columns"; and we want them correlated with the correct dimensions of the legacy product. Otherwise we end up with wrong mapping.
 Here is a possible JSON mapping file for this example:
 
 
@@ -147,7 +147,7 @@ Looking at the resulted product, is observed that the dimensions are erroneously
     print(eop_b['atmospheric_temperature_profile'].shape)
 
 
-Normally we would want 'pressure_level' mapped to 'tie_pressure_levels', not 'tie_rows'; 'tp_rows' to 'tie_rows', not 'tie_columns'; and 'tp_columns' to 'tie_columns', not 'tie_pressure_levels'. This happens because the "transform" with "dimensions" "eopf" and "safe" attributes only performes the renaming of the attributes.
+Normally we would want 'pressure_level' mapped to 'tie_pressure_levels', not 'tie_rows'; 'tp_rows' to 'tie_rows', not 'tie_columns'; and 'tp_columns' to 'tie_columns', not 'tie_pressure_levels'. This happens because the "transform" with "dimensions" "eopf" and "safe" attributes only performs the renaming of the attributes.
 To correct this the "transpose" attribute will be added to add the correlation information between the dimensions in the new product and the legacy product. Here is the new JSON mapping:
 
 
@@ -238,7 +238,7 @@ The next code snippet loads the legacy product shown above.
     eop = safe_store.load(name = "SAMPLE07_S03OLCLFR") # Create and return the EOProduct
     eop
 
-By corelating the position index of the dimensions from the safe (legacy) product with the position in the new eopf product ,
+By correlating the position index of the dimensions from the safe (legacy) product with the position in the new eopf product ,
 
 - **safe** : (0) 'tie_rows', (1) 'tie_columns', (2) 'tie_pressure_levels'
 - **eopf** : (0) "pressure_level", (1) "tp_rows", (2) "tp_columns"

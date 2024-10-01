@@ -167,4 +167,4 @@ These attributes will be added under the Attributes field of the concerned EOVar
     eop = safe_store.load(name = "SAMPLE04_S03OLCLFR") # create and return the EOProduct
     eop
 
-.. note:: The "dtype" attribute is only necessary for the invers conversion to legacy product, as the used data type for the new EOProduct is the actual type of the data.
+.. note:: The "dtype" attribute is only necessary for the inverse conversion to legacy product, as the used data type for the new EOProduct is the actual type of the data.

@@ -7,7 +7,7 @@ Mapping file examples
 Adding variables from the legacy product
 ----------------------------------------
 
-Here is a minimalistic example. This JSON contains only the mandatory attributes that allows to get some data from an input product:
+Here is a minimalist example. This JSON contains only the mandatory attributes that allows to get some data from an input product:
 the filename pattern, the paths (source and target) for the variable 'otci' and the accessor_id for the accessor used to retrieve the data.
 
 .. code-block:: json

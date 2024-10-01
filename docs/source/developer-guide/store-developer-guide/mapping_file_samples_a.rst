@@ -42,7 +42,7 @@ First we need to add a new attribute to the ``JSON`` mapping file :``transform``
     }
 
 
-The new product now contains the changes applied by the "transform" to the EOVariable: first dimention name is 'rows' and second dimention name 'columns'.
+The new product now contains the changes applied by the "transform" to the EOVariable: first dimension name is 'rows' and second dimension name 'columns'.
 This can be observed in _ARRAY_DIMENSIONS set to ('rows', 'columns') instead of ('dim_0', 'dim_1').
 
 .. jupyter-execute::

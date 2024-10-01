@@ -159,7 +159,7 @@ Because the parameters for the accessor configuration can become quite substanti
 
 The "copy" formatter mechanism in the mapping manager will build the mapping copying the structure from "stac_discovery", "namespaces" respectively.
 
-The "namespaces" attribute is necessary to add the information context to the acccessor as defined by the appropriate XML vocabularies.
+The "namespaces" attribute is necessary to add the information context to the accessor as defined by the appropriate XML vocabularies.
 
 Also "stac_discovery" can contain formatters for its attributes.
 For example:

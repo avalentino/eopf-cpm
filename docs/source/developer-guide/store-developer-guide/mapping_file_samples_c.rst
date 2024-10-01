@@ -24,7 +24,7 @@ When the name of dimensions in the new EOProduct (for a particular variable) is 
      }
     }
 
-Specifying the "eopf" and "safe" attributes in "dimensions" provides usefull information when the inverse conversion is performed (EOProduct to legacy), since the method presented earlier for "dimensions" definition assumes the same name in the EOProduct as in the legacy product for the dimensions.
+Specifying the "eopf" and "safe" attributes in "dimensions" provides useful information when the inverse conversion is performed (EOProduct to legacy), since the method presented earlier for "dimensions" definition assumes the same name in the EOProduct as in the legacy product for the dimensions.
 
 Here is a product to be studied (for simplicity it contains only the tie_geometries.nc file):
 

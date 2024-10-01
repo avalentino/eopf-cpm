@@ -5,7 +5,7 @@ Rechunk a dataset
 -----------------
 
 To perform a rechunk for an existing dataset (EOVariable) the "rechunk" attribute must be present in "transform" section of "data_mapping".
-This uses the "copy" formater in the mapping manager to get the new chunk sizes from "chunk_sizes" attribute : "@#copy{'map':'<SELF[chunk_sizes]>'}#@" .
+This uses the "copy" formatter in the mapping manager to get the new chunk sizes from "chunk_sizes" attribute : "@#copy{'map':'<SELF[chunk_sizes]>'}#@" .
 Here is an example of a JSON mapping file with rechunk option for "otci" variable.
 
 
@@ -85,4 +85,4 @@ And than the EOProduct with rechunk option in mapping (dask array chunksize has 
     eop = safe_store.load(name = "SAMPLE06_S03OLCLFR") # create and return the EOProduct
     eop
 
-.. note:: Rechunk chunck sizes are defined referring the "dimensions" on which rechunk is performed. Since this option is dimension related, rechunk will only be done if the dimensions are renamed / correlated as per "transform" attribute.
+.. note:: Rechunk chunk sizes are defined referring the "dimensions" on which rechunk is performed. Since this option is dimension related, rechunk will only be done if the dimensions are renamed / correlated as per "transform" attribute.

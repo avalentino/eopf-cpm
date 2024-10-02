@@ -119,6 +119,63 @@ class EORegexpProductRecognition(EOProductRecognition):
         return re.match(filename_pattern, product_name) is not None
 
 
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD15")
+class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
+    """
+    Product recognition function for S02MSIL1C PSD15
+    """
+
+    def __init__(self) -> None:
+        pass
+
+    def guess_can_read(self, product_path: AnyPath) -> bool:
+        """
+        Recognise L2A as defined by PSD 15
+        """
+        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
+        mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
+        if mtd_msil1c_path.exists():
+            from lxml import etree
+
+            with mtd_msil1c_path.open() as xml_fobj:
+                xml_str = xml_fobj.read()
+
+            tree = etree.fromstring(xml_str)
+            if "psd-15" in tree.tag:
+                return True
+            else:
+                return False
+        else:
+            raise KeyError(f"Can not recognise product {product_path}")
+
+
+@EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL1C_PSD14")
+class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
+    """
+    Product recognition function for S02MSIL1C PSD14
+    """
+
+    def guess_can_read(self, product_path: AnyPath) -> bool:
+        """
+        Recognise L2A as defined by PSD 14
+        """
+        # the recognition is done based on the namespaces in MTD_MSIL2A.xml
+        mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
+        if mtd_msil1c_path.exists():
+            from lxml import etree
+
+            with mtd_msil1c_path.open() as xml_fobj:
+                xml_str = xml_fobj.read()
+
+            tree = etree.fromstring(xml_str)
+            if "psd-14" in tree.tag:
+                return True
+            else:
+                return False
+        else:
+            raise KeyError(f"Can not recognise product {product_path}")
+
+
 @EOPFProductRecognitionFactory.register_recognition_function("rec_S02MSIL2A_PSD14")
 class EOS02MSIL2APSD14Recognition(EOProductRecognition):
     """

@@ -732,7 +732,7 @@ class EOSafeStore(EOProductStore):
                 processing_version = self._mapping["recognition"]["processing_version"]
             else:
                 processing_version = ""
-        self._logger.info(f"Found product type : {product_type}")
+        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
 
         try:
             root_obj = self.__getitem__("attrs:/:/")

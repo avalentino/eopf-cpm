@@ -34,6 +34,9 @@ from eopf.product.utils.transformers_utils import (
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
+    transformation_scale,
+    transformation_merge,
+    transformation_remove_dim,
 )
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
@@ -62,6 +65,9 @@ DICT_PATH_DELIMITER = "/"
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
+        ("remove", transformation_remove_dim),
+        ("merge", transformation_merge),
+        ("scale", transformation_scale),
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),

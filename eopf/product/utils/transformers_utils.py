@@ -13,6 +13,7 @@ from typing import (
 import dask.array as da
 import numpy as np
 from xarray import DataArray
+from lxml import etree
 
 from eopf import EOConfiguration
 from eopf.common.constants import (
@@ -254,6 +255,46 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
             chunk_size_by_dim[dim] = parameter[str(dim)]
 
     return eo_obj.chunk(chunk_size_by_dim)
+
+
+def transformation_merge(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+
+    from eopf.accessor.xml_accessors import merge_arrays
+
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
+    merged = merge_arrays(
+        [eo_obj.data.isel(dim_0=i).data for i in range(len(eo_obj.data.dim_0))],
+        default_value=parameter["target_type"]["default_value"],
+    )
+
+    return EOVariable(data=merged)
+
+
+def transformation_remove_dim(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+
+    # data = eo_obj.data
+    # assert data.shape[0] == 1 or data[0, :] == data[1, :]
+    return eo_obj[0, :]
+
+
+def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+
+    # Open annotation file
+    abspath = parameter["basepath"] / parameter["relpath"]
+    with open(abspath.path, "r") as fin:
+        tree = etree.parse(fin)
+
+    # Extract elements matching the XPath expressions
+    xpath = parameter["xpath"]
+    spacing = np.float32(tree.xpath("//" + xpath["spacing"])[0].text)
+    n_lines = np.int16(tree.xpath("//" + xpath["n_lines"])[0].text)
+
+    # Scale variable
+    coeff = spacing * (n_lines - 1)
+
+    return eo_obj * coeff
 
 
 def _xarray_to_data_map_block(

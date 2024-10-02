@@ -1,10 +1,19 @@
+from functools import reduce
+import itertools
+import os
+from lxml import etree
 import re
 from abc import ABC, abstractmethod
 from ast import literal_eval
 from typing import Any, Callable, Optional, Type, Union
+from datetime import datetime
+from os.path import basename, splitext
 
+import numpy as np
+
+from eopf.common import xml_utils
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import MappingConfigurationError, MappingMissingError
+from eopf.exceptions.errors import MappingConfigurationError, MappingMissingError, MissingArgumentsMappingFormatterError
 from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
 
 
@@ -181,6 +190,163 @@ class UnrollFormmater(AbstractMappingFormatter):
             raise MappingFormatterError("just 1d and 2d unrolls are supported")
 
         return list_eoobj_descriptions
+
+
+def recursive_replace(eo_obj_template, replace_map):
+    new_eo_obj_template = {}
+    for key, value in eo_obj_template.items():
+        # replace key
+        new_key = key
+        for k, v in replace_map.items():
+            new_key = new_key.replace(k, v)
+        # replace value
+        new_value = value
+        if isinstance(value, dict):
+            new_value = recursive_replace(value, replace_map)
+        elif isinstance(value, str):
+            for k, v in replace_map.items():
+                new_value = new_value.replace(k, v)
+        elif isinstance(value, list):
+            new_value = []
+            for element in value:
+                new_element = element
+                if isinstance(element, str):
+                    for k, v in replace_map.items():
+                        new_element = new_element.replace(k, v)
+                new_value.append(new_element)
+        new_eo_obj_template[new_key] = new_value
+    return new_eo_obj_template
+
+
+def zip_unroll(eo_obj_template, unroll_map):
+
+    # initialize output templates
+    unrolled_eo_obj_templates = []
+
+    # zip template variables
+    key_values_lst = [[{key: v} for v in values] for key, values in unroll_map.items()]
+    # [{key: values}]
+    keys_value_lst = [reduce(lambda x, y: x | y, l) for l in zip(*key_values_lst)]
+    # [{key1: value, key2: value}]
+
+    # replace variables
+    for replace_map in keys_value_lst:
+        unrolled_eo_obj_templates += [recursive_replace(eo_obj_template, replace_map)]
+
+    return unrolled_eo_obj_templates
+
+
+SAFE_RE = r"S([1-6])(\w)_(\w{2})_(\w{3})\w_(\w{4})_(.*)_(.*)_(.*)_(.*)_(.*)\.SAFE"
+SAFE_DATA_RE = r".*(s[1-6].-.*)\.[xml|tiff|nc]"
+
+
+@MappingFormatterFactory.register_formatter("find_unroll")
+class FindUnrollFormatter(AbstractMappingFormatter):
+    def format(self, **kwargs: Any) -> str:
+
+        required_kwargs = {"product_url", "pattern", "json_data_in"}
+        if missing_kwargs := required_kwargs.difference(kwargs.keys()):
+            raise MissingArgumentsMappingFormatterError(f"{','.join(missing_kwargs)} missing")
+
+        # extract info from SAFE
+        safe_fn = kwargs["product_url"].path.split("/")[-1]
+        (
+            satellite,
+            platform,
+            acquisition_mode,
+            product_type,
+            _,
+            start_time,
+            end_time,
+            absolute_orbit_number,
+            mission_data_take_id,
+            product_unique_id,
+        ) = re.match(SAFE_RE, safe_fn).groups()
+
+        date_fmt = "%Y%m%dT%H%M%S"
+        duration = datetime.strptime(end_time, date_fmt) - datetime.strptime(start_time, date_fmt)
+        relative_orbit_number = (int(absolute_orbit_number) - 73) // 175 + 1
+
+        product_base_name = (
+            f"S0{satellite}S{acquisition_mode}{product_type}_{start_time}"
+            f"_{duration.seconds:04}_{platform}{relative_orbit_number:03}"
+            f"_{product_unique_id}_{mission_data_take_id}"
+        )
+
+        # find paths
+        safe_data_files: list[AnyPath] = kwargs["product_url"].find(kwargs["pattern"])
+        if len(safe_data_files) == 0:
+            raise FileNotFoundError("No file/directory matching pattern")
+        safe_data_relpaths = sorted(
+            [file.relpath(reference=kwargs["product_url"]) for file in safe_data_files],
+            key=lambda relpath: relpath[-7:],
+        )
+
+        # extract product names
+        product_names, acquisition_mode_numbers, annotation_relpaths = [], [], []
+        for safe_data_relpath in safe_data_relpaths:
+            safe_data_fn = re.match(SAFE_DATA_RE, str(safe_data_relpath)).groups()[0]
+            safe_data_attrs = safe_data_fn.split("-")
+            acquisition_mode_number, polarisation, product_number = (
+                safe_data_attrs[1],
+                safe_data_attrs[3],
+                safe_data_attrs[-1],
+            )
+            product_name = f"{product_base_name}_{polarisation}"
+            if acquisition_mode == "WV":
+                product_name = f"{product_name}_{acquisition_mode_number}_{product_number}"
+
+            product_names.append(product_name.upper())
+            annotation_relpaths.append(f"annotation/{basename(safe_data_fn)}.xml")
+            acquisition_mode_numbers.append(acquisition_mode_number)
+
+        unroll_vars = {
+            "{{product_name}}": product_names,
+            "{{product_path}}": safe_data_relpaths,
+            "{{annotation_path}}": annotation_relpaths,
+            "{{acquisition_mode}}": acquisition_mode_numbers,
+        }
+        eo_obj_templates = zip_unroll(eo_obj_template=kwargs["json_data_in"], unroll_map=unroll_vars)
+
+        return eo_obj_templates
+
+
+@MappingFormatterFactory.register_formatter("burst_unroll")
+class BurstFormatter(FindUnrollFormatter):
+    def format(self, **kwargs: Any) -> str:
+
+        product_eo_obj_templates = super().format(**kwargs)  # eo_obj_templates with products unrolled
+        product_burst_eo_obj_templates = []  # eo_obj_templates with products and bursts unrolled
+
+        for product_eo_obj_template in product_eo_obj_templates:
+
+            source_path = product_eo_obj_template["source_path"].partition(":")[0]
+            product_name = re.match(SAFE_DATA_RE, source_path).groups()[0]
+            swath = product_name.split("-")[1].upper()
+
+            # parse annotation file
+            if "measurement/" in source_path or "calibration/" in source_path:
+                annotation_path = kwargs["product_url"] / f"annotation/{product_name}.xml"
+            else:
+                annotation_path = kwargs["product_url"] / source_path
+
+            with open(annotation_path.path, "r") as fin:
+                annotation_tree = etree.parse(fin)
+
+            # find bursts and replace placeholders
+            for burst_idx, burst in enumerate(annotation_tree.xpath("//product/swathTiming/burstList/burst")):
+                burst_id = burst.xpath("burstId")[0].text if burst.xpath("burstId") else str(burst_idx + 1)
+                product_burst_eo_obj_template = recursive_replace(
+                    eo_obj_template=product_eo_obj_template,
+                    replace_map={
+                        "{{swath}}": swath,
+                        "{{burst_idx}}": str(burst_idx),
+                        "{{burst_id}}": f"{burst_id:06}",
+                    },
+                )
+                product_burst_eo_obj_templates.append(product_burst_eo_obj_template)
+
+        return product_burst_eo_obj_templates
 
 
 class EOPFAbstractMappingManager(ABC):

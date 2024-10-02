@@ -1494,7 +1494,7 @@
             }
         },
         {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector[1]#pixel",
+            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector#pixel",
             "target_path": "coords:noise_range:ground_range",
             "accessor_id": "xmlsinglefile",
             "accessor_config": {
@@ -1523,7 +1523,7 @@
             }
         },
         {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector[1]#pixel",
+            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector#pixel",
             "target_path": "coords:noise_range:pixel",
             "accessor_id": "xmlsinglefile",
             "accessor_config": {

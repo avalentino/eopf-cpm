@@ -12,8 +12,8 @@ from typing import (
 
 import dask.array as da
 import numpy as np
-from xarray import DataArray
 from lxml import etree
+from xarray import DataArray
 
 from eopf import EOConfiguration
 from eopf.common.constants import (

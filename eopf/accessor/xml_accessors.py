@@ -1379,12 +1379,15 @@ class XMLSingleFileAccessor(EOAccessor):
             # get coordinates
             coords_nd_xml_elem = NDimensionalXPath(self._root, self._coords.split("#"))
             coords_ndarray = coords_nd_xml_elem.to_ndarray(
-                decode_function, self._coords_target_type["name"], self._coords_target_type["default_value"]
+                decode_function,
+                self._coords_target_type["name"],
+                self._coords_target_type["default_value"],
             )[0]
 
             # align values with coordinates
             coords_merged = merge_arrays(
-                unstack(coords_ndarray), default_value=self._coords_target_type["default_value"]
+                unstack(coords_ndarray),
+                default_value=self._coords_target_type["default_value"],
             )
             values_ext_lst = []
             for coords, values in zip(unstack(coords_ndarray), unstack(ndarray)):
@@ -1432,8 +1435,8 @@ class XMLSingleFileAccessor(EOAccessor):
             #             coeff[coords_idx, :] = 1
             #         else:
             #             raise NotImplementedError()
-            # except IndexError:
-            #     print()
+            # except IndexError as e:
+            #     print(e)
             # ndarray = coeff * ndarray
             # # we don't use ndarray[coeff] as we want to keep the dimension size
 
@@ -1581,7 +1584,7 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
             burst_index = int(kwargs["burst_idx"]) + 1
 
             first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[0].text
-            lines_per_burst = int(tree.xpath(f"//swathTiming/linesPerBurst")[0].text)
+            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)
             azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)
             azimuth_time_burst = pd.date_range(
                 start=first_azimuth_time_burst,

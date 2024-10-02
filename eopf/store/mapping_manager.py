@@ -1,19 +1,19 @@
-from functools import reduce
-import itertools
-import os
-from lxml import etree
 import re
 from abc import ABC, abstractmethod
 from ast import literal_eval
-from typing import Any, Callable, Optional, Type, Union
 from datetime import datetime
-from os.path import basename, splitext
+from functools import reduce
+from os.path import basename
+from typing import Any, Callable, Optional, Type, Union
 
-import numpy as np
+from lxml import etree
 
-from eopf.common import xml_utils
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import MappingConfigurationError, MappingMissingError, MissingArgumentsMappingFormatterError
+from eopf.exceptions.errors import (
+    MappingConfigurationError,
+    MappingMissingError,
+    MissingArgumentsMappingFormatterError,
+)
 from eopf.store.mapping_factory import EOPFAbstractMappingFactory, EOPFMappingFactory
 
 
@@ -226,7 +226,7 @@ def zip_unroll(eo_obj_template, unroll_map):
     # zip template variables
     key_values_lst = [[{key: v} for v in values] for key, values in unroll_map.items()]
     # [{key: values}]
-    keys_value_lst = [reduce(lambda x, y: x | y, l) for l in zip(*key_values_lst)]
+    keys_value_lst = [reduce(lambda x, y: x | y, key_values) for key_values in zip(*key_values_lst)]
     # [{key1: value, key2: value}]
 
     # replace variables

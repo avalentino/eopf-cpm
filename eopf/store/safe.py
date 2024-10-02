@@ -29,14 +29,14 @@ from eopf.product.utils.transformers_utils import (
     transformation_dimensions,
     transformation_expand_dims,
     transformation_mask_and_scale,
+    transformation_merge,
     transformation_pack_bits,
     transformation_rechunk,
+    transformation_remove_dim,
+    transformation_scale,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
-    transformation_scale,
-    transformation_merge,
-    transformation_remove_dim,
 )
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager

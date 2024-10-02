@@ -15,7 +15,9 @@ from typing import (
 from weakref import WeakValueDictionary
 
 import lxml
+import lxml.etree
 import numpy as np
+import pandas as pd
 import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
@@ -1252,6 +1254,349 @@ class XMLMultipleFilesAccessor(EOAccessor):
         if len(ndarray.shape) == 0:
             raise KeyError(f"No values found for {key} in {self.urls}")
         return EOVariable(data=ndarray)
+
+    def __delitem__(self, key: str) -> None:
+        raise NotImplementedError()
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        """Has no functionality within this store"""
+        raise NotImplementedError()
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
+        if not nd_xml_elem:
+            return False
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        if not self.is_variable(path):
+            raise KeyError(f"{path} is not iterable")
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()
+
+
+def merge_arrays(arr_lst, default_value="NaN"):
+    if default_value == "NaN":
+        merged_arr = np.concatenate([_c[~np.isnan(_c)] for _c in arr_lst])
+    else:
+        merged_arr = np.concatenate([_c[_c != default_value] for _c in arr_lst])
+    unique_arr = np.unique(merged_arr)
+    sorted_arr = np.sort(unique_arr)
+    return sorted_arr
+
+
+def unstack(arr):
+    return [arr[i] for i in range(arr.shape[0])]
+
+
+# TODO inheritance
+@EOAccessorFactory.register_accessor("xmlsinglefile")
+class XMLSingleFileAccessor(EOAccessor):
+
+    _dynamic_params: list[str] = ["target_type"]
+
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        if len(self.urls) == 0:
+            raise FileNotFoundError(f"No files found in {url}")
+        self._target_type: Dict[str, Any] = {}
+        self._is_array = False
+
+        self._dimension_index = None
+        self._dimension_mask = None
+        self._coords = None
+        self._coords_target_type = None
+
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+
+        if mode != OpeningMode.OPEN:
+            raise NotImplementedError()
+
+        super().open(chunk_sizes=chunk_sizes)
+
+        try:
+            # mandatory
+            self._target_type = kwargs["target_type"]
+            # optional
+            self._dimension_index = kwargs.get("dimension_index")
+            self._dimension_mask = kwargs.get("dimension_mask")
+            self._coords = kwargs.get("coords")
+            self._coords_target_type = kwargs.get("coords_target_type")
+
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        self._root = []
+        for url in self.urls:
+            with url.open() as xml_fobj:
+                self._root.append(xml_utils.parse_xml(xml_fobj))
+
+        # TODO add check
+        return self
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        self._target_type = kwargs.get("target_type", self._target_type)
+        nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
+        decode_function = self._decode_function_from_target_type()
+        ndarray = nd_xml_elem.to_ndarray(decode_function, self._target_type["name"], self._target_type["default_value"])
+        if len(ndarray.shape) == 0:
+            raise KeyError(f"No values found for {key} in {self.urls}")
+        ndarray = ndarray[0]
+
+        if self._coords:
+
+            # get coordinates
+            # coords_xpath_base, coords_xpath_leaf = self._coords.split("#")
+            # # TODO add target type for coords
+            # coords_lst = [
+            #     np.fromstring(node.xpath(coords_xpath_leaf)[0].text, dtype=np.int64, sep=" ")
+            #     for node in self._root[0].xpath(coords_xpath_base)
+            # ]
+
+            # get coordinates
+            coords_nd_xml_elem = NDimensionalXPath(self._root, self._coords.split("#"))
+            coords_ndarray = coords_nd_xml_elem.to_ndarray(
+                decode_function, self._coords_target_type["name"], self._coords_target_type["default_value"]
+            )[0]
+
+            # align values with coordinates
+            coords_merged = merge_arrays(
+                unstack(coords_ndarray), default_value=self._coords_target_type["default_value"]
+            )
+            values_ext_lst = []
+            for coords, values in zip(unstack(coords_ndarray), unstack(ndarray)):
+                if self._target_type["default_value"] == "NaN":
+                    values_dropna = values[~np.isnan(values)]
+                else:
+                    values_dropna = values[values != self._target_type["default_value"]]
+
+                values_ext = np.full(coords_merged.shape, np.nan)
+                values_ext[np.isin(coords_merged, coords)] = values_dropna
+                values_ext_lst.append(values_ext)
+
+            ndarray = np.stack(values_ext_lst)
+
+        if self._dimension_mask:
+
+            # filter based on local path (idx:loc), where idx represents the
+            # dimension index and loc the index of the value on that dimension
+            dim_idx, dim_loc = map(int, [self._dimension_index, self._dimension_mask])
+
+            # overwrite outside filter selection with default value
+            array_idx = [slice(None)] * len(ndarray.shape)
+            array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, ndarray.shape[dim_idx]))
+            if self._target_type["default_value"] == "NaN":
+                ndarray[*array_idx] = np.nan
+            else:
+                ndarray[*array_idx] = self._target_type["default_value"]
+
+            # # # get coordinates
+            # # coords = [el.text for el in self._root[0].xpath(self._dimension_coords_xpath)]
+            # # # get current slice
+            # # coords_idx = coords.index(self._dimension_mask)
+            # coords_idx = int(self._dimension_mask)
+            # # slice array
+            # # coeff = np.zeros(ndarray.shape)
+            # if self._target_type["default_value"] == "NaN":
+            #     coeff = np.full(ndarray.shape, np.nan)
+            # else:
+            #     coeff = np.full(ndarray.shape, self._target_type["default_value"])
+            # try:
+            #     if len(ndarray.shape) == 1:
+            #         coeff[coords_idx] = 1
+            #     else:
+            #         if self._dimension_index == 0:
+            #             coeff[coords_idx, :] = 1
+            #         else:
+            #             raise NotImplementedError()
+            # except IndexError:
+            #     print()
+            # ndarray = coeff * ndarray
+            # # we don't use ndarray[coeff] as we want to keep the dimension size
+
+        return EOVariable(data=ndarray)
+
+    def _decode_function_from_target_type(self) -> Callable[[lxml.etree._Element], Any]:
+        """
+        This method is used to map a decode function to each target type
+
+        Return
+        ----------
+        function
+        """
+        if "enumeration" in self._target_type:
+
+            def to_ret(x: lxml.etree._Element) -> Any:
+                return self._target_type["enumeration"][x.text]
+
+            return to_ret
+            # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
+
+        elif self._target_type["name"] == "datetime64[us]":
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+
+        elif self._target_type["name"] == "float32":
+            return lambda x: np.float32(x.text)
+
+        elif self._target_type["name"] == "int32":
+            return lambda x: np.int32(x.text)
+
+        elif self._target_type["name"] == "bool":
+            return lambda x: x.text in ("true", "True")
+
+        elif self._target_type["name"] == "complex64":
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+
+        elif self._target_type["name"] == "|S128":
+            return lambda x: x.text
+        else:
+            raise NotImplementedError
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key, target_type=self._target_type)
+
+    def __delitem__(self, key: str) -> None:
+        raise NotImplementedError()
+
+    def __iter__(self) -> Iterator[str]:
+        """Has no functionality within this store"""
+        yield from ()
+
+    def __len__(self) -> int:
+        """Has no functionality within this accessor"""
+        return 0
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        """Has no functionality within this store"""
+        raise NotImplementedError()
+
+    # docstr-coverage: inherited
+    def is_group(self, path: str) -> bool:
+        return False
+
+    # docstr-coverage: inherited
+    def is_variable(self, path: str) -> bool:
+        nd_xml_elem = NDimensionalXPath(self._root, path.split("#"))
+        if not nd_xml_elem:
+            return False
+        return True
+
+    def iter(self, path: str) -> Iterator[str]:
+        """Has no functionality within this store"""
+        if not self.is_variable(path):
+            raise KeyError(f"{path} is not iterable")
+        yield from ()
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+        raise NotImplementedError()
+
+
+@EOAccessorFactory.register_accessor("xmlsinglefile_builder")
+class XMLSingleFileBuilderAccessor(EOAccessor):
+
+    _dynamic_params: list[str] = ["builder", "burst_idx"]
+
+    def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
+        super().__init__(url, **kwargs)
+        self._root: List[lxml.etree._ElementTree] = []
+        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        if len(self.urls) == 0:
+            raise FileNotFoundError(f"No files found in {url}")
+
+        self._builder: List[str] = []
+        self._is_array = False
+
+    def open(
+        self,
+        mode: OpeningMode = OpeningMode.OPEN,
+        chunk_sizes: Optional[Chunk] = None,
+        **kwargs: Any,
+    ) -> "EOAccessor":
+        super().open(chunk_sizes=chunk_sizes, **kwargs)
+
+        if mode != OpeningMode.OPEN:
+            raise NotImplementedError()
+
+        super().open(chunk_sizes=chunk_sizes)
+
+        try:
+            self._builder = kwargs["builder"]
+        except KeyError as e:
+            raise TypeError(f"Missing configuration parameter: {e}")
+
+        self._root = []
+        for url in self.urls:
+            with url.open() as xml_fobj:
+                self._root.append(xml_utils.parse_xml(xml_fobj))
+        return self
+
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+
+        from eopf.product import EOVariable
+
+        if self._builder == "azimuth_time":
+
+            tree = self._root[0]
+
+            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)
+            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text
+            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text
+
+            azimuth_time = pd.date_range(
+                start=product_first_line_utc_time,
+                end=product_last_line_utc_time,
+                periods=number_of_lines,
+            )
+
+            ndarray = azimuth_time.values
+
+            return EOVariable(data=ndarray)
+
+        elif self._builder == "azimuth_time_burst":
+
+            tree = self._root[0]
+            burst_index = int(kwargs["burst_idx"]) + 1
+
+            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[0].text
+            lines_per_burst = int(tree.xpath(f"//swathTiming/linesPerBurst")[0].text)
+            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)
+            azimuth_time_burst = pd.date_range(
+                start=first_azimuth_time_burst,
+                periods=lines_per_burst,
+                freq=pd.Timedelta(azimuth_time_interval * 10**9, unit="ns"),
+            )
+            ndarray = azimuth_time_burst.values
+
+            return EOVariable(data=ndarray)
+
+        else:
+            raise NotImplementedError()
+
+    def __getitem__(self, key: str) -> "EOObject":
+        return self.get_data(key)
 
     def __delitem__(self, key: str) -> None:
         raise NotImplementedError()

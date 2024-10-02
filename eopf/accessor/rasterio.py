@@ -312,9 +312,12 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         # Shortcut with only one raster
         if len(ndarray_list) == 1:
-            pad_width = []
-            pad_width.append([0, padded_shape - ndarray_list[0].shape])
-            return np.pad(ndarray_list[0], pad_width, constant_values=np.nan)
+            if sum(abs((padded_shape - ndarray_list[0].shape))) != 0:
+                pad_width = []
+                pad_width.append([0, padded_shape - ndarray_list[0].shape])
+                return np.pad(ndarray_list[0], pad_width, constant_values=np.nan)
+            else:  # has_only_zero_padding
+                return dask.array.concatenate(ndarray_list[0])
 
         pad_width_list = []
         has_only_zero_padding: bool = True
@@ -476,14 +479,35 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         """
         from eopf.product import EOVariable
 
-        if self._folded_dimension_size_xpath is not None:
-            folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
-            ndarray = super()._get_ndarray_from_stores()
-            if self._dimension_to_fold != 1:
-                raise NotImplementedError
-            else:
-                folded_shape = [ndarray.shape[0], -1, folded_dimension_size, ndarray.shape[2]]
-            reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
-            return EOVariable(data=reshaped_ndarray)
-        else:
+        if self._folded_dimension_size_xpath is None:
             raise KeyError("Missing configuration parameter: dimension_to_fold")
+
+        ndarray = super()._get_ndarray_from_stores()
+
+        # partition dimension_to_fold into slices based on size at folded_dimension_size xpath
+        folded_dimension_size = int(self._parse_xml_xpath(self._folded_dimension_size_xpath))
+        ndarray_shape = list(ndarray.shape)
+        folded_shape = (
+            ndarray_shape[: self._dimension_to_fold]
+            + [-1, folded_dimension_size]
+            + ndarray_shape[self._dimension_to_fold + 1 :]
+        )
+        reshaped_ndarray = dask.array.reshape(ndarray, folded_shape)
+
+        # filter based on local path (idx:loc), where idx represents the
+        # dimension index and loc the index of the value on that dimension
+        if key:
+            dim_idx, dim_loc = map(int, key.split(":"))
+
+            # take into account the new dimension
+            if dim_idx > self._dimension_to_fold:
+                dim_idx += 1
+
+            # overwrite outside filter selection with np.nan
+            array_idx = [slice(None)] * len(reshaped_ndarray.shape)
+            # array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, reshaped_ndarray.shape[dim_idx]))
+            array_idx[dim_idx] = dim_loc
+
+            return EOVariable(data=reshaped_ndarray[*array_idx])
+
+        return EOVariable(data=reshaped_ndarray)

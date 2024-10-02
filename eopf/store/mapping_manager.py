@@ -4,7 +4,7 @@ from ast import literal_eval
 from datetime import datetime
 from functools import reduce
 from os.path import basename
-from typing import Any, Callable, Optional, Type, Union
+from typing import Any, Callable, Dict, List, Optional, Type, Union
 
 from lxml import etree
 
@@ -192,7 +192,7 @@ class UnrollFormmater(AbstractMappingFormatter):
         return list_eoobj_descriptions
 
 
-def recursive_replace(eo_obj_template, replace_map):
+def recursive_replace(eo_obj_template: Dict[str, Any], replace_map: Dict[str, str]) -> Dict[str, Any]:
     new_eo_obj_template = {}
     for key, value in eo_obj_template.items():
         # replace key
@@ -218,7 +218,7 @@ def recursive_replace(eo_obj_template, replace_map):
     return new_eo_obj_template
 
 
-def zip_unroll(eo_obj_template, unroll_map):
+def zip_unroll(eo_obj_template: Dict[str, Any], unroll_map: Dict[str, List[str]]) -> List[Dict[str, Any]]:
 
     # initialize output templates
     unrolled_eo_obj_templates = []
@@ -242,7 +242,8 @@ SAFE_DATA_RE = r".*(s[1-6].-.*)\.[xml|tiff|nc]"
 
 @MappingFormatterFactory.register_formatter("find_unroll")
 class FindUnrollFormatter(AbstractMappingFormatter):
-    def format(self, **kwargs: Any) -> str:
+
+    def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
 
         required_kwargs = {"product_url", "pattern", "json_data_in"}
         if missing_kwargs := required_kwargs.difference(kwargs.keys()):
@@ -261,7 +262,10 @@ class FindUnrollFormatter(AbstractMappingFormatter):
             absolute_orbit_number,
             mission_data_take_id,
             product_unique_id,
-        ) = re.match(SAFE_RE, safe_fn).groups()
+        ) = re.match(
+            SAFE_RE,
+            safe_fn,
+        ).groups()  # type: ignore
 
         date_fmt = "%Y%m%dT%H%M%S"
         duration = datetime.strptime(end_time, date_fmt) - datetime.strptime(start_time, date_fmt)
@@ -285,7 +289,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
         # extract product names
         product_names, acquisition_mode_numbers, annotation_relpaths = [], [], []
         for safe_data_relpath in safe_data_relpaths:
-            safe_data_fn = re.match(SAFE_DATA_RE, str(safe_data_relpath)).groups()[0]
+            safe_data_fn = re.match(SAFE_DATA_RE, str(safe_data_relpath)).groups()[0]  # type: ignore
             safe_data_attrs = safe_data_fn.split("-")
             acquisition_mode_number, polarisation, product_number = (
                 safe_data_attrs[1],
@@ -313,7 +317,8 @@ class FindUnrollFormatter(AbstractMappingFormatter):
 
 @MappingFormatterFactory.register_formatter("burst_unroll")
 class BurstFormatter(FindUnrollFormatter):
-    def format(self, **kwargs: Any) -> str:
+
+    def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
 
         product_eo_obj_templates = super().format(**kwargs)  # eo_obj_templates with products unrolled
         product_burst_eo_obj_templates = []  # eo_obj_templates with products and bursts unrolled
@@ -321,7 +326,7 @@ class BurstFormatter(FindUnrollFormatter):
         for product_eo_obj_template in product_eo_obj_templates:
 
             source_path = product_eo_obj_template["source_path"].partition(":")[0]
-            product_name = re.match(SAFE_DATA_RE, source_path).groups()[0]
+            product_name = re.match(SAFE_DATA_RE, source_path).groups()[0]  # type: ignore
             swath = product_name.split("-")[1].upper()
 
             # parse annotation file

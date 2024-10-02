@@ -1291,7 +1291,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
         raise NotImplementedError()
 
 
-def merge_arrays(arr_lst, default_value="NaN"):
+def merge_arrays(arr_lst: List[Any], default_value: Any = "NaN") -> Any:
     if default_value == "NaN":
         merged_arr = np.concatenate([_c[~np.isnan(_c)] for _c in arr_lst])
     else:
@@ -1301,7 +1301,7 @@ def merge_arrays(arr_lst, default_value="NaN"):
     return sorted_arr
 
 
-def unstack(arr):
+def unstack(arr: Any) -> List[Any]:
     return [arr[i] for i in range(arr.shape[0])]
 
 

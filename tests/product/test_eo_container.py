@@ -4,15 +4,21 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 from lxml import etree
+from pytest_lazyfixture import lazy_fixture
 
 from eopf import OpeningMode
+from eopf.common.constants import EOPF_CPM_TESTS_PATH
 from eopf.exceptions.errors import StoreMissingAttr
 from eopf.product import EOGroup, EOProduct
 from eopf.product.eo_container import EOContainer
 from eopf.product.eo_variable import EOVariable
-from eopf.store.mapping_manager import FindFormatter
+from eopf.store.mapping_factory import EOPFMappingFactory
+from eopf.store.mapping_manager import EOPFMappingManager, FindFormatter
+from eopf.store.safe import EOSafeStore
 from tests.product.test_eo_product import EmptyTestStore
 from tests.utils import compute_tree_structure
+
+TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/product/eo_container"
 
 
 @pytest.fixture
@@ -301,3 +307,71 @@ def test_nested_container(nested_container):
     assert "sub" in nested_container["twice"]
     assert isinstance(nested_container["twice"]["sub"], EOContainer)
     print(nested_container.tree())
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product_path",
+    [
+        (lazy_fixture("S2_MSIL2A")),
+    ],
+)
+def test_load_container(product_path):
+    """
+    This test checks the creation as per a mapping file of an EOContainer with the following structure:
+    EOContainer(S2_MSIL2A)
+    └── EOContainer(c2)
+        ├── EOProduct (p1)
+        │   └── EOGroup(measurements)
+        │       └── EOGroup(rasters_60m)
+        │           └── EOVariable(b01_60m)
+        └── EOProduct (p2)
+            └── EOGroup(measurements)
+                └── EOGroup(rasters_60m)
+                    └── EOVariable(b01_60m)
+    """
+    # Custom mapping path for testing: S02MSIL2A_PSD14.json
+    mp = TEST_DATA_FOLDER / "S02MSIL2A_PSD14.json"
+    assert mp.exists() and mp.isfile()
+    # Register the mapping file
+    mf = EOPFMappingFactory(mapping_path=mp)
+    mm = EOPFMappingManager(mf)
+    # Create the EOContainer
+    ss = EOSafeStore(product_path, mapping_manager=mm)
+    eoc = ss.load(name="S2_MSIL2A")
+    # Check that the root product 'S2_MSIL2A' is an EOContainer
+    # and its eopf_category attribute is set to 'eocontainer'
+    assert isinstance(eoc, EOContainer)
+    assert eoc.attrs["other_metadata"]["eopf_category"] == "eocontainer"
+    # Check that the root product 'S2_MSIL2A' contains only one EOContainer named 'c2',
+    # with eopf_category attribute set to 'eocontainer'
+    assert len(eoc._prod_dict) == 1
+    assert list(eoc._prod_dict.keys())[0] == "c2"
+    assert isinstance(eoc["c2"], EOContainer)
+    assert eoc["c2"].attrs["other_metadata"]["eopf_category"] == "eocontainer"
+    # Check that EOContainer 'c2' contains two EOProduct named 'p1' and 'p2',
+    # with eopf_category attribute set to 'eoproduct'
+    eoc_c2 = eoc["c2"]
+    assert len(eoc_c2._prod_dict) == 2
+    assert list(eoc_c2._prod_dict.keys())[0] == "p1"
+    assert isinstance(eoc_c2["p1"], EOProduct)
+    assert eoc_c2["p1"].attrs["other_metadata"]["eopf_category"] == "eoproduct"
+    assert list(eoc_c2._prod_dict.keys())[1] == "p2"
+    assert isinstance(eoc_c2["p2"], EOProduct)
+    assert eoc_c2["p2"].attrs["other_metadata"]["eopf_category"] == "eoproduct"
+    # Check that product 'p1' contains only one EOGroup named 'measurements'
+    assert len(eoc_c2["p1"]._groups) == 1 and list(eoc_c2["p1"]._groups.keys())[0] == "measurements"
+    assert isinstance(eoc_c2["p1"].measurements, EOGroup)
+    # Check that product 'p2' contains only one EOGroup named 'measurements'
+    assert len(eoc_c2["p2"]._groups) == 1 and list(eoc_c2["p2"]._groups.keys())[0] == "measurements"
+    assert isinstance(eoc_c2["p2"].measurements, EOGroup)
+    # Check that both EOProduct 'p1' and 'p2' contain each one EOVariable named 'b01_60m',
+    # in the 'rasters_60m' EOGroup from 'measurements'
+    assert isinstance(eoc_c2["p1"].measurements["rasters_60m"], EOGroup)
+    assert isinstance(eoc_c2["p1"].measurements["rasters_60m"]["b01_60m"], EOVariable)
+    assert isinstance(eoc_c2["p2"].measurements["rasters_60m"], EOGroup)
+    assert isinstance(eoc_c2["p2"].measurements["rasters_60m"]["b01_60m"], EOVariable)
+    # Check that the two EOVariable named 'b01_60m' have different content
+    eov_p1 = eoc_c2["p1"].measurements["rasters_60m"]["b01_60m"]
+    eov_p2 = eoc_c2["p2"].measurements["rasters_60m"]["b01_60m"]
+    assert str(eov_p1._repr_html_) != str(eov_p2._repr_html_)

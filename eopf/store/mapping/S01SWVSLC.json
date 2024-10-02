@@ -2,7 +2,7 @@
     "recognition": {
         "filename_pattern": "S1._WV_SLC__1.*SAFE",
         "product_type": "S01SWVSLC",
-        "processing_version": "003.51"
+        "processing_version": "004.00"
     },
     "data_mapping": [
         {
@@ -2133,6 +2133,7 @@
         "assets": []
     },
     "other_metadata": {
+        "eopf_category": "Text(eoproduct)",
         "title": "Text(MISSING)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
         "data_take_id": "to_int(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:missionDataTakeID)",

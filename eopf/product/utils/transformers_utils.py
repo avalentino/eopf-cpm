@@ -257,14 +257,18 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
     return eo_obj.chunk(chunk_size_by_dim)
 
 
-def transformation_remove_dim(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
-
-    # data = eo_obj.data
-    # assert data.shape[0] == 1 or data[0, :] == data[1, :]
-    return eo_obj[0, :]
-
-
 def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+
+    if (
+        "basepath" not in parameter
+        or "relpath" not in parameter
+        or "spacing" not in parameter
+        or "n_lines" not in parameter
+    ):
+        raise KeyError("Missing parameters")
 
     # Open annotation file
     abspath = parameter["basepath"] / parameter["relpath"]
@@ -272,9 +276,8 @@ def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOOb
         tree = etree.parse(fin)
 
     # Extract elements matching the XPath expressions
-    xpath = parameter["xpath"]
-    spacing = np.float32(tree.xpath("//" + xpath["spacing"])[0].text)
-    n_lines = np.int16(tree.xpath("//" + xpath["n_lines"])[0].text)
+    spacing = np.float32(tree.xpath("//" + parameter["spacing"])[0].text)
+    n_lines = np.int16(tree.xpath("//" + parameter["n_lines"])[0].text)
 
     # Scale variable
     coeff = spacing * (n_lines - 1)

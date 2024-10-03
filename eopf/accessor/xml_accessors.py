@@ -28,8 +28,16 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk
-from eopf.exceptions import XmlManifestNetCDFError, XmlParsingError
-from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
+from eopf.exceptions import (
+    MissingConfigurationParameterError,
+    XmlManifestNetCDFError,
+    XmlParsingError,
+)
+from eopf.exceptions.errors import (
+    AccessorInvalidMode,
+    MissingArgumentError,
+    XmlXpathError,
+)
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
@@ -1317,7 +1325,7 @@ class XMLSingleFileAccessor(EOAccessor):
     ) -> "EOAccessor":
 
         if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
+            raise AccessorInvalidMode()
 
         super().open(chunk_sizes=chunk_sizes)
 
@@ -1329,7 +1337,7 @@ class XMLSingleFileAccessor(EOAccessor):
             self._dimension_mask = kwargs.get("dimension_mask")
 
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingConfigurationParameterError(e)
 
         self._root = []
         for url in self.urls:
@@ -1340,6 +1348,21 @@ class XMLSingleFileAccessor(EOAccessor):
         return self
 
     def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        """
+        This method is used to return eo_variables if parameters value
+        If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
+        the variable will also be filtered along the dimension indicated by ``dimension_index``
+        based on the ``dimension_mask`` criteria.
+
+        Parameters
+        ----------
+        key: str
+            String containing an xpath expression separated by the '#' character.
+
+        Return
+        ----------
+        EOVariable
+        """
         self._target_type = kwargs.get("target_type", self._target_type)
         nd_xml_elem = NDimensionalXPath(self._root, key.split("#"))
         decode_function = self._decode_function_from_target_type()
@@ -1465,14 +1488,14 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
         super().open(chunk_sizes=chunk_sizes, **kwargs)
 
         if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
+            raise AccessorInvalidMode()
 
         super().open(chunk_sizes=chunk_sizes)
 
         try:
             self._builder = kwargs["builder"]
         except KeyError as e:
-            raise TypeError(f"Missing configuration parameter: {e}")
+            raise MissingConfigurationParameterError(e)
 
         self._root = []
         for url in self.urls:

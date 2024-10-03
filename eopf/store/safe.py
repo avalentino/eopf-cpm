@@ -31,7 +31,6 @@ from eopf.product.utils.transformers_utils import (
     transformation_mask_and_scale,
     transformation_pack_bits,
     transformation_rechunk,
-    transformation_remove_dim,
     transformation_scale,
     transformation_squeeze,
     transformation_sub_array,
@@ -64,14 +63,13 @@ DICT_PATH_DELIMITER = "/"
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
-        ("remove", transformation_remove_dim),
-        ("scale", transformation_scale),
         ("attributes", transformation_attributes),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
         ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
+        ("scale", transformation_scale),
         ("astype", transformation_astype),
         (
             "dimensions",

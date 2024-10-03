@@ -315,7 +315,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             if sum(abs((padded_shape - ndarray_list[0].shape))) != 0:
                 pad_width = []
                 pad_width.append([0, padded_shape - ndarray_list[0].shape])
-                return np.pad(ndarray_list[0], pad_width, constant_values=np.nan)
+                return dask.array.pad(ndarray_list[0], pad_width, constant_values=np.nan)
             else:  # has_only_zero_padding
                 return dask.array.concatenate(ndarray_list[0])
 
@@ -505,7 +505,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
             # overwrite outside filter selection with np.nan
             array_idx = [slice(None)] * len(reshaped_ndarray.shape)
-            # array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, reshaped_ndarray.shape[dim_idx]))
             array_idx[dim_idx] = dim_loc
 
             return EOVariable(data=reshaped_ndarray[*array_idx])

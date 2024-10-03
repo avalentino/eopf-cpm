@@ -827,34 +827,39 @@ class EONetCDFMetadataAccessor(EOAccessor):
                 formatter_name, formatter, var = EOFormatterFactory().get_formatter(attrs_mapping[k])
                 # retrieve the data
                 local_path = self.url.get()
-                ds = Dataset(local_path, mode="r")
-                if var in ds.variables:
-                    if isinstance(ds[var][0], str):
-                        data = ds[var][0]
-                    else:
-                        data = ds[var][0].tolist()
-                    ds.close()
-                    # apply formatter if needed
-                    if formatter_name is not None and formatter is not None:
-                        self.nc_attrs[k] = formatter.format(data)
-                    else:
-                        self.nc_attrs[k] = data
-                elif var in ds.ncattrs():
-                    if isinstance(getattr(ds, var), str):
-                        data = getattr(ds, var)
-                    else:
-                        data = getattr(ds, var).tolist()
-                    ds.close()
-                    # apply formatter if needed
-                    if formatter_name is not None and formatter is not None:
-                        self.nc_attrs[k] = formatter.format(data)
-                    else:
-                        self.nc_attrs[k] = data
+                try:
+                    ds = Dataset(local_path, mode="r")
+                    if var in ds.variables:
+                        if isinstance(ds[var][0], str):
+                            data = ds[var][0]
+                        else:
+                            data = ds[var][0].tolist()
+                        ds.close()
+                        # apply formatter if needed
+                        if formatter_name is not None and formatter is not None:
+                            self.nc_attrs[k] = formatter.format(data)
+                        else:
+                            self.nc_attrs[k] = data
+                    elif var in ds.ncattrs():
+                        if isinstance(getattr(ds, var), str):
+                            data = getattr(ds, var)
+                        else:
+                            data = getattr(ds, var).tolist()
+                        ds.close()
+                        # apply formatter if needed
+                        if formatter_name is not None and formatter is not None:
+                            self.nc_attrs[k] = formatter.format(data)
+                        else:
+                            self.nc_attrs[k] = data
 
-                elif formatter_name is not None and formatter is not None:
-                    self.nc_attrs[k] = formatter.format(var)
-                else:
-                    self.LOGGER.debug(f"Can not find {var} in {local_path}")
+                    elif formatter_name is not None and formatter is not None:
+                        self.nc_attrs[k] = formatter.format(var)
+                    else:
+                        self.LOGGER.debug(f"Can not find {var} in {local_path}")
+                except Exception as err:
+                    raise AccessorError(f"Can not retrieve {attrs_mapping[k]} due to: {err}")
+                finally:
+                    ds.close()
 
     # docstr-coverage: inherited
     @unformatable_method()

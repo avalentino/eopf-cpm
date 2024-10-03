@@ -1501,14 +1501,19 @@
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
             },
             "transform": {
-                "remove": {},
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "ground_range"
+                    ]
+                },
                 "scale": {
                     "basepath": "@#copy{'map':'<URL>'}#@",
                     "relpath": "@#find{'product_url': '<URL>','pattern':'annotation/s1.*001\\.xml'}#@",
-                    "xpath": {
-                        "spacing": "imageInformation/rangePixelSpacing",
-                        "n_lines": "imageInformation/numberOfLines"
-                    }
+                    "spacing": "imageInformation/rangePixelSpacing",
+                    "n_lines": "imageInformation/numberOfLines"
                 },
                 "attributes": {
                     "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
@@ -1528,7 +1533,14 @@
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
             },
             "transform": {
-                "remove": {},
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "ground_range"
+                    ]
+                },
                 "attributes": {
                     "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
                     "dtype": "<u4",
@@ -1570,7 +1582,14 @@
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
             },
             "transform": {
-                "remove": {},
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "line"
+                    ]
+                },
                 "attributes": {
                     "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
                     "dtype": "<u4",
@@ -1583,7 +1602,7 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector[1]#noiseAzimuthLut",
                 "target_path": "{{product_name}}/quality/noise_azimuth/noise_azimuth_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
@@ -1592,7 +1611,14 @@
                 },
                 "coords_namespace": "noise_azimuth",
                 "transform": {
-                    "remove": {},
+                    "squeeze": {
+                        "axis": [
+                            0
+                        ],
+                        "dimensions": [
+                            "line"
+                        ]
+                    },
                     "attributes": {
                         "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
@@ -1648,7 +1674,14 @@
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
             },
             "transform": {
-                "remove": {},
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "ground_range"
+                    ]
+                },
                 "attributes": {
                     "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
                     "dtype": "<u4",
@@ -1667,14 +1700,19 @@
                 "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
             },
             "transform": {
-                "remove": {},
+                "squeeze": {
+                    "axis": [
+                        0
+                    ],
+                    "dimensions": [
+                        "ground_range"
+                    ]
+                },
                 "scale": {
                     "basepath": "@#copy{'map':'<URL>'}#@",
                     "relpath": "@#find{'product_url': '<URL>','pattern':'annotation/s1.*001\\.xml'}#@",
-                    "xpath": {
-                        "spacing": "imageInformation/rangePixelSpacing",
-                        "n_lines": "imageInformation/numberOfLines"
-                    }
+                    "spacing": "imageInformation/rangePixelSpacing",
+                    "n_lines": "imageInformation/numberOfLines"
                 },
                 "attributes": {
                     "dtype": "<f8",

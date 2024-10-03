@@ -507,7 +507,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         if not scale_apply:
             # no scaling applied
-            self._logger.warning("Scaling not applied: scale_apply is False")
+            self._logger.warning(f"{self.name}. Scaling not applied: scale_apply is False")
             return self
 
         # non numeric data types will not be scaled

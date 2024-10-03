@@ -199,6 +199,7 @@ class EOZarrStore(EOProductStore):
             # this will break the logic of is_masked, hence we need to pop it
             if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
                 data.attrs.pop(XARRAY_FILL_VALUE)
+
             eo_obj: EOObject = EOVariable(
                 name=var_name,
                 data=data,

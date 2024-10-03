@@ -391,7 +391,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             mask_apply = eopf_config.get("product__mask_and_scale")
 
         if not mask_apply:
-            self._logger.warning("Masking not applied: mask_apply is False")
+            self._logger.warning(f"{self.name}. Masking not applied: mask_apply is False")
             return self
 
         # non numeric data types will not be masked
@@ -430,6 +430,18 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+        #  and the coordinates ????
+        # for coord_name in [
+        #     coord_name for coord_name in self._data.coords 
+        #     if (
+        #         self._data.coords[coord_name].attrs["dimensions"] != [coord_name] 
+        #         and 'fill_value' in self._data.coords[coord_name].attrs
+        #         and 'valid_max' in self._data.coords[coord_name].attrs
+        #         and 'valid_min' in self._data.coords[coord_name].attrs
+        #     )
+        # ]:
+        #     coord = self._data.coords[coord_name]
+        #     coord.data = mask_array(coord.data, valid_min=coord.valid_min, valid_max=coord.valid_max, fill_value=coord.fill_value)
 
         # put fill_value under eov.attrs
         if fill_value is not None:
@@ -541,13 +553,32 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 ),
             )
         else:
-            # dask scalling
+            # Dask scaling for data
             self._data.data = scale_dask_array(
                 self._data.data,
                 scale_factor=scale_factor,
                 add_offset=add_offset,
                 target_dtype=target_dtype,
             )
+
+            # Dask scaling for coordinates: that don't point to themselves and have a scale_factor attribute
+            for coord_name in [
+                coord_name for coord_name in self._data.coords 
+                if (
+                    self._data.coords[coord_name].attrs["dimensions"] != [coord_name] 
+                    and 'scale_factor' in self._data.coords[coord_name].attrs
+                    )
+            ]:
+                coord = self._data.coords[coord_name]
+                coord.data = scale_dask_array(
+                    coord.data,
+                    scale_factor=coord.scale_factor,
+                    add_offset=None,
+                    target_dtype=np.dtype(type(coord.scale_factor)),
+                )
+                coord.attrs.pop(SCALE_FACTOR, None)
+                coord.attrs.pop(ADD_OFFSET, None)
+
 
         # remove scale_factor and add_offset from data.attrs
         # to mark it as beeing masked
@@ -628,6 +659,24 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             add_offset=add_offset,
             target_dtype=target_dtype,
         )
+
+        # unscale coordinates: that don't point to themselves and have a scale_factor attribute
+        for coord_name in [
+            coord_name for coord_name in self._data.coords 
+            if (
+                self._data.coords[coord_name].attrs["dimensions"] != [coord_name] 
+                and 'scale_factor' in self._data.coords[coord_name].attrs
+                )
+        ]:
+            coord = self._data.coords[coord_name]
+            coord.data = unscale_array(
+                coord.data,
+                scale_factor=coord.scale_factor,
+                add_offset=None,
+                target_dtype=np.dtype(type(coord.scale_factor)),
+            )
+            coord.attrs[SCALE_FACTOR] = scale_factor
+            coord.attrs[ADD_OFFSET] = add_offset
 
         # put the scale_factor and add_offset in xarray to allow re-scalling
         self._data.attrs[SCALE_FACTOR] = scale_factor

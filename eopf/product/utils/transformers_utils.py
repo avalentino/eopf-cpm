@@ -257,21 +257,6 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
     return eo_obj.chunk(chunk_size_by_dim)
 
 
-def transformation_merge(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
-
-    from eopf.accessor.xml_accessors import merge_arrays
-
-    if not isinstance(eo_obj, EOVariable):
-        return eo_obj
-
-    merged = merge_arrays(
-        [eo_obj.data.isel(dim_0=i).data for i in range(len(eo_obj.data.dim_0))],
-        default_value=parameter["target_type"]["default_value"],
-    )
-
-    return EOVariable(data=merged)
-
-
 def transformation_remove_dim(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
 
     # data = eo_obj.data

@@ -1291,20 +1291,6 @@ class XMLMultipleFilesAccessor(EOAccessor):
         raise NotImplementedError()
 
 
-def merge_arrays(arr_lst: List[Any], default_value: Any = "NaN") -> Any:
-    if default_value == "NaN":
-        merged_arr = np.concatenate([_c[~np.isnan(_c)] for _c in arr_lst])
-    else:
-        merged_arr = np.concatenate([_c[_c != default_value] for _c in arr_lst])
-    unique_arr = np.unique(merged_arr)
-    sorted_arr = np.sort(unique_arr)
-    return sorted_arr
-
-
-def unstack(arr: Any) -> List[Any]:
-    return [arr[i] for i in range(arr.shape[0])]
-
-
 # TODO inheritance
 @EOAccessorFactory.register_accessor("xmlsinglefile")
 class XMLSingleFileAccessor(EOAccessor):
@@ -1322,8 +1308,6 @@ class XMLSingleFileAccessor(EOAccessor):
 
         self._dimension_index = None
         self._dimension_mask = None
-        self._coords = None
-        self._coords_target_type = None
 
     def open(
         self,
@@ -1343,8 +1327,6 @@ class XMLSingleFileAccessor(EOAccessor):
             # optional
             self._dimension_index = kwargs.get("dimension_index")
             self._dimension_mask = kwargs.get("dimension_mask")
-            self._coords = kwargs.get("coords")
-            self._coords_target_type = kwargs.get("coords_target_type")
 
         except KeyError as e:
             raise TypeError(f"Missing configuration parameter: {e}")
@@ -1366,42 +1348,6 @@ class XMLSingleFileAccessor(EOAccessor):
             raise KeyError(f"No values found for {key} in {self.urls}")
         ndarray = ndarray[0]
 
-        if self._coords:
-
-            # get coordinates
-            # coords_xpath_base, coords_xpath_leaf = self._coords.split("#")
-            # # TODO add target type for coords
-            # coords_lst = [
-            #     np.fromstring(node.xpath(coords_xpath_leaf)[0].text, dtype=np.int64, sep=" ")
-            #     for node in self._root[0].xpath(coords_xpath_base)
-            # ]
-
-            # get coordinates
-            coords_nd_xml_elem = NDimensionalXPath(self._root, self._coords.split("#"))
-            coords_ndarray = coords_nd_xml_elem.to_ndarray(
-                decode_function,
-                self._coords_target_type["name"],
-                self._coords_target_type["default_value"],
-            )[0]
-
-            # align values with coordinates
-            coords_merged = merge_arrays(
-                unstack(coords_ndarray),
-                default_value=self._coords_target_type["default_value"],
-            )
-            values_ext_lst = []
-            for coords, values in zip(unstack(coords_ndarray), unstack(ndarray)):
-                if self._target_type["default_value"] == "NaN":
-                    values_dropna = values[~np.isnan(values)]
-                else:
-                    values_dropna = values[values != self._target_type["default_value"]]
-
-                values_ext = np.full(coords_merged.shape, np.nan)
-                values_ext[np.isin(coords_merged, coords)] = values_dropna
-                values_ext_lst.append(values_ext)
-
-            ndarray = np.stack(values_ext_lst)
-
         if self._dimension_mask:
 
             # filter based on local path (idx:loc), where idx represents the
@@ -1415,30 +1361,6 @@ class XMLSingleFileAccessor(EOAccessor):
                 ndarray[*array_idx] = np.nan
             else:
                 ndarray[*array_idx] = self._target_type["default_value"]
-
-            # # # get coordinates
-            # # coords = [el.text for el in self._root[0].xpath(self._dimension_coords_xpath)]
-            # # # get current slice
-            # # coords_idx = coords.index(self._dimension_mask)
-            # coords_idx = int(self._dimension_mask)
-            # # slice array
-            # # coeff = np.zeros(ndarray.shape)
-            # if self._target_type["default_value"] == "NaN":
-            #     coeff = np.full(ndarray.shape, np.nan)
-            # else:
-            #     coeff = np.full(ndarray.shape, self._target_type["default_value"])
-            # try:
-            #     if len(ndarray.shape) == 1:
-            #         coeff[coords_idx] = 1
-            #     else:
-            #         if self._dimension_index == 0:
-            #             coeff[coords_idx, :] = 1
-            #         else:
-            #             raise NotImplementedError()
-            # except IndexError as e:
-            #     print(e)
-            # ndarray = coeff * ndarray
-            # # we don't use ndarray[coeff] as we want to keep the dimension size
 
         return EOVariable(data=ndarray)
 
@@ -1519,6 +1441,8 @@ class XMLSingleFileAccessor(EOAccessor):
 
 @EOAccessorFactory.register_accessor("xmlsinglefile_builder")
 class XMLSingleFileBuilderAccessor(EOAccessor):
+
+    # TODO remove accessor and use MR #675
 
     _dynamic_params: list[str] = ["builder", "burst_idx"]
 

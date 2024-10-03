@@ -1525,9 +1525,7 @@
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
                 "transform": {
-                    "merge": {
-                        "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                    },
+                    "remove": {},
                     "attributes": {
                         "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
                         "dtype": "<u4",
@@ -1546,9 +1544,7 @@
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "coords": "noiseAzimuthVectorList/noiseAzimuthVector#line",
-                    "coords_target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "noise_azimuth_{{acquisition_mode}}",
                 "transform": {

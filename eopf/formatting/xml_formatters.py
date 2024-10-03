@@ -211,3 +211,19 @@ class ToProcessingSoftware(EOAbstractXMLFormatter):
             data = {"name": "", "version": ""}
 
         return str(data)
+
+
+class ToPlatform(EOAbstractXMLFormatter):
+    """Formatter for the platform attribute compliant with the stac standard"""
+
+    # docstr-coverage: inherited
+    name = "to_platform"
+
+    def _format(self, xpath_input: List[str]) -> Any:
+        """The platform's name retrived from the resulted list from XML search"""
+        if isinstance(xpath_input, list) and xpath_input:
+            return xpath_input[0].lower()
+        elif isinstance(xpath_input, str) and xpath_input:
+            return xpath_input.lower()
+        else:
+            raise FormattingError("No data about stac_discovery/properties/platform")

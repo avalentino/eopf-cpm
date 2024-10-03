@@ -55,6 +55,7 @@ class EOFormatterFactory(object):
                 ToList,
                 ToListStr,
                 ToMean,
+                ToPlatform,
                 ToProcessingHistory,
                 ToProcessingSoftware,
             )
@@ -82,6 +83,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProcessingSoftware)
             self.register_formatter(ToAuto)
             self.register_formatter(ToNumber)
+            self.register_formatter(ToPlatform)
         else:
             # to implement another logic of importing formatters
             pass

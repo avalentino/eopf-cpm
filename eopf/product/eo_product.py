@@ -223,7 +223,7 @@ class EOProduct(EOGroup):
                 date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
             ).total_seconds(),
         )
-        platform_unit = attributes_dict_properties["platform"][-1]
+        platform_unit = attributes_dict_properties["platform"][-1].upper()
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
         if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:

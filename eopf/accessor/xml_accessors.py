@@ -1299,7 +1299,6 @@ class XMLMultipleFilesAccessor(EOAccessor):
         raise NotImplementedError()
 
 
-# TODO inheritance
 @EOAccessorFactory.register_accessor("xmlsinglefile")
 class XMLSingleFileAccessor(EOAccessor):
 
@@ -1349,7 +1348,7 @@ class XMLSingleFileAccessor(EOAccessor):
 
     def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
-        This method is used to return eo_variables if parameters value
+        This method is used to return eo_variables if parameters value match.
         If both ``dimension_index`` and ``dimension_mask`` parameters are specified for the accessor,
         the variable will also be filtered along the dimension indicated by ``dimension_index``
         based on the ``dimension_mask`` criteria.
@@ -1462,10 +1461,9 @@ class XMLSingleFileAccessor(EOAccessor):
         raise NotImplementedError()
 
 
+# TODO remove this accessor and use MR #675
 @EOAccessorFactory.register_accessor("xmlsinglefile_builder")
 class XMLSingleFileBuilderAccessor(EOAccessor):
-
-    # TODO remove accessor and use MR #675
 
     _dynamic_params: list[str] = ["builder", "burst_idx"]
 
@@ -1504,6 +1502,19 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
         return self
 
     def get_data(self, key: str, **kwargs: Any) -> "EOObject":
+        """
+        This method is used to return eo_variables that allow to build coordinates
+        dependending on multiple variables.
+
+        Parameters
+        ----------
+        key: str
+            String containing an xpath expression separated by the '#' character.
+
+        Return
+        ----------
+        EOVariable
+        """
 
         from eopf.product import EOVariable
 

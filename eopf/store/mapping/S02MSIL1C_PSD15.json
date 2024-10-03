@@ -1,8 +1,8 @@
 {
     "recognition": {
-        "filename_pattern": "S2._MSIL1C_.*SAFE|S02MSIL1C.*",
+        "function_uid": "rec_S02MSIL1C_PSD15",
         "product_type": "S02MSIL1C",
-        "processing_version": "04.00"
+        "processing_version": "05.00"
     },
     "chunk_sizes": {
         "y_10m": 1830,
@@ -2134,7 +2134,7 @@
             "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
-            "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
+            "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
             "mission": "Text(Sentinel-2)",
             "providers": [
@@ -2559,7 +2559,7 @@
     },
     "xml_mapping": {
         "namespace": {
-            "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"
+            "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd"
         },
         "xmltp_angles": {
             "step_x_angle": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/COL_STEP",

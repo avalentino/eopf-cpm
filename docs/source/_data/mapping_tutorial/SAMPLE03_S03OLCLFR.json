@@ -1,0 +1,96 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE03_S3._OL_2_LFR.*SEN3|SAMPLE03_S03OLCLFR.*",
+        "product_type": "SAMPLE03_S03OLCLFR",
+        "processing_version": "0.0"
+    },
+    "data_mapping": [
+        {
+            "target_path": "coords:rows",
+            "source_path": "geo_coordinates.nc:rows",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ]
+            }
+        },
+        {
+            "target_path": "coords:columns",
+            "source_path": "geo_coordinates.nc:columns",
+            "accessor_id": "netcdf-dimension",
+            "transform": {
+                "dimensions": [
+                    "columns"
+                ]
+            }
+        },
+        {
+            "target_path": "coords:latitude",
+            "source_path": "geo_coordinates.nc:latitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ]
+            }
+        },
+        {
+            "target_path": "coords:longitude",
+            "source_path": "geo_coordinates.nc:longitude",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ]
+            }
+        },
+        {
+            "target_path": "coords:row_time",
+            "source_path": "time_coordinates.nc:time_stamp",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows"
+                ]
+            }
+        },
+        {
+            "target_path": "coords:detector_index",
+            "source_path": "instrument_data.nc:detector_index",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ]
+            }
+        },
+        {
+            "short_name": "otci",
+            "target_path": "/measurements/otci",
+            "source_path": "otci.nc:OTCI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ]
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eoproduct)"
+                },
+                "namespaces": {},
+                "path_template": {}
+            }
+        }
+    ]
+}

@@ -45,7 +45,6 @@ Adding a new legacy/safe product involves the use of the following eopf-cpm comp
   an EOProduct from these data
 
 .. note::
-
 Here is the workflow between the various components:
 
 .. figure:: ../../_static/mapping_store_accessor.png
@@ -85,6 +84,8 @@ Let's start this tutorial !
    :maxdepth: 2
    :caption: Handle a new legacy product in eopf-cpm
 
-   Better understand a mapping file <mapping_file_structure>
+   Better understand mapping files <mapping_file_structure>
+   Mapping files examples <mapping_file_samples>
+   Registering new mapping files <mapping_file_registering>
    Integrate your new legacy product into eopf-cpm <mapping_accessor_tutorial>
    Implement a store <store_impl>

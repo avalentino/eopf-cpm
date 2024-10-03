@@ -951,7 +951,7 @@ def test_short_names_with_standard_eop():
     # check short names is not empty
     assert len(product.short_names) > 0
     tmp_dict = dict()
-    for record in EOPFMappingManager().parse_shortnames("S02MSIL1C"):
+    for record in EOPFMappingManager().parse_shortnames(product_type="S02MSIL1C", processing_version="04.00"):
         short_name = record[0]
         abs_path = record[1]
         tmp_dict[short_name] = abs_path

@@ -40,7 +40,8 @@ Before starting , let's define all necessary imports and input paths:
         from eopf.product.eo_object import EOObject
 
     # Define input path
-    path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
+    path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
+	                           'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
 
 
 Let's first create a simple mapping file for a new product that you want to integrate in eopf-cpm.

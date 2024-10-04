@@ -834,7 +834,6 @@ class EONetCDFMetadataAccessor(EOAccessor):
                             data = ds[var][0]
                         else:
                             data = ds[var][0].tolist()
-                        ds.close()
                         # apply formatter if needed
                         if formatter_name is not None and formatter is not None:
                             self.nc_attrs[k] = formatter.format(data)
@@ -845,7 +844,6 @@ class EONetCDFMetadataAccessor(EOAccessor):
                             data = getattr(ds, var)
                         else:
                             data = getattr(ds, var).tolist()
-                        ds.close()
                         # apply formatter if needed
                         if formatter_name is not None and formatter is not None:
                             self.nc_attrs[k] = formatter.format(data)

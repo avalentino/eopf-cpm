@@ -14,7 +14,7 @@ Let's examine the following legacy product:
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
                                '_data', 'mapping_tutorial'))
-    path = osp.join(path_to_mapping_tutorial, 'SAMPLE07_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3')
+    path = osp.join(path_to_mapping_tutorial, 'SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3')
 
     from pathlib import Path
 
@@ -51,7 +51,7 @@ Looking at "tie_meteo.nc:atmospheric_temperature_profile" variable, its dimensio
 .. jupyter-execute::
 
     from eopf.common.file_utils import AnyPath
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3")
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
 
     import netCDF4 as nc
     ds = nc.Dataset(path+"/tie_meteo.nc")
@@ -132,7 +132,7 @@ Let's load and explore the new product:
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path_b = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3")
+    path_b = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07b_S3B_OL_2_LFR_VARIANT01.SEN3")
     safe_store_b = EOSafeStore(path_b, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop_b = safe_store_b.load(name = "SAMPLE07b_S03OLCLFR") # Create and return the EOProduct
     eop_b
@@ -233,7 +233,7 @@ The next code snippet loads the legacy product shown above.
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT01.SEN3")
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE07_S3B_OL_2_LFR_VARIANT01.SEN3")
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE07_S03OLCLFR") # Create and return the EOProduct
     eop

@@ -1371,7 +1371,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/noiseList/noise#azimuthTime",
-                "target_path": "coords:noise_{{acquisition_mode}}:azimuth_time",
+                "target_path": "coords:noise_{{product_name}}_{{acquisition_mode}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
@@ -1396,7 +1396,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "noise_{{acquisition_mode}}",
+                "coords_namespace": "noise_{{product_name}}_{{acquisition_mode}}",
                 "transform": {
                     "attributes": {
                         "long_name": "noise power correction factor",
@@ -1417,7 +1417,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "coords_namespace": "noise_{{acquisition_mode}}",
+                "coords_namespace": "noise_{{product_name}}_{{acquisition_mode}}",
                 "transform": {
                     "attributes": {
                         "long_name": "number of noise lines used to calculate the noise correction factor",

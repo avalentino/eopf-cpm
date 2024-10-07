@@ -308,7 +308,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
             "{{product_name}}": product_names,
             "{{product_path}}": safe_data_relpaths,
             "{{annotation_path}}": annotation_relpaths,
-            "{{acquisition_mode}}": acquisition_mode_numbers,
+            "{{acquisition_mode}}": acquisition_mode_numbers,  # FIXME this is swath
         }
         eo_obj_templates = zip_unroll(eo_obj_template=kwargs["json_data_in"], unroll_map=unroll_vars)
 

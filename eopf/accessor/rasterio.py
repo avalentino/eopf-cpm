@@ -417,8 +417,8 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def __init__(self, url: str, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._folded_dimension_size_xpath: Optional[str] = None
-        self._dimension_to_fold = None
+        self._folded_dimension_size_xpath: str = ""
+        self._dimension_to_fold: int = 0
 
     def open(
         self,
@@ -505,7 +505,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
             # overwrite outside filter selection with np.nan
             array_idx = [slice(None)] * len(reshaped_ndarray.shape)
-            array_idx[dim_idx] = dim_loc
+            array_idx[dim_idx] = dim_loc  # type:ignore
 
             return EOVariable(data=reshaped_ndarray[*array_idx])
 

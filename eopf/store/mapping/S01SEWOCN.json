@@ -41,6 +41,7 @@
             "target_path": "coords:osw:k",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "units": "rad/m",
@@ -58,6 +59,7 @@
             "target_path": "coords:osw:phi",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "units": "degrees",
@@ -75,6 +77,7 @@
             "target_path": "coords:osw:longitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "units": "degrees_east",
@@ -94,6 +97,7 @@
             "target_path": "coords:osw:latitude",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "units": "degrees_north",
@@ -113,6 +117,7 @@
             "target_path": "coords:osw:kx",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "fill_value": -999.0,
@@ -131,6 +136,7 @@
             "target_path": "coords:osw:ky",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "fill_value": -999.0,
@@ -149,6 +155,7 @@
             "target_path": "coords:osw:jx",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "fill_value": -999.0,
@@ -167,6 +174,7 @@
             "target_path": "coords:osw:jy",
             "source_path": "@#find{'product_url': '<URL>','pattern':'measurement/.*nc'}#@",
             "accessor_id": "netcdf",
+            "is_optional": true,
             "transform": {
                 "attributes": {
                     "fill_value": -999.0,
@@ -187,6 +195,7 @@
                 "target_path": "osw/{{product_name}}/measurements/hs",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -211,6 +220,7 @@
                 "target_path": "osw/{{product_name}}/measurements/hs_normalised_variance",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -235,6 +245,7 @@
                 "target_path": "osw/{{product_name}}/measurements/partitions",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -260,6 +271,7 @@
                 "target_path": "osw/{{product_name}}/measurements/total_hs",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -284,6 +296,7 @@
                 "target_path": "osw/{{product_name}}/measurements/total_hs_standard_deviation",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -308,6 +321,7 @@
                 "target_path": "osw/{{product_name}}/measurements/wave_age",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -331,6 +345,7 @@
                 "target_path": "osw/{{product_name}}/measurements/wave_direction",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -355,6 +370,7 @@
                 "target_path": "osw/{{product_name}}/measurements/wave_length",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -379,6 +395,7 @@
                 "target_path": "osw/{{product_name}}/measurements/wind_sea_hs",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -401,6 +418,7 @@
                 "short_name": "osw_ambiguity_factor",
                 "target_path": "osw/{{product_name}}/conditions/ambiguity_factor",
                 "source_path": "{{product_path}}",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "accessor_id": "netcdf",
                 "transform": {
@@ -426,6 +444,7 @@
                 "target_path": "osw/{{product_name}}/conditions/auxiliary_wind_direction",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -449,6 +468,7 @@
                 "target_path": "osw/{{product_name}}/conditions/auxiliary_wind_speed",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -472,6 +492,7 @@
                 "target_path": "osw/{{product_name}}/conditions/azimuth_cutoff",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -495,6 +516,7 @@
                 "target_path": "osw/{{product_name}}/conditions/azimuth_size",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -518,6 +540,7 @@
                 "target_path": "osw/{{product_name}}/conditions/azimuth_size_slc",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -542,6 +565,7 @@
                 "target_path": "osw/{{product_name}}/conditions/cartesian_spectra_imaginary",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "transpose": {
@@ -584,6 +608,7 @@
                 "target_path": "osw/{{product_name}}/conditions/cartesian_spectra_real",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "transpose": {
@@ -626,6 +651,7 @@
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_covariance_spectra",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -651,6 +677,7 @@
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_spectra",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -676,6 +703,7 @@
                 "target_path": "osw/{{product_name}}/conditions/depth",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -699,6 +727,7 @@
                 "target_path": "osw/{{product_name}}/conditions/ground_range_size",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -723,6 +752,7 @@
                 "target_path": "osw/{{product_name}}/conditions/heading",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -746,6 +776,7 @@
                 "target_path": "osw/{{product_name}}/conditions/incidence_angle",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -769,6 +800,7 @@
                 "target_path": "osw/{{product_name}}/conditions/intensity",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -792,6 +824,7 @@
                 "target_path": "osw/{{product_name}}/conditions/kurtosis",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -815,6 +848,7 @@
                 "target_path": "osw/{{product_name}}/conditions/land_coverage",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -840,6 +874,7 @@
                 "target_path": "osw/{{product_name}}/conditions/land_flag",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -864,6 +899,7 @@
                 "target_path": "osw/{{product_name}}/conditions/look_separation_time",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -887,6 +923,7 @@
                 "target_path": "osw/{{product_name}}/conditions/non_linear_spectral_width",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -910,6 +947,7 @@
                 "target_path": "osw/{{product_name}}/conditions/normalised_variance",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -933,6 +971,7 @@
                 "target_path": "osw/{{product_name}}/conditions/nrcs",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -955,8 +994,8 @@
                 "short_name": "osw_nrcs_denoised",
                 "target_path": "osw/{{product_name}}/conditions/nrcs_denoised",
                 "source_path": "{{product_path}}",
-                "is_optional": true,
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -980,6 +1019,7 @@
                 "target_path": "osw/{{product_name}}/conditions/polar_spectrum",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1004,6 +1044,7 @@
                 "target_path": "osw/{{product_name}}/conditions/polar_spectrum_normalised_variance",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1028,6 +1069,7 @@
                 "target_path": "osw/{{product_name}}/conditions/range_cutoff",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1051,6 +1093,7 @@
                 "target_path": "osw/{{product_name}}/conditions/range_size_slc",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1074,6 +1117,7 @@
                 "target_path": "osw/{{product_name}}/conditions/skewness",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1097,6 +1141,7 @@
                 "target_path": "osw/{{product_name}}/conditions/spectrum_resolution",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1120,6 +1165,7 @@
                 "target_path": "osw/{{product_name}}/conditions/wind_speed",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1143,6 +1189,7 @@
                 "target_path": "osw/{{product_name}}/conditions/wind_direction",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1166,6 +1213,7 @@
                 "target_path": "osw/{{product_name}}/quality/i_confidence",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1191,6 +1239,7 @@
                 "target_path": "osw/{{product_name}}/quality/partition_quality_flag",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1217,6 +1266,7 @@
                 "target_path": "osw/{{product_name}}/quality/quality_cross_spectra_imaginary_part",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1241,6 +1291,7 @@
                 "target_path": "osw/{{product_name}}/quality/quality_cross_spectra_real_part",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1265,6 +1316,7 @@
                 "target_path": "osw/{{product_name}}/quality/quality_flag",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -1291,6 +1343,7 @@
                 "target_path": "osw/{{product_name}}/quality/snr",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {

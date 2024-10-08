@@ -1,5 +1,5 @@
 import copy
-from pathlib import Path, PosixPath
+from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
 from warnings import warn
 
@@ -313,10 +313,10 @@ class EOProduct(EOGroup):
                 for short_name, abs_path in mapping_short_names:
                     eop_short_names[short_name] = abs_path
             else:
-                eop_path = PosixPath(self.eo_path)
+                eop_path = PurePosixPath(self.eo_path)
                 for short_name, abs_path in mapping_short_names:
                     try:
-                        rel_path = PosixPath(abs_path).relative_to(eop_path)
+                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
                         eop_short_names[short_name] = str(rel_path)
                     except ValueError:
                         pass

@@ -412,7 +412,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self._logger.warning(
                     f"fill_value is automatically set to numpy default fill value for EOVariable: {self.attrs}",
                 )
-                fill_value = np.ma.default_fill_value(self._data.data)
+                fill_value = np.ma.default_fill_value(self._data.data) # TODO 565 : the same for coords
 
         # retrieve valid min and max from EOVar._attrs if not provided via paramters
         if valid_min is None and VALID_MIN in self._attrs:
@@ -566,10 +566,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             for coord_name in [
                 coord_name
                 for coord_name in self._data.coords
-                if (
-                    self._data.coords[coord_name].attrs["dimensions"] != [coord_name]
-                    and "scale_factor" in self._data.coords[coord_name].attrs
-                )
+                if ("scale_factor" in self._data.coords[coord_name].attrs)
             ]:
                 coord = self._data.coords[coord_name]
                 coord.data = scale_dask_array(

@@ -518,6 +518,7 @@
                 "target_path": "osw/{{product_name}}/conditions/azimuth_size_slc",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -626,6 +627,7 @@
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_covariance_spectra",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {
@@ -651,6 +653,7 @@
                 "target_path": "osw/{{product_name}}/conditions/clutter_noise_cross_spectra",
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
+                "is_optional": true,
                 "coords_namespace": "osw",
                 "transform": {
                     "attributes": {

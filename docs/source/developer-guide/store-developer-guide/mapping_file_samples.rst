@@ -48,7 +48,7 @@ Let's say you want to use the following safe product:
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
                                '_data', 'mapping_tutorial'))
-    path = osp.join(path_to_mapping_tutorial, 'SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3')
+    path = osp.join(path_to_mapping_tutorial, 'SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3')
 
     from pathlib import Path
 
@@ -94,7 +94,7 @@ We load it with the following code:
     mf = EOPFMappingFactory(mapping_path=mapping_path)
     mm = EOPFMappingManager(mf)
 
-    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR____20240430T130043_20240430T130343_20240501T004249_0179_092_252_1980_PS2_O_NT_002_VARIANT01.SEN3")
+    product_path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE01_S3B_OL_2_LFR_VARIANT01.SEN3")
     safe_store = EOSafeStore(product_path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE01_S03OLCLFR") # create and return the EOProduct
     eop

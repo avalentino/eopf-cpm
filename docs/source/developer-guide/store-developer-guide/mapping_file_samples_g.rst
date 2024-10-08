@@ -29,7 +29,7 @@ Let's analyse an EOProduct Attributes that contains 'stac_discovery' data under 
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT02.SEN3")
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3")
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE08_S03OLCLFR") # Create and return the EOProduct
     eop
@@ -50,7 +50,7 @@ To obtain it, the JSON mapping must have the "attrs:/:stac_discovery" object und
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
                                '_data', 'mapping_tutorial'))
-    path = osp.join(path_to_mapping_tutorial, 'SAMPLE08_S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_VARIANT02.SEN3')
+    path = osp.join(path_to_mapping_tutorial, 'SAMPLE08_S3B_OL_2_LFR_VARIANT02.SEN3')
 
     from pathlib import Path
 

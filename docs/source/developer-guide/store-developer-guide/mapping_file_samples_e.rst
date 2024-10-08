@@ -16,7 +16,7 @@ Here is a safe product to be studied (for simplicity it contains only one .jp2 f
     # Define input path
     path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
                                '_data', 'mapping_tutorial'))
-    path = osp.join(path_to_mapping_tutorial, 'SAMPLE10_S2A_MSIL1C_20220306T100031_N0400_R122_T32TQQ_20220306T105713_VARIANT01.SAFE')
+    path = osp.join(path_to_mapping_tutorial, 'SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE')
 
     from pathlib import Path
 
@@ -96,7 +96,7 @@ The next code snippet loads the legacy product shown above.
     mf = EOPFMappingFactory(mapping_path=mp)
     mm = EOPFMappingManager(mf)
 
-    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_20220306T100031_N0400_R122_T32TQQ_20220306T105713_VARIANT01.SAFE")
+    path = AnyPath("./docs/source/_data/mapping_tutorial/SAMPLE10_S2A_MSIL1C_VARIANT01.SAFE")
     safe_store = EOSafeStore(path, mask_and_scale=False, mapping_manager=mm) # legacy store to access a file on the given URL
     eop = safe_store.load(name = "SAMPLE10_S2A_MSIL1C") # Create and return the EOProduct
     eop

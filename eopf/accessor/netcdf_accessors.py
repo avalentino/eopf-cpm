@@ -401,6 +401,8 @@ class EONetCDFDAttrAccessor(EOAccessor):
                         # retrieve data
                         if isinstance(ds[var][0], str):
                             data = ds[var][0]
+                        elif isinstance(ds[var][0], np.ma.core.MaskedConstant):
+                            data = ds[var][:].fill_value
                         else:
                             data = ds[var][0].tolist()
 

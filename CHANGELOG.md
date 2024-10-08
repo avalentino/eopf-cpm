@@ -8,27 +8,20 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.4.0 - Due date: 25/09/2024
+## Release 2.4.1 - Due date: 08/10/2024
 
 ### Description
 
-
+Corrective updates to 2.4.0
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 570 | closed | AnyPath.basename doesn't work correclty on windows |
-| 568 | closed | Git repository broken on windows |
-| 567 | closed | Using mapping factory broken between 2.3.0 and "main" |
-| 558 | closed | Missing metadata using EOSafeStore |
-| 557 | closed | CPM doesn't convert Sentinel -2  L2A   old SAFE Products to EOPF Zarr i.e from  2019 |
-| 555 | closed | Size of converted S2  L2A ZARR  products deviates significantly from S2 L2A  and S2 L1C SAFE |
-| 554 | closed | AnyPath.glob() does not identify zip protocol |
+| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
 | 541 | closed | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
-| 448 | closed | ZarrStore should support Update an existing product |
-| 443 | closed | EOVariable short names  and EOProduct mappings dependency. |
 
 
 
@@ -63,13 +56,15 @@ Templates mechanism for mappings
 ### Description
 
 
-Corrective updates to 2.4.1
+Corrective updates to 2.4.0
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 561 | opened | Add CLI command to request Processor tasktable |
+| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | opened | Sentinel2 L1C and L2A Zarr naming incorrect |
+| 541 | opened | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
 
 
 
@@ -144,6 +139,63 @@ Fix 2.3.0 issues
 
 
 # Past releases
+
+## Release 2.4.0 - Release date: 25/09/2024
+
+### Description
+
+
+2.4.0
+
+# Features:
+- Introduced product versioning in the mappings, i.e. same product with different baselines. Mapping are now uniquely identified by << type >> and << processing_version >>. Some changes were necessary in  the EOSafeStore, EOPFMappingManager, EOPFMappingFactory
+- Introduced an alternative method to recognise SAFE products via custom code. Hence, new concepts were introduced: EOPFProductRecognitionFactory and EOProductRecognition. Hence, if the regex recognition pattern is not capable of recognizing a particular SAFE product type and processing_version, one can develop a custom EOProductRecognition
+- EOZarrStore supports updating an existing product
+- EOProduct short_names can be set via a custom dictionary or by providing the product type and processing_version
+- EOSafeStore
+    - << load >> method supports only retrieving product metadata via <<metadata_only>> parameter
+    - can << load >> EOContainers
+- Add new formatters for product metadata: auto, to_number
+
+# Fixes:
+- AnyPath
+    - << basename >> method corrected for Windows
+    - << glob >> method correctly identifies zip protocol
+- Git repository broken on Windows corrected
+- S3 LST & RBT are not missing product attributes
+- S2 L2A
+    - support old reprocessed products
+    - products respecting PSD14 and PSD15 are now supported
+    - b03_10m was re-added to the product
+- EOContainer, EOProduct, EOGroup, EOVariable string representation improved
+- upgrade of some internal dependencies to avoid security issues
+- DataTree returned by Processing Units is now supported
+
+# API changes
+- With the new EOPFMappingFactory it is easier to register custom mappings or mapping folder; one can directly pass the file or directory path at initialization without needing to modify the EOConfiguration file.
+- With the introduction of productversioning mechanism, all functionalities using mappings need also to pass the  << processing_version >>
+- As EOSafeStore supports loading containers, all mappings should contain the <<eopf_category>> attribute in the << other_metadata >> section for each EOProduct and EOContainer described
+
+# Deprecation warnings:
+- << load_container >> method from EOSafeStore and EOZarrStore are now deprecated; their functionality is incapsulated in the << load >> method.
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 570 | closed | AnyPath.basename doesn't work correclty on windows |
+| 568 | closed | Git repository broken on windows |
+| 567 | closed | Using mapping factory broken between 2.3.0 and "main" |
+| 558 | closed | Missing metadata using EOSafeStore |
+| 557 | closed | CPM doesn't convert Sentinel -2  L2A   old SAFE Products to EOPF Zarr i.e from  2019 |
+| 555 | closed | Size of converted S2  L2A ZARR  products deviates significantly from S2 L2A  and S2 L1C SAFE |
+| 554 | closed | AnyPath.glob() does not identify zip protocol |
+| 448 | closed | ZarrStore should support Update an existing product |
+| 443 | closed | EOVariable short names  and EOProduct mappings dependency. |
+
+
 
 ## Release 2.3.2 - Release date: 26/08/2024
 

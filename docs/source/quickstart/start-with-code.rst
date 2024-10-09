@@ -329,12 +329,15 @@ A command line is also available:
         >>   pu_name = python ProcessingUnit
         >>   --output-file = File to write tasktable to
         >>   --mode = Processing mode to request the tasktable
-        >>   --list-mode = List the availble mode for the ProcessingUnit and exit ( no
+        >>   --list-mode = List the available mode for the ProcessingUnit and exit ( no
+        >>                 Tasktable in this case)
+        >>   --list-params = List the parameters for the ProcessingUnit and exit ( no
         >>                 Tasktable in this case)
         >> Options:
         >> --output-file PATH
         >> --mode TEXT
         >> --list-mode
+        >> --list-params
         >> --help              Show this message and exit.
 
 Example:

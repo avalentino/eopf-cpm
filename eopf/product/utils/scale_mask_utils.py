@@ -214,7 +214,7 @@ def unscale_array(
 
     try:
         # the data mask is needed to avoid unscalling masked data
-        if isinstance(data._meta, np.ma.core.MaskedArray):
+        if hasattr(data, "_meta") and isinstance(data._meta, np.ma.core.MaskedArray):
             data_mask = da.ma.getmaskarray(data)
         else:
             data_mask = False

@@ -525,7 +525,7 @@ class EOZarrStore(EOProductStore):
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
                     # thus, we need to do the masking on the zarr store
-                    eov = EOVariable(name=var_name, data=data, parent=eov_parent ,attrs=eov_attrs, **self._eov_kwargs)
+                    eov = EOVariable(name=var_name, data=data, parent=eov_parent, attrs=eov_attrs, **self._eov_kwargs)
                     if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
                         eov.mask(mask_apply=self._mask_and_scale)
                     if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:

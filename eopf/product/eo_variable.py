@@ -660,22 +660,21 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         )
 
         # unscale coordinates
-        scalable_coords = [
-            coord_name
-            for coord_name in self._data.coords
-            if (
-                "scale_factor" in self._data.coords[coord_name].attrs
-                or "add_offset" in self._data.coords[coord_name].attrs
-            )
-        ]
-        for coord_name in scalable_coords:
+        for coord_name in self._data.coords:
             coord = self._data.coords[coord_name]
-            coord.data = unscale_array(
-                coord.data,
-                scale_factor=coord.scale_factor,
-                add_offset=None,
-                target_dtype=np.dtype(type(coord.scale_factor)),
-            )
+            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+            add_offset = coord.attrs.get(ADD_OFFSET, None)
+            if scale_factor is not None or add_offset is not None:
+                if scale_factor is not None:
+                    target_dtype = np.dtype(type(scale_factor))
+                else:
+                    target_dtype = np.dtype(type(add_offset))
+                coord.data = unscale_array(
+                    coord.data,
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
         # put the scale_factor and add_offset in xarray to allow re-scalling
         self._data.attrs[SCALE_FACTOR] = scale_factor

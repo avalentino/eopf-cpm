@@ -610,7 +610,68 @@ def test_scale_coordinates_scale_apply_to_scaled():
 
     """
 
-    assert True
+    # Build the EOVariable
+    # Create a 10x10 Dask array filled with ones
+    array_ones = da.ones((10, 10), chunks=(10, 10))
+
+    # Define the coordinates for rows and columns
+    rows = da.arange(10, chunks=(10,))
+    columns = da.arange(10, chunks=(10,))
+
+    # Create a DataArray with coordinates for "rows" and "columns"
+    data_array = xarray.DataArray(array_ones, coords={"rows": rows, "columns": columns}, dims=["rows", "columns"])
+    data_array.name = ""
+    # data_array.attrs has no "scale_factor" - data is already scaled
+
+    # Define the new coordinate array
+    coords_scale_factor = 1e-06  # the "scale_factor" for coordinates
+    long_vals = da.linspace(-180000000, 180000000, 10, chunks=(10,))
+    longitude_2d = da.meshgrid(rows, long_vals)[1] * coords_scale_factor
+
+    # Create a masked array for longitude (meta)
+    longitude_meta = np.ma.masked_array(longitude_2d, mask=False)
+
+    # Add "longitude" coordinate to the DataArray
+    data_array = data_array.assign_coords(longitude=(("rows", "columns"), longitude_2d))
+    data_array.coords["longitude"].attrs = {
+        "fill_value": -2147483648,
+        "scale_factor": coords_scale_factor,
+        "valid_max": 180000000,
+        "valid_min": -180000000,
+        "meta": longitude_meta,
+    }
+
+    # Create the EOVariable
+    eov_test = EOVariable(
+        "eov_test_name",
+        data=data_array,
+        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1},
+    )
+
+    # Check before the call of EOVariable scale method
+    # ------------------------------------------------
+    # Check that coordinate "longitude" has attribute "scale_factor" equal to coords_scale_factor
+    assert hasattr(eov_test.coords["longitude"], "scale_factor")
+    assert eov_test.coords["longitude"].attrs["scale_factor"] == coords_scale_factor
+    # Check data in "longitude" coordinate is as longitude_2d
+    assert (longitude_2d.compute() == eov_test.coords["longitude"].compute()).all()
+    # Check EOVariable is marked as scaled
+    assert not hasattr(eov_test.data, "scale_factor")
+
+    # Call the EOVariable scale method with scale_apply=True
+    # --------------------------------
+    eov_test.scale(scale_apply=True)
+
+    # Check after the call of EOVariable scale method
+    # ------------------------------------
+    # The EOVariable remains marked as scaled
+    assert not hasattr(eov_test.data, "scale_factor")
+
+    # Check coordinates scale_factor
+    assert hasattr(eov_test.coords["longitude"], "scale_factor")
+    assert eov_test.coords["longitude"].attrs["scale_factor"] == coords_scale_factor
+    # Coordinates are not scaled: output value = input value
+    assert (longitude_2d.compute() == eov_test.coords["longitude"].compute()).all()
 
 
 @pytest.mark.unit

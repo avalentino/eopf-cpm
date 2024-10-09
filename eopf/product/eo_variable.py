@@ -412,7 +412,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self._logger.warning(
                     f"fill_value is automatically set to numpy default fill value for EOVariable: {self.attrs}",
                 )
-                fill_value = np.ma.default_fill_value(self._data.data)  # TODO 565 : the same for coords
+                fill_value = np.ma.default_fill_value(self._data.data)
 
         # retrieve valid min and max from EOVar._attrs if not provided via paramters
         if valid_min is None and VALID_MIN in self._attrs:
@@ -430,19 +430,18 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
-        #  and the coordinates ????
-        # for coord_name in [
-        #     coord_name for coord_name in self._data.coords
-        #     if (
-        #         self._data.coords[coord_name].attrs["dimensions"] != [coord_name]
-        #         and 'fill_value' in self._data.coords[coord_name].attrs
-        #         and 'valid_max' in self._data.coords[coord_name].attrs
-        #         and 'valid_min' in self._data.coords[coord_name].attrs
-        #     )
-        # ]:
-        #     coord = self._data.coords[coord_name]
-        #     coord.data = mask_array(coord.data, valid_min=coord.valid_min,
-        #                             valid_max=coord.valid_max, fill_value=coord.fill_value)
+
+        # mask the coordinates: all except index coordinates
+        for coord_name in self._data.coords:
+            if coord_name not in self._data.coords.indexes.dims:
+                coord = self._data.coords[coord_name]
+                valid_min = coord.attrs.get(VALID_MIN, None)
+                valid_max = coord.attrs.get(VALID_MAX, None)
+                fill_value = coord.attrs.get(FILL_VALUE, None)
+                # use default fill value if None
+                if fill_value is None:
+                    fill_value = np.ma.default_fill_value(coord.data)
+                coord.data = mask_array(coord.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # put fill_value under eov.attrs
         if fill_value is not None:
@@ -562,23 +561,23 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
-            # Dask scaling for coordinates: that have a scale_factor / add_offset attribute
-            scalable_coords = [
-                coord_name
-                for coord_name in self._data.coords
-                if (
-                    "scale_factor" in self._data.coords[coord_name].attrs
-                    or "add_offset" in self._data.coords[coord_name].attrs
-                )
-            ]
-            for coord_name in scalable_coords:
+            # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
+            for coord_name in self._data.coords:
                 coord = self._data.coords[coord_name]
-                coord.data = scale_dask_array(
-                    coord.data,
-                    scale_factor=coord.scale_factor,
-                    add_offset=None,
-                    target_dtype=np.dtype(type(coord.scale_factor)),
-                )
+                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+                add_offset = coord.attrs.get(ADD_OFFSET, None)
+                # scale coordinate
+                if scale_factor is not None or add_offset is not None:
+                    if scale_factor is not None:
+                        target_dtype = np.dtype(type(scale_factor))
+                    else:
+                        target_dtype = np.dtype(type(add_offset))
+                    coord.data = scale_dask_array(
+                        coord.data,
+                        scale_factor=scale_factor,
+                        add_offset=add_offset,
+                        target_dtype=np.dtype(target_dtype),
+                    )
 
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled
         # the scale_factor can still be retrieved from self.attrs

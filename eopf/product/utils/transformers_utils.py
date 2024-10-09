@@ -272,7 +272,7 @@ def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOOb
 
     # Open annotation file
     abspath = parameter["basepath"] / parameter["relpath"]
-    with open(abspath.path, "r") as fin:
+    with abspath.open("r") as fin:
         tree = etree.parse(fin)
 
     # Extract elements matching the XPath expressions

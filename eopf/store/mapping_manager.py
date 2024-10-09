@@ -335,7 +335,7 @@ class BurstFormatter(FindUnrollFormatter):
             else:
                 annotation_path = kwargs["product_url"] / source_path
 
-            with open(annotation_path.path, "r") as fin:
+            with annotation_path.open("r") as fin:
                 annotation_tree = etree.parse(fin)
 
             # find bursts and replace placeholders

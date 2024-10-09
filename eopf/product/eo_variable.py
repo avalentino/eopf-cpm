@@ -391,7 +391,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             mask_apply = eopf_config.get("product__mask_and_scale")
 
         if not mask_apply:
-            self._logger.warning(f"{self.name}. Masking not applied: mask_apply is False")
+            self._logger.warning(f"{self.path}. Masking not applied: mask_apply is False")
             return self
 
         # non numeric data types will not be masked
@@ -507,7 +507,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         if not scale_apply:
             # no scaling applied
-            self._logger.warning(f"{self.name}. Scaling not applied: scale_apply is False")
+            self._logger.warning(f"{self.path}. Scaling not applied: scale_apply is False")
             return self
 
         # non numeric data types will not be scaled
@@ -576,7 +576,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                         coord.data,
                         scale_factor=scale_factor,
                         add_offset=add_offset,
-                        target_dtype=np.dtype(target_dtype),
+                        target_dtype=target_dtype,
                     )
 
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled

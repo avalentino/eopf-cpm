@@ -2,12 +2,14 @@ import importlib
 import json
 import sys
 import urllib.parse as urlparser
+from pprint import pformat
 from typing import Any
 
 import click
 import requests
 import yaml
 
+from eopf import EOConfiguration
 from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
 from eopf.logging import EOLogging
 from eopf.triggering.runner import EORunner
@@ -75,6 +77,7 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
         click.Option(["--output-file"], type=click.Path()),
         click.Option(["--mode"]),
         click.Option(["--list-mode"], is_flag=True, flag_value=True),
+        click.Option(["--list-params"], is_flag=True, flag_value=True),
     ]
     help = (
         "Request the tasktable description from module_name/pu_name\n\n\n"
@@ -83,7 +86,8 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
         "  pu_name = python ProcessingUnit\n\n"
         "  --output-file = File to write tasktable to\n\n"
         "  --mode = Processing mode to request the tasktable\n\n"
-        "  --list-mode = List the availble mode for the ProcessingUnit and exit ( no Tasktable in this case)"
+        "  --list-mode = List the available mode for the ProcessingUnit and exit ( no Tasktable in this case)\n\n"
+        "  --list-params = List the parameters for the ProcessingUnit and exit ( no Tasktable in this case)\n\n"
     )
 
     @staticmethod
@@ -93,6 +97,7 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
         output_file: None | str,
         mode: None | str,
         list_mode: None | bool,
+        list_params: None | bool,
     ) -> Any:
         """
 
@@ -128,6 +133,9 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
             modes_str = ", ".join(unit_class.get_available_modes())
             logging.info(f"Available modes: {modes_str}")
             logging.info(f"Default mode: {unit_class.get_default_mode()}")
+            return 0
+        if list_params:
+            logging.info("\n\n" + pformat(EOConfiguration().requested_params_description()))
             return 0
         mode = mode if mode else unit_class.get_default_mode()
         if output_file is not None:

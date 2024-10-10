@@ -21,6 +21,7 @@ The main steps to build a processor are:
 #. Create the processing units and processing steps
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
+#. (Optional) Provide the tasktable description for external users to integrate it
 
 .. note::
 
@@ -426,6 +427,42 @@ There are two ways to launch a processor:
   The use of the triggering functionality allows to simplify the chain of the different
   elements of the processor. For more details on how to edit and use a triggering file, please consult the
   :ref:`triggering <triggering-usage>` section.
+
+
+Provide the tasktable description
+----------------------------------
+
+Tasktable description are JSON files ( see :ref:`start-with-code` ) provided by the processor to easily integrate
+into an Orchestration system.
+
+To do so you must implement :
+    .. code-block:: python
+
+        class MyNewProcessor(EOProcessingUnit):
+            def get_available_modes() -> List[str]:
+                """
+                Get the list of available mode for the processor
+
+                Returns
+                -------
+                The list of processor's mode
+                """
+                return ["default"]
+
+            @staticmethod
+            def get_default_mode() -> str:
+                 """
+                Get the default mode of the processor
+
+                Returns
+                -------
+                The default processor mode
+                """
+                return "default"
+
+The default implementation of `MyNewProcessor.get_tasktable_description(mode)` is getting the file
+`<MyNewProcessorPyFileFolder>/taskables/<mode>.json` but you are free to implement your own version if needed
+
 
 
 Examples

@@ -73,8 +73,9 @@ workflow:
   # outputs : Optional , will write the designated outputs using the I/O output Id
   outputs: # Optional
     # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
-    internal_l1a: l1a_output
-    l1b : l1b_output
+    internal_l1a: output_l1a_internal
+    # "processing_unit_output_regex" : "I/O output id", supports regex on the processor output name
+    l1b_.* : output_folder
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.7
@@ -105,8 +106,8 @@ I/O:
     store_params: {}
   # Outputs descriptors
   output_products:
-  - id: output
-    path: output.zarr
+  - id: output_l1a_internal
+    path: internal_l1a.zarr
     # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
     type: filename
     # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
@@ -115,7 +116,7 @@ I/O:
     store_type: zarr
     # Any access parameters
     store_params: {}
-  - id: outputs
+  - id: output_folder
     path: "./finals/"
     opening_mode: "CREATE_OVERWRITE"
     type: folder

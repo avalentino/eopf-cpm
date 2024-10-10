@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S1._S[123456]_SLC__1.*SAFE",
+        "filename_pattern": "S1._S[123456]_SL.__1.*SAFE",
         "product_type": "S01SSMSLC",
         "processing_version": "004.00"
     },
@@ -330,21 +330,23 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#azimuthTime",
-            "target_path": "coords:replica:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time at which replica information applies",
-                    "dtype": "<M8[us]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#azimuthTime",
+                "target_path": "coords:replica_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time at which replica information applies",
+                        "dtype": "<M8[us]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
             }
         },
         {
@@ -355,7 +357,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "true if |pgProductAmplitude - modelPgProductAmplitude| < maxPgAmpErrorThreshold and |pgProductPhase - modelPgProductPhase| < maxPgPhaseErrorThreshold, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",
@@ -376,7 +378,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "peak location of cross-correlation function between the reconstructed replica and the nominal replica",
@@ -398,7 +400,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "peak side lobe ratio of replica cross-correlation function between the reconstructed replica and the nominal replica",
@@ -420,7 +422,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "internal time delay representing the calculated deviation of the location of this PG replica from the location of the transmitted pulse or nominal PG replica",
@@ -442,7 +444,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "PG product amplitude value from the input PG product model",
@@ -463,7 +465,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "PG product phase value from the input PG product model",
@@ -485,7 +487,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "amplitude of the power gain product derived from this replica (the amplitude value is:abs(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where abs() is the absolute value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 1.0)",
@@ -506,7 +508,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "phase of the power gain product derived from this replica [radians] (the phase value is:arg(1/PG * meanRxCalPow(swath1)/meanRxCalPow(swathn)) where arg() is the phase value function for a complex number, meanRxCalPow(swath1) is the mean rx calibration power of swath 1, meanRxCalPow(swathn) is the mean rx calibration power of the current swath; PG product values can only be calculated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this value is set to the default value of 0.0)",
@@ -527,7 +529,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "true if a valid peak location was found in the cross-correlation between the nominal PG replica and this extracted PG replica, false otherwise",
@@ -548,7 +550,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
-                "coords_namespace": "replica",
+                "coords_namespace": "replica_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "true if |pgProductAmplitude - meanPgProductAmplitude| < pgAmpStdFractionThreshold * stdPgProductAmplitude and |pgProductPhase - meanPgProductPhase| < pgPhaseStdFractionThreshold * stdPgProductPhase, false otherwise; PG product values can only be calculated and validated for products that have at least one valid extracted reconstructed replica; if no valid extracted reconstructed replica exists within the product then this flag is set to false for every replica record",

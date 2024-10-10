@@ -1,4 +1,4 @@
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
 import numpy as np
@@ -19,6 +19,14 @@ from eopf.product.eo_variable import EOVariable
 
 class EOExtractRoiUnit(EOProcessingUnit):
     """Processing unit responsible of extracting of the region of interest to be processed"""
+
+    @staticmethod
+    def get_available_modes() -> List[str]:
+        return ["nominal", "passthrought"]
+
+    @staticmethod
+    def get_default_mode() -> str:
+        return "nominal"
 
     @eopf_breakpoint_decorator(identifier="EOExtractRoiUnit")
     def run(

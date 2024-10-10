@@ -186,6 +186,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 )
 def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
+
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()

@@ -370,7 +370,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         mask_apply: Optional[bool] = None,
     ) -> Self:
         """
-        Mask the data of the current EOVar
+        Mask the data of the current EOVariable.
+        The coordinates are also masked based on their fill_value, valid_min and valid_max attributes, if present.
 
         Parameters
         ----------
@@ -441,6 +442,9 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 # use default fill value if None
                 if fill_value is None:
                     fill_value = np.ma.default_fill_value(coord.data)
+                    self._logger.warning(
+                        f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
+                    )
                 coord.data = mask_array(coord.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # put fill_value under eov.attrs
@@ -482,7 +486,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         target_dtype: Optional[np.dtype[Any]] = None,
     ) -> Self:
         """
-        Scale the data of the current EOVar
+        Scale the data of the current EOVariable.
+        The coordinates are also scaled based on their scale_factor and add_offset attributes, if present.
 
         Parameters
         ----------
@@ -570,6 +575,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 add_offset = coord.attrs.get(ADD_OFFSET, None)
                 # scale coordinate
                 if scale_factor is not None or add_offset is not None:
+                    # use scale_factor/add_offset type as target_dtype
                     if scale_factor is not None:
                         target_dtype = np.dtype(type(scale_factor))
                     else:
@@ -597,7 +603,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         remove_scale_attrs: bool = True,
     ) -> Self:
         """
-        Un-scale the data of the current EOVar
+        Un-scale the data of the current EOVariable.
+        The coordinates are also un-scaled based on their scale_factor and add_offset attributes, if present.
 
         Parameters
         ----------
@@ -669,6 +676,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             scale_factor = coord.attrs.get(SCALE_FACTOR, None)
             add_offset = coord.attrs.get(ADD_OFFSET, None)
             if scale_factor is not None or add_offset is not None:
+                # use scale_factor/add_offset type as target_dtype
                 if scale_factor is not None:
                     target_dtype = np.dtype(type(scale_factor))
                 else:

@@ -2012,6 +2012,7 @@
         "stac_version": "Text(1.0.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
@@ -2044,11 +2045,9 @@
                 }
             ],
             "mission": "Text(Sentinel-1)",
-            "eopf:type": "Text(S01SSMGRH)",
-            "eopf:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
-            "eopf:collection": "Text(MISSING)",
-            "eopf:processing_baseline": "Text(MISSING)",
-            "eopf:data_take_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
+            "product:type": "Text(S01SSMGRH)",
+            "product:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",

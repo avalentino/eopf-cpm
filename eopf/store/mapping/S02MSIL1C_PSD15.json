@@ -2572,11 +2572,11 @@
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "tile_namespaces": {
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Tile_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "datastrip_namespaces": {
@@ -2584,7 +2584,7 @@
         "gml": "http://www.opengis.net/gml",
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
+        "n1": "https://psd-15.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1C_Datastrip_Metadata.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     },
     "manifest_template_path": {

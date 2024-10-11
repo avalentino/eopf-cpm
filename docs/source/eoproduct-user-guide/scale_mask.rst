@@ -49,10 +49,14 @@ Scale and mask configuration is handled through the variable attributes, they ar
 - ``scale_factor`` : scaling factor to apply/unapply.
 - ``add_offset`` : used for offsetting/unoffsetting after/before applying the scale factor.
 
-The scaling is    applied automatically on the EOVariable if one of the ``scale_factor`` or ``add_offset`` attributes are present in the ``EOVariable._data.attrs`` (Xarray attrs).
+The scaling is applied automatically on the EOVariable if one of the ``scale_factor`` or ``add_offset`` attributes are present in the ``EOVariable._data.attrs`` (Xarray attrs).
 Masking is   applied automatically on the EOVariable if one of ``valid_min`` or ``valid_max`` attributes are present in the ``EOVariable._attrs`` or if ``_FillValue is under EOVariable._data.atrs (Xarray attrs).
 Note that if the ``_FillValue`` is not provided as a parameter or available in EOVariable attributes a default value is computed via ``numpy.ma.default_fill_value`` for the specific data type of the EOVariable.
 Scaling/unscaling and masking can also be applied manually by the user, via calling the above mentioned methods
+
+The coordinates are also scaled (or un-scaled) based on their ``scale_factor`` and ``add_offset`` attributes, if either is present.
+The coordinates are also masked as per their ``fill_value``, ``valid_min`` and ``valid_max`` attributes, if attributes are present. If not, the fill_value is automatically set to numpy default fill value for coordinate data type.
+Masking is applied on all coordinates except index coordinates, at EOVariable masking.
 
 One can check if an EOVariable is masked or scaled via the following functions:
 - ``is_masked`` : return True if _FillValue is not among EOVariable._data.attrs and fill_value is among EOVariable._attrs else False
@@ -77,10 +81,41 @@ Usage examples
 .. jupyter-execute::
 
     import numpy as np
+    import dask.array as da
+    import xarray
     from eopf.product import EOVariable
 
+    # Create a 10x10 Dask array filled with ones
+    array_ones = da.ones((2, 2), chunks=(2, 2))
+
+    # Create a DataArray with coordinates for "rows" and "columns"
+    rows = da.arange(2, chunks=(2,))
+    columns = da.arange(2, chunks=(2,))
+    data_array = xarray.DataArray(array_ones, coords={"rows": rows, "columns": columns}, dims=["rows", "columns"])
+    data_array.name = ""
+    data_array.attrs["scale_factor"] = 10
+    data_array.attrs["add_offset"] = 1000
+    data_array.attrs["_FillValue"] = 10
+
+    # Define the new coordinate array
+    long_vals = da.linspace(-180000000, 180000000, 2, chunks=(2,))
+    longitude_2d = da.meshgrid(rows, long_vals)[1]  # the input coordinate data
+    # Create a masked array for longitude (meta)
+    longitude_meta = np.ma.masked_array(longitude_2d, mask=False)
+
+    # Add "longitude" coordinate to the DataArray
+    data_array = data_array.assign_coords(longitude=(("rows", "columns"), longitude_2d))
+    data_array.coords["longitude"].attrs = {
+        "fill_value": -2147483648,
+        "scale_factor": 1e-06,
+        "add_offset": 0.0,
+        "valid_max": 180000000,
+        "valid_min": -180000000,
+        "meta": longitude_meta,
+    }
+
     # create EOVariable
-    eov = EOVariable(name="", data=np.array([1, 2, 3, -1, 5]), attrs={"valid_min":0, "valid_max":4, "fill_value":10, "scale_factor":10, "add_offset": 1000})
+    eov = EOVariable(name="DummyEOVar", data=data_array, attrs={"valid_min":0, "valid_max":4, "fill_value":10, "scale_factor":10, "add_offset": 1000})
     eov
 
 .. jupyter-execute::
@@ -117,6 +152,11 @@ Usage examples
 
 .. jupyter-execute::
 
+    # check coordinate scaling
+    eov.coords["longitude"].compute().data
+
+.. jupyter-execute::
+
     # unscale
     eov.unscale()
 
@@ -130,6 +170,11 @@ Usage examples
 
     # check scaling
     eov.is_scaled
+
+.. jupyter-execute::
+
+    # check coordinate un-scaling
+    eov.coords["longitude"].compute().data
 
 Example for EOSafeStore:
 

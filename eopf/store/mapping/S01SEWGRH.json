@@ -1954,13 +1954,6 @@
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass",
-            "eopf:image_size": {
-                "name": "Text(MISSING)",
-                "start_offset": "to_int(0)",
-                "track_offset": "to_int(0)",
-                "rows": "to_int(0)",
-                "columns": "to_int(0)"
-            },
             "view:off_nadir": "to_float(0)",
             "view:incidence_angle": "to_float(0)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",

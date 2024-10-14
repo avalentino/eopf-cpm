@@ -8,24 +8,38 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.4.1 - Due date: 08/10/2024
+## Release 2.4.2 - Due date: 14/10/2024
 
 ### Description
 
-Corrective updates to 2.4.0
+2.4.1 corrections
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
-| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
+| 565 | closed | mask_and_scale not working with EOZarrStore |
 | 541 | closed | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
 
 
 
 # Future/unreleased milestones
+
+## Milestone 2.4.3 - Due date: 2024-10-14
+
+### Description
+
+
+Add Sentinel 1 L1 and L2 updated mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 575 | opened | Sentinel-1 L12 Mapping |
+
+
 
 ## Milestone 2.5.0 - Due date: Unknown
 
@@ -56,7 +70,7 @@ Templates mechanism for mappings
 ### Description
 
 
-Corrective updates to 2.4.0
+Corrective updates to 2.4.1
 ### Issues
 
 
@@ -64,7 +78,6 @@ Corrective updates to 2.4.0
 |-----|-----|-----|
 | 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
 | 572 | opened | Sentinel2 L1C and L2A Zarr naming incorrect |
-| 541 | opened | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
 
 
 
@@ -139,6 +152,33 @@ Fix 2.3.0 issues
 
 
 # Past releases
+
+## Release 2.4.1 - Release date: 08/10/2024
+
+### Description
+
+
+Fixes:
+- EOPF-CPM formatter raises exception when data value is NaN #577
+- Sentinel L1C and L2A Zarr naming incorrect #572
+- Downgrade eccodes to avoid test issues
+
+
+Features:
+- S2 L1C support for PSD 15 #541
+- POC : Use function to initialize EOProduct in SafeStore
+
+Docs:
+- Update of Mapping documentation
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | opened | Sentinel2 L1C and L2A Zarr naming incorrect |
+
+
 
 ## Release 2.4.0 - Release date: 25/09/2024
 

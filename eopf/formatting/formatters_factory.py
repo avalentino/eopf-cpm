@@ -53,6 +53,8 @@ class EOFormatterFactory(object):
                 ToBoolInt,
                 ToDetectors,
                 ToList,
+                ToListFloat,
+                ToListInt,
                 ToListStr,
                 ToMean,
                 ToPlatform,
@@ -79,6 +81,8 @@ class EOFormatterFactory(object):
             self.register_formatter(ToList)
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToListStr)
+            self.register_formatter(ToListInt)
+            self.register_formatter(ToListFloat)
             self.register_formatter(ToBoolInt)
             self.register_formatter(ToProcessingSoftware)
             self.register_formatter(ToAuto)

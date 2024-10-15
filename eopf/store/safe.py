@@ -37,6 +37,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_mask_and_scale,
     transformation_pack_bits,
     transformation_rechunk,
+    transformation_scale,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
@@ -236,6 +237,7 @@ class EOSafeStore(EOProductStore):
         ("transpose", transformation_transpose),
         ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
+        ("scale", transformation_scale),
         ("astype", transformation_astype),
         (
             "dimensions",

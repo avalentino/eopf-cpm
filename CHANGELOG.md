@@ -8,38 +8,22 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.4.2 - Due date: 14/10/2024
+## Release 2.4.3 - Due date: 15/10/2024
 
 ### Description
 
-2.4.1 corrections
+Update of Sentinel 1 L1 and L2 mappings
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 565 | closed | mask_and_scale not working with EOZarrStore |
-| 541 | closed | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
+| 575 | closed | Sentinel-1 L12 Mapping |
 
 
 
 # Future/unreleased milestones
-
-## Milestone 2.4.3 - Due date: 2024-10-14
-
-### Description
-
-
-Add Sentinel 1 L1 and L2 updated mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 575 | opened | Sentinel-1 L12 Mapping |
-
-
 
 ## Milestone 2.5.0 - Due date: Unknown
 
@@ -152,6 +136,22 @@ Fix 2.3.0 issues
 
 
 # Past releases
+
+## Release 2.4.2 - Release date: 14/10/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 565 | opened | mask_and_scale not working with EOZarrStore |
+| 541 | opened | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
+
+
 
 ## Release 2.4.1 - Release date: 08/10/2024
 

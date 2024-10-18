@@ -32,15 +32,21 @@ EXCEPTED_MAPPINGS = [
 
 TEST_LOGGER = get_test_logger()
 
-S01_PRODUCT_TYPES = {
-    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S01")
-}
-S02_PRODUCT_TYPES = {
-    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S02")
-}
-S03_PRODUCT_TYPES = {
-    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S03")
-}
+S01_PRODUCT_TYPES = [
+    (item.product_type, item.path.basename)
+    for item in EOPFMappingFactory().mapping_set
+    if item.product_type.startswith("S01")
+]
+S02_PRODUCT_TYPES = [
+    (item.product_type, item.path.basename)
+    for item in EOPFMappingFactory().mapping_set
+    if item.product_type.startswith("S02")
+]
+S03_PRODUCT_TYPES = [
+    (item.product_type, item.path.basename)
+    for item in EOPFMappingFactory().mapping_set
+    if item.product_type.startswith("S03")
+]
 
 # LIST_SAFE_TEST_PRODUCTS with DEFAULT_S3_CONFIG for SAFE legacy products
 LIST_SAFE_TEST_PRODUCTS = list_test_products_per_storage_format(None, "SAFE")
@@ -154,13 +160,15 @@ def load_eop(
 @pytest.mark.integration
 @pytest.mark.need_files
 @pytest.mark.parametrize(
-    "product_type",
-    S03_PRODUCT_TYPES,
+    "product_type, path_basename",
+    S02_PRODUCT_TYPES,
 )
 def test_load_eop(
     product_type: str,
+    path_basename: str,
 ):
-
+    # SAFE -> load -> EOP_S -> convert to -> ZARR -> load -> EOP_Z
+    #                 EOP_S == EOP_Z
     load_eop(
         test_data_folder=LIST_SAFE_TEST_PRODUCTS,
         storage_format="SAFE",

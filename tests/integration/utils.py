@@ -29,8 +29,8 @@ STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
 DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE = {"SAFE": "s3://cpm-input/cpm/gitlab_ci_test_data/", "ZARR": ""}
 
 DEFAULT_S3_CONFIG = {
-    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY
-    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY
+    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
+    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
     "client_kwargs": {
         "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
         "region_name": "sbg",

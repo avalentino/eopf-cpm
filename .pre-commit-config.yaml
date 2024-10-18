@@ -101,7 +101,6 @@ repos:
     - aiokafka ==0.8.1
     - pytz ==2024.1
     - Shapely ==2.0.2
-    - scipy ==1.13.0
     - importlib-metadata ==6.8.0
     - rio-cogeo == 5.3.0
     - toml ==0.10.2

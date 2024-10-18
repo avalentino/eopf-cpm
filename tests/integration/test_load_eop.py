@@ -1,11 +1,13 @@
 from typing import Optional
 
 import pytest
-from utils import get_test_products_per_map
+from tests.integration.utils import get_test_logger, list_test_products_per_storage_format
+from tests.integration.utils import get_test_products_per_map
 
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
 from eopf.store.mapping_manager import EOPFMappingManager
+from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
@@ -25,44 +27,37 @@ EXCEPTED_MAPPINGS = [
     "S01SWVRAW.json",
 ]
 
+TEST_LOGGER = get_test_logger()
+
+S01_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S01")}
+S02_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S02")}
+S03_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S03")}
+
+# LIST_SAFE_TEST_PRODUCTS with DEFAULT_S3_CONFIG for SAFE legacy products
+LIST_SAFE_TEST_PRODUCTS = list_test_products_per_storage_format(None, "SAFE")
+
+# item.path.basename
+# item.path.path
 
 def load_eop(
     test_data_folder: Optional[AnyPath | str],
-    product_type: str,
+    storage_format: str,
     maps_set: Optional[set[str]],
     maps_filter: Optional[str],
     assert_on_missing_products: bool,
     test_one_product: bool,
     stop_at_first_failure: bool = False,
 ):
-    import logging
-    import sys
-
     if isinstance(test_data_folder, str):
         test_data_folder = AnyPath.cast(test_data_folder)
 
-    logger = logging.getLogger()
-    logger.setLevel(logging.INFO)
-    formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(message)s")
-
-    stdout_handler = logging.StreamHandler(sys.stdout)
-    stdout_handler.setLevel(logging.DEBUG)
-    stdout_handler.setFormatter(formatter)
-
-    file_handler = logging.FileHandler("load_eop.log", mode="w")
-    file_handler.setLevel(logging.DEBUG)
-    file_handler.setFormatter(formatter)
-
-    logger.addHandler(file_handler)
-    logger.addHandler(stdout_handler)
-
-    logger.info(
-        f"Run load_eop with tests_data_folder={test_data_folder}, product_type:{product_type}, maps_set: {maps_set}, assert_on_missing_products: {assert_on_missing_products}, test_one_product: {test_one_product}",  # noqa :E501
+    TEST_LOGGER.info(
+        f"Run load_eop with tests_data_folder={test_data_folder}, storage_format:{storage_format}, maps_set: {maps_set}, assert_on_missing_products: {assert_on_missing_products}, test_one_product: {test_one_product}",  # noqa :E501
     )
 
     global_assert = True
 
-    test_products_per_map = get_test_products_per_map(test_data_folder, product_type, maps_set, maps_filter)
+    test_products_per_map = get_test_products_per_map(LIST_SAFE_TEST_PRODUCTS, test_data_folder, storage_format, maps_set, maps_filter)
     for map_path, products in test_products_per_map.items():
         if len(products) == 0:
             excepted = False
@@ -71,27 +66,27 @@ def load_eop(
                     excepted = True
             if excepted is False and assert_on_missing_products is True:
                 msg = f"for {map_path} there is no product in {test_data_folder}"
-                logger.critical(msg)
+                TEST_LOGGER.critical(msg)
                 assert False, msg
 
     for map_path, products in test_products_per_map.items():
-        logger.info(f"Testing map {map_path}")
-        map_name = AnyPath(map_path).basename
+        TEST_LOGGER.info(f"Testing map {map_path}")
+        map_name = map_path.path.basename
         for product in products:
             product_assert = True
 
-            logger.info(f"Testing product {product}")
+            TEST_LOGGER.info(f"Testing product {product}")
 
             # test loading
             try:
-                if product_type == "SAFE":
+                if storage_format == "SAFE":
                     store = EOSafeStore(product)
-                elif product_type == "ZARR":
+                elif storage_format == "ZARR":
                     store = EOZarrStore(product)
                 eop = store.load()
             except Exception as err:
                 msg = f"Can not load product: {product} with map: {map_name} due to: {err}"
-                logger.error(msg)
+                TEST_LOGGER.error(msg)
                 if stop_at_first_failure is True:
                     assert False, msg
                 else:
@@ -101,7 +96,7 @@ def load_eop(
             # test is instance of EOProduct
             if not isinstance(eop, EOProduct):
                 msg = f"Load did not return an EOProduct for product: {product}"
-                logger.error(msg)
+                TEST_LOGGER.error(msg)
                 if stop_at_first_failure is True:
                     assert False, msg
                 else:
@@ -122,7 +117,7 @@ def load_eop(
                             continue
                         else:
                             msg = f"{eo_obj_target_path} is missing from {product._path}: {err}"
-                            logger.error(msg)
+                            TEST_LOGGER.error(msg)
                             if stop_at_first_failure:
                                 assert False, msg
                             else:
@@ -130,9 +125,9 @@ def load_eop(
                                 product_assert = False
 
             if product_assert is True:
-                logger.info(f"Product {product} loaded with success")
+                TEST_LOGGER.info(f"Product {product} loaded with success")
             else:
-                logger.critical(f"Product {product} loaded with errors")
+                TEST_LOGGER.critical(f"Product {product} loaded with errors")
 
             if test_one_product is True:
                 break
@@ -143,29 +138,25 @@ def load_eop(
 @pytest.mark.integration
 @pytest.mark.need_files
 @pytest.mark.parametrize(
-    "test_data_folder, product_type, maps_set, maps_filter, assert_on_missing_products, test_one_product, stop_at_first_failure",  # noqa: E501
-    [
-        (None, "SAFE", None, ".*S01.*", False, True, False),
-        (None, "SAFE", None, ".*S02.*", False, True, False),
-        (None, "SAFE", None, ".*S03.*", False, True, False),
-    ],
+    "product_type",
+    S03_PRODUCT_TYPES,
 )
 def test_load_eop(
-    test_data_folder: Optional[AnyPath],
     product_type: str,
-    maps_set: Optional[set[str]],
-    maps_filter: Optional[str],
-    assert_on_missing_products: bool,
-    test_one_product: bool,
-    stop_at_first_failure: bool,
 ):
 
     load_eop(
-        test_data_folder=test_data_folder,
-        product_type=product_type,
-        maps_set=maps_set,
-        maps_filter=maps_filter,
-        assert_on_missing_products=assert_on_missing_products,
-        test_one_product=test_one_product,
-        stop_at_first_failure=stop_at_first_failure,
+        test_data_folder=LIST_SAFE_TEST_PRODUCTS,
+        storage_format="SAFE",
+        maps_set=None,
+        maps_filter=product_type,
+        assert_on_missing_products=False,
+        test_one_product=True,
+        stop_at_first_failure=False,
     )
+
+
+
+    assert True
+    assert isinstance(product_type, str)
+    

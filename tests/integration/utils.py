@@ -1,9 +1,9 @@
+import logging
 import os
+import sys
 from json import load
 from re import match
 from typing import Any, Optional
-import logging
-import sys
 
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_factory import EOPFMappingFactory
@@ -72,7 +72,7 @@ def get_test_products_per_map(
 
     #
     # test_products_list = list_test_products_per_storage_format(test_data_folder, storage_format)
-    
+
     products_per_map: dict[str, Any] = dict()
 
     # map_path is of type MapDescription
@@ -124,6 +124,7 @@ def get_legacy_products_per_map() -> dict[str, list[AnyPath]]:
 
     return legacy_products_per_map
 
+
 # Create a test logger
 def get_test_logger() -> logging.Logger:
 
@@ -141,5 +142,5 @@ def get_test_logger() -> logging.Logger:
 
     logger.addHandler(file_handler)
     logger.addHandler(stdout_handler)
-    
+
     return logger

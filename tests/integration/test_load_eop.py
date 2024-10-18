@@ -1,15 +1,18 @@
 from typing import Optional
 
 import pytest
-from tests.integration.utils import get_test_logger, list_test_products_per_storage_format
-from tests.integration.utils import get_test_products_per_map
 
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
-from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.mapping_factory import EOPFMappingFactory
+from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
+from tests.integration.utils import (
+    get_test_logger,
+    get_test_products_per_map,
+    list_test_products_per_storage_format,
+)
 
 # these mappings are under development, hence should not be tested
 EXCEPTED_MAPPINGS = [
@@ -29,15 +32,22 @@ EXCEPTED_MAPPINGS = [
 
 TEST_LOGGER = get_test_logger()
 
-S01_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S01")}
-S02_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S02")}
-S03_PRODUCT_TYPES = {item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S03")}
+S01_PRODUCT_TYPES = {
+    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S01")
+}
+S02_PRODUCT_TYPES = {
+    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S02")
+}
+S03_PRODUCT_TYPES = {
+    item.product_type for item in EOPFMappingFactory().mapping_set if item.product_type.startswith("S03")
+}
 
 # LIST_SAFE_TEST_PRODUCTS with DEFAULT_S3_CONFIG for SAFE legacy products
 LIST_SAFE_TEST_PRODUCTS = list_test_products_per_storage_format(None, "SAFE")
 
 # item.path.basename
 # item.path.path
+
 
 def load_eop(
     test_data_folder: Optional[AnyPath | str],
@@ -57,7 +67,13 @@ def load_eop(
 
     global_assert = True
 
-    test_products_per_map = get_test_products_per_map(LIST_SAFE_TEST_PRODUCTS, test_data_folder, storage_format, maps_set, maps_filter)
+    test_products_per_map = get_test_products_per_map(
+        LIST_SAFE_TEST_PRODUCTS,
+        test_data_folder,
+        storage_format,
+        maps_set,
+        maps_filter,
+    )
     for map_path, products in test_products_per_map.items():
         if len(products) == 0:
             excepted = False
@@ -155,8 +171,4 @@ def test_load_eop(
         stop_at_first_failure=False,
     )
 
-
-
-    assert True
     assert isinstance(product_type, str)
-    

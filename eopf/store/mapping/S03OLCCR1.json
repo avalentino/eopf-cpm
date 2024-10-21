@@ -176,7 +176,8 @@
             "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
@@ -192,35 +193,36 @@
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
             "providers": [
                 {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name",
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name)",
                     "roles": [
                         "Text(processor)"
                     ]
                 },
                 {
-                    "name": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@organisation",
+                    "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@organisation)",
                     "roles": [
                         "Text(producer)"
                     ]
                 }
             ],
             "product:type": "Text(S03OLCCR1)",
-            "product:timeline": "Text(NRT)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
-            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
+            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap       /xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier"
         },
         "links": [
             {
-                "rel": "Text(self)",
+                "rel": "Text(collection)",
                 "href": "Text(./.zattrs.json)",
                 "type": "Text(application/json)"
             }
         ],
-        "assets": []
+        "assets": {}
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",

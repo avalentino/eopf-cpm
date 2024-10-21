@@ -311,7 +311,7 @@ class EOContainer(EOObject):
             - Take the last character of "platform"  (A or B)
             - Take sat:relative_orbit (between 000 and 999)
             - Add "_"
-            - Take product:timeline: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+            - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
             - Generate CRC on 3 characters
             if mission specific provided :
             - Add "_"
@@ -325,6 +325,7 @@ class EOContainer(EOObject):
             "platform",
             "sat:relative_orbit",
             "product:timeliness_category",
+            "product:timeliness",
         ]
         filename = ""
         # get the properties attribute dict
@@ -358,14 +359,14 @@ class EOContainer(EOObject):
         platform_unit = attributes_dict_properties["platform"][-1]
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["product:timeline"] in ["NR", "NRT", "NRT-3h"]:
+        if attributes_dict_properties["product:timeliness_category"] in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["product:timeline"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif attributes_dict_properties["product:timeliness_category"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["product:timeline"] in ["NTC", "NT"]:
+        elif attributes_dict_properties["product:timeliness_category"] in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized product:timeline attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr("Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC")
         crc = np.random.randint(100, 999, 1)[0]
         if mission_specific is not None:
             mission_specific = f"_{mission_specific}"

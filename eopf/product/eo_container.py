@@ -324,7 +324,7 @@ class EOContainer(EOObject):
             "end_datetime",
             "platform",
             "sat:relative_orbit",
-            "product:timeline",
+            "product:timeliness_category",
         ]
         filename = ""
         # get the properties attribute dict

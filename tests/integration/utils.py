@@ -24,13 +24,20 @@ EXCEPTED_MAPPINGS = [
     "S01SWVRAW.json",
 ]
 
+# not supported
+EXCEPTED_SUFFIXES = [".tar", ".gz"]
+
 STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
 
-DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE = {"SAFE": "s3://cpm-input/cpm/gitlab_ci_test_data/", "ZARR": ""}
+DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE = {"SAFE": "s3://cpm-input/cpm/gitlab_ci_test_data/", 
+                                        "SAFE S01": "s3://cpm-input/cpm/s01/",
+                                        "SAFE S02": "s3://cpm-input/cpm/s02/",
+                                        "SAFE S03": "s3://cpm-input/cpm/s03/",
+                                        "ZARR": ""}
 
 DEFAULT_S3_CONFIG = {
-    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
-    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
+    "key": os.environ.get("S3_KEY"),  # EDIT WITH YOUR S3 KEY 
+    "secret": os.environ.get("S3_SECRET"),  # EDIT WITH YOUR S3 SECRET KEY 
     "client_kwargs": {
         "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
         "region_name": "sbg",
@@ -38,22 +45,24 @@ DEFAULT_S3_CONFIG = {
 }
 
 
-def list_test_products_per_storage_format(
+def get_test_products_list_per_product_type(
     test_data_folder: Optional[AnyPath] = None,
-    storage_format: str = "SAFE",
+    product_type: str = "SAFE", # storage format / product type as per DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE
 ) -> list[AnyPath]:
     if test_data_folder is None:
-        s3_path = DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE[storage_format]
+        s3_path = DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE[product_type]
         test_data_folder = AnyPath.cast(s3_path, **DEFAULT_S3_CONFIG)
-
     test_products: list[AnyPath] = test_data_folder.ls()
+    
+    # exclude products with the suffixes in EXCEPTED_SUFFIXES
+    test_products = [test_product for test_product in test_products 
+                     if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES))]
     return test_products
 
 
 def get_test_products_per_map(
-    test_products_list: list[AnyPath] = None,
     test_data_folder: Optional[AnyPath] = None,
-    storage_format: str = "SAFE",
+    product_type: str = "SAFE",
     maps_set: Optional[set[str]] = None,
     maps_filter: Optional[str] = None,
 ) -> dict[str, list[AnyPath]]:
@@ -64,25 +73,22 @@ def get_test_products_per_map(
     if maps_filter is not None:
         tmp_list = []
         for map in maps_set:
-            if match(maps_filter, map.product_type):
+            if match(maps_filter, map):
                 tmp_list.append(map)
         filtered_maps_set = set(tmp_list)
     else:
         filtered_maps_set = maps_set
 
-    #
-    # test_products_list = list_test_products_per_storage_format(test_data_folder, storage_format)
-
+    test_products = get_test_products_list_per_product_type(test_data_folder, product_type)
     products_per_map: dict[str, Any] = dict()
 
-    # map_path is of type MapDescription
     for map_path in filtered_maps_set:
-        map_fspath = map_path.path
+        map_fspath = AnyPath(map_path)
         with map_fspath.open(mode="r") as map_obj:
             map = load(map_obj)
             map_recognition = map["recognition"]["filename_pattern"]
         products_per_map[map_path] = []
-        for product in test_products_list:
+        for product in test_products:
             product_name = product.basename
             if match(map_recognition, product_name):
                 products_per_map[map_path].append(product)
@@ -144,3 +150,13 @@ def get_test_logger() -> logging.Logger:
     logger.addHandler(stdout_handler)
 
     return logger
+
+# Get a test product as per the provided mapping content
+def get_test_product(
+    test_products_list: list[AnyPath],
+    mapping_content: dict[str, Any], # MappingContentType
+) -> AnyPath | None:
+    for product in test_products_list:
+        if EOPFMappingFactory().guess_can_read(mapping_content, product):
+            return product # Return the first product that matches the given mmapping_content
+    return None # Return None if no product matches the condition

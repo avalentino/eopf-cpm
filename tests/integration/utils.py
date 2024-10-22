@@ -38,9 +38,12 @@ DEFAULT_S3_CONFIG = {
     },  # EDIT WITH YOUR CLIENT_KWARGS
 }
 
-DEFAULT_S3_TEST_PRODUCTS_PATHS = [AnyPath.cast("s3://cpm-input/cpm/s01/", **DEFAULT_S3_CONFIG), 
-                               AnyPath.cast("s3://cpm-input/cpm/s02/", **DEFAULT_S3_CONFIG), 
-                               AnyPath.cast("s3://cpm-input/cpm/s03/", **DEFAULT_S3_CONFIG)]
+DEFAULT_S3_TEST_PRODUCTS_PATHS = [
+    AnyPath.cast("s3://cpm-input/cpm/s01/", **DEFAULT_S3_CONFIG),
+    AnyPath.cast("s3://cpm-input/cpm/s02/", **DEFAULT_S3_CONFIG),
+    AnyPath.cast("s3://cpm-input/cpm/s03/", **DEFAULT_S3_CONFIG),
+]
+
 
 def get_test_products_list(
     test_data_folder: Optional[Union[AnyPath, list[AnyPath]]] = None,
@@ -53,10 +56,11 @@ def get_test_products_list(
         test_products: list[AnyPath] = list()
         for product_list in test_data_folder:
             test_products.extend(product_list.ls())
-    
+
     # exclude products with the suffixes in EXCEPTED_SUFFIXES
-    test_products = [test_product for test_product in test_products 
-                     if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES))]
+    test_products = [
+        test_product for test_product in test_products if set(test_product.suffixes).isdisjoint(set(EXCEPTED_SUFFIXES))
+    ]
     return test_products
 
 
@@ -151,12 +155,13 @@ def get_test_logger() -> logging.Logger:
 
     return logger
 
+
 # Get a test product as per the provided mapping content
 def get_test_product(
     test_products_list: list[AnyPath],
-    mapping_content: dict[str, Any], # MappingContentType
+    mapping_content: dict[str, Any],  # MappingContentType
 ) -> AnyPath | None:
     for product in test_products_list:
         if EOPFMappingFactory().guess_can_read(mapping_content, product):
-            return product # Return the first product that matches the given mmapping_content
-    return None # Return None if no product matches the condition
+            return product  # Return the first product that matches the given mmapping_content
+    return None  # Return None if no product matches the condition

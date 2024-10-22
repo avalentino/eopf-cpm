@@ -1,10 +1,8 @@
-from typing import Optional
-
 import pytest
 
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
-from eopf.store.mapping_factory import EOPFMappingFactory, MapDescription
+from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
@@ -24,20 +22,17 @@ DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(None)
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S01") and 
-        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S01") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S02_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S02") and 
-        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S02") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S03_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if (item.product_type.startswith("S03") and 
-        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+    if (item.product_type.startswith("S03") and set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 
 SUPPORTED_PRODUCT_TYPES = [
@@ -46,6 +41,7 @@ SUPPORTED_PRODUCT_TYPES = [
     if set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS))
 ]
 
+
 def load_eop(
     storage_format: str,
     product_type: str,
@@ -53,27 +49,33 @@ def load_eop(
     test_products_list: list[AnyPath],
     stop_at_first_failure: bool = False,
 ) -> EOProduct:
-    
+
     TEST_LOGGER.info(f"Testing mapping for product type {product_type}, processing version {processing_version}")
 
     # Get the mapping content associated with product type and product version
     try:
         mapping_content = EOPFMappingFactory().get_mapping(
-            product_type=product_type, processing_version=processing_version)
+            product_type=product_type,
+            processing_version=processing_version,
+        )
     except Exception as err:
-            msg = (f"Unable to get mapping content for product type: {product_type},"
-                   f" processing version: {processing_version} due to: {err}")
-            TEST_LOGGER.error(msg)
-            assert False
+        msg = (
+            f"Unable to get mapping content for product type: {product_type},"
+            f" processing version: {processing_version} due to: {err}"
+        )
+        TEST_LOGGER.error(msg)
+        assert False
 
     # Check for the existence of at least one product for the given mapping
     test_product = get_test_product(
-        test_products_list=test_products_list, 
+        test_products_list=test_products_list,
         mapping_content=mapping_content,
     )
     if test_product is None:
-        msg = (f"For product type: {product_type}, processing version: {processing_version} "
-               f"there is no product in TODO !!! ")
+        msg = (
+            f"For product type: {product_type}, processing version: {processing_version} "
+            f"there is no product in TODO !!! "
+        )
         TEST_LOGGER.error(msg)
     assert test_product is not None
 
@@ -88,11 +90,14 @@ def load_eop(
             store = EOSafeStore(test_product)
         elif storage_format == "ZARR":
             store = EOZarrStore(test_product)
-        
+
         # load the product
         eop = store.load()
     except Exception as err:
-        msg = f"Can not load product: {test_product} with product type {product_type}, processing version {processing_version} due to: {err}"
+        msg = (
+            f"Can not load product: {test_product} with product type {product_type}, "
+            f"processing version {processing_version} due to: {err}"
+        )
         TEST_LOGGER.error(msg)
         if stop_at_first_failure is True:
             assert False, msg
@@ -111,7 +116,7 @@ def load_eop(
             product_assert = False
 
     # Test eo_objects as per mapping description
-    mapping, _ = EOPFMappingManager().parse_mapping(test_product) # first, get mapping from product
+    mapping, _ = EOPFMappingManager().parse_mapping(test_product)  # first, get mapping from product
     for eo_obj_description in mapping["data_mapping"]:
         eo_obj_target_path: str = eo_obj_description["target_path"]
         if not eo_obj_target_path.startswith("attrs:") and not eo_obj_target_path.startswith("coords:"):
@@ -128,7 +133,7 @@ def load_eop(
                     else:
                         global_assert = False
                         product_assert = False
-    
+
     # Product load result
     if product_assert is True:
         TEST_LOGGER.info(f"Product {test_product} loaded with success")
@@ -137,6 +142,7 @@ def load_eop(
     assert global_assert
 
     return eop
+
 
 @pytest.mark.integration
 @pytest.mark.need_files
@@ -153,8 +159,6 @@ def test_SAFE_load_to_eop_to_zarr(
 
     """
 
-
-
     # Test product loading
     eoProduct = load_eop(
         storage_format="SAFE",
@@ -167,5 +171,5 @@ def test_SAFE_load_to_eop_to_zarr(
     # Save to ZARR
 
     # Load the ZARR product -> eop
-    
+
     assert isinstance(eoProduct, EOProduct)

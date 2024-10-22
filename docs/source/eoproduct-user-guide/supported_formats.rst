@@ -24,6 +24,10 @@ Product support status:
 
 .. note::
 
+  We only support products under the responsability of ESA; hence, marine products are not supported as they are under the responsability of EUMETSAT.
+
+.. note::
+
    Functionalities that are not implemented but planned for the near future are marked with the sign ``(+)``
 
 ========================  =============  =============  ===============  ============  ============

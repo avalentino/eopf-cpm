@@ -30,8 +30,8 @@ STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
 EXCEPTED_SUFFIXES = [".tar", ".gz"]
 
 DEFAULT_S3_CONFIG = {
-    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
-    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
+    "key": os.environ.get("S3_KEY"),  # EDIT WITH YOUR S3 KEY
+    "secret": os.environ.get("S3_SECRET"),  # EDIT WITH YOUR S3 SECRET KEY
     "client_kwargs": {
         "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
         "region_name": "sbg",

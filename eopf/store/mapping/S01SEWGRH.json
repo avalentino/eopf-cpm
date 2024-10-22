@@ -41,7 +41,8 @@
                         "processing_information": "@#copy{'map':'<SELF[annotations_metadata/processing_information]>'}#@",
                         "image_information": "@#copy{'map':'<SELF[annotations_metadata/image_information]>'}#@",
                         "swath_merging": "@#copy{'map':'<SELF[annotations_metadata/swath_merging]>'}#@",
-                        "reference_replica": "@#copy{'map':'<SELF[annotations_metadata/reference_replica]>'}#@"
+                        "reference_replica": "@#copy{'map':'<SELF[annotations_metadata/reference_replica]>'}#@",
+                        "eopf_category": "Text(eoproduct)"
                     },
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
@@ -1951,7 +1952,7 @@
                 }
             ],
             "mission": "Text(Sentinel-1)",
-            "product:type": "Text(S01SIWGRH)",
+            "product:type": "Text(S01SEWGRH)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
@@ -1984,7 +1985,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eoproduct)",
+        "eopf_category": "Text(eocontainer)",
         "title": "Text(MISSING)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
         "data_take_id": "to_int(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:missionDataTakeID)",

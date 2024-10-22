@@ -9,28 +9,41 @@ from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 from tests.integration.utils import (
+    EXCEPTED_MAPPINGS,
     get_test_logger,
     get_test_product,
-    get_test_products_list_per_product_type,
+    get_test_products_list,
 )
 
 # Initialize the Test logger
 TEST_LOGGER = get_test_logger()
 
+# Get the default test products
+DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(None)
+
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if item.product_type.startswith("S01")
+    if (item.product_type.startswith("S01") and 
+        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S02_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if item.product_type.startswith("S02")
+    if (item.product_type.startswith("S02") and 
+        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
 ]
 S03_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
     for item in EOPFMappingFactory().mapping_set
-    if item.product_type.startswith("S03")
+    if (item.product_type.startswith("S03") and 
+        set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS)))
+]
+
+SUPPORTED_PRODUCT_TYPES = [
+    (item.product_type, item.processing_version)
+    for item in EOPFMappingFactory().mapping_set
+    if set(item.path.basename).isdisjoint(set(EXCEPTED_MAPPINGS))
 ]
 
 def load_eop(
@@ -129,9 +142,9 @@ def load_eop(
 @pytest.mark.need_files
 @pytest.mark.parametrize(
     "product_type, processing_version",
-    S01_PRODUCT_TYPES,
+    SUPPORTED_PRODUCT_TYPES,
 )
-def test_SAFE_S01_load_to_eop_to_zarr(
+def test_SAFE_load_to_eop_to_zarr(
     product_type: str,
     processing_version: str,
 ):
@@ -139,80 +152,15 @@ def test_SAFE_S01_load_to_eop_to_zarr(
     Test Strategy:
 
     """
-    # get test products
-    test_products_list = get_test_products_list_per_product_type(None, "SAFE S01")
+
+
 
     # Test product loading
     eoProduct = load_eop(
         storage_format="SAFE",
         product_type=product_type,
         processing_version=processing_version,
-        test_products_list=test_products_list,
-        stop_at_first_failure=False,
-    )
-
-    # Save to ZARR
-
-    # Load the ZARR product -> eop
-    
-    assert isinstance(eoProduct, EOProduct)
-
-
-@pytest.mark.integration
-@pytest.mark.need_files
-@pytest.mark.parametrize(
-    "product_type, processing_version",
-    S02_PRODUCT_TYPES,
-)
-def test_SAFE_S02_load_to_eop_to_zarr(
-    product_type: str,
-    processing_version: str,
-):
-    """
-    Test Strategy:
-
-    """
-    # get test products
-    test_products_list = get_test_products_list_per_product_type(None, "SAFE S02")
-
-    # Test product loading
-    eoProduct = load_eop(
-        storage_format="SAFE",
-        product_type=product_type,
-        processing_version=processing_version,
-        test_products_list=test_products_list,
-        stop_at_first_failure=False,
-    )
-
-    # Save to ZARR
-
-    # Load the ZARR product -> eop
-
-    assert isinstance(eoProduct, EOProduct)
-
-@pytest.mark.integration
-@pytest.mark.need_files
-@pytest.mark.parametrize(
-    "product_type, processing_version",
-    S03_PRODUCT_TYPES,
-)
-def test_SAFE_S03_load_to_eop_to_zarr(
-    product_type: str,
-    processing_version: str,
-):
-    """
-    Test Strategy:
-
-    """
-    # get test products
-    test_products_list = get_test_products_list_per_product_type(None, "SAFE S03")
-
-    # Test product loading
-    eoProduct = load_eop(
-        storage_format="SAFE",
-        product_type=product_type,
-        processing_version=processing_version,
-        test_products_list=test_products_list,
+        test_products_list=DEFAULT_TEST_PRODUCTS_LIST,
         stop_at_first_failure=False,
     )
 

@@ -68,7 +68,8 @@ def product() -> EOProduct:
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "product:timeline": "NR",
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
                 },
             }
     return product
@@ -84,7 +85,8 @@ def container(product) -> EOContainer:
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "product:timeline": "NR",
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
         },
     }
     return cont
@@ -100,7 +102,8 @@ def nested_container(product) -> EOContainer:
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "product:timeline": "NR",
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
         },
     }
     nest_cont = EOContainer("nested", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
@@ -262,7 +265,8 @@ def test_hierarchy_html(container: EOContainer):
                     "stac_discovery": {
                         "properties": {
                             "end_datetime": "2021-01-01T01:01:01",
-                            "product:timeline": "NR",
+                            "product:timeliness_category": "NR",
+                            "product:timeliness": "PT3H",
                             "product:type": "S02MSIL1C",
                             "platform": "S2B",
                             "sat:relative_orbit": 128,
@@ -280,7 +284,8 @@ def test_hierarchy_html(container: EOContainer):
                     "links": ["product_name"],
                     "properties": {
                         "end_datetime": "2021-01-01T01:01:01",
-                        "product:timeline": "NR",
+                        "product:timeliness_category": "NR",
+                        "product:timeliness": "PT3H",
                         "product:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,

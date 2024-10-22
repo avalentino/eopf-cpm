@@ -2793,7 +2793,8 @@
             "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "id": "n1:General_Info/Product_Info/PRODUCT_URI",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/safe:footPrint/gml:coordinates)",
@@ -2820,7 +2821,8 @@
                     ]
                 }
             ],
-            "product:timeline": "Text(NRT)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
             "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
             "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
             "product:type": "Text(S02MSIL2A)",
@@ -2829,12 +2831,12 @@
             "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "Text(2015-028A)",
-            "sci:doi": "n1:General_Info/Product_Info/PRODUCT_DOI",
-            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
-            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
+            "sci:doi": "to_sci_doi(n1:General_Info/Product_Info/PRODUCT_DOI)",
             "processing:lineage": "Text(IPF L2A processor)",
             "processing:facility": "Text(ESA)",
-            "processing:software": "Text({'name':'Sentinel-2 IPF', 'version':''})",
+            "processing:software": {
+                "Sentinel-2 IPF": "Text( )"
+            },
             "processing:level": "Text(L2A)",
             "eopf:resolutions": {
                 "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
@@ -2902,95 +2904,109 @@
                     "name": "Text(snow or ice)",
                     "percent": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)"
                 }
-            ],
-            "eo:bands": [
-                {
-                    "name": "Text(01)",
-                    "common_name": "Text(coastal)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0']"
-                },
-                {
-                    "name": "Text(02)",
-                    "common_name": "Text(blue)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.065)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1']"
-                },
-                {
-                    "name": "Text(03)",
-                    "common_name": "Text(green)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.035)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2']"
-                },
-                {
-                    "name": "Text(04)",
-                    "common_name": "Text(red)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3']"
-                },
-                {
-                    "name": "Text(05)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4']"
-                },
-                {
-                    "name": "Text(06)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.015)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5']"
-                },
-                {
-                    "name": "Text(07)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6']"
-                },
-                {
-                    "name": "Text(08)",
-                    "common_name": "Text(NIR)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.105)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7']"
-                },
-                {
-                    "name": "Text(8A)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8']"
-                },
-                {
-                    "name": "Text(09)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.020)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9']"
-                },
-                {
-                    "name": "Text(10)",
-                    "common_name": "Text(cirrus)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.030)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10']"
-                },
-                {
-                    "name": "Text(11)",
-                    "common_name": "Text(swir16)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.090)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11']"
-                },
-                {
-                    "name": "Text(12)",
-                    "common_name": "Text(swir22)",
-                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
-                    "full_width_half_max": "to_float(0.180)",
-                    "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12']"
-                }
             ]
+        },
+        "links": [
+            {
+                "rel": "Text(self)",
+                "href": "Text(./.zattrs.json)",
+                "type": "Text(application/json)"
+            }
+        ],
+        "assets": {
+            "analytic": {
+                "href": "Text(null)",
+                "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+                "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
+                "eo:bands": [
+                    {
+                        "name": "Text(01)",
+                        "common_name": "Text(coastal)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.020)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0']"
+                    },
+                    {
+                        "name": "Text(02)",
+                        "common_name": "Text(blue)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.065)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1']"
+                    },
+                    {
+                        "name": "Text(03)",
+                        "common_name": "Text(green)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.035)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2']"
+                    },
+                    {
+                        "name": "Text(04)",
+                        "common_name": "Text(red)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.030)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3']"
+                    },
+                    {
+                        "name": "Text(05)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.015)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4']"
+                    },
+                    {
+                        "name": "Text(06)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.015)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5']"
+                    },
+                    {
+                        "name": "Text(07)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.020)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6']"
+                    },
+                    {
+                        "name": "Text(08)",
+                        "common_name": "Text(nir)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.105)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7']"
+                    },
+                    {
+                        "name": "Text(8A)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.020)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8']"
+                    },
+                    {
+                        "name": "Text(09)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.020)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9']"
+                    },
+                    {
+                        "name": "Text(10)",
+                        "common_name": "Text(cirrus)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.030)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10']"
+                    },
+                    {
+                        "name": "Text(11)",
+                        "common_name": "Text(swir16)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.090)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11']"
+                    },
+                    {
+                        "name": "Text(12)",
+                        "common_name": "Text(swir22)",
+                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
+                        "full_width_half_max": "to_float(0.180)",
+                        "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12']"
+                    }
+                ]
+            }
         }
     },
     "other_metadata": {

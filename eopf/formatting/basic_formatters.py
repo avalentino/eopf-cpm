@@ -63,7 +63,10 @@ class ToLowerStr(EOAbstractFormatter):
             When formatting can not be carried out
         """
         try:
-            return str(input).lower()
+            if isinstance(input, list) and len(input) == 1:
+                return str(input[0]).lower()
+            else:
+                return str(input).lower()
         except Exception as e:
             raise FormattingError(f"{e}")
 
@@ -293,7 +296,7 @@ class ToAuto(EOAbstractFormatter):
     # docstr-coverage: inherited
     name = "auto"
 
-    def _format(self, input: Any) -> Any:
+    def _format(self, input: str) -> Any:
         """Convert input to whatever it should be
 
         Parameters
@@ -312,5 +315,36 @@ class ToAuto(EOAbstractFormatter):
         """
         try:
             return literal_eval(input)
+        except Exception as e:
+            raise FormattingError(f"{e}")
+
+
+class ToCorrectedDateISO8601(EOAbstractFormatter):
+    """Formatter to correct the date given as string"""
+
+    name = "corrected_Date_ISO8601"
+
+    def _format(self, input: str) -> Any:
+        """This formatter should be used when the date has to be corrected.
+        A real case would be for missing characters such as 'Z' which stands for UTC
+
+        Parameters
+        ----------
+        input: string
+
+        Returns
+        ----------
+        string
+
+        Raises
+        ----------
+        FormattingError
+            When formatting can not be carried out
+        """
+        try:
+            if input and input[-1] != "Z":
+                return input + "Z"
+            else:
+                return input
         except Exception as e:
             raise FormattingError(f"{e}")

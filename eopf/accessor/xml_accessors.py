@@ -42,7 +42,13 @@ from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
 from eopf.formatting.misc_formatters import Text, ToImageSize
-from eopf.formatting.xml_formatters import ToProcessingHistory, ToProcessingSoftware
+from eopf.formatting.xml_formatters import (
+    ToProcessingHistory,
+    ToProcessingSoftware,
+    ToProductTimeliness,
+    ToProviders,
+    ToSatOrbitState,
+)
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -747,6 +753,7 @@ class XMLManifestAccessor(EOAccessor):
         Any:
             output of the data getters either xml, netCDF
         """
+
         # parse the path
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(path)
 
@@ -767,13 +774,45 @@ class XMLManifestAccessor(EOAccessor):
                 return formatter.format(xpath)
             elif formatter_name in [ToProcessingSoftware.name]:
                 try:
-                    data = self._get_single_xml_raw_data(xpath).attrib
+                    dict_attrib = self._get_single_xml_raw_data(xpath).attrib
+                    data = {dict_attrib["name"]: dict_attrib["version"]}
                 except Exception as e:
                     self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
-                    data = {"name": "", "version": ""}
-
-                return str(data)
-
+                    data = {"": ""}
+                return data
+            elif formatter_name in [ToProductTimeliness.name]:
+                # read https://github.com/stac-extensions/product/blob/main/README.md
+                timeliness_category = self._get_single_xml_data(xpath)
+                to_timeliness_map = {
+                    "NR": "PT3H",
+                    "NRT": "PT3H",
+                    "NRT-3h": "PT3H",
+                    "ST": "PT36H",
+                    "24H": "PT24H",
+                    "STC": "PT36H",
+                    "Fast-24h": "PT24H",
+                    "AL": "Null",
+                    "NT": "P1M",
+                    "NTC": "P1M",
+                }
+                return to_timeliness_map[timeliness_category]
+            elif formatter_name in [ToSatOrbitState.name]:
+                try:
+                    data = self._get_xml_data(xpath)
+                    if isinstance(data, list) and data and len(data) == 1:
+                        # has usage for S1 products
+                        return data[0].lower()
+                    return data
+                except Exception as e:
+                    self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+                    return "No data about orbit state"
+            elif formatter_name in [ToProviders.name]:
+                try:
+                    provider_info = self._get_single_xml_data(xpath)
+                    return provider_info if provider_info else "No data about provider"
+                except Exception as e:
+                    self.LOGGER.debug(f"Invalid xpath {xpath} : {e}")
+                    return "No data about provider"
             elif formatter_name == IsOptional.name:
                 try:
                     data = self._get_single_xml_data(xpath)
@@ -791,7 +830,7 @@ class XMLManifestAccessor(EOAccessor):
                                 return wf.format(nested_data)
                             else:
                                 if len(nested_data) > 0:
-                                    return wf.format(nested_data[0])  # type: ignore
+                                    return wf.format(nested_data[0])
                     except Exception as e:
                         self.LOGGER.debug(f"Invalid xpath {wxpth} : {e}")
                     # Else, if there is no nested wrapper and data is empty, return is_optional()

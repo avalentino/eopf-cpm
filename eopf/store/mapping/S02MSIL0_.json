@@ -358,7 +358,8 @@
             "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "id": "/xmlns:Inventory_Metadata/xmlns:File_ID",
         "collection": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
@@ -369,7 +370,7 @@
             "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
             "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
-            "platform": "to_str_lower(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
+            "platform": "to_platform(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
             "mission": "Text(Sentinel-2)",
             "providers": [
@@ -390,20 +391,24 @@
             "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
             "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
             "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
-            "product:timeline": "Text(NRT)",
-            "sat:absolute_orbit": "/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number",
-            "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "sat:orbit_state": "n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION",
-            "sat:platform_international_designator": "Text(2015-028A)"
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(PT3H)",
+            "sat:absolute_orbit": "to_int(/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number)",
+            "sat:relative_orbit": "to_int(to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER))",
+            "sat:orbit_state": "to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION)",
+            "sat:platform_international_designator": "Text(2015-028A)",
+            "processing:software": {
+                "Sentinel-2 IPF": "Text( )"
+            }
         },
         "links": [
             {
-                "rel": "Text(self)",
+                "rel": "Text(collection)",
                 "href": "Text(./.zattrs.json)",
                 "type": "Text(application/json)"
             }
         ],
-        "assets": []
+        "assets": {}
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",

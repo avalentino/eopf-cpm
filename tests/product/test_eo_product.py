@@ -62,7 +62,8 @@ def product() -> EOProduct:
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "product:timeline": "NR",
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
                 },
             }
 
@@ -106,7 +107,8 @@ def product() -> EOProduct:
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "product:timeline": "NR",
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
                 },
             }
     return product
@@ -613,7 +615,8 @@ def test_hierarchy_html(product: EOProduct):
                         "processing:version": "04.00",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
-                        "product:timeline": "NR",
+                        "product:timeliness_category": "NR",
+                        "product:timeliness": "PT3H",
                         "product:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,

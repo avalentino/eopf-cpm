@@ -8,22 +8,25 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.4.3 - Due date: 15/10/2024
+## Release 2.4.4 - Due date: 22/10/2024
 
 ### Description
 
-Update of Sentinel 1 L1 and L2 mappings
+Corrections on previous 2.4.x and stac_discovery fixes for all Sentinel mappings
+
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 575 | closed | Sentinel-1 L12 Mapping |
+| 584 | closed | S3A_SL_2_FRP conversion to ZARR fails 'eopf.exceptions.errors.StoreLoadFailure: cannot access local variable 'ds' where it is not associated with a value' |
+| 583 | closed | S3B_SL_2_LST failure during conversion to ZARR 'sequence item 0: expected str instance, NoneType found' |
 
 
 
 # Future/unreleased milestones
+
 
 ## Milestone 2.5.0 - Due date: Unknown
 
@@ -36,6 +39,7 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
+| 581 | opened | Upgrade xarray to latest version when upgrading the EOPF. |
 | 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
 | 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
 | 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
@@ -137,12 +141,33 @@ Fix 2.3.0 issues
 
 # Past releases
 
+## Release 2.4.3 - Release date: 15/10/2024
+
+### Description
+
+
+Features:
+- Sentinel L1 and L2 mapping updates
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 575 | opened | Sentinel-1 L12 Mapping |
+
+
+
 ## Release 2.4.2 - Release date: 14/10/2024
 
 ### Description
 
 
+Fixes:
+- Mask and Scale correction on the EOZarrSTore
+- S2 L1C support for PSD 15
 
+Feature:
+- Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration
 ### Issues
 
 

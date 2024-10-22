@@ -3,7 +3,7 @@ import os
 import sys
 from json import load
 from re import match
-from typing import Any, Optional
+from typing import Any, Optional, Union
 
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_factory import EOPFMappingFactory
@@ -24,35 +24,35 @@ EXCEPTED_MAPPINGS = [
     "S01SWVRAW.json",
 ]
 
+STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
+
 # not supported
 EXCEPTED_SUFFIXES = [".tar", ".gz"]
 
-STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
-
-DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE = {"SAFE": "s3://cpm-input/cpm/gitlab_ci_test_data/", 
-                                        "SAFE S01": "s3://cpm-input/cpm/s01/",
-                                        "SAFE S02": "s3://cpm-input/cpm/s02/",
-                                        "SAFE S03": "s3://cpm-input/cpm/s03/",
-                                        "ZARR": ""}
-
 DEFAULT_S3_CONFIG = {
-    "key": os.environ.get("S3_KEY"),  # EDIT WITH YOUR S3 KEY 
-    "secret": os.environ.get("S3_SECRET"),  # EDIT WITH YOUR S3 SECRET KEY 
+    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
+    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
     "client_kwargs": {
         "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
         "region_name": "sbg",
     },  # EDIT WITH YOUR CLIENT_KWARGS
 }
 
+DEFAULT_S3_TEST_PRODUCTS_PATHS = [AnyPath.cast("s3://cpm-input/cpm/s01/", **DEFAULT_S3_CONFIG), 
+                               AnyPath.cast("s3://cpm-input/cpm/s02/", **DEFAULT_S3_CONFIG), 
+                               AnyPath.cast("s3://cpm-input/cpm/s03/", **DEFAULT_S3_CONFIG)]
 
-def get_test_products_list_per_product_type(
-    test_data_folder: Optional[AnyPath] = None,
-    product_type: str = "SAFE", # storage format / product type as per DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE
+def get_test_products_list(
+    test_data_folder: Optional[Union[AnyPath, list[AnyPath]]] = None,
 ) -> list[AnyPath]:
     if test_data_folder is None:
-        s3_path = DEFAULT_TEST_PRODUCTS_PATHS_PER_TYPE[product_type]
-        test_data_folder = AnyPath.cast(s3_path, **DEFAULT_S3_CONFIG)
-    test_products: list[AnyPath] = test_data_folder.ls()
+        test_data_folder = DEFAULT_S3_TEST_PRODUCTS_PATHS
+    if isinstance(test_data_folder, AnyPath):
+        test_products: list[AnyPath] = test_data_folder.ls()
+    else:
+        test_products: list[AnyPath] = list()
+        for product_list in test_data_folder:
+            test_products.extend(product_list.ls())
     
     # exclude products with the suffixes in EXCEPTED_SUFFIXES
     test_products = [test_product for test_product in test_products 
@@ -79,7 +79,7 @@ def get_test_products_per_map(
     else:
         filtered_maps_set = maps_set
 
-    test_products = get_test_products_list_per_product_type(test_data_folder, product_type)
+    test_products = get_test_products_list(test_data_folder)
     products_per_map: dict[str, Any] = dict()
 
     for map_path in filtered_maps_set:

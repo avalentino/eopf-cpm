@@ -248,6 +248,8 @@ class EONetCDFStore3(EOProductStore):
             datatype=eo_obj.dtype,
             dimensions=eo_obj.dims,
             fill_value=fill_value,
+            compression="zlib",
+            complevel=3,
         )
         # set the attrs
         for k in eo_obj.attrs:

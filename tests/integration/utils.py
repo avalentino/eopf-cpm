@@ -30,8 +30,8 @@ STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}
 EXCEPTED_SUFFIXES = [".tar", ".gz"]
 
 DEFAULT_S3_CONFIG = {
-    "key": os.environ.get("S3_KEY"),  # EDIT WITH YOUR S3 KEY
-    "secret": os.environ.get("S3_SECRET"),  # EDIT WITH YOUR S3 SECRET KEY
+    "key": "7bc728bf78ec4fd59da9a0f1bee8fd0a",  # EDIT WITH YOUR S3 KEY os.environ.get("S3_KEY")
+    "secret": "1925a340b4314097bb6e8163b62f3511",  # EDIT WITH YOUR S3 SECRET KEY os.environ.get("S3_SECRET")
     "client_kwargs": {
         "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/",
         "region_name": "sbg",
@@ -154,14 +154,3 @@ def get_test_logger() -> logging.Logger:
     logger.addHandler(stdout_handler)
 
     return logger
-
-
-# Get a test product as per the provided mapping content
-def get_test_product(
-    test_products_list: list[AnyPath],
-    mapping_content: dict[str, Any],  # MappingContentType
-) -> AnyPath | None:
-    for product in test_products_list:
-        if EOPFMappingFactory().guess_can_read(mapping_content, product):
-            return product  # Return the first product that matches the given mmapping_content
-    return None  # Return None if no product matches the condition

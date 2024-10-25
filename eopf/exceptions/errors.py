@@ -139,6 +139,10 @@ class EOStoreException(Exception):
     """Parent exception for all store exceptions"""
 
 
+class EONetCDFStoreError(EOStoreException):
+    """When an error is raised by the EONetCDFStore"""
+
+
 class EOStoreInvalidRequestError(EOStoreException):
     """When a bad request has been done in an eostore"""
 

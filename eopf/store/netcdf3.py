@@ -1,4 +1,4 @@
-from json import JSONDecodeError, dumps, loads
+from ast import literal_eval
 from pathlib import PurePosixPath
 from typing import Any, Dict, Iterator, MutableMapping, Optional, Union
 
@@ -6,7 +6,7 @@ import netCDF4 as nc
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
+from eopf.exceptions.errors import EONetCDFStoreError, EOStoreProductAlreadyExistsError
 from eopf.exceptions.warnings import EONetCDFStoreWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.eo_object import EOObject
@@ -90,9 +90,9 @@ class EONetCDFStore3(EOProductStore):
     def _get_eopf_category(self, ds: nc.Dataset) -> Optional[str]:
         try:
             serialised_other_metadata = ds.getncattr["other_metadata"]
-            other_metadata: MutableMapping[str, Any] = loads(serialised_other_metadata)
+            other_metadata: MutableMapping[str, Any] = self._decode_attrs(serialised_other_metadata)
             return other_metadata.get("eopf_category", None)
-        except (AttributeError, JSONDecodeError):
+        except (AttributeError,):
             return None
 
     def is_group(self, path: str) -> bool:
@@ -224,89 +224,218 @@ class EONetCDFStore3(EOProductStore):
 
     @staticmethod
     def _encode_attrs(attrs: MutableMapping[str, Any]) -> str:
-        """Encode eoobj attrs values"""
-        return dumps(attrs)
+        """Encode eoobj attrs as string
+        Note that dtypes will be lost.
+
+        Parameters
+        ----------
+        attrs : MutableMapping[str, Any]
+            attributes
+
+        Returns
+        -------
+        str
+
+        Raises
+        -------
+        EONetCDFStoreError
+
+        """
+        try:
+            return str(attrs)
+        except Exception as err:
+            raise EONetCDFStoreError(f"Can not encode attrs due to: {err}")
 
     @staticmethod
     def _decode_attrs(attrs: str) -> MutableMapping[str, Any]:
-        """Decode eoobj attrs values"""
-        return loads(attrs)
+        """Decode encoded attrs as MutableMapping
+
+        Parameters
+        ----------
+        attrs : str
+            attributes in string representation
+
+        Returns
+        -------
+        MutableMapping[str, Any]
+
+        Raises
+        -------
+        EONetCDFStoreError
+
+        """
+
+        try:
+            return literal_eval(attrs)
+        except Exception as err:
+            raise EONetCDFStoreError(f"Can not decode attrs due to: {err}")
 
     def _write_eov(
         self,
-        eopath: PurePosixPath,
         eo_obj: EOVariable,
         parent_ds: nc.Dataset,
+        eo_path: PurePosixPath,
     ) -> None:
-        var_name = eopath.name
-        if "fill_value" in eo_obj.attrs:
-            fill_value = eo_obj.attrs["fill_value"]
-        else:
-            fill_value = None
-        var = parent_ds.createVariable(
-            varname=var_name,
-            datatype=eo_obj.dtype,
-            dimensions=eo_obj.dims,
-            fill_value=fill_value,
-            compression="zlib",
-            complevel=3,
-        )
-        # set the attrs
-        for k in eo_obj.attrs:
-            var.setncattr(k, eo_obj.attrs[k])
-        # set the data
-        var[:] = eo_obj.data.data.compute()
+        """Write EOVariable as netCDF4 variable
+
+        Parameters
+        ----------
+        eo_path : PurePosixPath
+        eo_obj: EOVariable
+        parent_ds: nc.Dataset
+
+        Raises
+        -------
+        EONetCDFStoreError
+
+        """
+        try:
+
+            var_name = eo_path.name
+            if "fill_value" in eo_obj.attrs:
+                # netCDF4 uses _FillValue attr instead of fill_value as defined in EOVariables
+                # hence, we need to explicitly pass fill_value as parameter to variable creation
+                fill_value = eo_obj.attrs["fill_value"]
+            else:
+                fill_value = None
+            var = parent_ds.createVariable(
+                varname=var_name,
+                datatype=eo_obj.dtype,
+                dimensions=eo_obj.dims,
+                fill_value=fill_value,
+                compression="zlib",
+                complevel=3,
+            )
+            # set the attrs
+            for k in eo_obj.attrs:
+                var.setncattr(k, eo_obj.attrs[k])
+            # set the data
+            var[:] = eo_obj.data.data.compute()
+
+        except Exception as err:
+            raise EONetCDFStoreError(f"Can not write EOVariable {eo_path} as netCDF4 variable due to: {err}")
 
     def _write_eog(
         self,
-        eopath: PurePosixPath,
         eo_obj: EOGroup,
+        root_ds: nc.Dataset,
+        eo_path: PurePosixPath,
     ) -> None:
-        if self._root_ds is None:
-            return
+        """Write EOGroup as netCDF4 Group
 
-        cur_ds: nc.Dataset = self._root_ds.createGroup(eopath)
-        for k in eo_obj.attrs:
-            encoded_attr_value = self._encode_attrs(eo_obj.attrs[k])
-            cur_ds.setncattr(k, encoded_attr_value)
+        Parameters
+        ----------
+        eo_path : PurePosixPath
+        eo_obj: EOGroup
+        root_ds: nc.Dataset
 
-        for dim_name, dim_size in eo_obj.data.sizes.items():
-            cur_ds.createDimension(dim_name, dim_size)
+        Raises
+        -------
+        EONetCDFStoreError
 
-        for var_name, var in eo_obj.variables:
-            self._write_eov(PurePosixPath(var.path), var, cur_ds)
+        """
 
-        for group_name, group in eo_obj.groups:
-            self._write_eog(PurePosixPath(group.path), group)
+        try:
+            # create group
+            if str(eo_path) == "/":
+                cur_ds: nc.Dataset = root_ds
+            else:
+                cur_ds = root_ds.createGroup(eo_path)
+
+            # set group attrs
+            for k in eo_obj.attrs:
+                encoded_attr_value = self._encode_attrs(eo_obj.attrs[k])
+                cur_ds.setncattr(k, encoded_attr_value)
+
+            # set group dimensions
+            for dim_name, dim_size in eo_obj.data.sizes.items():
+                cur_ds.createDimension(dim_name, dim_size)
+
+            # add current EOGroup's EOVariables under the current netCDF4 group
+            for var_name, var in eo_obj.variables:
+                sub_eo_path = eo_path / var_name
+                self._write_eov(var, cur_ds, sub_eo_path)
+
+            # add current EOGroup's sub-EOGroups under the current netCDF4 group
+            for sub_group_name, sub_group in eo_obj.groups:
+                sub_eo_path = eo_path / sub_group_name
+                self._write_eog(sub_group, root_ds, sub_eo_path)
+
+        except Exception as err:
+            raise EONetCDFStoreError(f"Can not write EOGroup {eo_path} as netCDF4 group due to: {err}")
 
     def _write_eoc(
         self,
         eo_obj: EOContainer,
+        root_ds: nc.Dataset,
+        eo_path: PurePosixPath = PurePosixPath("/"),
     ) -> None:
-        if self._root_ds is None:
-            return
 
-        self._root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
+        if str(eo_path) == "/":
+            # EOProduct is not inside any EOContainer
+            # hence, it is represented as a netCDF4 Dataset
+            cur_ds = root_ds
+        else:
+            # EOProduct is inside an EOContainer
+            # hence, it is represented as a netCDF4 group
+            cur_ds = root_ds.createGroup(str(eo_path))
+
+        # set attrs
         for k in eo_obj.attrs:
             encoded_attr_value = self._encode_attrs(eo_obj.attrs[k])
-            self._root_ds.setncattr(k, encoded_attr_value)
+            cur_ds.setncattr(k, encoded_attr_value)
 
-        self._root_ds.close()
+        # iterate over sub-containers and/or sub-products
+        for k in eo_obj.keys():
+            sub_eo_path = eo_path / k
+            sub_eo_obj = eo_obj[k]
+            if isinstance(sub_eo_obj, EOProduct):
+                self._write_eop(sub_eo_obj, root_ds, sub_eo_path)
+            else:
+                # EOContainer
+                self._write_eoc(sub_eo_obj, root_ds, sub_eo_path)
 
     def _write_eop(
         self,
         eo_obj: EOProduct,
+        root_ds: nc.Dataset,
+        eo_path: PurePosixPath = PurePosixPath("/"),
     ) -> None:
+        """Write EOGroup as netCDF4 Group
 
-        self._root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
-        for k in eo_obj.attrs:
-            encoded_attr_value = self._encode_attrs(eo_obj.attrs[k])
-            self._root_ds.setncattr(k, encoded_attr_value)
+        Parameters
+        ----------
+        eo_obj: EOProduct
+        root_ds: nc.Dataset
 
-        for group_name, group in eo_obj.groups:
-            self._write_eog(PurePosixPath(group.path), group)
+        Raises
+        -------
+        EONetCDFStoreError
 
-        self._root_ds.close()
+        """
+        try:
+
+            if str(eo_path) == "/":
+                # EOProduct is not inside any EOContainer
+                # hence, it is represented as a netCDF4 Dataset
+                cur_ds = root_ds
+            else:
+                # EOProduct is inside an EOContainer
+                # hence, it is represented as a netCDF4 group
+                cur_ds = root_ds.createGroup(eo_path)
+
+            # set attrs
+            for k in eo_obj.attrs:
+                encoded_attr_value = self._encode_attrs(eo_obj.attrs[k])
+                cur_ds.setncattr(k, encoded_attr_value)
+
+            # add current EOProduct's EOGroups under the current netCDF4 group/Dataset
+            for group_name, group in eo_obj.groups:
+                sub_eo_path = eo_path / group_name
+                self._write_eog(group, cur_ds, sub_eo_path)
+
+        except Exception as err:
+            raise EONetCDFStoreError(f"Can not write EOProduct as netCDF4 group due to: {err}")
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """
@@ -354,36 +483,43 @@ class EONetCDFStore3(EOProductStore):
                 if self._mode in {OpeningMode.UPDATE, OpeningMode.APPEND}:
                     raise FileNotFoundError("TBD")
 
+            root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
+
             if isinstance(__value, EOProduct):
                 __value.clean_short_names_in_variables()
                 __value.dump_short_names_to_variables()
-                self._write_eop(__value)
+                self._write_eop(__value, root_ds)
             else:
-                self._write_eoc(__value)
+                self._write_eoc(__value, root_ds)
 
         elif isinstance(__value, EOGroup):
 
-            if not self.url.isfile():
+            if not self.url.isdir():
                 raise FileNotFoundError("TBD")
-            group_eopath = PurePosixPath(__key)
-            if group_eopath.name == "":
+            group_eo_path = PurePosixPath(__key)
+            if group_eo_path.name == "":
                 raise KeyError("eog name must be defined")
-            self._write_eog(group_eopath, __value)
+            file_name = group_eo_path.name + self.EXTENSION
+            self.url = self.url / file_name
+            root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
+            self._write_eog(__value, root_ds, PurePosixPath("/"))
 
         elif isinstance(__value, EOVariable):
 
-            self._root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
-
-            if not self.url.isfile():
+            if not self.url.isdir():
                 raise FileNotFoundError("TBD")
-            var_eopath = PurePosixPath(__key)
-            if var_eopath.name == "":
+            var_eo_path = PurePosixPath(__key)
+            if var_eo_path.name == "":
                 raise KeyError("eovar name must be defined")
-            group_eopath = var_eopath.parent
-            self._write_eov(var_eopath, __value, self._root_ds)
+            file_name = var_eo_path.name + self.EXTENSION
+            self.url = self.url / file_name
+            root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
+            self._write_eov(__value, root_ds, var_eo_path)
 
         else:
             self._logger.warning("Only EOProducts, EOContainer, EOGroup and EOVariable can be written")
+
+        root_ds.close()
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -418,7 +554,7 @@ class EONetCDFStore3(EOProductStore):
 # from eopf.common.constants import OpeningMode
 # p = AnyPath("/home/abecheru/wrk/sentinels_test_data/s03/
 # S3B_OL_1_EFR____20230506T015316_20230506T015616_20230711T065802_0180_079_117______LR1_D_NR_003.SEN3/")
-# ss = EOSafeStore(p, mask_and_scale=True)
+# ss = EOSafeStore(p, mask_and_scale=False)
 # eop = ss.load()
 # ns = EONetCDFStore3("/tmp")
 # ns.open(mode=OpeningMode.CREATE_OVERWRITE)

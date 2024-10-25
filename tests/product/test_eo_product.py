@@ -111,6 +111,11 @@ def product() -> EOProduct:
                     "product:timeliness": "PT3H",
                 },
             }
+
+            product.short_names = {
+                "b01_60m": "measurements/reflectance/r60m/b01",
+                "b02_10m": "measurements/reflectance/r10m/b02",
+            }
     return product
 
 
@@ -163,7 +168,7 @@ def test_product_is_root(product):
     indirect=True,
 )
 def test_copy_product(product):
-    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    product.measurements["/measurements/reflectance/r60m/b01"] = EOVariable("b01_60m")
     assert len(product.relative_path) == 0
 
     product_cp = copy(product)
@@ -174,8 +179,8 @@ def test_copy_product(product):
         assert_eoobject_equal(item, item_cp)
 
     product_dcp = deepcopy(product)
-    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectances_60m/b01_60m"]
-    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectance/r60m/b01"]
+    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectance/r60m/b01"]
     assert_eoobject_equal(product, product_dcp)
     for item, item_cp in zip(product.walk(), product_dcp.walk()):
         assert item is not item_cp
@@ -218,9 +223,9 @@ def test_browse_product(product):
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
-    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    product.measurements["/measurements/reflectance/r60m/b01"] = EOVariable("b01_60m")
     print(product.short_names)
-    assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
+    assert product.b01_60m is product["/measurements/reflectance/r60m/b01"]
     with pytest.raises(AttributeError):
         product.b01_xm
     with pytest.raises(AttributeError):
@@ -675,7 +680,7 @@ def test_eovariable_graph(product, OUTPUT_DIR):
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
         (
-            lazy_fixture("S03OLCEFR_MAPPING"),
+            lazy_fixture("S03MWRL0__MAPPING"),
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
     ],
@@ -949,19 +954,19 @@ def test_short_names_with_standard_eop():
     assert len(product.short_names) == 0
 
     # Set product type and version
-    product.set_type_and_version("S02MSIL1C", "04.00")
+    product.set_type_and_version("S03MWRL0_", "TODO")
 
     # check short names is not empty
     assert len(product.short_names) > 0
     tmp_dict = dict()
-    for record in EOPFMappingManager().parse_shortnames(product_type="S02MSIL1C", processing_version="04.00"):
+    for record in EOPFMappingManager().parse_shortnames(product_type="S03MWRL0_", processing_version="TODO"):
         short_name = record[0]
         abs_path = record[1]
         tmp_dict[short_name] = abs_path
     assert tmp_dict == product.short_names
 
     # build second product with a type and version, and check short_names is not empty
-    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C", processing_version="04.00")
+    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S03MWRL0_", processing_version="TODO")
     assert len(product.short_names) > 0
     assert product.short_names == tmp_dict
 

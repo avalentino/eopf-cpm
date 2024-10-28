@@ -804,7 +804,7 @@ class EOSafeStore(EOProductStore):
             ) as e:
                 raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
             if not issubclass(finalize_class, EOSafeFinalize):
-                raise StoreOpenFailure(f"{finalize_class} is not implementing EOSafeInit")
+                raise StoreOpenFailure(f"{finalize_class} is not implementing EOSafeFinalize")
             self._eo_finalize_function = finalize_class()
 
     def _extract_internal_data_structures(self) -> None:

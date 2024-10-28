@@ -2492,7 +2492,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eocontainer)",
+        "eopf_category": "Text(eoproduct)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
     },
     "osw_attributes": {
@@ -2519,8 +2519,7 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": "oswNoiseCorrection",
         "l2rp_version": "Text(Product prototype)",
-        "osw_status": "oswStatus",
-        "eopf_category": "Text(eoproduct)"
+        "osw_status": "oswStatus"
     },
     "owi_attributes": {
         "title": "Text(Sentinel-1 OCN OWI Product)",
@@ -2546,8 +2545,7 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": "owiNoiseCorrection",
         "l2rp_version": "Text(Product prototype)",
-        "owi_status": "owiStatus",
-        "eopf_category": "Text(eoproduct)"
+        "owi_status": "owiStatus"
     },
     "rvl_attributes": {
         "title": "Text(Sentinel-1 OCN RVL Product)",
@@ -2570,8 +2568,7 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": false,
         "l2rp_version": "Product prototype",
-        "rvl_status": "rvlStatus",
-        "eopf_category": "Text(eoproduct)"
+        "rvl_status": "rvlStatus"
     },
     "legacy": {
         "stac_discovery": {

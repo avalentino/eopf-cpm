@@ -441,6 +441,22 @@ class EONetCDFStore3(EOProductStore):
         except Exception as err:
             raise EONetCDFStoreError(f"Can not write EOProduct as netCDF4 group due to: {err}")
 
+    def _check_overwrite(self) -> None:
+        """
+        Checks if one can overwrite an existing file
+
+        Raises
+        -------
+        EOStoreProductAlreadyExistsError
+        """
+        if self.url.exists():
+            if self._mode == OpeningMode.CREATE:
+                raise EOStoreProductAlreadyExistsError(
+                    f"Product {self.url} already exists and {self._mode} mode doesn't allow overwriting",
+                )
+            if self._mode == OpeningMode.CREATE_OVERWRITE:
+                self.url.rm()
+
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """
         Writes and EOProduct/EOGroup to disk
@@ -458,7 +474,7 @@ class EONetCDFStore3(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._logger.warning(
                 f"Functionality not available in current mode: {self._mode}",
                 EONetCDFStoreWarning,
@@ -475,17 +491,7 @@ class EONetCDFStore3(EOProductStore):
                 else:
                     product_name_with_extension = __key
             self.url = self.url / product_name_with_extension
-
-            if self.url.exists():
-                if self._mode == OpeningMode.CREATE:
-                    raise EOStoreProductAlreadyExistsError(
-                        f"Product {self.url} already exists and {self._mode} mode doesn't allow overwriting",
-                    )
-                if self._mode == OpeningMode.CREATE_OVERWRITE:
-                    self.url.rm()
-            else:
-                if self._mode in {OpeningMode.UPDATE, OpeningMode.APPEND}:
-                    raise FileNotFoundError("TBD")
+            self._check_overwrite()
 
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
 
@@ -507,6 +513,7 @@ class EONetCDFStore3(EOProductStore):
             else:
                 file_name = __key
             self.url = self.url / file_name
+            self._check_overwrite()
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
             self._write_eog(__value, root_ds, ROOT_PATH)
 
@@ -521,6 +528,7 @@ class EONetCDFStore3(EOProductStore):
             else:
                 file_name = __key
             self.url = self.url / file_name
+            self._check_overwrite()
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
             self._write_eov(__value, root_ds, ROOT_PATH)
 

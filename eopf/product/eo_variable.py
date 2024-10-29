@@ -213,6 +213,68 @@ class EOVariable(
         self._data: xarray.DataArray = xda_data
         return xarray_attrs
 
+    def __eq__(self, other: object) -> bool:  # type: ignore
+        # Check if the other object is an instance of EOVariable
+        if not isinstance(other, EOVariable):
+            return False
+
+        # compare name
+        if not self.name == other.name:
+            return False  # names are different
+
+        # compare dimensions
+        if not self.dims == other.dims:
+            return False
+
+        # compare attributes
+        for attr_key in self.attrs:
+            if attr_key in other.attrs:
+                # compare
+                if not self.attrs[attr_key] == other.attrs[attr_key]:
+                    return False
+            else:
+                return False  # attr key not found in the other EOVariable
+
+        # compare data attributes
+        for data_attr_key in self.data.attrs:
+            if data_attr_key in other.data.attrs:
+                # compare
+                data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
+                if isinstance(data_attr_cond, bool):
+                    if not data_attr_cond:
+                        return False  # data attributes are different
+                else:
+                    if not data_attr_cond.all():
+                        return False  # data attributes are different
+            else:
+                return False  # attribute key not found in the other EOVariable
+
+        # compare data data
+        if not (self.data.data == other.data.data).all().compute():
+            return False  #
+
+        # compare data coordinates
+        for coord_key in self.data.coords:
+            if coord_key not in other.data.coords:
+                return False  # coordinate key in self not found in other
+            if not (self.data.coords[coord_key].compute().data == other.data.coords[coord_key].compute().data).all():
+                return False  # coordinates data is different
+            for coord_attr_key in self.data.coords[coord_key].attrs:
+                if coord_attr_key in other.data.coords[coord_key].attrs:
+                    coord_attr_cond = (
+                        self.data.coords[coord_key].attrs[coord_attr_key]
+                        == other.data.coords[coord_key].attrs[coord_attr_key]
+                    )
+                    if isinstance(coord_attr_cond, bool):
+                        if not coord_attr_cond:
+                            return False  # coordinate attributes are different
+                    else:
+                        if not coord_attr_cond.all():
+                            return False  # coordinate attributes are different
+                else:
+                    return False  # coordinate attr key not found in the other EOVariable coordinate
+        return True
+
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         # let the current data working with their dimensions
         attrs = copy.deepcopy(self.attrs)

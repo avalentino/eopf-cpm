@@ -14,7 +14,7 @@ from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 
 NETCDF_PRODUCT_FORMAT = "netcdf"
-EOV_ATTRS = "eov_attrs"
+ROOT_PATH = PurePosixPath("/")
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -290,8 +290,12 @@ class EONetCDFStore3(EOProductStore):
 
         """
         try:
+            if eo_path == ROOT_PATH:
+                # set dataset dimensions from EOVar dimensions
+                for dim_name, dim_size in eo_obj.data.sizes.items():
+                    parent_ds.createDimension(dim_name, dim_size)
 
-            var_name = eo_path.name
+            var_name = eo_obj.name
             if "fill_value" in eo_obj.attrs:
                 # netCDF4 uses _FillValue attr instead of fill_value as defined in EOVariables
                 # hence, we need to explicitly pass fill_value as parameter to variable creation
@@ -313,7 +317,7 @@ class EONetCDFStore3(EOProductStore):
             var[:] = eo_obj.data.data.compute()
 
         except Exception as err:
-            raise EONetCDFStoreError(f"Can not write EOVariable {eo_path} as netCDF4 variable due to: {err}")
+            raise EONetCDFStoreError(f"Can not write EOVariable {var_name} as netCDF4 variable due to: {err}")
 
     def _write_eog(
         self,
@@ -337,7 +341,7 @@ class EONetCDFStore3(EOProductStore):
 
         try:
             # create group
-            if str(eo_path) == "/":
+            if eo_path == ROOT_PATH:
                 cur_ds: nc.Dataset = root_ds
             else:
                 cur_ds = root_ds.createGroup(eo_path)
@@ -368,10 +372,10 @@ class EONetCDFStore3(EOProductStore):
         self,
         eo_obj: EOContainer,
         root_ds: nc.Dataset,
-        eo_path: PurePosixPath = PurePosixPath("/"),
+        eo_path: PurePosixPath = ROOT_PATH,
     ) -> None:
 
-        if str(eo_path) == "/":
+        if eo_path == ROOT_PATH:
             # EOProduct is not inside any EOContainer
             # hence, it is represented as a netCDF4 Dataset
             cur_ds = root_ds
@@ -399,7 +403,7 @@ class EONetCDFStore3(EOProductStore):
         self,
         eo_obj: EOProduct,
         root_ds: nc.Dataset,
-        eo_path: PurePosixPath = PurePosixPath("/"),
+        eo_path: PurePosixPath = ROOT_PATH,
     ) -> None:
         """Write EOGroup as netCDF4 Group
 
@@ -415,7 +419,7 @@ class EONetCDFStore3(EOProductStore):
         """
         try:
 
-            if str(eo_path) == "/":
+            if eo_path == ROOT_PATH:
                 # EOProduct is not inside any EOContainer
                 # hence, it is represented as a netCDF4 Dataset
                 cur_ds = root_ds
@@ -496,25 +500,29 @@ class EONetCDFStore3(EOProductStore):
 
             if not self.url.isdir():
                 raise FileNotFoundError("TBD")
-            group_eo_path = PurePosixPath(__key)
-            if group_eo_path.name == "":
-                raise KeyError("eog name must be defined")
-            file_name = group_eo_path.name + self.EXTENSION
+            if len(__key) == 0:
+                raise KeyError("__key must not be empty")
+            if not __key.endswith(self.EXTENSION):
+                file_name = __key + self.EXTENSION
+            else:
+                file_name = __key
             self.url = self.url / file_name
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
-            self._write_eog(__value, root_ds, PurePosixPath("/"))
+            self._write_eog(__value, root_ds, ROOT_PATH)
 
         elif isinstance(__value, EOVariable):
 
             if not self.url.isdir():
                 raise FileNotFoundError("TBD")
-            var_eo_path = PurePosixPath(__key)
-            if var_eo_path.name == "":
-                raise KeyError("eovar name must be defined")
-            file_name = var_eo_path.name + self.EXTENSION
+            if len(__key) == 0:
+                raise KeyError("__key must not be empty")
+            if not __key.endswith(self.EXTENSION):
+                file_name = __key + self.EXTENSION
+            else:
+                file_name = __key
             self.url = self.url / file_name
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
-            self._write_eov(__value, root_ds, var_eo_path)
+            self._write_eov(__value, root_ds, ROOT_PATH)
 
         else:
             self._logger.warning("Only EOProducts, EOContainer, EOGroup and EOVariable can be written")

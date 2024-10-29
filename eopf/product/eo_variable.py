@@ -281,6 +281,9 @@ class EOVariable(
                     return False  # coordinate attr key not found in the other EOVariable coordinate
         return True
 
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
+
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         # let the current data working with their dimensions
         attrs = copy.deepcopy(self.attrs)

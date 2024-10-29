@@ -219,7 +219,7 @@ class EOVariable(
         self._data: xarray.DataArray = xda_data
         return xarray_attrs
 
-    def __eq__(self, other: object) -> bool:  # type: ignore
+    def __eq__(self, other: Any) -> bool:
         # Check if the other object is an instance of EOVariable
         if not isinstance(other, EOVariable):
             return False

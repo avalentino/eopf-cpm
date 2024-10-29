@@ -333,7 +333,7 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_name}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#azimuthTime",
+                "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#azimuthTime",
                 "target_path": "coords:replica_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {

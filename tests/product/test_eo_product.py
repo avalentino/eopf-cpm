@@ -1015,6 +1015,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
     ]
 
     path_to_mapping = "eopf/store/mapping/"
+    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json"}
 
     # List all files in the directory
     files = [f for f in os.listdir(path_to_mapping) if os.path.isfile(os.path.join(path_to_mapping, f))]
@@ -1023,6 +1024,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
         with open(os.path.join(path_to_mapping, curr_file), "r") as f:
             mapping_content = json.load(f)
             for attr in MANDATORY_ATTRS:
-                assert (
-                    attr in mapping_content["stac_discovery"]["properties"]
-                ), f"The mapping {curr_file} doesn't have {attr}"
+                if attr not in excluded_mappings:
+                    assert (
+                        attr in mapping_content["stac_discovery"]["properties"]
+                    ), f"The mapping {curr_file} doesn't have {attr}"

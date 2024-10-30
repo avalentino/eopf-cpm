@@ -501,6 +501,7 @@ class EONetCDFStore3(EOProductStore):
                 self._write_eop(__value, root_ds)
             else:
                 self._write_eoc(__value, root_ds)
+            root_ds.close()
 
         elif isinstance(__value, EOGroup):
 
@@ -516,6 +517,7 @@ class EONetCDFStore3(EOProductStore):
             self._check_overwrite()
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
             self._write_eog(__value, root_ds, ROOT_PATH)
+            root_ds.close()
 
         elif isinstance(__value, EOVariable):
 
@@ -531,11 +533,10 @@ class EONetCDFStore3(EOProductStore):
             self._check_overwrite()
             root_ds = nc.Dataset(self.url.path, "w", diskless=True, persist=True)
             self._write_eov(__value, root_ds, ROOT_PATH)
+            root_ds.close()
 
         else:
             self._logger.warning("Only EOProducts, EOContainer, EOGroup and EOVariable can be written")
-
-        root_ds.close()
 
     def __getitem__(self, key: str) -> "EOObject":
         """

@@ -14,12 +14,16 @@ from eopf.common.file_utils import AnyPath
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable  # noqa: F401
 from eopf.store.netcdf3 import EONetCDFStore3
 from eopf.store.safe import EOSafeStore
-from tests.data_retrieval import S3_CONFIG_REAL
+from tests.data_retrieval import S3_CONFIG_REAL  # noqa: F401
 
 # TODO: change all local paths to s3 bucket paths when all tests are ready
 
 # Paths to s3 files to test:
 # s3://cpm-input/cpm/s03/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3
+# AnyPath(
+#            "s3://cpm-input/cpm/s03/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",  # noqa: E501
+#            **dict(S3_CONFIG_REAL),
+#        )
 
 # Paths to local files to test:
 # ../data/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3
@@ -29,7 +33,16 @@ def recursive_traversal_eop(netcdf_node: netCDF4.Dataset, safe_node: EOContainer
     """
     Walk recursively through the structure of the netCDF dataset and EOObject to compare them
     """
-    if isinstance(netcdf_node, netCDF4.Dataset):
+    breakpoint()
+    if isinstance(netcdf_node, (netCDF4.Dataset, netCDF4.Group)):
+        if isinstance(safe_node, EOProduct):
+            assert literal_eval(netcdf_node.getncattr("stac_discovery")) == literal_eval(
+                str(safe_node.attrs["stac_discovery"]),
+            )
+            assert literal_eval(netcdf_node.getncattr("other_metadata")) == literal_eval(
+                str(safe_node.attrs["other_metadata"]),
+            )
+        # TODO: Check for attrs at EOVariable level
         for group in netcdf_node.groups:
             # group == str | group node in netCDF4 is not an EOGroup!
             # but a collection which can be (container, product, group)
@@ -65,10 +78,7 @@ def get_product(request):
 @pytest.mark.parametrize(
     "get_product",
     [
-        AnyPath(
-            "s3://cpm-input/cpm/s03/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",  # noqa: E501
-            **dict(S3_CONFIG_REAL),
-        ),
+        "../data/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",  # noqa: E501
     ],
     indirect=True,
 )

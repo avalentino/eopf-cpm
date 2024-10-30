@@ -16,6 +16,8 @@ from eopf.store.netcdf3 import EONetCDFStore3
 from eopf.store.safe import EOSafeStore
 from tests.data_retrieval import S3_CONFIG_REAL
 
+# TODO: change all local paths to s3 bucket paths when all tests are ready
+
 # Paths to s3 files to test:
 # s3://cpm-input/cpm/s03/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3
 
@@ -23,31 +25,54 @@ from tests.data_retrieval import S3_CONFIG_REAL
 # ../data/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3
 
 
-@pytest.fixture
-def get_s3_bucket_product(request):
-    path = AnyPath(request.param, **dict(S3_CONFIG_REAL))
-    ss = EOSafeStore(path)
-    product = ss.load()
-    return product
+def recursive_traversal_eop(netcdf_node: netCDF4.Dataset, safe_node: EOContainer | EOProduct | EOGroup) -> None:
+    """
+    Walk recursively through the structure of the netCDF dataset and EOObject to compare them
+    """
+    if isinstance(netcdf_node, netCDF4.Dataset):
+        for group in netcdf_node.groups:
+            # group == str | group node in netCDF4 is not an EOGroup!
+            # but a collection which can be (container, product, group)
+            assert group in safe_node
+            recursive_traversal_eop(netcdf_node[group], safe_node[group])
+
+        for variable in netcdf_node.variables:
+            assert variable in safe_node
 
 
 @pytest.fixture
-def get_local_product(request):
-    local_path = request.param
-    ss = EOSafeStore(local_path)
-    product = ss.load()
-    return product
+def get_product(request):
+    """
+    Use to retrieve a product or container locally or from S3
+    """
+    # one local path for a single product
+    if isinstance(request.param, AnyPath | str):
+        path = request.param
+        ss = EOSafeStore(path)
+        product = ss.load()
+        return product
+    # a list with multiple local paths of products
+    elif isinstance(request.param, list):
+        products = []
+        for path in request.param:
+            ss = EOSafeStore(path)
+            product = ss.load()
+            products.append(product)
+        return products
 
 
 # @pytest.mark.unit
 @pytest.mark.parametrize(
-    "get_local_product",
+    "get_product",
     [
-        "../data/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",
+        AnyPath(
+            "s3://cpm-input/cpm/s03/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",  # noqa: E501
+            **dict(S3_CONFIG_REAL),
+        ),
     ],
     indirect=True,
 )
-def test_write_eop_to_netcdf(get_local_product):
+def test_write_eop_to_netcdf(get_product):
     """
     Tests that the writing process to a NetCDF file of a product is working properly
     It creates the file and it also deletes it after the test ends
@@ -58,10 +83,15 @@ def test_write_eop_to_netcdf(get_local_product):
 
         ns = EONetCDFStore3(temp_dir)
         ns.open(mode=OpeningMode.CREATE)
-        ns[netcdf_file_name] = get_local_product
+        ns[netcdf_file_name] = get_product
 
         # check if the file exist
         assert os.path.exists(os.path.join(temp_dir, netcdf_file_name))
+
+        ds = netCDF4.Dataset(os.path.join(temp_dir, netcdf_file_name), mode="r")
+
+        # check that the netCDF is correctly written as structure
+        recursive_traversal_eop(ds, get_product)
 
 
 # @pytest.mark.unit
@@ -149,13 +179,34 @@ def test_write_netcdf_group(group):
 
 # @pytest.mark.unit
 @pytest.mark.parametrize(
-    "container",
-    [EOContainer("test_container")],
+    "get_product",
+    [
+        [
+            "../data/S3A_OL_0_EFR____20221101T162118_20221101T162318_20221101T180111_0119_091_311______PS1_O_NR_002.SEN3",  # noqa: E501
+            "../data/S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3",  # noqa: E501
+        ],
+    ],
+    indirect=True,
 )
-def test_write_netcdf_container(container):
+def test_write_netcdf_container_and_structure(get_product):
     """
     Tests that the writing process to a NetCDF file of a container is working properly
     It creates the file and it also deletes it after the test ends
     """
-    # TODO : finish writing this test
-    pass
+
+    netcdf_file_name = "test_netcdf_container.nc"
+    container = EOContainer.create_from_products("test_container", get_product)
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+
+        ns = EONetCDFStore3(temp_dir)
+        ns.open(mode=OpeningMode.CREATE)
+        ns[netcdf_file_name] = container
+
+        # check if the file exist
+        assert os.path.exists(os.path.join(temp_dir, netcdf_file_name))
+
+        ds = netCDF4.Dataset(os.path.join(temp_dir, netcdf_file_name), mode="r")
+
+        # check that the netCDF is correctly written as structure
+        recursive_traversal_eop(ds, container)

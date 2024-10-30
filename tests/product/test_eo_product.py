@@ -1021,10 +1021,10 @@ def test_existence_mandatory_attr_in_mappings_properties():
     files = [f for f in os.listdir(path_to_mapping) if os.path.isfile(os.path.join(path_to_mapping, f))]
 
     for curr_file in files:
-        with open(os.path.join(path_to_mapping, curr_file), "r") as f:
-            mapping_content = json.load(f)
-            for attr in MANDATORY_ATTRS:
-                if attr not in excluded_mappings:
+        if curr_file not in excluded_mappings:
+            with open(os.path.join(path_to_mapping, curr_file), "r") as f:
+                mapping_content = json.load(f)
+                for attr in MANDATORY_ATTRS:
                     assert (
                         attr in mapping_content["stac_discovery"]["properties"]
                     ), f"The mapping {curr_file} doesn't have {attr}"

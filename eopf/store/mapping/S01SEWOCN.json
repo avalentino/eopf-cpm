@@ -4,6 +4,10 @@
         "product_type": "S01SEWOCN",
         "processing_version": "004.00"
     },
+    "finalize_function": {
+        "module": "eopf.store.mapping.S01SXXOCN",
+        "class": "DefaultFinalizeClass"
+    },
     "data_mapping": [
         {
             "target_path": "attrs:/:stac_discovery",

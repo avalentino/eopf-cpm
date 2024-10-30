@@ -4,6 +4,10 @@
         "product_type": "S01SSMSLC",
         "processing_version": "004.00"
     },
+    "finalize_function": {
+        "module": "eopf.store.mapping.S01SXXSLC",
+        "class": "DefaultFinalizeClass"
+    },
     "data_mapping": [
         {
             "source_path": "manifest.safe",

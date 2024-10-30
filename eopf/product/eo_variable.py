@@ -39,6 +39,7 @@ from typing import (
 
 import xarray
 from dask import array as da
+from deepdiff import DeepDiff
 from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
@@ -232,14 +233,9 @@ class EOVariable(
         if not self.dims == other.dims:
             return False
 
-        # compare attributes
-        for attr_key in self.attrs:
-            if attr_key in other.attrs:
-                # compare
-                if not self.attrs[attr_key] == other.attrs[attr_key]:
-                    return False
-            else:
-                return False  # attr key not found in the other EOVariable
+        # Compare EOVariables attributes
+        if DeepDiff(self.attrs, other.attrs):  # True when DeepDiff returns not empty dict
+            return False
 
         # compare data attributes
         for data_attr_key in self.data.attrs:

@@ -256,7 +256,8 @@ class EOVariable(
                 return False  # attribute key not found in the other EOVariable
 
         # compare data data
-        if not (self.data.data == other.data.data).all().compute():
+        # if not (self.data.data == other.data.data).all().compute():
+        if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
             return False  #
 
         # compare data coordinates

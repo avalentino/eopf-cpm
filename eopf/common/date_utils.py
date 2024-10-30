@@ -33,6 +33,9 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     else:
         if "Z" in utcstr:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
+        if "+" in utcstr or "-" in utcstr:
+            # TMP FIX sentineltoolbox
+            return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")
         elif "." in utcstr:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f")
         else:

@@ -236,7 +236,7 @@ def test_SAFE_load_to_eop_to_zarr(
     assert zarr_product.exists()
 
     # Test ZARR product loading into EOProduct
-    z_eoProduct = test_load_eop(  # noqa: F841
+    z_eoProduct = test_load_eop(
         storage_format="ZARR",
         product_type=product_type,
         processing_version=processing_version,

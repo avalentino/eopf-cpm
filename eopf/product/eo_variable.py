@@ -47,6 +47,7 @@ from xarray.core.types import ErrorOptionsWithWarn
 from eopf.common.constants import (
     ADD_OFFSET,
     COORDINATES,
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     DIMENSIONS,
     DIMENSIONS_NAME,
     DTYPE,
@@ -98,17 +99,6 @@ XARRAY_TO_EOV_NAME_CONVERSION: dict[str, str] = {DIMENSIONS_NAME: DIMENSIONS, XA
 
 # Conversion from xarray names to eovar names
 EOV_TO_XARRAY_NAME_CONVERSION: dict[str, str] = {FILL_VALUE: XARRAY_FILL_VALUE, DIMENSIONS: DIMENSIONS_NAME}
-
-DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
-    # Grouping integer types with int
-    (int, np.int_, np.int8, np.int16, np.int32, np.int64),
-    # Grouping unsigned integer types with int
-    (int, np.uint8, np.uint16, np.uint32, np.uint64),
-    # Grouping floating-point types with float
-    (float, np.float_, np.float16, np.float32, np.float64),
-    # Grouping complex number types with complex
-    (complex, np.complex_, np.complex64, np.complex128),
-]
 
 
 class EOVariable(

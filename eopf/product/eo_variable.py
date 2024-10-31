@@ -244,44 +244,39 @@ class EOVariable(
             return False
 
         # compare data attributes
-        for data_attr_key in self.data.attrs:
-            if data_attr_key in other.data.attrs:
-                # compare
-                data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
-                if isinstance(data_attr_cond, bool):
-                    if not data_attr_cond:
-                        return False  # data attributes are different
-                else:
-                    if not data_attr_cond.all():
-                        return False  # data attributes are different
-            else:
-                return False  # attribute key not found in the other EOVariable
+        # for data_attr_key in self.data.attrs:
+        #    if data_attr_key in other.data.attrs:
+        #        # compare
+        #        data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
+        #        if isinstance(data_attr_cond, bool):
+        #            if not data_attr_cond:
+        #                return False  # data attributes are different
+        #        else:
+        #            if not data_attr_cond.all():
+        #                return False  # data attributes are different
+        #    else:
+        #        return False  # attribute key not found in the other EOVariable
 
         # compare data data
         # if not (self.data.data == other.data.data).all().compute():
         if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
             return False  #
 
-        # compare data coordinates
+        # Compare data coordinates
         for coord_key in self.data.coords:
             if coord_key not in other.data.coords:
                 return False  # coordinate key in self not found in other
             if not (self.data.coords[coord_key].compute().data == other.data.coords[coord_key].compute().data).all():
                 return False  # coordinates data is different
-            for coord_attr_key in self.data.coords[coord_key].attrs:
-                if coord_attr_key in other.data.coords[coord_key].attrs:
-                    coord_attr_cond = (
-                        self.data.coords[coord_key].attrs[coord_attr_key]
-                        == other.data.coords[coord_key].attrs[coord_attr_key]
-                    )
-                    if isinstance(coord_attr_cond, bool):
-                        if not coord_attr_cond:
-                            return False  # coordinate attributes are different
-                    else:
-                        if not coord_attr_cond.all():
-                            return False  # coordinate attributes are different
-                else:
-                    return False  # coordinate attr key not found in the other EOVariable coordinate
+            # Compare data coordinates attributes
+            if DeepDiff(
+                self.data.coords[coord_key].attrs,
+                other.data.coords[coord_key].attrs,
+                ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
+                exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
+                ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            ):
+                return False  # True when DeepDiff returns not empty dict
         return True
 
     def __ne__(self, other: Any) -> bool:

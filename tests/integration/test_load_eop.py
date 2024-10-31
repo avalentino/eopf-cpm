@@ -245,7 +245,7 @@ def test_SAFE_load_to_eop_to_zarr(
     )
 
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
-    assert isinstance(z_eoProduct, EOProduct)
+    assert eoProduct == z_eoProduct
 
     # Delete all temporary files and folders
     zarr_product.rm(recursive=True)

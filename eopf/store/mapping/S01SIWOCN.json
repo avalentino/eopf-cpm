@@ -30,6 +30,42 @@
             }
         },
         {
+            "target_path": "attrs:/osw:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/owi:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/rvl:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'measurement/.*\\.nc', 'json_data_in':'<VALUE>'}#@": {
                 "target_path": "attrs:osw/{{product_name}}:other_metadata",
                 "source_path": "{{product_path}}",

@@ -13,11 +13,11 @@
                 "variables_or_attributes": [
                     {
                         "name": "var1",
-                        "short_name": "oa01_radiance"
+                        "short_name": "measurements/oa01_radiance"
                     },
                     {
                         "name": "var2",
-                        "short_name": "oa02_radiance"
+                        "short_name": "measurements/oa02_radiance"
                     }
                 ],
                 "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
@@ -29,7 +29,7 @@
             {
                 "check_id": "commun_radiance_check",
                 "check_version": "0.0.6",
-                "short_name": "oa01_radiance",
+                "short_name": "measurements/oa01_radiance",
                 "valid_min": 0,
                 "valid_max": 1000,
                 "message_if_passed": "Message if the check is passed",

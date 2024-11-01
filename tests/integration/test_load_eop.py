@@ -183,7 +183,7 @@ def save_eop_to_zarr(
             os.makedirs(ZARR_TMP_DIR.path)
 
         write_store = EOZarrStore(ZARR_TMP_DIR)
-        write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
+        write_store.open(mode=OpeningMode.CREATE_OVERWRITE, delayed_writing=False)
         write_store[product_type + "_test_product_" + eop.name] = eop
         write_store.close()
     except Exception as e:

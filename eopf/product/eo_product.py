@@ -140,7 +140,8 @@ class EOProduct(EOGroup):
 
     def __getitem__(self, key: str) -> "EOObject":
         # Support short name to path conversion
-        key = self.short_names.get(key, key)
+        # TMP FIX sentineltoolbox does not support short_names
+        # key = self.short_names.get(key, key)
         return super().__getitem__(key)
 
     def __setitem__(self, key: str, value: "EOObject") -> None:

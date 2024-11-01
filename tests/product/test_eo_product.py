@@ -998,3 +998,33 @@ def test_short_names_with_non_standard_eop():
     eop.short_names = {}
     with pytest.raises(KeyError):
         eop["v1"]
+
+
+@pytest.mark.unit
+def test_existence_mandatory_attr_in_mappings_properties():
+    """
+    Test that the defined mandatory attributes exist in the mappings
+    """
+    MANDATORY_ATTRS = [
+        "start_datetime",
+        "end_datetime",
+        "platform",
+        "sat:relative_orbit",
+        "product:timeliness_category",
+        "product:timeliness",
+    ]
+
+    path_to_mapping = "eopf/store/mapping/"
+    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json"}
+
+    # List all files in the directory
+    files = [f for f in os.listdir(path_to_mapping) if os.path.isfile(os.path.join(path_to_mapping, f))]
+
+    for curr_file in files:
+        if curr_file not in excluded_mappings:
+            with open(os.path.join(path_to_mapping, curr_file), "r") as f:
+                mapping_content = json.load(f)
+                for attr in MANDATORY_ATTRS:
+                    assert (
+                        attr in mapping_content["stac_discovery"]["properties"]
+                    ), f"The mapping {curr_file} doesn't have {attr}"

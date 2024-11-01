@@ -386,6 +386,6 @@ the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` v
 .. jupyter-execute::
 
     # Let's check that your new variable is created in your EOProduct
-    print(product["/conditions/meteo/total_ozone"])
+    print(product["conditions/meteo/total_ozone"])
 
 You can see that our new EOProduct has been well created and the variable retrieved by our custom accessor has been added to the product.

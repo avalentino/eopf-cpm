@@ -143,8 +143,8 @@ Looking at the resulted product, is observed that the dimensions are erroneously
 
 .. jupyter-execute::
 
-    print(eop_b['atmospheric_temperature_profile'].dims)
-    print(eop_b['atmospheric_temperature_profile'].shape)
+    print(eop_b['conditions/meteo/temperature_profile'].dims)
+    print(eop_b['conditions/meteo/temperature_profile'].shape)
 
 
 Normally we would want 'pressure_level' mapped to 'tie_pressure_levels', not 'tie_rows'; 'tp_rows' to 'tie_rows', not 'tie_columns'; and 'tp_columns' to 'tie_columns', not 'tie_pressure_levels'. This happens because the "transform" with "dimensions" "eopf" and "safe" attributes only performs the renaming of the attributes.
@@ -249,5 +249,5 @@ as per JSON file above. We can check that the shape of the "atmospheric_temperat
 
 .. jupyter-execute::
 
-    print(eop['atmospheric_temperature_profile'].dims)
-    print(eop['atmospheric_temperature_profile'].shape)
+    print(eop['conditions/meteo/temperature_profile'].dims)
+    print(eop['conditions/meteo/temperature_profile'].shape)

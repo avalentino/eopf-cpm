@@ -34,6 +34,6 @@ def test_recognize_s3_product_with_pr_factory(product_path):
     my_mapping_factory = EOPFMappingFactory(mapping_path=path_to_fake_mapping_file)
 
     ss = EOSafeStore(product_path, mapping_manager=EOPFMappingManager(mapping_factory=my_mapping_factory))
-    product = ss.load("S3A_OL_1_EFR")
+    product = ss.load("S3A_OL_1_ERR")
 
     assert product

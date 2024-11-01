@@ -239,27 +239,29 @@ class EOVariable(
 
         # compare data attributes
         # for data_attr_key in self.data.attrs:
-        #    if data_attr_key in other.data.attrs:
-        #        # compare
-        #        data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
-        #        if isinstance(data_attr_cond, bool):
-        #            if not data_attr_cond:
-        #                return False  # data attributes are different
-        #        else:
-        #            if not data_attr_cond.all():
-        #                return False  # data attributes are different
-        #    else:
-        #        return False  # attribute key not found in the other EOVariable
+        #   if data_attr_key in other.data.attrs:
+        #       # compare
+        #       data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
+        #       if isinstance(data_attr_cond, bool):
+        #           if not data_attr_cond:
+        #               return False  # data attributes are different
+        #       else:
+        #           if not data_attr_cond.all():
+        #               return False  # data attributes are different
+        #   else:
+        #       return False  # attribute key not found in the other EOVariable
 
-        # compare data data
+        # compare data data : TODO
         # if not (self.data.data == other.data.data).all().compute():
         if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
             return False  #
 
+        if set(self.data.coords) != set(other.data.coords):
+            return False  # coordinates in self not as in other
+
         # Compare data coordinates
         for coord_key in self.data.coords:
-            if coord_key not in other.data.coords:
-                return False  # coordinate key in self not found in other
+            # Compare data coordinates data : TODO
             if not (self.data.coords[coord_key].compute().data == other.data.coords[coord_key].compute().data).all():
                 return False  # coordinates data is different
             # Compare data coordinates attributes

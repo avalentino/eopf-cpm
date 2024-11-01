@@ -238,18 +238,18 @@ class EOVariable(
             return False
 
         # compare data attributes
-        # for data_attr_key in self.data.attrs:
-        #   if data_attr_key in other.data.attrs:
-        #       # compare
-        #       data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
-        #       if isinstance(data_attr_cond, bool):
-        #           if not data_attr_cond:
-        #               return False  # data attributes are different
-        #       else:
-        #           if not data_attr_cond.all():
-        #               return False  # data attributes are different
-        #   else:
-        #       return False  # attribute key not found in the other EOVariable
+        for data_attr_key in self.data.attrs:
+            if data_attr_key in other.data.attrs:
+                # compare
+                data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
+                if isinstance(data_attr_cond, bool):
+                    if not data_attr_cond:
+                        return False  # data attributes are different
+                else:
+                    if not data_attr_cond.all():
+                        return False  # data attributes are different
+            else:
+                return False  # attribute key not found in the other EOVariable
 
         # compare data data : TODO
         # if not (self.data.data == other.data.data).all().compute():

@@ -251,7 +251,16 @@ class EOVariable(
             else:
                 return False  # attribute key not found in the other EOVariable
 
-        # compare data data : TODO
+        # compare data data : TODO as in test/utils.py 242
+        if self._data.shape != other._data.shape:
+            return False
+        if self._data.chunksizes != other._data.chunksizes:
+            return False
+        if self._data.chunks != other._data.chunks:
+            return False
+        if self._data.sizes != other._data.sizes:
+            return False
+
         # if not (self.data.data == other.data.data).all().compute():
         if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
             return False  #

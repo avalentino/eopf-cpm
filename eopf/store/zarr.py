@@ -1,3 +1,4 @@
+import copy
 import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
@@ -608,8 +609,8 @@ class EOZarrStore(EOProductStore):
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
             # serialise eov as xarray.dataarray
-            var._data.attrs[EOV_ATTRS] = var.attrs
-            data_vars[var_name] = var._data
+            data_vars[var_name] = copy.deepcopy(var.data)
+            data_vars[var_name].attrs[EOV_ATTRS] = var.attrs
             # retrieve the coordinates
             for coord_name in var._data.coords:
                 if coord_name not in coords_vars:

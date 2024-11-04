@@ -20,7 +20,7 @@ from eopf.product.conveniences import init_product
 from eopf.product.eo_container import EOContainer
 from eopf.product.eo_product import EOProduct
 from eopf.store import EOProductStore
-from eopf.store.netcdf import EONetCDFStore
+from eopf.store.netcdf3 import EONetCDFStore3
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOV_ATTRS, EOZarrStore
 from tests.data_retrieval import (
@@ -535,7 +535,7 @@ def validate_zarr_product_load(product):
 @pytest.mark.parametrize(
     "store, file, readable, writable, listable, erasable",
     [
-        (EONetCDFStore, _FILES["netcdf"], True, True, True, True),
+        (EONetCDFStore3, _FILES["netcdf"], True, True, True, True),
     ],
 )
 def test_check_capabilities(store, file, readable, writable, listable, erasable):
@@ -550,7 +550,7 @@ def test_check_capabilities(store, file, readable, writable, listable, erasable)
 @pytest.mark.parametrize(
     "store, file, decoder_type",
     [
-        (EONetCDFStore, _FILES["netcdf"], Netcdfdecoder),
+        (EONetCDFStore3, _FILES["netcdf"], Netcdfdecoder),
     ],
 )
 def test_write_stores(dask_context, store: Type[EOProductStore], file, decoder_type: Any):
@@ -569,12 +569,12 @@ def test_write_stores(dask_context, store: Type[EOProductStore], file, decoder_t
 
 
 """
-TBD after EOCogStore and EONetCDFStore refactoring
+TBD after EOCogStore and EONetCDFStore3 refactoring
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store, file",
     [
-        (EONetCDFStore, _FILES["netcdf"]),
+        (EONetCDFStore3, _FILES["netcdf"]),
         (EOCogStore, _FILES["cog"]),
     ],
 )
@@ -584,7 +584,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
         store_instance["a_group"] = EOGroup()
         store_instance["a_group/a_variable"] = EOVariable(data=[])
 
-    if not isinstance(store_instance, EONetCDFStore):
+    if not isinstance(store_instance, EONetCDFStore3):
         with store_instance.open(mode=OpeningMode.OPEN):
             assert isinstance(store_instance["a_group"], EOGroup)
             # TODO : this is the part that triggers an fsspec thread leak
@@ -601,7 +601,7 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
     "store, file",
     [
         # (EOZarrStore, _FILES["notfound"] + ".zarr"),
-        # (EONetCDFStore, _FILES["notfound"] + ".nc"),
+        # (EONetCDFStore3, _FILES["notfound"] + ".nc"),
         # (EOCogStore, _FILES["notfound"] + ".cog"),
         (
             EOZarrStore,
@@ -612,11 +612,11 @@ def test_read_stores(dask_context, store: Type[EOProductStore], file):
             "olci_zarr_test_nothere.zarr",
         ),
         # (
-        #     EONetCDFStore,
+        #     EONetCDFStore3,
         #     "olci_netcdf_test_nothere.nc",
         # ),
         # (
-        #     EONetCDFStore,
+        #     EONetCDFStore3,
         #     "zip::olci_netcdf_test_nothere.nc.zip",
         # ),
         (
@@ -652,7 +652,7 @@ def test_abstract_store_cant_be_instantiate():
     "store_cls, filename",
     [
         (EOZarrStore, lazy_fixture("S3_OL_1")),
-        # (EONetCDFStore, "a_product.nc"),
+        # (EONetCDFStore3, "a_product.nc"),
         (EOSafeStore, lazy_fixture("S3_OL_1")),
         # (EOCogStore, "a_product.cog"),
     ],
@@ -681,7 +681,7 @@ def test_store_must_be_open_read_method(store_cls, filename):
     "store_cls, filename",
     [
         (EOZarrStore, tempfile.mkdtemp(suffix="eopf")),
-        # (EONetCDFStore, "a_product.nc"),
+        # (EONetCDFStore3, "a_product.nc"),
         # (EOSafeStore, "a_product.SAFE"),
         # (EOCogStore, "a_product.cog"),
     ],
@@ -701,7 +701,7 @@ def test_store_must_be_open_write_method(store_cls, filename):
 @pytest.mark.parametrize(
     "store, file, exceptions",
     [
-        (EONetCDFStore, _FILES["netcdf"], (AlreadyOpen, StoreNotOpen)),
+        (EONetCDFStore3, _FILES["netcdf"], (AlreadyOpen, StoreNotOpen)),
         (EOCogStore, _FILES["cog"], (AlreadyOpen, StoreNotOpen)),
     ],
 )
@@ -720,7 +720,7 @@ def test_open_close_already(store, file, exceptions):
     "store, ok_formats",
     [
         (EOZarrStore, (".zarr", ".zarr.zip")),
-        # (EONetCDFStore, (".nc", ".nc.zip")),
+        # (EONetCDFStore3, (".nc", ".nc.zip")),
         (EOSafeStore, (".SAFE", ".SEN3", ".SAFE.zip", ".SEN3.zip")),
         # (EOCogStore, (".cog", ".cog.zip")),
     ],
@@ -733,7 +733,7 @@ def test_accepted_filenames(store, ok_formats):
 
 _FORMAT = {
     EOZarrStore: "zarr",
-    EONetCDFStore: "netcdf",
+    EONetCDFStore3: "netcdf",
 }
 
 
@@ -813,12 +813,12 @@ def test_read_real_s3(dask_context, store: Type[EOProductStore], path: str, open
             dict(S3_CONFIG_REAL),
         ),
         # (
-        #     EONetCDFStore,
+        #     EONetCDFStore3,
         #     f"{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc",
         #     dict(S3_CONFIG_REAL),
         # ),
         # (
-        #     EONetCDFStore,
+        #     EONetCDFStore3,
         #     f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_netcdf_test_nothere.nc.zip",
         #     dict(S3_CONFIG_REAL),
         # ),

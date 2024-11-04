@@ -33,7 +33,7 @@ def recursive_traversal_eop(netcdf_node: netCDF4.Dataset, safe_node: EOContainer
     """
     Walk recursively through the structure of the netCDF dataset and EOObject to compare them
     """
-    breakpoint()
+
     if isinstance(netcdf_node, (netCDF4.Dataset, netCDF4.Group)):
         if isinstance(safe_node, EOProduct):
             assert literal_eval(netcdf_node.getncattr("stac_discovery")) == literal_eval(
@@ -50,7 +50,10 @@ def recursive_traversal_eop(netcdf_node: netCDF4.Dataset, safe_node: EOContainer
             recursive_traversal_eop(netcdf_node[group], safe_node[group])
 
         for variable in netcdf_node.variables:
-            assert variable in safe_node
+            assert variable in safe_node  # check existence of the variable in the eop product
+            assert set(netcdf_node[variable].ncattrs()) == set(
+                safe_node[variable].attrs.keys(),
+            )  # check the variable attributes are presents
 
 
 @pytest.fixture

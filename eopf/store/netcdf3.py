@@ -1,3 +1,4 @@
+import os
 from ast import literal_eval
 from pathlib import PurePosixPath
 from typing import Any, Dict, Iterator, MutableMapping, Optional, Union
@@ -344,7 +345,7 @@ class EONetCDFStore3(EOProductStore):
             if eo_path == ROOT_PATH:
                 cur_ds: nc.Dataset = root_ds
             else:
-                cur_ds = root_ds.createGroup(eo_path)
+                cur_ds = root_ds.createGroup(os.path.basename(eo_path))
 
             # set group attrs
             for k in eo_obj.attrs:
@@ -363,7 +364,7 @@ class EONetCDFStore3(EOProductStore):
             # add current EOGroup's sub-EOGroups under the current netCDF4 group
             for sub_group_name, sub_group in eo_obj.groups:
                 sub_eo_path = eo_path / sub_group_name
-                self._write_eog(sub_group, root_ds, sub_eo_path)
+                self._write_eog(sub_group, cur_ds, sub_eo_path)
 
         except Exception as err:
             raise EONetCDFStoreError(f"Can not write EOGroup {eo_path} as netCDF4 group due to: {err}")
@@ -382,7 +383,7 @@ class EONetCDFStore3(EOProductStore):
         else:
             # EOProduct is inside an EOContainer
             # hence, it is represented as a netCDF4 group
-            cur_ds = root_ds.createGroup(str(eo_path))
+            cur_ds = root_ds.createGroup(str(os.path.basename(eo_path)))
 
         # set attrs
         for k in eo_obj.attrs:
@@ -394,10 +395,10 @@ class EONetCDFStore3(EOProductStore):
             sub_eo_path = eo_path / k
             sub_eo_obj = eo_obj[k]
             if isinstance(sub_eo_obj, EOProduct):
-                self._write_eop(sub_eo_obj, root_ds, sub_eo_path)
+                self._write_eop(sub_eo_obj, cur_ds, sub_eo_path)
             else:
                 # EOContainer
-                self._write_eoc(sub_eo_obj, root_ds, sub_eo_path)
+                self._write_eoc(sub_eo_obj, cur_ds, sub_eo_path)
 
     def _write_eop(
         self,
@@ -426,7 +427,7 @@ class EONetCDFStore3(EOProductStore):
             else:
                 # EOProduct is inside an EOContainer
                 # hence, it is represented as a netCDF4 group
-                cur_ds = root_ds.createGroup(eo_path)
+                cur_ds = root_ds.createGroup(os.path.basename(eo_path))
 
             # set attrs
             for k in eo_obj.attrs:

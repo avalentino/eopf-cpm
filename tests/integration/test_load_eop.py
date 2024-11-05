@@ -1,4 +1,5 @@
 import os
+import shutil
 from typing import Any, Optional, Union
 
 import pytest
@@ -16,11 +17,17 @@ from tests.integration.utils import (
     get_test_products_list,
 )
 
+LOCAL_PRODUCST_DIR = EOPF_CPM_PATH / "../../../CPM/"
+# Path to integration test data directory
+INTEGRATION_DIR = EOPF_CPM_PATH / "../tests/data/integration/"
+ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
+
 # Initialize the Test logger
 TEST_LOGGER = get_test_logger()
 
 # Get the default test products
-DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(None)
+# DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(None)
+DEFAULT_TEST_PRODUCTS_LIST = get_test_products_list(LOCAL_PRODUCST_DIR)
 
 S01_PRODUCT_TYPES = [
     (item.product_type, item.processing_version)
@@ -45,14 +52,13 @@ SUPPORTED_PRODUCT_TYPES = [
 ]
 
 
-INTEGRATION_DIR = EOPF_CPM_PATH / "../tests/data/integration/"
-
-
 def check_tested_mapping(
     product_type: str,
     processing_version: str,
 ) -> dict[str, Any] | None:
-
+    """
+    .
+    """
     TEST_LOGGER.info(f"Testing mapping for product type {product_type}, processing version {processing_version}")
 
     # Get the mapping content associated with product type and product version
@@ -76,7 +82,9 @@ def find_test_products(
     test_products_list: list[AnyPath],
     return_only_one: Optional[bool] = True,
 ) -> Union[AnyPath, list[AnyPath]] | None:
-
+    """
+    .
+    """
     # Get a test product as per the provided mapping content
     if return_only_one:
         for test_product in test_products_list:
@@ -106,7 +114,9 @@ def test_load_eop(
     test_product: AnyPath,
     stop_at_first_failure: bool = False,
 ) -> EOProduct:
-
+    """
+    .
+    """
     TEST_LOGGER.info(f"Run load_eop with test_product={test_product}, storage_format:{storage_format}")
     global_assert = True
     product_assert = True
@@ -176,23 +186,36 @@ def save_eop_to_zarr(
     eop: EOProduct,
     product_type: str,
 ) -> AnyPath:
+    """
+    Save the received EOProduct to ZARR storage format and return its AnyPath.
+    """
+    zarr_product = None
     try:
         # Save to ZARR
-        ZARR_TMP_DIR = INTEGRATION_DIR / "tmp_zarr"
-        if not ZARR_TMP_DIR.exists():
-            os.makedirs(ZARR_TMP_DIR.path)
-
+        zarr_name = f"{product_type}_test_product_{eop.name}"
         write_store = EOZarrStore(ZARR_TMP_DIR)
         write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
-        write_store[product_type + "_test_product_" + eop.name] = eop
+        write_store[zarr_name] = eop
         write_store.close()
+        zarr_product = write_store.url / zarr_name + write_store.EXTENSION
     except Exception as e:
         TEST_LOGGER.error(f"ERROR {e}")
-    # Load the ZARR product -> eop
 
-    # zarr_product = write_store.url / eoProduct.name + write_store.EXTENSION
-    zarr_product = write_store.url / product_type + "_test_product_" + eop.name + write_store.EXTENSION
     return zarr_product
+
+
+@pytest.fixture
+def zarr_temp_directory():
+    """
+    Fixture to create ZARR_TMP_DIR temporary directory for the tests,
+    and remove it after the tests are run.
+    """
+    # Create the temporary directory
+    os.makedirs(ZARR_TMP_DIR.path, exist_ok=True)
+    yield ZARR_TMP_DIR  # This will be returned to the test function
+
+    # Remove the temporary directory after the test
+    shutil.rmtree(ZARR_TMP_DIR.path, ignore_errors=True)
 
 
 @pytest.mark.integration
@@ -202,6 +225,7 @@ def save_eop_to_zarr(
     SUPPORTED_PRODUCT_TYPES,
 )
 def test_SAFE_load_to_eop_to_zarr(
+    zarr_temp_directory,
     product_type: str,
     processing_version: str,
 ):
@@ -215,7 +239,10 @@ def test_SAFE_load_to_eop_to_zarr(
         Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
         Delete all temporary files and folders
     """
-    # Retrieve mapping content for current scenario
+    # Temporary directory for zarr exists
+    assert zarr_temp_directory.exists()
+
+    # Retrieve and Check the mapping content for current scenario
     mapping_content = check_tested_mapping(product_type=product_type, processing_version=processing_version)
 
     # Find test product - default only first product found is returned
@@ -232,8 +259,8 @@ def test_SAFE_load_to_eop_to_zarr(
 
     # Save the resulted EOProduct into ZARR storage format
     zarr_product = save_eop_to_zarr(eop=eoProduct, product_type=product_type)
-
-    assert zarr_product.exists()
+    if not zarr_product or not zarr_product.exists():
+        assert False
 
     # Test ZARR product loading into EOProduct
     z_eoProduct = test_load_eop(
@@ -247,6 +274,6 @@ def test_SAFE_load_to_eop_to_zarr(
     # Compare the EOProduct from legacy product loading with EOProduct from ZARR product loading
     assert eoProduct == z_eoProduct
 
-    # Delete all temporary files and folders
+    # Delete the zarr product
     zarr_product.rm(recursive=True)
     assert not zarr_product.exists()

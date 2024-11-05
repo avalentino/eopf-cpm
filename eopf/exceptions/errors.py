@@ -61,6 +61,10 @@ class EOPathError(Exception):
     """Raised by any eopath problem"""
 
 
+class ProductRetrievalError(Exception):
+    """Raised when a legacy product can not be retrieved"""
+
+
 # EOProduct exceptions
 
 

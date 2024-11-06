@@ -405,7 +405,11 @@ class EOSafeStore(EOProductStore):
             # update coordinates attributes when empty - temporary fix for issue #543
             for coord_name, _ in data_with_coord.coords.items():
                 if not data_with_coord[coord_name].attrs:
-                    data_with_coord[coord_name].attrs = coords_attrs[coord_name]
+                    for key in coords_attrs[coord_name]:
+                        if key == "dimensions":
+                            data_with_coord[coord_name].attrs[key] = list(coords_attrs[coord_name][key])
+                        else:
+                            data_with_coord[coord_name].attrs[key] = coords_attrs[coord_name][key]
 
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')

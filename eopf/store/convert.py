@@ -128,15 +128,18 @@ def convert(
             try:
                 # make a safe temporary directory
                 tmp_download_dir = mkdtemp(prefix="eopf-download-")
-                tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.path
-                tmp_download_product.mkdir()
+                if "zip" in source_fspath.protocol_list():
+                    tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.basename
+                    tmp_download_product.mkdir()
+                else:
+                    tmp_download_product = AnyPath.cast(tmp_download_dir)
                 # download the product in the tmp dir
                 source_fspath._fs.get(source_fspath._path, tmp_download_product.path, recursive=True)
             except Exception as err:
                 raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}")
             finally:
                 # source_fspath is replaced by the downloaded product
-                source_fspath = AnyPath.cast(tmp_download_product)
+                source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]
 
         # TMP FIX sentineltoolbox does not support zip files
         is_zip: bool = False

@@ -59,7 +59,7 @@ dependencies = [
     "rio-cogeo == 5.3.0",
     "toml ==0.10.2",
     "configparser ==7.0.0",
-    "sentineltoolbox ==0.2.3",
+    "sentineltoolbox ==0.2.4",
 ]
 license = {file = "LICENSE"}
 

@@ -226,13 +226,17 @@ class EOVariable(
         if not isinstance(other, EOVariable):
             return False
 
-        # compare name
-        if not self.name == other.name:
-            return False  # names are different
+        if self.name != other.name:
+            return False  # EOVariable names are different
 
-        # compare dimensions
-        if not self.dims == other.dims:
-            return False
+        if self.is_scaled != other.is_scaled:
+            return False  # not both scaled or unscaled
+
+        if self.is_masked != other.is_masked:
+            return False  # not both masked or unmasked
+
+        if self.dims != other.dims:
+            return False  # not the same dimensions
 
         # Compare EOVariables attributes
         if DeepDiff(
@@ -243,48 +247,68 @@ class EOVariable(
         ):  # True when DeepDiff returns not empty dict
             return False
 
-        # compare data attributes
-        for data_attr_key in self.data.attrs:
-            if data_attr_key in other.data.attrs:
-                # compare
-                data_attr_cond = self.data.attrs[data_attr_key] == other.data.attrs[data_attr_key]
-                if isinstance(data_attr_cond, bool):
-                    if not data_attr_cond:
-                        return False  # data attributes are different
-                else:
-                    if not data_attr_cond.all():
-                        return False  # data attributes are different
-            else:
-                return False  # attribute key not found in the other EOVariable
+        # Compare EOVariables data attributes
+        if DeepDiff(
+            self.data.attrs,
+            other.data.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
 
-        # compare data data : TODO as in test/utils.py 242
+        if self._data.dtype != other._data.dtype:
+            return False  # not the same data type
+        if self._data.ndim != other._data.ndim:
+            return False  # not the same number of array dimensions
         if self._data.shape != other._data.shape:
-            return False
+            return False  # not the same array dimensions
         if self._data.chunksizes != other._data.chunksizes:
-            return False
+            return False  # not the same chunksizes
         if self._data.chunks != other._data.chunks:
-            return False
+            return False  # not the same block lengths for this dataarray's data, in order of dimensions
         if self._data.sizes != other._data.sizes:
-            return False
+            return False  # not the same sizes
 
-        # if not (self.data.data == other.data.data).all().compute():
-        if not np.array_equal(self.data.data, other.data.data, equal_nan=True):
-            return False  #
+        if np.issubdtype(self._data.dtype, np.floating):
+            atol = np.finfo(float).eps  # smallest non-zero atol
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        elif np.issubdtype(self._data.dtype, np.integer):
+            if SCALE_FACTOR in self.attrs:
+                atol = self.attrs[SCALE_FACTOR]
+                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                    return False
+            else:
+                if not da.all(self.data.data == other.data.data).compute():
+                    return False
+        else:
+            if not da.all(self.data.data == other.data.data).compute():
+                return False
 
         if set(self.data.coords) != set(other.data.coords):
             return False  # coordinates in self not as in other
 
         # Compare data coordinates
         for coord_key in self.data.coords:
-            # Compare data coordinates data : TODO
-            if not (self.data.coords[coord_key].compute().data == other.data.coords[coord_key].compute().data).all():
+            if self.data.coords[coord_key].dtype != other.data.coords[coord_key].dtype:
+                return False  # not the same coordinates data type
+            if self.data.coords[coord_key].ndim != other.data.coords[coord_key].ndim:
+                return False  # not the same number of array dimensions
+            if self.data.coords[coord_key].shape != other.data.coords[coord_key].shape:
+                return False  # not the same array dimensions
+            if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
+                return False  # not the same block lengths for this dataarray's data, in order of dimensions
+
+            # Compare data coordinates data
+            if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
                 return False  # coordinates data is different
+
             # Compare data coordinates attributes
             if DeepDiff(
                 self.data.coords[coord_key].attrs,
                 other.data.coords[coord_key].attrs,
                 ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
-                exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
+                # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
                 ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             ):
                 return False  # True when DeepDiff returns not empty dict

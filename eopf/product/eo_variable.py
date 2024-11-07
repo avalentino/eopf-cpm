@@ -166,6 +166,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             raise EOVariableInvalidDimensionsError(
                 f"Invalid number of dimensions : given {dims} while expected {len(self._data.dims)}.",
             )
+        if self._data.dims == dims:
+            return
         self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
         self._data.attrs[DIMENSIONS_NAME] = dims
         if isinstance(self._data, DataArray):

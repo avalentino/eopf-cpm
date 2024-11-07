@@ -1085,8 +1085,8 @@ class EOSafeStore(EOProductStore):
                         if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                             self._root[var_path] = eov
 
-            # Finalize the eop
-            self._finalize_eop(eop_kwargs, eop_mapping_manager)
+            # Finalize the root
+            self._finalize_root(eop_kwargs, eop_mapping_manager)
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
@@ -1096,7 +1096,7 @@ class EOSafeStore(EOProductStore):
         self.close_accessors()
         return self._root
 
-    def _finalize_eop(self, eop_kwargs: Any, eop_mapping_manager: EOPFAbstractMappingManager) -> None:
+    def _finalize_root(self, eop_kwargs: Any, eop_mapping_manager: EOPFAbstractMappingManager) -> None:
         if self._eo_finalize_function is not None:
             self._logger.debug(f"Applying finalizing function from {self._eo_finalize_function}")
             if isinstance(self._root, EOContainer):

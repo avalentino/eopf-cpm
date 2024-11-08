@@ -4,6 +4,10 @@
         "product_type": "S01SSMGRH",
         "processing_version": "004.00"
     },
+    "finalize_function": {
+        "module": "eopf.store.mapping.S01SXXGRH",
+        "class": "DefaultFinalizeClass"
+    },
     "data_mapping": [
         {
             "source_path": "manifest.safe",
@@ -27,6 +31,17 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}",
                 "target_path": "attrs:{{product_name}}:other_metadata",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
@@ -37,7 +52,8 @@
                         "processing_information": "@#copy{'map':'<SELF[annotations_metadata/processing_information]>'}#@",
                         "image_information": "@#copy{'map':'<SELF[annotations_metadata/image_information]>'}#@",
                         "swath_merging": "@#copy{'map':'<SELF[annotations_metadata/swath_merging]>'}#@",
-                        "reference_replica": "@#copy{'map':'<SELF[annotations_metadata/reference_replica]>'}#@"
+                        "reference_replica": "@#copy{'map':'<SELF[annotations_metadata/reference_replica]>'}#@",
+                        "eopf_category": "Text(eoproduct)"
                     },
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
@@ -46,7 +62,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/rfi/rfi-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:other_metadata_rfi",
+                "target_path": "attrs:{{product_name}}:other_metadata/rfi",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
                     "mapping": {
@@ -2046,8 +2062,8 @@
             ],
             "mission": "Text(Sentinel-1)",
             "product:type": "Text(S01SSMGRH)",
-            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
-            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "product:timeliness_category": "Text(NRT)",
+            "product:timeliness": "Text(MISSING)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
@@ -2057,7 +2073,7 @@
             "view:off_nadir": "to_number(0)",
             "view:incidence_angle": "to_number(0)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
-            "view:azimuth": "to_number()",
+            "view:azimuth": "to_number(0)",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sar:frequency_band": "Text(MISSING)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
@@ -2078,7 +2094,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eoproduct)",
+        "eopf_category": "Text(eocontainer)",
         "title": "Text(MISSING)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
         "data_take_id": "to_int(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:missionDataTakeID)",

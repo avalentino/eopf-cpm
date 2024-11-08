@@ -36,6 +36,3 @@ class DefaultFinalizeClass(EOSafeFinalize):
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
                 }
                 product.attrs = product_attrs
-
-        # remove attributes from root product
-        container.attrs = {"other_metadata": {"eopf_category": "eocontainer"}}

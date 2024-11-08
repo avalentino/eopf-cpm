@@ -1,7 +1,7 @@
 {
-    "id": "OL_1_EFR___01",
+    "id": "OL_1_ERR___01",
     "version": "01.00.00",
-    "product_type": "S03OLCEFR",
+    "product_type": "S03OLCERR",
     "default": true,
     "common_qc": "common_qc.json",
     "quality_checks": {
@@ -18,11 +18,11 @@
                 "variables_or_attributes": [
                     {
                         "name": "var1",
-                        "short_name": "oa01_radiance"
+                        "short_name": "measurements/oa01_radiance"
                     },
                     {
                         "name": "var2",
-                        "short_name": "oa02_radiance"
+                        "short_name": "measurements/oa02_radiance"
                     }
                 ],
                 "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
@@ -34,7 +34,7 @@
             {
                 "check_id": "radiance_check",
                 "check_version": "0.1.1",
-                "short_name": "oa01_radiance",
+                "short_name": "measurements/oa01_radiance",
                 "valid_min": 20,
                 "valid_max": 900,
                 "message_if_passed": "Message if the check is passed",

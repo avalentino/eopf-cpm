@@ -48,7 +48,7 @@ def test_zarr_load_scale_unscaled(legacy_product):
 
     # get each coordinate of each EOVariable in measurements
     for eovname in eop._groups.get("measurements")._variables.keys():
-        eop_variable = eop[eovname]
+        eop_variable = eop._groups.get("measurements")._variables[eovname]
         scalable_coords = [
             coord_name
             for coord_name in eop_variable._data.coords
@@ -59,10 +59,17 @@ def test_zarr_load_scale_unscaled(legacy_product):
         ]
         for coord_name in scalable_coords:
             # The coordinates are scaled as per "scale_factor" and "add_offset"
-            scale_factor = eop[eovname].coords[coord_name].attrs.get("scale_factor", 1.0)
-            add_offset = eop[eovname].coords[coord_name].attrs.get("add_offset", 0.0)
-            expected_data = eop[eovname].coords[coord_name].compute().data * scale_factor + add_offset
-            output_data = eo_ll[eovname].coords[coord_name].compute().data
+            scale_factor = (
+                eop._groups.get("measurements")._variables[eovname].coords[coord_name].attrs.get("scale_factor", 1.0)
+            )
+            add_offset = (
+                eop._groups.get("measurements")._variables[eovname].coords[coord_name].attrs.get("add_offset", 0.0)
+            )
+            expected_data = (
+                eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data * scale_factor
+                + add_offset
+            )
+            output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
             assert (output_data == expected_data).all()
 
     # delete the zarr file
@@ -135,7 +142,7 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
 
     # get each coordinate of each EOVariable in measurements
     for eovname in eop._groups.get("measurements")._variables.keys():
-        eop_variable = eop[eovname]
+        eop_variable = eop._groups.get("measurements")._variables[eovname]
         scalable_coords = [
             coord_name
             for coord_name in eop_variable._data.coords
@@ -146,8 +153,8 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
         ]
         for coord_name in scalable_coords:
             # The coordinates are not scaled; have the same values as in EOProduct loaded with EOSafeStore
-            expected_data = eop[eovname].coords[coord_name].compute().data
-            output_data = eo_ll[eovname].coords[coord_name].compute().data
+            expected_data = eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
+            output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
             assert (output_data == expected_data).all()
 
     # delete the zarr file

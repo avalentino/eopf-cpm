@@ -565,7 +565,7 @@ def S3_OL_1_ZIP(request):
     return request.param
 
 
-@glob_fixture("S3*_OL_1_EFR*.SEN3")
+@glob_fixture("S3*_OL_1_ERR*.SEN3")
 def S3_OL_1(request):
     """Path to a S3 OL LEVEL 1 product"""
     return request.param
@@ -858,14 +858,14 @@ def TRIGGER_YAML_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
-    S3_OL_1,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
-    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
@@ -887,7 +887,7 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
-    S3_OL_1,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
@@ -896,7 +896,7 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
-    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
@@ -918,14 +918,14 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
-    S3_OL_1,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger_container.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
-    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
@@ -947,14 +947,14 @@ def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
-    S3_OL_1,
+    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
-    data["I/O"]["input_products"][0]["path"] = S3_OL_1
+    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
         OUTPUT_DIR,

@@ -786,6 +786,7 @@ class XMLManifestAccessor(EOAccessor):
                 to_timeliness_map = {
                     "NR": "PT3H",
                     "NRT": "PT3H",
+                    "NRT-10m": "PT10M",
                     "NRT-3h": "PT3H",
                     "ST": "PT36H",
                     "24H": "PT24H",

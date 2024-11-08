@@ -13,8 +13,9 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 from xarray.core.datatree import DataTree
 
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
@@ -24,7 +25,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store.mapping_manager import EOPFMappingManager, FindFormatter
+from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.product.test_samples import (
     TEST_EOPRODUCT,
@@ -947,28 +948,31 @@ def test_custom_short_names():
         assert ref_short_names[key] == target
 
 
-@pytest.mark.unit
-def test_short_names_with_standard_eop():
-    # Build custom product
-    product = EOProduct("MY_CUSTOM_PRODUCT")
-    assert len(product.short_names) == 0
+# TMP FIX the short name mechanism will be changed
+# the possibility of recovering short names based solely on mappings
+# is no longer suitablate due to dynamic mappings
+# @pytest.mark.unit
+# def test_short_names_with_standard_eop():
+#     # Build custom product
+#     product = EOProduct("MY_CUSTOM_PRODUCT")
+#     assert len(product.short_names) == 0
 
-    # Set product type and version
-    product.set_type_and_version("S03MWRL0_", "TODO")
+#     # Set product type and version
+#     product.set_type_and_version("S03MWRL0_", "TODO")
 
-    # check short names is not empty
-    assert len(product.short_names) > 0
-    tmp_dict = dict()
-    for record in EOPFMappingManager().parse_shortnames(product_type="S03MWRL0_", processing_version="TODO"):
-        short_name = record[0]
-        abs_path = record[1]
-        tmp_dict[short_name] = abs_path
-    assert tmp_dict == product.short_names
+#     # check short names is not empty
+#     assert len(product.short_names) > 0
+#     tmp_dict = dict()
+#     for record in EOPFMappingManager().parse_shortnames(product_type="S03MWRL0_", processing_version="TODO"):
+#         short_name = record[0]
+#         abs_path = record[1]
+#         tmp_dict[short_name] = abs_path
+#     assert tmp_dict == product.short_names
 
-    # build second product with a type and version, and check short_names is not empty
-    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S03MWRL0_", processing_version="TODO")
-    assert len(product.short_names) > 0
-    assert product.short_names == tmp_dict
+#     # build second product with a type and version, and check short_names is not empty
+#     product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S03MWRL0_", processing_version="TODO")
+#     assert len(product.short_names) > 0
+#     assert product.short_names == tmp_dict
 
 
 @pytest.mark.unit
@@ -1019,17 +1023,19 @@ def test_existence_mandatory_attr_in_mappings_properties():
         "product:timeliness",
     ]
 
-    path_to_mapping = "eopf/store/mapping/"
+    # these mappings are not mature enough to be tested
     excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json"}
 
-    # List all files in the directory
-    files = [f for f in os.listdir(path_to_mapping) if os.path.isfile(os.path.join(path_to_mapping, f))]
+    mapping_folder = EOConfiguration().get("mapping__folder")
+    mapping_path = EOPF_CPM_PATH / mapping_folder
+    for file in mapping_path.ls():
+        if file.suffix != ".json":
+            continue
+        if file.basename in excluded_mappings:
+            continue
 
-    for curr_file in files:
-        if curr_file not in excluded_mappings:
-            with open(os.path.join(path_to_mapping, curr_file), "r") as f:
-                mapping_content = json.load(f)
-                for attr in MANDATORY_ATTRS:
-                    assert (
-                        attr in mapping_content["stac_discovery"]["properties"]
-                    ), f"The mapping {curr_file} doesn't have {attr}"
+        with file.open(mode="r") as fobj:
+            mapping_content = json.load(fobj)
+            for attr in MANDATORY_ATTRS:
+                if attr not in mapping_content["stac_discovery"]["properties"]:
+                    assert False, f"mandatory attr: {attr} is missing from mapping: {file.path}"

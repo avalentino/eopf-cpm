@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, TypeAlias, Union
 
-from xarray.core.datatree import DataTree
+from xarray import DataTree
 
 from eopf import EOContainer
 from eopf.common import file_utils
@@ -13,7 +13,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
-DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree[Any]]
+DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType]
 
 

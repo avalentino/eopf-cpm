@@ -4,7 +4,7 @@ from functools import wraps
 from typing import Any, Callable, Optional, Type
 
 import xarray
-from xarray.core.datatree import DataTree
+from xarray import DataTree
 
 from eopf import EOConfiguration, EOContainer
 from eopf.common.constants import OpeningMode
@@ -182,7 +182,7 @@ def write_xarray_dataarray(
 
 
 def write_xarray_datatree(
-    da: DataTree[Any],
+    da: DataTree,
     path: AnyPath,
     filename_prefix: Optional[str] = None,
 ) -> None:

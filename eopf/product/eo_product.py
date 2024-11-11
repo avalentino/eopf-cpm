@@ -94,9 +94,7 @@ class EOProduct(EOGroup):
             self.processing_version = processing_version
         if (self.product_type is not None) and (self.processing_version is not None) and len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
-            # self.__short_names = self._get_short_names(self.product_type, self.processing_version)
-            # TMP FIX, need to change the manner in which short names are retrieved, TBD 2.5.1
-            # currently retrieve from mapping is not possible with zarr products, as we would need also the legacy url
+            self.__short_names = self._get_short_names(self.product_type, self.processing_version)
             pass
         self._name: str = name
         self._strict = strict

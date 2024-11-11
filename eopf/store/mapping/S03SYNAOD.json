@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_AOD.*SEN3|S3SYNAOD.*",
+        "filename_pattern": "S3._SY_2_AOD.*SEN3|S03SYNAOD.*",
         "product_type": "S03SYNAOD",
         "processing_version": "001"
     },

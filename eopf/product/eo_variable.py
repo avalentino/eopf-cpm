@@ -436,16 +436,21 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         for coord_name in self._data.coords:
             if coord_name not in self._data.coords.indexes.dims:
                 coord = self._data.coords[coord_name]
-                valid_min = coord.attrs.get(VALID_MIN, None)
-                valid_max = coord.attrs.get(VALID_MAX, None)
-                fill_value = coord.attrs.get(FILL_VALUE, None)
+                coord_valid_min = coord.attrs.get(VALID_MIN, None)
+                coord_valid_max = coord.attrs.get(VALID_MAX, None)
+                coord_fill_value = coord.attrs.get(FILL_VALUE, None)
                 # use default fill value if None
-                if fill_value is None:
-                    fill_value = np.ma.default_fill_value(coord.data)
+                if coord_fill_value is None:
+                    coord_fill_value = np.ma.default_fill_value(coord.data)
                     self._logger.warning(
                         f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
                     )
-                coord.data = mask_array(coord.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+                coord.data = mask_array(
+                    coord.data,
+                    valid_min=coord_valid_min,
+                    valid_max=coord_valid_max,
+                    fill_value=coord_fill_value,
+                )
 
         # put fill_value under eov.attrs
         if fill_value is not None:

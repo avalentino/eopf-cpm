@@ -58,7 +58,7 @@ def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]
         return None
 
 
-def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], type: Optional[str]) -> None:
+def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional[str]) -> None:
     """Convenience function to retrieve product:type from EOProduct/EOContainer
 
     Parameters
@@ -75,7 +75,7 @@ def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], type: Optional[s
         if "properties" not in eo_obj.attrs["stac_discovery"]:
             eo_obj.attrs["stac_discovery"]["properties"] = dict()
         if "product:type" not in eo_obj.attrs["stac_discovery"]["properties"]:
-            eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = type
+            eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = intype
 
 
 # -----------------------------------------------

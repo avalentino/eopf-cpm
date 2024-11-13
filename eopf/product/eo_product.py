@@ -95,6 +95,7 @@ class EOProduct(EOGroup):
         if (self.product_type is not None) and (self.processing_version is not None) and len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
             self.__short_names = self._get_short_names(self.product_type, self.processing_version)
+            pass
         self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None

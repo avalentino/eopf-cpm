@@ -215,13 +215,15 @@
                 "dimensions": [
                     "detector"
                 ],
+                "mask_and_scale": {
+                    "fill_value": 0,
+                    "valid_min": 1,
+                    "valid_max": 12
+                },
                 "attributes": {
                     "long_name": "detector module number",
                     "dimensions": "detector",
-                    "dtype": "<u1",
-                    "valid_min": 1,
-                    "valid_max": 12,
-                    "fill_value": 0
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -277,16 +279,18 @@
                     "y_60m",
                     "x_60m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -305,16 +309,18 @@
                     "y_10m",
                     "x_10m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -333,16 +339,18 @@
                     "y_10m",
                     "x_10m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -361,16 +369,18 @@
                     "y_10m",
                     "x_10m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -389,16 +399,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -417,16 +429,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -445,16 +459,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -473,16 +489,18 @@
                     "y_10m",
                     "x_10m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 08 842 nm",
                     "dtype": "<u2",
                     "dimensions": "y_10m x_10m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -501,16 +519,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 8A 865 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -529,16 +549,18 @@
                     "y_60m",
                     "x_60m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 09 940 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -557,16 +579,18 @@
                     "y_60m",
                     "x_60m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 10 1375 nm",
                     "dtype": "<u2",
                     "dimensions": "y_60m x_60m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -585,16 +609,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -613,16 +639,18 @@
                     "y_20m",
                     "x_20m"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 65535,
+                    "add_offset": -0.1,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
                     "dimensions": "y_20m x_20m",
-                    "units": "digital_counts",
-                    "fill_value": 0,
-                    "scale_factor": 0.0001,
-                    "add_offset": -0.1,
-                    "valid_min": 1,
-                    "valid_max": 65535
+                    "units": "digital_counts"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

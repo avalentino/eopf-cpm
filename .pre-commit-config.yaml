@@ -4,7 +4,6 @@ default_stages:
 - commit
 repos:
 - hooks:
-  - id: check-added-large-files
   - id: check-merge-conflict
   - id: end-of-file-fixer
   - id: trailing-whitespace

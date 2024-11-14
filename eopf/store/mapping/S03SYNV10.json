@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_V10.*SEN3|S3SYNV10.*",
+        "filename_pattern": "S3._SY_2_V10.*SEN3|S03SYNV10.*",
         "product_type": "S03SYNV10",
         "processing_version": "001"
     },

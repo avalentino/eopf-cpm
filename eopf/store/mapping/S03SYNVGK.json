@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_VGK.*SEN3|S3SYNVGK.*",
+        "filename_pattern": "S3._SY_2_VGK.*SEN3|S03SYNVGK.*",
         "product_type": "S03SYNVGK",
         "processing_version": "001"
     },

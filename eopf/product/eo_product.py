@@ -94,7 +94,10 @@ class EOProduct(EOGroup):
             self.processing_version = processing_version
         if (self.product_type is not None) and (self.processing_version is not None) and len(self.__short_names) == 0:
             # shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(self.product_type, self.processing_version)
+            # self.__short_names = self._get_short_names(self.product_type, self.processing_version)
+            # TMP FIX, need to change the manner in which short names are retrieved, TBD 2.5.1
+            # currently retrieve from mapping is not possible with zarr products, as we would need also the legacy url
+            pass
         self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None
@@ -121,6 +124,7 @@ class EOProduct(EOGroup):
         )
         self.copy_tree(new_instance)
         memo[id(self)] = new_instance
+        new_instance.short_names = self.short_names
         return new_instance
 
     def __contains__(self, key: Any) -> bool:
@@ -146,6 +150,8 @@ class EOProduct(EOGroup):
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
+        # update shortnames from variables
+        self.get_short_names_from_variables()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
         warn(
@@ -188,8 +194,6 @@ class EOProduct(EOGroup):
             "end_datetime",
             "platform",
             "sat:relative_orbit",
-            "product:timeliness_category",
-            "product:timeliness",
         ]
         filename = ""
         # get the properties attribute dict
@@ -206,12 +210,13 @@ class EOProduct(EOGroup):
                 )
         # get the product type
         if self.product_type is None or self.product_type == "":
-            type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-            if type is None:
+            try:
+                product_type = attributes_dict["stac_discovery"]["properties"]["product:type"]
+            except KeyError:
+                # TMP FIX for sentineltoolbox
+                product_type = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
+            if product_type is None:
                 raise StoreMissingAttr("Missing product type and product:type attributes")
-            if "processing:version" not in attributes_dict["stac_discovery"]:
-                raise StoreMissingAttr("Missing product type and processing:version attributes")
-            product_type: str = attributes_dict["stac_discovery"]["product:type"]
         else:
             product_type = self.product_type
         start_datetime = attributes_dict_properties["start_datetime"]
@@ -227,14 +232,23 @@ class EOProduct(EOGroup):
         platform_unit = attributes_dict_properties["platform"][-1].upper()
         relative_orbit = attributes_dict_properties["sat:relative_orbit"]
         timeline_tag = "X"
-        if attributes_dict_properties["product:timeliness_category"] in ["NR", "NRT", "NRT-3h"]:
+        if "product:timeliness_category" in attributes_dict_properties:
+            timeliness_category = attributes_dict_properties["product:timeliness_category"]
+        elif "eopf:timeline" in attributes_dict_properties:
+            # TMP FIX for sentineltoolbox
+            timeliness_category = attributes_dict_properties["eopf:timeline"]
+        else:
+            raise StoreMissingAttr("Missing product:timeliness / eopf:timeline attr")
+        if timeliness_category in ["NR", "NRT", "NRT-3h"]:
             timeline_tag = "T"
-        elif attributes_dict_properties["product:timeliness_category"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+        elif timeliness_category in ["ST", "24H", "STC", "Fast-24h", "AL"]:
             timeline_tag = "_"
-        elif attributes_dict_properties["product:timeliness_category"] in ["NTC", "NT"]:
+        elif timeliness_category in ["NTC", "NT"]:
             timeline_tag = "S"
         else:
-            raise StoreMissingAttr("Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC")
+            raise StoreMissingAttr(
+                "Unrecognized product:timeliness_category / eopf:timeline attribute, should be NRT/24H/STC/NTC",
+            )
         crc = np.random.randint(100, 999, 1)[0]
         if mission_specific is not None:
             mission_specific = f"_{mission_specific}"
@@ -589,6 +603,14 @@ class EOProduct(EOGroup):
             eo_var = self.get(key)
             if eo_var is not None:
                 eo_var.attrs[SHORT_NAME] = key
+
+    def get_short_names_from_variables(self, group: EOGroup | None = None) -> None:
+        cur_group = self if group is None else group
+        for _, var in cur_group.variables:
+            if SHORT_NAME in var.attrs:
+                self.short_names[var.path] = var.attrs[SHORT_NAME]
+        for _, sub_group in cur_group.groups:
+            self.get_short_names_from_variables(group=sub_group)
 
     def clean_short_names_in_variables(self, group: EOGroup | None = None) -> None:
         """

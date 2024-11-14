@@ -4,6 +4,10 @@
         "product_type": "S01SWVOCN",
         "processing_version": "004.00"
     },
+    "finalize_function": {
+        "module": "eopf.store.mapping.S01SXXOCN",
+        "class": "DefaultFinalizeClass"
+    },
     "data_mapping": [
         {
             "target_path": "attrs:/:stac_discovery",
@@ -21,6 +25,42 @@
             "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/osw:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/owi:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/rvl:other_metadata",
+            "source_path": "manifest.safe",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eocontainer)"
+                },
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
@@ -2537,7 +2577,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eoproduct)",
+        "eopf_category": "Text(eocontainer)",
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
     },
     "osw_attributes": {
@@ -2564,7 +2604,8 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": "oswNoiseCorrection",
         "l2rp_version": "Text(Product prototype)",
-        "osw_status": "oswStatus"
+        "osw_status": "oswStatus",
+        "eopf_category": "Text(eoproduct)"
     },
     "owi_attributes": {
         "title": "Text(Sentinel-1 OCN OWI Product)",
@@ -2590,7 +2631,8 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": "owiNoiseCorrection",
         "l2rp_version": "Text(Product prototype)",
-        "owi_status": "owiStatus"
+        "owi_status": "owiStatus",
+        "eopf_category": "Text(eoproduct)"
     },
     "rvl_attributes": {
         "title": "Text(Sentinel-1 OCN RVL Product)",
@@ -2613,7 +2655,8 @@
         "azimuth_sampling_freq": "azSamplingFreq",
         "noise_correction": false,
         "l2rp_version": "Product prototype",
-        "rvl_status": "rvlStatus"
+        "rvl_status": "rvlStatus",
+        "eopf_category": "Text(eoproduct)"
     },
     "legacy": {
         "stac_discovery": {

@@ -66,8 +66,8 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 .. jupyter-execute::
 
     # EDIT WITH YOUR PATHS
-    path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
-    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3A_OL_1_EFR____20220116T092821_20220116T093121_20220117T134858_0179_081_036_2160_LN1_O_NT_002.zarr')
+    path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
+    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr')
 
     # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCKET
     S3_CONFIG = {

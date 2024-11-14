@@ -166,14 +166,15 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             raise EOVariableInvalidDimensionsError(
                 f"Invalid number of dimensions : given {dims} while expected {len(self._data.dims)}.",
             )
-        self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
         self._data.attrs[DIMENSIONS_NAME] = dims
-        if isinstance(self._data, DataArray):
-            current_dims = self._data.dims
-            new_dims_dict = dict()
-            for i in range(len(current_dims)):
-                new_dims_dict[current_dims[i]] = dims[i]
-            self._data.rename(new_dims_dict)
+        if self._data.dims != dims:
+            self._data = self._data.swap_dims(dict(zip(self._data.dims, dims)))
+            if isinstance(self._data, DataArray):
+                current_dims = self._data.dims
+                new_dims_dict = dict()
+                for i in range(len(current_dims)):
+                    new_dims_dict[current_dims[i]] = dims[i]
+                self._data.rename(new_dims_dict)
 
     def assign_coords(self, *args: Any, **kwargs: Any) -> "EOVariable":
         """

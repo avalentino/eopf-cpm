@@ -123,6 +123,10 @@ class EOContainer(EOObject):
             self._add_product_to_links(prod)
         return self._attrs
 
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
+
     @property
     def mission_specific(self) -> Optional[str]:
         return self._mission_specific

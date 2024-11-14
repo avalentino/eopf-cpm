@@ -1,4 +1,6 @@
 import contextlib
+from shutil import rmtree
+from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 from distributed import get_client
@@ -7,7 +9,10 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.daskconfig import init_from_eo_configuration
-from eopf.exceptions.errors import EOStoreFactoryNoRegisteredStoreError
+from eopf.exceptions.errors import (
+    EOStoreFactoryNoRegisteredStoreError,
+    ProductRetrievalError,
+)
 from eopf.logging import EOLogging
 from eopf.product import EOContainer, EOGroup, EOProduct
 from eopf.store import EOProductStore
@@ -116,8 +121,47 @@ def convert(
         if "eov_kwargs" not in source_store_kwargs:
             source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
 
+        # TMP FIX sentineltoolbox does not support s3 access
+        is_remote: bool = False
+        if source_fspath.islocal() is False:
+            is_remote = True
+            try:
+                # make a safe temporary directory
+                tmp_download_dir = mkdtemp(prefix="eopf-download-")
+                if "zip" in source_fspath.protocol_list():
+                    tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.basename
+                    tmp_download_product.mkdir()
+                else:
+                    tmp_download_product = AnyPath.cast(tmp_download_dir)
+                # download the product in the tmp dir
+                source_fspath._fs.get(source_fspath._path, tmp_download_product.path, recursive=True)
+            except Exception as err:
+                raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}")
+            finally:
+                # source_fspath is replaced by the downloaded product
+                source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]
+
+        # TMP FIX sentineltoolbox does not support zip files
+        is_zip: bool = False
+        if "zip" in source_fspath.protocol_list():
+            is_zip = True
+            # check zip
+            zip_ok = source_fspath._fs.zip.testzip()
+            if zip_ok is not None:
+                raise ProductRetrievalError(f"Corrupt zip file: {zip_ok}")
+            try:
+                # make a safe temporary directory
+                tmp_unzip_dir = mkdtemp(prefix="eopf-unzip-")
+                # extract the zip inside the temporary directory
+                source_fspath._fs.zip.extractall(tmp_unzip_dir)
+            except Exception as err:
+                raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}")
+            finally:
+                # source_fspath is replaced by the extracted product
+                source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
+
         # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs)
+        source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
         eop: EOProduct | EOContainer | EOGroup = source_store.load()
         source_store.close()
@@ -135,3 +179,9 @@ def convert(
         target_store.close()
 
         LOGGER.info("Conversion finished")
+
+        # TMP FIX sentineltoolbox does not support zip files
+        if is_remote is True:
+            rmtree(tmp_download_dir)
+        if is_zip is True:
+            rmtree(tmp_unzip_dir)

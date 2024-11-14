@@ -390,7 +390,6 @@
             "product:type": "Text(S02MSIL0_)",
             "eopf:instrument_mode": "n1:General_Info/Datatake_Info/DATATAKE_TYPE",
             "eopf:data_take_id": "n1:General_Info/Datatake_Info/@datatakeIdentifier",
-            "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
             "sat:absolute_orbit": "to_int(/xmlns:Inventory_Metadata/xmlns:Start_Orbit_Number)",

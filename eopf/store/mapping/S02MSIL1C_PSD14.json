@@ -138,7 +138,6 @@
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",
             "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
-            "eopf:baseline": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
             "product:type": "Text(S02MSIL1C)",
             "eopf:data_take_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
@@ -151,35 +150,7 @@
             "processing:software": {
                 "Sentinel-2 IPF": "Text( )"
             },
-            "processing:level": "Text(L1C)",
-            "eopf:resolutions": {
-                "bands 02, 03, 04, 08": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
-                "bands 05, 06, 07, 8A, 11, 12": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/RESOLUTION",
-                "bands 01, 09, 10": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/RESOLUTION"
-            },
-            "eopf:image_size": [
-                {
-                    "name": "Text(bands 02, 03, 04, 08)",
-                    "start_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
-                    "track_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
-                    "rows": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='10']/NROWS",
-                    "columns": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='10']/NCOLS"
-                },
-                {
-                    "name": "Text(bands 05, 06, 07, 8A, 11, 12)",
-                    "start_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='20']/ULY",
-                    "track_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='20']/ULX",
-                    "rows": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='20']/NROWS",
-                    "columns": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='20']/NCOLS"
-                },
-                {
-                    "name": "Text(bands 01, 09, 10)",
-                    "start_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='60']/ULY",
-                    "track_offset": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='60']/ULX",
-                    "rows": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='60']/NROWS",
-                    "columns": "n1:Geometric_Info/Tile_Geocoding/Size[@resolution='60']/NCOLS"
-                }
-            ]
+            "processing:level": "Text(L1C)"
         },
         "links": [
             {

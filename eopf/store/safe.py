@@ -447,7 +447,7 @@ class EOSafeStore(EOProductStore):
                     # Safe store needs to be able to overide EOConfiguration mask and scale
                     # hence we pass the parameter specifically to this transformer as it is
                     # also responsible of masking and scalling
-                    if transformer_name == "attributes":
+                    if transformer_name == "mask_and_scale":
                         transformation_parameters["mask_and_scale"] = self._mask_and_scale
                     eo_obj = transformer_parameters(eo_obj, transformation_parameters)
 

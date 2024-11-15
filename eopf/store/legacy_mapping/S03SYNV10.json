@@ -5,8 +5,8 @@
         "processing_version": "001"
     },
     "chunk_sizes": {
-        "latitude": 10080,
-        "longitude": 10080
+        "latitude": 1024,
+        "longitude": 1024
     },
     "data_mapping": [
         {
@@ -40,7 +40,8 @@
                     "long_name": "Aerosol optical thickness at 550 nm",
                     "short_name": "ag",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -62,7 +63,8 @@
                     "bounds": "lon_bnds",
                     "short_name": "longitude_tp",
                     "dimensions": "longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -84,7 +86,8 @@
                     "bounds": "lat_bnds",
                     "short_name": "latitude_tp",
                     "dimensions": "latitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -101,7 +104,8 @@
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds_tp",
                     "dimensions": "latitude vertices"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -118,7 +122,8 @@
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds_tp",
                     "dimensions": "longitude vertices"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -142,7 +147,8 @@
                     "long_name": "Surface reflectance for VGT B0 channel",
                     "short_name": "b0",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -164,7 +170,8 @@
                     "bounds": "lon_bnds",
                     "short_name": "longitude",
                     "dimensions": "longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -186,7 +193,8 @@
                     "bounds": "lat_bnds",
                     "short_name": "latitude",
                     "dimensions": "latitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -203,7 +211,8 @@
                     "long_name": "latitude cell boundaries",
                     "short_name": "lat_bnds",
                     "dimensions": "latitude vertices"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -220,7 +229,8 @@
                     "long_name": "longitude cell boundaries",
                     "short_name": "lon_bnds",
                     "dimensions": "longitude vertices"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -244,7 +254,8 @@
                     "long_name": "Surface reflectance for VGT B2 channel",
                     "short_name": "b2",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -268,7 +279,8 @@
                     "long_name": "Surface reflectance for VGT B3 channel",
                     "short_name": "b3",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -292,7 +304,8 @@
                     "long_name": "Surface reflectance for VGT MIR channel",
                     "short_name": "mir",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -317,7 +330,8 @@
                     "units": "atm.cm",
                     "short_name": "og",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -342,7 +356,8 @@
                     "units": "degrees",
                     "short_name": "saa",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -394,7 +409,8 @@
                     "flag_meanings": "ag_saturated TOA_NDVI_saturated NDVI_saturated B0_good B2_good B3_good MIR_good land ice_or_snow cloud uncertain unfilled clear",
                     "short_name": "sm",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -419,7 +435,8 @@
                     "units": "degrees",
                     "short_name": "sza",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -444,7 +461,8 @@
                     "units": "degrees",
                     "short_name": "vaa",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -469,7 +487,8 @@
                     "units": "degrees",
                     "short_name": "vza",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -494,7 +513,8 @@
                     "units": "g cm-2",
                     "short_name": "wvg",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -519,7 +539,8 @@
                     "long_name": "Normalized difference vegetation index",
                     "short_name": "ndvi",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {
@@ -541,7 +562,8 @@
                     "units": "minutes",
                     "short_name": "tg",
                     "dimensions": "latitude longitude"
-                }
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
         {

@@ -1,0 +1,38 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE06_S3._OL_2_LFR.*SEN3|SAMPLE06_S03OLCLFR.*",
+        "product_type": "SAMPLE06_S03OLCLFR",
+        "processing_version": "0.0"
+    },
+    "chunk_sizes": {
+        "rows": 512,
+        "columns": 512
+    },
+    "data_mapping": [
+        {
+            "short_name": "otci",
+            "target_path": "/measurements/otci",
+            "source_path": "otci.nc:OTCI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eoproduct)"
+                },
+                "namespaces": {},
+                "path_template": {}
+            }
+        }
+    ]
+}

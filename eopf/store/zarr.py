@@ -1,7 +1,9 @@
+import copy
 import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
+from warnings import warn
 
 from dask.delayed import Delayed
 from numcodecs import Blosc
@@ -33,7 +35,7 @@ from eopf.exceptions.errors import (
     StoreInvalidMode,
     StoreLoadFailure,
 )
-from eopf.exceptions.warnings import EOZarrStoreWarning
+from eopf.exceptions.warnings import EOPFDeprecated, EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
@@ -68,6 +70,7 @@ class EOZarrStore(EOProductStore):
         url: str | AnyPath,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
+        short_names_map: dict[str, str] = dict(),
         *args: Any,
         **kwargs: dict[str, Any],
     ) -> None:
@@ -107,7 +110,7 @@ class EOZarrStore(EOProductStore):
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
         self._eov_kwargs: dict[str, Any] = dict()
-        self._short_names_map: dict[str, str] = dict()
+        self._short_names_map: dict[str, str] = short_names_map
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
@@ -264,9 +267,7 @@ class EOZarrStore(EOProductStore):
 
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
-                # in order to use the short names we have to retrieve the mapping
-                _, short_names_map = self._mapping_manager.parse_mapping(self.url)
-                self._short_names_map = short_names_map if short_names_map is not None else dict()
+                pass
             # The given url is the root dir of zarrs, compatible with the setitem API
             elif not self.url.exists():
                 raise FileNotFoundError(f"{self.url} doesn't exists")
@@ -281,7 +282,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
 
             self._delayed_writing = delayed_writing
             self._compressor = compressor
@@ -332,6 +333,9 @@ class EOZarrStore(EOProductStore):
         -------
         EOContainer
         """
+
+        warn("Deprecated method, use load function; ", EOPFDeprecated)
+
         if not self.is_open():
             open_kwargs = kwargs.get("open_kwargs", {})
             self.open(mode=OpeningMode.OPEN, **open_kwargs)
@@ -391,7 +395,7 @@ class EOZarrStore(EOProductStore):
             return tmp_cont
         raise EOStoreCantLoadContainerError("Only EOContainer can be retrieved using load_container")
 
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
         Creates and returns an EOProduct
 
@@ -409,7 +413,7 @@ class EOZarrStore(EOProductStore):
 
         Returns
         -------
-        EOProduct
+        EOProduct | EOContainer
         """
         open_kwargs = kwargs.get("open_kwargs", {})
         self.open(mode=OpeningMode.OPEN, **open_kwargs)
@@ -457,19 +461,12 @@ class EOZarrStore(EOProductStore):
             eop_attrs = ds.attrs
             ds.close()
             if category == "eocontainer":
-                self.LOGGER.warning(
-                    "Only EOProducts can be retrieved using load, "
-                    "container opened as EOProduct, use load_container instead",
-                )
-
-            # Find Type
-            eo_type = self._mapping["recognition"]["product_type"] if len(self._mapping) > 0 else ""
+                return self.load_container(name=name, kwargs=kwargs)
 
             # create EOProduct
             tmp_prod = EOProduct(
                 name=name,
                 attrs=eop_attrs,
-                product_type=eo_type,
                 mapping_manager=eop_mapping_manager,
                 **eop_kwargs,
             )
@@ -482,8 +479,10 @@ class EOZarrStore(EOProductStore):
                     decode_cf=False,
                     **self._read_zarr_kwargs,
                 )
+
                 group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
                 tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
+                eov_parent = tmp_prod[str(group_eopath)]
                 # secondary coords are those coords composed of primary coords
                 # for example a coord which is actually composed of two primary coords
                 # is defined as a secondary coord
@@ -527,7 +526,7 @@ class EOZarrStore(EOProductStore):
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
                     # thus, we need to do the masking on the zarr store
-                    eov = EOVariable(name=var_name, data=data, attrs=eov_attrs, **self._eov_kwargs)
+                    eov = EOVariable(name=var_name, data=data, parent=eov_parent, attrs=eov_attrs, **self._eov_kwargs)
                     if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
                         eov.mask(mask_apply=self._mask_and_scale)
                     if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
@@ -602,14 +601,16 @@ class EOZarrStore(EOProductStore):
         coords_vars: dict[str, Any] = dict()
 
         zmode: ZarrWriteModes | None = None
-        if self._mode == OpeningMode.UPDATE:
+        if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
+
+        append_dim = None
 
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
             # serialise eov as xarray.dataarray
-            var._data.attrs[EOV_ATTRS] = var.attrs
-            data_vars[var_name] = var._data
+            data_vars[var_name] = copy.deepcopy(var.data)
+            data_vars[var_name].attrs[EOV_ATTRS] = var.attrs
             # retrieve the coordinates
             for coord_name in var._data.coords:
                 if coord_name not in coords_vars:
@@ -617,6 +618,20 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+        # Handle the APPEND mode
+        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
+            current_ds = open_zarr(
+                group_anypath.to_zarr_store(),
+                consolidated=False,
+                decode_cf=False,
+                **self._read_zarr_kwargs,
+            )
+            if all([name in current_ds for name in data_vars]):
+                # find the dimension to append (if any): take the first dimension of the new variables added
+                append_dim = list(ds.sizes)[0]
+
+            current_ds = None
 
         # create writing or delayed objects
         encoding = {
@@ -632,6 +647,7 @@ class EOZarrStore(EOProductStore):
                 encoding=encoding,
                 consolidated=False,
                 compute=False,
+                append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
             self._delayed_list.append(delayed_zarr)
@@ -643,6 +659,7 @@ class EOZarrStore(EOProductStore):
                 encoding=encoding,
                 consolidated=False,
                 compute=True,
+                append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
         ds.close()
@@ -710,9 +727,9 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE]:
+        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.CREATE} not it current mode: {self._mode}",
+                f"Functionality not available in current mode: {self._mode}",
                 EOZarrStoreWarning,
             )
             return

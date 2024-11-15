@@ -12,6 +12,7 @@ from typing import (
 
 import dask.array as da
 import numpy as np
+from lxml import etree
 from xarray import DataArray
 
 from eopf import EOConfiguration
@@ -254,6 +255,34 @@ def transformation_rechunk(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EO
             chunk_size_by_dim[dim] = parameter[str(dim)]
 
     return eo_obj.chunk(chunk_size_by_dim)
+
+
+def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOObject":
+
+    if not isinstance(eo_obj, EOVariable):
+        raise TypeError("Only eovariable accepted")
+
+    if (
+        "basepath" not in parameter
+        or "relpath" not in parameter
+        or "spacing" not in parameter
+        or "n_lines" not in parameter
+    ):
+        raise KeyError("Missing parameters")
+
+    # Open annotation file
+    abspath = parameter["basepath"] / parameter["relpath"]
+    with abspath.open("r") as fin:
+        tree = etree.parse(fin)
+
+    # Extract elements matching the XPath expressions
+    spacing = np.float32(tree.xpath("//" + parameter["spacing"])[0].text)
+    n_lines = np.int16(tree.xpath("//" + parameter["n_lines"])[0].text)
+
+    # Scale variable
+    coeff = spacing * (n_lines - 1)
+
+    return eo_obj * coeff
 
 
 def _xarray_to_data_map_block(

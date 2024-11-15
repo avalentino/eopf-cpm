@@ -1,5 +1,5 @@
 {
-    "id": "OL_1_EFR___01",
+    "id": "OL_1_ERR___01",
     "version": "01.00.00",
     "product_type": "S03OLCEFR",
     "inspection_list": ["check_0","radiance_check","check_2" ]

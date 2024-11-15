@@ -4,7 +4,6 @@ default_stages:
 - commit
 repos:
 - hooks:
-  - id: check-added-large-files
   - id: check-merge-conflict
   - id: end-of-file-fixer
   - id: trailing-whitespace
@@ -79,7 +78,6 @@ repos:
     - distributed ==2024.5.2
     - graphviz ==0.20.3
     - xarray ==2024.5.0
-    - xarray-datatree ==0.0.13
     - netcdf4 ==1.6.5
     - numpy ==1.26.4
     - zarr ==2.18.1
@@ -102,7 +100,6 @@ repos:
     - aiokafka ==0.8.1
     - pytz ==2024.1
     - Shapely ==2.0.2
-    - scipy ==1.13.0
     - importlib-metadata ==6.8.0
     - rio-cogeo == 5.3.0
     - toml ==0.10.2

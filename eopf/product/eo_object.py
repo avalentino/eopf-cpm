@@ -92,6 +92,11 @@ class EOObject(EOAbstract, ABC):
         """
         return self._parent
 
+    @parent.setter
+    def parent(self, parent: "EOObject") -> None:
+        """Set parent of current EOObject"""
+        self._parent = parent
+
     # docstr-coverage: inherited
     @property
     def path(self) -> str:
@@ -133,22 +138,15 @@ class EOObject(EOAbstract, ABC):
         Attributes dict
         """
 
-    # docstr-coverage: inherited
-    def update_attrs(self, attrs: dict[str, Any]) -> None:
-        return self.attrs.update(attrs)
-
-    def replace_attrs(self, attrs: dict[str, Any]) -> None:
+    @attrs.setter
+    @abstractmethod
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
         """
-        Replace attrs with new attrs
 
-        Parameters
-        ----------
-        attrs: dict[str, Any]
-            new attrs to replace the current ones
-
+        Returns
+        -------
+        Attributes dict
         """
-        self.attrs.clear()
-        return self.update_attrs(attrs)
 
     def eopf_type(self) -> str:
         """

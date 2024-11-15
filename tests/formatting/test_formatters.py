@@ -112,6 +112,32 @@ To_number format
 @pytest.mark.parametrize(
     "string, result",
     [
+        ("auto(342423.54)", 342423.54),
+        ("auto(-0.6542)", -0.6542),
+        ("auto(123.4364568913)", 123.4364568913),
+        ("auto(32)", 32),
+        ("auto(4397820185)", 4397820185),
+        ("auto(True)", True),
+        ("auto(False)", False),
+        ("auto(None)", None),
+        ("auto('spectral_position')", "spectral_position"),
+    ],
+)
+def test_auto_formatters(string: str, result: Any):
+    name, formatter, subpath = EOFormatterFactory().get_formatter(string)
+    if formatter:
+        assert formatter.format(subpath) == result
+
+
+"""
+To_number format
+"""
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "string, result",
+    [
         ("to_number(342423.54)", 342423.54),
         ("to_number(22132)", 22132),
         ("to_number(124)", 124),

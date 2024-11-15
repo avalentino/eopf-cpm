@@ -293,3 +293,12 @@ def test_abstract_processor(
     assert kwargs == mock_run.call_args.kwargs
     all(assert_is_subeocontainer(i, expected_product) for i in p.values())
     all(assert_is_subeocontainer(expected_product, i) for i in p.values())
+
+
+@pytest.mark.unit
+def test_tasktable_description():
+    modes = TestAbstractProcessor.get_available_modes()
+    assert len(modes) != 0
+    default = TestAbstractProcessor.get_default_mode()
+    tasktable = TestAbstractProcessor.get_tasktable_description(default)
+    assert len(tasktable) != 0

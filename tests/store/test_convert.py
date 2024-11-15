@@ -20,7 +20,7 @@ def test_convert(
     OUTPUT_DIR: str,
 ):
     convert(input_path, OUTPUT_DIR)
-    products = AnyPath.cast(OUTPUT_DIR).glob("S03OLCEFR*")
+    products = AnyPath.cast(OUTPUT_DIR).glob("S03OLCERR*")
     assert len(products) > 0
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1

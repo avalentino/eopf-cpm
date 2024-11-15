@@ -1,10 +1,14 @@
+import inspect
+import os.path
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, Mapping, Optional, TypeAlias, Union
+from pathlib import Path
+from typing import Any, List, Mapping, Optional, TypeAlias, Union
 
 from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
+from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
@@ -102,6 +106,50 @@ class EOProcessingUnit(EOProcessingBase):
     --------
     eopf.product.EOProduct
     """
+
+    @staticmethod
+    def get_available_modes() -> List[str]:
+        """
+        Get the list of available mode for the processor
+
+        Returns
+        -------
+        The list of processor's mode
+        """
+        return ["default"]
+
+    @staticmethod
+    def get_default_mode() -> str:
+        """
+        Get the default mode of the processor
+
+        Returns
+        -------
+        The default processor mode
+        """
+        return "default"
+
+    @classmethod
+    def get_tasktable_description(cls, mode: str = "default", **kwargs: Any) -> Mapping[str, Any]:
+        """
+        Return the tasktable description for the Processing unit
+        Parameters
+        ----------
+        mode : Optional str to specify the processing mode, if not provided default mode given
+        kwargs : Any deciding parameter accepted by the processor get_tasktable_description ( see processor's doc)
+
+        Returns
+        -------
+        Dictionary describing the tasktable
+        """
+        if mode not in cls.get_available_modes():
+            modes_str = ", ".join(cls.get_available_modes())
+            raise KeyError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
+        tasktable_file_path = AnyPath(os.path.join(Path(inspect.getfile(cls)).parent, "tasktables", mode + ".json"))
+        if tasktable_file_path.exists():
+            return file_utils.load_json_file(tasktable_file_path)
+        else:
+            raise KeyError(f"No tasktable file found for {mode} in {tasktable_file_path}")
 
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)

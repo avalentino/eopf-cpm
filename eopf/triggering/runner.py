@@ -7,6 +7,7 @@ from types import MappingProxyType
 from typing import Any, Mapping
 
 from xarray.core.datatree import DataTree
+from zarr.errors import GroupNotFoundError
 
 from eopf import EOConfiguration, EOContainer
 from eopf.common.dtree_utils import open_datatree
@@ -16,6 +17,7 @@ from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.daskconfig import DaskContext, init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreCantLoadContainerError,
+    EOStoreInvalidPathError,
     MissingConfigurationParameterError,
     StoreLoadFailure,
     TriggerInvalidWorkflow,
@@ -304,7 +306,7 @@ class EORunner(ABC):
                         # Then try to open it as product
                         product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
                     io_opened_products[product_id] = product
-            except StoreLoadFailure as err:
+            except (StoreLoadFailure, EOStoreInvalidPathError, GroupNotFoundError) as err:
                 if product_id in processing_workflow.requested_io_inputs:
                     raise TriggerInvalidWorkflow(
                         f"{product_id} input is requested for {processing_workflow.requested_io_inputs[product_id]}"

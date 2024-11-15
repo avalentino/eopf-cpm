@@ -8,12 +8,89 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.3.2 - Due date: 23/08/2024
+## Release 2.5.0 - Due date: 09/11/2024
 
 ### Description
 
-Corrective updates to 2.3.1 and support for coordinates with namespaces
 
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
+| 575 | closed | Sentinel-1 L12 Mapping |
+| 449 | closed | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 3.0.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
+| 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
+| 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
+| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
+| 490 | opened | Update Mapping for Product templates |
+| 463 | opened | Specifications on mapping template |
+| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
+| 439 | opened | Product Data Structure Template |
+| 254 | opened | Product validation |
+
+
+
+## Milestone 2.5.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 593 | opened | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
+| 589 | opened | DataTree now a part of xarray `v2024.10.0`: Migrate from `datatree` to `xarray`. |
+| 581 | opened | Upgrade xarray to latest version when upgrading the EOPF. |
+| 575 | opened | Sentinel-1 L12 Mapping |
+| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+
+
+
+## Milestone 2.4.1 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.4.1
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
+
+
+
+## Milestone 2.3.2 - Due date: Unknown
+
+### Description
+
+
+Corrective updates to 2.3.1  and DataTree implementation
 ### Issues
 
 
@@ -31,10 +108,227 @@ Corrective updates to 2.3.1 and support for coordinates with namespaces
 
 
 
-# Future/unreleased milestones
+## Milestone 2.3.1 - Due date: Unknown
+
+### Description
+
+
+Fix 2.3.0 issues
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
+| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
+
+
+
+## Milestone 2.0.2 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 455 | closed | test.zarr file inside output.zarr directory |
+
+
+
+## Milestone 1.5.3 - Due date: Unknown
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
+| 404 | closed | CI gitlab : deps-sec failed |
+
 
 
 # Past releases
+
+## Release 2.4.5 - Release date: 07/11/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 592 | opened | S3A_SY_2_VG1 (EUROPE) Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
+| 590 | opened | S3A_SY_2_SYN Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
+| 583 | opened | S3B_SL_2_LST failure during conversion to ZARR 'sequence item 0: expected str instance, NoneType found' |
+
+
+
+## Release 2.4.4 - Release date: 22/10/2024
+
+### Description
+
+
+Fixes
+- S3 SLC LST corrections
+- Stac discovery corrections for all mappings
+- Removed Scipy dependency, no longer used
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 580 | opened | Dependency Conflict Issue: pyrugged and eopf with scipy Version Requirements |
+| 584 | closed | S3A_SL_2_FRP conversion to ZARR fails 'eopf.exceptions.errors.StoreLoadFailure: cannot access local variable 'ds' where it is not associated with a value' |
+
+
+
+## Release 2.4.3 - Release date: 15/10/2024
+
+### Description
+
+
+Features:
+- Sentinel L1 and L2 mapping updates
+
+
+## Release 2.4.2 - Release date: 14/10/2024
+
+### Description
+
+
+Fixes:
+- Mask and Scale correction on the EOZarrSTore
+- S2 L1C support for PSD 15
+
+Feature:
+- Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 541 | opened | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
+| 565 | closed | mask_and_scale not working with EOZarrStore |
+
+
+
+## Release 2.4.1 - Release date: 08/10/2024
+
+### Description
+
+
+Fixes:
+- EOPF-CPM formatter raises exception when data value is NaN #577
+- Sentinel L1C and L2A Zarr naming incorrect #572
+- Downgrade eccodes to avoid test issues
+
+
+Features:
+- S2 L1C support for PSD 15 #541
+- POC : Use function to initialize EOProduct in SafeStore
+
+Docs:
+- Update of Mapping documentation
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
+
+
+
+## Release 2.4.0 - Release date: 25/09/2024
+
+### Description
+
+
+2.4.0
+
+# Features:
+- Introduced product versioning in the mappings, i.e. same product with different baselines. Mapping are now uniquely identified by << type >> and << processing_version >>. Some changes were necessary in  the EOSafeStore, EOPFMappingManager, EOPFMappingFactory
+- Introduced an alternative method to recognise SAFE products via custom code. Hence, new concepts were introduced: EOPFProductRecognitionFactory and EOProductRecognition. Hence, if the regex recognition pattern is not capable of recognizing a particular SAFE product type and processing_version, one can develop a custom EOProductRecognition
+- EOZarrStore supports updating an existing product
+- EOProduct short_names can be set via a custom dictionary or by providing the product type and processing_version
+- EOSafeStore
+    - << load >> method supports only retrieving product metadata via <<metadata_only>> parameter
+    - can << load >> EOContainers
+- Add new formatters for product metadata: auto, to_number
+
+# Fixes:
+- AnyPath
+    - << basename >> method corrected for Windows
+    - << glob >> method correctly identifies zip protocol
+- Git repository broken on Windows corrected
+- S3 LST & RBT are not missing product attributes
+- S2 L2A
+    - support old reprocessed products
+    - products respecting PSD14 and PSD15 are now supported
+    - b03_10m was re-added to the product
+- EOContainer, EOProduct, EOGroup, EOVariable string representation improved
+- upgrade of some internal dependencies to avoid security issues
+- DataTree returned by Processing Units is now supported
+
+# API changes
+- With the new EOPFMappingFactory it is easier to register custom mappings or mapping folder; one can directly pass the file or directory path at initialization without needing to modify the EOConfiguration file.
+- With the introduction of productversioning mechanism, all functionalities using mappings need also to pass the  << processing_version >>
+- As EOSafeStore supports loading containers, all mappings should contain the <<eopf_category>> attribute in the << other_metadata >> section for each EOProduct and EOContainer described
+
+# Deprecation warnings:
+- << load_container >> method from EOSafeStore and EOZarrStore are now deprecated; their functionality is incapsulated in the << load >> method.
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 570 | closed | AnyPath.basename doesn't work correclty on windows |
+| 568 | closed | Git repository broken on windows |
+| 567 | closed | Using mapping factory broken between 2.3.0 and "main" |
+| 558 | closed | Missing metadata using EOSafeStore |
+| 557 | closed | CPM doesn't convert Sentinel -2  L2A   old SAFE Products to EOPF Zarr i.e from  2019 |
+| 555 | closed | Size of converted S2  L2A ZARR  products deviates significantly from S2 L2A  and S2 L1C SAFE |
+| 554 | closed | AnyPath.glob() does not identify zip protocol |
+| 448 | closed | ZarrStore should support Update an existing product |
+| 443 | closed | EOVariable short names  and EOProduct mappings dependency. |
+
+
+
+## Release 2.3.2 - Release date: 26/08/2024
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 548 | closed | Some metadata are not extracted correctly |
+| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
+| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
+| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
+| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
+| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
+| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
+| 504 | closed | Support: assign coordinates on group dimensions |
+| 387 | closed | Bad exception raised when missing coordinates group in mapping |
+
+
 
 ## Release 2.3.1 - Release date: 07/08/2024
 

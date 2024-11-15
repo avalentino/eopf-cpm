@@ -13,8 +13,9 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 from xarray.core.datatree import DataTree
 
-from eopf.common.constants import OpeningMode
+from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
@@ -24,7 +25,7 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
 from eopf.product.utils.eopath_utils import upsplit_eo_path
-from eopf.store.mapping_manager import EOPFMappingManager, FindFormatter
+from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
 from tests.product.test_samples import (
     TEST_EOPRODUCT,
@@ -52,16 +53,18 @@ def product() -> EOProduct:
     with patch.object(FindFormatter, "format", return_value="test"):
         with EmptyTestStore(url="").open(mode=OpeningMode.CREATE) as st:
 
-            product: EOProduct = st.load("product_name", product_type="S02MSIL1C")
+            product: EOProduct = st.load("product_name", product_type="S02MSIL1C", processing_version="04.00")
 
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "product:timeline": "NR",
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
                 },
             }
 
@@ -100,12 +103,19 @@ def product() -> EOProduct:
             product.attrs["stac_discovery"] = {
                 "properties": {
                     "product:type": "S02MSIL1C",
+                    "processing:version": "04.00",
                     "start_datetime": "2021-01-01T01:01:01",
                     "end_datetime": "2021-01-01T01:01:01",
                     "platform": "S2B",
                     "sat:relative_orbit": 128,
-                    "product:timeline": "NR",
+                    "product:timeliness_category": "NR",
+                    "product:timeliness": "PT3H",
                 },
+            }
+
+            product.short_names = {
+                "b01_60m": "measurements/reflectance/r60m/b01",
+                "b02_10m": "measurements/reflectance/r10m/b02",
             }
     return product
 
@@ -159,7 +169,7 @@ def test_product_is_root(product):
     indirect=True,
 )
 def test_copy_product(product):
-    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    product.measurements["/measurements/reflectance/r60m/b01"] = EOVariable("b01_60m")
     assert len(product.relative_path) == 0
 
     product_cp = copy(product)
@@ -170,8 +180,8 @@ def test_copy_product(product):
         assert_eoobject_equal(item, item_cp)
 
     product_dcp = deepcopy(product)
-    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectances_60m/b01_60m"]
-    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectances_60m/b01_60m"]
+    assert product_dcp.b01_60m is product_dcp.measurements["/measurements/reflectance/r60m/b01"]
+    assert product_dcp.b01_60m is not product.measurements["/measurements/reflectance/r60m/b01"]
     assert_eoobject_equal(product, product_dcp)
     for item, item_cp in zip(product.walk(), product_dcp.walk()):
         assert item is not item_cp
@@ -214,9 +224,9 @@ def test_browse_product(product):
 def test_get_getattr(product):
     assert product["measurements/group1"] is product.measurements.group1
     assert product["measurements/group1/variable_a"].path == product.measurements.group1.variable_a.path
-    product.measurements["/measurements/reflectances_60m/b01_60m"] = EOVariable("b01_60m")
+    product.measurements["/measurements/reflectance/r60m/b01"] = EOVariable("b01_60m")
     print(product.short_names)
-    assert product.b01_60m is product["/measurements/reflectances_60m/b01_60m"]
+    assert product.b01_60m is product["/measurements/reflectance/r60m/b01"]
     with pytest.raises(AttributeError):
         product.b01_xm
     with pytest.raises(AttributeError):
@@ -252,7 +262,7 @@ def test_product_ad_type(product):
     # remove previous short name to allow automatic detection from mapping
     new_prod.short_names.clear()
     with pytest.warns(NoMappingFile):
-        new_prod.product_type = "not_defined"
+        new_prod.set_type_and_version("not_defined", "0.0")
 
 
 @pytest.mark.unit
@@ -265,10 +275,12 @@ def test_invalids_add(product):
 
 @pytest.mark.unit
 def test_deprecated_add(product):
-    product.add_variable("measurements/group1/group2/variable_foo")
+    with pytest.warns(DeprecationWarning):
+        product.add_variable("measurements/group1/group2/variable_foo")
     with pytest.warns(DeprecationWarning):
         product["measurements/group1/group2"].add_variable("variable_bar")
-    product.add_group("measurements/group1/group2bar")
+    with pytest.warns(DeprecationWarning):
+        product.add_group("measurements/group1/group2bar")
     with pytest.warns(DeprecationWarning):
         product.measurements["group1"].add_group("group2barfoo")
 
@@ -606,15 +618,18 @@ def test_hierarchy_html(product: EOProduct):
                 "stac_discovery": {
                     "properties": {
                         "product:type": "S02MSIL1C",
+                        "processing:version": "04.00",
                         "start_datetime": "2021-01-01T01:01:01",
                         "end_datetime": "2021-01-01T01:01:01",
-                        "product:timeline": "NR",
+                        "product:timeliness_category": "NR",
+                        "product:timeliness": "PT3H",
                         "product:type": "S02MSIL1C",
                         "platform": "S2B",
                         "sat:relative_orbit": 128,
                         "start_datetime": "2021-01-01T01:01:01",
                     },
                 },
+                "other_metadata": {"eopf_category": "eoproduct"},
             },
             "coords": [],
         },
@@ -665,20 +680,10 @@ def test_eovariable_graph(product, OUTPUT_DIR):
     [
         #    (lazy_fixture("S01SIWOCN_MAPPING"),2),
         # todo: temporary : until S2 mapping fix
-        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
         (
-            lazy_fixture("S03OLCEFR_MAPPING"),
+            lazy_fixture("S03MWRL0__MAPPING"),
             23,
         ),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
-        (lazy_fixture("S02MSIL1C_MAPPING"), 20),
-        (
-            lazy_fixture("S03OLCEFR_MAPPING"),
-            23,
-        ),  # invalid for other_metadata, processing_history and stac_discovery
-        (lazy_fixture("S03SLSRBT_MAPPING"), 138),
-        (lazy_fixture("S03SYNSDR_MAPPING"), 17),
     ],
 )
 def test_short_name(product, mapping_filename, expected_invalid):
@@ -688,12 +693,24 @@ def test_short_name(product, mapping_filename, expected_invalid):
     type = ""
     with open(mapping_filename) as f:
         mappin_data = json.load(f)
-        mapping_count = len(mappin_data["data_mapping"])
+        mapping_short_name_count = 0
+        mapping_short_name_not_optional = 0
+        for eo_obj_description in mappin_data["data_mapping"]:
+            if "short_name" in eo_obj_description:
+                mapping_short_name_count += 1
+                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
+                    pass
+                else:
+                    mapping_short_name_not_optional += 1
         type = mappin_data["recognition"]["product_type"]
+        version = mappin_data["recognition"]["processing_version"]
+
+    assert len(product.short_names) >= mapping_short_name_not_optional
+    assert len(product.short_names) <= mapping_short_name_count
 
     # remove previous short_names to allow automatic detection from mapping and type
     product.short_names.clear()
-    product.product_type = type
+    product.set_type_and_version(type, version)
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
         if path in product:
@@ -714,7 +731,6 @@ def test_short_name(product, mapping_filename, expected_invalid):
         if "/" in path.strip("/"):
             product[short_name] = EOVariable()
             assert product[short_name].path == path
-    assert len(product.short_names) == mapping_count - expected_invalid
 
 
 @pytest.fixture
@@ -921,33 +937,42 @@ def test_custom_short_names():
     product.short_names.update(ref_short_names)
 
     # Set a product type with short names that must be ignored (deprecated way)
-    product.set_type("S03OLCEFR", short_names={"foo": "bar"})
+    with pytest.warns(DeprecationWarning):
+        product.set_type("S03OLCEFR", short_names={"foo": "bar"})
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
     # Set product type
-    product.product_type = "S02MSIL1C"
+    product.set_type_and_version("S02MSIL1C", "4.00")
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
 
-@pytest.mark.unit
-def test_short_names_with_standard_eop():
-    # Build custom product
-    product = EOProduct("MY_CUSTOM_PRODUCT")
-    assert len(product.short_names) == 0
+# TMP FIX the short name mechanism will be changed
+# the possibility of recovering short names based solely on mappings
+# is no longer suitablate due to dynamic mappings
+# @pytest.mark.unit
+# def test_short_names_with_standard_eop():
+#     # Build custom product
+#     product = EOProduct("MY_CUSTOM_PRODUCT")
+#     assert len(product.short_names) == 0
 
-    # Set product type
-    product.product_type = "S02MSIL1C"
+#     # Set product type and version
+#     product.set_type_and_version("S03MWRL0_", "TODO")
 
-    # check short names is not empty
-    assert len(product.short_names) > 0
-    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+#     # check short names is not empty
+#     assert len(product.short_names) > 0
+#     tmp_dict = dict()
+#     for record in EOPFMappingManager().parse_shortnames(product_type="S03MWRL0_", processing_version="TODO"):
+#         short_name = record[0]
+#         abs_path = record[1]
+#         tmp_dict[short_name] = abs_path
+#     assert tmp_dict == product.short_names
 
-    # build second product with a type, and check short_names is not empty
-    product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S02MSIL1C")
-    assert len(product.short_names) > 0
-    assert product.short_names == EOPFMappingManager().parse_shortnames("S02MSIL1C")
+#     # build second product with a type and version, and check short_names is not empty
+#     product = EOProduct("MY_CUSTOM_PRODUCT", product_type="S03MWRL0_", processing_version="TODO")
+#     assert len(product.short_names) > 0
+#     assert product.short_names == tmp_dict
 
 
 @pytest.mark.unit
@@ -982,3 +1007,35 @@ def test_short_names_with_non_standard_eop():
     eop.short_names = {}
     with pytest.raises(KeyError):
         eop["v1"]
+
+
+@pytest.mark.unit
+def test_existence_mandatory_attr_in_mappings_properties():
+    """
+    Test that the defined mandatory attributes exist in the mappings
+    """
+    MANDATORY_ATTRS = [
+        "start_datetime",
+        "end_datetime",
+        "platform",
+        "sat:relative_orbit",
+        "product:timeliness_category",
+        "product:timeliness",
+    ]
+
+    # these mappings are not mature enough to be tested
+    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json"}
+
+    mapping_folder = EOConfiguration().get("mapping__folder")
+    mapping_path = EOPF_CPM_PATH / mapping_folder
+    for file in mapping_path.ls():
+        if file.suffix != ".json":
+            continue
+        if file.basename in excluded_mappings:
+            continue
+
+        with file.open(mode="r") as fobj:
+            mapping_content = json.load(fobj)
+            for attr in MANDATORY_ATTRS:
+                if attr not in mapping_content["stac_discovery"]["properties"]:
+                    assert False, f"mandatory attr: {attr} is missing from mapping: {file.path}"

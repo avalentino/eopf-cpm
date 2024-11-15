@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Iterable, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, MutableMapping, TypeVar
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
@@ -18,7 +18,7 @@ class EOAbstract(ABC):  # pragma: no cover
 
     @property
     @abstractmethod
-    def attrs(self) -> dict[str, Any]:
+    def attrs(self) -> MutableMapping[str, Any]:
         """dict[str, Any]: Dictionary of this EOObject attributes."""
 
     @property
@@ -56,6 +56,18 @@ class EOAbstract(ABC):  # pragma: no cover
         """Iterable[str]: Relative path of this object.
         It's the register_requested_parameter of the names of this object parents (Product name as '/')."""
 
-    @abstractmethod
     def update_attrs(self, attrs: dict[str, Any]) -> None:
-        """Update self.attrs"""
+        """Deprecated setter of self.attrs"""
+        from warnings import warn
+
+        from eopf.exceptions.warnings import EOPFDeprecated
+
+        warn("Deprecated method, replace by attrs setter; e.g., x.attrs = new_attrs", EOPFDeprecated)
+
+    def replace_attrs(self, attrs: dict[str, Any]) -> None:
+        """Deprecated setter of self.attrs"""
+        from warnings import warn
+
+        from eopf.exceptions.warnings import EOPFDeprecated
+
+        warn("Deprecated method, replace by attrs setter; e.g., x.attrs = new_attrs", EOPFDeprecated)

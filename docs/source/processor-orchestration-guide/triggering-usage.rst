@@ -95,8 +95,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
         dem: DEM
       # outputs : Optional , will write the designated outputs using the I/O output Id
       outputs: # Optional
-        # "processing_unit_output_name" : "I/O output id"
-        l1c: output
+        # "processing_unit_output_name<regex>" : "I/O output id" supports regex matching for "Folder" output
+        l1c_.*: outputs_l1c
       # Any parameters to pass to the **kwargs of the ProcessingUnit
       parameters: # Optional
         value: 0.7
@@ -137,8 +137,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
         store_type: zarr
         # Any access parameters
         store_params: {}
-      - id: outputs
-        path: "./finals/"
+      - id: outputs_l1c
+        path: "./finals_l1c/"
         opening_mode: "CREATE_OVERWRITE"
         type: folder
         store_type: zarr
@@ -231,7 +231,7 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output to use.
+        * **"outputs"**: dict of output product with their I/O output to use, output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for exemple.
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 

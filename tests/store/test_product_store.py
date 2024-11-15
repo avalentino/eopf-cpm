@@ -131,23 +131,22 @@ def zarr_file(OUTPUT_DIR: str):
 def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
     with EOZarrStore(url=file_name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        container = EOContainer("test")
-        container["test"] = init_product("test")
-        container["test"].attrs.update(
-            {
-                "stac_discovery": {
-                    "properties": {
-                        "product:type": "S02MSIL1C",
-                        "start_datetime": "2021-01-01T01:01:01",
-                        "end_datetime": "2021-01-01T01:01:01",
-                        "platform": "S2B",
-                        "sat:relative_orbit": 128,
-                        "product:timeline": "NR",
-                    },
+        container = EOContainer("test", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
+        attrs = {
+            "stac_discovery": {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeline": "NR",
                 },
             },
-        )
-        sub_container = EOContainer.create_from_products("subcont", [init_product("subprod")])
+        }
+
+        container["test"] = init_product("test", attrs=attrs)
+        sub_container = EOContainer.create_from_products("subcont", [init_product("subprod", attrs=attrs)])
         container["subcont"] = sub_container
         st[_FILES["zarrcontainer"]] = container
     return f"file://{os.path.join(OUTPUT_DIR, _FILES['zarrcontainer'])}"
@@ -278,6 +277,95 @@ def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str
 
 
 @pytest.mark.unit
+def test_append_product_from_zarr(OUTPUT_DIR, zarr_file: str):
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a new chunk of data
+        st["coordinates/grid/radiance"] = EOVariable(data=np.ones((2, 3)), dims=["rows", "columns"])
+        # write an other chunk of data
+        st["coordinates/grid/radiance"] = EOVariable(data=2.0 * np.ones((2, 3)), dims=["rows", "columns"])
+
+    full_data = np.array(
+        [
+            [0, 0, 0],
+            [0, 0, 0],
+            [1, 1, 1],
+            [1, 1, 1],
+            [2, 2, 2],
+            [2, 2, 2],
+        ],
+        dtype="float64",
+    )
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        assert np.all(np.array(product.coordinates.grid["radiance"].data) == full_data)
+
+
+@pytest.mark.unit
+def test_append_product_with_chunks(OUTPUT_DIR, zarr_file: str):
+
+    rand_value = random.random()
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), rand_value, dtype="float64"),
+        coords={"time": np.array([1.2]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), 2.0 * rand_value, dtype="float64"),
+        coords={"time": np.array([1.4]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    sec_chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a first chunk of data
+        st["measurements/grid/reflectance"] = chunked_var
+        # write an other chunk of data
+        st["measurements/grid/reflectance"] = sec_chunked_var
+
+    full_data = rand_value * np.stack([np.ones((6, 3)), 2 * np.ones((6, 3))])
+
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        merged_var = product.measurements.grid["reflectance"]
+        assert np.all(np.array(merged_var.data) == full_data[np.newaxis, ...])
+        assert np.all(merged_var._data.coords["time"] == [1.2, 1.4])
+
+    data_array = xarray.DataArray(
+        data=np.full((1, 6, 3), 3.0 * rand_value, dtype="float64"),
+        coords={"time": np.array([1.8]), "rows": np.arange(6), "columns": np.arange(3)},
+        dims=["time", "rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 3})
+    ter_chunked_var = EOVariable(data=data_da, dims=["time", "rows", "columns"])
+
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write new chunk of data with different chunking
+        with pytest.raises(ValueError):
+            st["measurements/grid/reflectance"] = ter_chunked_var
+
+
+@pytest.mark.unit
+def test_append_product_from_zarr_new_var(OUTPUT_DIR, zarr_file: str):
+    with EOZarrStore(url=zarr_file).open(mode=OpeningMode.APPEND) as st:
+        # write a new variable
+        st["coordinates/a_coord"] = EOVariable(data=[1, 2, 3], dims=["columns"])
+
+    with EOZarrStore(url=zarr_file).open() as st:
+        product = st.load()
+        validate_zarr_product_load(product)
+
+        assert np.all(np.array(product.coordinates["a_coord"].data) == [1, 2, 3])
+
+
+@pytest.mark.unit
 def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: str):
     print(f"store: {zarr_container_written_on_disk}")
     with EOZarrStore(url=zarr_container_written_on_disk).open() as st:
@@ -296,8 +384,9 @@ def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: 
 
 @pytest.mark.unit
 def test_load_container_from_zarr_2(dask_context, zarr_container_written_on_disk: str, OUTPUT_DIR):
-    print(f"store: {zarr_container_written_on_disk} from {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
-    with EOZarrStore(url=OUTPUT_DIR).open() as st:
+    zarr_container_path = AnyPath.cast(OUTPUT_DIR) / _FILES["zarrcontainer"]
+    print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
+    with EOZarrStore(url=zarr_container_path).open() as st:
         print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
         container = st.load_container(os.path.splitext(_FILES["zarrcontainer"])[0])
         assert len(container) == 2
@@ -362,7 +451,7 @@ def test_read_container_s3(dask_context, store: Type[EOProductStore], path: str,
     url = AnyPath(path, **dict(open_kwargs))
     instore = store(url=url)
     instore.open()
-    cont = instore.load_container()
+    cont = instore.load()
     instore.close()
     print(cont.tree())
 

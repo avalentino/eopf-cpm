@@ -1,0 +1,53 @@
+{
+    "recognition": {
+        "filename_pattern": "SAMPLE07b_S3._OL_2_LFR.*SEN3|SAMPLE07b_S03OLCLFR.*",
+        "product_type": "SAMPLE07b_S03OLCLFR",
+        "processing_version": "0.0"
+    },
+    "data_mapping": [
+        {
+            "short_name": "otci",
+            "target_path": "/measurements/otci",
+            "source_path": "otci.nc:OTCI",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": [
+                    "rows",
+                    "columns"
+                ]
+            }
+        },
+        {
+            "short_name": "atmospheric_temperature_profile",
+            "target_path": "/conditions/meteo/temperature_profile",
+            "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
+            "accessor_id": "netcdf",
+            "transform": {
+                "dimensions": {
+                    "eopf": [
+                        "pressure_level",
+                        "tp_rows",
+                        "tp_columns"
+                    ],
+                    "safe": [
+                        "tie_rows",
+                        "tie_columns",
+                        "tie_pressure_levels"
+                    ]
+                }
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "eopf_category": "Text(eoproduct)"
+                },
+                "namespaces": {},
+                "path_template": {}
+            }
+        }
+    ]
+}

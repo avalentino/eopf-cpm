@@ -49,8 +49,8 @@ def check_data(id):
                 {"name": "K", "value": 13368936},
             ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
             "variables_or_attributes": [
-                {"name": "var1", "short_name": "oa01_radiance"},
-                {"name": "var2", "short_name": "oa02_radiance"},
+                {"name": "var1", "short_name": "measurements/oa01_radiance"},
+                {"name": "var2", "short_name": "measurements/oa02_radiance"},
             ],
             "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
             "message_if_passed": "Message if the check is passed",
@@ -61,8 +61,8 @@ def check_data(id):
             "check_version": "0.0.1",
             "thresholds": [{"name": "K", "value": 0}],
             "variables_or_attributes": [
-                {"name": "var1", "short_name": "oa01_radiance"},
-                {"name": "var2", "short_name": "oa02_radiance"},
+                {"name": "var1", "short_name": "measurements/oa01_radiance"},
+                {"name": "var2", "short_name": "measurements/oa02_radiance"},
             ],
             "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
             "message_if_passed": "Message if the check is passed",
@@ -80,7 +80,7 @@ def check_data(id):
         "valid_valid_range": {
             "check_id": "valid_range",
             "check_version": "0.0.1",
-            "short_name": "oa01_radiance",
+            "short_name": "measurements/oa01_radiance",
             "valid_min": 0,
             "valid_max": 65534,
             "message_if_passed": "PASSED",
@@ -89,7 +89,7 @@ def check_data(id):
         "unvalid_valid_range": {
             "check_id": "valid_range",
             "check_version": "0.0.1",
-            "short_name": "oa01_radiance",
+            "short_name": "measurements/oa01_radiance",
             "valid_min": 0,
             "valid_max": 0,
             "message_if_passed": "PASSED",
@@ -177,7 +177,7 @@ def test_eoqcConfig_len(eoqcConfig):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCERR")])
 def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
     default_config = eoqcConfigFactory.get_default(product_type)
     assert default_config.default is True
@@ -185,7 +185,7 @@ def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
 
 @pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
+@pytest.mark.parametrize("product_type", [("S03OLCERR")])
 def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
     configs = eoqcConfigFactory.get_qc_configs(product_type)
     assert all([config.product_type == product_type for config in configs]) is True
@@ -217,7 +217,7 @@ def test_EOQCProcessor_productType(eoqcProcessor):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "store_type, sample_product_type",
-    [((lazy_fixture("S3_OL_1")), "S03OLCEFR")],
+    [((lazy_fixture("S3_OL_1")), "S03OLCERR")],
 )
 def test_create_quality_group(store_type, sample_config_path, sample_product_type):
     eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
@@ -339,5 +339,5 @@ def test_error_writing_report(store_type, report_path, sample_config_path):
 def test_checks(product_name, test_check, result):
     with EOSafeStore(url=product_name).open() as st:
         product = st.load()
-        print(product["oa01_radiance"].compute())
+        print(product["measurements/oa01_radiance"].compute())
         assert test_check.check(product) == result

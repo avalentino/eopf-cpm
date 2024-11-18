@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S2[A-Z]_MSIL1A_.*SAFE",
+        "filename_pattern": "S2[A-Z].*_MSIL1A_.*SAFE",
         "product_type": "S02MSIL1A",
         "processing_version": "TODO"
     },

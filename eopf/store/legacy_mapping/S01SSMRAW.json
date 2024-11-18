@@ -6,7 +6,7 @@
     },
     "chunk_sizes": {
         "packet_total_number_vh": 11585,
-        "max_data_length_vh": 7407,
+        "max_data_length_vh": 11585,
         "packet_total_number_vv": 11585,
         "max_data_length_vv": 7407,
         "packet_total_number_hv": 11585,

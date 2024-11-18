@@ -14,7 +14,8 @@
             "target_path": "attrs:/:stac_discovery",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@"
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": {}
             }
         },
         {
@@ -22,7 +23,8 @@
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@"
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": {}
             }
         }
     ],

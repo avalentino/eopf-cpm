@@ -267,14 +267,10 @@ class EOVariable(
             atol = np.finfo(float).eps  # smallest non-zero atol
             if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
                 return False
-        elif np.issubdtype(self._data.dtype, np.integer):
-            if SCALE_FACTOR in self.attrs:
-                atol = self.attrs[SCALE_FACTOR]
-                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                    return False
-            else:
-                if not da.all(self.data.data == other.data.data).compute():
-                    return False
+        elif np.issubdtype(self._data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
+            atol = self.attrs[SCALE_FACTOR]
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
         else:
             if not da.all(self.data.data == other.data.data).compute():
                 return False
@@ -293,9 +289,13 @@ class EOVariable(
             if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
                 return False  # not the same block lengths for this dataarray's data, in order of dimensions
 
-            # Compare data coordinates data
-            if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
-                return False  # coordinates data is different
+            if np.issubdtype(self.data.coords[coord_key].data.dtype, np.floating):
+                atol = np.finfo(float).eps  # smallest non-zero atol
+                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                    return False  # coordinates data is different
+            else:
+                if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
+                    return False  # coordinates data is different
 
             # Compare data coordinates attributes
             if DeepDiff(

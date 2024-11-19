@@ -156,7 +156,7 @@ def test_load_eop(
     # Test eo_objects as per mapping description
     mapping, _ = EOPFMappingManager().parse_mapping(test_product)  # first, get mapping from product
     for eo_obj_description in mapping["data_mapping"]:
-        eo_obj_target_path: str = eo_obj_description["target_path"]
+        eo_obj_target_path: str = eo_obj_description["target_path"] + "/"
         if not eo_obj_target_path.startswith("attrs:") and not eo_obj_target_path.startswith("coords:"):
             try:
                 _ = eop[eo_obj_target_path]

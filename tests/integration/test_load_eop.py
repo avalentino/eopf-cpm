@@ -4,6 +4,7 @@ from typing import Any, Optional, Union
 
 import pytest
 
+from eopf import EOContainer
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
@@ -144,7 +145,7 @@ def test_load_eop(
             product_assert = False
 
     # test is instance of EOProduct
-    if not isinstance(eop, EOProduct):
+    if not isinstance(eop, (EOProduct, EOContainer)):
         msg = f"Load did not return an EOProduct for product: {test_product}"
         TEST_LOGGER.error(msg)
         if stop_at_first_failure is True:

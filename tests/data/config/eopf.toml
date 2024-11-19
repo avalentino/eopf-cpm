@@ -19,8 +19,8 @@ description = "An example configuration file with complex structures."
 
 [mapping]
 # relative to eopf-cpm folder
-# folder = "store/mapping/"
-folder = "store/legacy_mapping/"
+folder = "store/mapping/"
+# folder = "store/legacy_mapping/"
 
 [database]
 host = "localhost"

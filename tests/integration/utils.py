@@ -10,18 +10,8 @@ from eopf.store.mapping_factory import EOPFMappingFactory
 
 # these mappings are under development, hence should not be tested
 EXCEPTED_MAPPINGS = [
-    "S01SWVSLC.json",
-    "S01SIWSLC.json",
-    "S01SEWSLC.json",
-    "S01SSMSLC.json",
-    "S01SSMSLC.json",
-    "S01SSMGRH.json",
-    "S01SWVGRH.json",
-    "S01SIWGRH.json",
-    "S01SEWGRH.json",
     "S03AHRL1B.json",
     "S03AHRL2H.json",
-    "S01SWVRAW.json",
 ]
 
 STORAGE_FORMAT = {"SAFE": "SAFE", "ZARR": "ZARR"}

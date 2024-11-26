@@ -10,12 +10,21 @@
     },
     "data_mapping": [
         {
-            "source_path": "@#find{'product_url': '<URL>','pattern':'.*'}#@",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/manifest.safe'}#@",
             "target_path": "attrs:/:stac_discovery",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
-                "namespaces": {}
+                "namespaces": "@#copy{'map':'<SELF[mtd_namespaces]>'}#@"
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'DATASTRIP/.*/S2.*xml'}#@",
+            "target_path": "attrs:/:stac_discovery",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[manifest_namespaces]>'}#@"
             }
         },
         {
@@ -41,6 +50,10 @@
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "properties": {
+            "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
+            "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
+            "platform": "to_platform(metadataSection/metadataObject[@ID='platform'])/metadataWrap/xmlData/safe:platform)",
+            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference'])/metadataWrap/xmlData/safe:relativeOrbitNumber)",
             "datetime": "Text(null)",
             "instrument": "Text(msi)",
             "mission": "Text(Sentinel-2)",
@@ -97,5 +110,14 @@
                 "output": "Text(S2MSIL0__etc)"
             }
         ]
+    },
+    "manifest_namespaces": {
+        "xfdu": "urn:ccsds:schema:xfdu:1",
+        "gml": "http://www.opengis.net/gml",
+        "safe": "http://www.esa.int/safe/sentinel/1.0",
+        "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+    },
+    "mtd_namespaces": {
+        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1A_Datastrip_Metadata.xsd"
     }
 }

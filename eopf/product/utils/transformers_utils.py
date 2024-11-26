@@ -154,12 +154,6 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
     if not isinstance(eo_obj, EOVariable):
         pass
     else:
-        if "mask_and_scale" in parameter:
-            # we need to remove the mask and scale as it may affect the attributes update
-            mask_and_scale: Optional[bool] = parameter.pop("mask_and_scale", False)
-        else:
-            mask_and_scale = None
-
         # dimensions are treated by a separate transformer
         # we keep them in the mapping for the sake of backwards copatibility
         if "dimensions" in parameter:
@@ -167,9 +161,6 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
         xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
         eo_obj._attrs = eovar_attrs
         eo_obj._data.attrs = xarray_attrs
-
-        parameter["mask_and_scale"] = mask_and_scale
-        transformation_mask_and_scale(eo_obj, parameter)
 
     return eo_obj
 

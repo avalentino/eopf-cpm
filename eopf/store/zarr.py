@@ -508,6 +508,10 @@ class EOZarrStore(EOProductStore):
                         coords_dict = dict()
                         for coord_name in coords_list:
                             coords_dict[coord_name] = ds[coord_name]
+                            # the cpm does not allow nan in fill_value, hence if present it is due to xarray
+                            # when mask_and_scale paramter of open_zarr is set to false
+                            # this will break the logic of is_masked, hence we need to pop it
+                            self._remove_nan_fill_value(coords_dict[coord_name].attrs, var_name, coord_name)
                         data = ds[var_name].assign_coords(coords_dict)
                     else:
                         data = ds[var_name]
@@ -515,13 +519,7 @@ class EOZarrStore(EOProductStore):
                     # the cpm does not allow nan in fill_value, hence if present it is due to xarray
                     # when mask_and_scale paramter of open_zarr is set to false
                     # this will break the logic of is_masked, hence we need to pop it
-                    if XARRAY_FILL_VALUE in data.attrs:
-                        try:
-                            if isnan(data.attrs[XARRAY_FILL_VALUE]):
-                                data.attrs.pop(XARRAY_FILL_VALUE)
-                        except Exception as e:
-                            # isnan might fail on some data types, e.g., b"-"
-                            self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
+                    self._remove_nan_fill_value(data.attrs, var_name)
 
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
@@ -982,3 +980,24 @@ class EOZarrStore(EOProductStore):
             return True
 
         return path_obj.exists()
+
+    def _remove_nan_fill_value(self, attrs: Dict[Any, Any], var_name: str, coord_name: Optional[str] = None) -> None:
+        """
+        Removes the fill value if it is NaN from the attributes.
+
+        Parameters:
+            attrs (dict): The attributes dictionary to process.
+            var_name (str): Variable name for logging (mandatory).
+            coord_name (str, optional): Coordinate name for logging (optional).
+        """
+        if XARRAY_FILL_VALUE in attrs:
+            try:
+                # Check if the fill value is NaN, and remove it if true
+                if isnan(attrs[XARRAY_FILL_VALUE]):
+                    attrs.pop(XARRAY_FILL_VALUE)
+            except Exception as e:
+                # Log a warning with coord_name if provided, or just var_name
+                if coord_name:
+                    self.LOGGER.warning(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
+                else:
+                    self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")

@@ -287,14 +287,16 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -1000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -500000,
+                    "valid_max": 1000000
+                },
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "fill_value": -1000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn columns_fn"
                 },
@@ -316,14 +318,16 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -5000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -1000000,
+                    "valid_max": 50000000
+                },
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "fill_value": -5000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn columns_fn"
                 },
@@ -345,14 +349,16 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -1000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -500000,
+                    "valid_max": 1000000
+                },
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "fill_value": -1000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dimensions": "rows_fn orphan_pixels_fn",
                     "dtype": "<f4"
                 },
@@ -374,14 +380,16 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -5000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -1000000,
+                    "valid_max": 50000000
+                },
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "fill_value": -5000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dimensions": "rows_fn orphan_pixels_fn",
                     "dtype": "<f4"
                 },
@@ -403,14 +411,16 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -1000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -500000,
+                    "valid_max": 1000000
+                },
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "fill_value": -1000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -432,14 +442,16 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -5000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -1000000,
+                    "valid_max": 50000000
+                },
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "fill_value": -5000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -461,14 +473,16 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -1000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -500000,
+                    "valid_max": 1000000
+                },
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -500000,
-                    "valid_max": 1000000,
-                    "fill_value": -1000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f4",
                     "dimensions": "rows_in orphan_pixels_in"
                 },
@@ -490,14 +504,16 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -5000000,
+                    "scale_factor": 1.0,
+                    "valid_min": -1000000,
+                    "valid_max": 50000000
+                },
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "units": "m",
-                    "valid_min": -1000000,
-                    "valid_max": 50000000,
-                    "fill_value": -5000000,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in orphan_pixels_in"
                 },
@@ -880,12 +896,14 @@
                         "columns"
                     ]
                 },
-                "attributes": {
-                    "valid_min": -20100,
-                    "valid_max": 19900,
+                "mask_and_scale": {
+                    "add_offset": 0.5,
                     "fill_value": -32768,
                     "scale_factor": 0.005,
-                    "add_offset": 0.5,
+                    "valid_min": -20100,
+                    "valid_max": 19900
+                },
+                "attributes": {
                     "long_name": "probability of cloud in pixel (single view)",
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
@@ -909,13 +927,15 @@
                         "columns"
                     ]
                 },
-                "attributes": {
-                    "long_name": "probability of cloud in pixel (dual view)",
-                    "valid_min": -20100,
-                    "valid_max": 19900,
+                "mask_and_scale": {
+                    "add_offset": 0.5,
                     "fill_value": -32768,
                     "scale_factor": 0.005,
-                    "add_offset": 0.5,
+                    "valid_min": -20100,
+                    "valid_max": 19900
+                },
+                "attributes": {
+                    "long_name": "probability of cloud in pixel (dual view)",
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -1249,15 +1269,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                },
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "units": "degrees_north",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn columns_fn"
                 },
@@ -1279,15 +1301,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                },
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "units": "degrees_east",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn columns_fn"
                 },
@@ -1309,15 +1333,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -32768,
+                    "scale_factor": 1.0,
+                    "valid_min": -450,
+                    "valid_max": 9000
+                },
                 "attributes": {
                     "standard_name": "surface_altitude",
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "units": "m",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "fill_value": -32768,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn columns_fn"
                 },
@@ -1339,15 +1365,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 9.999999974752427e-07,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                },
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "units": "degrees_north",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 9.999999974752427e-07,
-                    "add_offset": 0.0,
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1368,15 +1396,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 9.999999974752427e-07,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                },
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "units": "degrees_east",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 9.999999974752427e-07,
-                    "add_offset": 0.0,
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1397,15 +1427,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -32768,
+                    "scale_factor": 1.0,
+                    "valid_min": -450,
+                    "valid_max": 9000
+                },
                 "attributes": {
                     "standard_name": "surface_altitude",
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "units": "m",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "fill_value": -32768,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
@@ -1427,15 +1459,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                },
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "units": "degrees_north",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -1457,15 +1491,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                },
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "units": "degrees_east",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -1487,15 +1523,17 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -32768,
+                    "scale_factor": 1.0,
+                    "valid_min": -450,
+                    "valid_max": 9000
+                },
                 "attributes": {
                     "standard_name": "surface_altitude",
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "units": "m",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "fill_value": -32768,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in columns_in"
                 },
@@ -1517,15 +1555,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 9.999999974752427e-07,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                },
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "units": "degrees_north",
-                    "valid_min": -90000000,
-                    "valid_max": 90000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 9.999999974752427e-07,
-                    "add_offset": 0.0,
                     "dimensions": "rows_in orphan_pixels_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1546,15 +1586,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -2147483648,
+                    "scale_factor": 9.999999974752427e-07,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                },
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "units": "degrees_east",
-                    "valid_min": -180000000,
-                    "valid_max": 180000000,
-                    "fill_value": -2147483648,
-                    "scale_factor": 9.999999974752427e-07,
-                    "add_offset": 0.0,
                     "dimensions": "rows_in orphan_pixels_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1575,15 +1617,17 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -32768,
+                    "scale_factor": 1.0,
+                    "valid_min": -450,
+                    "valid_max": 9000
+                },
                 "attributes": {
                     "standard_name": "surface_altitude",
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "units": "m",
-                    "valid_min": -450,
-                    "valid_max": 9000,
-                    "fill_value": -32768,
-                    "scale_factor": 1.0,
-                    "add_offset": 0.0,
                     "dtype": "<f8",
                     "dimensions": "rows_in orphan_pixels_in"
                 },
@@ -1605,12 +1649,14 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                },
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "units": "degrees_north",
-                    "valid_min": -90.0,
-                    "valid_max": 90.0,
                     "dimensions": "rows_tp columns_tp"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1631,12 +1677,14 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                },
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "units": "degrees_east",
-                    "valid_min": -180.0,
-                    "valid_max": 180.0,
                     "dimensions": "rows_tp columns_tp"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1806,9 +1854,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "pixel scan number",
-                    "fill_value": 65535,
                     "dimensions": "rows_fn columns_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1830,9 +1880,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "gridded pixel number",
-                    "fill_value": 65535,
                     "dimensions": "rows_fn columns_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1854,9 +1906,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 255
+                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
-                    "fill_value": 255,
                     "dimensions": "rows_fn columns_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1878,9 +1932,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "pixel scan number",
-                    "fill_value": 65535,
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1902,9 +1958,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "gridded pixel number",
-                    "fill_value": 65535,
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1926,9 +1984,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 255
+                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
-                    "fill_value": 255,
                     "dimensions": "rows_fn orphan_pixels_fn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1950,9 +2010,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "pixel scan number",
-                    "fill_value": 65535,
                     "dimensions": "rows_in columns_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1974,9 +2036,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "gridded pixel number",
-                    "fill_value": 65535,
                     "dimensions": "rows_in columns_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1998,9 +2062,11 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 255
+                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
-                    "fill_value": 255,
                     "dimensions": "rows_in columns_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2022,9 +2088,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "pixel scan number",
-                    "fill_value": 65535,
                     "dimensions": "rows_in orphan_pixels_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2046,9 +2114,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 65535
+                },
                 "attributes": {
                     "long_name": "gridded pixel number",
-                    "fill_value": 65535,
                     "dimensions": "rows_in orphan_pixels_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2070,9 +2140,11 @@
                         "orphan_pixels"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 255
+                },
                 "attributes": {
                     "long_name": "gridded pixel detector number",
-                    "fill_value": 255,
                     "dimensions": "rows_in orphan_pixels_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2087,11 +2159,13 @@
                 "dimensions": [
                     "t_series"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "synoptic times of time series fields",
                     "standard_name": "time",
                     "units": "hours since 2019-12-27T15:00:00.000000Z",
-                    "fill_value": -32768,
                     "dimensions": "t_series",
                     "dtype": "<M4[h]"
                 },
@@ -2107,8 +2181,10 @@
                 "dimensions": [
                     "p_atmos"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
-                    "fill_value": -32768,
                     "long_name": "atmospheric pressure level coordinates",
                     "standard_name": "air_pressure",
                     "dimensions": "p_atmos",
@@ -2887,11 +2963,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]",
                     "dimensions": "rows_an"
                 },
@@ -2912,11 +2990,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the first nadir scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the first nadir scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2935,11 +3015,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the first oblique scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the first oblique scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2958,11 +3040,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the last nadir scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the last nadir scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2981,11 +3065,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the last oblique scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the last oblique scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3004,11 +3090,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3028,11 +3116,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3052,11 +3142,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3076,11 +3168,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3100,11 +3194,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3124,11 +3220,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the first nadir scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the first nadir scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3147,11 +3245,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the first oblique scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the first oblique scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3170,11 +3270,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the last nadir scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the last nadir scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3193,11 +3295,13 @@
                         "rows"
                     ]
                 },
-                "attributes": {
-                    "long_name": "scan number of the last oblique scan contributing to each line",
+                "mask_and_scale": {
                     "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
+                    "long_name": "scan number of the last oblique scan contributing to each line"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3216,11 +3320,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3240,11 +3346,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3264,11 +3372,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3288,11 +3398,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3312,11 +3424,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dtype": "<M8[us]"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3336,11 +3450,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
                 "attributes": {
                     "long_name": "scan number of the first nadir scan contributing to each line",
-                    "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535,
                     "dimensions": "rows_in",
                     "dtype": "<u2"
                 },
@@ -3361,13 +3477,15 @@
                         "rows"
                     ]
                 },
-                "attributes": {
+                "mask_and_scale": {
+                    "valid_min": 0,
                     "fill_value": 65535,
+                    "valid_max": 19353
+                },
+                "attributes": {
                     "long_name": "scan number of the first oblique scan contributing to each line",
                     "dimensions": "rows_in",
-                    "dtype": "<u2",
-                    "valid_max": 19353,
-                    "valid_min": 0
+                    "dtype": "<u2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -3386,11 +3504,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
                 "attributes": {
                     "long_name": "scan number of the last nadir scan contributing to each line",
-                    "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535,
                     "dimensions": "rows_in",
                     "dtype": "<u2"
                 },
@@ -3411,11 +3531,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "fill_value": 65535,
+                    "valid_max": 19353
+                },
                 "attributes": {
                     "long_name": "scan number of the last oblique scan contributing to each line",
-                    "valid_min": 0,
-                    "valid_max": 19353,
-                    "fill_value": 65535,
                     "dimensions": "rows_in",
                     "dtype": "<u2"
                 },
@@ -3436,11 +3558,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]"
                 },
@@ -3461,11 +3585,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]"
                 },
@@ -3486,11 +3612,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]"
                 },
@@ -3511,11 +3639,13 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
+                },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
-                    "fill_value": -9223372036854775808,
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]"
                 },
@@ -3604,12 +3734,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "valid_min": -90.0,
-                    "valid_max": 90.0,
                     "dtype": "<f8",
                     "dimensions": "fires_an"
                 },
@@ -3630,12 +3762,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "valid_min": -180.0,
-                    "valid_max": 180.0,
                     "dtype": "<f8",
                     "dimensions": "fires_an"
                 },
@@ -3764,10 +3898,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_an"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -3876,10 +4012,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_an"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4089,12 +4227,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "valid_min": -90.0,
-                    "valid_max": 90.0,
                     "dimensions": "fires_bn",
                     "dtype": "<f8"
                 },
@@ -4115,12 +4255,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "valid_min": -180.0,
-                    "valid_max": 180.0,
                     "dimensions": "fires_bn",
                     "dtype": "<f8"
                 },
@@ -4249,10 +4391,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_bn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4360,10 +4504,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_bn"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4572,12 +4718,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                },
                 "attributes": {
                     "long_name": "latitude",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "valid_min": -90.0,
-                    "valid_max": 90.0,
                     "dimensions": "fires_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4597,12 +4745,14 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                },
                 "attributes": {
                     "long_name": "longitude",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "valid_min": -180.0,
-                    "valid_max": 180.0,
                     "dimensions": "fires_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4775,10 +4925,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -4933,10 +5085,12 @@
                         "fires"
                     ]
                 },
+                "mask_and_scale": {
+                    "valid_min": 0,
+                    "valid_max": 1
+                },
                 "attributes": {
                     "long_name": "daytime or nighttime fire flag set to 1 in case of daytime(i.e. solar zenith angle .lt. 85 degree)",
-                    "valid_min": 0,
-                    "valid_max": 1,
                     "dimensions": "fires_in"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

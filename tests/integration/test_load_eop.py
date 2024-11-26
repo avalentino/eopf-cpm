@@ -8,6 +8,7 @@ from eopf import EOContainer
 from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOProduct
+from eopf.product.eo_object import EOObject
 from eopf.store.mapping_factory import EOPFMappingFactory
 from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
@@ -108,11 +109,21 @@ def find_test_products(
     assert False
 
 
+def check_eo_obj_target_path(eobject: EOObject, eo_obj_target_path: str) -> EOObject:
+    if isinstance(eobject, EOProduct):
+        return eobject[eo_obj_target_path]
+    else:  # is a container
+        first_part_of_path = eo_obj_target_path.split("/", 1)[0]
+        remaining_of_path = eo_obj_target_path[len(first_part_of_path) + 1 :]
+        return check_eo_obj_target_path(eobject[first_part_of_path], remaining_of_path)
+
+
 def test_load_eop(
     storage_format: str,
     product_type: str,
     processing_version: str,
     test_product: AnyPath,
+    mapping: dict[str, Any],
     stop_at_first_failure: bool = False,
 ) -> EOProduct:
     """
@@ -155,12 +166,11 @@ def test_load_eop(
             product_assert = False
 
     # Test eo_objects as per mapping description
-    mapping, _ = EOPFMappingManager().parse_mapping(test_product)  # first, get mapping from product
     for eo_obj_description in mapping["data_mapping"]:
         eo_obj_target_path: str = eo_obj_description["target_path"] + "/"
         if not eo_obj_target_path.startswith("attrs:") and not eo_obj_target_path.startswith("coords:"):
             try:
-                _ = eop[eo_obj_target_path]
+                _ = check_eo_obj_target_path(eop, eo_obj_target_path)
             except Exception as err:
                 if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                     continue
@@ -249,12 +259,15 @@ def test_SAFE_load_to_eop_to_zarr(
     # Find test product - default only first product found is returned
     test_product = find_test_products(mapping_content=mapping_content, test_products_list=DEFAULT_TEST_PRODUCTS_LIST)
 
+    mapping, _ = EOPFMappingManager().parse_mapping(test_product)  # first, get mapping from product
+
     # Test product loading
     eoProduct = test_load_eop(
         storage_format="SAFE",
         product_type=product_type,
         processing_version=processing_version,
         test_product=test_product,
+        mapping=mapping,
         stop_at_first_failure=False,
     )
 
@@ -263,12 +276,15 @@ def test_SAFE_load_to_eop_to_zarr(
     if not zarr_product or not zarr_product.exists():
         assert False
 
+    # ! mapping, _ = EOPFMappingManager().parse_mapping(zarr_product)  # first, get mapping from product
+
     # Test ZARR product loading into EOProduct
     z_eoProduct = test_load_eop(
         storage_format="ZARR",
         product_type=product_type,
         processing_version=processing_version,
         test_product=zarr_product,
+        mapping=mapping,
         stop_at_first_failure=False,
     )
 

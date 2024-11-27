@@ -4,7 +4,14 @@ from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH, Style
+from deepdiff import DeepDiff
+
+from eopf.common.constants import (
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+    DIMENSIONS_NAME,
+    EOPF_CPM_PATH,
+    Style,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
 from eopf.exceptions.errors import EOGroupInvalidRequestError
@@ -62,6 +69,34 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
+
+    def __eq__(self, other: Any) -> bool:
+        # Check if the other object is an instance of EOGroup
+        if not isinstance(other, EOGroup):
+            return False
+
+        # Check if the two EOGroup have the same structure
+        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+            return False
+
+        # Compare the two EOGroup attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare each contained EOGroup or EOVariable
+        for item_key in self:
+            if self[item_key] != other[item_key]:  # compare sub-groups or eovariables
+                return False
+
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def __copy__(self) -> "EOObject":
         cls = type(self)

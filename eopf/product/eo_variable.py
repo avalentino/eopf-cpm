@@ -20,6 +20,7 @@ from typing import (
 import numpy as np
 import xarray
 from dask import array as da
+from deepdiff import DeepDiff
 from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
@@ -27,6 +28,7 @@ from xarray.core.types import ErrorOptionsWithWarn
 from eopf.common.constants import (
     ADD_OFFSET,
     COORDINATES,
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     DIMENSIONS,
     DIMENSIONS_NAME,
     DTYPE,
@@ -152,6 +154,102 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             raise TypeError("Only eogroup accepted as parent of variable")
 
         super().__init__(name, parent, dims=tuple(dims))
+
+    def __eq__(self, other: Any) -> bool:
+        # Check if the other object is an instance of EOVariable
+        if not isinstance(other, EOVariable):
+            return False
+
+        if self.name != other.name:
+            return False  # EOVariable names are different
+
+        if self.is_scaled != other.is_scaled:
+            return False  # not both scaled or unscaled
+
+        if self.is_masked != other.is_masked:
+            return False  # not both masked or unmasked
+
+        if self.dims != other.dims:
+            return False  # not the same dimensions
+
+        # Compare EOVariables attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare EOVariables data attributes
+        if DeepDiff(
+            self.data.attrs,
+            other.data.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        if self._data.dtype != other._data.dtype:
+            return False  # not the same data type
+        if self._data.ndim != other._data.ndim:
+            return False  # not the same number of array dimensions
+        if self._data.shape != other._data.shape:
+            return False  # not the same array dimensions
+        if self._data.chunksizes != other._data.chunksizes:
+            return False  # not the same chunksizes
+        if self._data.chunks != other._data.chunks:
+            return False  # not the same block lengths for this dataarray's data, in order of dimensions
+        if self._data.sizes != other._data.sizes:
+            return False  # not the same sizes
+
+        if np.issubdtype(self._data.dtype, np.floating):
+            atol = np.finfo(float).eps  # smallest non-zero atol
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        elif np.issubdtype(self._data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
+            atol = self.attrs[SCALE_FACTOR]
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        else:
+            if not da.all(self.data.data == other.data.data).compute():
+                return False
+
+        if set(self.data.coords) != set(other.data.coords):
+            return False  # coordinates in self not as in other
+
+        # Compare data coordinates
+        for coord_key in self.data.coords:
+            if self.data.coords[coord_key].dtype != other.data.coords[coord_key].dtype:
+                return False  # not the same coordinates data type
+            if self.data.coords[coord_key].ndim != other.data.coords[coord_key].ndim:
+                return False  # not the same number of array dimensions
+            if self.data.coords[coord_key].shape != other.data.coords[coord_key].shape:
+                return False  # not the same array dimensions
+            if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
+                return False  # not the same block lengths for this dataarray's data, in order of dimensions
+
+            if np.issubdtype(self.data.coords[coord_key].data.dtype, np.floating):
+                atol = np.finfo(float).eps  # smallest non-zero atol
+                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                    return False  # coordinates data is different
+            else:
+                if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
+                    return False  # coordinates data is different
+
+            # Compare data coordinates attributes
+            if DeepDiff(
+                self.data.coords[coord_key].attrs,
+                other.data.coords[coord_key].attrs,
+                ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
+                # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
+                ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            ):
+                return False  # True when DeepDiff returns not empty dict
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         # let the current data working with their dimensions

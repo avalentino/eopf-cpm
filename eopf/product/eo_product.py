@@ -5,10 +5,16 @@ from warnings import warn
 
 # TODO replace by something in compute or common utils
 import numpy as np
+from deepdiff import DeepDiff
 from xarray.core.datatree import DataTree
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH, ROOT_PATH_DATATREE, SHORT_NAME
+from eopf.common.constants import (
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+    EOPF_CPM_PATH,
+    ROOT_PATH_DATATREE,
+    SHORT_NAME,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError, StoreMissingAttr
 from eopf.exceptions.errors import EOPathError
@@ -112,6 +118,43 @@ class EOProduct(EOGroup):
             )
 
         self._declare_as_product()
+
+    def __eq__(self, other: Any) -> bool:
+        """
+        Checks if this EOProduct instance is equal to another instance.
+
+        Parameters:
+        other (Any): The object to compare with this EOProduct instance.
+
+        Returns:
+        bool: True if the objects are equal, False otherwise.
+        """
+        # Check if the other object is an instance of EOProduct
+        if not isinstance(other, EOProduct):
+            return False
+
+        # Compare EOProduct attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Check if the EOProduct has the same EOGroup structure
+        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+            return False
+
+        # Compare each EOGroup
+        for group_key in self.keys():
+            if self[group_key] != other[group_key]:
+                return False
+
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(

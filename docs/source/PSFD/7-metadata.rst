@@ -373,7 +373,7 @@ Other existing STAC extensions are used as much as possible:
 
 For the correct use of EOPF-CPM, the mandatory elements are:
 
- - processing:version 
+ - processing:version
  - processing:software
  - product:type (for the product name and product structure)
  - product:timeliness_category (for the product name)

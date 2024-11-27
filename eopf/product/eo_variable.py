@@ -433,6 +433,12 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
+        # put fill_value under eov.attrs
+        if fill_value is not None:
+            self._attrs[FILL_VALUE] = fill_value
+        # remove fill_value from xarray.attrs
+        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
+
         # mask the coordinates: all except index coordinates
         for coord_name in self._data.coords:
             if coord_name not in self._data.coords.indexes.dims:
@@ -452,12 +458,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     valid_max=coord_valid_max,
                     fill_value=coord_fill_value,
                 )
-
-        # put fill_value under eov.attrs
-        if fill_value is not None:
-            self._attrs[FILL_VALUE] = fill_value
-        # remove fill_value from xarray.attrs
-        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
 
         return self
 
@@ -574,29 +574,29 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
-            # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
-            for coord_name in self._data.coords:
-                coord = self._data.coords[coord_name]
-                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-                add_offset = coord.attrs.get(ADD_OFFSET, None)
-                # scale coordinate
-                if scale_factor is not None or add_offset is not None:
-                    # use scale_factor/add_offset type as target_dtype
-                    if scale_factor is not None:
-                        target_dtype = np.dtype(type(scale_factor))
-                    else:
-                        target_dtype = np.dtype(type(add_offset))
-                    coord.data = scale_dask_array(
-                        coord.data,
-                        scale_factor=scale_factor,
-                        add_offset=add_offset,
-                        target_dtype=target_dtype,
-                    )
-
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled
         # the scale_factor can still be retrieved from self.attrs
         self._data.attrs.pop(SCALE_FACTOR, None)
         self._data.attrs.pop(ADD_OFFSET, None)
+
+        # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
+        for coord_name in self._data.coords:
+            coord = self._data.coords[coord_name]
+            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+            add_offset = coord.attrs.get(ADD_OFFSET, None)
+            # scale coordinate
+            if scale_factor is not None or add_offset is not None:
+                # use scale_factor/add_offset type as target_dtype
+                if scale_factor is not None:
+                    target_dtype = np.dtype(type(scale_factor))
+                else:
+                    target_dtype = np.dtype(type(add_offset))
+                coord.data = scale_dask_array(
+                    coord.data,
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
         return self
 
@@ -676,6 +676,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             target_dtype=target_dtype,
         )
 
+        # put the scale_factor and add_offset in xarray to allow re-scalling
+        self._data.attrs[SCALE_FACTOR] = scale_factor
+        self._data.attrs[ADD_OFFSET] = add_offset
+
         # unscale coordinates: coordinates with SCALE_FACTOR or ADD_OFFSET attribute
         for coord_name in self._data.coords:
             coord = self._data.coords[coord_name]
@@ -693,10 +697,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
-
-        # put the scale_factor and add_offset in xarray to allow re-scalling
-        self._data.attrs[SCALE_FACTOR] = scale_factor
-        self._data.attrs[ADD_OFFSET] = add_offset
 
         return self
 

@@ -147,3 +147,9 @@ def test_group_data(group):
 @pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_relative_path(group):
     assert group["measurements"].relative_path == ["test"]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("group", [group()])
+def test_group_equal(group):
+    assert group == group

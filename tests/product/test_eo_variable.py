@@ -175,10 +175,18 @@ def test_without_dims(dask_context, variable):
     b=eovariable_strategie(data=xps.arrays(dtype="float64", shape=(3, 3, 3)), with_input=False),
 )
 def test_binary_ops_eovar_mixin(dask_context, a, b, ops_name):
-    ops_eo = getattr(a, ops_name)(b).compute()
-    assert isinstance(ops_eo, EOVariable)
 
-    ops_xr = getattr(a._data, ops_name)(b._data).compute()
+    if (ops_name == "__eq__") or (ops_name == "__ne__"):
+        ops_eo = getattr(a, ops_name)(b)
+        assert isinstance(ops_eo, bool)
+        if ops_name == "__eq__":
+            ops_xr = getattr(a._data, ops_name)(b._data).compute().all()
+        else:
+            ops_xr = getattr(a._data, ops_name)(b._data).compute().any()
+    else:
+        ops_eo = getattr(a, ops_name)(b).compute()
+        assert isinstance(ops_eo, EOVariable)
+        ops_xr = getattr(a._data, ops_name)(b._data).compute()
 
     assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
 
@@ -221,14 +229,22 @@ def test_binary_ops_eovar_mixin(dask_context, a, b, ops_name):
     b=st.one_of(st.integers(min_value=-10, max_value=10)),
 )
 def test_binary_ops_scalar_mixin(dask_context, a, b, ops_name):
-    ops_eo = getattr(a, ops_name)(b).compute()
-    assert isinstance(ops_eo, EOVariable)
-    ops_xr = getattr(a._data, ops_name)(b).compute()
-    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
-    ops_eo = getattr(a, ops_name)(1.2).compute()
-    assert isinstance(ops_eo, EOVariable)
-    ops_xr = getattr(a._data, ops_name)(1.2).compute()
-    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+    if (ops_name == "__eq__") or (ops_name == "__ne__"):
+        ops_eo = getattr(a, ops_name)(b)
+        assert isinstance(ops_eo, bool)
+        if ops_name == "__eq__":
+            assert not ops_eo
+        else:
+            assert ops_eo
+    else:
+        ops_eo = getattr(a, ops_name)(b).compute()
+        assert isinstance(ops_eo, EOVariable)
+        ops_xr = getattr(a._data, ops_name)(b).compute()
+        assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+        ops_eo = getattr(a, ops_name)(1.2).compute()
+        assert isinstance(ops_eo, EOVariable)
+        ops_xr = getattr(a._data, ops_name)(1.2).compute()
+        assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
 
 
 @pytest.mark.unit
@@ -988,3 +1004,61 @@ def test_scale_coordinates_mask_apply_to_unmasked():
     # ----------------------------------------------
     assert da.isnan(eov_test.coords["longitude"].compute()[0]).data.all()
     assert da.isnan(eov_test.coords["longitude"].compute()[9]).data.all()
+
+
+@pytest.mark.unit
+def test_eovariables_eq():
+    """
+    Check EOVariable equal.
+
+    """
+
+    # Build the EOVariable
+    # Create a 10x10 Dask array filled with ones
+    array_ones = da.ones((10, 10), chunks=(10, 10))
+
+    # Define the coordinates for rows and columns
+    rows = da.arange(10, chunks=(10,))
+    columns = da.arange(10, chunks=(10,))
+
+    # Create a DataArray with coordinates for "rows" and "columns"
+    data_array = xarray.DataArray(array_ones, coords={"rows": rows, "columns": columns}, dims=["rows", "columns"])
+    data_array.name = ""
+    data_array.attrs["scale_factor"] = 0.1
+
+    # Define the new coordinate array
+    long_vals = da.linspace(-180000000, 180000000, 10, chunks=(10,))
+    longitude_2d = da.meshgrid(rows, long_vals)[1]  # the input coordinate data
+
+    # Create a masked array for longitude (meta)
+    longitude_meta = np.ma.masked_array(longitude_2d, mask=False)
+
+    # the "scale_factor" for coordinates
+    coords_scale_factor = 1e-06
+    coords_add_offset = 2.0
+
+    # Add "longitude" coordinate to the DataArray
+    data_array = data_array.assign_coords(longitude=(("rows", "columns"), longitude_2d))
+    data_array.coords["longitude"].attrs = {
+        "fill_value": -2147483648,
+        "scale_factor": coords_scale_factor,
+        "add_offset": coords_add_offset,
+        "valid_max": 180000000,
+        "valid_min": -180000000,
+        "meta": longitude_meta,
+    }
+
+    # Create the EOVariable
+    eov_test = EOVariable(
+        "eov_test_name",
+        data=data_array,
+        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1},
+    )
+
+    eov_test2 = EOVariable(
+        "eov_test_name",
+        data=data_array,
+        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1},
+    )
+
+    assert eov_test == eov_test2

@@ -4,7 +4,7 @@ import click
 import yaml
 from aiokafka import AIOKafkaConsumer
 
-from eopf.cli import EOPFPluginCommandCLI, async_cmd
+from eopf.cli.cli import EOPFPluginCommandCLI, async_cmd
 from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")

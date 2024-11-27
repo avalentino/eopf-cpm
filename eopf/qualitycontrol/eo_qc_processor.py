@@ -1,24 +1,25 @@
 import json
-import logging
-import os
+from dataclasses import asdict
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Optional, Union
 
-from eopf import EOGroup
+from eopf import EOGroup, EOLogging
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
-from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigFactory
+from eopf.qualitycontrol.eo_qc import EOQCCheckResult
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
 
 
 class EOQCProcessor:
-    """Class to implement custom checks on products
+    """Class that orchestrate the checks on products
 
     Parameters
     ----------
-    identifier: int
+    identifier: str
         The identifier.
-    config_path: str
-        The quality control configuration to run. By default it's None.
+    config_folder:  Optional[Union[AnyPath, str]] = "default"
+
 
     Attributes
     ----------
@@ -26,17 +27,41 @@ class EOQCProcessor:
         The quality control configuration who will be executed.
     """
 
-    def __init__(self, identifier: Optional[int] = None, config_path: Optional[str] = None) -> None:
+    def __init__(
+        self,
+        identifier: Optional[str] = None,
+        config_folder: Optional[Union[AnyPath, str]] = "default",
+        parameters: Optional[dict[str, Any]] = None,
+        update_attrs: bool = True,
+        report_path: Optional[Union[AnyPath, str]] = None,
+        config_path: Optional[Union[AnyPath, str]] = None,
+        additional_config_folders: Optional[list[Union[AnyPath, str]]] = None,
+    ) -> None:
         self._identifier = identifier or str(id(self))
-        self._logger = logging.getLogger("eopf.quality_control")
-        self.qc_config: Optional[EOQCConfig] = None
+        self._logger = EOLogging().get_logger("eopf.quality_control")
+        self._qc_config_factory: EOQCConfigBuilder = EOQCConfigBuilder(config_folder)
+        if additional_config_folders is not None:
+            for p in additional_config_folders:
+                self._qc_config_factory.add_config_folder(p)
+        self._qc_parameters: Optional[dict[str, Any]] = parameters
+        self._update_attrs: bool = update_attrs
+        self._write_report: bool = report_path is not None
+        self._report_path: Optional[AnyPath] = AnyPath.cast(report_path) if report_path is not None else None
+        if self._write_report:
+            if self._report_path is None:
+                raise ValueError("Can't write report no path given")
+        self._fixed_qc_config: Optional[EOQCConfig] = None
         if config_path is not None:
-            self.set_config(config_path=config_path)
+            self._fixed_qc_config = self._qc_config_factory.load_config(config_path, self._qc_parameters)
 
     @property
     def identifier(self) -> Any:
         """Identifier of the processing step"""
         return self._identifier
+
+    @property
+    def qc_config_factory(self) -> EOQCConfigBuilder:
+        return self._qc_config_factory
 
     def __str__(self) -> str:
         return f"{self.__class__.__name__}<{self.identifier}>"
@@ -44,121 +69,92 @@ class EOQCProcessor:
     def __repr__(self) -> str:
         return f"[{id(self)}]{str(self)}"
 
-    def set_config(self, config_path: str) -> None:
-        """A qc_config setter.
+    def check(self, eoproduct: EOProduct) -> EOProduct:
+        """Execute all checks of the .
 
-        Parameters
-        ----------
-        config_path: str
-            The path to the configuration.
-        """
-        self.qc_config = EOQCConfig(config_path=config_path)
-
-    def run(
-        self,
-        inputs: dict[str, EOProduct],
-        update_attrs: bool = True,
-        write_report: bool = False,
-        report_path: Optional[str] = None,
-        config_path: Optional[str] = None,
-        **kwargs: Any,
-    ) -> dict[str, EOProduct]:
-        """Execute all checks of the default configuration for a EOProduct.
-
-        Parameters
-        ----------
-        inputs: dict[str, EOProduct]
-            EOProducts to check
-        update_attrs: bool = True
-            To write the result of the checks in quality attribute group of the EOProduct. By default it's True.
-        write_report: bool = False
-            To write the report of the quality control processor. By default it's False.
-        report_path: str = None
-            The path where to write the quality control report. By default it's None.
-        config_path: Optional[str] = None
-            The quality control configuration to run. By default it's None and it load_file the default configuration.
-        **kwargs: any
-            any needed kwargs
-
-        Returns
-        -------
-        dict[str, EOProduct]
-            The controlled products.
-        """
-        for name, eoproduct in inputs.items():
-            # If no given configuration in Processor, it get the default one.
-            if not eoproduct.product_type:
-                raise InvalidProductError(f"Missing product type for {eoproduct.name} in {name}")
-            qc_config = EOQCConfig(config_path) if config_path else self.qc_config
-            if qc_config is None:
-                qc_config = EOQCConfigFactory().get_default(eoproduct.product_type)
-            # Run check(s) of the configuration
-            for qc in qc_config.qclist.values():
-                try:
-                    qc.check(eoproduct)
-                except Exception as e:
-                    self._logger.exception(f"An erreur ocurred in : {qc.id}", e)
-                    raise e
-            # If true it update the quality attribute of the product.
-            if update_attrs:
-                self.update_attributs(eoproduct, qc_config)
-            # If the it write the quality control report in a .json file.
-            if write_report:
-                if report_path is not None:
-                    self.write_report(eoproduct, report_path, qc_config)
-                else:
-                    raise ValueError("Can't write report no path given")
-        return inputs
-
-    def update_attributs(self, eoproduct: EOProduct, qc_config: EOQCConfig) -> None:
-        """This method update the EOProduct quality group attributes with the result of quality control.
         Parameters
         ----------
         eoproduct: EOProduct
             EOProduct to check
-        config_path: EOQCConfig
-            The quality control configuration which was used.
+
+        Returns
+        -------
+        EOProduct
+            The controlled products. If update_attrs then the reports will be in the attrs
+        """
+        if not eoproduct.product_type:
+            raise InvalidProductError(f"Missing product type in product {eoproduct.name}")
+        qc_config = (
+            self._fixed_qc_config
+            if self._fixed_qc_config is not None
+            else self._qc_config_factory.get_qc_config(eoproduct.product_type, self._qc_parameters)
+        )
+
+        # Dict of qc_id:qc_results
+        qc_results_dict = {}
+        # Run check(s) of the configuration
+        for qc_id, qc in qc_config.inspection_dict.items():
+            self._logger.debug(f"Running inspection {qc_id}")
+            try:
+                qc_result: EOQCCheckResult = qc.check(eoproduct)
+                qc_results_dict[qc_id] = qc_result
+            except Exception as e:
+                self._logger.exception(f"An error occured in {qc_id} : {e}")
+                raise e
+        # If true it update the quality attribute of the product.
+        if self._update_attrs:
+            self._update_attributes(eoproduct, qc_results_dict)
+        # If the it write the quality control report in a .json file.
+        if self._write_report:
+            if self._report_path is not None:
+                self._write_report_to_file(eoproduct, qc_results_dict, qc_config)
+            else:
+                raise ValueError("Can't write report no path given")
+        return eoproduct
+
+    @staticmethod
+    def _update_attributes(eoproduct: EOProduct, qc_results_dict: dict[str, EOQCCheckResult]) -> None:
+        """This method update the EOProduct quality group attributes with the results of quality control.
+        Parameters
+        ----------
+        eoproduct: EOProduct
+            EOProduct to check
+
         """
         if "quality" not in eoproduct:
             eoproduct["quality"] = EOGroup("quality")
         if "qc" not in eoproduct.quality.attrs:
             eoproduct.quality.attrs["qc"] = {}
-        for qc in qc_config.qclist.values():
-            if qc.status:
-                eoproduct.quality.attrs["qc"][qc.id] = {
-                    "version": qc.version,
-                    "status": qc.status,
-                    "message": qc.message_if_passed,
-                }
-            else:
-                eoproduct.quality.attrs["qc"][qc.id] = {
-                    "version": qc.version,
-                    "status": qc.status,
-                    "message": qc.message_if_failed,
-                }
+        for qc_id, qc_result in qc_results_dict.items():
+            eoproduct.quality.attrs["qc"][qc_id] = asdict(qc_result)
 
-    def write_report(self, eoproduct: EOProduct, report_path: str, qc_config: EOQCConfig) -> bool:
+    def _write_report_to_file(
+        self,
+        eoproduct: EOProduct,
+        qc_results_dict: dict[str, EOQCCheckResult],
+        qc_config: EOQCConfig,
+    ) -> bool:
         """This method write the quality control report in json in given location.
 
         Parameters
         ----------
         eoproduct: EOProduct
             EOProduct to check
-        report_path: str = None
-            The path where to write the qc report.
-        config_path: EOQCConfig
-            The quality control configuration which was used.
 
         Returns
         -------
         bool
             Has the quality control report been successfully written, true is ok, false if not.
         """
-        report_path = os.path.join(report_path, f"QC_report_{eoproduct.name}.json")
-        report: dict[str, Any] = {}
-        report["Product_name"] = eoproduct.name
-        report["Product_type"] = eoproduct.product_type
-        report["QC_config_version"] = qc_config.version
+        if self._report_path is None:
+            raise ValueError("Can't write report no path given")
+
+        report_path = self._report_path / f"QC_report_{eoproduct.name}.json"
+        report: dict[str, Any] = {
+            "Product_name": eoproduct.name,
+            "Product_type": eoproduct.product_type,
+            "QC_config_version": qc_config.version,
+        }
         try:
             report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
             report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]
@@ -186,15 +182,11 @@ class EOQCProcessor:
             )
 
         report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
-        for qc in qc_config.qclist.values():
-            report[qc.id] = {
-                "version": qc.version,
-                "status": qc.status,
-                "message": qc.message_if_passed if qc.status else qc.message_if_failed,
-            }
+        for qc_id, qc_result in qc_results_dict.items():
+            report[qc_id] = asdict(qc_result)
 
         try:
-            with open(report_path, "w") as outfile:
+            with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
                 return True
         except IOError as e:

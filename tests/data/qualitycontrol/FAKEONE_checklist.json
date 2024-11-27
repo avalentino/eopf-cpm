@@ -1,0 +1,6 @@
+{
+    "id": "FAKEY",
+    "version": "01.00.00",
+    "product_type": "FAKEONE",
+    "inspection_list": ["fake_inspection","fake_inspection_group"  ]
+}

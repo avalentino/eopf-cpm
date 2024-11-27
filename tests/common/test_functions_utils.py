@@ -1,0 +1,78 @@
+import os
+
+import pytest
+
+from eopf.common.functions_utils import (
+    expand_env_var_in_dict,
+    get_nested_dict_value,
+    is_last,
+    nested_apply,
+    not_none,
+    safe_eval,
+)
+
+
+@pytest.mark.unit
+def test_nested_apply():
+    in_dict = {"truc": {"bidule": 3}, "machin": 1}
+    res_dict = {"truc": {"bidule": 6}, "machin": 2}
+    out_dict = nested_apply(in_dict, lambda x: x * 2)
+    assert out_dict == res_dict
+
+
+@pytest.mark.unit
+def test_not_none():
+    with pytest.raises(TypeError):
+        not_none(None)
+    obj = 3
+    assert not_none(obj) == obj
+
+
+@pytest.mark.unit
+def test_expand_env_var_in_dict():
+    in_dict = {"truc": {"bidule": 3}, "machin": "$TEST"}
+    res_dict = {"truc": {"bidule": 3}, "machin": "2"}
+    os.environ.setdefault("TEST", "2")
+    out_dict = expand_env_var_in_dict(in_dict)
+    assert out_dict == res_dict
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "data, expected",
+    [
+        ([1, 2, 3], [(1, False), (2, False), (3, True)]),
+        ([], []),
+        ((10, 20, 30), [(10, False), (20, False), (30, True)]),
+        ([42], [(42, True)]),
+        ((x for x in range(3)), [(0, False), (1, False), (2, True)]),
+        ("abc", [("a", False), ("b", False), ("c", True)]),
+    ],
+)
+def test_is_last(data, expected):
+    result = list(is_last(data))
+    assert result == expected
+
+
+@pytest.mark.unit
+def test_get_nested_dict_value():
+    in_dict = {"truc": {"bidule": 3}, "machin": 2}
+    assert get_nested_dict_value(in_dict, "truc/bidule") == 3
+    with pytest.raises(KeyError):
+        get_nested_dict_value(in_dict, "truc/machin/chouette")
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "formula, variables, modules, should_raise, result",
+    [
+        ("2", {}, {}, False, 2),
+        ("__import__(os)", {}, {}, True, 2),
+    ],
+)
+def test_safe_eval(formula, variables, modules, should_raise, result):
+    if should_raise:
+        with pytest.raises(ValueError):
+            safe_eval(formula, variables, modules)
+    else:
+        assert safe_eval(formula, variables, modules) == result

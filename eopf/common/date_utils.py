@@ -59,6 +59,10 @@ def get_utc_from_datetime(datet: datetime.datetime) -> str:
     return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
 
 
+def get_utc_str_now() -> str:
+    return datetime.datetime.strftime(datetime.datetime.now(), "UTC=%Y-%m-%dT%H:%M:%S")
+
+
 def get_julianday_as_double(datet: datetime.datetime) -> float:
     year = datet.year
     month = datet.month

@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
 
-from eopf.cli import EOPFPluginCommandCLI
+from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.triggering.runner import EORunner
 
 logger = logging.getLogger("eopf")

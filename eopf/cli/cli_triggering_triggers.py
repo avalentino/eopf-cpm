@@ -10,7 +10,12 @@ import requests
 import yaml
 
 from eopf import EOConfiguration
-from eopf.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI, async_cmd, click_callback
+from eopf.cli.cli import (
+    EOPFPluginCommandCLI,
+    EOPFPluginGroupCLI,
+    async_cmd,
+    click_callback,
+)
 from eopf.logging import EOLogging
 from eopf.triggering.runner import EORunner
 
@@ -289,7 +294,7 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
         click.echo(f"{msg}")
 
 
-class EOCLITrigger(EOPFPluginGroupCLI):
+class EOCLITriggeringTrigger(EOPFPluginGroupCLI):
     """EOTrigger cli command aggregator to triggers other services
 
     Parameters

@@ -84,7 +84,7 @@ class EOZarrStore(EOProductStore):
         mapping_manager: EOPFAbstractMappingManager
            mapping manager used to retrieve short names
         mask_and_scale: Optional[bool] = None
-            apply or not masking and scalling by overiding EOConfiguration
+            apply or not masking and scaling by overriding EOConfiguration
         args:
             None
         kwargs:
@@ -154,7 +154,7 @@ class EOZarrStore(EOProductStore):
             return self.load(key)
 
         """"
-         Backward compatiblity with 2.0.0 behaviour even if only eoproducts should be retrieved on stores
+         Backward compatibility with 2.0.0 behavior even if only EOProducts should be retrieved on stores
         """
 
         # use short names
@@ -184,7 +184,7 @@ class EOZarrStore(EOProductStore):
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
 
             # eov data should already have coords attached there is no need to keep coordinates attr
-            # this is also done to keep eov representation harmonised over different data types
+            # this is also done to keep eov representation harmonized over different data types
             if "coordinates" in ds[var_name].attrs:
                 # retrieve secondary coords and assign them to the data
                 coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
@@ -196,7 +196,7 @@ class EOZarrStore(EOProductStore):
                 data = ds[var_name]
 
             # the cpm does not allow nan in fill_value, hence only xarray can add it
-            # when mask_and_scale paramter of open_zarr is set to false
+            # when mask_and_scale parameter of open_zarr is set to false
             # this will break the logic of is_masked, hence we need to pop it
             if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
                 data.attrs.pop(XARRAY_FILL_VALUE)

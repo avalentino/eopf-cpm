@@ -386,14 +386,14 @@ class AnyPath:
         """
         List any file under this path
         """
-        output = []
+
+        output: list[Self] = []
         if self.isdir():
             for path in self._fs.ls(self._path, detail=False):
                 item = self.copy()
                 item._path = path
                 item._detect_sub_filesystems()
                 output.append(item)
-            # ~ return [AnyPath(path, parent=self) for path in self._fs.ls(self._path, detail=False)]
 
         return output
 

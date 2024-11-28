@@ -104,10 +104,10 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
     def __ge__(self: EOV_TYPE, other: Any) -> EOV_TYPE:
         return self.__apply_binary_ops__(other, operator.ge)
 
-    def __eq__(self: EOV_TYPE, other: Any) -> EOV_TYPE:  # type: ignore[override]
+    def __eq__(self: EOV_TYPE, other: Any) -> bool:
         return self.__apply_binary_ops__(other, operator.eq)
 
-    def __ne__(self: EOV_TYPE, other: Any) -> EOV_TYPE:  # type: ignore[override]
+    def __ne__(self: EOV_TYPE, other: Any) -> bool:
         return self.__apply_binary_ops__(other, operator.ne)
 
     def __radd__(self: EOV_TYPE, other: Any) -> EOV_TYPE:

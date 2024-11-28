@@ -98,6 +98,7 @@ DIMENSIONS = "dimensions"
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 # xarray uses _FillValue for fill_value
 XARRAY_FILL_VALUE = "_FillValue"
+TARGET_DTYPE = "target_dtype"
 
 
 # overall CDM valid attributes for EOVariables,

@@ -518,17 +518,17 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         if not scale_apply:
             # no scaling applied
-            self._logger.warning(f"{self.path}. Scaling not applied: scale_apply is False")
+            self._logger.debug(f"{self.path}. Scaling not applied: scale_apply is False")
             return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
-            self._logger.warning(f"{self.path}. Scaling not applied: the EOVariable dtype is non numeric")
+            self._logger.debug(f"{self.path}. Scaling not applied: the EOVariable dtype is non numeric")
             return self
 
         # let the user know it is performing scaling on already scaled data
         if self.is_scaled is True:
-            self._logger.warning(f"{self.path}. EOVariable is already scaled")
+            self._logger.debug(f"{self.path}. EOVariable is already scaled")
 
         # if add_offset or scale_factor parameters are missing in eovar.attrs, scaling can not be performed
         if (
@@ -537,7 +537,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             and add_offset is None
             and ADD_OFFSET not in self._data.attrs
         ):
-            self._logger.warning(
+            self._logger.debug(
                 f"{self.path}. Scaling not applied: Neither scale_factor nor add_offset were specified",
             )
             return self

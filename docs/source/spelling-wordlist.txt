@@ -321,3 +321,5 @@ quicklooks
 quicklook
 zarray
 zattrs
+metadataWrap
+metadataObject

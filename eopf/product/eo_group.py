@@ -64,7 +64,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                 if not isinstance(key, str):
                     raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
         if parent is not None and not isinstance(parent, EOGroup):
-            raise TypeError("Only eogroup accepted as parent of group")
+            raise TypeError("Only EOGroup accepted as parent of group")
         # Need to init the EOObject after attr sets
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:

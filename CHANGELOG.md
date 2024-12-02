@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.0 - Due date: 09/11/2024
+## Release 2.5.1 - Due date: 28/11/2024
 
 ### Description
 
@@ -19,13 +19,33 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
-| 575 | closed | Sentinel-1 L12 Mapping |
-| 449 | closed | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
 
 
 
 # Future/unreleased milestones
+
+## Milestone 2.5.1 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 598 | opened | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 594 | opened | Update/Enhance short_names retrieval mechanism |
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+
+
 
 ## Milestone 3.0.0 - Due date: Unknown
 
@@ -61,11 +81,9 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 593 | opened | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
-| 589 | opened | DataTree now a part of xarray `v2024.10.0`: Migrate from `datatree` to `xarray`. |
-| 581 | opened | Upgrade xarray to latest version when upgrading the EOPF. |
-| 575 | opened | Sentinel-1 L12 Mapping |
 | 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
+| 575 | closed | Sentinel-1 L12 Mapping |
 
 
 
@@ -80,7 +98,7 @@ Corrective updates to 2.4.1
 
 | id | state | title |
 |-----|-----|-----|
-| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
 | 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
 
 
@@ -157,6 +175,33 @@ Fix 2.3.0 issues
 
 # Past releases
 
+## Release 2.5.0 - Release date: 10/11/2024
+
+### Description
+
+
+Major updates to converted products structure for Sentinel 1 L1 and L2, Sentinel 2 L1C and L2A, Sentinel 3 L1 and L2 (except SRAL)
+
+Features:
+- Sentinel 2 L1C and L2A products now follow the product definition envisioned by Best Practices
+- Setntine 3 L1 and L2 products now follow the product definition envisioned by Best Practices; except S03AHRL1B and S03AHRL2B which are not currently supported
+
+Fixes:
+- Sentinel 1 L1 and L2 products have been updated, conversion will output EOContainers as top level, and corrected.
+
+Regression:
+- Access to EOVariables via short names is currently not working; to be corrected with future releases.
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
+| 575 | closed | Sentinel-1 L12 Mapping |
+
+
+
 ## Release 2.4.5 - Release date: 07/11/2024
 
 ### Description
@@ -168,9 +213,9 @@ Fix 2.3.0 issues
 
 | id | state | title |
 |-----|-----|-----|
-| 592 | opened | S3A_SY_2_VG1 (EUROPE) Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
-| 590 | opened | S3A_SY_2_SYN Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
-| 583 | opened | S3B_SL_2_LST failure during conversion to ZARR 'sequence item 0: expected str instance, NoneType found' |
+| 592 | closed | S3A_SY_2_VG1 (EUROPE) Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
+| 590 | closed | S3A_SY_2_SYN Failure During Product Conversion to ZARR. "Missing one required property in product to generate default filename : sat:relative_orbit" |
+| 583 | closed | S3B_SL_2_LST failure during conversion to ZARR 'sequence item 0: expected str instance, NoneType found' |
 
 
 
@@ -188,8 +233,8 @@ Fixes
 
 | id | state | title |
 |-----|-----|-----|
-| 580 | opened | Dependency Conflict Issue: pyrugged and eopf with scipy Version Requirements |
 | 584 | closed | S3A_SL_2_FRP conversion to ZARR fails 'eopf.exceptions.errors.StoreLoadFailure: cannot access local variable 'ds' where it is not associated with a value' |
+| 580 | closed | Dependency Conflict Issue: pyrugged and eopf with scipy Version Requirements |
 
 
 
@@ -218,8 +263,8 @@ Feature:
 
 | id | state | title |
 |-----|-----|-----|
-| 541 | opened | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
 | 565 | closed | mask_and_scale not working with EOZarrStore |
+| 541 | closed | Sentinel-2 MSIL1C Store load failure due to invalid xml xpath |
 
 
 
@@ -245,7 +290,7 @@ Docs:
 
 | id | state | title |
 |-----|-----|-----|
-| 577 | opened | eopf-cpm formatter raises exception when data value is NaN |
+| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
 | 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
 
 

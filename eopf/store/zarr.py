@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
+import numpy as np
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from numpy import isnan
@@ -179,6 +180,13 @@ class EOZarrStore(EOProductStore):
 
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
+
+            # manage datatime64
+            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+            for var_name in ds:
+                datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop("_datetime64", None)
+                if datetime64_dtype is not None:
+                    ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
 
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
@@ -490,6 +498,13 @@ class EOZarrStore(EOProductStore):
 
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
+
+                    # manage datatime64 reading
+                    # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop("_datetime64", None)
+                    if datetime64_dtype is not None:
+                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+
                     # do not consider secondary coords as EOVariable since they are attachd to a data var
                     if var_name in secondary_coords:
                         continue
@@ -616,6 +631,13 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+        # manage datetime64 writing
+        # as decode_cf is False on reading a zarr with xarray datetime variables will be decoded as integers
+        # hence, we introduce a private attrs _datetime64 to force datetime decoding
+        for var_name in ds:  # type: ignore
+            if np.issubdtype(ds[var_name].dtype, np.datetime64):
+                ds[var_name].attrs[EOV_ATTRS]["_datetime64"] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

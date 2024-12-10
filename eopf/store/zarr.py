@@ -50,6 +50,7 @@ from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 EOV_ATTRS = "eov_attrs"
+DECODE_DATETIME_ATTR = "_decode_datetime64"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -184,7 +185,7 @@ class EOZarrStore(EOProductStore):
             # manage datatime64
             # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
             for var_name in ds:
-                datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop("_datetime64", None)
+                datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR, None)
                 if datetime64_dtype is not None:
                     ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
 
@@ -498,11 +499,12 @@ class EOZarrStore(EOProductStore):
 
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
+                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
 
                     # manage datatime64 reading
                     # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop("_datetime64", None)
-                    if datetime64_dtype is not None:
+                    if DECODE_DATETIME_ATTR in eov_attrs:
+                        datetime64_dtype = eov_attrs[DECODE_DATETIME_ATTR]
                         ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
 
                     # do not consider secondary coords as EOVariable since they are attachd to a data var
@@ -510,7 +512,6 @@ class EOZarrStore(EOProductStore):
                         continue
 
                     var_eopath = PurePosixPath(group_eopath) / var_name
-                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
                     short_name = eov_attrs.get(SHORT_NAME)
                     # eov data should already have coords attached, there is no need to keep coordinates attr
                     # this is also done to keep eov representation harmonised over different data types
@@ -637,7 +638,7 @@ class EOZarrStore(EOProductStore):
         # hence, we introduce a private attrs _datetime64 to force datetime decoding
         for var_name in ds:  # type: ignore
             if np.issubdtype(ds[var_name].dtype, np.datetime64):
-                ds[var_name].attrs[EOV_ATTRS]["_datetime64"] = str(ds[var_name].dtype)
+                ds[var_name].attrs[EOV_ATTRS][DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

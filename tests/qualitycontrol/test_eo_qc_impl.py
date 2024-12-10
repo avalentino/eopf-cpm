@@ -12,9 +12,9 @@ from tests.qualitycontrol import check_data
     [
         ("formulas", check_data("passed_formula")),
         ("var_in_range", check_data("passed_valid_range")),
-        # ("var_exists", check_data("passed_var_exists")),
-        # ("var_count", check_data("passed_var_counts")),
-        # ("var_notzerosized", check_data("passed_var_notzerosized")),
+        ("var_exists", check_data("passed_var_exists")),
+        ("var_count", check_data("passed_var_counts")),
+        ("var_notzerosize", check_data("passed_var_notzerosized")),
         ("eoqc_runner", check_data("eoqc_runner")),
         ("attr_in_list", check_data("passed_attr_in_list")),
         ("attr_matches", check_data("passed_attr_match")),

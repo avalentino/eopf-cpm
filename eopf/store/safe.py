@@ -10,7 +10,7 @@ from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.file_utils import AnyPath
 
-# Warning : do not remove this is the factory registry mecanism
+# Warning : do not remove this is the factory registry mechanism
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
@@ -275,7 +275,7 @@ class EOSafeStore(EOProductStore):
         mapping_manager: EOPFAbstractMappingManager,
             mapping manager to be used upon mappings
         mask_and_scale: Optional[bool] = None
-            apply or not masking and scalling by overiding EOConfiguration
+            apply or not masking and scaling by overriding EOConfiguration
         args:
             None
         kwargs:
@@ -336,7 +336,7 @@ class EOSafeStore(EOProductStore):
 
     def _eov_assign_coords(self, eov: EOVariable, namespace: str) -> EOVariable:
         """
-        Assign coordinate to the given EOVariable by seaching in the coords_dict
+        Assign coordinate to the given EOVariable by searching in the coords_dict
 
         Parameters
         ----------
@@ -363,7 +363,7 @@ class EOSafeStore(EOProductStore):
         try:
             for coord_description in self._coords_dict[namespace]:
                 if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
-                    # TBD, harmonisation, attributes should be under transform not directly under the eo_obj_description
+                    # TBD, harmonization, attributes should be under transform not directly under the eo_obj_description
                     coord_dims = coord_description["attributes"]["dimensions"].split(" ")
                 elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
                     coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
@@ -444,10 +444,10 @@ class EOSafeStore(EOProductStore):
                         transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
                     else:
                         transformation_parameters = eo_obj_description["transform"][transformer_name]
-                    # Safe store needs to be able to overide EOConfiguration mask and scale
+                    # Safe store needs to be able to override EOConfiguration mask and scale
                     # hence we pass the parameter specifically to this transformer as it is
-                    # also responsible of masking and scalling
-                    if transformer_name == "attributes":
+                    # also responsible of masking and scaling
+                    if transformer_name == "mask_and_scale":
                         transformation_parameters["mask_and_scale"] = self._mask_and_scale
                     eo_obj = transformer_parameters(eo_obj, transformation_parameters)
 
@@ -512,10 +512,10 @@ class EOSafeStore(EOProductStore):
 
         product_file_path = self.url / file_path
 
-        # retrieve accesor configurations as kwargs
+        # retrieve accessor configurations as kwargs
         # the safe store is not aware of the logic of the accessor
         # hence it will pass the accessor kwargs both to the init and open functions
-        # the accessor implementation should extract the propper arguments
+        # the accessor implementation should extract the proper arguments
         accessor_config: dict[str, Any] = {}
         if "accessor_config" in eo_obj_description:
             accessor_config = eo_obj_description["accessor_config"]
@@ -563,7 +563,7 @@ class EOSafeStore(EOProductStore):
             else:
                 raise AccessorRetrieveError(f"{err}")
 
-        # apply transformers in neccessary or return the object as read by the accessor
+        # apply transformers in necessary or return the object as read by the accessor
         if "transform" in eo_obj_description:
             return self._apply_transformers(eo_obj_description, eo_obj)
         else:
@@ -1091,7 +1091,7 @@ class EOSafeStore(EOProductStore):
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
         finally:
-            # mark product as beeing loaded
+            # mark product as being loaded
             self._is_loaded = True
         self.close_accessors()
         return self._root

@@ -24,7 +24,7 @@ Product (file) names of EOPF products are formatted as a logical
 identifier made up of different fields. The identifier shall be unique
 in the sense that two different product items shall have different
 names. Most of the fields are common for different product types to
-harmonise Sentinel file names and make them easy to recognise. The
+harmonize Sentinel file names and make them easy to recognize. The
 logical identifier helps to find out which product is identified, but it
 is not intended to replace the function of a catalogue to find products
 with certain features. Discovery metadata, useful for catalogues, are
@@ -67,7 +67,7 @@ name is sufficient to identify the type. A shorter name, e.g. SLC, has
 been used when talking about a type anyway. This is now reflected in the
 shorter type names, with the decision to start with an S to distinguish
 Sentinel products from products of other missions, to include the mode
-where helpful, and to use a common length for harmonisation. This common
+where helpful, and to use a common length for harmonization. This common
 length has consequences for a very few types that get abbreviated (GRM
 for GRD M) to fit into the three characters, in particular for GRD and SRAL
 products. The platform (A, B, …) is not considered part of the type as
@@ -337,7 +337,7 @@ This is an open list of type names that is progressively extended
 by the ongoing product definition activities.
 
 The type name definition for a sensor may be
-changed in a harmonised way within the schema if there are better
+changed in a harmonized way within the schema if there are better
 proposed abbreviations.
 
 The product type is the initial part of each Sentinel product file name
@@ -365,7 +365,7 @@ with
 MMMSSSCCC 9 characters product type
 
 YYYYMMDDTHHMMSS acquisition start time (time of first instrumental
-measurement without milli and microseconds) in ISO 8601 format
+measurement without milliseconds and microseconds) in ISO 8601 format
 
 UUUU acquisition duration in seconds, 0000..9999
 
@@ -390,9 +390,9 @@ Z\* type-specific name extension, e.g. :
 
 ·       5 characters ZZZZZ data take hexadecimal identifier for Sentinel-1
 
-·       2 characters ZZ polarisation for Sentinel-1, DV (dual
-polarisation VV-VH), DH (dual polarisation HH-HV), SH (single
-polarisation HH), SV (single polarisation VV), HH (if HH component is
+·       2 characters ZZ polarization for Sentinel-1, DV (dual
+polarization VV-VH), DH (dual polarization HH-HV), SH (single
+polarization HH), SV (single polarization VV), HH (if HH component is
 extracted), VV (if VV component is extracted), separated by \_ from
 datatake ID
 

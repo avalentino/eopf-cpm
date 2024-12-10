@@ -74,7 +74,7 @@ vocabulary of a standard name table and a controlled process of standard
 name registration. More on
 attributes and on spatial reference follows in sub-sections 6.4 and 6.5.
 
-One goal of the EOPF model is harmonisation. What can be harmonised on
+One goal of the EOPF model is harmonization. What can be harmonized on
 the level of variables?
 
 ·       **variable names** – they shall be lower-case with \_ as word
@@ -104,7 +104,7 @@ former SAFE format (except for the conversion to lower case). The reason
 for that is that this makes the EOPF products familiar to the community
 that is used to these names. On the other hand, some of the names may be
 in conflict with the new group structure or other rules. Therefore, the
-principle is “harmonisation over preservation”. If in doubt whether the
+principle is “harmonization over preservation”. If in doubt whether the
 new name is better, do not stick to the historic name.
 
 Variable names shall be lower-case with \_ as word segregator. The
@@ -245,7 +245,7 @@ Table 6‑4: Variable attributes for EOPF products, taken from CF
      - variable name unique within the product (extension to CF)
    * - units
      - if applicable
-     - units of variable content, from Internatioanl System of Units
+     - units of variable content, from International System of Units
    * - add_offset (scaled variable)
      - if applicable
      - offset to add to the (scaled) value of the variable to get the geophysical value
@@ -287,7 +287,7 @@ All required and applicable attributes for a variable shall be present.
 The standard_name shall
 be present if a standard name exists for the variable. It must
 not be present else. Do not invent standard names without the process of
-standardisation offered by CF.
+standardization offered by CF.
 
 The coordinates attribute is a space-separated list of variable names.
 

@@ -20,6 +20,7 @@ from typing import (
 import numpy as np
 import xarray
 from dask import array as da
+from deepdiff import DeepDiff
 from numpy.typing import DTypeLike
 from xarray import DataArray
 from xarray.core.types import ErrorOptionsWithWarn
@@ -27,6 +28,7 @@ from xarray.core.types import ErrorOptionsWithWarn
 from eopf.common.constants import (
     ADD_OFFSET,
     COORDINATES,
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     DIMENSIONS,
     DIMENSIONS_NAME,
     DTYPE,
@@ -152,6 +154,102 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             raise TypeError("Only eogroup accepted as parent of variable")
 
         super().__init__(name, parent, dims=tuple(dims))
+
+    def __eq__(self, other: Any) -> bool:
+        # Check if the other object is an instance of EOVariable
+        if not isinstance(other, EOVariable):
+            return False
+
+        if self.name != other.name:
+            return False  # EOVariable names are different
+
+        if self.is_scaled != other.is_scaled:
+            return False  # not both scaled or unscaled
+
+        if self.is_masked != other.is_masked:
+            return False  # not both masked or unmasked
+
+        if self.dims != other.dims:
+            return False  # not the same dimensions
+
+        # Compare EOVariables attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare EOVariables data attributes
+        if DeepDiff(
+            self.data.attrs,
+            other.data.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        if self._data.dtype != other._data.dtype:
+            return False  # not the same data type
+        if self._data.ndim != other._data.ndim:
+            return False  # not the same number of array dimensions
+        if self._data.shape != other._data.shape:
+            return False  # not the same array dimensions
+        if self._data.chunksizes != other._data.chunksizes:
+            return False  # not the same chunksizes
+        if self._data.chunks != other._data.chunks:
+            return False  # not the same block lengths for this dataarray's data, in order of dimensions
+        if self._data.sizes != other._data.sizes:
+            return False  # not the same sizes
+
+        if np.issubdtype(self._data.dtype, np.floating):
+            atol = np.finfo(float).eps  # smallest non-zero atol
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        elif np.issubdtype(self._data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
+            atol = self.attrs[SCALE_FACTOR]
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        else:
+            if not da.all(self.data.data == other.data.data).compute():
+                return False
+
+        if set(self.data.coords) != set(other.data.coords):
+            return False  # coordinates in self not as in other
+
+        # Compare data coordinates
+        for coord_key in self.data.coords:
+            if self.data.coords[coord_key].dtype != other.data.coords[coord_key].dtype:
+                return False  # not the same coordinates data type
+            if self.data.coords[coord_key].ndim != other.data.coords[coord_key].ndim:
+                return False  # not the same number of array dimensions
+            if self.data.coords[coord_key].shape != other.data.coords[coord_key].shape:
+                return False  # not the same array dimensions
+            if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
+                return False  # not the same block lengths for this dataarray's data, in order of dimensions
+
+            if np.issubdtype(self.data.coords[coord_key].data.dtype, np.floating):
+                atol = np.finfo(float).eps  # smallest non-zero atol
+                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                    return False  # coordinates data is different
+            else:
+                if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
+                    return False  # coordinates data is different
+
+            # Compare data coordinates attributes
+            if DeepDiff(
+                self.data.coords[coord_key].attrs,
+                other.data.coords[coord_key].attrs,
+                ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
+                # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
+                ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            ):
+                return False  # True when DeepDiff returns not empty dict
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def _init_similar(self, data: xarray.DataArray) -> "EOVariable":
         # let the current data working with their dimensions
@@ -433,26 +531,31 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         # mask the data
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
-        # mask the coordinates: all except index coordinates
-        for coord_name in self._data.coords:
-            if coord_name not in self._data.coords.indexes.dims:
-                coord = self._data.coords[coord_name]
-                valid_min = coord.attrs.get(VALID_MIN, None)
-                valid_max = coord.attrs.get(VALID_MAX, None)
-                fill_value = coord.attrs.get(FILL_VALUE, None)
-                # use default fill value if None
-                if fill_value is None:
-                    fill_value = np.ma.default_fill_value(coord.data)
-                    self._logger.warning(
-                        f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
-                    )
-                coord.data = mask_array(coord.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
-
         # put fill_value under eov.attrs
         if fill_value is not None:
             self._attrs[FILL_VALUE] = fill_value
         # remove fill_value from xarray.attrs
         self._data.attrs.pop(XARRAY_FILL_VALUE, None)
+
+        # mask the coordinates: all except index coordinates
+        for coord_name in self._data.coords:
+            if coord_name not in self._data.coords.indexes.dims:
+                coord = self._data.coords[coord_name]
+                coord_valid_min = coord.attrs.get(VALID_MIN, None)
+                coord_valid_max = coord.attrs.get(VALID_MAX, None)
+                coord_fill_value = coord.attrs.get(FILL_VALUE, None)
+                # use default fill value if None
+                if coord_fill_value is None:
+                    coord_fill_value = np.ma.default_fill_value(coord.data)
+                    self._logger.warning(
+                        f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
+                    )
+                coord.data = mask_array(
+                    coord.data,
+                    valid_min=coord_valid_min,
+                    valid_max=coord_valid_max,
+                    fill_value=coord_fill_value,
+                )
 
         return self
 
@@ -513,17 +616,17 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         if not scale_apply:
             # no scaling applied
-            self._logger.warning(f"{self.path}. Scaling not applied: scale_apply is False")
+            self._logger.debug(f"{self.path}. Scaling not applied: scale_apply is False")
             return self
 
         # non numeric data types will not be scaled
         if not np.issubdtype(self.dtype, np.number):
-            self._logger.warning(f"{self.path}. Scaling not applied: the EOVariable dtype is non numeric")
+            self._logger.debug(f"{self.path}. Scaling not applied: the EOVariable dtype is non numeric")
             return self
 
         # let the user know it is performing scaling on already scaled data
         if self.is_scaled is True:
-            self._logger.warning(f"{self.path}. EOVariable is already scaled")
+            self._logger.debug(f"{self.path}. EOVariable is already scaled")
 
         # if add_offset or scale_factor parameters are missing in eovar.attrs, scaling can not be performed
         if (
@@ -532,7 +635,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             and add_offset is None
             and ADD_OFFSET not in self._data.attrs
         ):
-            self._logger.warning(
+            self._logger.debug(
                 f"{self.path}. Scaling not applied: Neither scale_factor nor add_offset were specified",
             )
             return self
@@ -569,29 +672,29 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype=target_dtype,
             )
 
-            # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
-            for coord_name in self._data.coords:
-                coord = self._data.coords[coord_name]
-                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-                add_offset = coord.attrs.get(ADD_OFFSET, None)
-                # scale coordinate
-                if scale_factor is not None or add_offset is not None:
-                    # use scale_factor/add_offset type as target_dtype
-                    if scale_factor is not None:
-                        target_dtype = np.dtype(type(scale_factor))
-                    else:
-                        target_dtype = np.dtype(type(add_offset))
-                    coord.data = scale_dask_array(
-                        coord.data,
-                        scale_factor=scale_factor,
-                        add_offset=add_offset,
-                        target_dtype=target_dtype,
-                    )
-
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled
         # the scale_factor can still be retrieved from self.attrs
         self._data.attrs.pop(SCALE_FACTOR, None)
         self._data.attrs.pop(ADD_OFFSET, None)
+
+        # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
+        for coord_name in self._data.coords:
+            coord = self._data.coords[coord_name]
+            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+            add_offset = coord.attrs.get(ADD_OFFSET, None)
+            # scale coordinate
+            if scale_factor is not None or add_offset is not None:
+                # use scale_factor/add_offset type as target_dtype
+                if scale_factor is not None:
+                    target_dtype = np.dtype(type(scale_factor))
+                else:
+                    target_dtype = np.dtype(type(add_offset))
+                coord.data = scale_dask_array(
+                    coord.data,
+                    scale_factor=scale_factor,
+                    add_offset=add_offset,
+                    target_dtype=target_dtype,
+                )
 
         return self
 
@@ -671,6 +774,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             target_dtype=target_dtype,
         )
 
+        # put the scale_factor and add_offset in xarray to allow re-scalling
+        self._data.attrs[SCALE_FACTOR] = scale_factor
+        self._data.attrs[ADD_OFFSET] = add_offset
+
         # unscale coordinates: coordinates with SCALE_FACTOR or ADD_OFFSET attribute
         for coord_name in self._data.coords:
             coord = self._data.coords[coord_name]
@@ -688,10 +795,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
-
-        # put the scale_factor and add_offset in xarray to allow re-scalling
-        self._data.attrs[SCALE_FACTOR] = scale_factor
-        self._data.attrs[ADD_OFFSET] = add_offset
 
         return self
 

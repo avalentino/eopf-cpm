@@ -20,11 +20,11 @@ Product support status:
 
 - 0: not supported
 - 1: supported with product structure definition still under consolidation
-- 2: supported with mature product strucutre definition
+- 2: supported with mature product structure definition
 
 .. note::
 
-  We only support products under the responsability of ESA; hence, marine products are not supported as they are under the responsability of EUMETSAT.
+  We only support products under the responsibility of ESA; hence, marine products are not supported as they are under the responsability of EUMETSAT.
 
 .. note::
 

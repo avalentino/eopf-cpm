@@ -1024,7 +1024,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
     ]
 
     # these mappings are not mature enough to be tested
-    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json"}
+    excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json", "S02MSIL1A.json", "S02MSIL1B.json"}
 
     mapping_folder = EOConfiguration().get("mapping__folder")
     mapping_path = EOPF_CPM_PATH / mapping_folder

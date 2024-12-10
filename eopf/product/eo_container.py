@@ -14,9 +14,10 @@ from typing import (
 )
 
 import numpy as np
+from deepdiff import DeepDiff
 
 from eopf.common import date_utils
-from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.constants import DEEP_DIFF_IGNORE_TYPE_IN_GROUPS, EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
 from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
@@ -248,6 +249,34 @@ class EOContainer(EOObject):
 
     def __len__(self) -> int:
         return len(self._prod_dict)
+
+    def __eq__(self, other: Any) -> bool:
+        # Check if the other object is an instance of EOContainer
+        if not isinstance(other, EOContainer):
+            return False
+
+        # Check if the two EOContainer have the same structure
+        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+            return False
+
+        # Compare the two EOContainer attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare each contained EOContainer or EOProduct
+        for item_key in self:
+            if self[item_key] != other[item_key]:  # compare sub-containers or eoproducts
+                return False
+
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current container displaying the tree.

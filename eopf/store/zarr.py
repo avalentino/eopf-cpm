@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
+import numpy as np
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from numpy import isnan
@@ -49,6 +50,7 @@ from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 EOV_ATTRS = "eov_attrs"
+DECODE_DATETIME_ATTR = "_decode_datetime64"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -84,7 +86,7 @@ class EOZarrStore(EOProductStore):
         mapping_manager: EOPFAbstractMappingManager
            mapping manager used to retrieve short names
         mask_and_scale: Optional[bool] = None
-            apply or not masking and scalling by overiding EOConfiguration
+            apply or not masking and scaling by overriding EOConfiguration
         args:
             None
         kwargs:
@@ -154,7 +156,7 @@ class EOZarrStore(EOProductStore):
             return self.load(key)
 
         """"
-         Backward compatiblity with 2.0.0 behaviour even if only eoproducts should be retrieved on stores
+         Backward compatibility with 2.0.0 behavior even if only EOProducts should be retrieved on stores
         """
 
         # use short names
@@ -180,11 +182,18 @@ class EOZarrStore(EOProductStore):
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
 
+            # manage datatime64
+            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+            for var_name in ds:
+                if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
+                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
+                    ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
 
             # eov data should already have coords attached there is no need to keep coordinates attr
-            # this is also done to keep eov representation harmonised over different data types
+            # this is also done to keep eov representation harmonized over different data types
             if "coordinates" in ds[var_name].attrs:
                 # retrieve secondary coords and assign them to the data
                 coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
@@ -196,7 +205,7 @@ class EOZarrStore(EOProductStore):
                 data = ds[var_name]
 
             # the cpm does not allow nan in fill_value, hence only xarray can add it
-            # when mask_and_scale paramter of open_zarr is set to false
+            # when mask_and_scale parameter of open_zarr is set to false
             # this will break the logic of is_masked, hence we need to pop it
             if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
                 data.attrs.pop(XARRAY_FILL_VALUE)
@@ -480,7 +489,7 @@ class EOZarrStore(EOProductStore):
                     **self._read_zarr_kwargs,
                 )
 
-                group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
+                group_eopath = Path(group_fspath.relpath(product_url)).as_posix()
                 tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
                 eov_parent = tmp_prod[str(group_eopath)]
                 # secondary coords are those coords composed of primary coords
@@ -490,12 +499,19 @@ class EOZarrStore(EOProductStore):
 
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
+                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+
+                    # manage datatime64 reading
+                    # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+                    if DECODE_DATETIME_ATTR in eov_attrs:
+                        datetime64_dtype = eov_attrs[DECODE_DATETIME_ATTR]
+                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+
                     # do not consider secondary coords as EOVariable since they are attachd to a data var
                     if var_name in secondary_coords:
                         continue
 
                     var_eopath = PurePosixPath(group_eopath) / var_name
-                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
                     short_name = eov_attrs.get(SHORT_NAME)
                     # eov data should already have coords attached, there is no need to keep coordinates attr
                     # this is also done to keep eov representation harmonised over different data types
@@ -508,6 +524,10 @@ class EOZarrStore(EOProductStore):
                         coords_dict = dict()
                         for coord_name in coords_list:
                             coords_dict[coord_name] = ds[coord_name]
+                            # the cpm does not allow nan in fill_value, hence if present it is due to xarray
+                            # when mask_and_scale paramter of open_zarr is set to false
+                            # this will break the logic of is_masked, hence we need to pop it
+                            self._remove_nan_fill_value(coords_dict[coord_name].attrs, var_name, coord_name)
                         data = ds[var_name].assign_coords(coords_dict)
                     else:
                         data = ds[var_name]
@@ -515,13 +535,7 @@ class EOZarrStore(EOProductStore):
                     # the cpm does not allow nan in fill_value, hence if present it is due to xarray
                     # when mask_and_scale paramter of open_zarr is set to false
                     # this will break the logic of is_masked, hence we need to pop it
-                    if XARRAY_FILL_VALUE in data.attrs:
-                        try:
-                            if isnan(data.attrs[XARRAY_FILL_VALUE]):
-                                data.attrs.pop(XARRAY_FILL_VALUE)
-                        except Exception as e:
-                            # isnan might fail on some data types, e.g., b"-"
-                            self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
+                    self._remove_nan_fill_value(data.attrs, var_name)
 
                     # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
                     # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
@@ -618,6 +632,13 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+        # manage datetime64 writing
+        # as decode_cf is False on reading a zarr with xarray datetime variables will be decoded as integers
+        # hence, we introduce a private attrs _datetime64 to force datetime decoding
+        for var_name in ds:  # type: ignore
+            if np.issubdtype(ds[var_name].dtype, np.datetime64):
+                ds[var_name].attrs[EOV_ATTRS][DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
@@ -982,3 +1003,24 @@ class EOZarrStore(EOProductStore):
             return True
 
         return path_obj.exists()
+
+    def _remove_nan_fill_value(self, attrs: Dict[Any, Any], var_name: str, coord_name: Optional[str] = None) -> None:
+        """
+        Removes the fill value if it is NaN from the attributes.
+
+        Parameters:
+            attrs (dict): The attributes dictionary to process.
+            var_name (str): Variable name for logging (mandatory).
+            coord_name (str, optional): Coordinate name for logging (optional).
+        """
+        if XARRAY_FILL_VALUE in attrs:
+            try:
+                # Check if the fill value is NaN, and remove it if true
+                if isnan(attrs[XARRAY_FILL_VALUE]):
+                    attrs.pop(XARRAY_FILL_VALUE)
+            except Exception as e:
+                # Log a warning with coord_name if provided, or just var_name
+                if coord_name:
+                    self.LOGGER.warning(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
+                else:
+                    self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")

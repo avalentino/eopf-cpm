@@ -45,7 +45,7 @@ def convert(
     target_format: EOProductFormat
         format in which the source product will be converted
     mask_and_scale: Optional[bool] = None
-        apply or not masking and scaling by overridding EOConfiguration
+        apply or not masking and scaling by overriding EOConfiguration
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}
@@ -92,7 +92,7 @@ def convert(
         product_name = ""
         if output_dir.isdir():
             for format, store_class in EOStoreFactory.product_formats.items():
-                # iterate over each registed store and check if the target_format matches
+                # iterate over each registered store and check if the target_format matches
                 if target_format == format:
                     target_store_class = store_class
 
@@ -100,7 +100,7 @@ def convert(
         if target_store_class is None:
             raise err
 
-    # Check if a dask client is already available, if not instanciate default
+    # Check if a dask client is already available, if not create default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
         LOGGER.info("MultiThread Convert enabled")
@@ -166,7 +166,7 @@ def convert(
         eop: EOProduct | EOContainer | EOGroup = source_store.load()
         source_store.close()
 
-        LOGGER.info(f"EOproduct {eop} succesfully loaded, starting to write")
+        LOGGER.info(f"EOProduct {eop} successfully loaded, starting to write")
 
         # when writing the eop the data should be kept as on disk
         if "eov_kwargs" not in target_store_kwargs:

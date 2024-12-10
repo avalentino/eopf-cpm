@@ -1,5 +1,6 @@
 from enum import Enum
 
+import numpy as np
 from xarray.backends import zarr
 
 import eopf
@@ -98,6 +99,7 @@ DIMENSIONS = "dimensions"
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 # xarray uses _FillValue for fill_value
 XARRAY_FILL_VALUE = "_FillValue"
+TARGET_DTYPE = "target_dtype"
 
 
 # overall CDM valid attributes for EOVariables,
@@ -122,3 +124,15 @@ EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
 EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
 
 ROOT_PATH_DATATREE = "/"
+
+# Group types together so that differences in types within these groups are ignored when comparring with DeepDiff
+DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
+    # Grouping integer types with int
+    (int, np.int_, np.int8, np.int16, np.int32, np.int64),
+    # Grouping unsigned integer types with int
+    (int, np.uint8, np.uint16, np.uint32, np.uint64),
+    # Grouping floating-point types with float
+    (float, np.float_, np.float16, np.float32, np.float64),
+    # Grouping complex number types with complex
+    (complex, np.complex_, np.complex64, np.complex128),
+]

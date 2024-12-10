@@ -62,12 +62,12 @@ One can check if an EOVariable is masked or scaled via the following functions:
 - ``is_masked`` : return True if _FillValue is not among EOVariable._data.attrs and fill_value is among EOVariable._attrs else False
 - ``is_scaled`` : return True if add_offset is not among EOVariable._data.attrs and add_offset is among EOVariable._attrs or scale_factor is not among EOVariable._data.attrs and scale_factor is among EOVariable._attrs else False
 
-Default behaviour
+Default behavior
 ~~~~~~~~~~~~~~~~~
 
-Default behaviour for EOVariable is to encode and mask data when such attributes are present.
-Default behaviour for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
-However the user has the capability to change the default behaviour in two ways:
+Default behavior for EOVariable is to encode and mask data when such attributes are present.
+Default behavior for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
+However the user has the capability to change the default behavior in two ways:
 
 - via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale``, this parameter being on by default.
 - via mappings, where the user can individually add or remove scaling and masking attributes.

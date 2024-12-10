@@ -16,7 +16,7 @@ For this, eopf-cpm provide the :py:func:`~eopf.computing.breakpoint.eopf_breakpo
 and the :py:func:`~eopf.computing.breakpoint.declare_as_breakpoint` function, that can be used to wrap function (resp. data) to manage
 breakpoints.
 Each breakpoint has an identifier, an optional description and an optional prefix to add to the output filename.
-Identifier can be used for multiple times if the data belong to the same debuging context.
+Identifier can be used for multiple times if the data belong to the same debugging context.
 
 Breakpoint configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~

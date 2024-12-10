@@ -27,7 +27,7 @@ This diagram shows a typical Dask workflow on eopf-cpm: here a process (part of 
 of an EOProduct.  If an EOVariable is a numpy array, it can be defined as a Dask array which allows to split this array
 into chunks: in this way, each chunk of the grid can be processed in parallel by a specific Dask worker.
 
-When a specific EOProcessingStep is called, the Dask client triggers the parallelised calculation by calling the Dask scheduler.
+When a specific EOProcessingStep is called, the Dask client triggers the parallelized calculation by calling the Dask scheduler.
 The scheduler then distributes the calculations to be performed in parallel among the various workers. Once the computations have been done,
 each worker send its results back to the scheduler, and the final result is finally sent back to the client.
 

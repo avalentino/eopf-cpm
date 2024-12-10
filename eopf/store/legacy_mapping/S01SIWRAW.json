@@ -1,8 +1,14 @@
 {
     "recognition": {
-        "filename_pattern": "S1[A-D]_IW_RAW__0S.*SAFE|S1SIWRAW.*",
+        "filename_pattern": "S1[A-D]_IW_RAW__0S.*SAFE|S01SIWRAW.*",
         "product_type": "S01SIWRAW",
         "processing_version": "TODO"
+    },
+    "chunk_sizes": {
+        "packet_total_number_hh": 11585,
+        "max_data_length_hh": 7407,
+        "packet_total_number_hv": 11585,
+        "max_data_length_hv": 7407
     },
     "l0_mapping": {
         "types": {
@@ -168,7 +174,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(18,32,14)"
             }
@@ -194,7 +201,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(32,48,16)"
             }
@@ -220,7 +228,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(18,32,14)"
             }
@@ -246,7 +255,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(32,48,16)"
             }
@@ -375,7 +385,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(48,80,32)"
             }
@@ -400,7 +411,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(80,96,16)"
             }
@@ -425,7 +437,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(48,80,32)"
             }
@@ -450,7 +463,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(80,96,16)"
             }
@@ -575,7 +589,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(208,216,8)"
             }
@@ -600,7 +615,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(208,216,8)"
             }
@@ -675,7 +691,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(216,232,16)"
             }
@@ -700,7 +717,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(216,232,16)"
             }
@@ -776,7 +794,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(232,264,32)"
             }
@@ -802,7 +821,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(232,264,32)"
             }
@@ -880,7 +900,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(264,296,32)"
             }
@@ -906,7 +927,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(264,296,32)"
             }
@@ -984,7 +1006,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(296,297,1)"
             }
@@ -1010,7 +1033,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(296,297,1)"
             }
@@ -1088,7 +1112,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(299,304,5)"
             }
@@ -1114,7 +1139,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(304,312,8)"
             }
@@ -1140,7 +1166,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(299,304,5)"
             }
@@ -1166,7 +1193,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(304,312,8)"
             }
@@ -1296,7 +1324,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(320,328,8)"
             }
@@ -1322,7 +1351,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(320,328,8)"
             }
@@ -1400,7 +1430,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(328,336,8)"
             }
@@ -1426,7 +1457,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(328,336,8)"
             }
@@ -1504,7 +1536,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(336,352,16)"
             }
@@ -1530,7 +1563,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(336,352,16)"
             }
@@ -1608,7 +1642,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(352,368,16)"
             }
@@ -1634,7 +1669,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(352,368,16)"
             }
@@ -1712,7 +1748,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(368,392,24)"
             }
@@ -1738,7 +1775,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(368,392,24)"
             }
@@ -1816,7 +1854,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(395,400,5)"
             }
@@ -1842,7 +1881,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(395,400,5)"
             }
@@ -1920,7 +1960,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(400,424,24)"
             }
@@ -1946,7 +1987,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(400,424,24)"
             }
@@ -2024,7 +2066,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(424,448,24)"
             }
@@ -2050,7 +2093,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(424,448,24)"
             }
@@ -2128,7 +2172,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(448,472,24)"
             }
@@ -2154,7 +2199,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(448,472,24)"
             }
@@ -2231,7 +2277,8 @@
                     "dimensions": [
                         "packet_total_number_hh",
                         "ssb_msg_num"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(472,520,48)"
             }
@@ -2256,7 +2303,8 @@
                     "dimensions": [
                         "packet_total_number_hv",
                         "ssb_msg_num"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(472,520,48)"
             }
@@ -2332,7 +2380,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(520,536,16)"
             }
@@ -2358,7 +2407,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(520,536,16)"
             }
@@ -2436,10 +2486,7 @@
                         "packet_total_number_hh",
                         "max_data_length_hh"
                     ],
-                    "rechunk": {
-                        "packet_total_number_hh": 11585,
-                        "max_data_length_hh": 7407
-                    }
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(544,None,-1)"
             }
@@ -2465,10 +2512,7 @@
                         "packet_total_number_hv",
                         "max_data_length_hv"
                     ],
-                    "rechunk": {
-                        "packet_total_number_hv": 11585,
-                        "max_data_length_hv": 7407
-                    }
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(544,None,-1)"
             }
@@ -2543,7 +2587,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(0,16)"
             }
@@ -2568,7 +2613,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(0,16)"
             }
@@ -2643,7 +2689,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(16,48)"
             }
@@ -2668,7 +2715,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(16,48)"
             }
@@ -2743,7 +2791,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(48,64)"
             }
@@ -2768,7 +2817,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(48,64)"
             }
@@ -2843,7 +2893,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(64,80)"
             }
@@ -2868,7 +2919,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(64,80)"
             }
@@ -2943,7 +2995,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(80,112)"
             }
@@ -2968,7 +3021,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(80,112)"
             }
@@ -3042,7 +3096,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(112,128)"
             }
@@ -3066,7 +3121,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(112,128)"
             }
@@ -3139,7 +3195,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(144,160)"
             }
@@ -3164,7 +3221,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(144,160)"
             }
@@ -3239,7 +3297,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(160,176)"
             }
@@ -3264,7 +3323,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(160,176)"
             }
@@ -3335,7 +3395,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(176,184)"
             }
@@ -3360,7 +3421,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(176,184)"
             }
@@ -3432,7 +3494,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(184,185)"
             }
@@ -3458,7 +3521,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(184,185)"
             }
@@ -3536,7 +3600,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hh"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(186,192)"
             }
@@ -3562,7 +3627,8 @@
                     },
                     "dimensions": [
                         "packet_total_number_hv"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 },
                 "local_path": "(186,192)"
             }

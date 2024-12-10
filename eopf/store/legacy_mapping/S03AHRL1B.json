@@ -24,12 +24,14 @@
             "source_path": "measurement_l1bs.nc:alt_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 700000.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "altitude of satellite for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 700000.0,
                     "units": "m",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -40,12 +42,14 @@
             "source_path": "measurement_l1bs.nc:orb_alt_rate_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "orbital altitude rate for PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "m/s",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -56,12 +60,14 @@
             "source_path": "measurement_l1bs.nc:pitch_sat_pointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing pitch angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -73,12 +79,14 @@
             "source_path": "measurement_l1bs.nc:pitch_sral_mispointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing pitch angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -90,12 +98,14 @@
             "source_path": "measurement_l1bs.nc:roll_sat_pointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing roll angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -107,12 +117,14 @@
             "source_path": "measurement_l1bs.nc:roll_sral_mispointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing roll angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -124,12 +136,14 @@
             "source_path": "measurement_l1bs.nc:yaw_sat_pointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing yaw angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -141,12 +155,14 @@
             "source_path": "measurement_l1bs.nc:yaw_sral_mispointing_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing yaw angle for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -158,12 +174,14 @@
             "source_path": "measurement_l1bs.nc:alt_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 700000.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "altitude of satellite for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 700000.0,
                     "units": "m",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -174,10 +192,12 @@
             "source_path": "measurement_l1bs.nc:x_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite position x component for Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -187,10 +207,12 @@
             "source_path": "measurement_l1bs.nc:y_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite position y component for Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -200,10 +222,12 @@
             "source_path": "measurement_l1bs.nc:z_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite position z component for Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -213,12 +237,14 @@
             "source_path": "measurement_l1bs.nc:orb_alt_rate_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "orbital altitude rate for SAR Ku mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "m/s",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -229,12 +255,14 @@
             "source_path": "measurement_l1bs.nc:pitch_sat_pointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing pitch angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -246,12 +274,14 @@
             "source_path": "measurement_l1bs.nc:pitch_sral_mispointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing pitch angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -263,12 +293,14 @@
             "source_path": "measurement_l1bs.nc:roll_sat_pointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing rol angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -280,12 +312,14 @@
             "source_path": "measurement_l1bs.nc:roll_sral_mispointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing roll angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -297,10 +331,12 @@
             "source_path": "measurement_l1bs.nc:x_vel_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite velocity x component for Ku SAR mode",
-                    "units": "m/s",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m/s"
                 }
             }
         },
@@ -310,10 +346,12 @@
             "source_path": "measurement_l1bs.nc:y_vel_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite velocity y component for Ku SAR mode",
-                    "units": "m/s",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m/s"
                 }
             }
         },
@@ -323,12 +361,14 @@
             "source_path": "measurement_l1bs.nc:yaw_sat_pointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "satellite pointing yaw angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -340,12 +380,14 @@
             "source_path": "measurement_l1bs.nc:yaw_sral_mispointing_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "SRAL mispointing yaw angle for Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "degrees",
-                    "_FillValue": 2147483647,
                     "comment": "value for the closest in time burst time tag, given in the nadir pointing reference frame",
                     "dtype": "<f8"
                 }
@@ -357,10 +399,12 @@
             "source_path": "measurement_l1bs.nc:z_vel_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "satellite velocity z component for Ku SAR mode",
-                    "units": "m/s",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m/s"
                 }
             }
         },
@@ -369,10 +413,12 @@
             "source_path": "measurement_l1bs.nc:burst_start_ind_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 2147483647
+                },
                 "attributes": {
                     "long_name": "burst start index for stack building in Ku SAR mode",
-                    "units": "count",
-                    "_FillValue": 2147483647
+                    "units": "count"
                 }
             }
         },
@@ -381,10 +427,12 @@
             "source_path": "measurement_l1bs.nc:burst_stop_ind_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 2147483647
+                },
                 "attributes": {
                     "long_name": "burst stop index for stack building in Ku SAR mode",
-                    "units": "count",
-                    "_FillValue": 2147483647
+                    "units": "count"
                 }
             }
         },
@@ -393,12 +441,14 @@
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "latitude for PLRM",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_north ",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -408,12 +458,14 @@
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "longitude for PLRM",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_east ",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -423,12 +475,14 @@
             "source_path": "measurement_l1bs.nc:lat_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "latitude for Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_north ",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -438,12 +492,14 @@
             "source_path": "measurement_l1bs.nc:lon_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "longitude for Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "degrees_east ",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -453,10 +509,12 @@
             "source_path": "measurement_l1bs.nc:meas_x_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "measurement location x component in Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -465,10 +523,12 @@
             "source_path": "measurement_l1bs.nc:meas_y_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "measurement location y component in Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -477,10 +537,12 @@
             "source_path": "measurement_l1bs.nc:meas_z_pos_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "measurement location z component in Ku SAR mode",
-                    "units": "m",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "m"
                 }
             }
         },
@@ -500,10 +562,12 @@
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 32767
+                },
                 "attributes": {
                     "long_name": "day UTC for PLRM",
-                    "units": "days since 2000-01-01 00:00:00.0 ",
-                    "_FillValue": 32767
+                    "units": "days since 2000-01-01 00:00:00.0 "
                 }
             }
         },
@@ -512,10 +576,12 @@
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "seconds in the day UTC for PLRM",
-                    "units": "s",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "s"
                 }
             }
         },
@@ -535,10 +601,12 @@
             "source_path": "measurement_l1bs.nc:UTC_day_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 32767
+                },
                 "attributes": {
                     "long_name": "day UTC for Ku SAR mode",
-                    "units": "days since 2000-01-01 00:00:00.0 ",
-                    "_FillValue": 32767
+                    "units": "days since 2000-01-01 00:00:00.0 "
                 }
             }
         },
@@ -547,10 +615,12 @@
             "source_path": "measurement_l1bs.nc:UTC_sec_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 1.8446744073709552e+19
+                },
                 "attributes": {
                     "long_name": "seconds in the day UTC for Ku SAR mode",
-                    "units": "s",
-                    "_FillValue": 1.8446744073709552e+19
+                    "units": "s"
                 }
             }
         },
@@ -560,13 +630,15 @@
             "source_path": "measurement_l1bs.nc:agc_c_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "corrected AGC for C band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB ",
                     "comment": "AGC corrected for instrumental errors",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -577,13 +649,15 @@
             "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "distance antenna-CoG correction for PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
                     "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -594,13 +668,15 @@
             "source_path": "measurement_l1bs.nc:i2q2_meas_c_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 4294967295,
+                    "scale_factor": 0.001
+                },
                 "attributes": {
                     "long_name": "I2+Q2 measurement for C band in PLRM",
                     "comment": "the echo is the so-called c-band averaged echo, corrected for the GPRW effect",
-                    "scale_factor": 0.001,
-                    "add_offset": 0.0,
                     "units": "count",
-                    "_FillValue": 4294967295,
                     "dtype": "<f8"
                 }
             }
@@ -611,13 +687,15 @@
             "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 4294967295,
+                    "scale_factor": 0.001
+                },
                 "attributes": {
                     "long_name": "I2+Q2 measurement for Ku band in PLRM",
                     "comment": "the echo is the so-called ku-band averaged echo, corrected for the GPRW effect",
-                    "scale_factor": 0.001,
-                    "add_offset": 0.0,
                     "units": "count",
-                    "_FillValue": 4294967295,
                     "dtype": "<f8"
                 }
             }
@@ -628,13 +706,15 @@
             "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "internal path correction for Ku band in PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
                     "comment": "value the closest in time from the burst time tag",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -645,13 +725,15 @@
             "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 700000.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "corrected range for Ku band in PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 700000.0,
                     "units": "m",
                     "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -662,13 +744,15 @@
             "source_path": "measurement_l1bs.nc:scale_factor_c_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "scaling factor for sigma0 evaluation for C band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
                     "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -679,13 +763,15 @@
             "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "scaling factor for sigma0 evaluation for Ku band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
                     "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -696,12 +782,14 @@
             "source_path": "measurement_l1bs.nc:sig0_cal_c_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "internal calibration correction on Sigma0 for C band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -712,12 +800,14 @@
             "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "internal calibration correction on Sigma0 for Ku band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -728,12 +818,14 @@
             "source_path": "measurement_l1bs.nc:snr_c_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "SNR estimation for C band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -744,12 +836,14 @@
             "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "SNR estimation for Ku band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -760,12 +854,14 @@
             "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "USO frequency drift correction in PLRM",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
-                    "_FillValue": 2147483647,
                     "comment": "value the closest in time from the burst time tag",
                     "dtype": "<f8"
                 }
@@ -777,13 +873,15 @@
             "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "corrected AGC for Ku band in PLRM",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB ",
                     "comment": "AGC corrected for instrumental errors",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -794,13 +892,15 @@
             "source_path": "measurement_l1bs.nc:agc_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "corrected AGC for Ku band in SAR mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB ",
                     "comment": "AGC corrected for instrumental errors",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -811,10 +911,12 @@
             "source_path": "measurement_l1bs.nc:agccode_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "AGC code for Ku band in SAR mode",
-                    "units": "dB ",
-                    "_FillValue": 127
+                    "units": "dB "
                 }
             }
         },
@@ -824,13 +926,15 @@
             "source_path": "measurement_l1bs.nc:cog_cor_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "distance antenna-CoG correction in Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
                     "comment": "distance in the z-component between the centre of mass of the satellite and the altimeter antenna reference point",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -841,13 +945,15 @@
             "source_path": "measurement_l1bs.nc:i2q2_meas_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 4294967295,
+                    "scale_factor": 0.001
+                },
                 "attributes": {
                     "long_name": "I2+Q2 measurement for Ku band in SAR mode",
                     "comment": "the echo is the so-called Ku-band averaged echo, corrected for the GPRW effect",
-                    "scale_factor": 0.001,
-                    "add_offset": 0.0,
                     "units": "count",
-                    "_FillValue": 4294967295,
                     "dtype": "<f8"
                 }
             }
@@ -858,10 +964,12 @@
             "source_path": "measurement_l1bs.nc:i_echoes_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": -128
+                },
                 "attributes": {
                     "long_name": "fully calibrated Ku-band echoes, i measurements aligned within the stack in Ku SAR mode",
                     "units": "count",
-                    "_FillValue": -128,
                     "comment": "i values (256*128 samples) in the frequency domain, aligned within the stack, the useful echoes of the table are the first nb_stack_l1bs_echo_sar_ku echoes. The echoes must be scaled with iq_scale_factor_l1bs_echo_sar_ku. The echoes are not scaled using the corrected AGC."
                 }
             }
@@ -872,13 +980,15 @@
             "source_path": "measurement_l1bs.nc:int_path_cor_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "internal path correction for Ku band in SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
                     "comment": "value the closest in time from the burst time tag",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -889,10 +999,12 @@
             "source_path": "measurement_l1bs.nc:nb_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 65535
+                },
                 "attributes": {
                     "long_name": "number of waveforms summed in stack for Ku SAR mode",
-                    "units": "count",
-                    "_FillValue": 65535
+                    "units": "count"
                 }
             }
         },
@@ -902,10 +1014,12 @@
             "source_path": "measurement_l1bs.nc:q_echoes_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": -128
+                },
                 "attributes": {
                     "long_name": "fully calibrated Ku-band echoes, q measurements aligned within the stack in Ku SAR mode",
                     "units": "count",
-                    "_FillValue": -128,
                     "comment": "q values (256*128 samples) in the frequency domain, aligned within the stack, the useful echoes of the table are the first nb_stack_l1bs_echo_sar_ku echoes. The echoes must be scaled with iq_scale_factor_l1bs_echo_sar_ku. The echoes are not scaled using the corrected AGC."
                 }
             }
@@ -916,13 +1030,15 @@
             "source_path": "measurement_l1bs.nc:range_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 700000.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "corrected range for Ku band in SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 700000.0,
                     "units": "m",
                     "comment": "distance between the altimeter reference point and the surface height associated to a range gate used as reference inside the tracking window (reference tracking point), corrected for USO frequency drift and internal path correction",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -933,13 +1049,15 @@
             "source_path": "measurement_l1bs.nc:scale_factor_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "scaling factor for sigma0 evaluation for Ku band in SAR mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
                     "comment": "scaling factor corrected for AGC instrumental errors and internal calibration",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -950,12 +1068,14 @@
             "source_path": "measurement_l1bs.nc:sig0_cal_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "internal calibration correction on Sigma0 for Ku band in SAR mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -966,12 +1086,14 @@
             "source_path": "measurement_l1bs.nc:snr_ku_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "SNR estimation for Ku band in SAR mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "dB",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -982,12 +1104,14 @@
             "source_path": "measurement_l1bs.nc:uso_cor_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 0.0001
+                },
                 "attributes": {
                     "long_name": "USO frequency drift correction in Ku SAR mode",
-                    "scale_factor": 0.0001,
-                    "add_offset": 0.0,
                     "units": "m",
-                    "_FillValue": 2147483647,
                     "comment": "value the closest in time from the burst time tag",
                     "dtype": "<f8"
                 }
@@ -999,12 +1123,14 @@
             "source_path": "measurement_l1bs.nc:beam_ang_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "look angles in stack for Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1015,9 +1141,11 @@
             "source_path": "measurement_l1bs.nc:iq_scale_factor_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
-                "attributes": {
-                    "long_name": "dynamic scale factor for I&Q waveforms i_echoes and q_echoes in Ku SAR mode",
+                "mask_and_scale": {
                     "_FillValue": 1.8446744073709552e+19
+                },
+                "attributes": {
+                    "long_name": "dynamic scale factor for I&Q waveforms i_echoes and q_echoes in Ku SAR mode"
                 }
             }
         },
@@ -1027,12 +1155,14 @@
             "source_path": "measurement_l1bs.nc:kurt_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "kurtosis of stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "count",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -1043,13 +1173,15 @@
             "source_path": "measurement_l1bs.nc:max_loc_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 1.57,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "location of the maximum power of stack in Ku SAR mode",
                     "comment": "doppler beam angle corresponding to the maximum power in the stack",
-                    "scale_factor": 1e-06,
-                    "add_offset": 1.57,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1060,10 +1192,12 @@
             "source_path": "measurement_l1bs.nc:max_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 4294967295
+                },
                 "attributes": {
                     "long_name": "maximum power of stack in Ku SAR mode",
-                    "units": "FFT power unit",
-                    "_FillValue": 4294967295
+                    "units": "FFT power unit"
                 }
             }
         },
@@ -1073,11 +1207,13 @@
             "source_path": "measurement_l1bs.nc:power_var_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 4294967295
+                },
                 "attributes": {
                     "long_name": "power variations within the stack in Ku SAR mode",
                     "comment": "the useful values of the table are the first nb_stack_l1bs_echo_sar_ku values, one value of power for each individual echoe",
-                    "units": "FFT power unit",
-                    "_FillValue": 4294967295
+                    "units": "FFT power unit"
                 }
             }
         },
@@ -1087,12 +1223,14 @@
             "source_path": "measurement_l1bs.nc:skew_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 2147483647,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "skewness of stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "count",
-                    "_FillValue": 2147483647,
                     "dtype": "<f8"
                 }
             }
@@ -1103,12 +1241,14 @@
             "source_path": "measurement_l1bs.nc:start_beam_ang_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "start doppler beam angle in stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1119,12 +1259,14 @@
             "source_path": "measurement_l1bs.nc:start_look_angle_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "start look angle in stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1135,12 +1277,14 @@
             "source_path": "measurement_l1bs.nc:stdev_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 4294967295,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "standard deviation of stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 4294967295,
                     "dtype": "<f8"
                 }
             }
@@ -1151,12 +1295,14 @@
             "source_path": "measurement_l1bs.nc:stop_beam_ang_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "stop doppler beam angle in stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1167,12 +1313,14 @@
             "source_path": "measurement_l1bs.nc:stop_look_angle_stack_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 32767,
+                    "scale_factor": 1e-06
+                },
                 "attributes": {
                     "long_name": "stop look angle in stack in Ku SAR mode",
-                    "scale_factor": 1e-06,
-                    "add_offset": 0.0,
                     "units": "rad",
-                    "_FillValue": 32767,
                     "dtype": "<f8"
                 }
             }
@@ -1183,12 +1331,14 @@
             "source_path": "measurement_l1bs.nc:beam_form_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "_FillValue": 65535,
+                    "scale_factor": 0.01
+                },
                 "attributes": {
                     "long_name": "flag on beam formation quality in stack in Ku SAR mode",
-                    "scale_factor": 0.01,
-                    "add_offset": 0.0,
                     "units": "percent",
-                    "_FillValue": 65535,
                     "dtype": "<f8"
                 }
             }
@@ -1198,11 +1348,13 @@
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 2147483647
+                },
                 "attributes": {
                     "long_name": "L1b record counter within the product in PLRM",
                     "units": "count ",
-                    "comment": "from 1 to number of L1b records",
-                    "_FillValue": 2147483647
+                    "comment": "from 1 to number of L1b records"
                 }
             }
         },
@@ -1211,11 +1363,13 @@
             "source_path": "measurement_l1bs.nc:records_count_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 2147483647
+                },
                 "attributes": {
                     "long_name": "L1b record counter within the product in Ku SAR mode",
                     "units": "count ",
-                    "comment": "from 1 to number of L1b records",
-                    "_FillValue": 2147483647
+                    "comment": "from 1 to number of L1b records"
                 }
             }
         },
@@ -1238,6 +1392,9 @@
             "source_path": "measurement_l1bs.nc:surf_type_l1bs_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "altimeter surface type for PLRM",
                     "flag_values": [
@@ -1247,8 +1404,7 @@
                         3
                     ],
                     "comment": "value the closest in time to the reference measurement ",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
-                    "_FillValue": 127
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
                 }
             }
         },
@@ -1258,6 +1414,9 @@
             "source_path": "measurement_l1bs.nc:surf_type_l1bs_echo_sar_ku",
             "accessor_id": "netcdf",
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "altimeter surface type for Ku SAR mode ",
                     "flag_values": [
@@ -1267,8 +1426,7 @@
                         3
                     ],
                     "comment": "value the closest in time to the reference measurement ",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
-                    "_FillValue": 127
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
                 }
             }
         },
@@ -1282,6 +1440,9 @@
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             },
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "altimeter surface type for Ku SAR mode ",
                     "flag_values": [
@@ -1291,8 +1452,7 @@
                         3
                     ],
                     "comment": "value the closest in time to the reference measurement ",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
-                    "_FillValue": 127
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
                 }
             }
         },
@@ -1307,6 +1467,9 @@
                 "path_template": "manifest_template_path"
             },
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "altimeter surface type for Ku SAR mode ",
                     "flag_values": [
@@ -1316,8 +1479,7 @@
                         3
                     ],
                     "comment": "value the closest in time to the reference measurement ",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
-                    "_FillValue": 127
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
                 }
             }
         },
@@ -1332,6 +1494,9 @@
                 "path_template": "manifest_template_path"
             },
             "transform": {
+                "mask_and_scale": {
+                    "_FillValue": 127
+                },
                 "attributes": {
                     "long_name": "altimeter surface type for Ku SAR mode ",
                     "flag_values": [
@@ -1341,8 +1506,7 @@
                         3
                     ],
                     "comment": "value the closest in time to the reference measurement ",
-                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land",
-                    "_FillValue": 127
+                    "flag_meanings": "open_ocean_or_semi-enclosed_seas enclosed_seas_or_lakes continental_ice land"
                 }
             }
         }

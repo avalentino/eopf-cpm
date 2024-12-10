@@ -376,9 +376,9 @@ Dimension names are unique within a product type.
 
 Each product item has a set of dimension names and integer-valued sizes.
 The dimension names are those of the respective product type. The values
-determine the actual sizes of the variables. For the sake of homogenisation
+determine the actual sizes of the variables. For the sake of homogenization
 of the multidimensional variables, the last 2 dimensions are y and x whenever possible:
-e.g. rows, columns, polarisations becomes polarisations, rows, columns.
+e.g. rows, columns, polarizations becomes polarizations, rows, columns.
 
 When possible, the dimensions are defined and associated with coordinates.
 For example, in the S03OLCEFR product type,
@@ -408,10 +408,10 @@ spatially related by the values of their respective coordinate variables.
 
 There are cases where several 2-dimensional variables of the same shape
 and type exist in a data product. Examples are the bands of a
-multi-spectral image product or the polarisations available in a SAR
+multi-spectral image product or the polarizations available in a SAR
 product. They can either be represented as n variables, one for each
-wavelength or polarisation, or as 3-dimensional array with the
-wavelength or polarisation as additional dimension.
+wavelength or polarizations, or as 3-dimensional array with the
+wavelength or polarizations as additional dimension.
 
 ·       oa01_radiance(rows, columns), oa02_radiance(rows, columns), …
 
@@ -935,9 +935,9 @@ Z\* type-specific name extension, e.g. :
 
 ·       5 characters ZZZZZ data take hexadecimal identifier for Sentinel-1
 
-·       2 characters ZZ polarisation for Sentinel-1, DV (dual
-polarisation VV-VH), DH (dual polarisation HH-HV), SH (single
-polarisation HH), SV (single polarisation VV), HH (if HH component is
+·       2 characters ZZ polarizations for Sentinel-1, DV (dual
+polarizations VV-VH), DH (dual polarizations HH-HV), SH (single
+polarizations HH), SV (single polarizations VV), HH (if HH component is
 extracted), VV (if VV component is extracted), separated by \_ from
 datatake ID
 
@@ -966,7 +966,7 @@ S analysis level of consolidated auxiliary data, 28C quasi-unique number
 
 5464A datatake identifier (possible extension field for Sentinel-1)
 
-SV polarisation (possible extension field for Sentinel-1)
+SV polarizations (possible extension field for Sentinel-1)
 
 Legacy file names had more fields. Start and stop times have been replaced
 by the shorter start and duration. Processing time has been dropped in
@@ -1471,7 +1471,7 @@ some have just one dimension, others have three or four dimensions.
 
 A 3-dimensional variable can be stored as a set of TIFF files. For
 example, some Sentinel-1 Level-1 variables are 3-dimensional due to
-polarisation; in COG format, each polarisation is stored in a separate
+polarizations; in COG format, each polarizations is stored in a separate
 TIFF file.
 
 The definition of the COG format for EOProducts is restricted to those
@@ -1487,10 +1487,10 @@ hierarchy. Directories represent groups. The name of the top directory is
 variable and extension .tif . They are placed in the directory of their group.
 
 ·       3D variables may be represented by a set of TIFF files.
-For example, different polarisations of an S01SIWGRH
-product are stored in different TIFF files. The polarisation is the last
+For example, different polarizationss of an S01SIWGRH
+product are stored in different TIFF files. The polarizations is the last
 element in the file name (e.g. for a Sentinel-1 3D variable with dimensions
-polarisations, azimuth, range, a TIFF image is created for each polarisation
+polarizationss, azimuth, range, a TIFF image is created for each polarizations
 e.g. grd_iw_vh.tif).
 
 ·       EOPF product metadata are represented as a JSON file

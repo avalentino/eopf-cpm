@@ -185,8 +185,8 @@ class EOZarrStore(EOProductStore):
             # manage datatime64
             # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
             for var_name in ds:
-                datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR, None)
-                if datetime64_dtype is not None:
+                if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
+                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
                     ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
 
             # deserialise eov from xarray.dataarray

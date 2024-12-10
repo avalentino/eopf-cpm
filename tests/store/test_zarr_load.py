@@ -177,14 +177,20 @@ def test_datetime64_encoding():
     eo_data = EOProduct(name="")
     eo_data["measurements"] = EOGroup()
     data = da.from_array(arange(1000).astype("datetime64[ns]"), chunks=100)
-    eov = EOVariable(data=data, dims="x")
-    eo_data["measurements/time"] = eov
+    reference_eov = EOVariable(data=data, dims="x")
+    eo_data["measurements/time"] = reference_eov
     with EOZarrStore(url=output_directory.name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         st["eo_data"] = eo_data
 
+    # test by loading the EOProduct
     input_dir = os.path.join(output_directory.name, "eo_data.zarr")
     with EOZarrStore(url=input_dir).open(mode=OpeningMode.OPEN) as st:
         eo_product = st.load()
-        assert eo_product.measurements.time.data.dtype == eov.data.dtype
+        assert eo_product.measurements.time.data.dtype == reference_eov.data.dtype
+
+    # test by retrieving the individual variable
+    with EOZarrStore(url=input_dir).open(mode=OpeningMode.OPEN) as st2:
+        eov_from_zarr = st2["measurements/time"]
+        assert eov_from_zarr.data.dtype == reference_eov.data.dtype
 
     output_directory.cleanup()

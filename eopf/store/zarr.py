@@ -5,6 +5,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
+import numpy as np
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from numpy import isnan
@@ -49,6 +50,7 @@ from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 EOV_ATTRS = "eov_attrs"
+DECODE_DATETIME_ATTR = "_decode_datetime64"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -179,6 +181,13 @@ class EOZarrStore(EOProductStore):
 
         try:
             ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
+
+            # manage datatime64
+            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+            for var_name in ds:
+                if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
+                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
+                    ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
 
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
@@ -490,12 +499,19 @@ class EOZarrStore(EOProductStore):
 
                 # iterate over all variables in dataset, including the coordinates
                 for var_name in ds:
+                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+
+                    # manage datatime64 reading
+                    # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+                    if DECODE_DATETIME_ATTR in eov_attrs:
+                        datetime64_dtype = eov_attrs[DECODE_DATETIME_ATTR]
+                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+
                     # do not consider secondary coords as EOVariable since they are attachd to a data var
                     if var_name in secondary_coords:
                         continue
 
                     var_eopath = PurePosixPath(group_eopath) / var_name
-                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
                     short_name = eov_attrs.get(SHORT_NAME)
                     # eov data should already have coords attached, there is no need to keep coordinates attr
                     # this is also done to keep eov representation harmonised over different data types
@@ -616,6 +632,13 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+
+        # manage datetime64 writing
+        # as decode_cf is False on reading a zarr with xarray datetime variables will be decoded as integers
+        # hence, we introduce a private attrs _datetime64 to force datetime decoding
+        for var_name in ds:  # type: ignore
+            if np.issubdtype(ds[var_name].dtype, np.datetime64):
+                ds[var_name].attrs[EOV_ATTRS][DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

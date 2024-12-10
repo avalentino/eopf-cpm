@@ -489,7 +489,7 @@ class EOZarrStore(EOProductStore):
                     **self._read_zarr_kwargs,
                 )
 
-                group_eopath = Path(group_fspath.relpath(self.url)).as_posix()
+                group_eopath = Path(group_fspath.relpath(product_url)).as_posix()
                 tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
                 eov_parent = tmp_prod[str(group_eopath)]
                 # secondary coords are those coords composed of primary coords

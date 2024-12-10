@@ -73,14 +73,14 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
             item = nextitem
 
 
-def get_value_posix_like(data: dict[str, Any], path: str, separator: str = "/") -> Any:
-    result = get_key_value_posix_like(data, path, separator)
+def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
+    result = resolve_paths_in_dict_with_regex(data, path, separator)
     if len(result) != 1:
         raise KeyError(f"More than one value found for {path} in dict")
     return next(iter(result.items()))[1]
 
 
-def get_key_value_posix_like(data: dict[str, Any], path: str, separator: str = "/") -> dict[str, Any]:
+def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator: str = "/") -> dict[str, Any]:
     """Access a nested dictionary element using a POSIX-style path with regex possible patterns.
     Ex "/.*/.*/subff"
 
@@ -99,7 +99,11 @@ def get_key_value_posix_like(data: dict[str, Any], path: str, separator: str = "
             # Not the last part
             if len(keys) > 1:
                 if isinstance(data[t], dict):  # only look in sub dict as the path is not finished
-                    sub_result = get_key_value_posix_like(data[t], separator.join(keys[1:]), separator=separator)
+                    sub_result = resolve_paths_in_dict_with_regex(
+                        data[t],
+                        separator.join(keys[1:]),
+                        separator=separator,
+                    )
                     for k, v in sub_result.items():
                         result[t + separator + k] = v
             else:

@@ -1,9 +1,10 @@
 import json
+import time
 from dataclasses import asdict
-from datetime import datetime
-from typing import Any, Optional, Union
+from typing import Any, Mapping, Optional, Union
 
 from eopf import EOGroup, EOLogging
+from eopf.common import date_utils
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError
 from eopf.product.eo_product import EOProduct
@@ -92,28 +93,35 @@ class EOQCProcessor:
 
         # Dict of qc_id:qc_results
         qc_results_dict = {}
+        qc_global_status = True
         # Run check(s) of the configuration
         for qc_id, qc in qc_config.inspection_dict.items():
+            start_time = time.perf_counter()
             self._logger.debug(f"Running inspection {qc_id}")
             try:
                 qc_result: EOQCCheckResult = qc.check(eoproduct)
                 qc_results_dict[qc_id] = qc_result
+                qc_global_status = qc_global_status and qc_result.status
             except Exception as e:
                 self._logger.exception(f"An error occured in {qc_id} : {e}")
                 raise e
+            elapsed_time = time.perf_counter() - start_time
+            self._logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
+        # Gen report content
+        report: Mapping[str, Any] = self._gen_report(eoproduct, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.
         if self._update_attrs:
-            self._update_attributes(eoproduct, qc_results_dict)
+            self._update_attributes(eoproduct, report)
         # If the it write the quality control report in a .json file.
         if self._write_report:
             if self._report_path is not None:
-                self._write_report_to_file(eoproduct, qc_results_dict, qc_config)
+                self._write_report_to_file(eoproduct.name, report)
             else:
                 raise ValueError("Can't write report no path given")
         return eoproduct
 
     @staticmethod
-    def _update_attributes(eoproduct: EOProduct, qc_results_dict: dict[str, EOQCCheckResult]) -> None:
+    def _update_attributes(eoproduct: EOProduct, report: Mapping[str, Any]) -> None:
         """This method update the EOProduct quality group attributes with the results of quality control.
         Parameters
         ----------
@@ -123,23 +131,17 @@ class EOQCProcessor:
         """
         if "quality" not in eoproduct:
             eoproduct["quality"] = EOGroup("quality")
-        if "qc" not in eoproduct.quality.attrs:
-            eoproduct.quality.attrs["qc"] = {}
-        for qc_id, qc_result in qc_results_dict.items():
-            eoproduct.quality.attrs["qc"][qc_id] = asdict(qc_result)
+        # Alway overwrite existing qc
+        eoproduct.quality.attrs["qc"] = report
 
-    def _write_report_to_file(
-        self,
-        eoproduct: EOProduct,
-        qc_results_dict: dict[str, EOQCCheckResult],
-        qc_config: EOQCConfig,
-    ) -> bool:
+    def _write_report_to_file(self, eoproduct_name: str, report: Mapping[str, Any]) -> None:
         """This method write the quality control report in json in given location.
 
         Parameters
         ----------
-        eoproduct: EOProduct
-            EOProduct to check
+        report: report dict to write to file
+        eoproduct_name: EOProduct name
+
 
         Returns
         -------
@@ -149,46 +151,46 @@ class EOQCProcessor:
         if self._report_path is None:
             raise ValueError("Can't write report no path given")
 
-        report_path = self._report_path / f"QC_report_{eoproduct.name}.json"
-        report: dict[str, Any] = {
-            "Product_name": eoproduct.name,
-            "Product_type": eoproduct.product_type,
-            "QC_config_version": qc_config.version,
-        }
-        try:
-            report["Start_sensing_time"] = eoproduct.attrs["properties"]["start_datetime"]
-            report["Stop_sensing_time"] = eoproduct.attrs["properties"]["end_datetime"]
-        except KeyError as e:
-            report["Start_sensing_time"] = ""
-            report["Stop_sensing_time"] = ""
-            self._logger.warning(
-                f"start_datetime or end_datetime is missing in the global attributes of {eoproduct.name} due to: {e}",
-            )
-
-        try:
-            report["Relative_orbit_number"] = eoproduct.attrs["properties"]["eopf:product"]["relative_orbit_number"]
-        except KeyError as e:
-            report["Relative_orbit_number"] = ""
-            self._logger.warning(
-                f"relative_orbit_number is missing in the global attributes of {eoproduct.name} due to {e}",
-            )
-
-        try:
-            report["Absolute_orbit_number"] = eoproduct.attrs["absolute_orbit_number"]
-        except KeyError as e:
-            report["Absolute_orbit_number"] = ""
-            self._logger.warning(
-                f"absolute_orbit_number is missing in the global attributes of {eoproduct.name} due to: {e}",
-            )
-
-        report["Inspection_date"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
-        for qc_id, qc_result in qc_results_dict.items():
-            report[qc_id] = asdict(qc_result)
+        report_path = self._report_path / f"QC_report_{eoproduct_name}.json"
 
         try:
             with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
-                return True
         except IOError as e:
-            self._logger.warning(f"An error is occured while trying to write the QC Report : {e}")
+            self._logger.error(f"An error is occured while trying to write the QC Report : {e}")
             raise e
+
+    def _gen_report(
+        self,
+        eoproduct: EOProduct,
+        qc_results_dict: dict[str, EOQCCheckResult],
+        qc_global_status: bool,
+        qc_config: EOQCConfig,
+    ) -> Mapping[str, Any]:
+        report: dict[str, Any] = {
+            "product_name": eoproduct.name,
+            "product_type": eoproduct.product_type,
+            "qc_config_version": qc_config.version,
+            "qc_config_identifier": qc_config.id,
+            "inspection_date": date_utils.get_utc_str_now(),
+            "global_status": "PASSED" if qc_global_status else "FAILED",
+            "inspections": {},
+        }
+
+        try:
+            report.update(
+                {
+                    "start_datetime": eoproduct.attrs["stac_discovery"]["properties"]["start_datetime"],
+                    "end_datetime": eoproduct.attrs["stac_discovery"]["properties"]["end_datetime"],
+                    "relative_orbit": eoproduct.attrs["stac_discovery"]["properties"]["sat:relative_orbit"],
+                    "absolute_orbit": eoproduct.attrs["stac_discovery"]["properties"]["sat:absolute_orbit"],
+                },
+            )
+        except KeyError as e:
+            self._logger.error(f"Missing attributes in product {e}")
+            raise Exception(f"Missing attributes in product {e}") from e
+
+        for qc_id, qc_result in qc_results_dict.items():
+            report["inspections"][qc_id] = asdict(qc_result)
+
+        return report

@@ -4,6 +4,7 @@ from typing import Any, Mapping, Optional, Union
 
 import dacite
 
+import eopf.qualitycontrol.impl  # noqa
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import nested_apply
@@ -180,7 +181,7 @@ class EOQCConfigBuilder:
                         parameters=internal_parameters,
                     )
                 except KeyError as e:
-                    raise KeyError(f"Missing replacment parameter for inspection {inspection_id} : {e}") from e
+                    raise KeyError(f"Missing replacement parameter for inspection {inspection_id} : {e}") from e
                 if inspection_json["type"] == "group":
                     for sub_id in inspection_json["inspections"]:
                         sub_inspection_dict_base = self._find_inspection(sub_id)
@@ -190,7 +191,7 @@ class EOQCConfigBuilder:
                                 parameters=internal_parameters,
                             )
                         except KeyError as e:
-                            raise KeyError(f"Missing replacment parameter for inspection {sub_id} : {e}") from e
+                            raise KeyError(f"Missing replacement parameter for inspection {sub_id} : {e}") from e
                         sub_inspection_type = EOQCFactory.get_eoqc_type(sub_inspection_dict["type"])
                         sub_inspection = dacite.from_dict(sub_inspection_type, sub_inspection_dict)
                         inspection_dict[sub_id] = sub_inspection

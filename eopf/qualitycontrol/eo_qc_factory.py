@@ -1,7 +1,8 @@
 from typing import Any, Callable, Type
 
 import dacite
-from dacite import MissingValueError
+import numpy as np
+from dacite import Config, MissingValueError
 
 from eopf.exceptions.errors import EOQCError
 from eopf.qualitycontrol.eo_qc import EOQC
@@ -56,6 +57,7 @@ class EOQCFactory:
 
         Parameters
         ----------
+        data
         eoqc_name
 
         Returns
@@ -64,7 +66,7 @@ class EOQCFactory:
         """
         eoqc_type = EOQCFactory.get_eoqc_type(eoqc_name)
         try:
-            eoqc = dacite.from_dict(eoqc_type, data)
+            eoqc = dacite.from_dict(eoqc_type, data, config=Config(type_hooks={np.float64: lambda x: np.float64(x)}))
         except MissingValueError as e:
             raise EOQCError(f"Missing element in configuration to instance {eoqc_type} : {e}") from e
         return eoqc

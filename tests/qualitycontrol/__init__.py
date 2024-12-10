@@ -27,22 +27,6 @@ class QC01(EOQC):
 
 
 @pytest.fixture
-def fake_product():
-    product = init_product("test")
-    product.product_type = "FAKEONE"
-    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
-    product.short_names = {
-        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
-        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
-    }
-    product.attrs["other_metadata"] = {"radiance_coeff": 2.03, "absolute_orbit_number": 12}
-    product.attrs["stac_discovery"] = {"datatake_type": "INS-NOBS"}
-
-    return product
-
-
-@pytest.fixture
 def config_folder(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")
 
@@ -157,24 +141,74 @@ def check_data(id):
         "passed_valid_range": {
             "id": "valid_range",
             "version": "0.0.1",
-            "thematic": "GENERAL_QUALITY",
+            "thematic": "RADIOMETRIC_QUALITY",
             "description": "passed_valid_range check",
             "precondition": {},
-            "variable_path": "measurements/oa01_radiance",
-            "valid_min": 0,
-            "valid_max": 65534,
+            "variables": ["measurements/oa01_radiance"],
+            "min": 0,
+            "max": 65534,
             "strict": False,
         },
         "failed_valid_range": {
             "id": "valid_range",
             "version": "0.0.1",
-            "thematic": "GENERAL_QUALITY",
+            "thematic": "RADIOMETRIC_QUALITY",
             "description": "failed_valid_range check",
             "precondition": {},
-            "variable_path": "measurements/oa01_radiance",
-            "valid_min": 0,
-            "valid_max": 0,
+            "variables": ["measurements/oa01_radiance"],
+            "min": 0,
+            "max": 1,
             "strict": False,
+        },
+        "passed_var_exists": {
+            "id": "var_exists",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed var exist",
+            "precondition": {},
+            "variables": ["measurements/radiance/oa01_radiance"],
+        },
+        "failed_var_exists": {
+            "id": "var_exists",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed var exists",
+            "precondition": {},
+            "variables": ["measurements/radiance/oa11_radiance"],
+        },
+        "passed_var_counts": {
+            "id": "var_counts",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed var counts",
+            "precondition": {},
+            "variables": ["measurements/radiance"],
+            "expected": 2,
+        },
+        "failed_var_counts": {
+            "id": "var_counts",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed var counts",
+            "precondition": {},
+            "variables": ["measurements/radiance"],
+            "expected": 1,
+        },
+        "passed_var_notzerosized": {
+            "id": "var_counts",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed var zerosized",
+            "precondition": {},
+            "variables": ["measurements/radiance/oa01_radiance"],
+        },
+        "failed_var_notzerosized": {
+            "id": "var_counts",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed var zerosized",
+            "precondition": {},
+            "variables": ["measurements/empty"],
         },
         "eoqc_runner": {
             "id": "check_3",
@@ -207,10 +241,93 @@ def check_data(id):
             "id": "attr_in_list",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
-            "description": "failed_valid_range check",
+            "description": "passed attr in list check",
             "precondition": {},
             "attributes": ["stac_discovery/datatake_type"],
             "possible_values": ["INS-NOBS"],
+        },
+        "failed_attr_in_list": {
+            "id": "attr_in_list",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed attr in list check",
+            "precondition": {},
+            "attributes": ["stac_discovery/datatake_type"],
+            "possible_values": ["INS-DASC"],
+        },
+        "passed_attr_match": {
+            "id": "attr_matches",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed attr match regex",
+            "precondition": {},
+            "attributes": ["stac_discovery/datatake_type"],
+            "pattern": "INS-[A-Z]{4}",
+        },
+        "failed_attr_match": {
+            "id": "attr_matches",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed attr match",
+            "precondition": {},
+            "attributes": ["stac_discovery/datatake_type"],
+            "pattern": "[a-z]*",
+        },
+        "passed_attr_exists": {
+            "id": "attr_exists",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed attr exist",
+            "precondition": {},
+            "attributes": ["stac_discovery/datatake_type"],
+        },
+        "failed_attr_exists": {
+            "id": "attr_exists",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed attr exists",
+            "precondition": {},
+            "attributes": ["stac_discovery/datatake_typop"],
+        },
+        "passed_attr_count": {
+            "id": "attr_count",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed attr count",
+            "precondition": {},
+            "attributes": ["other_metadata/integration_time"],
+            "expected": 13,
+        },
+        "failed_attr_count": {
+            "id": "attr_count",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "failed attr count",
+            "precondition": {},
+            "attributes": ["other_metadata/integration_time"],
+            "expected": 1,
+        },
+        "passed_attr_in_range": {
+            "id": "attr_count",
+            "version": "0.0.1",
+            "thematic": "RADIOMETRIC_QUALITY",
+            "description": "passed attr in range",
+            "precondition": {},
+            "attributes": ["other_metadata/integration_time/b01", "other_metadata/integration_time/b02"],
+            "min": 0.1,
+            "max": 1.5,
+            "strict": True,
+        },
+        "failed_attr_in_range": {
+            "id": "attr_count",
+            "version": "0.0.1",
+            "thematic": "RADIOMETRIC_QUALITY",
+            "description": "failed attr count",
+            "precondition": {},
+            "attributes": ["other_metadata/integration_time/b01", "other_metadata/integration_time/b02"],
+            "min": 10,
+            "max": 15,
+            "strict": False,
         },
     }
     return switcher.get(id, None)

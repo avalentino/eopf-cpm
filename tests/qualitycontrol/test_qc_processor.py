@@ -77,16 +77,57 @@ def test_EOQCProcessor_direct_config_load_with_replaced_error(EMBEDED_TEST_DATA_
 
 
 @pytest.mark.unit
-def test_EOQCProcessor_check(fake_product, EMBEDED_TEST_DATA_FOLDER):
+def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
         identifier="fakeproc",
         config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
         config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
-        write_report=False,
         update_attrs=True,
     )
     assert qc_processor is not None
-    res_product = qc_processor.check(fake_product)
+    res_product = qc_processor.check(fake_quality_product)
     assert res_product is not None
     assert "quality" in res_product
     print(res_product.quality.attrs)
+    attr_to_check = res_product.quality.attrs
+    attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    assert attr_to_check == {
+        "qc": {
+            "product_name": "test",
+            "product_type": "FAKEONE",
+            "qc_config_version": "01.00.00",
+            "qc_config_identifier": "FAKEY",
+            "inspection_date": "UTC=2024-12-10T23:17:14",
+            "global_status": "PASSED",
+            "inspections": {
+                "fake_inspection": {
+                    "id": "fake_inspection",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+                "fake_inspection_bis": {
+                    "id": "fake_inspection_bis",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+                "fake_inspection_ter": {
+                    "id": "fake_inspection_ter",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+            },
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "relative_orbit": 238,
+            "absolute_orbit": 32936,
+        },
+    }

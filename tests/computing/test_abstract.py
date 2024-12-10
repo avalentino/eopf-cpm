@@ -100,7 +100,7 @@ def variable_paths():
 
 @pytest.fixture
 def fake_product(variable_paths):
-    product = EOProduct("fake_product")
+    product = EOProduct("fake_quality_product")
     for path in variable_paths:
         product[path] = EOVariable(path, data=np.array([15]))
     return product
@@ -204,7 +204,7 @@ def test_maps_processing_step(
     "product, kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -243,7 +243,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     "product, kwargs, processing_unit_type, expected_product, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",

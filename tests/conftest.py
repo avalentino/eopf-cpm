@@ -9,6 +9,7 @@ from hypothesis import HealthCheck, settings
 from eopf import EOLogging
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
     EMBEDED_TEST_DATA_PATH,
@@ -1095,3 +1096,31 @@ def dask_gateway_context(
         yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
+
+
+@pytest.fixture
+def fake_quality_product():
+    product = init_product("test")
+    product.product_type = "FAKEONE"
+    product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
+    product.short_names = {
+        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
+        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
+    }
+    product.attrs["other_metadata"] = {"radiance_coeff": 2.03, "absolute_orbit_number": 12}
+    product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+    product.attrs["stac_discovery"]["properties"].update(
+        {
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "sat:relative_orbit": 238,
+            "sat:absolute_orbit": 32936,
+        },
+    )
+    product.attrs["other_metadata"]["integration_time"] = {}
+    for b in ("b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "B8a", "b09", "b10", "b11", "b12"):
+        product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    return product

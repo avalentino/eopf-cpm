@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from eopf import EOProduct
-from eopf.common.functions_utils import get_value_posix_like, safe_eval
+from eopf.common.functions_utils import resolve_path_in_dict, safe_eval
 
 
 @dataclass
@@ -46,7 +46,7 @@ class EOQCFormulaEvaluator:
         for variable in self.variables:
             local_var[variable["name"]] = eoproduct[variable["path"]]
         for attribute in self.attributes:
-            local_var[attribute["name"]] = get_value_posix_like(eoproduct.attrs, attribute["path"])
+            local_var[attribute["name"]] = resolve_path_in_dict(eoproduct.attrs, attribute["path"])
         # Getting and defining thresholds
         for param in self.parameters:
             local_var[param["name"]] = param["value"]

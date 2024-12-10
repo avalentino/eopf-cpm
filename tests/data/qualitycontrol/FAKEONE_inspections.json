@@ -6,15 +6,27 @@
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "validate that orbit number is between value",
-            "parameters": [
-                {"name": "v_min", "value": 0},
-                {"name": "v_max", "value": 9999999}
-            ],
-            "variables": [],
-            "attributes": [
-                {"name": "absolute_orbit", "path": "other_metadata/absolute_orbit_number"}
-            ],
-            "formula": "v_min < absolute_orbit < v_max"
+            "precondition": {},
+            "evaluator": {
+                "parameters": [
+                    {
+                        "name": "v_min",
+                        "value": 0
+                    },
+                    {
+                        "name": "v_max",
+                        "value": 9999999
+                    }
+                ],
+                "variables": [],
+                "attributes": [
+                    {
+                        "name": "absolute_orbit",
+                        "path": "other_metadata/absolute_orbit_number"
+                    }
+                ],
+                "formula": "v_min < absolute_orbit < v_max"
+            }
         },
         {
             "id": "fake_inspection_bis",
@@ -22,15 +34,27 @@
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "validate that orbit number is between value",
-            "parameters": [
-                {"name": "v_min", "value": 0},
-                {"name": "v_max", "value": 9999999}
-            ],
-            "variables": [],
-            "attributes": [
-                {"name": "absolute_orbit", "path": "other_metadata/absolute_orbit_number"}
-            ],
-            "formula": "v_min < absolute_orbit < v_max"
+            "precondition": {},
+            "evaluator": {
+                "parameters": [
+                    {
+                        "name": "v_min",
+                        "value": 0
+                    },
+                    {
+                        "name": "v_max",
+                        "value": 9999999
+                    }
+                ],
+                "variables": [],
+                "attributes": [
+                    {
+                        "name": "absolute_orbit",
+                        "path": "other_metadata/absolute_orbit_number"
+                    }
+                ],
+                "formula": "v_min < absolute_orbit < v_max"
+            }
         },
         {
             "id": "fake_inspection_ter",
@@ -38,15 +62,27 @@
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
             "description": "validate that orbit number is between value",
-            "parameters": [
-                {"name": "v_min", "value": 0},
-                {"name": "v_max", "value": 9999999}
-            ],
-            "variables": [],
-            "attributes": [
-                {"name": "absolute_orbit", "path": "other_metadata/absolute_orbit_number"}
-            ],
-            "formula": "v_min < absolute_orbit < v_max"
+            "precondition": {},
+            "evaluator": {
+                "parameters": [
+                    {
+                        "name": "v_min",
+                        "value": 0
+                    },
+                    {
+                        "name": "v_max",
+                        "value": 9999999
+                    }
+                ],
+                "variables": [],
+                "attributes": [
+                    {
+                        "name": "absolute_orbit",
+                        "path": "other_metadata/absolute_orbit_number"
+                    }
+                ],
+                "formula": "v_min < absolute_orbit < v_max"
+            }
         },
         {
             "id": "fake_inspection_group",

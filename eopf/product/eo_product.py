@@ -570,7 +570,7 @@ class EOProduct(EOGroup):
     ) -> "EOProduct":
         return cast(EOProduct, super().subset(region, reference))
 
-    def to_datatree(self) -> DataTree[Any]:
+    def to_datatree(self) -> DataTree:
         """
         Converts the current object into a DataTree.
 
@@ -579,7 +579,7 @@ class EOProduct(EOGroup):
         DataTree
             The constructed DataTree object representing the current object.
         """
-        dt: DataTree[Any] = DataTree(name=self.name)
+        dt: DataTree = DataTree(name=self.name)
 
         # Ensuring self.attrs is of type Dict[Hashable, Any]
         if not isinstance(self.attrs, dict):
@@ -601,7 +601,7 @@ class EOProduct(EOGroup):
         return dt
 
     @classmethod
-    def from_datatree(cls, datatree: DataTree[Any]) -> "EOProduct":
+    def from_datatree(cls, datatree: DataTree) -> "EOProduct":
         """
         Creates an instance of the class from a given DataTree.
 

@@ -213,13 +213,13 @@ class EORunner(ABC):
     @staticmethod
     def run_workflow(
         io_interpreted_adf: Mapping[str, AuxiliaryDataFile],
-        io_opened_products: Mapping[str, EOProduct | EOContainer | DataTree[Any]],
+        io_opened_products: Mapping[str, EOProduct | EOContainer | DataTree],
         processing_workflow: EOProcessorWorkFlow,
-    ) -> Mapping[str, EOProduct | EOContainer | DataTree[Any]]:
+    ) -> Mapping[str, EOProduct | EOContainer | DataTree]:
         logger = EOLogging().get_logger("eopf.triggering.runner")
         if EOConfiguration().triggering__validate_run:
             logger.info("Starting workflow run_validating")
-            outputs: Mapping[str, EOProduct | EOContainer | DataTree[Any]] = processing_workflow.run_validating(
+            outputs: Mapping[str, EOProduct | EOContainer | DataTree] = processing_workflow.run_validating(
                 inputs=io_opened_products,
                 adfs=io_interpreted_adf,
             )

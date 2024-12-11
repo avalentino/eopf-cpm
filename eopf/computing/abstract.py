@@ -13,7 +13,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
-DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree[Any]]
+DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType]
 
 

@@ -136,3 +136,7 @@ DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
     # Grouping complex number types with complex
     (complex, np.complex_, np.complex64, np.complex128),
 ]
+
+
+EOPRODUCT_CATEGORY = "eoproduct"
+EOCONTAINER_CATEGORY = "eocontainer"

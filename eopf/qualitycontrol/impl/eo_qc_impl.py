@@ -15,25 +15,18 @@ class EOQCFormula(EOQC):
 
     Parameters
     ----------
-    formula: str
-        Formula to execute.
-    parameters: dict[str, Any]
-        The different parameters use in the formula.
-    variables: dict[str, Any]
-        The different variables use in the formula.
-    attributes: dict[str, Any]
-       The different attributes use in the formula.
-
-    Attributes
-    ----------
-    formula: str
-        Formula to execute.
-    parameters: dict[str, Any]
-        The different thresholds use in the formula.
-    variables: dict[str, Any]
-        The different variables use in the formula.
-    attributes: dict[str, Any]
-       The different attributes use in the formula.
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    evaluator: EOQCFormulaEvaluator
+        Expression evaluator
     """
 
     evaluator: EOQCFormulaEvaluator
@@ -56,6 +49,19 @@ class EOQCValid(EOQC):
     """
     Validate a product
 
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+
     """
 
     def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
@@ -75,22 +81,23 @@ class EOQCRunner(EOQC):
 
     Parameters
     ----------
-
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
     module: str
-        Path to the module to execute.
+        Name to the module to import.
     eoqc_class: str
-        eoqc class to be executed int the module.
+        eoqc class to be executed in the module.
     parameters: dict[str, Any]
-        Parameters use by the processing unit.
+        Parameters to instanciate the eoqc_class.
 
-    Attributes
-    ----------
-    module: str
-        Path to the module to execute.
-    eoqc_class: str
-        EOQC class to be executed int the module.
-    parameters: dict[str, Any]
-        Parameters use by the processing unit.
 
     """
 

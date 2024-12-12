@@ -2,6 +2,7 @@ import os
 
 import pytest
 
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import EOQCConfigMissing, InvalidProductError
 from eopf.product.eo_product import EOProduct
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
@@ -10,7 +11,6 @@ from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 @pytest.fixture
 def eoqcProcessorFakeConfig(EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
-        identifier="fakeproc",
         config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
     )
     return qc_processor
@@ -47,7 +47,6 @@ def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
 @pytest.mark.unit
 def test_EOQCProcessor_direct_config_load(EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
-        identifier="fakeproc",
         config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
         config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
     )
@@ -57,7 +56,6 @@ def test_EOQCProcessor_direct_config_load(EMBEDED_TEST_DATA_FOLDER):
 @pytest.mark.unit
 def test_EOQCProcessor_direct_config_load_with_replaced(EMBEDED_TEST_DATA_FOLDER):
     qc_processor = EOQCProcessor(
-        identifier="fakeproc",
         config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
         config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
         parameters={"V_MIN": 0},
@@ -69,7 +67,6 @@ def test_EOQCProcessor_direct_config_load_with_replaced(EMBEDED_TEST_DATA_FOLDER
 def test_EOQCProcessor_direct_config_load_with_replaced_error(EMBEDED_TEST_DATA_FOLDER):
     with pytest.raises(KeyError):
         EOQCProcessor(
-            identifier="fakeproc",
             config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
             config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
             parameters={},
@@ -77,11 +74,13 @@ def test_EOQCProcessor_direct_config_load_with_replaced_error(EMBEDED_TEST_DATA_
 
 
 @pytest.mark.unit
-def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER):
+def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
+    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
+    report_folder.mkdir(exist_ok=True)
     qc_processor = EOQCProcessor(
-        identifier="fakeproc",
         config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
         config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
+        report_path=report_folder,
         update_attrs=True,
     )
     assert qc_processor is not None
@@ -131,3 +130,4 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER):
             "absolute_orbit": 32936,
         },
     }
+    assert len(report_folder.glob("*json")) == 1

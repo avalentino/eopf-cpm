@@ -19,7 +19,7 @@ The main necessary parameters are:
 - Other context parameters such as the Dask context
 
 The triggering module is related to the component that runs (in one way or another) the computing component.
-The base class :py:class:`~eopf.triggering.abstract.EOTrigger` provides a method that parses a payload and executes
+The base class :py:class:`~eopf.triggering.runner.EORunner` provides a method that parses a payload and executes
 the processing unit from the payload.
 
 Payload definition
@@ -166,6 +166,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # > secret : Any secret files to be loaded in the secrets dictionary of EOConfiguration
     secret: # Optional
       - "$EOPF_CONFIG/secrets.json"
+    # Will setup the eoqc processor
+    eoqc: # Optional
+      config_folder: "$EOPF_ROOT/qualitycontrol/config", # Optional
+      parameters: {} # Optional
+      update_attrs: true # Optional
+      report_path: "./reports/" # Optional
+      config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
+      additional_config_folders:
+      - "./config" # Optional
 
 
 and the component respects the following rules:
@@ -251,6 +260,7 @@ I/O:
         - **"store_params"** : parameters of the store see the "store_params" section
         - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
+        - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
     * **"adfs"** : dictionary to identify the adfs to use
         - **"id"**: name to give to the ADF
@@ -272,7 +282,16 @@ logging:
 config:
     (``optional``) list of configuration files for EOConfiguration. See :ref:`configuration`
 
-|
+eoqc:
+    (``optional``) Configuration for the eoqc processor. See :ref:`eoqc-usage`
+
+    * **"config_folder"**: (optional, default to "default", see :ref:`eoqc-usage`).
+    * **"parameters"**: (optional, default to {}). Extra EOQC parameters to replace in inspections
+    * **"update_attrs"**: (optional, default to True). Update the eoproduct quality attrs
+    * **"report_path"**: (optional, default to None). Write EOQC report in this folder
+    * **"config_path"**: (optional, default to None). Use this specific checklist file
+    * **"additional_config_folders"** : (optional list, default to None). Add these folders to the EOQCConfigBuilder
+
 
 **A few attention points:**
 
@@ -299,7 +318,7 @@ Here are a few points to bear in mind when editing your payload file:
 CLI triggers
 ------------
 
-Multiple Trigger commands are provided by the eopf-cpm package inside the **eopf** command, for example
+Multiple Trigger command line tools are provided by the eopf-cpm package inside the **eopf** command, for example
 
 .. code-block:: bash
 

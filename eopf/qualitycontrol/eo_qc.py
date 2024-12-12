@@ -62,26 +62,22 @@ class EOQC(ABC):
     Parameters
     ----------
     id: str
-        The id of the quality check.
+        The identifier of the quality check.
     version: str
-        The version of the quality check.
+        The version of the quality check in formt XX.YY.ZZ .
     thematic: str
-        Thematic of the check
-    description: str
-        Simple description of the check (less than 100 chars)
-
-    Attributes
-    ----------
-    id: str
-        The id of the quality check.
-    version: str
-        The version of the quality check.
-    thematic: str
-        Thematic of the check
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
     description: str
         Simple description of the check (less than 100 chars)
     precondition: EOQCFormulaEvaluator
         Precondition evaluator
+
+    Methods
+    --------
+    _check: EOQCPartialCheckResult
+        Abstract method to be implemented by checks implementation
+
+
 
     """
 

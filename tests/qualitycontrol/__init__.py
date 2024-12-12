@@ -1,13 +1,10 @@
 import os
 from dataclasses import dataclass
-from typing import Any
 
-import dask.array.random
 import pytest
 
 from eopf import EOProduct
 from eopf.computing import AuxiliaryDataFile
-from eopf.product.conveniences import init_product
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 
 

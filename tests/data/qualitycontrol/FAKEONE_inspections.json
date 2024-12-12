@@ -22,7 +22,7 @@
                 "attributes": [
                     {
                         "name": "absolute_orbit",
-                        "path": "other_metadata/absolute_orbit_number"
+                        "path": "stac_discovery/properties/sat:absolute_orbit"
                     }
                 ],
                 "formula": "v_min < absolute_orbit < v_max"
@@ -50,7 +50,7 @@
                 "attributes": [
                     {
                         "name": "absolute_orbit",
-                        "path": "other_metadata/absolute_orbit_number"
+                        "path": "stac_discovery/properties/sat:absolute_orbit"
                     }
                 ],
                 "formula": "v_min < absolute_orbit < v_max"
@@ -78,7 +78,7 @@
                 "attributes": [
                     {
                         "name": "absolute_orbit",
-                        "path": "other_metadata/absolute_orbit_number"
+                        "path": "stac_discovery/properties/sat:absolute_orbit"
                     }
                 ],
                 "formula": "v_min < absolute_orbit < v_max"

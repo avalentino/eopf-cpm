@@ -82,6 +82,7 @@ I/O:
     store_type: zarr
     store_params: {}
     opening_mode: "CREATE_OVERWRITE"
+    apply_eoqc: true
   - id: outputs
     path: "./finals/"
     type: folder

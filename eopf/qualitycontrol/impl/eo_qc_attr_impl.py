@@ -18,11 +18,18 @@ class EOQCAttrBase(EOQC):
 
     Parameters
     ----------
-
-
-
-    Attributes
-    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
 
 
     """
@@ -57,6 +64,25 @@ class EOQCAttrBase(EOQC):
 @dataclass
 @EOQCFactory.register_eoqc("attr_exists")
 class EOQCAttrAvailable(EOQCAttrBase):
+    """
+    This EOQC validate that the attributes are available in the product.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
+
+    """
 
     def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
         if value is not None:
@@ -73,6 +99,32 @@ class EOQCAttrAvailable(EOQCAttrBase):
 @dataclass
 @EOQCFactory.register_eoqc("attr_in_range")
 class EOQCAttrInRange(EOQCAttrBase):
+    """
+    This EOQC verify that the attributes values are within the ranges.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
+    min: np.float64
+        Min of the range
+    max: np.float64
+        Maximum of the range
+    strict: bool
+        Perform a strict compare < of an equal one <=
+
+    """
+
     min: np.float64
     max: np.float64
     strict: bool = False
@@ -106,10 +158,31 @@ class EOQCAttrInRange(EOQCAttrBase):
 @dataclass
 @EOQCFactory.register_eoqc("attr_in_list")
 class EOQCAttrInPossibleValues(EOQCAttrBase):
+    """
+    This EOQC check that the attributes values are in the given list.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
+    possible_values: list[str]
+        List of possible values accepted
+
+    """
+
     possible_values: list[str]
 
     def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-
         if value not in self.possible_values:
             return EOQCPartialCheckResult(
                 status=False,
@@ -124,6 +197,28 @@ class EOQCAttrInPossibleValues(EOQCAttrBase):
 @dataclass
 @EOQCFactory.register_eoqc("attr_matches")
 class EOQCAttrRegexMatch(EOQCAttrBase):
+    """
+    This EOQC check that the attributes values are matching the given pattern.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
+    pattern: str
+        Pattern accepted
+
+    """
+
     pattern: str
 
     def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
@@ -143,6 +238,28 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
 @dataclass
 @EOQCFactory.register_eoqc("attr_count")
 class EOQCCountAttr(EOQCAttrBase):
+    """
+    This EOQC check that the attributes has the number of expected sub elements.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in formt XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    attributes: list[str]
+        List of the attributes to check, in posix like path /stac_discovery/properties/sat:relative_orbit
+    expected: int
+        Expected sub attributes elements
+
+    """
+
     expected: int
 
     def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:

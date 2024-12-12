@@ -75,8 +75,10 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
 
 def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
     result = resolve_paths_in_dict_with_regex(data, path, separator)
-    if len(result) != 1:
+    if len(result) > 1:
         raise KeyError(f"More than one value found for {path} in dict")
+    if len(result) == 0:
+        raise KeyError(f"No value found for {path} in dict")
     return next(iter(result.items()))[1]
 
 

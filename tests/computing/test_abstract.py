@@ -47,6 +47,17 @@ class TestAbstractProcessor(EOProcessingUnit):
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         output_product = init_product("")
+        output_product.product_type = "FAKEONE"
+        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        output_product.attrs["stac_discovery"]["properties"].update(
+            {
+                "start_datetime": "2022-06-14T13:00:43.45Z",
+                "end_datetime": "2022-06-14T13:12:40.45Z",
+                "sat:relative_orbit": 238,
+                "sat:absolute_orbit": 32936,
+            },
+        )
+
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
                 return {"out": output_product}

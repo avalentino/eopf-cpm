@@ -13,24 +13,44 @@ from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
 
 
 class EOQCProcessor:
-    """Class that orchestrate the checks on products
+    """
+    Class that orchestrate the checks on products
 
     Parameters
     ----------
-    identifier: str
-        The identifier.
-    config_folder:  Optional[Union[AnyPath, str]] = "default"
+    config_folder : Optional[Union[AnyPath,str]]
+        Optional config folder containing the json checklist.
+        Inspection files have name "*_inspections.json".
+        Default to EOConfiguration().qualitycontrol__folder that default point to eopf/qualitycontrol/config.
+        If set to None no configuration will be loaded and it has to be handled through processor.qc_config_builder
 
+    parameters : Optional[dict[str,Any]]
+        Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
+        replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exeption will occur.
+        Default None
+
+    update_attrs : bool,optional
+        Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
+
+    report_path : Optional[Union[AnyPath,str]]
+        Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
+
+    config_path : Optional[Union[AnyPath,str]]
+        Use this json checklist instead of the default found one by EOQCConfigBuilder. Default None
+
+    additional_config_folders : Optional[list[Union[AnyPath,str]]]
+        Add these folders to the EOQCConfigBuilder to search for checklists and inspections
 
     Attributes
     ----------
-    qc_config: EOQCConfig
-        The quality control configuration who will be executed.
+    qc_config_builder  : EOQCConfigBuilder
+        internal EOQCConfigBuilder
+
+
     """
 
     def __init__(
         self,
-        identifier: Optional[str] = None,
         config_folder: Optional[Union[AnyPath, str]] = "default",
         parameters: Optional[dict[str, Any]] = None,
         update_attrs: bool = True,
@@ -38,12 +58,39 @@ class EOQCProcessor:
         config_path: Optional[Union[AnyPath, str]] = None,
         additional_config_folders: Optional[list[Union[AnyPath, str]]] = None,
     ) -> None:
-        self._identifier = identifier or str(id(self))
+        """
+
+        Parameters
+        ----------
+        config_folder (Optional[Union[AnyPath,str]]) :
+            Optional config folder containing the json checklist.
+            Inspection files have name "*_inspections.json".
+            Default to EOConfiguration().qualitycontrol__folder that default point to eopf/qualitycontrol/config.
+            If set to None no configuration will be loaded and it has to be handled through processor.qc_config_builder
+
+        parameters (Optional[dict[str,Any]]) :
+            Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
+            replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exeption will occur.
+            Default None
+
+        update_attrs (bool,optional) :
+            Turn on or off updating the eoproduct quality attributes to add the "qc" report. Default to True
+        report_path (Optional[Union[AnyPath,str]]) :
+            Folder to write the report to, filename will be : QC_report_{eoproduct_name}.json. Default None
+        config_path (Optional[Union[AnyPath,str]]) :
+            Use this json checklist instead of the default found one by EOQCConfigBuilder. Default None
+        additional_config_folders (Optional[list[Union[AnyPath,str]]]):
+            Add these folders to the EOQCConfigBuilder to search for checklists and inspections
+
+        Returns
+        -------
+            None
+        """
         self._logger = EOLogging().get_logger("eopf.quality_control")
-        self._qc_config_factory: EOQCConfigBuilder = EOQCConfigBuilder(config_folder)
+        self._qc_config_builder: EOQCConfigBuilder = EOQCConfigBuilder(config_folder)
         if additional_config_folders is not None:
             for p in additional_config_folders:
-                self._qc_config_factory.add_config_folder(p)
+                self._qc_config_builder.add_config_folder(p)
         self._qc_parameters: Optional[dict[str, Any]] = parameters
         self._update_attrs: bool = update_attrs
         self._write_report: bool = report_path is not None
@@ -53,19 +100,11 @@ class EOQCProcessor:
                 raise ValueError("Can't write report no path given")
         self._fixed_qc_config: Optional[EOQCConfig] = None
         if config_path is not None:
-            self._fixed_qc_config = self._qc_config_factory.load_config(config_path, self._qc_parameters)
+            self._fixed_qc_config = self._qc_config_builder.load_config(config_path, self._qc_parameters)
 
     @property
-    def identifier(self) -> Any:
-        """Identifier of the processing step"""
-        return self._identifier
-
-    @property
-    def qc_config_factory(self) -> EOQCConfigBuilder:
-        return self._qc_config_factory
-
-    def __str__(self) -> str:
-        return f"{self.__class__.__name__}<{self.identifier}>"
+    def qc_config_builder(self) -> EOQCConfigBuilder:
+        return self._qc_config_builder
 
     def __repr__(self) -> str:
         return f"[{id(self)}]{str(self)}"
@@ -88,7 +127,7 @@ class EOQCProcessor:
         qc_config = (
             self._fixed_qc_config
             if self._fixed_qc_config is not None
-            else self._qc_config_factory.get_qc_config(eoproduct.product_type, self._qc_parameters)
+            else self._qc_config_builder.get_qc_config(eoproduct.product_type, self._qc_parameters)
         )
 
         # Dict of qc_id:qc_results
@@ -125,8 +164,10 @@ class EOQCProcessor:
         """This method update the EOProduct quality group attributes with the results of quality control.
         Parameters
         ----------
-        eoproduct: EOProduct
+        eoproduct (EOProduct) :
             EOProduct to check
+        report (Mapping[str, Any]):
+            report to write in product  quality group attributes
 
         """
         if "quality" not in eoproduct:
@@ -139,8 +180,8 @@ class EOQCProcessor:
 
         Parameters
         ----------
-        report: report dict to write to file
-        eoproduct_name: EOProduct name
+        report(Mapping[str, Any]): report dict to write to file
+        eoproduct_name (str) : EOProduct name
 
 
         Returns

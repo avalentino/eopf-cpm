@@ -395,15 +395,15 @@ def test_kafka_consume(fake_kafka_consumer):
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
-        r = client.post("/run", json=data)
-        print(r.json())
-        assert r.status_code == 200
-        assert r.json() == {}
 
-        r = client.post("/run", json={})
-        assert r.status_code == 200
-        assert "err" in r.json()
+    r = client.post("/run", json=data)
+    print(r.json())
+    assert r.status_code == 200
+    assert r.json() == {}
+
+    r = client.post("/run", json={})
+    assert r.status_code == 200
+    assert "err" in r.json()
 
 
 @pytest.mark.unit

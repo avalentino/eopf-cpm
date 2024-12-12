@@ -4,10 +4,10 @@ import pytest
 
 from eopf.common.functions_utils import (
     expand_env_var_in_dict,
-    get_nested_dict_value,
     is_last,
     nested_apply,
     not_none,
+    resolve_path_in_dict,
     safe_eval,
 )
 
@@ -55,11 +55,11 @@ def test_is_last(data, expected):
 
 
 @pytest.mark.unit
-def test_get_nested_dict_value():
+def test_resolve_path_in_dict():
     in_dict = {"truc": {"bidule": 3}, "machin": 2}
-    assert get_nested_dict_value(in_dict, "truc/bidule") == 3
+    assert resolve_path_in_dict(in_dict, "truc/bidule") == 3
     with pytest.raises(KeyError):
-        get_nested_dict_value(in_dict, "truc/machin/chouette")
+        resolve_path_in_dict(in_dict, "truc/machin/chouette")
 
 
 @pytest.mark.unit

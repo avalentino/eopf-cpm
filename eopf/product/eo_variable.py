@@ -203,7 +203,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if self._data.sizes != other._data.sizes:
             return False  # not the same sizes
 
-        if np.issubdtype(self._data.dtype, np.floating):
+        if "masked_array" in self.data.data.__str__():
+            if not np.ma.allclose(self.data.data, other.data.data):
+                return False
+        elif np.issubdtype(self._data.dtype, np.floating):
             atol = np.finfo(float).eps  # smallest non-zero atol
             if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
                 return False
@@ -231,8 +234,12 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
             if np.issubdtype(self.data.coords[coord_key].data.dtype, np.floating):
                 atol = np.finfo(float).eps  # smallest non-zero atol
-                if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                    return False  # coordinates data is different
+                try:
+                    if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                        return False  # coordinates data is different
+                except np.exceptions.DTypePromotionError:  # TBC weird error under OCN IW longitude coordinate
+                    if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
+                        return False  # coordinates data is different
             else:
                 if not da.all(self.data.coords[coord_key].data == other.data.coords[coord_key].data).compute():
                     return False  # coordinates data is different

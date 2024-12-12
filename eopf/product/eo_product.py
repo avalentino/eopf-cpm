@@ -644,6 +644,9 @@ class EOProduct(EOGroup):
 
         for key in self.short_names:
             eo_var = self.get(key)
+            # TMP FIX: untill the update of short_names
+            if eo_var is None:
+                eo_var = self.get(key.strip("/"))
             if eo_var is not None:
                 eo_var.attrs[SHORT_NAME] = key
 

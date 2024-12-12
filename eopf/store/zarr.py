@@ -481,7 +481,7 @@ class EOZarrStore(EOProductStore):
                 **eop_kwargs,
             )
             # iterate over each group and add eogroup/eovariable
-            for group_fspath in self._iter_sub_dirroups(self.url):
+            for group_fspath in self._iter_sub_dirs(self.url):
                 # decode_cf will drop eopf attrs if set to True
                 ds = open_zarr(
                     group_fspath.to_zarr_store(),
@@ -614,8 +614,8 @@ class EOZarrStore(EOProductStore):
                     "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
                 )
 
-            # iterate over directories
-            for sub_dir in self._iter_sub_dirroups(self.url):
+            # iterate over sub-directories
+            for sub_dir in self._iter_sub_dirs(self.url):
 
                 # read data from directory
                 ds = open_zarr(
@@ -649,10 +649,21 @@ class EOZarrStore(EOProductStore):
                 if is_group is True:
                     # manage datatime64
                     # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-                    for var_name in ds:
+                    for var_name in ds.variables:
                         if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
                             datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
                             ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+
+                        # the cpm does not allow nan in fill_value, hence only xarray can add it
+                        # when mask_and_scale parameter of open_zarr is set to false
+                        # this will break the logic of is_masked, hence we need to pop it
+                        if XARRAY_FILL_VALUE in ds[var_name].attrs:
+                            try:
+                                if isnan(ds[var_name].attrs[XARRAY_FILL_VALUE]):
+                                    ds[var_name].attrs.pop(XARRAY_FILL_VALUE)
+                            except TypeError:
+                                # isnan does not work on non-numeric data
+                                pass
 
                     for var_name in ds:
                         # deserialise eov from xarray.dataarray
@@ -669,12 +680,6 @@ class EOZarrStore(EOProductStore):
                             data = ds[var_name].assign_coords(coords_dict)
                         else:
                             data = ds[var_name]
-
-                        # the cpm does not allow nan in fill_value, hence only xarray can add it
-                        # when mask_and_scale parameter of open_zarr is set to false
-                        # this will break the logic of is_masked, hence we need to pop it
-                        if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
-                            data.attrs.pop(XARRAY_FILL_VALUE)
 
                         if var_name not in secondary_coords:
                             eo_var: EOVariable = EOVariable(
@@ -718,7 +723,7 @@ class EOZarrStore(EOProductStore):
                         secondary_coords.append(secondary_coord)
         return secondary_coords
 
-    def _iter_sub_dirroups(self, url: AnyPath) -> list[AnyPath]:
+    def _iter_sub_dirs(self, url: AnyPath) -> list[AnyPath]:
         """
         Returns paths to all sub_dirroups in a zarr
 
@@ -756,7 +761,6 @@ class EOZarrStore(EOProductStore):
         -------
         StoreWriteFailure
         """
-
         self.LOGGER.info(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
@@ -807,6 +811,7 @@ class EOZarrStore(EOProductStore):
             for var_name in ds.variables
             if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
         }
+        self._delayed_writing = False
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
                 store=group_fsstore,
@@ -868,8 +873,9 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                prod.clean_short_names_in_variables()
-                prod.dump_short_names_to_variables()
+                # TMP FIX: untill short_name update
+                # prod.clean_short_names_in_variables()
+                # prod.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
             else:
                 # Nested container

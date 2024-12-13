@@ -31,6 +31,17 @@ def mask_array(
     -------
     da.Array
     """
+    # do not apply when all parameters are None
+    if valid_min is None and valid_max is None and fill_value is None:
+        return data
+
+    # non numeric data types will not be masked
+    if not np.issubdtype(data.dtype, np.number):
+        return data
+
+    # if no fill_value is given then use numpy default
+    if fill_value is None:
+        fill_value = np.ma.default_fill_value(data)
 
     try:
         # data may be already masked but not marked as masked
@@ -72,7 +83,11 @@ def scale_dask_array(
     """
 
     try:
-        # the data mask is needed to avoid scalling masked data
+        # non numeric data types will not be scaled
+        if not np.issubdtype(data.dtype, np.number):
+            return data
+
+        # the data mask is needed to avoid scaling masked data
         if hasattr(data, "_meta") and isinstance(data._meta, np.ma.core.MaskedArray):
             data_mask = da.ma.getmaskarray(data)
         else:
@@ -106,7 +121,7 @@ def scale_numpy_array(
 
     Parameters
     ----------
-    data : da.Array
+    data : DataArray
         dask array to mask
     scale_factor : Optional[np.number[Any]]
         valid minimum value
@@ -121,6 +136,10 @@ def scale_numpy_array(
     """
 
     try:
+        # non numeric data types will not be scaled
+        if not np.issubdtype(data.dtype, np.number):
+            return data
+
         # the data mask is needed to avoid scalling masked data
         if isinstance(data, np.ma.core.MaskedArray):
             data_mask = data.mask
@@ -213,6 +232,10 @@ def unscale_array(
     """
 
     try:
+        # non numeric data types will not be unscaled
+        if not np.issubdtype(data.dtype, np.number):
+            return data
+
         # the data mask is needed to avoid unscalling masked data
         if hasattr(data, "_meta") and isinstance(data._meta, np.ma.core.MaskedArray):
             data_mask = da.ma.getmaskarray(data)

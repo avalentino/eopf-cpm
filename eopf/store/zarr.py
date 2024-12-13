@@ -567,7 +567,6 @@ class EOZarrStore(EOProductStore):
             for var_name in ds.variables
             if not self._zarray_exists(group_anypath / (sub_group_prefix or "") / var_name)
         }
-        self._delayed_writing = False
         if self._delayed_writing:
             delayed_zarr = ds.to_zarr(
                 store=group_fsstore,

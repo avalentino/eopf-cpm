@@ -550,7 +550,9 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
 
         # update eov attrs
-        if valid_min is not None or valid_max is not None:
+        if valid_min is not None or valid_max is not None or fill_value is not None:
+            # if one of valid_min, valid_max or fill_value is not None
+            # then masking is applied, and eov attrs need to be updated
             if fill_value is None:
                 self._attrs[FILL_VALUE] = np.ma.default_fill_value(self._data.data)
             else:

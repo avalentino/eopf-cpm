@@ -7,9 +7,9 @@ What is EOQC Processor and how to use it ?
 
 
 The EOQC Processor is in charge of applying checklist on product in order to provide a quality report.
-Defaults checklist for the official EOPF Product Types are provided thus applying checks on these product
-doesn't require to write additional checklist nor inspections as the processor will automatically detect checklists
-compatible with the product_type.
+Defaults checklist for the official EOPF Product Types are provided in <EOPF_ROOT_INSTALL>/qualitycontrol/config.
+The processor will automatically detect the first checklist compatible with the product_type.
+
  If no checklist is available an EOQCConfigMissing exception will be raised.
 
 The main entry point for the EOQC Processor is :py:class:`~eopf.qualitycontrol.eo_qc_processor.EOQCProcessor`

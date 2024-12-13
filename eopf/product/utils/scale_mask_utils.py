@@ -32,7 +32,7 @@ def mask_array(
     da.Array
     """
     # do not apply when all parameters are None
-    if valid_min is None and valid_max is None and fill_value is None:
+    if valid_min is None and valid_max is None:
         return data
 
     # non numeric data types will not be masked

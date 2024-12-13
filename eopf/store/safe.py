@@ -4,7 +4,6 @@ from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
-from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
@@ -22,11 +21,7 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import (
-    EOPFDeprecated,
-    EOSafeStoreWarning,
-    MappingMissingDimensionsWarning,
-)
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
@@ -921,10 +916,6 @@ class EOSafeStore(EOProductStore):
                 dict_a[k] = dict_b[k]
 
         return dict_a
-
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        warn("Deprecated method, use load method; ", EOPFDeprecated)
-        return EOContainer("empty")
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:

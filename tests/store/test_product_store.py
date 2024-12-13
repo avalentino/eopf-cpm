@@ -370,12 +370,12 @@ def test_load_container_from_zarr(dask_context, zarr_container_written_on_disk: 
     print(f"store: {zarr_container_written_on_disk}")
     with EOZarrStore(url=zarr_container_written_on_disk).open() as st:
         print(f"zarr_container {zarr_container_written_on_disk}")
-        container = st.load_container("a_container")
+        container = st.load("a_container")
         assert len(container) == 2
         for x in container:
             print(x)
             assert isinstance(container[x], (EOProduct, EOContainer))
-        container = st.load_container()
+        container = st.load()
         assert len(container) == 2
         for x in container:
             print(x)
@@ -388,7 +388,7 @@ def test_load_container_from_zarr_2(dask_context, zarr_container_written_on_disk
     print(f"store: {zarr_container_written_on_disk} from {str(zarr_container_path)}")
     with EOZarrStore(url=zarr_container_path).open() as st:
         print(f"OUTPUT_DIR {OUTPUT_DIR} / {_FILES['zarrcontainer']}")
-        container = st.load_container(os.path.splitext(_FILES["zarrcontainer"])[0])
+        container = st.load(os.path.splitext(_FILES["zarrcontainer"])[0])
         assert len(container) == 2
         for x in container.keys():
             assert isinstance(container[x], (EOProduct, EOContainer))

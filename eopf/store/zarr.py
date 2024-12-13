@@ -3,7 +3,6 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
-from warnings import warn
 
 import numpy as np
 from dask.delayed import Delayed
@@ -20,7 +19,6 @@ from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPRODUCT_CATEGORY,
     SCALE_FACTOR,
-    SHORT_NAME,
     VALID_MAX,
     VALID_MIN,
     XARRAY_FILL_VALUE,
@@ -31,14 +29,13 @@ from eopf.config.config import EOConfiguration
 from eopf.daskconfig.dask_utils import compute
 from eopf.exceptions.errors import (
     EOGroupReadError,
-    EOStoreCantLoadContainerError,
     EOStoreInvalidPathError,
     EOStoreProductAlreadyExistsError,
     EOVariableReadError,
     StoreInvalidMode,
     StoreLoadFailure,
 )
-from eopf.exceptions.warnings import EOPFDeprecated, EOZarrStoreWarning
+from eopf.exceptions.warnings import EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
@@ -322,245 +319,6 @@ class EOZarrStore(EOProductStore):
         self._write_zarr_kwargs = {}
         self._eov_kwargs = {}
 
-    def load_container(self, name: Optional[str] = None, **kwargs: Any) -> EOContainer:
-        """
-        Creates and returns an EOContainer
-
-        Parameters
-        ----------
-        name: str
-            Name of the EOContainer
-        kwargs:
-            eop_kwargs: EOProduct init kwargs
-            open_kwargs: kwargs for the open function, if open is not called previously
-            nested: bool to inform that it is a nested container load
-
-        Raises
-        -------
-        StoreLoadFailure
-
-        Returns
-        -------
-        EOContainer
-        """
-
-        warn("Deprecated method, use load function; ", EOPFDeprecated)
-
-        if not self.is_open():
-            open_kwargs = kwargs.get("open_kwargs", {})
-            self.open(mode=OpeningMode.OPEN, **open_kwargs)
-
-        if self._mode != OpeningMode.OPEN:
-            raise NotImplementedError(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-            )
-        # if name not provided take the basename without extension as product name
-        final_name = os.path.splitext(self.url.basename)[0] if name is None else name
-        # nested container loading, we don't have the extension
-        if kwargs.get("nested", False) and name is not None:
-            product_url: AnyPath = self.url / name
-            container_subfolder: str = name
-        # A subproduct with the final_name.zarr is detected
-        elif self.is_product(final_name):
-            product_url = self.url / (final_name + self.EXTENSION)
-            container_subfolder = final_name + self.EXTENSION
-        else:
-            # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
-            product_url = self.url
-            container_subfolder = ""
-        # read EOProduct attrs
-        try:
-            ds = open_zarr(product_url.to_zarr_store(), consolidated=False, **self._read_zarr_kwargs)
-        except GroupNotFoundError as err:
-            raise StoreLoadFailure(
-                f"{product_url}/{name + self.EXTENSION if name is not None else ''}"
-                f" doesn't seems to contains valid zarr file",
-            ) from err
-        category: str = "eocontainer" if EOContainer.is_container(ds) else "eoproduct"
-        eop_attrs = ds.attrs
-        ds.close()
-        if category == "eocontainer":
-            tmp_cont: EOContainer = EOContainer(name=final_name, attrs=eop_attrs)
-            for sub_prod in product_url.ls():
-                sub_prod_relpath = sub_prod.relpath(self.url)
-                if sub_prod.isdir():
-                    if self.is_container(sub_prod_relpath, has_extension=False):
-                        loaded_cont = self.load_container(
-                            os.path.join(container_subfolder, sub_prod.basename),
-                            nested=True,
-                            **kwargs,
-                        )
-                        tmp_cont[loaded_cont.name] = loaded_cont
-                    elif self.is_product(sub_prod_relpath, has_extension=False):
-                        loaded_prod = self.load(
-                            sub_prod.basename,
-                            container_loading=True,
-                            container_subfolder=container_subfolder,
-                            **kwargs,
-                        )
-                        tmp_cont[loaded_prod.name] = loaded_prod
-                    else:
-                        self.LOGGER.warning(f"Don't know what to do with folder : {sub_prod}")
-
-            return tmp_cont
-        raise EOStoreCantLoadContainerError("Only EOContainer can be retrieved using load_container")
-
-    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
-        """
-        Creates and returns an EOProduct
-
-        Parameters
-        ----------
-        name: str
-            Name of the EOProduct
-        kwargs:
-            eop_kwargs: EOProduct init kwargs
-            open_kwargs: kwargs for the open function, if open is not called previously
-
-        Raises
-        -------
-        StoreLoadFailure
-
-        Returns
-        -------
-        EOProduct | EOContainer
-        """
-        open_kwargs = kwargs.get("open_kwargs", {})
-        self.open(mode=OpeningMode.OPEN, **open_kwargs)
-
-        if self._mode != OpeningMode.OPEN:
-            raise NotImplementedError(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-            )
-
-        if name is not None and name in self._cache and self._cache[name] is not None:
-            return self._cache[name]
-
-        # get EOProduct kwargs and mapping manager
-        eop_kwargs = kwargs.pop("eop_kwargs", {})
-        eop_mapping_manager = eop_kwargs.get("mapping_factory", self._mapping_manager)
-
-        # A subproduct zarr with the name is detected
-        if name is not None and self.is_product(name):
-            product_url: AnyPath = self.url / (name + self.EXTENSION)
-        elif "container_loading" in kwargs:
-            sub_folder = kwargs.get("container_subfolder", "")
-            if name is None:
-                raise EOStoreCantLoadContainerError("Can't load product from container without a name")
-            # Container sub product don't have the .zarr extension
-            product_url = self.url / sub_folder / name
-            if not self.is_product(product_url.relpath(self.url), has_extension=False):
-                raise StoreLoadFailure(f"Can't find a sub product for container in {product_url}")
-        else:
-            # For backward compatibility with 2.0.0 when the url is the .zarr folder itself
-            product_url = self.url
-            # name will be the stem filename for zarrs if you don't specify the name
-            name = os.path.splitext(self.url.basename)[0] if name is None else name
-        try:
-            # read EOProduct attrs
-            try:
-                ds = open_zarr(
-                    product_url.to_zarr_store(),
-                    consolidated=False,
-                    decode_cf=False,
-                    **self._read_zarr_kwargs,
-                )
-            except GroupNotFoundError as err:
-                raise StoreLoadFailure(f"{product_url} doesn't seems to contains valid zarr") from err
-            category: str = "eocontainer" if EOContainer.is_container(ds) else "eoproduct"
-            eop_attrs = ds.attrs
-            ds.close()
-            if category == "eocontainer":
-                return self.load_container(name=name, kwargs=kwargs)
-
-            # create EOProduct
-            tmp_prod = EOProduct(
-                name=name,
-                attrs=eop_attrs,
-                mapping_manager=eop_mapping_manager,
-                **eop_kwargs,
-            )
-            # iterate over each group and add eogroup/eovariable
-            for group_fspath in self._iter_sub_dirs(self.url):
-                # decode_cf will drop eopf attrs if set to True
-                ds = open_zarr(
-                    group_fspath.to_zarr_store(),
-                    consolidated=False,
-                    decode_cf=False,
-                    **self._read_zarr_kwargs,
-                )
-
-                group_eopath = Path(group_fspath.relpath(product_url)).as_posix()
-                tmp_prod[str(group_eopath)] = EOGroup(attrs=ds.attrs)
-                eov_parent = tmp_prod[str(group_eopath)]
-                # secondary coords are those coords composed of primary coords
-                # for example a coord which is actually composed of two primary coords
-                # is defined as a secondary coord
-                secondary_coords: list[str] = self.__extract_secondary_coords(ds)
-
-                # iterate over all variables in dataset, including the coordinates
-                for var_name in ds:
-                    eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
-
-                    # manage datatime64 reading
-                    # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-                    if DECODE_DATETIME_ATTR in eov_attrs:
-                        datetime64_dtype = eov_attrs[DECODE_DATETIME_ATTR]
-                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
-
-                    # do not consider secondary coords as EOVariable since they are attachd to a data var
-                    if var_name in secondary_coords:
-                        continue
-
-                    var_eopath = PurePosixPath(group_eopath) / var_name
-                    short_name = eov_attrs.get(SHORT_NAME)
-                    # eov data should already have coords attached, there is no need to keep coordinates attr
-                    # this is also done to keep eov representation harmonised over different data types
-                    if "coordinates" in ds[var_name].attrs:
-                        # retrieve secondary coords and assign them to the data
-                        # secondary coords are those coords composed of primary coords
-                        # for example a coord which is actually composed of two primary coords
-                        # is defined as a secondary coord
-                        coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
-                        coords_dict = dict()
-                        for coord_name in coords_list:
-                            coords_dict[coord_name] = ds[coord_name]
-                            # the cpm does not allow nan in fill_value, hence if present it is due to xarray
-                            # when mask_and_scale paramter of open_zarr is set to false
-                            # this will break the logic of is_masked, hence we need to pop it
-                            self._remove_nan_fill_value(coords_dict[coord_name].attrs, var_name, coord_name)
-                        data = ds[var_name].assign_coords(coords_dict)
-                    else:
-                        data = ds[var_name]
-
-                    # the cpm does not allow nan in fill_value, hence if present it is due to xarray
-                    # when mask_and_scale paramter of open_zarr is set to false
-                    # this will break the logic of is_masked, hence we need to pop it
-                    self._remove_nan_fill_value(data.attrs, var_name)
-
-                    # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
-                    # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
-                    # thus, we need to do the masking on the zarr store
-                    eov = EOVariable(name=var_name, data=data, parent=eov_parent, attrs=eov_attrs, **self._eov_kwargs)
-                    if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
-                        eov.mask(mask_apply=self._mask_and_scale)
-                    if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
-                        eov.scale(scale_apply=self._mask_and_scale)
-
-                    tmp_prod[var_eopath] = eov
-
-                    # register short_name if any
-                    if short_name:
-                        tmp_prod.short_names[short_name] = str(var_eopath)
-
-                ds.close()
-            self._cache[name] = tmp_prod
-
-        except Exception as err:
-            raise StoreLoadFailure(f"{err}") from err
-
-        return self._cache[name]
-
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
         if "other_metadata" in attrs and "eopf_category" in attrs["other_metadata"]:
@@ -568,7 +326,7 @@ class EOZarrStore(EOProductStore):
                 return attrs["other_metadata"]["eopf_category"]
         return "unknown"
 
-    def load2(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
 
         try:
             open_kwargs = kwargs.get("open_kwargs", {})

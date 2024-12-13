@@ -241,7 +241,7 @@ Open an existing container
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
      ) as st:
-         new_eocontainer = st.load_container(input_product_id)
+         new_eocontainer = st.load(input_product_id)
          # You can now read and use you product
          new_eocontainer.tree()
 
@@ -252,7 +252,7 @@ Open an existing container
          mode=eopf.common.constants.OpeningMode.OPEN
      ) as st:
          # name of the folder without .zarr extension
-         new_eocontainer = st.load_container('new_zarr_container')
+         new_eocontainer = st.load('new_zarr_container')
          # You can now read and use you product
          new_eocontainer.tree()
          # you can print the available products in this container

@@ -182,7 +182,7 @@ class EOZarrStore(EOProductStore):
 
             # manage datatime64
             # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-            for var_name in ds:
+            for var_name in ds.variables:
                 if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
                     datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
                     ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
@@ -543,8 +543,10 @@ class EOZarrStore(EOProductStore):
         # manage datetime64 writing
         # as decode_cf is False on reading a zarr with xarray datetime variables will be decoded as integers
         # hence, we introduce a private attrs _datetime64 to force datetime decoding
-        for var_name in ds:  # type: ignore
+        for var_name in ds.variables:  # type: ignore
             if np.issubdtype(ds[var_name].dtype, np.datetime64):
+                if EOV_ATTRS not in ds[var_name].attrs:
+                    ds[var_name].attrs[EOV_ATTRS] = dict()
                 ds[var_name].attrs[EOV_ATTRS][DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode

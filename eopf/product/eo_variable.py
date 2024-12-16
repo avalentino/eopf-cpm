@@ -37,6 +37,7 @@ from eopf.common.constants import (
     FLAG_MEANINGS,
     FLAG_VALUES,
     SCALE_FACTOR,
+    TARGET_DTYPE,
     UNITS,
     VALID_MAX,
     VALID_MIN,
@@ -520,17 +521,14 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
-            if XARRAY_FILL_VALUE in self._data.attrs:
-                # when the data was not masked and scaled
-                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
-            elif FILL_VALUE in self._attrs:
+            if FILL_VALUE in self._attrs:
                 # when the data has been already masked and scaled
                 fill_value = self._attrs[FILL_VALUE]
+            elif XARRAY_FILL_VALUE in self._data.attrs:
+                # when the data was not masked and scaled
+                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
             else:
-                # mask_array function will use numpy default fill value
-                self._logger.debug(
-                    f"fill_value is automatically set to numpy default fill value for EOVariable: {self.path}",
-                )
+                pass
 
         # retrieve valid min and max from EOVar._attrs if not provided via paramters
         if valid_min is None and VALID_MIN in self._attrs:
@@ -652,17 +650,31 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. EOVariable is already scaled")
             return self
 
-        # if scale_factor and/or add_offset are not provided via parameters
+        # if scale_factor, add_offset and target_dtype are not provided via parameters
         # retrieve them from the EOV attrs
-        if scale_factor is None and SCALE_FACTOR in self._data.attrs:
-            scale_factor = self._data.attrs.get(SCALE_FACTOR, None)
+        if scale_factor is None:
+            if SCALE_FACTOR in self._data.attrs:
+                scale_factor = self._data.attrs.get(SCALE_FACTOR)
+            elif SCALE_FACTOR in self._attrs:
+                scale_factor = self._attrs.get(SCALE_FACTOR)
+            else:
+                pass
 
-        if add_offset is None and ADD_OFFSET in self._data.attrs:
-            add_offset = self._data.attrs.get(ADD_OFFSET, None)
+        if add_offset is None:
+            if ADD_OFFSET in self._data.attrs:
+                add_offset = self._data.attrs.get(ADD_OFFSET)
+            elif ADD_OFFSET in self._attrs:
+                add_offset = self._attrs.get(ADD_OFFSET)
+            else:
+                pass
 
-        # if target_dtype was not specified take the scale_factor dtype
-        if target_dtype is None and scale_factor is not None:
-            target_dtype = np.dtype(type(scale_factor))
+        if target_dtype is None:
+            if TARGET_DTYPE in self._attrs:
+                target_dtype = self._attrs[TARGET_DTYPE]
+            elif scale_factor is not None:
+                target_dtype = np.dtype(type(scale_factor))
+            else:
+                pass
 
         # scale the data
         if isinstance(self.data.data, np.ndarray):
@@ -697,11 +709,17 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
         for coord_name in self._data.coords:
-            coord = self._data.coords[coord_name]
-            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-            add_offset = coord.attrs.get(ADD_OFFSET, None)
-            # scale coordinate
-            if scale_factor is not None or add_offset is not None:
+            if coord_name not in self._data.coords.indexes.dims:
+                coord = self._data.coords[coord_name]
+                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+                add_offset = coord.attrs.get(ADD_OFFSET, None)
+                target_dtype = coord.attrs.get(target_dtype, None)
+                if target_dtype is None:
+                    if scale_factor is not None:
+                        target_dtype = np.dtype(type(scale_factor))
+                    else:
+                        pass
+
                 # use scale_factor/add_offset type as target_dtype
                 if scale_factor is not None:
                     target_dtype = np.dtype(type(scale_factor))
@@ -782,7 +800,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype = self._attrs[DTYPE]
             else:
                 target_dtype = self._data.dtype
-                self._logger.debug(f"{self.path}. Target dtype was not specified using dtype of the data")
+                self._logger.debug(f"{self.path}. Target dtype was not specified, using dtype of the data")
 
         # unscale the data
         self._data.data = unscale_array(
@@ -800,15 +818,15 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
 
         # unscale coordinates: coordinates with SCALE_FACTOR or ADD_OFFSET attribute
         for coord_name in self._data.coords:
-            coord = self._data.coords[coord_name]
-            scale_factor = coord.attrs.get(SCALE_FACTOR, None)
-            add_offset = coord.attrs.get(ADD_OFFSET, None)
-            if scale_factor is not None or add_offset is not None:
-                # use scale_factor/add_offset type as target_dtype
-                if scale_factor is not None:
-                    target_dtype = np.dtype(type(scale_factor))
-                else:
-                    target_dtype = np.dtype(type(add_offset))
+            if coord_name not in self._data.coords.indexes.dims:
+                coord = self._data.coords[coord_name]
+                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+                add_offset = coord.attrs.get(ADD_OFFSET, None)
+                target_dtype = coord.attrs.get(DTYPE, None)
+                if target_dtype is None:
+                    target_dtype = coord.data.dtype
+                    # use scale_factor/add_offset type as target_dtype
+
                 coord.data = unscale_array(
                     coord.data,
                     scale_factor=scale_factor,

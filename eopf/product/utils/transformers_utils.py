@@ -228,8 +228,6 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
             eo_obj._data.attrs[SCALE_FACTOR] = scale_factor
         if add_offset is not None:
             eo_obj._data.attrs[ADD_OFFSET] = add_offset
-        if target_dtype is not None:
-            eo_obj._data.attrs[TARGET_DTYPE] = target_dtype
 
     return eo_obj
 

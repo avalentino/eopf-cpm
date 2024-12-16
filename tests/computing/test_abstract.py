@@ -49,10 +49,14 @@ class TestAbstractProcessor(EOProcessingUnit):
         output_product = init_product("")
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
-                return {"out": output_product}
+                return {"out": output_product, "multi1": init_product("multi1"), "multi2": init_product("multi2")}
             else:
                 output_product["measurements/image"] = da.zeros_like((100, 100))
-                return {"out": output_product.to_datatree()}
+                return {
+                    "out": output_product.to_datatree(),
+                    "multi1": init_product("multi1").to_datatree(),
+                    "multi2": init_product("multi2").to_datatree(),
+                }
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []

@@ -12,3 +12,4 @@ examples that describe how to use orchestrate EOProcessor together using the Tri
    :caption: EOProcessors orchestration guide summary
 
    How to use triggering ? <triggering-usage>
+   Processor TaskTable <tasktables>

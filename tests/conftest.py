@@ -867,6 +867,7 @@ def TRIGGER_YAML_FILE_FILLED(
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
@@ -898,6 +899,7 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"] + "_datatree",
@@ -927,6 +929,7 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"] + "_container",
@@ -956,6 +959,7 @@ def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
     data["breakpoints"][0]["storage_dict"]["out"]["storage"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"][0]["storage_dict"]["out"]["storage"],

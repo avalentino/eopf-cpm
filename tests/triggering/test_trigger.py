@@ -224,6 +224,9 @@ def run_cli_trigger(yaml_file, args):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
+    outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"])
+    assert outputs_product.exists()
+    assert len(outputs_product.glob("multi*")) == 2
     return data
 
 

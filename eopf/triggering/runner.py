@@ -13,7 +13,7 @@ from eopf import EOConfiguration, EOContainer
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
-from eopf.computing.abstract import AuxiliaryDataFile, DataType
+from eopf.computing.abstract import AuxiliaryDataFile, DataType, MappingDataType
 from eopf.daskconfig import DaskContext, init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreCantLoadContainerError,
@@ -154,20 +154,23 @@ class EORunner(ABC):
     def write_outputs(
         self,
         output_io_products: dict[str, Any],
-        outputs: Mapping[str, DataType],
+        outputs: MappingDataType,
     ) -> None:
         """
         Write outputs defined in workflow
         Parameters
         ----------
         output_io_products : payload output descriptors
-        outputs: output DataType
+        outputs: MappingDataType
+         Output keys are constructed as i workflow:
+            {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
 
         Returns
         -------
-
+        None
         """
         self.logger.info("Starting outputs gathering")
+        already_used_output_payload_io_id = []
         for output_unit_id, eoproduct in outputs.items():
             if bool(EOConfiguration().triggering__use_datatree):
                 if isinstance(eoproduct, DataTree):
@@ -179,11 +182,17 @@ class EORunner(ABC):
                     self.logger.warning(
                         f"Product type: {type(eoproduct)}",
                     )
-            output_id: str = output_unit_id.split(".")[1]
+            pu_identifier: str
+            processing_unit_output_name: str
+            output_payload_io_id: str
+            pu_identifier, processing_unit_output_name, output_payload_io_id = output_unit_id.split(".")
             try:
-                output_io_param = output_io_products[output_id]
+                output_io_param = output_io_products[output_payload_io_id]
             except KeyError as e:
                 raise TriggerInvalidWorkflow(f"Missing output : {e} in I/O definitions")
+            # Can't reuse twice a non folder output
+            if output_payload_io_id in already_used_output_payload_io_id and output_io_param["type"] != PathType.Folder:
+                raise TriggerInvalidWorkflow(f"Multiple reuse of a non folder output io id : {output_payload_io_id}")
             store = output_io_param["store_class"]
             storage_options = output_io_param["store_params"]
             if output_io_param["type"] == PathType.Folder:
@@ -209,6 +218,7 @@ class EORunner(ABC):
                 folder.mkdir(exist_ok=True)
                 eoproduct.export_dask_graph(folder)
             output_store[product_name] = eoproduct
+            already_used_output_payload_io_id.append(output_payload_io_id)
 
     @staticmethod
     def run_workflow(

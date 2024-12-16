@@ -185,7 +185,20 @@ class EOZarrStore(EOProductStore):
             for var_name in ds.variables:
                 if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
                     datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
-                    ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+                    if var_name not in ds.coords:
+                        # eovariable
+                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+                    else:
+                        # coordinates can not be directly converted to a specific dtype
+                        # we need to drop the coordinate convert to specific dtype
+                        # and ultimately reassign the coordinates
+                        # only DECODE_DATETIME_ATTR uses coordinates EOV_ATTRS, hence we drop it
+                        ds[var_name].attrs.pop(EOV_ATTRS)
+                        tmp_var = ds[var_name].astype(datetime64_dtype)
+                        tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
+                        ds = ds.drop(var_name)
+                        ds.assign_coords({var_name: tmp_var})
+                        ds[var_name] = tmp_var
 
             # deserialise eov from xarray.dataarray
             eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
@@ -410,7 +423,20 @@ class EOZarrStore(EOProductStore):
                     for var_name in ds.variables:
                         if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
                             datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
-                            ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+                            if var_name not in ds.coords:
+                                # eovariable
+                                ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
+                            else:
+                                # coordinates can not be directly converted to a specific dtype
+                                # we need to drop the coordinate convert to specific dtype
+                                # and ultimately reassign the coordinates
+                                # only DECODE_DATETIME_ATTR uses coordinates EOV_ATTRS, hence we drop it
+                                ds[var_name].attrs.pop(EOV_ATTRS)
+                                tmp_var = ds[var_name].astype(datetime64_dtype)
+                                tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
+                                ds = ds.drop(var_name)
+                                ds.assign_coords({var_name: tmp_var})
+                                ds[var_name] = tmp_var
 
                         # the cpm does not allow nan in fill_value, hence only xarray can add it
                         # when mask_and_scale parameter of open_zarr is set to false

@@ -9,7 +9,7 @@ from .product.eo_product import EOProduct
 from .product.eo_variable import EOVariable
 from .store.cog import EOCogStore
 from .store.convert import convert
-from .store.netcdf import EONetCDFStore
+from .store.netcdf3 import EONetCDFStore3
 from .store.safe import EOSafeStore
 from .store.zarr import EOZarrStore
 
@@ -21,7 +21,7 @@ __all__ = [
     "EOContainer",
     "EOSafeStore",
     "EOZarrStore",
-    "EONetCDFStore",
+    "EONetCDFStore3",
     "EOCogStore",
     "convert",
     "EOConfiguration",

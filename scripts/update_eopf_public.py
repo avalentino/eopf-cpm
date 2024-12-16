@@ -18,7 +18,7 @@ from eopf import EOLogging
 from eopf.daskconfig import ClusterType, DaskContext
 from eopf.store.cog import EOCogStore
 from eopf.store.convert import convert
-from eopf.store.netcdf import EONetCDFStore
+from eopf.store.netcdf3 import EONetCDFStore3
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
@@ -96,7 +96,7 @@ def convert_to_other_store(input_product_type: str, source_store: str, target_st
         "safe": EOSafeStore,
         "zarr": EOZarrStore,
         "cog": EOCogStore,
-        "nc": EONetCDFStore,
+        "nc": EONetCDFStore3,
     }
 
     # check command line arguments

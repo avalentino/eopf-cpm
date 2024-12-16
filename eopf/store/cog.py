@@ -17,7 +17,7 @@ from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreCantLoadContainerError
 from eopf.store import EOProductStore, StorageStatus
-from eopf.store.netcdf import EONetCDFStore
+from eopf.store.netcdf3 import EONetCDFStore3
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -341,7 +341,7 @@ class EOCogStore(EOProductStore):
 
             # TODO: use a NetCDF accessor ?
 
-            reader = EONetCDFStore(path)
+            reader = EONetCDFStore3(path)
             reader.open()
             tmp_eov = reader[eov_name]
             reader.close()
@@ -461,7 +461,7 @@ class EOCogStore(EOProductStore):
         nc_path = file_path + ".nc"
 
         # write the netCDF4 file
-        nc = EONetCDFStore(nc_path)
+        nc = EONetCDFStore3(nc_path)
         if self.mode is None:
             raise StoreNotOpenError()
         nc.open(mode=self.mode, **self._netCDF4_kwargs)

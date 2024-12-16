@@ -55,7 +55,11 @@ class ScalingWarning(Warning):
 
 
 class EOZarrStoreWarning(Warning):
-    """When an warning is issued during the scaling of an EOVariable"""
+    """When an warning is issued by the EOZarrStore"""
+
+
+class EONetCDFStoreWarning(Warning):
+    """When an warning is issued by EONetCDFStore"""
 
 
 # Mapping warnings

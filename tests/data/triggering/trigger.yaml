@@ -6,6 +6,7 @@ general_configuration:
   dask__export_graphs: ./graphs/
   # breakpoints folder
   breakpoints__folder: ./breakpoints
+  triggering__use_default_filename: False
 breakpoints:
   ids:
   - test_abstract_processor
@@ -44,6 +45,7 @@ workflow:
     in2: test_abstract_processor.out
   outputs:
     out: output
+    multi* : outputs
   parameters:
     variables_paths:
     - "/measurements/image/oa01_radiance"

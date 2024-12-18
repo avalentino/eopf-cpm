@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional,
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.common.constants import EOV_IS_MASKED, EOV_IS_SCALED
 from eopf.common.file_utils import AnyPath
 
 # Warning : do not remove this is the factory registry mechanism
@@ -409,7 +410,20 @@ class EOSafeStore(EOProductStore):
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
-        return eov._init_similar(data_with_coord)
+        ret_eov = eov._init_similar(data_with_coord)
+        for coord_name in ret_eov.coords:
+            if (
+                EOV_IS_SCALED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_SCALED] is True
+            ):
+                ret_eov._attrs[EOV_IS_SCALED] = True
+            if (
+                EOV_IS_MASKED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_MASKED] is True
+            ):
+                ret_eov._attrs[EOV_IS_MASKED] = True
+
+        return ret_eov
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """

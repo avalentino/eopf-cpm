@@ -100,6 +100,10 @@ DIMENSIONS_NAME = zarr.DIMENSION_KEY
 # xarray uses _FillValue for fill_value
 XARRAY_FILL_VALUE = "_FillValue"
 TARGET_DTYPE = "target_dtype"
+EOV_IS_SCALED = "_eopf:is_scaled"
+EOV_IS_MASKED = "_eopf:is_masked"
+ZARR_DECODE_DATETIME_ATTR = "_eopf:decode_datetime64"
+ZARR_EOV_ATTRS = "_eopf:eov_attrs"
 
 
 # overall CDM valid attributes for EOVariables,

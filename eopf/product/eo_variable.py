@@ -32,6 +32,8 @@ from eopf.common.constants import (
     DIMENSIONS,
     DIMENSIONS_NAME,
     DTYPE,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
     FILL_VALUE,
     FLAG_MASKS,
     FLAG_MEANINGS,
@@ -519,6 +521,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. Masking not applied: mask_apply is False")
             return self
 
+        if self.is_masked is True:
+            self._logger.debug(f"{self.path}. Masking not applied EOVariable is already masked")
+            return self
+
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
             if FILL_VALUE in self._attrs:
@@ -545,7 +551,12 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             valid_max = None
 
         # mask the data
-        self._data.data = mask_array(self._data.data, valid_min=valid_min, valid_max=valid_max, fill_value=fill_value)
+        self._data.data, mask_applied = mask_array(
+            self._data.data,
+            valid_min=valid_min,
+            valid_max=valid_max,
+            fill_value=fill_value,
+        )
 
         # update eov attrs
         if valid_min is not None or valid_max is not None or fill_value is not None:
@@ -576,34 +587,34 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     self._logger.debug(
                         f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
                     )
-                coord.data = mask_array(
+                coord.data, mask_applied_on_coord = mask_array(
                     coord.data,
                     valid_min=coord_valid_min,
                     valid_max=coord_valid_max,
                     fill_value=coord_fill_value,
                 )
+                if mask_applied_on_coord is True:
+                    mask_applied = True
+                    coord.attrs[EOV_IS_MASKED] = True
+
+        if mask_applied is True:
+            self._attrs[EOV_IS_MASKED] = True
 
         return self
 
     @property
     def is_scaled(self) -> bool:
         """
-        If the scale_factor or add_offset is in the data.attrs, it  is not taken into account.
-        Scaling is supported if scale_factor or add_offset is present in eovar.attrs.
-        If scale_factor or add_offset is in eov.attrs and missing in data.attrs, it means the scaling has been applied.
-        If the above attributes are neither in eov.attrs nor in data.attrs,
-        no scaling has been performed and scaling is not possible for the current data.
+        An EOVar is scaled if EOV_IS_SCALED is True and under EOVar attributes
         """
-        if (ADD_OFFSET in self._attrs and ADD_OFFSET not in self._data.attrs) or (
-            SCALE_FACTOR in self._attrs and SCALE_FACTOR not in self._data.attrs
-        ):
+        if EOV_IS_SCALED in self._attrs and self._attrs[EOV_IS_SCALED] is True:
             return True
         else:
             return False
 
     @property
     def is_masked(self) -> bool:
-        if XARRAY_FILL_VALUE not in self._data.attrs and FILL_VALUE in self._attrs:
+        if EOV_IS_MASKED in self._attrs and self._attrs[EOV_IS_MASKED] is True:
             return True
         else:
             return False
@@ -679,7 +690,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         # scale the data
         if isinstance(self.data.data, np.ndarray):
             # numpy scaling
-            self._data = DataArray(
+            self._data, scaled_applied = DataArray(
                 scale_numpy_array(
                     self._data,
                     scale_factor=scale_factor,
@@ -689,7 +700,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             )
         else:
             # Dask scaling
-            self._data.data = scale_dask_array(
+            self._data.data, scaled_applied = scale_dask_array(
                 self._data.data,
                 scale_factor=scale_factor,
                 add_offset=add_offset,
@@ -725,12 +736,18 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     target_dtype = np.dtype(type(scale_factor))
                 else:
                     target_dtype = np.dtype(type(add_offset))
-                coord.data = scale_dask_array(
+                coord.data, scaled_applied_on_coord = scale_dask_array(
                     coord.data,
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
+                if scaled_applied_on_coord is True:
+                    scaled_applied = True
+                    coord.attrs[EOV_IS_SCALED] = True
+
+        if scaled_applied is True:
+            self._attrs[EOV_IS_SCALED] = True
 
         return self
 
@@ -777,8 +794,9 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             return self
 
         # let the user know it is performing an unscalling over a variable which was not scaled previously
-        if not self.is_scaled:
+        if self.is_scaled is False:
             self._logger.debug(f"{self.path}. The current EOVariable is not scaled")
+            return self
 
         # determine scale factor
         if scale_factor is None and SCALE_FACTOR in self._attrs:
@@ -803,7 +821,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self._logger.debug(f"{self.path}. Target dtype was not specified, using dtype of the data")
 
         # unscale the data
-        self._data.data = unscale_array(
+        self._data.data, unscale_applied = unscale_array(
             self._data.data,
             scale_factor=scale_factor,
             add_offset=add_offset,
@@ -827,12 +845,18 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     target_dtype = coord.data.dtype
                     # use scale_factor/add_offset type as target_dtype
 
-                coord.data = unscale_array(
+                coord.data, unscale_applied_on_coord = unscale_array(
                     coord.data,
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
+                if unscale_applied_on_coord is True:
+                    unscale_applied = True
+                    coord.attrs.pop(EOV_IS_SCALED, None)
+
+        if unscale_applied is True:
+            self._attrs.pop(EOV_IS_SCALED, None)
 
         return self
 

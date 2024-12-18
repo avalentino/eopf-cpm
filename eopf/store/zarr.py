@@ -22,6 +22,8 @@ from eopf.common.constants import (
     VALID_MAX,
     VALID_MIN,
     XARRAY_FILL_VALUE,
+    ZARR_DECODE_DATETIME_ATTR,
+    ZARR_EOV_ATTRS,
     OpeningMode,
 )
 from eopf.common.file_utils import AnyPath
@@ -48,8 +50,6 @@ from ..product.eo_container import EOContainer
 from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
-EOV_ATTRS = "eov_attrs"
-DECODE_DATETIME_ATTR = "_decode_datetime64"
 
 
 # Warning : do not remove this is the factory registry mecanism
@@ -183,8 +183,11 @@ class EOZarrStore(EOProductStore):
             # manage datatime64
             # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
             for var_name in ds.variables:
-                if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
-                    datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
+                if (
+                    ZARR_EOV_ATTRS in ds[var_name].attrs
+                    and ZARR_DECODE_DATETIME_ATTR in ds[var_name].attrs[ZARR_EOV_ATTRS]
+                ):
+                    datetime64_dtype = ds[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
                     if var_name not in ds.coords:
                         # eovariable
                         ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
@@ -192,8 +195,8 @@ class EOZarrStore(EOProductStore):
                         # coordinates can not be directly converted to a specific dtype
                         # we need to drop the coordinate convert to specific dtype
                         # and ultimately reassign the coordinates
-                        # only DECODE_DATETIME_ATTR uses coordinates EOV_ATTRS, hence we drop it
-                        ds[var_name].attrs.pop(EOV_ATTRS)
+                        # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
+                        ds[var_name].attrs.pop(ZARR_EOV_ATTRS)
                         tmp_var = ds[var_name].astype(datetime64_dtype)
                         tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
                         ds = ds.drop(var_name)
@@ -201,7 +204,7 @@ class EOZarrStore(EOProductStore):
                         ds[var_name] = tmp_var
 
             # deserialise eov from xarray.dataarray
-            eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+            eov_attrs = ds[var_name].attrs.pop(ZARR_EOV_ATTRS, {})
 
             # eov data should already have coords attached there is no need to keep coordinates attr
             # this is also done to keep eov representation harmonized over different data types
@@ -421,8 +424,11 @@ class EOZarrStore(EOProductStore):
                     # manage datatime64
                     # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
                     for var_name in ds.variables:
-                        if EOV_ATTRS in ds[var_name].attrs and DECODE_DATETIME_ATTR in ds[var_name].attrs[EOV_ATTRS]:
-                            datetime64_dtype = ds[var_name].attrs[EOV_ATTRS].pop(DECODE_DATETIME_ATTR)
+                        if (
+                            ZARR_EOV_ATTRS in ds[var_name].attrs
+                            and ZARR_DECODE_DATETIME_ATTR in ds[var_name].attrs[ZARR_EOV_ATTRS]
+                        ):
+                            datetime64_dtype = ds[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
                             if var_name not in ds.coords:
                                 # eovariable
                                 ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
@@ -430,8 +436,8 @@ class EOZarrStore(EOProductStore):
                                 # coordinates can not be directly converted to a specific dtype
                                 # we need to drop the coordinate convert to specific dtype
                                 # and ultimately reassign the coordinates
-                                # only DECODE_DATETIME_ATTR uses coordinates EOV_ATTRS, hence we drop it
-                                ds[var_name].attrs.pop(EOV_ATTRS)
+                                # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
+                                ds[var_name].attrs.pop(ZARR_EOV_ATTRS)
                                 tmp_var = ds[var_name].astype(datetime64_dtype)
                                 tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
                                 ds = ds.drop(var_name)
@@ -451,7 +457,7 @@ class EOZarrStore(EOProductStore):
 
                     for var_name in ds:
                         # deserialise eov from xarray.dataarray
-                        eov_attrs = ds[var_name].attrs.pop(EOV_ATTRS, {})
+                        eov_attrs = ds[var_name].attrs.pop(ZARR_EOV_ATTRS, {})
 
                         # eov data should already have coords attached there is no need to keep coordinates attr
                         # this is also done to keep eov representation harmonized over different data types
@@ -557,7 +563,7 @@ class EOZarrStore(EOProductStore):
         for var_name, var in eo_obj.variables:
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
-            data_vars[var_name].attrs[EOV_ATTRS] = var.attrs
+            data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
             # retrieve the coordinates
             for coord_name in var._data.coords:
                 if coord_name not in coords_vars:
@@ -571,9 +577,9 @@ class EOZarrStore(EOProductStore):
         # hence, we introduce a private attrs _datetime64 to force datetime decoding
         for var_name in ds.variables:  # type: ignore
             if np.issubdtype(ds[var_name].dtype, np.datetime64):
-                if EOV_ATTRS not in ds[var_name].attrs:
-                    ds[var_name].attrs[EOV_ATTRS] = dict()
-                ds[var_name].attrs[EOV_ATTRS][DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
+                if ZARR_EOV_ATTRS not in ds[var_name].attrs:
+                    ds[var_name].attrs[ZARR_EOV_ATTRS] = dict()
+                ds[var_name].attrs[ZARR_EOV_ATTRS][ZARR_DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

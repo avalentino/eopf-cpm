@@ -581,12 +581,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 coord_valid_min = coord.attrs.get(VALID_MIN, None)
                 coord_valid_max = coord.attrs.get(VALID_MAX, None)
                 coord_fill_value = coord.attrs.get(FILL_VALUE, None)
-                # use default fill value if None
-                if coord_fill_value is None:
-                    coord_fill_value = np.ma.default_fill_value(coord.data)
-                    self._logger.debug(
-                        f"Fill_value is automatically set to numpy default fill value for : {self.path} : {coord_name}",
-                    )
                 coord.data, mask_applied_on_coord = mask_array(
                     coord.data,
                     valid_min=coord_valid_min,
@@ -690,7 +684,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         # scale the data
         if isinstance(self.data.data, np.ndarray):
             # numpy scaling
-            self._data, scaled_applied = DataArray(
+            self._data, scale_applied = DataArray(
                 scale_numpy_array(
                     self._data,
                     scale_factor=scale_factor,
@@ -700,7 +694,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             )
         else:
             # Dask scaling
-            self._data.data, scaled_applied = scale_dask_array(
+            self._data.data, scale_applied = scale_dask_array(
                 self._data.data,
                 scale_factor=scale_factor,
                 add_offset=add_offset,
@@ -725,28 +719,24 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 scale_factor = coord.attrs.get(SCALE_FACTOR, None)
                 add_offset = coord.attrs.get(ADD_OFFSET, None)
                 target_dtype = coord.attrs.get(target_dtype, None)
+                # use the target_dtype of scale factor if it exists and target_dtype was not specified
                 if target_dtype is None:
                     if scale_factor is not None:
                         target_dtype = np.dtype(type(scale_factor))
                     else:
                         pass
 
-                # use scale_factor/add_offset type as target_dtype
-                if scale_factor is not None:
-                    target_dtype = np.dtype(type(scale_factor))
-                else:
-                    target_dtype = np.dtype(type(add_offset))
-                coord.data, scaled_applied_on_coord = scale_dask_array(
+                coord.data, scale_applied_on_coord = scale_dask_array(
                     coord.data,
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
                 )
-                if scaled_applied_on_coord is True:
-                    scaled_applied = True
+                if scale_applied_on_coord is True:
+                    scale_applied = True
                     coord.attrs[EOV_IS_SCALED] = True
 
-        if scaled_applied is True:
+        if scale_applied is True:
             self._attrs[EOV_IS_SCALED] = True
 
         return self

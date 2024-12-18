@@ -202,7 +202,7 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
             eo_obj._attrs[VALID_MAX] = valid_max
         if fill_value is not None:
             eo_obj._data.attrs[XARRAY_FILL_VALUE] = fill_value
-            eo_obj._attrs[XARRAY_FILL_VALUE] = fill_value
+            eo_obj._attrs[FILL_VALUE] = fill_value
 
     # scaling
     # retrieve scaling parameters and update EOV attrs

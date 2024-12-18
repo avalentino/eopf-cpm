@@ -6,7 +6,6 @@
     },
     "data_mapping": [
         {
-            "short_name": "packet_data_length",
             "source_path": "ISPData.dat:(32,48,16)",
             "target_path": "/conditions/packet_data_length",
             "accessor_id": "MemMap",
@@ -20,7 +19,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "packet data length",
-                    "short_name": "packet_data_length",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -29,7 +27,6 @@
             }
         },
         {
-            "short_name": "isp",
             "source_path": "ISPData.dat:(0,None,-1)",
             "target_path": "/measurements/isp",
             "accessor_id": "MemMap",
@@ -43,7 +40,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "instrument source packet",
-                    "short_name": "isp",
                     "dimensions": "packet_number max_data_length"
                 },
                 "dimensions": [
@@ -63,7 +59,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time days",
-                    "short_name": "gps_time_days",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -82,7 +77,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time seconds",
-                    "short_name": "gps_time_seconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -101,7 +95,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time microseconds",
-                    "short_name": "gps_time_microseconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [

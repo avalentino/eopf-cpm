@@ -47,12 +47,27 @@ class TestAbstractProcessor(EOProcessingUnit):
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         output_product = init_product("")
+        output_product.product_type = "FAKEONE"
+        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        output_product.attrs["stac_discovery"]["properties"].update(
+            {
+                "start_datetime": "2022-06-14T13:00:43.45Z",
+                "end_datetime": "2022-06-14T13:12:40.45Z",
+                "sat:relative_orbit": 238,
+                "sat:absolute_orbit": 32936,
+            },
+        )
+
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
-                return {"out": output_product}
+                return {"out": output_product, "multi1": init_product("multi1"), "multi2": init_product("multi2")}
             else:
                 output_product["measurements/image"] = da.zeros_like((100, 100))
-                return {"out": output_product.to_datatree()}
+                return {
+                    "out": output_product.to_datatree(),
+                    "multi1": init_product("multi1").to_datatree(),
+                    "multi2": init_product("multi2").to_datatree(),
+                }
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -100,7 +115,7 @@ def variable_paths():
 
 @pytest.fixture
 def fake_product(variable_paths):
-    product = EOProduct("fake_product")
+    product = EOProduct("fake_quality_product")
     for path in variable_paths:
         product[path] = EOVariable(path, data=np.array([15]))
     return product
@@ -204,7 +219,7 @@ def test_maps_processing_step(
     "product, kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -243,7 +258,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     "product, kwargs, processing_unit_type, expected_product, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",

@@ -53,7 +53,7 @@ class EOOutputProductStoreParser(ProductStoreParser):
 
     KEY = "output_products"
     MANDATORY_KEYS = ("id", "path", "store_type")
-    OPTIONAL_KEYS = ("store_params", "type", "opening_mode")
+    OPTIONAL_KEYS = ("store_params", "type", "opening_mode", "apply_eoqc")
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
@@ -84,6 +84,7 @@ class EOOutputProductStoreParser(ProductStoreParser):
             "opening_mode": OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
             "store_type": data_to_parse.get("store_type"),
             "store_params": store_params,
+            "apply_eoqc": bool(data_to_parse.get("apply_eoqc", False)),
         }
         return data_parsed, errors
 

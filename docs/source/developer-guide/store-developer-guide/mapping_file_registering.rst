@@ -12,15 +12,14 @@ in the **setup.cfg** or **pyproject.toml**,
 
 * ``pyproject.toml`` **flit** format::
 
-    [project.entry-points."store.mapping_folder"]
+    [project.entry-points.store.mapping_folder]
     newfoldername = path.to.my.mapping.folder
 
 * ``setup.cfg`` **setuptools** format:
     .. code-block:: toml
 
-        [options.entry_points]
-        eopf.store.mapping_folder =
-            newfoldername = path.to.my.mapping.folder
+        [options.entry_points.eopf.store]
+        mapping_folder = "path.to.my.mapping.folder"
 
 You can also copy your mapping in the CPM folder.
 

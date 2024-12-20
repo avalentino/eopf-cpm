@@ -3,10 +3,15 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, List, Mapping, Optional, Sequence, Union
+from typing import Any, List, Optional, Sequence, Union
 
 from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import AuxiliaryDataFile, DataType
+from eopf.computing.abstract import (
+    AuxiliaryDataFile,
+    DataType,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
@@ -187,10 +192,28 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: Mapping[str, DataType],
-        adfs: Optional[Mapping[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> Mapping[str, DataType]:
+    ) -> MappingDataType:
+        """
+
+        Parameters
+        ----------
+        inputs : MappingDataType
+            Input dictionary
+        adfs : Optional[MappingAuxiliary]
+            Input ADF dictionary
+        kwargs :
+            Any other parameters
+
+        Returns
+        -------
+         MappingDataType : Dictionary of the various internal outputs mapped to payload I/O identifier
+         Output keys are constructed as:
+            {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
+
+        """
         prod: dict[str, DataType] = {}
         available_products: dict[str, DataType] = {product.name: product for product in inputs.values()}
         if adfs is not None:
@@ -238,7 +261,9 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 matched: bool = False
                 for output_name in unit_outputs.keys():
                     if re.match(output_payload_regex, output_name):
-                        prod[f"{unit_description.identifier}.{output_payload_id}"] = unit_outputs[output_name]
+                        prod[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = unit_outputs[
+                            output_name
+                        ]
                         self.logger.info(
                             f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                         )

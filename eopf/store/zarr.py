@@ -16,6 +16,7 @@ from zarr.errors import GroupNotFoundError
 
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
     EOPRODUCT_CATEGORY,
     XARRAY_FILL_VALUE,
     ZARR_DECODE_DATETIME_ATTR,
@@ -344,9 +345,9 @@ class EOZarrStore(EOProductStore):
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
-        if "other_metadata" in attrs and "eopf_category" in attrs["other_metadata"]:
-            if attrs["other_metadata"]["eopf_category"] in ("eocontainer", "eoproduct"):
-                return attrs["other_metadata"]["eopf_category"]
+        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:

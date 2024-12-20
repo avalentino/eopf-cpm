@@ -1,8 +1,10 @@
+from tempfile import TemporaryDirectory
+
 import pytest
 from pytest_lazyfixture import lazy_fixture
 
 from eopf.common.constants import EOPF_CPM_PATH, EOPF_CPM_TESTS_PATH
-from eopf.common.file_utils import load_json_file
+from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import MappingMissingError, MappingRegistrationError
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
@@ -71,10 +73,11 @@ def test_register_non_existing_file():
 @pytest.mark.unit
 def test_register_empty_dir():
     """Test error is raised when trying to register an non existing dir"""
-    dir_path = TEST_DATA_FOLDER / "empty_maps_dir"
-    mf = EOPFMappingFactory(mapping_path=None)
-    with pytest.raises(MappingRegistrationError):
-        mf._register_dir(dir_path)
+    with TemporaryDirectory() as empty_dir:
+        empty_dir_path = AnyPath.cast(empty_dir)
+        mf = EOPFMappingFactory(mapping_path=None)
+        with pytest.raises(MappingRegistrationError):
+            mf._register_dir(empty_dir_path)
 
 
 @pytest.mark.unit

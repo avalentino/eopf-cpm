@@ -99,31 +99,15 @@ DIMENSIONS = "dimensions"
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 # xarray uses _FillValue for fill_value
 XARRAY_FILL_VALUE = "_FillValue"
-TARGET_DTYPE = "target_dtype"
-EOV_IS_SCALED = "_eopf:is_scaled"
-EOV_IS_MASKED = "_eopf:is_masked"
-ZARR_DECODE_DATETIME_ATTR = "_eopf:decode_datetime64"
-ZARR_EOV_ATTRS = "_eopf:eov_attrs"
+TARGET_DTYPE = "eopf_target_dtype"
+EOV_IS_SCALED = "eopf_is_scaled"
+EOV_IS_MASKED = "eopf_is_masked"
+ZARR_DECODE_DATETIME_ATTR = "_eopf_decode_datetime64"
+ZARR_EOV_ATTRS = "_eopf_attrs"
+EOPF_CATEGORY_ATTR = "eopf_category"
+EOPRODUCT_CATEGORY = "eoproduct"
+EOCONTAINER_CATEGORY = "eocontainer"
 
-
-# overall CDM valid attributes for EOVariables,
-# coming either from the xarray of the eovar, should not be define both in xarray and eovar
-EOVAR_CDM_VALID_ATTRS = [
-    VALID_MIN,
-    VALID_MAX,
-    FILL_VALUE,
-    ADD_OFFSET,
-    SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    COORDINATES,
-    UNITS,
-    FLAG_VALUES,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    DIMENSIONS,
-]
 EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
 EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
 
@@ -140,7 +124,3 @@ DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
     # Grouping complex number types with complex
     (complex, np.complex_, np.complex64, np.complex128),
 ]
-
-
-EOPRODUCT_CATEGORY = "eoproduct"
-EOCONTAINER_CATEGORY = "eocontainer"

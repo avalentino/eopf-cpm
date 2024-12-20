@@ -7,7 +7,13 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional,
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
-from eopf.common.constants import EOV_IS_MASKED, EOV_IS_SCALED
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPRODUCT_CATEGORY,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+)
 from eopf.common.file_utils import AnyPath
 
 # Warning : do not remove this is the factory registry mechanism
@@ -933,9 +939,9 @@ class EOSafeStore(EOProductStore):
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
-        if "other_metadata" in attrs and "eopf_category" in attrs["other_metadata"]:
-            if attrs["other_metadata"]["eopf_category"] in ("eocontainer", "eoproduct"):
-                return attrs["other_metadata"]["eopf_category"]
+        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:

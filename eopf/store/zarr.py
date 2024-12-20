@@ -15,12 +15,8 @@ from zarr._storage.store import Store
 from zarr.errors import GroupNotFoundError
 
 from eopf.common.constants import (
-    ADD_OFFSET,
     EOCONTAINER_CATEGORY,
     EOPRODUCT_CATEGORY,
-    SCALE_FACTOR,
-    VALID_MAX,
-    VALID_MIN,
     XARRAY_FILL_VALUE,
     ZARR_DECODE_DATETIME_ATTR,
     ZARR_EOV_ATTRS,
@@ -55,7 +51,6 @@ ZARR_PRODUCT_FORMAT = "zarr"
 # Warning : do not remove this is the factory registry mecanism
 @EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
-
     DEFAULT_COMPRESSION_ALGORITHM = "zstd"
     DEFAULT_COMPRESSION_LEVEL = 3
     DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
@@ -121,6 +116,77 @@ class EOZarrStore(EOProductStore):
         else:
             self._mask_and_scale = mask_and_scale
 
+    def _decode_xarray_dataset(self, dataset: Dataset) -> None:
+        """Applies decoding on the read xarray dataset"""
+        for var_name in dataset.variables:
+            # manage datatime64
+            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
+            if (
+                ZARR_EOV_ATTRS in dataset[var_name].attrs
+                and ZARR_DECODE_DATETIME_ATTR in dataset[var_name].attrs[ZARR_EOV_ATTRS]
+            ):
+                datetime64_dtype = dataset[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
+                if var_name not in dataset.coords:
+                    # decode eovariables' data
+                    dataset[var_name].data = dataset[var_name].data.astype(datetime64_dtype)
+                else:
+                    # decode coordinates' data
+                    # coordinates can not be directly converted to a specific dtype
+                    # we need to drop the coordinate convert to specific dtype
+                    # and ultimately reassign the coordinates
+                    # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
+                    dataset[var_name].attrs.pop(ZARR_EOV_ATTRS)
+                    tmp_var = dataset[var_name].astype(datetime64_dtype)
+                    tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
+                    dataset = dataset.drop(var_name)
+                    dataset.assign_coords({var_name: tmp_var})
+                    dataset[var_name] = tmp_var
+
+            # the cpm does not allow nan in fill_value, hence only xarray can add it
+            # when mask_and_scale parameter of open_zarr is set to false
+            # this will break the logic of is_masked, hence we need to pop it
+            if XARRAY_FILL_VALUE in dataset[var_name].attrs:
+                try:
+                    if isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
+                        dataset[var_name].attrs.pop(XARRAY_FILL_VALUE)
+                except TypeError:
+                    # isnan does not work on non-numeric data
+                    pass
+
+    def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
+        """Build and EOVariable from a dataarray"""
+
+        # deserialise eov from xarray.dataarray
+        eov_attrs = dataset[var_name].attrs.pop(ZARR_EOV_ATTRS, {})
+
+        # eov data should already have coords attached there is no need to keep coordinates attr
+        # this is also done to keep eov representation harmonized over different data types
+        if "coordinates" in dataset[var_name].attrs:
+            # retrieve secondary coords and assign them to the data
+            coords_list = dataset[var_name].attrs.pop("coordinates", "").split(" ")
+            coords_dict = dict()
+            for coord_name in coords_list:
+                coords_dict[coord_name] = dataset[coord_name]
+            data = dataset[var_name].assign_coords(coords_dict)
+        else:
+            data = dataset[var_name]
+
+        # create the eovariable
+        eo_var: EOVariable = EOVariable(
+            name=var_name,
+            data=data,
+            attrs=eov_attrs,
+            **self._eov_kwargs,
+        )
+
+        # in oder to retrieve all attrs from zarr with xarray, we need to use decode_cf=False
+        # however, the downside is that xarray will not to perform mask_and_scale
+        # thus, we need to do the scale and mask on our own
+        eo_var.mask(mask_apply=self._mask_and_scale)
+        eo_var.scale(scale_apply=self._mask_and_scale)
+
+        return eo_var
+
     def __getitem__(self, key: str) -> "EOObject":
         """
         Retrieves an EOVariable
@@ -149,18 +215,6 @@ class EOZarrStore(EOProductStore):
             )
             return NONE_EOObj
 
-        # Accessed key is a product name url / key.zarr exists
-        if self.is_product(key):
-            return self.load(key)
-
-        """"
-         Backward compatibility with 2.0.0 behavior even if only EOProducts should be retrieved on stores
-        """
-
-        # use short names
-        if key in self._short_names_map:
-            key = self._short_names_map[key]
-
         var_zarray_fspath = self.url / key / ".zarray"
         var_eopath = PurePosixPath(key)
         var_name = var_eopath.name
@@ -178,67 +232,17 @@ class EOZarrStore(EOProductStore):
             return NONE_EOObj
 
         try:
-            ds = open_zarr(group_fspath.to_zarr_store(), consolidated=False, decode_cf=False, **self._read_zarr_kwargs)
-
-            # manage datatime64
-            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-            for var_name in ds.variables:
-                if (
-                    ZARR_EOV_ATTRS in ds[var_name].attrs
-                    and ZARR_DECODE_DATETIME_ATTR in ds[var_name].attrs[ZARR_EOV_ATTRS]
-                ):
-                    datetime64_dtype = ds[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
-                    if var_name not in ds.coords:
-                        # eovariable
-                        ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
-                    else:
-                        # coordinates can not be directly converted to a specific dtype
-                        # we need to drop the coordinate convert to specific dtype
-                        # and ultimately reassign the coordinates
-                        # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
-                        ds[var_name].attrs.pop(ZARR_EOV_ATTRS)
-                        tmp_var = ds[var_name].astype(datetime64_dtype)
-                        tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
-                        ds = ds.drop(var_name)
-                        ds.assign_coords({var_name: tmp_var})
-                        ds[var_name] = tmp_var
-
-            # deserialise eov from xarray.dataarray
-            eov_attrs = ds[var_name].attrs.pop(ZARR_EOV_ATTRS, {})
-
-            # eov data should already have coords attached there is no need to keep coordinates attr
-            # this is also done to keep eov representation harmonized over different data types
-            if "coordinates" in ds[var_name].attrs:
-                # retrieve secondary coords and assign them to the data
-                coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
-                coords_dict = dict()
-                for coord_name in coords_list:
-                    coords_dict[coord_name] = ds[coord_name]
-                data = ds[var_name].assign_coords(coords_dict)
-            else:
-                data = ds[var_name]
-
-            # the cpm does not allow nan in fill_value, hence only xarray can add it
-            # when mask_and_scale parameter of open_zarr is set to false
-            # this will break the logic of is_masked, hence we need to pop it
-            if XARRAY_FILL_VALUE in data.attrs and isnan(data.attrs[XARRAY_FILL_VALUE]):
-                data.attrs.pop(XARRAY_FILL_VALUE)
-
-            eo_obj: EOObject = EOVariable(
-                name=var_name,
-                data=data,
-                attrs=eov_attrs,
-                **self._eov_kwargs,
+            ds = open_zarr(
+                group_fspath.to_zarr_store(),
+                consolidated=False,
+                decode_cf=False,
+                **self._read_zarr_kwargs,
             )
 
-            if isinstance(eo_obj, EOVariable):
-                # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
-                # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
-                # thus, we need to do the masking on the zarr store
-                if VALID_MIN in eov_attrs or VALID_MAX in eov_attrs or XARRAY_FILL_VALUE in data.attrs:
-                    eo_obj.mask(mask_apply=self._mask_and_scale)
-                if SCALE_FACTOR in data.attrs or ADD_OFFSET in data.attrs:
-                    eo_obj.scale(scale_apply=self._mask_and_scale)
+            # decode inplace the xarray dataset
+            self._decode_xarray_dataset(dataset=ds)
+
+            eo_obj = self._get_eov(var_name=var_name, dataset=ds)
 
             ds.close()
         except Exception as err:
@@ -287,7 +291,6 @@ class EOZarrStore(EOProductStore):
 
         super().open(mode=mode, **kwargs)
         if mode == OpeningMode.OPEN:
-
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
                 pass
@@ -305,8 +308,12 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
-
+        elif mode in [
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]:
             self._delayed_writing = delayed_writing
             self._compressor = compressor
 
@@ -343,7 +350,6 @@ class EOZarrStore(EOProductStore):
         return "unknown"
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
-
         try:
             open_kwargs = kwargs.get("open_kwargs", {})
             eop_kwargs = kwargs.pop("eop_kwargs", {})
@@ -390,7 +396,6 @@ class EOZarrStore(EOProductStore):
 
             # iterate over sub-directories
             for sub_dir in self._iter_sub_dirs(self.url):
-
                 # read data from directory
                 ds = open_zarr(
                     sub_dir.to_zarr_store(),
@@ -398,6 +403,7 @@ class EOZarrStore(EOProductStore):
                     decode_cf=False,
                     **self._read_zarr_kwargs,
                 )
+                # coordinates which are not index coordinates
                 secondary_coords: list[str] = self.__extract_secondary_coords(ds)
 
                 # create current eo_obj based on type
@@ -415,75 +421,20 @@ class EOZarrStore(EOProductStore):
 
                 # get relative path of the current dir compared with the root eo obj
                 root_rel_path = sub_dir.relpath(self.url)
-                # eo_path are alwaus posix paths
+                # eo_path are always posix paths
                 eo_path = Path(root_rel_path).as_posix()
                 # add current eo_obj to the root
                 root_eoobj[eo_path] = eo_obj
 
                 if is_group is True:
-                    # manage datatime64
-                    # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-                    for var_name in ds.variables:
-                        if (
-                            ZARR_EOV_ATTRS in ds[var_name].attrs
-                            and ZARR_DECODE_DATETIME_ATTR in ds[var_name].attrs[ZARR_EOV_ATTRS]
-                        ):
-                            datetime64_dtype = ds[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
-                            if var_name not in ds.coords:
-                                # eovariable
-                                ds[var_name].data = ds[var_name].data.astype(datetime64_dtype)
-                            else:
-                                # coordinates can not be directly converted to a specific dtype
-                                # we need to drop the coordinate convert to specific dtype
-                                # and ultimately reassign the coordinates
-                                # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
-                                ds[var_name].attrs.pop(ZARR_EOV_ATTRS)
-                                tmp_var = ds[var_name].astype(datetime64_dtype)
-                                tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
-                                ds = ds.drop(var_name)
-                                ds.assign_coords({var_name: tmp_var})
-                                ds[var_name] = tmp_var
-
-                        # the cpm does not allow nan in fill_value, hence only xarray can add it
-                        # when mask_and_scale parameter of open_zarr is set to false
-                        # this will break the logic of is_masked, hence we need to pop it
-                        if XARRAY_FILL_VALUE in ds[var_name].attrs:
-                            try:
-                                if isnan(ds[var_name].attrs[XARRAY_FILL_VALUE]):
-                                    ds[var_name].attrs.pop(XARRAY_FILL_VALUE)
-                            except TypeError:
-                                # isnan does not work on non-numeric data
-                                pass
+                    # decode inplace the xarray dataset
+                    self._decode_xarray_dataset(dataset=ds)
 
                     for var_name in ds:
-                        # deserialise eov from xarray.dataarray
-                        eov_attrs = ds[var_name].attrs.pop(ZARR_EOV_ATTRS, {})
-
-                        # eov data should already have coords attached there is no need to keep coordinates attr
-                        # this is also done to keep eov representation harmonized over different data types
-                        if "coordinates" in ds[var_name].attrs:
-                            # retrieve secondary coords and assign them to the data
-                            coords_list = ds[var_name].attrs.pop("coordinates", "").split(" ")
-                            coords_dict = dict()
-                            for coord_name in coords_list:
-                                coords_dict[coord_name] = ds[coord_name]
-                            data = ds[var_name].assign_coords(coords_dict)
-                        else:
-                            data = ds[var_name]
-
                         if var_name not in secondary_coords:
-                            eo_var: EOVariable = EOVariable(
-                                name=var_name,
-                                data=data,
-                                attrs=eov_attrs,
-                                **self._eov_kwargs,
-                            )
-
-                            # in oder to retrieve all attrs from zarr with xarray we need to used decode_cf=False
-                            # however, using this flag will instruct xarray not to perform mask_and_scale within xarray
-                            # thus, we need to do the masking on the zarr store
-                            eo_var.mask(mask_apply=self._mask_and_scale)
-                            eo_var.scale(scale_apply=self._mask_and_scale)
+                            # secondary coordinates are assigned to EOVariables
+                            # hence, they should not be added directly under the EOProduct
+                            eo_var = self._get_eov(var_name=var_name, dataset=ds)
 
                             # add var_name to the eo_path
                             eovar_path = str(PurePosixPath(eo_path) / var_name)
@@ -629,7 +580,12 @@ class EOZarrStore(EOProductStore):
         # recursiverly write sub_groups
         sub_group_prefix_str = sub_group_prefix + "/" if sub_group_prefix is not None else ""
         for sub_group_name, sub_group in eo_obj.groups:
-            self._write_eog(group_anypath, group_fsstore, sub_group, sub_group_prefix_str + sub_group_name)
+            self._write_eog(
+                group_anypath,
+                group_fsstore,
+                sub_group,
+                sub_group_prefix_str + sub_group_name,
+            )
         # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
         if sub_group_prefix is None:
             if self._delayed_writing:
@@ -689,7 +645,12 @@ class EOZarrStore(EOProductStore):
         """
         self.check_is_opened()
 
-        if self._mode not in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
+        if self._mode not in [
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.UPDATE,
+            OpeningMode.APPEND,
+        ]:
             self.LOGGER.warning(
                 f"Functionality not available in current mode: {self._mode}",
                 EOZarrStoreWarning,

@@ -73,7 +73,7 @@ def test_register_empty_dir():
     """Test error is raised when trying to register an non existing dir"""
     dir_path = TEST_DATA_FOLDER / "empty_maps_dir"
     mf = EOPFMappingFactory(mapping_path=None)
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(MappingRegistrationError):
         mf._register_dir(dir_path)
 
 

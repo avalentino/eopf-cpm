@@ -48,6 +48,7 @@ extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
+    "sphinx.ext.autodoc",
     "sphinx_togglebutton",
     "sphinx_inline_tabs",
     "sphinx_panels",

@@ -111,6 +111,7 @@ notebook = [
 doc = [
     "GitPython >= 3.1.41", # deps-sec
     "breathe == 4.35.0",
+    "dacite == 1.8.1",
     "eopf[cluster-plugin]",
     "eopf[notebook]",
     "jupyter-sphinx == 0.4.0", # jupyter-sphinx 0.5.3 depends on sphinx >= 7
@@ -152,12 +153,14 @@ dev = [
 ]
 
 [project.scripts]
-eopf = "eopf.cli:eopf_cli"
+eopf = "eopf.cli.cli:eopf_cli"
 
 [project.entry-points."eopf.cli"]
-trigger = "eopf.triggering.triggers.cli_triggers:EOCLITrigger"
-web-server = "eopf.triggering.services.web_server:EOWebServer"
-kafka-consumer = "eopf.triggering.services.kafka_server:EOKafkaServer"
+trigger = "eopf.cli.cli_triggering_triggers:EOCLITriggeringTrigger"
+web-server = "eopf.cli.services.web_server:EOWebServer"
+kafka-consumer = "eopf.cli.services.kafka_server:EOKafkaServer"
+qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigger"
+
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

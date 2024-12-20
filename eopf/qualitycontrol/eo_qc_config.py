@@ -1,98 +1,47 @@
-import glob
-import json
-import os
-from collections import defaultdict
-from collections.abc import MutableMapping
-from typing import Iterator
+import re
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional, Union
 
+import dacite
+
+import eopf.qualitycontrol.impl  # noqa
+from eopf.common.constants import EOPF_CPM_PATH
+from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.functions_utils import nested_apply
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import (
-    EOQCConfigFactoryAlreadyDefaultConfiguration,
-    EOQCConfigFactoryNoDefaultConfiguration,
+from eopf.exceptions.errors import (
+    EOQCConfigMalformed,
+    EOQCConfigMissing,
+    EOQCInspectionMalformed,
+    EOQCInspectionMissing,
 )
-from eopf.qualitycontrol.eo_qc import (
-    EOQC,
-    EOQCFormula,
-    EOQCProcessingUnitRunner,
-    EOQCValidRange,
+from eopf.qualitycontrol.eo_qc import EOQC
+from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
+
+# Warning do not remove it initialise the factory
+
+EOConfiguration().register_requested_parameter(
+    name="qualitycontrol__folder",
+    default_value=EOPF_CPM_PATH / "qualitycontrol/config/",
+    param_is_optional=False,
+    description="path to the folder where mappings are stored",
 )
 
 
-class EOQCConfig(MutableMapping[str, EOQC]):
-    """Quality control configuration. It contain one or multiple quality check.
+@dataclass
+class EOQCConfig:
+    """
+    EOQC Config definition
 
-    Parameters
-    ----------
-    config_path: str
-        The path to the .json configuration file.
-
-    Attributes
-    ----------
-    _qclist: list[EOQC]
-        The list of the quality check.
-    default : bool
-        Is this quality control configuration the default one ?
     """
 
-    quality_type = defaultdict(
-        lambda: EOQCProcessingUnitRunner,
-        formulas=EOQCFormula,
-        valid_ranges=EOQCValidRange,
-    )
-
-    def __init__(self, config_path: str) -> None:
-        super().__init__()
-        self._qclist = {}
-        self.default = False
-        with open(config_path, "r") as f:
-            qc_config = json.load(f)
-            self.id = qc_config["id"]
-            self.default = qc_config["default"]
-            self.product_type = qc_config["product_type"]
-            self.version = qc_config["version"]
-            if qc_config.get("common_qc", False) is not False:
-                common_qc_paths = os.path.join(EOConfiguration().qualitycontrol__folder, qc_config["common_qc"])
-                with open(common_qc_paths, "r") as w:
-                    common_qc = json.load(w)
-                    for qc_type in common_qc["quality_checks"]:
-                        for qc in common_qc["quality_checks"][qc_type]:
-                            self._qclist[qc["check_id"]] = self.quality_type[qc_type](**qc)
-            for qc_type in qc_config["quality_checks"]:
-                for qc in qc_config["quality_checks"][qc_type]:
-                    self._qclist[qc["check_id"]] = self.quality_type[qc_type](**qc)
-
-    @property
-    def qclist(self) -> dict[str, EOQC]:
-        """quality check list"""
-        return self._qclist
-
-    def __getitem__(self, check_id: str) -> EOQC:
-        return self._qclist[check_id]
-
-    def __setitem__(self, check_id: str, qc: EOQC) -> None:
-        self._qclist[check_id] = qc
-
-    def __delitem__(self, check_id: str) -> None:
-        return self._qclist.__delitem__(check_id)
-
-    def __iter__(self) -> Iterator[str]:
-        return iter(self._qclist)
-
-    def rm_qc(self, check_id: str) -> None:
-        """Remove a check of the quality control configuration.
-
-        Parameters
-        ----------
-        check_id: str
-            ID of the check to remove.
-        """
-        self.__delitem__(check_id)
-
-    def __len__(self) -> int:
-        return len(self._qclist)
+    id: str
+    product_type: str
+    version: str
+    inspection_dict: Mapping[str, EOQC]
 
 
-class EOPQCConfigFactory:
+class EOQCConfigBuilder:
     """Quality control configuration factory. It contain one or multiple quality control configuration.
 
     Attributes
@@ -101,47 +50,56 @@ class EOPQCConfigFactory:
         The list of quality control configuration.
     """
 
-    def __init__(self) -> None:
-        self._configs: dict[str, EOQCConfig] = {}
-        conf = EOConfiguration()
-        qc_configs_paths = glob.glob(f"{conf.qualitycontrol__folder}/*.json")
-        for path_to_config in qc_configs_paths:
-            if not os.path.basename(path_to_config) == "common_qc.json":
-                qc_config = EOQCConfig(path_to_config)
-                self.add_qc_config(qc_config.id, qc_config)
+    PATTERN_REPLACE = r"@@@(\w+)@@@"
 
-    def add_qc_config(self, id: str, config: EOQCConfig) -> None:
-        """Add a quality control configuration to the quality control configuration factory.
-        If the configuration to add is a default one, it check that their is not already one for this product type.
+    def __init__(self, config_folder: Optional[Union[AnyPath, str]] = "default") -> None:
+        # Cache
+        self._configs: dict[str, EOQCConfig] = {}
+        self._inspections: dict[str, EOQC] = {}
+        # Config
+        self._qc_inspection_files = []
+        self._qc_config_files = []
+        # If set to None then no folder registered
+        if config_folder is None:
+            return
+        # Default one
+        if config_folder == "default":
+            qc_base_folder = AnyPath.cast(EOConfiguration().qualitycontrol__folder)
+        else:
+            qc_base_folder = AnyPath.cast(config_folder)
+        if not qc_base_folder.exists() or not qc_base_folder.isdir():
+            raise ValueError(f"No folder found under {qc_base_folder}")
+        self._qc_config_files.extend(
+            [j for j in qc_base_folder.glob("*json") if not j.path.endswith("_inspections.json")],
+        )
+        self._qc_inspection_files.extend(qc_base_folder.glob("*_inspections.json"))
+
+    def add_config_folder(self, config_folder: Union[AnyPath, str]) -> None:
+        """
+        Add a new config folder to look for
 
         Parameters
         ----------
-        id: str
-            ID of the config to add.
-        config: EOQCConfig
-            The config to add.
+        config_folder : Union[AnyPath, str]
 
-        Raises
-        ------
-        EOPCConfigFactoryAlreadyDefaultConfiguration
-            Raise this error when their is already a default configuration for this product type.
+        Returns
+        -------
+
         """
-        # Check if their is not another default configuration for this product
-        if config.default:
-            configs_wpt = self.get_qc_configs(config.product_type)
-            for cfg in configs_wpt:
-                if cfg.default:
-                    raise EOQCConfigFactoryAlreadyDefaultConfiguration(
-                        f"Product type : {config.product_type} already have a default configuration",
-                    )
-        # If ok then add it to the configs
-        self._configs[id] = config
+        config_anypath = AnyPath.cast(config_folder)
+        if not config_anypath.exists() or not config_anypath.isdir():
+            raise ValueError(f"No folder found under {config_anypath}")
+        self._qc_config_files.extend(
+            [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
+        )
+        self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
 
-    def get_qc_configs(self, product_type: str) -> list[EOQCConfig]:
+    def get_qc_config(self, product_type: str, parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """Get all the quality control configuration for a specific product type.
 
         Parameters
         ----------
+        parameters
         product_type: str
             The product type.
 
@@ -150,44 +108,148 @@ class EOPQCConfigFactory:
         list[EOQCConfig]
             The list of quality control configuration for the parameter product type.
         """
-        return [config for config in self._configs.values() if config.product_type == product_type]
+        if product_type in self._configs:
+            return self._configs[product_type]
 
-    def get_default(self, product_type: str) -> EOQCConfig:
-        """Get the default quality control configuration for a specific product type.
+        qc_config_dict = self._find_config(product_type)
+        return self._load_config(qc_config_dict, parameters)
+
+    def load_config(self, config_file: Union[AnyPath, str], parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
+        """
+        Directly load an EOQC config file, no product id lookup
 
         Parameters
         ----------
-        product_type: str
-            The product type.
+        parameters
+        config_file : config file to load
 
         Returns
         -------
         EOQCConfig
-            The default quality control configuration for the parameter product type.
-
-        Raises
-        ------
-        EOPCConfigFactoryNoDefaultConfiguration
-            Raise this error when their is no default configuration for this product type.
         """
-        for config in self._configs.values():
-            if config.default and config.product_type == product_type:
-                return config
-        raise EOQCConfigFactoryNoDefaultConfiguration(
-            f"No default configuration found for product type : {product_type}",
+        config_content = load_json_file(config_file)
+        if "product_type" not in config_content:
+            raise EOQCConfigMalformed(f"No Product type info in {config_file}")
+        if "inspection_list" not in config_content:
+            raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
+
+        return self._load_config(config_content, parameters=parameters)
+
+    def _find_config(self, product_type: str) -> dict[str, Any]:
+        """
+        Find the config file corresponding to the product type, load it and return the dict
+        Parameters
+        ----------
+        product_type : str
+
+        Returns
+        -------
+        JSON of the config loaded as dict
+        """
+        for config_file in self._qc_config_files:
+            config_content = load_json_file(config_file)
+            if "product_type" not in config_content:
+                raise EOQCConfigMalformed(f"No Product type info in {config_file}")
+            if config_content["product_type"] == product_type:
+                if "inspection_list" not in config_content:
+                    raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
+                return config_content
+        raise EOQCConfigMissing(f"No config was found for product_type : {product_type}")
+
+    def _load_config(self, config_dict: dict[str, Any], parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
+        """
+        Load an EOQCConfig based on the dict content
+        Parameters
+        ----------
+        config_dict
+
+        Returns
+        -------
+        An EOQCConfig
+        """
+        inspection_id_list = config_dict["inspection_list"]
+        inspection_dict = {}
+        internal_parameters = {} if parameters is None else parameters
+        for inspection_id in inspection_id_list:
+            if inspection_id in self._inspections:
+                inspection_dict[inspection_id] = self._inspections[inspection_id]
+            else:
+                inspection_json_base = self._find_inspection(inspection_id)
+                try:
+                    inspection_json = EOQCConfigBuilder._replace_parameters(
+                        inspection_json_base,
+                        parameters=internal_parameters,
+                    )
+                except KeyError as e:
+                    raise KeyError(f"Missing replacement parameter for inspection {inspection_id} : {e}") from e
+                if inspection_json["type"] == "group":
+                    for sub_id in inspection_json["inspections"]:
+                        sub_inspection_dict_base = self._find_inspection(sub_id)
+                        try:
+                            sub_inspection_dict = EOQCConfigBuilder._replace_parameters(
+                                sub_inspection_dict_base,
+                                parameters=internal_parameters,
+                            )
+                        except KeyError as e:
+                            raise KeyError(f"Missing replacement parameter for inspection {sub_id} : {e}") from e
+                        sub_inspection_type = EOQCFactory.get_eoqc_type(sub_inspection_dict["type"])
+                        sub_inspection = dacite.from_dict(sub_inspection_type, sub_inspection_dict)
+                        inspection_dict[sub_id] = sub_inspection
+                else:
+                    inspection_type = EOQCFactory.get_eoqc_type(inspection_json["type"])
+                    inspection = dacite.from_dict(inspection_type, inspection_json)
+                    inspection_dict[inspection_id] = inspection
+
+        return EOQCConfig(
+            product_type=config_dict["product_type"],
+            version=config_dict["version"],
+            id=config_dict["id"],
+            inspection_dict=inspection_dict,
         )
 
-    def get_config_by_id(self, id: str) -> EOQCConfig:
-        """Get a quality control configuration with the id.
+    def _find_inspection(self, inspection_id: str) -> dict[str, Any]:
+        for inspection_file in self._qc_inspection_files:
+            inspection_content = load_json_file(inspection_file)
+            if "quality_inspections" not in inspection_content:
+                raise EOQCInspectionMalformed(f"No quality_inspection list in {inspection_file}")
+            for inspection in inspection_content["quality_inspections"]:
+                if inspection["id"] == inspection_id:
+                    return inspection
 
-        Parameters
-        ----------
-        id: str
-            The product id.
+        raise EOQCInspectionMissing(f"No inspection was found for id : {inspection_id}")
 
-        Returns
-        -------
-        EOQCConfig
-            The quality control configuration matching the id parameter.
+    @staticmethod
+    def _replace_parameters(config_dict: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:
+
+        def replace_with_dict_value(text: Any) -> Any:
+            if isinstance(text, str):
+                match = re.fullmatch(EOQCConfigBuilder.PATTERN_REPLACE, text)
+                if match:
+                    key = match.group(1)  # Extract the key (FOO from @@@FOO@@@)
+                    return parameters[key]  # Replace with dict value or leave as is
+            return text
+
+        # Substitute all placeholders in the text
+        return nested_apply(config_dict, replace_with_dict_value)
+
+    @staticmethod
+    def detect_replace_symbol(data: Any) -> bool:
         """
-        return self._configs[id]
+        Recursively checks if any string in a nested dictionary, list, or other structure
+        contains the substring '@@@'.
+        :param data: The data to inspect (can be dict, list, or other structures).
+        :return: True if any string contains '@@@', False otherwise.
+        """
+        if isinstance(data, str):
+            return re.fullmatch(EOQCConfigBuilder.PATTERN_REPLACE, data) is not None  # Check if the string contains @@@
+        if isinstance(data, dict):
+            # Check recursively for all values in the dictionary
+            return any(EOQCConfigBuilder.detect_replace_symbol(value) for value in data.values())
+        if isinstance(data, list):
+            # Check recursively for all elements in the list
+            return any(EOQCConfigBuilder.detect_replace_symbol(item) for item in data)
+        if isinstance(data, tuple):
+            # Check recursively for all elements in the tuple
+            return any(EOQCConfigBuilder.detect_replace_symbol(item) for item in data)
+        # Other data types (int, float, None, etc.) are ignored
+        return False

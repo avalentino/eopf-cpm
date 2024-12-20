@@ -4,16 +4,17 @@ import time
 from abc import ABC
 from collections import namedtuple
 from types import MappingProxyType
-from typing import Any, Mapping
+from typing import Any, Mapping, Union
 
 from xarray.core.datatree import DataTree
 from zarr.errors import GroupNotFoundError
 
 from eopf import EOConfiguration, EOContainer
+from eopf.common import file_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
-from eopf.computing.abstract import AuxiliaryDataFile, DataType, MappingDataType
+from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.daskconfig import DaskContext, init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreCantLoadContainerError,
@@ -24,6 +25,7 @@ from eopf.exceptions.errors import (
 )
 from eopf.logging import EOLogging
 from eopf.product.eo_product import EOProduct
+from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store.zarr import EOZarrStore
 from eopf.triggering.parsers.breakpoint import EOBreakPointParser
 from eopf.triggering.parsers.config import EOConfigConfParser
@@ -33,6 +35,7 @@ from eopf.triggering.parsers.general import EOProcessParser
 from eopf.triggering.parsers.general_configuration import EOGeneralConfigurationParser
 from eopf.triggering.parsers.io import EOIOParser, PathType
 from eopf.triggering.parsers.logging import EOLoggingConfParser
+from eopf.triggering.parsers.qualitycontrol import EOQualityControlParser
 from eopf.triggering.parsers.secrets import EOSecretConfParser
 from eopf.triggering.parsers.workflow import (
     EOProcessorWorkFlow,
@@ -81,6 +84,7 @@ ParsersResults = namedtuple(
         "logging_config",
         "config",
         "secret_files",
+        "eoqc",
     ],
 )
 
@@ -90,6 +94,21 @@ class EORunner(ABC):
 
     def __init__(self) -> None:
         self.logger = EOLogging().get_logger("eopf.triggering.runner")
+
+    def run_from_file(self, payload_file: Union[AnyPath, str]) -> None:
+        """
+
+        Parameters
+        ----------
+        payload_file : yaml payload file
+
+        Returns
+        -------
+        None
+
+        """
+        payload = file_utils.load_yaml_file(payload_file)
+        self.run(payload)
 
     def run(
         self,
@@ -129,6 +148,20 @@ class EORunner(ABC):
             parsers_results.processing_workflow,
         )
 
+        # Instanciate EOQCProcessor
+        if parsers_results.eoqc is not None:
+            self.logger.debug("Instanciating EOQCProcessor")
+            _eoqc_processor: EOQCProcessor = EOQCProcessor(
+                config_folder=parsers_results.eoqc.get("config_folder", "default"),
+                parameters=parsers_results.eoqc.get("parameters"),
+                update_attrs=parsers_results.eoqc.get("update_attrs", True),
+                report_path=parsers_results.eoqc.get("report_path"),
+                config_path=parsers_results.eoqc.get("config_path"),
+                additional_config_folders=parsers_results.eoqc.get("additional_config_folders"),
+            )
+        else:
+            _eoqc_processor = EOQCProcessor()
+
         with dask_context:
             if dask_context is not None:
                 self.logger.info(f"Dask context : {dask_context}")
@@ -142,7 +175,7 @@ class EORunner(ABC):
             # Run the workflow
             outputs = self.run_workflow(io_interpreted_adf, io_opened_products, parsers_results.processing_workflow)
             # Write results
-            self.write_outputs(output_io_products, outputs)
+            self.write_outputs(output_io_products, outputs, _eoqc_processor)
             # End of computation part
             self.logger.info("Computation finished and output products written !")
             # Wait to let the user check the local dask dashboard
@@ -154,12 +187,14 @@ class EORunner(ABC):
     def write_outputs(
         self,
         output_io_products: dict[str, Any],
-        outputs: MappingDataType,
+        outputs: Mapping[str, DataType],
+        eoqc_processor: EOQCProcessor,
     ) -> None:
         """
         Write outputs defined in workflow
         Parameters
         ----------
+        eoqc_processor
         output_io_products : payload output descriptors
         outputs: MappingDataType
          Output keys are constructed as i workflow:
@@ -217,6 +252,10 @@ class EORunner(ABC):
                 self.logger.info(f"EOVariables Dask graphs export requested in {folder}")
                 folder.mkdir(exist_ok=True)
                 eoproduct.export_dask_graph(folder)
+            # Apply qualitycontrol if requested
+            if output_io_param["apply_eoqc"] and isinstance(eoproduct, EOProduct):
+                eoqc_processor.check(eoproduct)
+            # Effectively write it down
             output_store[product_name] = eoproduct
             already_used_output_payload_io_id.append(output_payload_io_id)
 
@@ -449,12 +488,14 @@ class EORunner(ABC):
             EOTriggerWorkflowParser,
             EOIOParser,
             EODaskContextParser,
+            EOQualityControlParser,
         )
         result = EOProcessParser(*parsers).parse(payload)
         # Worflow stuff
         dask_context = result["dask_context"]
         io_config = result["I/O"]
         processing_workflow = result["workflow"]
+        eoqc = result["eoqc"]
 
         return ParsersResults(
             breakpoints=breakpoints,
@@ -465,6 +506,7 @@ class EORunner(ABC):
             logging_config=logging_config,
             config=config,
             secret_files=secret_files,
+            eoqc=eoqc,
         )
 
     def activate_breakpoints(self, io_breakpoint: dict[str, Any]) -> None:

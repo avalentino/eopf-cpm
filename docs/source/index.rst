@@ -42,6 +42,7 @@ Table of contents
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>
    How to use Dask in eopf-cpm ? <dask>
+   Quality Control Processor <qualitycontrol/index>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFD/index>
    Exceptions/Warnings <exceptions>

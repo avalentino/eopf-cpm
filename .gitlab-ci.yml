@@ -412,6 +412,39 @@ deliver-image:
     # The job is only run for the "main" branch and for tags
     - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG
 
+  # This job builds a container image with the CPM to be used with the
+# EOPF Dask cluster
+deliver-windows-image:
+  stage: deploy
+  tags:
+    - Windows
+  image:
+    # Use debug version of kaniko image to have a shell in the image
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  script:
+    # The "latest" tag is used for the "main" branch.
+    # If not, a tag matching the Git tag is used.
+    - |
+      if [[ "${CI_COMMIT_BRANCH}" == "${CI_DEFAULT_BRANCH}" ]]; then
+        tag=""
+        echo "Running on default branch '${CI_DEFAULT_BRANCH}': tag = 'latest'"
+      else
+        tag="${CI_COMMIT_REF_SLUG}"
+        echo "Running on branch '${CI_COMMIT_BRANCH}': tag = ${tag}"
+      fi
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - >-
+      /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile_windows"
+      --build-arg CI_COMMIT_SHA
+      --destination "${CI_REGISTRY_IMAGE}:${tag}_windows"
+  rules:
+    # The job is only run for the "main" branch and for tags
+    - if: ($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH) || $CI_COMMIT_TAG
+
 upload-documentation:
   # This job uploads the generation documentation for tags and
   # the main branch.

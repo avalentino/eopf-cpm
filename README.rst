@@ -6,8 +6,8 @@ EOPF CPM: Earth Observation Platform framework for python developers
 |docstr-coverage|
 
 
- 
-[!WARNING]  
+
+[!WARNING]
 Some dependencies seems to be missing at installation :
  * bs4 : BeautifulSoup4
  * IPython

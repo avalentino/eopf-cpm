@@ -396,7 +396,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 ):
                     mapping_content = load_json_file(mapping_description.path)
                     self._logger.debug(
-                        f"Found {mapping_description.path} for product_type {product_type}",
+                        f"Found {mapping_description.path} for product_type {product_type}"
                         f" with processing_version {processing_version}",
                     )
                     return mapping_content

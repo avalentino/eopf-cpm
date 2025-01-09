@@ -371,8 +371,8 @@ class EOSafeStore(EOProductStore):
                     coord_dims = coord_description["transform"]["dimensions"]
                 else:
                     self._logger.warning(
-                        f'{coord_description["source_path"]} is missing dimensions',
-                        MappingMissingDimensionsWarning,
+                        f'{coord_description["source_path"]} is missing dimensions.'
+                        f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                     )
                     return eov
 
@@ -394,10 +394,12 @@ class EOSafeStore(EOProductStore):
                         coords_attrs[coord_name] = coord.attrs
 
             # warn if no coordinate is assigned, probably the mapping as been defined wrong
+            # pytest patches logging for better test output and stricter argument handling
+            # -> doesn't accept second parameter as message
             if len(coords_dict) == 0:
                 self._logger.warning(
-                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned",
-                    MappingMissingDimensionsWarning,
+                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned."
+                    f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                 )
                 return eov
 
@@ -676,9 +678,14 @@ class EOSafeStore(EOProductStore):
                     else:
                         return eo_obj
             else:
-                self._logger.warning(f"{key} does not exist", EOSafeStoreWarning)
+                self._logger.warning(
+                    f"{key} does not exist. {EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+                )
         else:
-            self._logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+            self._logger.warning(
+                f"EOSafeStore does not support EOGroup get."
+                f"{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+            )
 
         return NONE_EOObj
 

@@ -211,8 +211,8 @@ class EOZarrStore(EOProductStore):
 
         if self._mode != OpeningMode.OPEN:
             self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                EOZarrStoreWarning,
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}."
+                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
             )
             return NONE_EOObj
 
@@ -227,8 +227,8 @@ class EOZarrStore(EOProductStore):
 
         if not var_zarray_fspath.exists():
             self.LOGGER.warning(
-                "Only EOVariables or Products can be retrieved",
-                EOZarrStoreWarning,
+                f"Only EOVariables or Products can be retrieved."
+                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
             )
             return NONE_EOObj
 
@@ -653,8 +653,8 @@ class EOZarrStore(EOProductStore):
             OpeningMode.APPEND,
         ]:
             self.LOGGER.warning(
-                f"Functionality not available in current mode: {self._mode}",
-                EOZarrStoreWarning,
+                f"Functionality not available in current mode: {self._mode}."
+                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
             )
             return
 
@@ -781,8 +781,8 @@ class EOZarrStore(EOProductStore):
 
         if self._mode != OpeningMode.OPEN:
             self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                EOZarrStoreWarning,
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}."
+                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
             )
             return False
 
@@ -805,8 +805,8 @@ class EOZarrStore(EOProductStore):
 
         if self._mode != OpeningMode.OPEN:
             self.LOGGER.warning(
-                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}",
-                EOZarrStoreWarning,
+                f"Functionality available only in mode: {OpeningMode.OPEN} not it current mode: {self._mode}."
+                f"{EOZarrStoreWarning.__name__}: {EOZarrStoreWarning.__doc__}",
             )
             return False
 

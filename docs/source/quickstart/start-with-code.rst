@@ -157,10 +157,10 @@ Write your new product on disk (zarr format)
 
 
 Open an existing product
-------------------------
+-------------------------
 
 - Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
+  (here EOZarrStore).
 
   .. jupyter-execute::
 
@@ -179,21 +179,6 @@ Open an existing product
          # You can now read and use you product
          new_eoproduct.tree()
 
-     # Opening with the parent dir
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
-
-     with EOZarrStore(url=input_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         # name of the folder without .zarr extension
-         new_eoproduct = st.load('new_zarr_product')
-         # You can now read and use you product
-         new_eoproduct.tree()
-         # This also works
-         new_eoproduct = st['new_zarr_product']
-         # you can print the available products in this folder
-         for p in st:
-            print(f"Available product: {p}")
 
 Write your new product in an EOContainer
 --------------------------------------------
@@ -223,7 +208,7 @@ Write your new product in an EOContainer
         # but you can manually use st.close()
 
 Open an existing container
-------------------------
+--------------------------
 
 - Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
   (here EOZarrStore). For products in the container you can either open the container and explore the containing products or open directly

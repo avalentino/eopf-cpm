@@ -372,7 +372,7 @@
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
             "platform": "to_platform(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
-            "mission": "Text(Sentinel-2)",
+            "constellation": "Text(Sentinel-2)",
             "providers": [
                 {
                     "name": "/xmlns:Inventory_Metadata/xmlns:Source",

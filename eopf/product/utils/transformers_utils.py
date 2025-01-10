@@ -186,14 +186,8 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
     # masking
     # retrieve masking parameters and update EOV attrs
     valid_min = parameter.get(VALID_MIN, None)
-    if valid_min is not None:
-        eo_obj.attrs[VALID_MIN] = valid_min
     valid_max = parameter.get(VALID_MAX, None)
-    if valid_max is not None:
-        eo_obj.attrs[VALID_MAX] = valid_max
     fill_value = parameter.get(FILL_VALUE, None)
-    if fill_value is not None:
-        eo_obj.attrs[FILL_VALUE] = fill_value
 
     if mask_and_scale_apply is True:
         # apply masking
@@ -202,34 +196,31 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         # do not apply masking but update EOV._data.attrs
         if valid_min is not None:
             eo_obj._data.attrs[VALID_MIN] = valid_min
+            eo_obj._attrs[VALID_MIN] = valid_min
         if valid_max is not None:
             eo_obj._data.attrs[VALID_MAX] = valid_max
+            eo_obj._attrs[VALID_MAX] = valid_max
         if fill_value is not None:
             eo_obj._data.attrs[XARRAY_FILL_VALUE] = fill_value
+            eo_obj._attrs[FILL_VALUE] = fill_value
 
     # scaling
     # retrieve scaling parameters and update EOV attrs
     scale_factor = parameter.get(SCALE_FACTOR, None)
-    if scale_factor is not None:
-        eo_obj.attrs[SCALE_FACTOR] = scale_factor
     add_offset = parameter.get(ADD_OFFSET, None)
-    if add_offset is not None:
-        eo_obj.attrs[ADD_OFFSET] = add_offset
     target_dtype = parameter.get(TARGET_DTYPE, None)
-    if target_dtype is not None:
-        eo_obj.attrs[TARGET_DTYPE] = target_dtype
 
     if mask_and_scale_apply is True:
         # apply scaling
         eo_obj.scale(scale_factor, add_offset, target_dtype=target_dtype, scale_apply=mask_and_scale_apply)
     else:
-        # do not apply scalling but update EOV._data.attrs
+        # do not apply scalling but update EOV._data.attrs and EOV._attrs to allow future scaling
         if scale_factor is not None:
             eo_obj._data.attrs[SCALE_FACTOR] = scale_factor
+            eo_obj._attrs[SCALE_FACTOR] = scale_factor
         if add_offset is not None:
             eo_obj._data.attrs[ADD_OFFSET] = add_offset
-        if target_dtype is not None:
-            eo_obj._data.attrs[TARGET_DTYPE] = target_dtype
+            eo_obj._attrs[ADD_OFFSET] = add_offset
 
     return eo_obj
 

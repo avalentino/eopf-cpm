@@ -17,7 +17,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.daskconfig import DaskContext, init_from_eo_configuration
 from eopf.exceptions.errors import (
-    EOStoreCantLoadContainerError,
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
     StoreLoadFailure,
@@ -343,17 +342,7 @@ class EORunner(ABC):
                         dt = product.to_datatree()
                         io_opened_products[product_id] = dt
                 else:
-                    try:
-                        # First try to open it as container only if zarr store
-                        if input_product["store_class"] == EOZarrStore:
-                            product = input_product["store_class"](url=input_produt_anypath).load_container(
-                                input_product["id"],
-                            )
-                        else:
-                            product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
-                    except EOStoreCantLoadContainerError:
-                        # Then try to open it as product
-                        product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
+                    product = input_product["store_class"](url=input_produt_anypath).load(input_product["id"])
                     io_opened_products[product_id] = product
             except (StoreLoadFailure, EOStoreInvalidPathError, GroupNotFoundError) as err:
                 if product_id in processing_workflow.requested_io_inputs:

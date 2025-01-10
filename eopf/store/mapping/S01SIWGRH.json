@@ -1145,26 +1145,23 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
-                "target_path": "{{product_name}}/conditions/antenna_pattern/slant_range_time",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
+            "target_path": "coords:antenna_pattern:slant_range_time",
+            "accessor_id": "xmlsinglefile",
+            "accessor_config": {
+                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+            },
+            "transform": {
+                "attributes": {
+                    "long_name": "two-way slant range time to sample",
+                    "dtype": "<f8",
+                    "units": "s",
+                    "dimensions": "azimuth_time slant_range_time"
                 },
-                "coords_namespace": "antenna_pattern",
-                "transform": {
-                    "attributes": {
-                        "long_name": "two-way slant range time to sample",
-                        "units": "s",
-                        "dtype": "<f8",
-                        "dimensions": "azimuth_time slant_range_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
-                    ]
-                }
+                "dimensions": [
+                    "azimuth_time",
+                    "slant_range_time"
+                ]
             }
         },
         {

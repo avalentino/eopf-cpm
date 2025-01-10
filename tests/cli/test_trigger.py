@@ -334,7 +334,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
     output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load_container("test")
+        loaded_prod = st.load("test")
         assert len(loaded_prod) > 0
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
@@ -346,7 +346,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         for pf in prod_brkp:
             if EOZarrStore.guess_can_read(pf):
                 with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load_container("test")
+                    loaded_prod = st.load("test")
                     assert len(loaded_prod) != 0
 
 

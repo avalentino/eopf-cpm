@@ -17,7 +17,12 @@ import numpy as np
 from deepdiff import DeepDiff
 
 from eopf.common import date_utils
-from eopf.common.constants import DEEP_DIFF_IGNORE_TYPE_IN_GROUPS, EOPF_CPM_PATH
+from eopf.common.constants import (
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPF_CPM_PATH,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
 from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
@@ -429,7 +434,7 @@ class EOContainer(EOObject):
 
     def _declare_as_container(self) -> None:
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf_category", "eocontainer")
+        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
 
     def _add_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
         link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
@@ -459,7 +464,7 @@ class EOContainer(EOObject):
             return (
                 "links" in objwithattr.attrs["stac_discovery"]
                 and isinstance(objwithattr.attrs["stac_discovery"]["links"], list)
-                and objwithattr.attrs["other_metadata"]["eopf_category"] == "eocontainer"
+                and objwithattr.attrs["other_metadata"][EOPF_CATEGORY_ATTR] == EOCONTAINER_CATEGORY
             )
         except KeyError:
             return False

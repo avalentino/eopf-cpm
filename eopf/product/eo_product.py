@@ -11,7 +11,9 @@ from xarray.core.datatree import DataTree
 from eopf.common import date_utils
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+    EOPF_CATEGORY_ATTR,
     EOPF_CPM_PATH,
+    EOPRODUCT_CATEGORY,
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
@@ -523,7 +525,7 @@ class EOProduct(EOGroup):
             )
 
     def _declare_as_product(self) -> None:
-        self._attrs.setdefault("other_metadata", dict()).setdefault("eopf_category", "eoproduct")
+        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
 
     # docstr-coverage: inherited
     def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
@@ -644,6 +646,9 @@ class EOProduct(EOGroup):
 
         for key in self.short_names:
             eo_var = self.get(key)
+            # TMP FIX: untill the update of short_names
+            if eo_var is None:
+                eo_var = self.get(key.strip("/"))
             if eo_var is not None:
                 eo_var.attrs[SHORT_NAME] = key
 

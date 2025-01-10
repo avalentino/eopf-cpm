@@ -147,28 +147,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         ...
 
     @abstractmethod
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        """
-        Creates and returns an EOContainer
-
-        Parameters
-        ----------
-        name: str
-            Name of the EOContainer
-        kwargs:
-            eop_kwargs: EOProduct init kwargs
-            open_kwargs: kwargs for the open function, if open is not called previously
-
-        Raises
-        -------
-        StoreLoadFailure
-
-        Returns
-        -------
-        EOContainer
-        """
-
-    @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """Update attrs in the store
 

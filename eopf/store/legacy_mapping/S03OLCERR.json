@@ -325,7 +325,6 @@
             }
         },
         {
-            "short_name": "oa01_radiance",
             "target_path": "/measurements/image/oa01_radiance",
             "source_path": "Oa01_radiance.nc:Oa01_radiance",
             "accessor_id": "netcdf",
@@ -352,7 +351,6 @@
             }
         },
         {
-            "short_name": "oa02_radiance",
             "target_path": "/measurements/image/oa02_radiance",
             "source_path": "Oa02_radiance.nc:Oa02_radiance",
             "accessor_id": "netcdf",
@@ -379,7 +377,6 @@
             }
         },
         {
-            "short_name": "oa03_radiance",
             "target_path": "/measurements/image/oa03_radiance",
             "source_path": "Oa03_radiance.nc:Oa03_radiance",
             "accessor_id": "netcdf",
@@ -406,7 +403,6 @@
             }
         },
         {
-            "short_name": "oa04_radiance",
             "target_path": "/measurements/image/oa04_radiance",
             "source_path": "Oa04_radiance.nc:Oa04_radiance",
             "accessor_id": "netcdf",
@@ -433,7 +429,6 @@
             }
         },
         {
-            "short_name": "oa05_radiance",
             "target_path": "/measurements/image/oa05_radiance",
             "source_path": "Oa05_radiance.nc:Oa05_radiance",
             "accessor_id": "netcdf",
@@ -460,7 +455,6 @@
             }
         },
         {
-            "short_name": "oa06_radiance",
             "target_path": "/measurements/image/oa06_radiance",
             "source_path": "Oa06_radiance.nc:Oa06_radiance",
             "accessor_id": "netcdf",
@@ -487,7 +481,6 @@
             }
         },
         {
-            "short_name": "oa07_radiance",
             "target_path": "/measurements/image/oa07_radiance",
             "source_path": "Oa07_radiance.nc:Oa07_radiance",
             "accessor_id": "netcdf",
@@ -514,7 +507,6 @@
             }
         },
         {
-            "short_name": "oa08_radiance",
             "target_path": "/measurements/image/oa08_radiance",
             "source_path": "Oa08_radiance.nc:Oa08_radiance",
             "accessor_id": "netcdf",
@@ -541,7 +533,6 @@
             }
         },
         {
-            "short_name": "oa09_radiance",
             "target_path": "/measurements/image/oa09_radiance",
             "source_path": "Oa09_radiance.nc:Oa09_radiance",
             "accessor_id": "netcdf",
@@ -568,7 +559,6 @@
             }
         },
         {
-            "short_name": "oa10_radiance",
             "target_path": "/measurements/image/oa10_radiance",
             "source_path": "Oa10_radiance.nc:Oa10_radiance",
             "accessor_id": "netcdf",
@@ -595,7 +585,6 @@
             }
         },
         {
-            "short_name": "oa11_radiance",
             "target_path": "/measurements/image/oa11_radiance",
             "source_path": "Oa11_radiance.nc:Oa11_radiance",
             "accessor_id": "netcdf",
@@ -622,7 +611,6 @@
             }
         },
         {
-            "short_name": "oa12_radiance",
             "target_path": "/measurements/image/oa12_radiance",
             "source_path": "Oa12_radiance.nc:Oa12_radiance",
             "accessor_id": "netcdf",
@@ -649,7 +637,6 @@
             }
         },
         {
-            "short_name": "oa13_radiance",
             "target_path": "/measurements/image/oa13_radiance",
             "source_path": "Oa13_radiance.nc:Oa13_radiance",
             "accessor_id": "netcdf",
@@ -676,7 +663,6 @@
             }
         },
         {
-            "short_name": "oa14_radiance",
             "target_path": "/measurements/image/oa14_radiance",
             "source_path": "Oa14_radiance.nc:Oa14_radiance",
             "accessor_id": "netcdf",
@@ -703,7 +689,6 @@
             }
         },
         {
-            "short_name": "oa15_radiance",
             "target_path": "/measurements/image/oa15_radiance",
             "source_path": "Oa15_radiance.nc:Oa15_radiance",
             "accessor_id": "netcdf",
@@ -730,7 +715,6 @@
             }
         },
         {
-            "short_name": "oa16_radiance",
             "target_path": "/measurements/image/oa16_radiance",
             "source_path": "Oa16_radiance.nc:Oa16_radiance",
             "accessor_id": "netcdf",
@@ -757,7 +741,6 @@
             }
         },
         {
-            "short_name": "oa17_radiance",
             "target_path": "/measurements/image/oa17_radiance",
             "source_path": "Oa17_radiance.nc:Oa17_radiance",
             "accessor_id": "netcdf",
@@ -784,7 +767,6 @@
             }
         },
         {
-            "short_name": "oa18_radiance",
             "target_path": "/measurements/image/oa18_radiance",
             "source_path": "Oa18_radiance.nc:Oa18_radiance",
             "accessor_id": "netcdf",
@@ -811,7 +793,6 @@
             }
         },
         {
-            "short_name": "oa19_radiance",
             "target_path": "/measurements/image/oa19_radiance",
             "source_path": "Oa19_radiance.nc:Oa19_radiance",
             "accessor_id": "netcdf",
@@ -838,7 +819,6 @@
             }
         },
         {
-            "short_name": "oa20_radiance",
             "target_path": "/measurements/image/oa20_radiance",
             "source_path": "Oa20_radiance.nc:Oa20_radiance",
             "accessor_id": "netcdf",
@@ -865,7 +845,6 @@
             }
         },
         {
-            "short_name": "oa21_radiance",
             "target_path": "/measurements/image/oa21_radiance",
             "source_path": "Oa21_radiance.nc:Oa21_radiance",
             "accessor_id": "netcdf",
@@ -892,7 +871,6 @@
             }
         },
         {
-            "short_name": "quality_flags",
             "target_path": "/quality/image/quality_flags",
             "source_path": "qualityFlags.nc:quality_flags",
             "accessor_id": "netcdf",
@@ -927,7 +905,6 @@
             }
         },
         {
-            "short_name": "oa01_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa01_radiance_unc",
             "source_path": "Oa01_radiance_unc.nc:Oa01_radiance_unc",
@@ -955,7 +932,6 @@
             }
         },
         {
-            "short_name": "oa02_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa02_radiance_unc",
             "source_path": "Oa02_radiance_unc.nc:Oa02_radiance_unc",
@@ -983,7 +959,6 @@
             }
         },
         {
-            "short_name": "oa03_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa03_radiance_unc",
             "source_path": "Oa03_radiance_unc.nc:Oa03_radiance_unc",
@@ -1011,7 +986,6 @@
             }
         },
         {
-            "short_name": "oa04_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa04_radiance_unc",
             "source_path": "Oa04_radiance_unc.nc:Oa04_radiance_unc",
@@ -1039,7 +1013,6 @@
             }
         },
         {
-            "short_name": "oa05_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa05_radiance_unc",
             "source_path": "Oa05_radiance_unc.nc:Oa05_radiance_unc",
@@ -1067,7 +1040,6 @@
             }
         },
         {
-            "short_name": "oa06_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa06_radiance_unc",
             "source_path": "Oa06_radiance_unc.nc:Oa06_radiance_unc",
@@ -1095,7 +1067,6 @@
             }
         },
         {
-            "short_name": "oa07_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa07_radiance_unc",
             "source_path": "Oa07_radiance_unc.nc:Oa07_radiance_unc",
@@ -1123,7 +1094,6 @@
             }
         },
         {
-            "short_name": "oa08_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa08_radiance_unc",
             "source_path": "Oa08_radiance_unc.nc:Oa08_radiance_unc",
@@ -1151,7 +1121,6 @@
             }
         },
         {
-            "short_name": "oa09_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa09_radiance_unc",
             "source_path": "Oa09_radiance_unc.nc:Oa09_radiance_unc",
@@ -1179,7 +1148,6 @@
             }
         },
         {
-            "short_name": "oa10_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa10_radiance_unc",
             "source_path": "Oa10_radiance_unc.nc:Oa10_radiance_unc",
@@ -1207,7 +1175,6 @@
             }
         },
         {
-            "short_name": "oa11_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa11_radiance_unc",
             "source_path": "Oa11_radiance_unc.nc:Oa11_radiance_unc",
@@ -1235,7 +1202,6 @@
             }
         },
         {
-            "short_name": "oa12_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa12_radiance_unc",
             "source_path": "Oa12_radiance_unc.nc:Oa12_radiance_unc",
@@ -1263,7 +1229,6 @@
             }
         },
         {
-            "short_name": "oa13_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa13_radiance_unc",
             "source_path": "Oa13_radiance_unc.nc:Oa13_radiance_unc",
@@ -1291,7 +1256,6 @@
             }
         },
         {
-            "short_name": "oa14_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa14_radiance_unc",
             "source_path": "Oa14_radiance_unc.nc:Oa14_radiance_unc",
@@ -1319,7 +1283,6 @@
             }
         },
         {
-            "short_name": "oa15_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa15_radiance_unc",
             "source_path": "Oa15_radiance_unc.nc:Oa15_radiance_unc",
@@ -1347,7 +1310,6 @@
             }
         },
         {
-            "short_name": "oa16_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa16_radiance_unc",
             "source_path": "Oa16_radiance_unc.nc:Oa16_radiance_unc",
@@ -1375,7 +1337,6 @@
             }
         },
         {
-            "short_name": "oa17_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa17_radiance_unc",
             "source_path": "Oa17_radiance_unc.nc:Oa17_radiance_unc",
@@ -1403,7 +1364,6 @@
             }
         },
         {
-            "short_name": "oa18_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa18_radiance_unc",
             "source_path": "Oa18_radiance_unc.nc:Oa18_radiance_unc",
@@ -1431,7 +1391,6 @@
             }
         },
         {
-            "short_name": "oa19_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa19_radiance_unc",
             "source_path": "Oa19_radiance_unc.nc:Oa19_radiance_unc",
@@ -1459,7 +1418,6 @@
             }
         },
         {
-            "short_name": "oa20_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa20_radiance_unc",
             "source_path": "Oa20_radiance_unc.nc:Oa20_radiance_unc",
@@ -1487,7 +1445,6 @@
             }
         },
         {
-            "short_name": "oa21_radiance_unc",
             "is_optional": true,
             "target_path": "/quality/image/oa21_radiance_unc",
             "source_path": "Oa21_radiance_unc.nc:Oa21_radiance_unc",
@@ -1515,7 +1472,6 @@
             }
         },
         {
-            "short_name": "oaa",
             "target_path": "/conditions/geometry/oaa",
             "source_path": "tie_geometries.nc:OAA",
             "accessor_id": "netcdf",
@@ -1547,7 +1503,6 @@
             }
         },
         {
-            "short_name": "oza",
             "target_path": "/conditions/geometry/oza",
             "source_path": "tie_geometries.nc:OZA",
             "accessor_id": "netcdf",
@@ -1579,7 +1534,6 @@
             }
         },
         {
-            "short_name": "saa",
             "target_path": "/conditions/geometry/saa",
             "source_path": "tie_geometries.nc:SAA",
             "accessor_id": "netcdf",
@@ -1611,7 +1565,6 @@
             }
         },
         {
-            "short_name": "sza",
             "target_path": "/conditions/geometry/sza",
             "source_path": "tie_geometries.nc:SZA",
             "accessor_id": "netcdf",
@@ -1643,7 +1596,6 @@
             }
         },
         {
-            "short_name": "altitude",
             "target_path": "/conditions/geometry/altitude",
             "source_path": "geo_coordinates.nc:altitude",
             "accessor_id": "netcdf",
@@ -1669,7 +1621,6 @@
             }
         },
         {
-            "short_name": "atmospheric_temperature_profile",
             "target_path": "/conditions/meteo/atmospheric_temperature_profile",
             "source_path": "tie_meteo.nc:atmospheric_temperature_profile",
             "accessor_id": "netcdf",
@@ -1715,7 +1666,6 @@
             }
         },
         {
-            "short_name": "horizontal_wind",
             "target_path": "/conditions/meteo/horizontal_wind",
             "source_path": "tie_meteo.nc:horizontal_wind",
             "accessor_id": "netcdf",
@@ -1760,7 +1710,6 @@
             }
         },
         {
-            "short_name": "humidity",
             "target_path": "/conditions/meteo/humidity",
             "source_path": "tie_meteo.nc:humidity",
             "accessor_id": "netcdf",
@@ -1792,7 +1741,6 @@
             }
         },
         {
-            "short_name": "sea_level_pressure",
             "target_path": "/conditions/meteo/sea_level_pressure",
             "source_path": "tie_meteo.nc:sea_level_pressure",
             "accessor_id": "netcdf",
@@ -1824,7 +1772,6 @@
             }
         },
         {
-            "short_name": "total_columnar_water_vapour",
             "target_path": "/conditions/meteo/total_columnar_water_vapour",
             "source_path": "tie_meteo.nc:total_columnar_water_vapour",
             "accessor_id": "netcdf",
@@ -1856,7 +1803,6 @@
             }
         },
         {
-            "short_name": "total_ozone",
             "target_path": "/conditions/meteo/total_ozone",
             "source_path": "tie_meteo.nc:total_ozone",
             "accessor_id": "netcdf",
@@ -1888,7 +1834,6 @@
             }
         },
         {
-            "short_name": "fwhm",
             "target_path": "/conditions/instrument/fwhm",
             "source_path": "instrument_data.nc:FWHM",
             "accessor_id": "netcdf",
@@ -1912,7 +1857,6 @@
             }
         },
         {
-            "short_name": "lambda0",
             "target_path": "/conditions/instrument/lambda0",
             "source_path": "instrument_data.nc:lambda0",
             "accessor_id": "netcdf",
@@ -1936,7 +1880,6 @@
             }
         },
         {
-            "short_name": "relative_spectral_covariance",
             "target_path": "/conditions/instrument/relative_spectral_covariance",
             "source_path": "instrument_data.nc:relative_spectral_covariance",
             "accessor_id": "netcdf",
@@ -1954,7 +1897,6 @@
             }
         },
         {
-            "short_name": "solar_flux",
             "target_path": "/conditions/instrument/solar_flux",
             "source_path": "instrument_data.nc:solar_flux",
             "accessor_id": "netcdf",

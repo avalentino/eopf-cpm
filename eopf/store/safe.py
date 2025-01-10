@@ -4,10 +4,16 @@ from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
-from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPRODUCT_CATEGORY,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+)
 from eopf.common.file_utils import AnyPath
 
 # Warning : do not remove this is the factory registry mechanism
@@ -22,11 +28,7 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import (
-    EOPFDeprecated,
-    EOSafeStoreWarning,
-    MappingMissingDimensionsWarning,
-)
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
@@ -414,7 +416,20 @@ class EOSafeStore(EOProductStore):
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
-        return eov._init_similar(data_with_coord)
+        ret_eov = eov._init_similar(data_with_coord)
+        for coord_name in ret_eov.coords:
+            if (
+                EOV_IS_SCALED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_SCALED] is True
+            ):
+                ret_eov._attrs[EOV_IS_SCALED] = True
+            if (
+                EOV_IS_MASKED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_MASKED] is True
+            ):
+                ret_eov._attrs[EOV_IS_MASKED] = True
+
+        return ret_eov
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """
@@ -922,15 +937,11 @@ class EOSafeStore(EOProductStore):
 
         return dict_a
 
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        warn("Deprecated method, use load method; ", EOPFDeprecated)
-        return EOContainer("empty")
-
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
-        if "other_metadata" in attrs and "eopf_category" in attrs["other_metadata"]:
-            if attrs["other_metadata"]["eopf_category"] in ("eocontainer", "eoproduct"):
-                return attrs["other_metadata"]["eopf_category"]
+        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:

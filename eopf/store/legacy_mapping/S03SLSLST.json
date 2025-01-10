@@ -132,7 +132,6 @@
             }
         },
         {
-            "short_name": "elevation_in",
             "target_path": "/conditions/geometry/elevation_in",
             "source_path": "geodetic_in.nc:elevation_in",
             "accessor_id": "netcdf",
@@ -412,7 +411,6 @@
             }
         },
         {
-            "short_name": "elevation_orphan_in",
             "target_path": "/conditions/orphan/elevation_orphan_in",
             "source_path": "geodetic_in.nc:elevation_orphan_in",
             "accessor_id": "netcdf",
@@ -509,7 +507,6 @@
             }
         },
         {
-            "short_name": "cloud_in",
             "target_path": "/quality/inadir/cloud_in",
             "source_path": "flags_in.nc:cloud_in",
             "accessor_id": "netcdf",
@@ -552,7 +549,6 @@
             }
         },
         {
-            "short_name": "confidence_in",
             "target_path": "/quality/inadir/confidence_in",
             "source_path": "flags_in.nc:confidence_in",
             "accessor_id": "netcdf",
@@ -595,7 +591,6 @@
             }
         },
         {
-            "short_name": "pointing_in",
             "target_path": "/quality/inadir/pointing_in",
             "source_path": "flags_in.nc:pointing_in",
             "accessor_id": "netcdf",
@@ -630,7 +625,6 @@
             }
         },
         {
-            "short_name": "cloud_orphan_in",
             "target_path": "/quality/orphan/cloud_orphan_in",
             "source_path": "flags_in.nc:cloud_orphan_in",
             "accessor_id": "netcdf",
@@ -673,7 +667,6 @@
             }
         },
         {
-            "short_name": "confidence_orphan_in",
             "target_path": "/quality/orphan/confidence_orphan_in",
             "source_path": "flags_in.nc:confidence_orphan_in",
             "accessor_id": "netcdf",
@@ -716,7 +709,6 @@
             }
         },
         {
-            "short_name": "pointing_orphan_in",
             "target_path": "/quality/orphan/pointing_orphan_in",
             "source_path": "flags_in.nc:pointing_orphan_in",
             "accessor_id": "netcdf",
@@ -781,7 +773,6 @@
             }
         },
         {
-            "short_name": "sat_azimuth_tn",
             "target_path": "/conditions/geometry/sat_azimuth_tn",
             "source_path": "geometry_tn.nc:sat_azimuth_tn",
             "accessor_id": "netcdf",
@@ -808,7 +799,6 @@
             }
         },
         {
-            "short_name": "sat_path_tn",
             "target_path": "/conditions/geometry/sat_path_tn",
             "source_path": "geometry_tn.nc:sat_path_tn",
             "accessor_id": "netcdf",
@@ -834,7 +824,6 @@
             }
         },
         {
-            "short_name": "sat_zenith_tn",
             "target_path": "/conditions/geometry/sat_zenith_tn",
             "source_path": "geometry_tn.nc:sat_zenith_tn",
             "accessor_id": "netcdf",
@@ -861,7 +850,6 @@
             }
         },
         {
-            "short_name": "solar_azimuth_tn",
             "target_path": "/conditions/geometry/solar_azimuth_tn",
             "source_path": "geometry_tn.nc:solar_azimuth_tn",
             "accessor_id": "netcdf",
@@ -888,7 +876,6 @@
             }
         },
         {
-            "short_name": "solar_path_tn",
             "target_path": "/conditions/geometry/solar_path_tn",
             "source_path": "geometry_tn.nc:solar_path_tn",
             "accessor_id": "netcdf",
@@ -914,7 +901,6 @@
             }
         },
         {
-            "short_name": "solar_zenith_tn",
             "target_path": "/conditions/geometry/solar_zenith_tn",
             "source_path": "geometry_tn.nc:solar_zenith_tn",
             "accessor_id": "netcdf",
@@ -941,7 +927,6 @@
             }
         },
         {
-            "short_name": "detector_in",
             "target_path": "/conditions/processing/detector_in",
             "source_path": "indices_in.nc:detector_in",
             "accessor_id": "netcdf",
@@ -969,7 +954,6 @@
             }
         },
         {
-            "short_name": "pixel_in",
             "target_path": "/conditions/processing/pixel_in",
             "source_path": "indices_in.nc:pixel_in",
             "accessor_id": "netcdf",
@@ -997,7 +981,6 @@
             }
         },
         {
-            "short_name": "scan_in",
             "target_path": "/conditions/processing/scan_in",
             "source_path": "indices_in.nc:scan_in",
             "accessor_id": "netcdf",
@@ -1025,7 +1008,6 @@
             }
         },
         {
-            "short_name": "detector_orphan_in",
             "target_path": "/conditions/orphan/detector_orphan_in",
             "source_path": "indices_in.nc:detector_orphan_in",
             "accessor_id": "netcdf",
@@ -1052,7 +1034,6 @@
             }
         },
         {
-            "short_name": "pixel_orphan_in",
             "target_path": "/conditions/orphan/pixel_orphan_in",
             "source_path": "indices_in.nc:pixel_orphan_in",
             "accessor_id": "netcdf",
@@ -1079,7 +1060,6 @@
             }
         },
         {
-            "short_name": "scan_orphan_in",
             "target_path": "/conditions/orphan/scan_orphan_in",
             "source_path": "indices_in.nc:scan_orphan_in",
             "accessor_id": "netcdf",
@@ -1106,7 +1086,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_atm",
             "target_path": "/quality/inadir/lst_uncertainty_atm",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM",
             "accessor_id": "netcdf",
@@ -1138,7 +1117,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_geo",
             "target_path": "/quality/inadir/lst_uncertainty_geo",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO",
             "accessor_id": "netcdf",
@@ -1170,7 +1148,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_sf",
             "target_path": "/quality/inadir/lst_uncertainty_sf",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF",
             "accessor_id": "netcdf",
@@ -1202,7 +1179,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_t",
             "target_path": "/quality/inadir/lst_uncertainty_t",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT",
             "accessor_id": "netcdf",
@@ -1234,7 +1210,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_random",
             "target_path": "/quality/inadir/lst_uncertainty_random",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random",
             "accessor_id": "netcdf",
@@ -1266,7 +1241,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_sys",
             "target_path": "/quality/inadir/lst_uncertainty_sys",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys",
             "accessor_id": "netcdf",
@@ -1298,7 +1272,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_atm_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_atm_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locATM_orphan",
             "accessor_id": "netcdf",
@@ -1330,7 +1303,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_geo_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_geo_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locGEO_orphan",
             "accessor_id": "netcdf",
@@ -1362,7 +1334,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_sf_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_sf_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locSF_orphan",
             "accessor_id": "netcdf",
@@ -1394,7 +1365,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_t_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_t_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_locT_orphan",
             "accessor_id": "netcdf",
@@ -1426,7 +1396,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_random_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_random_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_random_orphan",
             "accessor_id": "netcdf",
@@ -1458,7 +1427,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_sys_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_sys_orphan",
             "source_path": "LST_ancillary_ds.nc:LST_uncertainty_sys_orphan",
             "accessor_id": "netcdf",
@@ -1490,7 +1458,6 @@
             }
         },
         {
-            "short_name": "ndvi",
             "target_path": "/conditions/auxiliary/ndvi",
             "source_path": "LST_ancillary_ds.nc:NDVI",
             "accessor_id": "netcdf",
@@ -1523,7 +1490,6 @@
             }
         },
         {
-            "short_name": "tcwv",
             "target_path": "/conditions/ancillary/tcwv",
             "source_path": "LST_ancillary_ds.nc:TCWV",
             "accessor_id": "netcdf",
@@ -1557,7 +1523,6 @@
             }
         },
         {
-            "short_name": "biome",
             "target_path": "/conditions/ancillary/biome",
             "source_path": "LST_ancillary_ds.nc:biome",
             "accessor_id": "netcdf",
@@ -1614,7 +1579,6 @@
             }
         },
         {
-            "short_name": "validation",
             "target_path": "/conditions/ancillary/validation",
             "source_path": "LST_ancillary_ds.nc:validation",
             "accessor_id": "netcdf",
@@ -1638,7 +1602,6 @@
             }
         },
         {
-            "short_name": "fraction",
             "target_path": "/conditions/ancillary/fraction",
             "source_path": "LST_ancillary_ds.nc:fraction",
             "accessor_id": "netcdf",
@@ -1671,7 +1634,6 @@
             }
         },
         {
-            "short_name": "ndvi_orphan",
             "target_path": "/conditions/orphan/ndvi_orphan",
             "source_path": "LST_ancillary_ds.nc:NDVI_orphan",
             "accessor_id": "netcdf",
@@ -1703,7 +1665,6 @@
             }
         },
         {
-            "short_name": "tcwv_orphan",
             "target_path": "/conditions/orphan/tcwv_orphan",
             "source_path": "LST_ancillary_ds.nc:TCWV_orphan",
             "accessor_id": "netcdf",
@@ -1736,7 +1697,6 @@
             }
         },
         {
-            "short_name": "biome_orphan",
             "target_path": "/conditions/orphan/biome_orphan",
             "source_path": "LST_ancillary_ds.nc:biome_orphan",
             "accessor_id": "netcdf",
@@ -1762,7 +1722,6 @@
             }
         },
         {
-            "short_name": "fraction_orphan",
             "target_path": "/conditions/orphan/fraction_orphan",
             "source_path": "LST_ancillary_ds.nc:fraction_orphan",
             "accessor_id": "netcdf",
@@ -1794,8 +1753,7 @@
             }
         },
         {
-            "short_name": "t_series",
-            "target_path": "/conditions/meteo/t_series",
+            "target_path": "coords:t_series",
             "source_path": "met_tx.nc:t_series",
             "accessor_id": "netcdf",
             "transform": {
@@ -1816,7 +1774,6 @@
             }
         },
         {
-            "short_name": "cloud_fraction_tp",
             "target_path": "/conditions/meteo/cloud_fraction_tp",
             "source_path": "met_tx.nc:cloud_fraction_tx",
             "accessor_id": "netcdf",
@@ -1851,7 +1808,6 @@
             }
         },
         {
-            "short_name": "dew_point_tp",
             "target_path": "/conditions/meteo/dew_point_tp",
             "source_path": "met_tx.nc:dew_point_tx",
             "accessor_id": "netcdf",
@@ -1890,7 +1846,6 @@
             }
         },
         {
-            "short_name": "east_west_stress_tp",
             "target_path": "/conditions/meteo/east_west_stress_tp",
             "source_path": "met_tx.nc:east_west_stress_tx",
             "accessor_id": "netcdf",
@@ -1918,7 +1873,6 @@
             }
         },
         {
-            "short_name": "latent_heat_tp",
             "target_path": "/conditions/meteo/latent_heat_tp",
             "source_path": "met_tx.nc:latent_heat_tx",
             "accessor_id": "netcdf",
@@ -1946,7 +1900,6 @@
             }
         },
         {
-            "short_name": "north_south_stress_tp",
             "target_path": "/conditions/meteo/north_south_stress_tp",
             "source_path": "met_tx.nc:north_south_stress_tx",
             "accessor_id": "netcdf",
@@ -1974,7 +1927,6 @@
             }
         },
         {
-            "short_name": "sea_ice_fraction_tp",
             "target_path": "/conditions/meteo/sea_ice_fraction_tp",
             "source_path": "met_tx.nc:sea_ice_fraction_tx",
             "accessor_id": "netcdf",
@@ -2009,7 +1961,6 @@
             }
         },
         {
-            "short_name": "sea_surface_temperature_tp",
             "target_path": "/conditions/meteo/sea_surface_temperature_tp",
             "source_path": "met_tx.nc:sea_surface_temperature_tx",
             "accessor_id": "netcdf",
@@ -2045,7 +1996,6 @@
             }
         },
         {
-            "short_name": "sensible_heat_tp",
             "target_path": "/conditions/meteo/sensible_heat_tp",
             "source_path": "met_tx.nc:sensible_heat_tx",
             "accessor_id": "netcdf",
@@ -2073,7 +2023,6 @@
             }
         },
         {
-            "short_name": "skin_temperature_tp",
             "target_path": "/conditions/meteo/skin_temperature_tp",
             "source_path": "met_tx.nc:skin_temperature_tx",
             "accessor_id": "netcdf",
@@ -2109,7 +2058,6 @@
             }
         },
         {
-            "short_name": "snow_albedo_tp",
             "target_path": "/conditions/meteo/snow_albedo_tp",
             "source_path": "met_tx.nc:snow_albedo_tx",
             "accessor_id": "netcdf",
@@ -2144,7 +2092,6 @@
             }
         },
         {
-            "short_name": "snow_depth_tx",
             "target_path": "/conditions/meteo/snow_depth_tx",
             "source_path": "met_tx.nc:snow_depth_tx",
             "accessor_id": "netcdf",
@@ -2180,7 +2127,6 @@
             }
         },
         {
-            "short_name": "soil_wetness_tp",
             "target_path": "/conditions/meteo/soil_wetness_tp",
             "source_path": "met_tx.nc:soil_wetness_tx",
             "accessor_id": "netcdf",
@@ -2216,7 +2162,6 @@
             }
         },
         {
-            "short_name": "solar_radiation_tp",
             "target_path": "/conditions/meteo/solar_radiation_tp",
             "source_path": "met_tx.nc:solar_radiation_tx",
             "accessor_id": "netcdf",
@@ -2244,8 +2189,7 @@
             }
         },
         {
-            "short_name": "p_atmos",
-            "target_path": "/conditions/meteo/p_atmos",
+            "target_path": "coords:p_atmos",
             "source_path": "met_tx.nc:p_atmos",
             "accessor_id": "netcdf",
             "transform": {
@@ -2266,7 +2210,6 @@
             }
         },
         {
-            "short_name": "specific_humidity_tp",
             "target_path": "/conditions/meteo/specific_humidity_tp",
             "source_path": "met_tx.nc:specific_humidity_tx",
             "accessor_id": "netcdf",
@@ -2304,7 +2247,6 @@
             }
         },
         {
-            "short_name": "surface_pressure_tp",
             "target_path": "/conditions/meteo/surface_pressure_tp",
             "source_path": "met_tx.nc:surface_pressure_tx",
             "accessor_id": "netcdf",
@@ -2340,7 +2282,6 @@
             }
         },
         {
-            "short_name": "temperature_profile_tp",
             "target_path": "/conditions/meteo/temperature_profile_tp",
             "source_path": "met_tx.nc:temperature_profile_tx",
             "accessor_id": "netcdf",
@@ -2378,7 +2319,6 @@
             }
         },
         {
-            "short_name": "temperature_tp",
             "target_path": "/conditions/meteo/temperature_tp",
             "source_path": "met_tx.nc:temperature_tx",
             "accessor_id": "netcdf",
@@ -2417,7 +2357,6 @@
             }
         },
         {
-            "short_name": "thermal_radiation_tp",
             "target_path": "/conditions/meteo/thermal_radiation_tp",
             "source_path": "met_tx.nc:thermal_radiation_tx",
             "accessor_id": "netcdf",
@@ -2445,7 +2384,6 @@
             }
         },
         {
-            "short_name": "total_column_ozone_tp",
             "target_path": "/conditions/meteo/total_column_ozone_tp",
             "source_path": "met_tx.nc:total_column_ozone_tx",
             "accessor_id": "netcdf",
@@ -2481,7 +2419,6 @@
             }
         },
         {
-            "short_name": "total_column_water_vapour_tp",
             "target_path": "/conditions/meteo/total_column_water_vapour_tp",
             "source_path": "met_tx.nc:total_column_water_vapour_tx",
             "accessor_id": "netcdf",
@@ -2517,7 +2454,6 @@
             }
         },
         {
-            "short_name": "u_wind_tp",
             "target_path": "/conditions/meteo/u_wind_tp",
             "source_path": "met_tx.nc:u_wind_tx",
             "accessor_id": "netcdf",
@@ -2555,7 +2491,6 @@
             }
         },
         {
-            "short_name": "v_wind_tp",
             "target_path": "/conditions/meteo/v_wind_tp",
             "source_path": "met_tx.nc:v_wind_tx",
             "accessor_id": "netcdf",
@@ -2593,7 +2528,6 @@
             }
         },
         {
-            "short_name": "lst_inadir",
             "target_path": "/measurements/lst_inadir",
             "source_path": "LST_in.nc:LST",
             "accessor_id": "netcdf",
@@ -2627,7 +2561,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty",
             "target_path": "/quality/inadir/lst_uncertainty",
             "source_path": "LST_in.nc:LST_uncertainty",
             "accessor_id": "netcdf",
@@ -2660,7 +2593,6 @@
             }
         },
         {
-            "short_name": "exception",
             "target_path": "/quality/inadir/exception",
             "source_path": "LST_in.nc:exception",
             "accessor_id": "netcdf",
@@ -2699,7 +2631,6 @@
             }
         },
         {
-            "short_name": "lst_orphan",
             "target_path": "/measurements/lst_orphan",
             "source_path": "LST_in.nc:LST_orphan",
             "accessor_id": "netcdf",
@@ -2732,7 +2663,6 @@
             }
         },
         {
-            "short_name": "lst_uncertainty_orphan",
             "target_path": "/quality/orphan/lst_uncertainty_orphan",
             "source_path": "LST_in.nc:LST_uncertainty_orphan",
             "accessor_id": "netcdf",
@@ -2764,7 +2694,6 @@
             }
         },
         {
-            "short_name": "exception_orphan",
             "target_path": "/quality/orphan/exception_orphan",
             "source_path": "LST_in.nc:exception_orphan",
             "accessor_id": "netcdf",
@@ -2802,7 +2731,6 @@
             }
         },
         {
-            "short_name": "nadir_first_scan_i",
             "target_path": "/conditions/time/nadir_first_scan_i",
             "source_path": "time_in.nc:Nadir_First_scan_i",
             "accessor_id": "netcdf",
@@ -2829,7 +2757,6 @@
             }
         },
         {
-            "short_name": "nadir_last_scan_i",
             "target_path": "/conditions/time/nadir_last_scan_i",
             "source_path": "time_in.nc:Nadir_Last_scan_i",
             "accessor_id": "netcdf",
@@ -2856,7 +2783,6 @@
             }
         },
         {
-            "short_name": "nadir_maximal_ts_i",
             "target_path": "/conditions/time/nadir_maximal_ts_i",
             "source_path": "time_in.nc:Nadir_Maximal_ts_i",
             "accessor_id": "netcdf",
@@ -2883,7 +2809,6 @@
             }
         },
         {
-            "short_name": "nadir_minimal_ts_i",
             "target_path": "/conditions/time/nadir_minimal_ts_i",
             "source_path": "time_in.nc:Nadir_Minimal_ts_i",
             "accessor_id": "netcdf",
@@ -2910,7 +2835,6 @@
             }
         },
         {
-            "short_name": "oblique_first_scan_i",
             "target_path": "/conditions/time/oblique_first_scan_i",
             "source_path": "time_in.nc:Oblique_First_scan_i",
             "accessor_id": "netcdf",
@@ -2937,7 +2861,6 @@
             }
         },
         {
-            "short_name": "oblique_last_scan_i",
             "target_path": "/conditions/time/oblique_last_scan_i",
             "source_path": "time_in.nc:Oblique_Last_scan_i",
             "accessor_id": "netcdf",
@@ -2964,7 +2887,6 @@
             }
         },
         {
-            "short_name": "oblique_maximal_ts_i",
             "target_path": "/conditions/time/oblique_maximal_ts_i",
             "source_path": "time_in.nc:Oblique_Maximal_ts_i",
             "accessor_id": "netcdf",
@@ -2991,7 +2913,6 @@
             }
         },
         {
-            "short_name": "oblique_minimal_ts_i",
             "target_path": "/conditions/time/oblique_minimal_ts_i",
             "source_path": "time_in.nc:Oblique_Minimal_ts_i",
             "accessor_id": "netcdf",
@@ -3018,7 +2939,6 @@
             }
         },
         {
-            "short_name": "time_stamp_i",
             "target_path": "/conditions/time/time_stamp_i",
             "source_path": "time_in.nc:time_stamp_i",
             "accessor_id": "netcdf",

@@ -301,7 +301,7 @@
                 "coords_namespace": "osw",
                 "transform": {
                     "mask_and_scale": {
-                        "fill_value": -999.0
+                        "fill_value": -128
                     },
                     "attributes": {
                         "units": "1",
@@ -2504,9 +2504,6 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": "-1"
-                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
                         "dtype": "<M8[us]",

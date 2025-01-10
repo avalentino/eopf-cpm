@@ -10,6 +10,7 @@ from hypothesis import strategies as st
 from hypothesis.extra import numpy as xps
 from pytest_lazyfixture import lazy_fixture
 
+from eopf.common.constants import EOV_IS_SCALED
 from eopf.exceptions.errors import EOVariableInvalidDimensionsError
 from eopf.product import EOVariable
 from tests.utils import assert_eovariable_equal, realize_strategy
@@ -641,7 +642,6 @@ def test_scale_coordinates_scale_apply_to_scaled(scale_apply):
     will not scale the coordinates (no scaling, already scaled).
 
     """
-
     # Build the EOVariable
     # Create a 10x10 Dask array filled with ones
     array_ones = da.ones((10, 10), chunks=(10, 10))
@@ -698,12 +698,14 @@ def test_scale_coordinates_scale_apply_to_scaled(scale_apply):
     # ------------------------------------
     # The EOVariable remains marked as not scaled
     assert not hasattr(eov_test.data, "scale_factor")
+    assert eov_test.attrs[EOV_IS_SCALED] is True
 
     # Check coordinates scale_factor
     assert hasattr(eov_test.coords["longitude"], "scale_factor")
+    assert eov_test.coords["longitude"].attrs[EOV_IS_SCALED] is True
     assert eov_test.coords["longitude"].attrs["scale_factor"] == coords_scale_factor
-    # Coordinates are not scaled: output value = input value
-    assert (longitude_2d.compute() == eov_test.coords["longitude"].compute()).all()
+    # Coordinates are scaled: output value = input value
+    assert (longitude_2d.compute() != eov_test.coords["longitude"].compute()).all()
 
 
 @pytest.mark.unit
@@ -796,7 +798,6 @@ def test_scale_coordinates_unscale_apply_to_scaled():
     will unscale the coordinates.
 
     """
-
     # Build the EOVariable
     # Create a 10x10 Dask array filled with ones
     array_ones = da.ones((10, 10), chunks=(10, 10))
@@ -836,7 +837,7 @@ def test_scale_coordinates_unscale_apply_to_scaled():
     eov_test = EOVariable(
         "eov_test_name",
         data=data_array,
-        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1},
+        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1, EOV_IS_SCALED: True},
     )
 
     # Check before the call of EOVariable scale method

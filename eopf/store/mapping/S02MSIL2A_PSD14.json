@@ -130,7 +130,7 @@
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
-            "mission": "Text(Sentinel-2)",
+            "constellation": "Text(sentinel-2)",
             "providers": [
                 {
                     "name": "Text(L2A Processor)",
@@ -155,6 +155,7 @@
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "Text(2015-028A)",
             "sci:doi": "to_sci_doi(n1:General_Info/Product_Info/PRODUCT_DOI)",
+            "processing:expression": "Text(systematic)",
             "processing:lineage": "Text(IPF L2A processor)",
             "processing:facility": "Text(ESA)",
             "processing:software": {

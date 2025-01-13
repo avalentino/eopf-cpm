@@ -372,7 +372,7 @@
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",
             "platform": "to_platform(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
-            "mission": "Text(Sentinel-2)",
+            "constellation": "Text(sentinel-2)",
             "providers": [
                 {
                     "name": "/xmlns:Inventory_Metadata/xmlns:Source",
@@ -396,6 +396,7 @@
             "sat:relative_orbit": "to_int(to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER))",
             "sat:orbit_state": "to_str_lower(n1:General_Info/Datatake_Info/SENSING_ORBIT_DIRECTION)",
             "sat:platform_international_designator": "Text(2015-028A)",
+            "processing:expression": "Text(systematic)",
             "processing:software": {
                 "Sentinel-2 IPF": "Text( )"
             }

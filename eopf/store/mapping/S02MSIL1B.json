@@ -47,7 +47,7 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference'])/metadataWrap/xmlData/safe:relativeOrbitNumber)",
             "datetime": "Text(null)",
             "instrument": "Text(msi)",
-            "mission": "Text(Sentinel-2)",
+            "constellation": "Text(sentinel-2)",
             "providers": [
                 {
                     "name": "Text(L1B Processor)",
@@ -66,6 +66,7 @@
             "product:timeliness": "Text(PT3H)",
             "product:type": "Text(S02MSIL1B)",
             "sat:platform_international_designator": "Text(2015-028A)",
+            "processing:expression": "Text(systematic)",
             "processing:lineage": "Text(IPF L1B processor)",
             "processing:facility": "Text(ESA)",
             "processing:software": {

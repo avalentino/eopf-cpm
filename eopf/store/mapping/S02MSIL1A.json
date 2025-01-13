@@ -75,6 +75,7 @@
             "product:timeliness": "Text(PT3H)",
             "product:type": "Text(S02MSIL1A)",
             "sat:platform_international_designator": "Text(2015-028A)",
+            "processing:expression": "Text(systematic)",
             "processing:lineage": "Text(IPF L1A processor)",
             "processing:facility": "Text(ESA)",
             "processing:software": {

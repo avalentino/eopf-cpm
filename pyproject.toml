@@ -21,6 +21,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "python-multipart >= 0.0.17", # deps-sec
     "cryptography >= 42.0.6", # deps-sec
     "aiohttp >= 3.8.6", # deps-sec
     "aiobotocore >= 2.7.1", # deps-sec

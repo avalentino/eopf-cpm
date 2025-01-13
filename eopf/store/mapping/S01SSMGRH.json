@@ -2060,7 +2060,7 @@
                     ]
                 }
             ],
-            "constellation": "Text(Sentinel-1)",
+            "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SSMGRH)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(MISSING)",

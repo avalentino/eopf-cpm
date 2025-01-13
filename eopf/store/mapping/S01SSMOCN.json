@@ -2550,7 +2550,7 @@
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
             "instrument": "Text(sar)",
-            "constellation": "Text(Sentinel-1)",
+            "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SSMOCN)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory)",

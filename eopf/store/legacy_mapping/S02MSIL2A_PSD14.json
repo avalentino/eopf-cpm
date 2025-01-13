@@ -2863,7 +2863,7 @@
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
-            "constellation": "Text(Sentinel-2)",
+            "constellation": "Text(sentinel-2)",
             "providers": [
                 {
                     "name": "Text(L2A Processor)",

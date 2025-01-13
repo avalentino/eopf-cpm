@@ -512,7 +512,7 @@
             },
             {
                 "type": "Text(Level-1C Product)",
-                "processor": "Text(Sentinel-2 IPF)",
+                "processor": "Text(sentinel-2 IPF)",
                 "version": "Text(???)",
                 "organisation": "Text(ESA)",
                 "inputs": {

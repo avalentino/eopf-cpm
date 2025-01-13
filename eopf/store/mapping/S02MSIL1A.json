@@ -56,7 +56,7 @@
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference'])/metadataWrap/xmlData/safe:relativeOrbitNumber)",
             "datetime": "Text(null)",
             "instrument": "Text(msi)",
-            "constellation": "Text(Sentinel-2)",
+            "constellation": "Text(sentinel-2)",
             "providers": [
                 {
                     "name": "Text(L1A Processor)",

@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.1 - Due date: 28/11/2024
+## Release 2.5.2 - Due date: 14/01/2025
 
 ### Description
 
@@ -19,14 +19,12 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 599 | closed | Add legacy mappings in version 2.5.1 |
-| 596 | closed | overrides package missing in pyproject |
-| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 604 | closed | Container structure distorted when stored in zarr |
 
-
-
-# Future/unreleased milestones
 
 ## Milestone 2.5.1 - Due date: Unknown
 
@@ -39,35 +37,10 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 598 | opened | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 594 | opened | Update/Enhance short_names retrieval mechanism |
 | 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
 | 596 | closed | overrides package missing in pyproject |
 | 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
-
-
-
-## Milestone 3.0.0 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
-| 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
-| 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
-| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
-| 490 | opened | Update Mapping for Product templates |
-| 463 | opened | Specifications on mapping template |
-| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
-| 439 | opened | Product Data Structure Template |
-| 254 | opened | Product validation |
-
 
 
 ## Milestone 2.5.0 - Due date: Unknown
@@ -81,7 +54,7 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
+| 449 | closed | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
 | 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
 | 575 | closed | Sentinel-1 L12 Mapping |
 
@@ -174,6 +147,35 @@ Fix 2.3.0 issues
 
 
 # Past releases
+
+## Release 2.5.1 - Release date: 02/12/2024
+
+### Description
+
+
+Features:
+- Added support for S02 L1A and L1B conversions to zarr #598
+- Mappings developed till version 2.4.5 were added to `eopf/store/legacy_mapping`. One can switch between mappings by changing the `eopf.toml` under `eopf/config/default` !749
+- EOObject can be directly comparend as `__eq__` and `__ne__` have been implemented for EOContainer, EOProduct, EOGroup and EOVariable !754
+
+Fixes:
+- add overrides package as a dependency #596
+- spelling corrections !757
+- updates of libraries due to security issues !756
+- removed several `eopf:` metadata, no longer part of the eopf stac extension !752
+- corrected the EOVariable assignment of dimensions !750
+- fixed altering of EOVariable by some fill_value !745
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+
+
 
 ## Release 2.5.0 - Release date: 10/11/2024
 

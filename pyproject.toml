@@ -29,6 +29,8 @@ dependencies = [
     "pydantic >=2.5.0", # deps-sec
     "tornado >= 6.4.2", # deps-sec
     "overrides == 7.7.0", # sentineltoolbox
+    "IPython", # sentineltoolbox
+    "beautifulsoup4 == 4.12.3",
     "future == 1.0.0",
     "dask ==2024.5.2",
     "distributed ==2024.5.2",
@@ -59,7 +61,7 @@ dependencies = [
     "rio-cogeo == 5.3.0",
     "toml ==0.10.2",
     "configparser ==7.0.0",
-    "sentineltoolbox ==0.3.1",
+    "sentineltoolbox ==0.3.4",
     "deepdiff == 8.0.1",
 ]
 license = {file = "LICENSE"}

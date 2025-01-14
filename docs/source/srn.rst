@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
+`2.5.2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.2>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `1.5.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/1.5.0>`_,
+eopf-cpm last release: `2.5.2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.2>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -40,23 +40,15 @@ Evolution since previous version
 
 **Content of the release:**
 
-- Upgrade to Python 3.11, i.e. Python 3.11.7
-- Upgrade of dependencies to recent versions
-- Masking and scaling mechanism has been re-written, now under EOVariable
-- Documentation corrections/updates
-- Added warning for defining multiple mappings for the same product type
-- S2 MSIL1C, S2 MSIL2A, S3 L0, S3 OL 1, S3 SL 1, S3 SL 2, S3 OL 2 and S3 SY 2 mappings were updated:
-
-- Corrected long_name
-- Fill_Value corrections
-- Add dtype attributes
-- Add short_name attributes
-- Add dimensions attributes
-- Target_path corrections
-
-- Reduced complexity for L0 writers
-- Refactoring of EOConfiguration
-
+- refactoring of quality control ; see MR `692 https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/692`_
+- refactoring of EOZarrStore.load() to address container loading problems; see issues `604 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/604>`_, `612 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/612>`_ and `623 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/623>`_
+- stac_discovery corrections; see issue `624 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/624>`_
+- conversions within pytest are now working; see issue `621 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/621>`_
+- added missing dependencies, i.e. bs4 and IPython; see issue `618 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/618>`_
+- added EOPF-CPM version in the pyproject.toml; see issue `616 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/616>`_
+- add a temporary fix to support DataTree.to_zarr(), when the DataTree is obtained from an EOProduct; see issue `608 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/608>`_
+- add support for automatic decoding of datetime EOVariables for the EOZarrStore; see issue `611 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/611>`_
+- upgrade dependencies to avoid security issues, i.e. python-multipart and aiohttp; see MR `769 https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/769`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 
@@ -66,9 +58,11 @@ Known problems or limitations
 
 **Remaining issues:**
 
-- Conversions to EOCog format via EOCogStore need corrections (issue `341 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/341>`_)
-- S3 L2 OL conversion to zarr takes a long time ~2400s (issue `343 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/343>`_)
-- S3 L1 SL conversion to zarr takes a long time ~2500s (issue `343 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/343>`_)
+- Products of different kids are not allowed to be store in the same container as per design, this is likely to change in the future; see issue `626 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/626>`_
+- Upgrade to xarray 2024.11 is blocked due to some issues with EOPF Dask Cluster; see issue `622 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/622>`_
+- Conversions to EOCog format via EOCogStore should not be used, EOCogStore is under a design review and update
+- Conversions to EONetCDF format via EONetCDFStore should not be used, EONetCDFStore is in a refactoring processing
+- Conversion of old Sentinel (reprocessed) products can fail; see issue  `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
 
 
 **General limitations:**
@@ -77,9 +71,9 @@ In its current state, eopf-cpm has a few limitations:
 
 - It doesn't support all kinds of products. You can find the list of supported products in the section
   :ref:`supported_formats`
-- eopf-cpm is successfully executed on Debian based system (Ubuntu,Debian...). Other OS might not be compatible.
-  We tested on Windows and the pip repository doesn't offer all the required dependencies, some manual install
-  of the modules might be needed.
+- EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). We are doing our best to keep Windows comaptibiliy, however issues might arise due to dependencies. Note that an automated solution to test Windows compatibility is underway, see issue `601 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/601>`_
+
+- due to the use sentinel-toolbox for Sentinel 2 and Sentinel 3 conversions, as temporary solution, streaming of products from s3 storage is not working; to be reinstated once sentinel-toolbox is removed
 
 
 Advice for use of the software configuration item
@@ -93,5 +87,3 @@ On-going changes
 
 - One important on-going change is to make more products compatible with eopf-cpm (new mapping files)
 - On-going updates on the triggering functionality (modification in progress on the triggering file structure)
-- Refactor processing units to generate multiple output products
-- Standardize file management functionalities (such as opening or indexing a product) for all types of products

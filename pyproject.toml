@@ -6,8 +6,9 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "eopf"
+version = "2.5.2"
 authors = []
-dynamic = ["version", "description"]
+dynamic = ["description"]
 readme = "README.rst"
 classifiers = [
     "License :: OSI Approved :: Apache Software License",

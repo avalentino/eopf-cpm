@@ -49,6 +49,8 @@ Evolution since previous version
 - add a temporary fix to support DataTree.to_zarr(), when the DataTree is obtained from an EOProduct; see issue `608 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/608>`_
 - add support for automatic decoding of datetime EOVariables for the EOZarrStore; see issue `611 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/611>`_
 - upgrade dependencies to avoid security issues, i.e. python-multipart and aiohttp; see MR `769 https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/769`_
+- removed deprecated add_group() functionality, replaced by EOObject[path] = EOGroup(...)
+- removed deprecated load_container() functionality, as it is encapsulated into load()
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

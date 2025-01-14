@@ -600,6 +600,13 @@ class EOProduct(EOGroup):
                 {k: v for k, v in obj.attrs.items()},
             )  # Ensuring obj.attrs is of type Dict[Hashable, Any]
 
+        # temporary fix see issue 608
+        for path in dt.to_dict():
+            for data_var in dt[path].data_vars:
+                xda = dt[path][str(data_var)]
+                if "coordinates" in xda.attrs:
+                    del xda.attrs["coordinates"]
+
         return dt
 
     @classmethod

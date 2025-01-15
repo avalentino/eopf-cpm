@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.2 - Due date: 14/01/2025
+## Release 2.5.2 - Due date: 15/01/2025
 
 ### Description
 
@@ -19,11 +19,60 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
+| 624 | closed | STAC definition in metadata (stac_discovery) |
 | 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
 | 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
 | 612 | closed | converting to zarr format bug |
 | 611 | closed | How to decode read data to datetime? |
 | 604 | closed | Container structure distorted when stored in zarr |
+
+
+
+# Future/unreleased milestones
+
+## Milestone 2.5.3 - Due date: 2025-01-24
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 626 | opened | EOContainer Restriction to Same Product Types in EOPF 2.5.1 |
+| 620 | opened | S1 OCN and S2 L1C conversions error |
+| 594 | opened | Update/Enhance short_names retrieval mechanism |
+
+
+
+## Milestone 2.5.2 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 624 | closed | STAC definition in metadata (stac_discovery) |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 604 | closed | Container structure distorted when stored in zarr |
+
 
 
 ## Milestone 2.5.1 - Due date: Unknown
@@ -43,6 +92,30 @@ Templates mechanism for mappings
 | 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
 
 
+
+## Milestone 3.0.0 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
+| 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
+| 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
+| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
+| 490 | opened | Update Mapping for Product templates |
+| 463 | opened | Specifications on mapping template |
+| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
+| 439 | opened | Product Data Structure Template |
+| 254 | opened | Product validation |
+
+
+
 ## Milestone 2.5.0 - Due date: Unknown
 
 ### Description
@@ -54,7 +127,6 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 449 | closed | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
 | 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
 | 575 | closed | Sentinel-1 L12 Mapping |
 
@@ -198,7 +270,6 @@ Regression:
 
 | id | state | title |
 |-----|-----|-----|
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
 | 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
 | 575 | closed | Sentinel-1 L12 Mapping |
 

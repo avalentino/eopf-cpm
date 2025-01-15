@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
+from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
@@ -950,6 +951,17 @@ class EOSafeStore(EOProductStore):
             if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
                 return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        self._logger.warning(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """

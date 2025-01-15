@@ -3,6 +3,7 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
+from warnings import warn
 
 import numpy as np
 from dask.delayed import Delayed
@@ -349,6 +350,17 @@ class EOZarrStore(EOProductStore):
             if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
                 return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        self._logger.warning(
+            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         try:

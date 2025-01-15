@@ -16,6 +16,9 @@ class EmptyTestStore(EOProductStore):
     def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
         return init_product(name, **kwargs)
 
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        return EOContainer("empty")
+
     def __iter__(self) -> Iterator[Any]:
         return iter()
 

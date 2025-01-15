@@ -147,13 +147,13 @@ unit-tests-windows:
   - pip install .[tests] .[notebook]
   script:
   - >-
-    export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
+    [Environment]::SetEnvironmentVariable("S3_TEST_DATA_FOLDER", ${S3_UNIT_TEST_DATA_FOLDER}, [System.EnvironmentVariableTarget]::Machine)
   - >-
-    echo \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
+    Write-Output \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
   - >-
-    echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
+    Write-Output \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
   - >-
-    echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+    Write-Output \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
   - >-
     python tests/data_retrieval.py
   - >-

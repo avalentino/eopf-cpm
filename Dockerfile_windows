@@ -36,7 +36,7 @@ FROM python:3.11-windowsservercore-ltsc2022 as build
 # thus simplifying the testing of the "main" branch.
 COPY . "C:/eopf-cpm"
 # Skip the "bin not on PATH" warning: This is only a build container.
-RUN pip install --user --no-cache-dir --no-warn-script-location "C:/eopf-cpm"[cluster-plugin]
+RUN pip install --user --no-cache-dir --no-warn-script-location "C:/eopf-cpm"
 
 # Final stage
 #

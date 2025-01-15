@@ -491,11 +491,11 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         """
 
         self._logger.warning(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            "eoproduct.add_group(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
             f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            "eoproduct.add_group(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
             DeprecationWarning,
         )
         self[name] = EOGroup(attrs=attrs, dims=dims)
@@ -553,11 +553,11 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         """
 
         self._logger.warning(
-            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            "eoproduct.add_variable(name, ...) is deprecated. Use eogroup[name] = EOVariable(...) instead",
             f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            "eoproduct.add_variable(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
             DeprecationWarning,
         )
         self[name] = EOVariable(data=data, **kwargs)

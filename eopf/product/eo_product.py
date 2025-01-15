@@ -199,6 +199,11 @@ class EOProduct(EOGroup):
         self.get_short_names_from_variables()
 
     def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
+
+        self._logger.warning(
+            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
             DeprecationWarning,

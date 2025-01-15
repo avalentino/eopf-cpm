@@ -4,8 +4,7 @@ from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
-
-from warning import warn
+from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus

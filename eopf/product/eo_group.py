@@ -458,9 +458,55 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         return variable
 
+    def add_group(
+        self,
+        name: str,
+        attrs: dict[str, Any] = {},
+        dims: tuple[str, ...] = tuple(),
+    ) -> "EOGroup":
+        """Construct and add an EOGroup to this container
+
+        Coordinates should be register_requested_parameter in the given key-value pair format:
+        {"path/under/coordinates/group" : array_like}.
+        About dimension, if a value is a path under the coordinates group, the coordinates is automatically associated.
+
+        Parameters
+        ----------
+        name: str
+            name of the future group
+        attrs: dict[str, Any], optional
+            attributes to assign to the new group
+        dims: tuple[str, ...], optional
+            dimensions to assign
+
+        Returns
+        -------
+        EOGroup
+            newly created EOGroup
+
+        Raises
+        ------
+        EOObjectExistError
+            If an object already exist at this path.
+        """
+
+        self._logger.warning(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        self[name] = EOGroup(attrs=attrs, dims=dims)
+
+        # We want the method of the subtype.
+        return cast(EOGroup, self[name])
+
     def __enter__(self) -> "EOGroup":
         self._logger.warning(
             "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
             "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
@@ -471,6 +517,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     def __exit__(self, *args: Any) -> None:
         self._logger.warning(
             "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
             "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
@@ -507,6 +554,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         self._logger.warning(
             "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
             "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",

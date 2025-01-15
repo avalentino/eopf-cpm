@@ -1,5 +1,6 @@
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
+from warnings import warn
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
@@ -49,6 +50,13 @@ class EONetCDFStore(EOProductStore):
         TBD
         """
         return EOProduct("")
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:

@@ -372,6 +372,19 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
     def shape(self) -> tuple[int, ...]:
         return self._data.shape
 
+    @property
+    def datasize(self) -> int:
+        """
+        Compute the data size in bytes
+
+        Returns
+        -------
+
+        """
+        return self._data.size * self._data.dtype.itemsize + sum(
+            coord.size * coord.dtype.itemsize for coord in self._data.coords.values()
+        )
+
     def compute(self, **kwargs: Any) -> "EOVariable":
         """Manually triggers loading of this array's data from disk or a
         remote source into memory and return a new array. The original is

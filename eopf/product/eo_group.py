@@ -609,6 +609,16 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         return ds
 
     @property
+    def datasize(self) -> int:
+        total_size = 0
+        for var_name, var in self.variables:
+            total_size += var.datasize
+        for group_name, group in self.groups:
+            total_size += group.datasize
+
+        return total_size
+
+    @property
     def groups(self) -> Iterator[tuple[str, "EOGroup"]]:
         """Iterator over the sub EOGroup of this EOGroup"""
 

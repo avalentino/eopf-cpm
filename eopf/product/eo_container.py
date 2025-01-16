@@ -1,3 +1,4 @@
+import warnings
 from pathlib import PurePosixPath
 from typing import (
     Any,
@@ -41,7 +42,11 @@ class EOContainer(EOObject):
     """
 
     @staticmethod
-    def create_from_products(name: str, products: Iterable["EOProduct" | Self]) -> "EOContainer":
+    def create_from_products(
+        name: str,
+        products: Iterable["EOProduct" | Self],
+        container_type: Optional[str] = None,
+    ) -> "EOContainer":
         """
         Create EOContainer from iterable of EOContainers/EOProducts
 
@@ -51,6 +56,8 @@ class EOContainer(EOObject):
             name of EOContainer
         products: Iterable["EOProduct" | Self]
             iterable of products
+        container_type: Optional str
+            container type
 
         Raises
         -------
@@ -60,31 +67,9 @@ class EOContainer(EOObject):
         -------
         EOContainer
         """
-        container_type: Optional[str] = None
         for product in products:
             if len(product.name) == 0:
                 raise EOContainerSetitemError("Product names must be defined properly")
-
-            product_type = get_product_type(product)
-            if product_type is None:
-                if container_type is None:
-                    continue
-                else:
-                    set_product_type(product, container_type)
-            else:
-                # product_type is not None
-                if container_type is None:
-                    container_type = product_type
-                else:
-                    if container_type != product_type:
-                        # diffferent product:type
-                        raise EOContainerSetitemError(
-                            "Different product types are not allowed,"
-                            f" container: {container_type} product: {product_type}",
-                        )
-                    else:
-                        # same product:type
-                        pass
 
         # create container
         container = EOContainer(name, type=container_type)
@@ -143,7 +128,34 @@ class EOContainer(EOObject):
 
     @property
     def type(self) -> Optional[str]:
+        """
+
+        Returns
+        -------
+
+        """
+        warnings.warn("Use container_type instead", DeprecationWarning)
+        return self.container_type
+
+    @property
+    def container_type(self) -> Optional[str]:
+        """
+
+        Returns
+        -------
+
+        """
         return get_product_type(self)
+
+    @container_type.setter
+    def container_type(self, intype: Optional[str]) -> None:
+        """
+
+        Returns
+        -------
+
+        """
+        set_product_type(self, intype)
 
     def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
         """
@@ -187,31 +199,7 @@ class EOContainer(EOObject):
                     sub_obj = self[eopath_parts[0]]
                     sub_obj[sub_key] = value
                     value.parent = self
-
                 else:
-                    # add the EOProduct/EOContainer under current EOProduct
-
-                    value_type = get_product_type(value)
-                    if self.type is None and value_type is None:
-                        # allows users to add non defined products as they please
-                        pass
-                    elif self.type is None and value_type is not None:
-                        # current container gets the type from children
-                        set_product_type(self, value_type)
-                    elif self.type is not None and value_type is None:
-                        # the child container/product gets the type from current cotainer
-                        set_product_type(value, self.type)
-                    else:
-                        # both current container and child container/product have product:type defined
-                        if self.type != value_type:
-                            raise TypeError(
-                                f"Can't have different product types in container, "
-                                f"contained {self.type} while putting {value_type}",
-                            )
-                        else:
-                            # same product:type
-                            pass
-
                     # add product/container to current object
                     self._prod_dict[key] = value
                     value.parent = self

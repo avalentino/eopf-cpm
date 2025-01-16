@@ -145,8 +145,7 @@ unit-tests-windows:
   needs: []
   before_script:
   - pip install .[tests] .[notebook]
-  - C:/Python/Python.exe -m pip install ujson
-  - C:/Python/Python.exe -m ujson
+  - C:/Python/Python.exe -m pip install ujson --force-reinstall
   script:
   - >-
     [Environment]::SetEnvironmentVariable("S3_TEST_DATA_FOLDER", ${S3_UNIT_TEST_DATA_FOLDER}, [System.EnvironmentVariableTarget]::Machine)

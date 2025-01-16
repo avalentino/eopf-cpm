@@ -145,15 +145,17 @@ unit-tests-windows:
   needs: []
   before_script:
   - pip install .[tests] .[notebook]
+  - C:/Python/Python.exe -m pip install ujson
+  - C:/Python/Python.exe -m ujson
   script:
   - >-
     [Environment]::SetEnvironmentVariable("S3_TEST_DATA_FOLDER", ${S3_UNIT_TEST_DATA_FOLDER}, [System.EnvironmentVariableTarget]::Machine)
   - >-
-    Write-Output \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
+    Write-Output "S3_TEST_DATA_FOLDER : $env:S3_TEST_DATA_FOLDER"
   - >-
-    Write-Output \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
+    Write-Output "TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}"
   - >-
-    Write-Output \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+    Write-Output "S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}"
   - >-
     python tests/data_retrieval.py
   - >-

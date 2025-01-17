@@ -147,7 +147,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         ...
 
     @abstractmethod
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
         """
         Creates and returns an EOContainer
 
@@ -167,6 +167,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         -------
         EOContainer
         """
+        ...
 
     @abstractmethod
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:

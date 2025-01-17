@@ -159,10 +159,6 @@ class EOStoreProductAlreadyExistsError(EOStoreException):
     """When creating an already existing eostore"""
 
 
-class EOStoreCantLoadContainerError(EOStoreException):
-    """When enable to open a product as container"""
-
-
 class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
 
@@ -303,12 +299,24 @@ class EOQCError(Exception):
     """Parent class of Quality Control Exceptions"""
 
 
-class EOQCConfigFactoryNoDefaultConfiguration(EOQCError):
+class EOQCInspectionError(Exception):
+    """When an inspection raised an exception"""
+
+
+class EOQCConfigMissing(EOQCError):
     """When there is no default configuration for the given product type"""
 
 
-class EOQCConfigFactoryAlreadyDefaultConfiguration(EOQCError):
-    """When there is already a default configuration for the given product type"""
+class EOQCConfigMalformed(EOQCError):
+    """When there is no default configuration for the given product type"""
+
+
+class EOQCInspectionMissing(EOQCError):
+    """When there is no default configuration for the given product type"""
+
+
+class EOQCInspectionMalformed(EOQCError):
+    """When there is no default configuration for the given product type"""
 
 
 """

@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.1 - Due date: 28/11/2024
+## Release 2.5.2 - Due date: 15/01/2025
 
 ### Description
 
@@ -19,14 +19,61 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 599 | closed | Add legacy mappings in version 2.5.1 |
-| 596 | closed | overrides package missing in pyproject |
-| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+| 624 | closed | STAC definition in metadata (stac_discovery) |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 604 | closed | Container structure distorted when stored in zarr |
 
 
 
 # Future/unreleased milestones
+
+## Milestone 2.5.3 - Due date: 2025-01-24
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 626 | opened | EOContainer Restriction to Same Product Types in EOPF 2.5.1 |
+| 620 | opened | S1 OCN and S2 L1C conversions error |
+| 594 | opened | Update/Enhance short_names retrieval mechanism |
+
+
+
+## Milestone 2.5.2 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 624 | closed | STAC definition in metadata (stac_discovery) |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 604 | closed | Container structure distorted when stored in zarr |
+
+
 
 ## Milestone 2.5.1 - Due date: Unknown
 
@@ -39,9 +86,8 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 598 | opened | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 594 | opened | Update/Enhance short_names retrieval mechanism |
 | 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
 | 596 | closed | overrides package missing in pyproject |
 | 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
 
@@ -81,7 +127,6 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
 | 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
 | 575 | closed | Sentinel-1 L12 Mapping |
 
@@ -175,6 +220,35 @@ Fix 2.3.0 issues
 
 # Past releases
 
+## Release 2.5.1 - Release date: 02/12/2024
+
+### Description
+
+
+Features:
+- Added support for S02 L1A and L1B conversions to zarr #598
+- Mappings developed till version 2.4.5 were added to `eopf/store/legacy_mapping`. One can switch between mappings by changing the `eopf.toml` under `eopf/config/default` !749
+- EOObject can be directly comparend as `__eq__` and `__ne__` have been implemented for EOContainer, EOProduct, EOGroup and EOVariable !754
+
+Fixes:
+- add overrides package as a dependency #596
+- spelling corrections !757
+- updates of libraries due to security issues !756
+- removed several `eopf:` metadata, no longer part of the eopf stac extension !752
+- corrected the EOVariable assignment of dimensions !750
+- fixed altering of EOVariable by some fill_value !745
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+
+
+
 ## Release 2.5.0 - Release date: 10/11/2024
 
 ### Description
@@ -196,7 +270,6 @@ Regression:
 
 | id | state | title |
 |-----|-----|-----|
-| 449 | opened | Processing Units with Self-Descriptive Static Methods for Enhanced Orchestration |
 | 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
 | 575 | closed | Sentinel-1 L12 Mapping |
 

@@ -8,6 +8,13 @@ from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPRODUCT_CATEGORY,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+)
 from eopf.common.file_utils import AnyPath
 
 # Warning : do not remove this is the factory registry mechanism
@@ -22,11 +29,7 @@ from eopf.exceptions.errors import (
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import (
-    EOPFDeprecated,
-    EOSafeStoreWarning,
-    MappingMissingDimensionsWarning,
-)
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
@@ -371,8 +374,8 @@ class EOSafeStore(EOProductStore):
                     coord_dims = coord_description["transform"]["dimensions"]
                 else:
                     self._logger.warning(
-                        f'{coord_description["source_path"]} is missing dimensions',
-                        MappingMissingDimensionsWarning,
+                        f'{coord_description["source_path"]} is missing dimensions.'
+                        f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                     )
                     return eov
 
@@ -394,10 +397,12 @@ class EOSafeStore(EOProductStore):
                         coords_attrs[coord_name] = coord.attrs
 
             # warn if no coordinate is assigned, probably the mapping as been defined wrong
+            # pytest patches logging for better test output and stricter argument handling
+            # -> doesn't accept second parameter as message
             if len(coords_dict) == 0:
                 self._logger.warning(
-                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned",
-                    MappingMissingDimensionsWarning,
+                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned."
+                    f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                 )
                 return eov
 
@@ -414,7 +419,20 @@ class EOSafeStore(EOProductStore):
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
-        return eov._init_similar(data_with_coord)
+        ret_eov = eov._init_similar(data_with_coord)
+        for coord_name in ret_eov.coords:
+            if (
+                EOV_IS_SCALED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_SCALED] is True
+            ):
+                ret_eov._attrs[EOV_IS_SCALED] = True
+            if (
+                EOV_IS_MASKED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_MASKED] is True
+            ):
+                ret_eov._attrs[EOV_IS_MASKED] = True
+
+        return ret_eov
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """
@@ -676,9 +694,14 @@ class EOSafeStore(EOProductStore):
                     else:
                         return eo_obj
             else:
-                self._logger.warning(f"{key} does not exist", EOSafeStoreWarning)
+                self._logger.warning(
+                    f"{key} does not exist. {EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+                )
         else:
-            self._logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+            self._logger.warning(
+                f"EOSafeStore does not support EOGroup get."
+                f"{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+            )
 
         return NONE_EOObj
 
@@ -922,16 +945,23 @@ class EOSafeStore(EOProductStore):
 
         return dict_a
 
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        warn("Deprecated method, use load method; ", EOPFDeprecated)
-        return EOContainer("empty")
-
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
-        if "other_metadata" in attrs and "eopf_category" in attrs["other_metadata"]:
-            if attrs["other_metadata"]["eopf_category"] in ("eocontainer", "eoproduct"):
-                return attrs["other_metadata"]["eopf_category"]
+        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
         return "unknown"
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        self._logger.warning(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """

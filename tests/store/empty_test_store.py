@@ -13,11 +13,11 @@ class EmptyTestStore(EOProductStore):
     Act like an always empty store
     """
 
-    def load_container(self, name: str = "", **kwargs: Any) -> "EOContainer":
-        return EOContainer(name)
-
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
         return init_product(name, **kwargs)
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        return EOContainer("empty")
 
     def __iter__(self) -> Iterator[Any]:
         return iter()

@@ -1,5 +1,6 @@
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional
+from warnings import warn
 
 from eopf.accessor.abstract import EOAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
@@ -7,23 +8,19 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import (
-    EOStoreCantLoadContainerError,
-    EOStoreProductAlreadyExistsError,
-)
+from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.formatting.decorators import (
     formatable_method,
     reverse_formatable_method,
     unformatable_method,
 )
-from eopf.product.eo_container import EOContainer
+from eopf.product import EOContainer, EOProduct
 from eopf.store import EOProductStore
 from eopf.store.abstract import StorageStatus
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product import EOProduct
 
 from eopf.logging import EOLogging
 
@@ -48,14 +45,18 @@ class EONetCDFStore(EOProductStore):
     PRODUCT_VALIDITY_DESCRIPTION = "File with .nc extension of file with .nc.zip extension"
     EXTENSION = ".nc"
 
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
         """ "
         TBD
         """
         return EOProduct("")
 
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
-        raise EOStoreCantLoadContainerError("EOContainer not supported in EONetCDFStore")
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:

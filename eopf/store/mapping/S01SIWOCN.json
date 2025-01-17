@@ -301,7 +301,7 @@
                 "coords_namespace": "osw",
                 "transform": {
                     "mask_and_scale": {
-                        "fill_value": -999.0
+                        "fill_value": -128
                     },
                     "attributes": {
                         "units": "1",
@@ -2504,9 +2504,6 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": "-1"
-                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
                         "dtype": "<M8[us]",
@@ -2625,10 +2622,11 @@
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
             "instrument": "Text(sar)",
-            "mission": "Text(Sentinel-1)",
+            "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SIWOCN)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory)",
+            "processing:expression": "Text(systematic)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl2:instrumentMode/s1sarl2:mode",

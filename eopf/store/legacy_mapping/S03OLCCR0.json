@@ -6,7 +6,6 @@
     },
     "data_mapping": [
         {
-            "short_name": "packet_data_length",
             "source_path": "ISPData.dat:(32,48,16)",
             "target_path": "/conditions/packet_data_length",
             "accessor_id": "MemMap",
@@ -20,7 +19,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "packet data length",
-                    "short_name": "packet_data_length",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -29,7 +27,6 @@
             }
         },
         {
-            "short_name": "isp",
             "source_path": "ISPData.dat:(0,None,-1)",
             "target_path": "/measurements/isp",
             "accessor_id": "MemMap",
@@ -43,7 +40,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "instrument source packet",
-                    "short_name": "isp",
                     "dimensions": "packet_number max_data_length"
                 },
                 "dimensions": [
@@ -63,7 +59,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time days",
-                    "short_name": "gps_time_days",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -82,7 +77,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time seconds",
-                    "short_name": "gps_time_seconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -101,7 +95,6 @@
             "transform": {
                 "attributes": {
                     "long_name": "gps time microseconds",
-                    "short_name": "gps_time_microseconds",
                     "dimensions": "packet_number"
                 },
                 "dimensions": [
@@ -188,7 +181,7 @@
             "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
-            "mission": "Text(Sentinel-3)",
+            "constellation": "Text(sentinel-3)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
             "providers": [
@@ -209,6 +202,7 @@
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "processing:expression": "Text(systematic)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",

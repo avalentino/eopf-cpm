@@ -1145,26 +1145,23 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
-                "target_path": "{{product_name}}/conditions/antenna_pattern/slant_range_time",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
+            "target_path": "coords:antenna_pattern:slant_range_time",
+            "accessor_id": "xmlsinglefile",
+            "accessor_config": {
+                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+            },
+            "transform": {
+                "attributes": {
+                    "long_name": "two-way slant range time to sample",
+                    "dtype": "<f8",
+                    "units": "s",
+                    "dimensions": "azimuth_time slant_range_time"
                 },
-                "coords_namespace": "antenna_pattern",
-                "transform": {
-                    "attributes": {
-                        "long_name": "two-way slant range time to sample",
-                        "units": "s",
-                        "dtype": "<f8",
-                        "dimensions": "azimuth_time slant_range_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
-                    ]
-                }
+                "dimensions": [
+                    "azimuth_time",
+                    "slant_range_time"
+                ]
             }
         },
         {
@@ -1962,10 +1959,11 @@
                     ]
                 }
             ],
-            "mission": "Text(Sentinel-1)",
+            "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SIWGRH)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(MISSING)",
+            "processing:expression": "Text(systematic)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",

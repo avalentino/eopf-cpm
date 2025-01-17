@@ -48,6 +48,7 @@ extensions = [
     "sphinxcontrib.apidoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.intersphinx",
+    "sphinx.ext.autodoc",
     "sphinx_togglebutton",
     "sphinx_inline_tabs",
     "sphinx_panels",
@@ -158,7 +159,7 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # Sphinx variables for .rst files
 
 version = __version__  # eop-cpm version
-release = "1.5.2"
+release = "2.5.2"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

@@ -10,20 +10,17 @@ import rio_cogeo
 import rioxarray
 import xarray
 
-from eopf import EOContainer
 from eopf.common.constants import DIMENSIONS_NAME, OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.json_utils import decode_all_attrs, encode_all_attrs
 from eopf.exceptions import StoreNotOpenError
-from eopf.exceptions.errors import EOStoreCantLoadContainerError
+from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.store import EOProductStore, StorageStatus
 from eopf.store.netcdf import EONetCDFStore
 from eopf.store.store_factory import EOStoreFactory
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product import EOVariable
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product import EOProduct
 
 # since the cog store is non product specific, many variable do not have a geo-reference
 # hence we filter out NotGeoreferencedWarning warnings
@@ -32,14 +29,18 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 @EOStoreFactory.register_store("cogs")
 class EOCogStore(EOProductStore):
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
-        """ "
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> EOProduct | EOContainer:
+        """
         TBD
         """
         return EOProduct("")
 
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
-        raise EOStoreCantLoadContainerError("EOContainer not supported in EOCogStore")
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        warnings.warn(
+            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
 
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
@@ -146,8 +147,6 @@ class EOCogStore(EOProductStore):
         # TODO: is it a requirement to forbid item access in CREATE mode ?
         if self._mode != OpeningMode.OPEN:
             raise NotImplementedError("Only available in reading mode")
-
-        from eopf.product import EOGroup, EOVariable
 
         if self.is_group(key):
             return EOGroup(attrs=self.read_attrs(self.url / key))

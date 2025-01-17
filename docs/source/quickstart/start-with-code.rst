@@ -157,10 +157,10 @@ Write your new product on disk (zarr format)
 
 
 Open an existing product
-------------------------
+-------------------------
 
 - Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
+  (here EOZarrStore).
 
   .. jupyter-execute::
 
@@ -179,21 +179,6 @@ Open an existing product
          # You can now read and use you product
          new_eoproduct.tree()
 
-     # Opening with the parent dir
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
-
-     with EOZarrStore(url=input_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         # name of the folder without .zarr extension
-         new_eoproduct = st.load('new_zarr_product')
-         # You can now read and use you product
-         new_eoproduct.tree()
-         # This also works
-         new_eoproduct = st['new_zarr_product']
-         # you can print the available products in this folder
-         for p in st:
-            print(f"Available product: {p}")
 
 Write your new product in an EOContainer
 --------------------------------------------
@@ -223,10 +208,11 @@ Write your new product in an EOContainer
         # but you can manually use st.close()
 
 Open an existing container
-------------------------
+--------------------------
 
 - Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
+  (here EOZarrStore). For products in the container you can either open the container and explore the containing products or open directly
+  an EOProduct within the container.
 
   .. jupyter-execute::
 
@@ -234,31 +220,30 @@ Open an existing container
      from eopf.store.zarr import EOZarrStore
      import eopf.common.constants
 
-     # input is a product in zarr format on local disk
+     # input is a container in zarr format on local disk
      input_container_id = "new_container" # select a name for your product
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
+     input_container_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
 
-     with EOZarrStore(url=input_dir).open(
+     with EOZarrStore(url=input_container_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
      ) as st:
-         new_eocontainer = st.load_container(input_product_id)
-         # You can now read and use you product
-         new_eocontainer.tree()
-
-     # Opening with the parent dir
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
-
-     with EOZarrStore(url=input_dir).open(
-         mode=eopf.common.constants.OpeningMode.OPEN
-     ) as st:
-         # name of the folder without .zarr extension
-         new_eocontainer = st.load_container('new_zarr_container')
+         new_eocontainer = st.load(input_container_id)
          # You can now read and use you product
          new_eocontainer.tree()
          # you can print the available products in this container
          for p in new_eocontainer:
             print(f"Available product: {p}")
 
+     # Opening an EOProduct written on disk which is part of a container
+     input_product_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr', "new_product")
+
+     with EOZarrStore(url=input_product_dir).open(
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as st:
+         # name of the folder without .zarr extension
+         new_product = st.load('product_inside_container')
+         # You can now read and use you product
+         new_product.tree()
 
 Use an existing processor with your product
 -------------------------------------------
@@ -340,151 +325,4 @@ A command line is also available:
         >> --list-params
         >> --help              Show this message and exit.
 
-Example:
-
-    .. code-block:: json
-
-        {
-            "version": "06.17",
-            "processor_name": "S03OLCEFR",
-            "input_products": [
-                {
-                    "mode": "always",
-                    "mandatory": true,
-                    "name": "l0",
-                    "alternatives": [
-                        {
-                            "order": "1",
-                            "stac_query": {
-                                "filter-lang": "cql2-json",
-                                "filter": {
-                                    "op": "and",
-                                    "args": [
-                                        {
-                                            "op": "=",
-                                            "args": [
-                                                {
-                                                    "property": "product_type"
-                                                },
-                                                "{local_variables.product_type}"
-                                            ]
-                                        },
-                                        {
-                                            "op": "t_intersects_offset",
-                                            "args": [
-                                                {
-                                                    "property": "start_datetime"
-                                                },
-                                                {
-                                                    "interval": [
-                                                        "{global_variables.start_datetime}",
-                                                        "{global_variables.end_datetime}"
-                                                    ]
-                                                },
-                                                {
-                                                    "start_offset": "{local_variables.dTa}"
-                                                },
-                                                {
-                                                    "end_offset": "{local_variables.dTb}"
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                },
-                                "sortby": [
-                                    {
-                                        "field": "start_datetime",
-                                        "direction": "desc"
-                                    }
-                                ],
-                                "limit": 3
-                            },
-                            "local_variables": {
-                                "product_type": "S3OLCL0_",
-                                "dTa": -1000,
-                                "dTb": 10800
-                            },
-                            "validation_rules": {
-                                "minimum_products": 1,
-                                "duplication": false
-                            }
-                        }
-                    ]
-                }
-            ],
-            "input_adfs": [
-                {
-                    "mode": "always",
-                    "mandatory": true,
-                    "name": "ecmwf",
-                    "alternatives": [
-                        {
-                            "order": "1",
-                            "stac_query": {
-                                "filter-lang": "cql2-json",
-                                "filter": {
-                                    "op": "and",
-                                    "args": [
-                                        {
-                                            "op": "=",
-                                            "args": [
-                                                {
-                                                    "property": "product_type"
-                                                },
-                                                "{local_variables.product_type}"
-                                            ]
-                                        },
-                                        {
-                                            "op": "t_intersects_offset",
-                                            "args": [
-                                                {
-                                                    "property": "start_datetime"
-                                                },
-                                                {
-                                                    "interval": [
-                                                        "{global_variables.start_datetime}",
-                                                        "{global_variables.end_datetime}"
-                                                    ]
-                                                },
-                                                {
-                                                    "start_offset": "{local_variables.dTa}"
-                                                },
-                                                {
-                                                    "end_offset": "{local_variables.dTb}"
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                },
-                                "sortby": [
-                                    {
-                                        "field": "start_datetime",
-                                        "direction": "desc"
-                                    }
-                                ],
-                                "limit": 3
-                            },
-                            "local_variables": {
-                                "product_type": "ADF_ECMWA_",
-                                "dTa": 0,
-                                "dTb": 0
-                            },
-                            "validation_rules": {
-                                "minimum_products": 1,
-                                "duplication": false
-                            }
-                        }
-                    ]
-                }
-            ],
-            "global_variables": {
-                "start_datetime": "2024-09-27T00:00:00.000Z",
-                "end_datetime": "2024-09-27T12:00:00.000Z"
-            },
-            "output_products": [
-                {
-                    "name": "olcefr",
-                    "product_type": "S03OLCEFR"
-                }
-            ]
-        }
+See :ref:`tasktables` for a tasktable exemple

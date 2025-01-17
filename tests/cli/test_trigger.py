@@ -13,6 +13,9 @@ from click.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from eopf import EOZarrStore
+from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
+from eopf.cli.services.kafka_server import EOKafkaServer
+from eopf.cli.services.web_server import EOWebServer
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -22,7 +25,6 @@ from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.conveniences import init_product
 from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering import EOCLITrigger, EOKafkaServer, EOWebServer
 from eopf.triggering.parsers.general import parse_store_params
 from eopf.triggering.runner import EORunner
 
@@ -207,7 +209,7 @@ def run_cli_trigger(yaml_file, args):
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1"]
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, yaml_file]))
+        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, yaml_file]))
     print(r.output)
     print(r.stdout)
     print(r.exception)
@@ -224,6 +226,9 @@ def run_cli_trigger(yaml_file, args):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
+    outputs_product = AnyPath.cast(data["I/O"]["output_products"][1]["path"])
+    assert outputs_product.exists()
+    assert len(outputs_product.glob("multi*")) == 2
     return data
 
 
@@ -243,7 +248,7 @@ def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, mat
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
     ) as mmand:
         mmand.return_value = ["in1", "in2"]
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
+        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_FILE_FILLED]))
 
     if r.exception is not None:
         traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
@@ -266,7 +271,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
         "tests.computing.test_abstract.TestAbstractProcessor.get_mandatory_input_list",
         return_value=["in1"],
     ):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
+        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_S3_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -287,6 +292,8 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
+        assert "quality" in loaded_prod
+        assert loaded_prod["quality"].attrs["qc"]["global_status"] == "PASSED"
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
     breakpoints_folder = output_breakpoing.ls()
@@ -311,7 +318,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         "tests.computing.test_abstract.TestAbstractContainerProcessor.get_mandatory_input_list",
         return_value=["in1"],
     ):
-        r = runner.invoke(EOCLITrigger(), args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]))
+        r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_CONTAINER_FILE_FILLED]))
 
     print(r.output)
     print(r.stdout)
@@ -327,7 +334,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
     output_product = AnyPath.cast(data["I/O"]["output_products"][0]["path"])
     assert output_product.exists()
     with EOZarrStore(url=output_product).open() as st:
-        loaded_prod = st.load_container("test")
+        loaded_prod = st.load("test")
         assert len(loaded_prod) > 0
     output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
     assert output_breakpoing.exists()
@@ -339,7 +346,7 @@ def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_o
         for pf in prod_brkp:
             if EOZarrStore.guess_can_read(pf):
                 with EOZarrStore(url=pf).open() as st:
-                    loaded_prod = st.load_container("test")
+                    loaded_prod = st.load("test")
                     assert len(loaded_prod) != 0
 
 
@@ -357,7 +364,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
         mock.patch("aiokafka.AIOKafkaProducer.stop") as stop,
         mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}),
     ):
-        runner.invoke(EOCLITrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}")
+        runner.invoke(EOCLITriggeringTrigger(), args=f"kafka {TRIGGER_YAML_FILE_FILLED}")
     assert start.call_count == 1
     assert send.call_count == 1
     assert stop.call_count == 1
@@ -391,15 +398,15 @@ def test_kafka_consume(fake_kafka_consumer):
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
-    with mock.patch("tests.computing.test_abstract.TestAbstractProcessor.run", return_value={"out": init_product("")}):
-        r = client.post("/run", json=data)
-        print(r.json())
-        assert r.status_code == 200
-        assert r.json() == {}
 
-        r = client.post("/run", json={})
-        assert r.status_code == 200
-        assert "err" in r.json()
+    r = client.post("/run", json=data)
+    print(r.json())
+    assert r.status_code == 200
+    assert r.json() == {}
+
+    r = client.post("/run", json={})
+    assert r.status_code == 200
+    assert "err" in r.json()
 
 
 @pytest.mark.unit

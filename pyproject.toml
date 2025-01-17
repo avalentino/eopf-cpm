@@ -30,7 +30,7 @@ dependencies = [
     "overrides == 7.7.0", # sentineltoolbox
     "sentineltoolbox >=0.4.0", # sentineltoolbox
     "future == 1.0.0",
-    "dask ==2024.5.2",
+    "dask",
     "distributed ==2024.5.2",
     "xarray ==2024.11.0",
     "netcdf4 ==1.6.5",
@@ -65,8 +65,8 @@ license = {file = "LICENSE"}
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-jobqueue ==0.8.5",
-    "dask-gateway ==2024.1.0",
+    "dask-jobqueue",
+    "dask-gateway",
 ]
 tests = [
     "pytest ==7.4.3",

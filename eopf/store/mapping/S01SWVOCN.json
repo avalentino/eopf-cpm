@@ -278,6 +278,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -331,6 +332,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -357,6 +359,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0
@@ -507,6 +510,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "degrees",
@@ -530,6 +534,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "m/s",
@@ -626,6 +631,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "transpose": {
                         "eopf": [
@@ -670,6 +676,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "transpose": {
                         "eopf": [
@@ -985,6 +992,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "m",
@@ -1102,6 +1110,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "1",
@@ -1291,6 +1300,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "valid_min": 0,
@@ -1367,6 +1377,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "osw_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "valid_min": 0,
@@ -1574,6 +1585,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "owi_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "attributes": {
                         "units": "degrees",
@@ -1645,6 +1657,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "owi_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "valid_min": 0,
@@ -1673,6 +1686,7 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "coords_namespace": "owi_{{product_name}}",
+                "is_optional": true,
                 "transform": {
                     "mask_and_scale": {
                         "fill_value": -999.0

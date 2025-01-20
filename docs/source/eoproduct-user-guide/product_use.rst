@@ -66,9 +66,8 @@ The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from 
     # Take a Safe product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-   # Open the Safe product
-   with EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id) as input_product:
-    # Use your product inside the "with" statement
+    # Open the Safe product
+    input_product = EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
     input_product
 
 The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and
@@ -171,27 +170,93 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. You c
 | **Adding/Retrieving EOVariables using short_names**
 
 The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write EOProduct variables.
-Each EOProduct tagged with its STAC attribute "eopf:type" has its own structure with groups, subgroups and the variables definitions,
+Each EOProduct tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
 so the short names are introduced like keywords to facilitate referencing paths towards these variables.
 
 .. jupyter-execute::
 
     # The OLCI L1 product is supported by eopf-cpm,
     # so we can provide a product type and start using the short name facility.
-    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
     # adding a new variable using short_names
     olci_l1['measurements/image/oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
 
+| **Setting EOProduct short_names**
+
+EOProduct short_names can be set either by setting the product_type or via providing a custom dictionary.
+Once the EOP.short_names are computed, we will also update the "short_name" attribute of each EOVariable
+
+The product_type can be set at the creating of the EOProduct.
+
+.. jupyter-execute::
+
+    from eopf.product import EOProduct
+    eop = EOProduct("ex_short_names", product_type="S03NATL0_")
+    eop.short_names
+
+The product_type can be set anytime after the creation of the EOProduct.
+
+.. jupyter-execute::
+
+    eop = EOProduct("ex_short_names")
+    eop.short_names
+    eop.product_type = "S03NATL0_"
+    eop.short_names
+
+The user can provide a custom dictionary of short_names.
+
+.. jupyter-execute::
+
+    eop = EOProduct("ex_short_names")
+    eop["group1/variable1"] = EOVariable("var1")
+    eop["group2/variable2"] = EOVariable("var2")
+    eop["group1/group3/variable3"] = EOVariable("var3")
+    eop.tree()
+
+At this point not short_names exist
+
+.. jupyter-execute::
+
+    eop.short_names
+
+Set the short_names with custom dictionary
+
+.. jupyter-execute::
+
+    eop.short_names = {
+        "v1": "group1/variable1",
+        "v2": "group2/variable2",
+        "v3": "group1/group3/variable3"
+    }
+    eop.short_names
+
+User newly update short_names to access an EOVariable
+
+.. jupyter-execute::
+
+    eop.v1
+
+The short_name attribute of each EOVariable is automatically updated/created when setting EOProduct short_names
+
+.. jupyter-execute::
+
+    eop.v1.attrs["short_name"]
+
+
+
+
+
+
 | **Global Attributes**
 
 An EOProduct can have attributes, exactly as for EOVariable and EOGroup, and they can easily be
-defined in a similar way as the "eopf:type" attribute defined before via the attributes dictionary.
+defined in a similar way as the "product:type" attribute defined before via the attributes dictionary.
 
 .. jupyter-execute::
 
     # The OLCI L1 product is supported by eopf-cpm,
-    olci_l1.attrs["eopf:type"] = "S3_OL_1_EFR"
+    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1

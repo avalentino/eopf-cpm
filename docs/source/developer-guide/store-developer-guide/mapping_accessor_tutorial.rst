@@ -40,7 +40,8 @@ Before starting , let's define all necessary imports and input paths:
         from eopf.product.eo_object import EOObject
 
     # Define input path
-    path_to_mapping_tutorial  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', 'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
+    path_to_mapping_tutorial = osp.abspath(os.path.join(os.getcwd(), 'docs', 'source', \
+	                           'developer-guide', 'store-developer-guide', 'tutorial_inputs'))
 
 
 Let's first create a simple mapping file for a new product that you want to integrate in eopf-cpm.
@@ -385,6 +386,6 @@ the resulting EOProduct. Let's visualise the ``/conditions/meteo/total_ozone`` v
 .. jupyter-execute::
 
     # Let's check that your new variable is created in your EOProduct
-    print(product["/conditions/meteo/total_ozone"])
+    print(product["conditions/meteo/total_ozone"])
 
 You can see that our new EOProduct has been well created and the variable retrieved by our custom accessor has been added to the product.

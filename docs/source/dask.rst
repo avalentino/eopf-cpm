@@ -27,7 +27,7 @@ This diagram shows a typical Dask workflow on eopf-cpm: here a process (part of 
 of an EOProduct.  If an EOVariable is a numpy array, it can be defined as a Dask array which allows to split this array
 into chunks: in this way, each chunk of the grid can be processed in parallel by a specific Dask worker.
 
-When a specific EOProcessingStep is called, the Dask client triggers the parallelised calculation by calling the Dask scheduler.
+When a specific EOProcessingStep is called, the Dask client triggers the parallelized calculation by calling the Dask scheduler.
 The scheduler then distributes the calculations to be performed in parallel among the various workers. Once the computations have been done,
 each worker send its results back to the scheduler, and the final result is finally sent back to the client.
 
@@ -43,7 +43,7 @@ One can configure a Dask cluster context in different ways:
 
 #. Use eopf-cpm method :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`
    in :py:class:`~eopf.daskconfig.dask_utils`: this method instantiates a DaskContext using the Dask parameters available in EOConfiguration.
-   This method is best suited to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case, one just needs to load the adapted EOconfiguration.
+   This method is best suited to easily switch from one context to another (e.g. from a local cluster to a remote cluster): in this case, one just needs to load the adapted EOConfiguration.
 
 #. Manually instantiate an eopf-cpm :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext`.
    This method is the most suitable for a developer who wants to quickly execute tests with DaskContext without having to use a configuration file.

@@ -1,0 +1,42 @@
+{
+    "_ARRAY_DIMENSIONS": [
+        "rows",
+        "columns"
+    ],
+    "coordinates": "detector_index latitude longitude row_time",
+    "eov_attrs": {
+        "coordinates": [
+            "rows",
+            "columns",
+            "latitude",
+            "longitude",
+            "detector_index",
+            "row_time"
+        ],
+        "dimensions": [
+            "rows",
+            "columns"
+        ],
+        "dtype": "<u1",
+        "flag_masks": [
+            1,
+            2,
+            16,
+            32,
+            64,
+            128
+        ],
+        "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag",
+        "long_name": "OLCI terrestrial vegetation index quality flags",
+        "short_name": "otci_quality_flags"
+    },
+    "flag_masks": [
+        1,
+        2,
+        16,
+        32,
+        64,
+        128
+    ],
+    "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag"
+}

@@ -53,7 +53,7 @@ def group() -> EOGroup:
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
             "sat:relative_orbit": 128,
-            "eopf:timeline": "NR",
+            "product:timeline": "NR",
         },
     }
     return group
@@ -109,10 +109,9 @@ def test_group_bad_subvar_add(group):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
-def test_group_bad_contains(group):
+def test_group_does_not_contain_root_paths(group):
     # Contains with absolute path is not possible on group as it is not root
-    with pytest.raises(KeyError):
-        _ = "/truc/machin" in group
+    assert ("/truc/machin" in group) is False
 
 
 @pytest.mark.unit
@@ -148,3 +147,9 @@ def test_group_data(group):
 @pytest.mark.parametrize("group", [group(), copy.deepcopy(group())])
 def test_group_relative_path(group):
     assert group["measurements"].relative_path == ["test"]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("group", [group()])
+def test_group_equal(group):
+    assert group == group

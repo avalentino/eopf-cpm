@@ -5,6 +5,7 @@ import lxml.etree
 import numpy
 
 from eopf.exceptions import FormattingError
+from eopf.logging import EOLogging
 
 from .abstract import EOAbstractXMLFormatter
 
@@ -53,9 +54,24 @@ class ToListStr(EOAbstractXMLFormatter):
         return [element for element in xpath_input]
 
 
+class ToListFloat(EOAbstractXMLFormatter):
+    name = "to_list_float"
+
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        return [float(element) for element in xpath_input]
+
+
+class ToListInt(EOAbstractXMLFormatter):
+    name = "to_list_int"
+
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+        return [int(element) for element in xpath_input]
+
+
 class ToProcessingHistory(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
     def get_attr(self, node: Any, path: str) -> Any:
         try:
@@ -190,3 +206,130 @@ class ToBoolInt(EOAbstractXMLFormatter):
             return 1
         else:
             return 0
+
+
+class ToProcessingSoftware(EOAbstractXMLFormatter):
+    """Formatter for extracting processing software from xml"""
+
+    # docstr-coverage: inherited
+    name = "to_processing_software"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> dict[str, str]:
+        # retrieve the name and version of the xml node xpath_input
+
+        try:
+            data = xpath_input.attrib
+        except Exception as e:
+            self._logger.warning(f"Can not retrieve processing:software : {e}")
+            data = {"name": "", "version": ""}
+
+        return data
+
+
+class ToSciDOI(EOAbstractXMLFormatter):
+    """Formatter for extracting product doi from xml"""
+
+    # docstr-coverage: inherited
+    name = "to_sci_doi"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> str:
+        # retrieve the right part of the DOI url
+        try:
+            if xpath_input and len(xpath_input) == 0:
+                data = xpath_input.replace("https://doi.org/", "")
+            elif xpath_input and len(xpath_input) == 1:
+                data = xpath_input[0].replace("https://doi.org/", "")
+        except Exception as e:
+            self._logger.warning(f"Can not retrieve sci:doi : {e}")
+            data = ""
+        return data
+
+
+class ToProductTimeliness(EOAbstractXMLFormatter):
+    """Formatter for getting the timeliness for specific timeliness"""
+
+    # docstr-coverage: inherited
+    name = "to_product_timeliness"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> str:
+
+        # read https://github.com/stac-extensions/product/blob/main/README.md
+        # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
+        timeliness_category = xpath_input
+        to_timeliness_map = {
+            "NR": "PT3H",
+            "NRT": "PT3H",
+            "NRT-3h": "PT3H",
+            "ST": "PT36H",
+            "24H": "PT24H",
+            "STC": "PT36H",
+            "Fast-24h": "PT24H",
+            "AL": "Null",
+            "NT": "P1M",
+            "NTC": "P1M",
+        }
+        return to_timeliness_map[timeliness_category]
+
+
+class ToSatOrbitState(EOAbstractXMLFormatter):
+    """Formatter for getting the correct orbit state"""
+
+    # docstr-coverage: inherited
+    name = "to_sat_orbit_state"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> str:
+        """There are cases when that xml data is with uppercase or
+        it has several xml data attributes about ascending, descending, etc"""
+
+        data = xpath_input
+
+        # the data might come in uppercase | has usage for S1 products
+        if data and len(data) == 1:
+            return data[0].lower()
+        return "No data about orbit state"
+
+
+class ToProviders(EOAbstractXMLFormatter):
+    """Formatter for respecting providers stac standard"""
+
+    # docstr-coverage: inherited
+    name = "to_providers"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> str:
+        """The name and organization have to be mentioned as attributes even though there is no info"""
+        return xpath_input if xpath_input else "No data about provider"
+
+
+class ToPlatform(EOAbstractXMLFormatter):
+    """Formatter for the platform attribute compliant with the stac standard"""
+
+    # docstr-coverage: inherited
+    name = "to_platform"
+
+    def _format(self, xpath_input: List[str]) -> Any:
+        """The platform's name retrived from the resulted list from XML search"""
+        if isinstance(xpath_input, list) and xpath_input:
+            return xpath_input[0].lower()
+        elif isinstance(xpath_input, str) and xpath_input:
+            return xpath_input.lower()
+        else:
+            raise FormattingError("No data about stac_discovery/properties/platform")
+
+
+class ToSarPolarizations(EOAbstractXMLFormatter):
+    """Formatter for sar:polarizations attribute"""
+
+    # docstr-coverage: inherited
+    name = "to_sar_polarizations"
+
+    def _format(self, xpath_input: list[str]) -> Any:
+        """The input parameter from this function should be a list with all polarizations"""
+        if isinstance(xpath_input, list):
+            return xpath_input
+        else:
+            raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")

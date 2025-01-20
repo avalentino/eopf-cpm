@@ -19,7 +19,7 @@ The main necessary parameters are:
 - Other context parameters such as the Dask context
 
 The triggering module is related to the component that runs (in one way or another) the computing component.
-The base class :py:class:`~eopf.triggering.abstract.EOTrigger` provides a method that parses a payload and executes
+The base class :py:class:`~eopf.triggering.runner.EORunner` provides a method that parses a payload and executes
 the processing unit from the payload.
 
 Payload definition
@@ -44,6 +44,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__wait_before_exit: 90
       # Export the dask graph for variables at writing time
       dask__export_graphs: ./graphs/
+      # breakpoints folder
+      breakpoints__folder: ./breakpoints
     # external modules allows to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -52,36 +54,11 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : tests.store.empty_test_store
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
-    # WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
-    # FORCE_WRITE mode : Same as WRITE but overload exvec les gens de mon projet ce midi, et demain midi aussiisting breakpoint
-    # RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
-    # SKIP mode: do nothing
     breakpoints: # Optional
-    # name of the step in workflow>name
-    - related_step_name: example_processor_1
-      # see eopf.computing.breakpoint.BreakMode
-      break_mode: WRITE
-      storage_dict:
-        # Will write the "out" output of the processing unit to this storage
-        out:
-          storage: breakpoint.zarr
-          store_params:
-          # s3 params taken from the secret files, see EOConfiguration().secrets
-            s3_secret_alias : common
-    - related_step_name: example_processor_2
-      break_mode: WRITE
-      storage_dict:
-        # Will write the "out" output of the processing unit to this storage
-        out:
-          storage: breakpoint_2.zarr
-          store_params:
-          # storage options taken from env vars
-            storage_options :
-              key : $S3_KEY
-              secret : $S3_SECRET
-              client_kwargs :
-                endpoint_url : $S3_URL
-                region_name : $S3_REGION
+    all : false # Optional : Activate all breakpoints if true
+    ids:
+    - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
+    folder: ./breakpoints # define the breakpoint folder
     # > worflow : define the processing unit orchestration workflow
     # the workflow should describe an acyclic graph
     workflow:
@@ -118,8 +95,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
         dem: DEM
       # outputs : Optional , will write the designated outputs using the I/O output Id
       outputs: # Optional
-        # "processing_unit_output_name" : "I/O output id"
-        l1c: output
+        # "processing_unit_output_name<regex>" : "I/O output id" supports regex matching for "Folder" output
+        l1c_.*: outputs_l1c
       # Any parameters to pass to the **kwargs of the ProcessingUnit
       parameters: # Optional
         value: 0.7
@@ -160,8 +137,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
         store_type: zarr
         # Any access parameters
         store_params: {}
-      - id: outputs
-        path: "./finals/"
+      - id: outputs_l1c
+        path: "./finals_l1c/"
         opening_mode: "CREATE_OVERWRITE"
         type: folder
         store_type: zarr
@@ -189,6 +166,15 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # > secret : Any secret files to be loaded in the secrets dictionary of EOConfiguration
     secret: # Optional
       - "$EOPF_CONFIG/secrets.json"
+    # Will setup the eoqc processor
+    eoqc: # Optional
+      config_folder: "$EOPF_ROOT/qualitycontrol/config", # Optional
+      parameters: {} # Optional
+      update_attrs: true # Optional
+      report_path: "./reports/" # Optional
+      config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
+      additional_config_folders:
+      - "./config" # Optional
 
 
 and the component respects the following rules:
@@ -240,11 +226,11 @@ external_modules:
 breakpoints:
     (``optional``) configure the breakpoint component :ref:`breakpoint-usage`
 
-    * **"related_unit"**: reference name of the processing unit concern by this breakpoint
-    * **"break_mode"**: one of *RETRIEVE* *SKIP* *RETRIEVE* *FORCE_WRITE*.
-    * **"storage_dict"**: dictionary to setup the breakpoint products
-        - **"storage"**: uri to retrieve or write the breakpoint product
-        - **"store_params"**: parameters to give to the :py:class:`EOZarrStore`
+    * **"activate_all"**: activate all breakpoints
+    * **"folder"**: Folder to put the breakpoints
+    * **"storage_options"**: S3 options
+    * **"ids"**: list of activated breakpoint ids
+
 
 workflow:
     can be an item or a list of
@@ -254,7 +240,7 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output to use.
+        * **"outputs"**: dict of output product with their I/O output to use, output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for exemple.
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 
@@ -274,6 +260,7 @@ I/O:
         - **"store_params"** : parameters of the store see the "store_params" section
         - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
+        - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 
     * **"adfs"** : dictionary to identify the adfs to use
         - **"id"**: name to give to the ADF
@@ -295,7 +282,16 @@ logging:
 config:
     (``optional``) list of configuration files for EOConfiguration. See :ref:`configuration`
 
-|
+eoqc:
+    (``optional``) Configuration for the eoqc processor. See :ref:`eoqc-usage`
+
+    * **"config_folder"**: (optional, default to "default", see :ref:`eoqc-usage`).
+    * **"parameters"**: (optional, default to {}). Extra EOQC parameters to replace in inspections
+    * **"update_attrs"**: (optional, default to True). Update the eoproduct quality attrs
+    * **"report_path"**: (optional, default to None). Write EOQC report in this folder
+    * **"config_path"**: (optional, default to None). Use this specific checklist file
+    * **"additional_config_folders"** : (optional list, default to None). Add these folders to the EOQCConfigBuilder
+
 
 **A few attention points:**
 
@@ -322,7 +318,7 @@ Here are a few points to bear in mind when editing your payload file:
 CLI triggers
 ------------
 
-Multiple Trigger commands are provided by the eopf-cpm package inside the **eopf** command, for example
+Multiple Trigger command line tools are provided by the eopf-cpm package inside the **eopf** command, for example
 
 .. code-block:: bash
 

@@ -55,6 +55,17 @@ Create your first product
      new_eoproduct['measurements/image/sensor2'] = np.random.randint(0,100,(1024,1024))
      new_eoproduct["measurements/orphans/orphans_oa03_radiance"] = \
          EOVariable(data = np.random.randint(0,65535,(1024,1024)))
+     # add attributes to your product
+     new_eoproduct.attrs["stac_discovery"] = {
+                "properties": {
+                    "product:type": "S02MSIL1C",
+                    "start_datetime": "2021-01-01T01:01:01",
+                    "end_datetime": "2021-01-01T01:01:01",
+                    "platform": "S2B",
+                    "sat:relative_orbit": 128,
+                    "product:timeline": "NR",
+                },
+            }
 
      # Check if your new product is valid (it should be the case if it contains
      # mandatory groups)
@@ -118,10 +129,9 @@ Apply simple computations on your product variables
 Write your new product on disk (zarr format)
 --------------------------------------------
 
-- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.product.eo_product.EOProduct.open` and specify
-  as parameters the store you want to use (e.g. EOZarrStore to write the product on ``zarr`` format), the path where you want to create your
-  product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`). Use the following snippet to write
-  your product:
+- To write your new product in ``zarr`` format on disk, call the method :py:meth:`~eopf.store.zarr.EOZarrStore.open`
+  the path where you want to create your product and the writing mode (that you can select from :py:class:`~eopf.common.constants.OpeningMode`).
+  Use the following snippet to write your product:
 
   .. jupyter-execute::
 
@@ -147,10 +157,10 @@ Write your new product on disk (zarr format)
 
 
 Open an existing product
-------------------------
+-------------------------
 
 - Let's now open the ``zarr`` product you have just written. Specify the right url (path to your product) and the right store to use
-  (here EOZarrStore). ZarrStore allows 2 ways of product opening : full path to the .zarr folder and parent dir of .zarr products
+  (here EOZarrStore).
 
   .. jupyter-execute::
 
@@ -169,23 +179,71 @@ Open an existing product
          # You can now read and use you product
          new_eoproduct.tree()
 
-     # Opening with the parent dir
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT)
 
-     with EOZarrStore(url=input_dir).open(
+Write your new product in an EOContainer
+--------------------------------------------
+
+- To add your new product in an EOContainer and write it to disc use the following snippet :
+
+  .. jupyter-execute::
+
+    from eopf.product import EOContainer
+
+    # Create a container from existing products, key in dict will be the product name
+    new_eocontainer = EOContainer.create_from_products("new_zarr_container",[new_eoproduct])
+    # Container will copy the product attributes
+    print(new_eocontainer.attrs)
+
+     # Edit the following path
+    DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+    # write an EOProduct in zarr format
+    # Edit url with an existing path to make it work
+    # Edit the opening mode
+    with EOZarrStore(url=DIR_TO_WRITE_YOUR_PRODUCT).open(
+        mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE
+    ) as st:
+        # Actually write the product to the store in DIR_TO_WRITE_YOUR_PRODUCT/new_zarr_container.zarr
+        st["new_zarr_container"] = new_eocontainer
+        # the store will be automatically closed as it is a context manager
+        # but you can manually use st.close()
+
+Open an existing container
+--------------------------
+
+- Let's now open the ``zarr`` container you have just written. Specify the right url (path to your product) and the right store to use
+  (here EOZarrStore). For products in the container you can either open the container and explore the containing products or open directly
+  an EOProduct within the container.
+
+  .. jupyter-execute::
+
+     from eopf.product import EOProduct
+     from eopf.store.zarr import EOZarrStore
+     import eopf.common.constants
+
+     # input is a container in zarr format on local disk
+     input_container_id = "new_container" # select a name for your product
+     input_container_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr')
+
+     with EOZarrStore(url=input_container_dir).open(
+         mode=eopf.common.constants.OpeningMode.OPEN
+     ) as st:
+         new_eocontainer = st.load(input_container_id)
+         # You can now read and use you product
+         new_eocontainer.tree()
+         # you can print the available products in this container
+         for p in new_eocontainer:
+            print(f"Available product: {p}")
+
+     # Opening an EOProduct written on disk which is part of a container
+     input_product_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_container.zarr', "new_product")
+
+     with EOZarrStore(url=input_product_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
      ) as st:
          # name of the folder without .zarr extension
-         new_eoproduct = st.load('new_zarr_product')
+         new_product = st.load('product_inside_container')
          # You can now read and use you product
-         new_eoproduct.tree()
-         # This also works
-         new_eoproduct = st['new_zarr_product']
-         # you can print the available products in this folder
-         for p in st:
-            print(f"Available product: {p}")
-
-
+         new_product.tree()
 
 Use an existing processor with your product
 -------------------------------------------
@@ -224,3 +282,47 @@ Once the S2 prototype is installed, let's proceed with the following step:
   You now know how to launch an existing processor !
 
   If you need more information on how to edit and use a triggering file, please consult the :ref:`triggering <triggering-usage>`
+
+Processor TaskTables
+--------------------
+
+Master processors provides Tasktables associated with their running mode available.
+These tasktables will provide the list of requested inputs and Adfs to run a processor in the selected mode.
+Selection rules are expressed in cql2-json as in STAC catalog requests.
+
+
+  .. jupyter-execute::
+
+    from eopf.computing.utils import EOExtractRoiUnit
+
+    modes = EOExtractRoiUnit.get_available_modes()
+    default_mode = EOExtractRoiUnit.get_default_mode()
+    tasktable = EOExtractRoiUnit.get_tasktable_description(default_mode)
+
+
+A command line is also available:
+
+    .. code-block:: bash
+
+        eopf trigger tasktable "eopf.computing.utils"  EOExtractRoiUnit
+
+        eopf trigger tasktable --help
+        >> Usage: eopf trigger tasktable [OPTIONS] MODULE_NAME PU_NAME
+        >> Request the tasktable description from module_name/pu_name
+        >> Args:
+        >>   module_name = python module to load the ProcessingUnit from
+        >>   pu_name = python ProcessingUnit
+        >>   --output-file = File to write tasktable to
+        >>   --mode = Processing mode to request the tasktable
+        >>   --list-mode = List the available mode for the ProcessingUnit and exit ( no
+        >>                 Tasktable in this case)
+        >>   --list-params = List the parameters for the ProcessingUnit and exit ( no
+        >>                 Tasktable in this case)
+        >> Options:
+        >> --output-file PATH
+        >> --mode TEXT
+        >> --list-mode
+        >> --list-params
+        >> --help              Show this message and exit.
+
+See :ref:`tasktables` for a tasktable exemple

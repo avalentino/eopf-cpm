@@ -6,7 +6,7 @@ set -e
 # Iterate over all Python files passed as arguments
 for file in "$@"; do
     # Don't test files in tests folder
-    if echo "$file" | grep -q -v 'tests';then
+    if echo "$file" | grep -v 'tests' | grep -q -v 'breakpoint.py';then
 
       # Check if the file contains the word 'breakpoint('
       if grep -q 'breakpoint(' "$file" ; then

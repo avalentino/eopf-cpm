@@ -1,14 +1,17 @@
-from typing import Any, Type
+from typing import Any, Optional, Type
 from unittest import mock
 
 import numpy as np
 import pytest
 from dask import array as da
-from datatree import DataTree
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
+from xarray.core.datatree import DataTree
 
+from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit
+from eopf.computing.abstract import AuxiliaryDataFile, DataType
+from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -36,7 +39,51 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
 
-    def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
+    @eopf_breakpoint_decorator(identifier="test_abstract_processor")
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        output_product = init_product("")
+        output_product.product_type = "FAKEONE"
+        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        output_product.attrs["stac_discovery"]["properties"].update(
+            {
+                "start_datetime": "2022-06-14T13:00:43.45Z",
+                "end_datetime": "2022-06-14T13:12:40.45Z",
+                "sat:relative_orbit": 238,
+                "sat:absolute_orbit": 32936,
+            },
+        )
+
+        for i in inputs:
+            if isinstance(inputs[i], (EOProduct, EOContainer)):
+                return {"out": output_product, "multi1": init_product("multi1"), "multi2": init_product("multi2")}
+            else:
+                output_product["measurements/image"] = da.zeros_like((100, 100))
+                return {
+                    "out": output_product.to_datatree(),
+                    "multi1": init_product("multi1").to_datatree(),
+                    "multi2": init_product("multi2").to_datatree(),
+                }
+
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        return []
+
+
+class TestAbstractContainerProcessor(EOProcessingUnit):
+    __test__ = False
+
+    @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -68,7 +115,7 @@ def variable_paths():
 
 @pytest.fixture
 def fake_product(variable_paths):
-    product = EOProduct("fake_product")
+    product = EOProduct("fake_quality_product")
     for path in variable_paths:
         product[path] = EOVariable(path, data=np.array([15]))
     return product
@@ -172,7 +219,7 @@ def test_maps_processing_step(
     "product, kwargs, processing_unit_type, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -211,7 +258,7 @@ def test_abstract_processing_unit(product, kwargs, processing_unit_type: Type[EO
     "product, kwargs, processing_unit_type, expected_product, expected_id",
     [
         (
-            lazy_fixture("fake_product"),
+            lazy_fixture("fake_quality_product"),
             {
                 "variables_paths": [
                     "measurements/images/oa10_radiance",
@@ -261,3 +308,12 @@ def test_abstract_processor(
     assert kwargs == mock_run.call_args.kwargs
     all(assert_is_subeocontainer(i, expected_product) for i in p.values())
     all(assert_is_subeocontainer(expected_product, i) for i in p.values())
+
+
+@pytest.mark.unit
+def test_tasktable_description():
+    modes = TestAbstractProcessor.get_available_modes()
+    assert len(modes) != 0
+    default = TestAbstractProcessor.get_default_mode()
+    tasktable = TestAbstractProcessor.get_tasktable_description(default)
+    assert len(tasktable) != 0

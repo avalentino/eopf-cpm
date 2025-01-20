@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import TYPE_CHECKING, Any, Hashable, Iterable, Optional, Self, Tuple, Union
+from typing import TYPE_CHECKING, Any, Hashable, Iterable, List, Optional, Tuple, Union
 
-from eopf.common.constants import DIMENSIONS_NAME
+from eopf.common.constants import DIMENSIONS_NAME, Style
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import EOObjectMultipleParentError, InvalidProductError
 from eopf.product.eo_abstract import EOAbstract
@@ -29,14 +29,12 @@ class EOObject(EOAbstract, ABC):
     def __init__(
         self,
         name: str,
-        parent: Optional[Self] = None,
-        dims: tuple[str, ...] = tuple(),
+        parent: Optional["EOObject"] = None,
         **kwargs: Any,
     ) -> None:
         self._name: str = name
         self._parent: Optional[EOObject] = parent
         self._repath(name, parent)
-        self.assign_dims(dims=dims)
         self._kwargs = kwargs
 
         if "mask_and_scale" not in kwargs:
@@ -44,16 +42,6 @@ class EOObject(EOAbstract, ABC):
 
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
-
-    @abstractmethod
-    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
-        """Assign dimension to this object
-
-        Parameters
-        ----------
-        dims: Iterable[str], optional
-            dimensions to assign
-        """
 
     def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
@@ -81,11 +69,6 @@ class EOObject(EOAbstract, ABC):
         self._name = name
         self._parent = parent
 
-    @property
-    def dims(self) -> tuple[str, ...]:
-        """tuple[str, ...]: dimensions"""
-        return tuple(self.attrs.get(DIMENSIONS_NAME, tuple()))
-
     # docstr-coverage: inherited
     @property
     def name(self) -> str:
@@ -108,6 +91,11 @@ class EOObject(EOAbstract, ABC):
 
         """
         return self._parent
+
+    @parent.setter
+    def parent(self, parent: "EOObject") -> None:
+        """Set parent of current EOObject"""
+        self._parent = parent
 
     # docstr-coverage: inherited
     @property
@@ -140,20 +128,175 @@ class EOObject(EOAbstract, ABC):
             rel_path.append(self.parent.name)
         return rel_path
 
-    # docstr-coverage: inherited
-    def update_attrs(self, attrs: dict[str, Any]) -> None:
-        return self.attrs.update(attrs)
-
-    def replace_attrs(self, attrs: dict[str, Any]) -> None:
+    @property
+    @abstractmethod
+    def attrs(self) -> dict[str, Any]:
         """
-        Replace attrs with new attrs
+
+        Returns
+        -------
+        Attributes dict
+        """
+
+    @attrs.setter
+    @abstractmethod
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        """
+
+        Returns
+        -------
+        Attributes dict
+        """
+
+    def eopf_type(self) -> str:
+        """
+        Get the eopf type is available else raise exception
+        Returns
+        -------
+
+
+        """
+        return self.attrs["stac_discovery"]["eopf:type"]
+
+    def tree(self, interactive: bool = True, detailed: bool = False) -> str:
+        """Display the hierarchy of the product.
+        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
+        If unavailable, print to console (STDOUT) and returns the str representation.
 
         Parameters
         ----------
-        attrs: dict[str, Any]
-            new attrs to replace the current ones
+        detailed
+        interactive: bool, optional
+            prefer an interactive html representation to a console print.
+
+        Returns
+        -------
+        The tree in str in case of non interactive call
+        """
+        if interactive:
+            try:  # pragma: no cover
+                from IPython import display, get_ipython
+                from IPython.terminal.interactiveshell import TerminalInteractiveShell
+
+                py_type = get_ipython()  # Recover python environment from which this is used
+                if py_type and not isinstance(py_type, TerminalInteractiveShell):
+                    # Return EOProduct if environment is interactive
+                    display.display(display.HTML(self._repr_html_()))
+            except ModuleNotFoundError:  # pragma: no cover
+                import warnings
+
+                warnings.warn("IPython not found")
+            return ""
+        else:
+            # Iterate and print EOProduct structure otherwise (CLI)
+            buffer: List[str] = []
+            self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
+            # To print or not to print ?
+            indent = ""
+            print(f"{indent}\n".join(buffer))
+            return "\n".join(buffer)
+
+    def __repr__(self) -> str:
+        # Iterate and print EOProduct structure otherwise (CLI)
+        buffer: List[str] = []
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=True)
+        # To print or not to print ?
+        return "\n".join(buffer)
+
+    def __str__(self) -> str:
+        # Iterate and print EOProduct structure otherwise (CLI)
+        buffer: List[str] = []
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
+        # To print or not to print ?
+        return "\n".join(buffer)
+
+    @abstractmethod
+    def _print_tree_structure(
+        self,
+        buffer: List[str],
+        obj: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
+        level: int,
+        detailed: bool,
+    ) -> None:
+        """
+
+        Parameters
+        ----------
+        obj
+        level
+        detailed
+
+        Returns
+        -------
 
         """
-        self.attrs.clear()
 
-        return self.update_attrs(attrs)
+    @staticmethod
+    def _compute_tree_indents(continues: tuple[bool, ...]) -> tuple[str, str]:
+        style = Style()
+        if not continues:
+            pre = ""
+            fill = ""
+        else:
+            items = [style.vertical if cont else style.empty for cont in continues]
+            indent = "".join(items[:-1])
+            branch = style.cont if continues[-1] else style.end
+            pre = indent + branch
+            fill = "".join(items)
+        return fill, pre
+
+    @abstractmethod
+    def _repr_html_(self) -> str:  # pragma: no cover
+        """
+
+        Parameters
+        ----------
+        prettier
+
+        Returns
+        -------
+
+        """
+
+
+class EOObjectWithDims(EOObject, ABC):
+    """Abstract class implemented by EOGroup and EOVariable.
+    Provide local attribute and dimensions setter/accessor.
+    Implement product affiliation and path access.
+    Doesn't implement the attrs.
+
+    Parameters
+    ----------
+    name: str, optional
+        name of this group
+    parent: EOProduct or EOGroup, optional
+        parent
+    dims: tuple[str], optional
+        dimensions to assign
+    """
+
+    def __init__(
+        self,
+        name: str,
+        parent: Optional[EOObject] = None,
+        dims: tuple[str, ...] = tuple(),
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(name, parent, **kwargs)
+        self.assign_dims(dims=dims)
+
+    @abstractmethod
+    def assign_dims(self, dims: tuple[Hashable, ...]) -> None:
+        """Assign dimension to this object
+
+        Parameters
+        ----------
+        dims: Iterable[str], optional
+            dimensions to assign
+        """
+
+    @property
+    def dims(self) -> tuple[str, ...]:
+        """tuple[str, ...]: dimensions"""
+        return tuple(self.attrs.get(DIMENSIONS_NAME, tuple()))

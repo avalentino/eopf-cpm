@@ -33,6 +33,14 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     else:
         if "Z" in utcstr:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
+        if "+" in utcstr:
+            # TMP FIX sentineltoolbox
+            if "." in utcstr:
+                # found on S02MSIL1C/L2A
+                return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")
+            else:
+                # found on S03SYNAOD
+                return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S%z")
         elif "." in utcstr:
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f")
         else:
@@ -49,6 +57,10 @@ def get_datetime_from_yyyymmdd(datestr: str) -> datetime.datetime:
 
 def get_utc_from_datetime(datet: datetime.datetime) -> str:
     return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
+
+
+def get_utc_str_now() -> str:
+    return datetime.datetime.strftime(datetime.datetime.now(), "UTC=%Y-%m-%dT%H:%M:%S")
 
 
 def get_julianday_as_double(datet: datetime.datetime) -> float:

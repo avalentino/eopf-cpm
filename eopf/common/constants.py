@@ -1,8 +1,10 @@
 from enum import Enum
 
+import numpy as np
 from xarray.backends import zarr
 
 import eopf
+from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
@@ -51,6 +53,33 @@ class ProductType(Enum):
     S03SYNSDR = "S03SYNSDR"
 
 
+class Style:
+    """
+    Base class holding the style in rendering text
+
+    inspired by datatree_render in xarray datatree
+
+    """
+
+    def __init__(self) -> None:
+        """
+        Tree Render Style.
+        Args:
+            vertical: Sign for vertical line.
+            cont: Chars for a continued branch.
+            end: Chars for the last branch.
+        """
+        super().__init__()
+        self.vertical = "\u2502   "
+        self.cont = "\u251c\u2500\u2500 "
+        self.end = "\u2514\u2500\u2500 "
+        self.empty = "    "
+        if len(self.cont) != len(self.vertical) != len(self.end) != len(self.empty):
+            raise Exception(
+                f"'{self.vertical}', '{self.cont}', '{self.empty}' and '{self.end}' need to have equal length",
+            )
+
+
 VALID_MIN = "valid_min"
 VALID_MAX = "valid_max"
 FILL_VALUE = "fill_value"
@@ -70,26 +99,28 @@ DIMENSIONS = "dimensions"
 DIMENSIONS_NAME = zarr.DIMENSION_KEY
 # xarray uses _FillValue for fill_value
 XARRAY_FILL_VALUE = "_FillValue"
+TARGET_DTYPE = "eopf_target_dtype"
+EOV_IS_SCALED = "eopf_is_scaled"
+EOV_IS_MASKED = "eopf_is_masked"
+ZARR_DECODE_DATETIME_ATTR = "_eopf_decode_datetime64"
+ZARR_EOV_ATTRS = "_eopf_attrs"
+EOPF_CATEGORY_ATTR = "eopf_category"
+EOPRODUCT_CATEGORY = "eoproduct"
+EOCONTAINER_CATEGORY = "eocontainer"
 
-
-# overall CDM valid attributes for EOVariables,
-# coming either from the xarray of the eovar, should not be define both in xarray and eovar
-EOVAR_CDM_VALID_ATTRS = [
-    VALID_MIN,
-    VALID_MAX,
-    FILL_VALUE,
-    ADD_OFFSET,
-    SCALE_FACTOR,
-    DTYPE,
-    LONG_NAME,
-    STANDARD_NAME,
-    COORDINATES,
-    UNITS,
-    FLAG_VALUES,
-    FLAG_MASKS,
-    FLAG_MEANINGS,
-    DIMENSIONS,
-]
-EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
+EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
 
 ROOT_PATH_DATATREE = "/"
+
+# Group types together so that differences in types within these groups are ignored when comparring with DeepDiff
+DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
+    # Grouping integer types with int
+    (int, np.int_, np.int8, np.int16, np.int32, np.int64),
+    # Grouping unsigned integer types with int
+    (int, np.uint8, np.uint16, np.uint32, np.uint64),
+    # Grouping floating-point types with float
+    (float, np.float_, np.float16, np.float32, np.float64),
+    # Grouping complex number types with complex
+    (complex, np.complex_, np.complex64, np.complex128),
+]

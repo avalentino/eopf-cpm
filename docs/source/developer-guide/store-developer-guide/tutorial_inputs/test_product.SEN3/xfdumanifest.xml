@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1" xmlns:sentinel-safe="http://www.esa.int/safe/sentinel/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:sentinel3="http://www.esa.int/safe/sentinel/sentinel-3/1.0" xmlns:s3-level0="http://www.esa.int/safe/sentinel/sentinel-3/level-0/1.0" version="esa/safe/sentinel/sentinel-3/level-0/1.0">
+  <informationPackageMap>
+    <xfdu:contentUnit ID="packageUnit" unitType="Information Package" textInfo="SENTINEL-3 IPF Level 0 Product Manifest File" pdiID="processing" dmdID="acquisitionPeriod platform measurementOrbitReference measurementQualityInformation measurementFrameSet generalProductInformation">
+      <xfdu:contentUnit ID="ISPUnit" unitType="Measurement Data Unit" textInfo="ISP data as raw binary" repID="ISPDataSchema" dmdID="ISPAnnotation">
+        <dataObjectPointer dataObjectID="ISPData"/>
+      </xfdu:contentUnit>
+      <xfdu:contentUnit ID="ISPAnnotationUnit" unitType="Metadata Unit" textInfo="ISP Annotation data as raw binary" repID="ISPAnnotationSchema">
+        <dataObjectPointer dataObjectID="ISPAnnotationData"/>
+      </xfdu:contentUnit>
+    </xfdu:contentUnit>
+  </informationPackageMap>
+  <metadataSection>
+    <metadataObject ID="processing" classification="PROVENANCE" category="PDI">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Processing">
+        <xmlData>
+          <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:19:43.444112Z" stop="2021-06-29T06:19:53.845255Z">
+            <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+              <sentinel-safe:hardware name="OPE"/>
+              <sentinel-safe:software name="IPF-0" version="06.13"/>
+            </sentinel-safe:facility>
+            <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+            <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)">
+              <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="ADC" version="2.0"/>
+                </sentinel-safe:facility>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File">
+              <sentinel-safe:processing name="ADC_AUX_REFORMATTER">
+                <sentinel-safe:facility name="MAR" organisation="European Organisation for the Exploitation of Meteorological Satellites" site="Darmstadt" country="Germany">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="ADC" version="2.0"/>
+                </sentinel-safe:facility>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3A_OL_0_EFR__G_20210629T045003_20210629T045203_20210629T061735_0120______________SVL_O_NR_OPE.ISIP" role="L0PP Granule"/>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File"/>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
+                <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-0" version="06.13"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File"/>
+                <sentinel-safe:resource name="S3A_TM_0_NAT__G_20210629T042404_20210629T060617_20210629T061654_6133______________SVL_O_NR_OPE.ISIP" role="L0PP Granule"/>
+                <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0"/>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
+                <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-0" version="06.13"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File"/>
+                <sentinel-safe:resource name="S3A_TM_0_NAT__G_20210629T042404_20210629T060615_20210629T060901_6131______________SVL_O_NR_OPE.ISIP" role="L0PP Granule"/>
+                <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0"/>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="Orbit File"/>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060559_20210629T061722_6132_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:17:21.704741Z" stop="2021-06-29T06:17:30.769783Z">
+                <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-0" version="06.13"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File"/>
+                <sentinel-safe:resource name="S3A_TM_0_NAT__G_20210629T042404_20210629T060617_20210629T061654_6133______________SVL_O_NR_OPE.ISIP" role="L0PP Granule"/>
+                <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0"/>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3A_TM_0_NAT____20210629T042346_20210629T060557_20210629T060923_6130_073_247______LN1_O_AL_002.SEN3" role="L0 Product">
+              <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="2021-06-29T06:09:21.517380Z" stop="2021-06-29T06:09:33.604151Z">
+                <sentinel-safe:facility name="Land OLCI Processing and Archiving Centre [LN1]" organisation="European Space Agency" site="Cloud Service Provider" country="EU">
+                  <sentinel-safe:hardware name="OPE"/>
+                  <sentinel-safe:software name="IPF-0" version="06.13"/>
+                </sentinel-safe:facility>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="Time Correlation File"/>
+                <sentinel-safe:resource name="S3A_AX___FRO_AX_20210625T000000_20210705T000000_20210628T065158___________________EUM_O_AL_001.SEN3" role="FOS Orbit File (Restituted)"/>
+                <sentinel-safe:resource name="S3A_AX___OSF_AX_20160216T192404_99991231T235959_20200826T081958___________________EUM_O_AL_001.SEN3" role="Reference Orbit Scenario File"/>
+                <sentinel-safe:resource name="S3A_TM_0_NAT__G_20210629T042404_20210629T060615_20210629T060901_6131______________SVL_O_NR_OPE.ISIP" role="L0PP Granule"/>
+                <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0"/>
+              </sentinel-safe:processing>
+            </sentinel-safe:resource>
+            <sentinel-safe:resource name="S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0" role="Product Data Format Specification - Level 0"/>
+          </sentinel-safe:processing>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+        <xmlData>
+          <sentinel-safe:acquisitionPeriod>
+            <sentinel-safe:startTime>2021-06-29T04:49:45.245435Z</sentinel-safe:startTime>
+            <sentinel-safe:stopTime>2021-06-29T04:51:45.192805Z</sentinel-safe:stopTime>
+          </sentinel-safe:acquisitionPeriod>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="platform" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Platform Description">
+        <xmlData>
+          <sentinel-safe:platform>
+            <sentinel-safe:nssdcIdentifier>2016-011A</sentinel-safe:nssdcIdentifier>
+            <sentinel-safe:familyName>Sentinel-3</sentinel-safe:familyName>
+            <sentinel-safe:number>A</sentinel-safe:number>
+            <sentinel-safe:instrument>
+              <sentinel-safe:familyName abbreviation="OLCI">Ocean Land Colour Instrument</sentinel-safe:familyName>
+              <sentinel-safe:mode identifier="EO">Earth Observation</sentinel-safe:mode>
+            </sentinel-safe:instrument>
+          </sentinel-safe:platform>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="generalProductInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="General Product Information">
+        <xmlData>
+          <sentinel3:generalProductInformation>
+            <sentinel3:productName>S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002.SEN3</sentinel3:productName>
+            <sentinel3:productType>OL_0_EFR___</sentinel3:productType>
+            <sentinel3:timeliness>NR</sentinel3:timeliness>
+            <sentinel3:baselineCollection>002</sentinel3:baselineCollection>
+            <sentinel3:creationTime>20210629T061945</sentinel3:creationTime>
+            <sentinel3:productSize>458299620</sentinel3:productSize>
+            <sentinel3:dumpInformation>
+              <sentinel3:granuleNumber>17</sentinel3:granuleNumber>
+              <sentinel3:granulePosition>NONE</sentinel3:granulePosition>
+              <sentinel3:dumpStart>2021-06-29T04:20:20.048488Z</sentinel3:dumpStart>
+              <sentinel3:receivingGroundStation>CGS</sentinel3:receivingGroundStation>
+              <sentinel3:receivingStartTime>2021-06-29T06:10:21.181317Z</sentinel3:receivingStartTime>
+              <sentinel3:receivingStopTime>2021-06-29T06:10:35.278233Z</sentinel3:receivingStopTime>
+            </sentinel3:dumpInformation>
+            <sentinel3:dispositionMode>Operational</sentinel3:dispositionMode>
+            <sentinel3:productUnit>
+              <sentinel3:type>STRIPE</sentinel3:type>
+              <sentinel3:duration>119</sentinel3:duration>
+            </sentinel3:productUnit>
+            <s3-level0:packetCount>13635</s3-level0:packetCount>
+          </sentinel3:generalProductInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementOrbitReference" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Orbit Reference">
+        <xmlData>
+          <sentinel-safe:orbitReference>
+            <sentinel-safe:orbitNumber groundTrackDirection="descending" type="start">27940</sentinel-safe:orbitNumber>
+            <sentinel-safe:relativeOrbitNumber groundTrackDirection="descending" type="start">247</sentinel-safe:relativeOrbitNumber>
+            <sentinel-safe:passNumber groundTrackDirection="descending" type="start">55880</sentinel-safe:passNumber>
+            <sentinel-safe:relativePassNumber groundTrackDirection="descending" type="start">494</sentinel-safe:relativePassNumber>
+            <sentinel-safe:cycleNumber>73</sentinel-safe:cycleNumber>
+            <sentinel-safe:phaseIdentifier>1</sentinel-safe:phaseIdentifier>
+            <sentinel-safe:elementSet>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="UTC">2021-06-29T04:00:37.851228Z</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">2021-06-29T04:00:37.682110</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="TAI">2021-06-29T04:01:14.851228</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>-0009679.471</sentinel-safe:x>
+                  <sentinel-safe:y>-7184042.589</sentinel-safe:y>
+                  <sentinel-safe:z>-0000000.002</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>-1640.009460</sentinel-safe:x>
+                  <sentinel-safe:y>+0010.907833</sentinel-safe:y>
+                  <sentinel-safe:z>+7366.179881</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+              <sentinel-safe:ephemeris>
+                <sentinel-safe:epoch type="UTC">2021-06-29T05:41:37.161246Z</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="UT1">2021-06-29T05:41:36.992178</sentinel-safe:epoch>
+                <sentinel-safe:epoch type="TAI">2021-06-29T05:42:14.161246</sentinel-safe:epoch>
+                <sentinel-safe:position>
+                  <sentinel-safe:x>-3072759.321</sentinel-safe:x>
+                  <sentinel-safe:y>-6493594.231</sentinel-safe:y>
+                  <sentinel-safe:z>-0000000.003</sentinel-safe:z>
+                </sentinel-safe:position>
+                <sentinel-safe:velocity>
+                  <sentinel-safe:x>-1478.678686</sentinel-safe:x>
+                  <sentinel-safe:y>+0709.431144</sentinel-safe:y>
+                  <sentinel-safe:z>+7366.304589</sentinel-safe:z>
+                </sentinel-safe:velocity>
+              </sentinel-safe:ephemeris>
+            </sentinel-safe:elementSet>
+          </sentinel-safe:orbitReference>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementQualityInformation" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Quality Information">
+        <xmlData>
+          <sentinel-safe:qualityInformation>
+            <sentinel-safe:extension>
+              <sentinel3:productQuality>
+                <sentinel3:onlineQualityCheck>PASSED</sentinel3:onlineQualityCheck>
+                <s3-level0:rawDataQuality>
+                  <s3-level0:tooManyTransmissionErrors>false</s3-level0:tooManyTransmissionErrors>
+                  <s3-level0:transmissionErrorThreshold>136</s3-level0:transmissionErrorThreshold>
+                  <s3-level0:tooManyFormatErrors>false</s3-level0:tooManyFormatErrors>
+                  <s3-level0:formatErrorThreshold>136</s3-level0:formatErrorThreshold>
+                </s3-level0:rawDataQuality>
+              </sentinel3:productQuality>
+            </sentinel-safe:extension>
+          </sentinel-safe:qualityInformation>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="measurementFrameSet" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Frame Set">
+        <xmlData>
+          <sentinel-safe:frameSet>
+            <sentinel-safe:footPrint srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+              <gml:posList>4.59634 78.3341 3.95178 78.1909 3.30721 78.0479 2.66264 77.9049 2.01807 77.7621 1.37351 77.6194 0.728953 77.4767 0.0844112 77.3341 -0.560114 77.1914 -1.20462 77.0488 -1.8491 76.9061 -2.49355 76.7633 -2.49414 76.7659 -1.84969 76.9087 -1.20521 77.0514 -0.560703 77.1941 0.0838216 77.3367 0.728363 77.4794 1.37292 77.622 2.01748 77.7648 2.66205 77.9076 3.30662 78.0505 3.95119 78.1935 4.59575 78.3367 4.59634 78.3341</gml:posList>
+            </sentinel-safe:footPrint>
+          </sentinel-safe:frameSet>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+    <metadataObject ID="ISPAnnotation" classification="DESCRIPTION" category="DMD">
+      <dataObjectPointer dataObjectID="ISPAnnotationData"/>
+    </metadataObject>
+    <metadataObject ID="ISPDataSchema" classification="SYNTAX" category="REP">
+      <metadataReference mimeType="text/xml" vocabularyName="SDF" locatorType="URL" href="ISPData.xsd"/>
+    </metadataObject>
+    <metadataObject ID="ISPAnnotationSchema" classification="SYNTAX" category="REP">
+      <metadataReference mimeType="text/xml" vocabularyName="SDF" locatorType="URL" href="ISPAnnotation.xsd"/>
+    </metadataObject>
+  </metadataSection>
+  <dataObjectSection>
+    <dataObject ID="ISPData" repID="ISPDataSchema">
+      <byteStream mimeType="application/octetstream" size="457890570">
+        <fileLocation locatorType="URL" href="ISPData.dat"/>
+        <checksum checksumName="MD5">a6144b7c8e34862c43c1f61a2c00f37f</checksum>
+      </byteStream>
+    </dataObject>
+    <dataObject ID="ISPAnnotationData" repID="ISPAnnotationSchema">
+      <byteStream mimeType="application/octetstream" size="409050">
+        <fileLocation locatorType="URL" href="ISPAnnotation.dat"/>
+        <checksum checksumName="MD5">adb2ac24b53bc8d2e79cb60197e59807</checksum>
+      </byteStream>
+    </dataObject>
+  </dataObjectSection>
+</xfdu:XFDU>

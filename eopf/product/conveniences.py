@@ -1,14 +1,10 @@
-import os
-from typing import Any
+from typing import TYPE_CHECKING, Any, Optional, Union
 
-import datatree
-import xarray as xr
-import zarr
-from datatree import DataTree
+from eopf.product.eo_group import EOGroup
+from eopf.product.eo_product import EOProduct
 
-from eopf import EOGroup
-from eopf.common.file_utils import AnyPath
-from eopf.product import EOProduct
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_container import EOContainer
 
 
 def init_product(
@@ -42,88 +38,44 @@ def init_product(
     return product
 
 
+def get_product_type(eo_obj: Union["EOProduct", "EOContainer"]) -> Optional[str]:
+    """Convenience function to retrieve product:type from EOProduct/EOContainer
+
+    Parameters
+    ----------
+    eo_obj: Union[EOProduct, EOContainer]
+        product or container
+
+    Returns
+    -------
+    Optional[str]
+        product_type
+
+    """
+    try:
+        return eo_obj.attrs["stac_discovery"]["properties"]["product:type"]
+    except KeyError:
+        return None
+
+
+def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional[str]) -> None:
+    """Convenience function to retrieve product:type from EOProduct/EOContainer
+
+    Parameters
+    ----------
+    eo_obj: Union[EOProduct, EOContainer]
+        product or container
+    type: str
+        product:type
+
+    """
+    if type is not None:
+        if "stac_discovery" not in eo_obj.attrs:
+            eo_obj.attrs["stac_discovery"] = dict()
+        if "properties" not in eo_obj.attrs["stac_discovery"]:
+            eo_obj.attrs["stac_discovery"]["properties"] = dict()
+        if "product:type" not in eo_obj.attrs["stac_discovery"]["properties"]:
+            eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = intype
+
+
 # -----------------------------------------------
-
-
-def path_leaf(path: str) -> str:
-    """
-    Extracts the filename without its extension from a given path.
-
-    Parameters
-    ----------
-    path : str
-        The file path from which to extract the filename.
-
-    Returns
-    -------
-    str
-        The filename without its extension.
-    """
-    base_filename = os.path.basename(path)
-    return os.path.splitext(base_filename)[0]
-
-
-def create_dtree_from_zarr_group(zarr_group: zarr.hierarchy.Group, name: str, **kwargs: Any) -> DataTree[Any]:
-    """
-    Recursively creates a DataTree from a Zarr group.
-
-    Parameters
-    ----------
-    zarr_group : zarr.hierarchy.Group
-        The Zarr group from which to create the DataTree.
-    name : str
-        The name to assign to the root of the DataTree.
-
-    Returns
-    -------
-    datatree.DataTree
-        The constructed DataTree object.
-
-    Notes
-    -----
-    This function traverses the given Zarr group recursively. For each subgroup within
-    the Zarr group, it creates a corresponding subtree in the DataTree. If an array is
-    encountered, it is loaded into an xarray Dataset, and a DataTree with this Dataset
-    is returned immediately, as only one Dataset per group is desired.
-    """
-    children = {}
-    for key, item in zarr_group.items():
-        if isinstance(item, zarr.hierarchy.Group):
-            children[key] = create_dtree_from_zarr_group(item, key, **kwargs)
-        else:
-            # If it's an array, load all arrays in the same group into an xarray Dataset
-            ds = xr.open_zarr(zarr_group.store, group=zarr_group.path, **kwargs)
-            dt: DataTree[Any] = datatree.DataTree(
-                data=ds,
-                name=name,
-            )  # Return immediately since we only want one Dataset per group
-            dt.attrs = ds.attrs
-            return dt
-    data_tree: DataTree[Any] = datatree.DataTree(children=children, name=name)
-    data_tree.attrs = zarr_group.attrs
-    return data_tree
-
-
-def open_datatree(produt_anypath: AnyPath, **kwargs: Any) -> DataTree[Any]:
-    """Open and decode a EOPF-like Zarr product
-
-    Parameters
-    ----------
-    produt_anypath: AnyPath
-        Path to directory in file system or name of zip file (as an AnyPath object)
-
-    Returns
-    -------
-        DataTree
-    """
-
-    zarr_store = produt_anypath._fs.get_mapper(produt_anypath.path)
-    # Open the Zarr root group
-    root_group = zarr.open_group(zarr_store, mode="r")
-
-    root_name = path_leaf(produt_anypath.path)
-
-    # Create the DataTree from the Zarr root group
-    data_tree = create_dtree_from_zarr_group(root_group, root_name, **kwargs)
-
-    return data_tree

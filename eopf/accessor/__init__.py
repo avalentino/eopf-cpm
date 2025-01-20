@@ -1,4 +1,4 @@
-"""The accessor package provides accessor that allow reading and writing the datas from files.
+"""The accessor package provides accessor that allow reading and writing the data from files.
 
 All accessor are based on the main abstract EOAccessor class.
 """

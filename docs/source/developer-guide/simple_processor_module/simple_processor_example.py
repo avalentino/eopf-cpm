@@ -4,10 +4,14 @@ from typing import Any, Dict, Optional, cast
 
 import dask.array as da
 import numpy as np
-from datatree import DataTree
+from xarray.core.datatree import DataTree
 
 import eopf.common.constants
-from eopf.computing.abstract import ADF, EOProcessingStep, EOProcessingUnit
+from eopf.computing.abstract import (
+    AuxiliaryDataFile,
+    EOProcessingStep,
+    EOProcessingUnit,
+)
 from eopf.logging import EOLogging
 
 # EOPF libraries
@@ -40,7 +44,7 @@ class RechunkingUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct | DataTree],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct | DataTree]:
         try:
@@ -81,7 +85,7 @@ class ProcessVariablesUnit(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct | DataTree],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct | DataTree]:
         try:
@@ -128,7 +132,7 @@ class MyNewProcessor(EOProcessingUnit):
     def run(
         self,
         inputs: dict[str, EOProduct | DataTree],
-        adfs: Optional[dict[str, ADF]] = None,
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, EOProduct | DataTree]:
         try:

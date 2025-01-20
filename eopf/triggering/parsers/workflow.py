@@ -1,24 +1,20 @@
-import enum
 import importlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Any, List, Optional, Sequence, Union
 
-from datatree import DataTree
-
 from eopf.computing import EOProcessingUnit
-from eopf.computing.abstract import ADF
-from eopf.computing.breakpoint import eopf_class_breakpoint_decorator
+from eopf.computing.abstract import (
+    AuxiliaryDataFile,
+    DataType,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.logging import EOLogging
-from eopf.product.eo_product import EOProduct
 from eopf.triggering.parsers.general import EOTriggeringKeyParser
-
-
-class InputOrigin(enum.Enum):
-    IO = "I/O"
-    PROC = "PROC"
 
 
 class Graph:
@@ -196,24 +192,39 @@ class EOProcessorWorkFlow(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, EOProduct | DataTree[Any]],
-        adfs: Optional[dict[str, ADF]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
-    ) -> dict[str, EOProduct | DataTree[Any]]:
-        prod: dict[str, EOProduct | DataTree[Any]] = {}
+    ) -> MappingDataType:
+        """
 
-        available_products: dict[str, EOProduct | DataTree[Any]] = {
-            product.name: product for product in inputs.values()
-        }
+        Parameters
+        ----------
+        inputs : MappingDataType
+            Input dictionary
+        adfs : Optional[MappingAuxiliary]
+            Input ADF dictionary
+        kwargs :
+            Any other parameters
+
+        Returns
+        -------
+         MappingDataType : Dictionary of the various internal outputs mapped to payload I/O identifier
+         Output keys are constructed as:
+            {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
+
+        """
+        prod: dict[str, DataType] = {}
+        available_products: dict[str, DataType] = {product.name: product for product in inputs.values()}
         if adfs is not None:
-            available_adfs: dict[str, ADF] = {adf.name: adf for adf in adfs.values()}
+            available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
         else:
             available_adfs = {}
         for unit_description in self.workflow:
             if not unit_description.active:
                 self.logger.info(f"{unit_description.processing_unit.identifier} is not activated")
                 break
-            self.logger.info(f"RUN {unit_description.processing_unit.identifier}")
+
             unit_inputs = {}
             for prod_name, prod_id in unit_description.inputs.items():
                 try:
@@ -234,6 +245,10 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                         raise TriggerInvalidWorkflow(
                             f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
                         )
+            self.logger.debug(
+                f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
+                f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
+            )
 
             unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
@@ -241,12 +256,14 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                 **unit_description.parameters,
             )
             if not isinstance(unit_outputs, dict):
-                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputing a dict")
+                raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} is not outputting a dict")
             for output_payload_regex, output_payload_id in unit_description.outputs.items():
                 matched: bool = False
                 for output_name in unit_outputs.keys():
                     if re.match(output_payload_regex, output_name):
-                        prod[f"{unit_description.identifier}.{output_payload_id}"] = unit_outputs[output_name]
+                        prod[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = unit_outputs[
+                            output_name
+                        ]
                         self.logger.info(
                             f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                         )
@@ -258,14 +275,13 @@ class EOProcessorWorkFlow(EOProcessingUnit):
                     )
             for unit_output in unit_outputs.items():
                 available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
-        return prod
+        return MappingProxyType(prod)
 
 
 class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     """workflow section Parser"""
 
     KEY: str = "workflow"
-    NEEDS = ["breakpoints"]
     MANDATORY_KEYS = ("name", "module", "processing_unit")
     OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active")
 
@@ -276,7 +292,6 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
     def _parse(
         self,
         data_to_parse: Any,
-        breakpoints: dict[str, Any] = {},
         **kwargs: Any,
     ) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
@@ -296,9 +311,6 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 module = importlib.import_module(module_name)
                 try:
                     unit_class = getattr(module, class_name)
-                    if breakpoint_config := breakpoints.get(processing_name, {}):
-                        unit_class = eopf_class_breakpoint_decorator(methods=["run"])(unit_class)
-                        parameters |= breakpoint_config
                     unit = unit_class(processing_name)
                 except AttributeError:
                     return None, [f"Class {class_name} not found in module {module_name} for workflow"]

@@ -117,9 +117,9 @@ Dimension names are unique within a product type.
 
 Each product item has a set of dimension names and integer-valued sizes.
 The dimension names are those of the respective product type. The values
-determine the actual sizes of the variables. For the sake of homogenisation
+determine the actual sizes of the variables. For the sake of homogenization
 of the multidimensional variables, the last 2 dimensions are y and x whenever possible:
-e.g. rows, columns, polarisations becomes polarisations, rows, columns.
+e.g. rows, columns, polarizations becomes polarizations, rows, columns.
 
 When possible, the dimensions are defined and associated with coordinates.
 For example, in the S03OLCEFR product type,
@@ -149,10 +149,10 @@ spatially related by the values of their respective coordinate variables.
 
 There are cases where several 2-dimensional variables of the same shape
 and type exist in a data product. Examples are the bands of a
-multi-spectral image product or the polarisations available in a SAR
+multi-spectral image product or the polarizations available in a SAR
 product. They can either be represented as n variables, one for each
-wavelength or polarisation, or as 3-dimensional array with the
-wavelength or polarisation as additional dimension.
+wavelength or polarization, or as 3-dimensional array with the
+wavelength or polarization as additional dimension.
 
 ·       oa01_radiance(rows, columns), oa02_radiance(rows, columns), …
 
@@ -176,7 +176,7 @@ several 2D TIFF images inside the COG product.
 
 EOPF makes use of Dask, a framework for concurrent computation in Python.
 EOPF variables in memory are represented by Dask arrays. Dask arrays are
-organised in blocks of smaller Numpy arrays. These blocks are key to
+organized in blocks of smaller Numpy arrays. These blocks are key to
 Dask concurrency. In many cases, all blocks of a Dask array can be
 processed concurrently. Therefore, the choice of block sizes for EO
 product variables is essential for performance.
@@ -202,7 +202,7 @@ other chunks. For this to work the block sizes for processing are
 preferably aligned somehow to the chunk sizes of the stored inputs.
 
 There is a trade-off regarding chunk sizes. Dask recommends rather large
-chunks (of 100 MBytes) because of the overhead of organising the dask
+chunks (of 100 MBytes) because of the overhead of organizing the dask
 graph that controls processing. For compression the chunks should not
 get too small either. Same for storage in zarr as there is one
 file/object per chunk which means one file access or http request per
@@ -225,7 +225,7 @@ it. Each chunk may be sub-divided into smaller blocks in memory that can
 be processed concurrently afterwards.
 
 EOPF data products are time slices. They are not optimal for time series
-access. Other data organisations are better suited for that, e.g. data
+access. Other data organizations are better suited for that, e.g. data
 cubes. They come with two different representations of the data, one
 suitable for spatial access of a time slice with spatially larger
 chunks, and one suitable for time series access with spatially smaller
@@ -282,5 +282,5 @@ It contains record structures or simple tabular data.
 ###############
 
 Default storage for EOPF product is ZARR.
-However, other formats can be optionnaly chosen in EOPF: SAFE, COG and NetCDF.
+However, other formats can be optional chosen in EOPF: SAFE, COG and NetCDF.
 More details on the different storages and comparisons are available in another chapter.

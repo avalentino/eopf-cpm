@@ -2,13 +2,15 @@
 general_configuration:
   logging:
     level: DEBUG
+  # Export the dask graph for variables at writing time
+  dask__export_graphs: ./graphs/
+  # breakpoints folder
+  breakpoints__folder: ./breakpoints
+  triggering__use_default_filename: False
 breakpoints:
-- related_step_name: test_abstract_processor
-  break_mode: FORCE_WRITE
-  storage_dict:
-    out:
-      storage: breakpoint.zarr
-      store_params: {}
+  ids:
+  - test_abstract_processor
+  folder: breakpoint
 workflow:
 - module: tests.computing.test_abstract
   processing_unit: TestAbstractProcessor
@@ -16,6 +18,9 @@ workflow:
   inputs:
     in1: OLCI
     in2: foobar
+    burst1 : burst_1796
+    burst2 : burst_1586
+    burst3 : burst_1155
   adfs:
     dem : DEM
     tes: pasla
@@ -40,6 +45,7 @@ workflow:
     in2: test_abstract_processor.out
   outputs:
     out: output
+    multi* : outputs
   parameters:
     variables_paths:
     - "/measurements/image/oa01_radiance"
@@ -59,6 +65,18 @@ I/O:
     path: input.SAFE
     store_type: safe
     store_params: {}
+  - id: burst_1796
+    path: 1796.zarr
+    store_type: zarr
+    store_params: { }
+  - id: burst_1586
+    path: 1586.zarr
+    store_type: zarr
+    store_params: { }
+  - id: burst_1155
+    path: 1155.zarr
+    store_type: zarr
+    store_params: { }
   output_products:
   - id: output
     path: output.zarr
@@ -66,6 +84,7 @@ I/O:
     store_type: zarr
     store_params: {}
     opening_mode: "CREATE_OVERWRITE"
+    apply_eoqc: true
   - id: outputs
     path: "./finals/"
     type: folder

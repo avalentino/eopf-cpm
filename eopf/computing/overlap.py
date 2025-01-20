@@ -104,7 +104,7 @@ def map_overlap(
         When provided, ``attrs`` on variables in `template` are copied over to the result. Any
         ``attrs`` set by ``func`` will be ignored.
     depth : int, tuple, dict
-        The number of elements that each block should share with its neighbors
+        The number of elements that each block should share with its neighbours
         If a dict then this can be different per dimension.
         Asymmetric depths may be specified using tuples.
     boundary : str, scalar, dict

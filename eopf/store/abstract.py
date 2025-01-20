@@ -2,7 +2,7 @@ import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type
+from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
 
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -12,6 +12,7 @@ from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_container import EOContainer
     from eopf.product.eo_object import EOObject
     from eopf.product.eo_product import EOProduct
 
@@ -80,13 +81,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             )
 
     def __del__(self) -> None:
-        if self._status != StorageStatus.CLOSE:
-            try:
-                self.close()
-            except StoreNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = StorageStatus.CLOSE
-                pass
+        self.close()
 
     def __enter__(self) -> "EOProductStore":
         return self
@@ -97,13 +92,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         exc_value: Optional[BaseException],
         traceback: Optional[TracebackType],
     ) -> None:
-        if self._status != StorageStatus.CLOSE:
-            try:
-                self.close()
-            except StoreNotOpenError:
-                # Caused by deletion caused by exceptions in the init issues.
-                self._status = StorageStatus.CLOSE
-                pass
+        self.close()
 
     def __delitem__(self, key: str) -> None:  # pragma: no cover
         raise NotImplementedError()
@@ -149,11 +138,34 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             raise StoreNotOpenError("Store must be opened before accessing it")
 
     @abstractmethod
-    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOProduct":
+    def load(self, name: str = "", **kwargs: Dict[str, Any]) -> Union["EOProduct", "EOContainer"]:
         """
-        Load the entire EOProduct hierarchy.
+        Load an entire hierarchy of EOObj.
         Since all variables are dask lazy loaded elements this should be fast
 
+        """
+        ...
+
+    @abstractmethod
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> "EOContainer":
+        """
+        Creates and returns an EOContainer
+
+        Parameters
+        ----------
+        name: str
+            Name of the EOContainer
+        kwargs:
+            eop_kwargs: EOProduct init kwargs
+            open_kwargs: kwargs for the open function, if open is not called previously
+
+        Raises
+        -------
+        StoreLoadFailure
+
+        Returns
+        -------
+        EOContainer
         """
         ...
 
@@ -177,9 +189,12 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     def close(self) -> None:
         """Close the store"""
-        if self._status == StorageStatus.CLOSE:
-            self._logger.warning(StoreNotOpen())
-        self._status = StorageStatus.CLOSE
+        if hasattr(self, "_status"):
+            # errors might araise before the initialisation
+            # thus we need to check for the _status existence
+            if self._status == StorageStatus.CLOSE:
+                self._logger.warning(StoreNotOpen())
+            self._status = StorageStatus.CLOSE
 
     @property
     def is_erasable(self) -> bool:

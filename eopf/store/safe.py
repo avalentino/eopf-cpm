@@ -1,22 +1,36 @@
+import importlib
+import os
+from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
-from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional
+from re import match
+from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
+from warnings import warn
 
 from eopf.accessor import EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
+from eopf.common.constants import (
+    EOCONTAINER_CATEGORY,
+    EOPF_CATEGORY_ATTR,
+    EOPRODUCT_CATEGORY,
+    EOV_IS_MASKED,
+    EOV_IS_SCALED,
+)
 from eopf.common.file_utils import AnyPath
 
-# Warning : do not remove this is the factory registry mecanism
+# Warning : do not remove this is the factory registry mechanism
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOStoreInvalidRequestError,
+    EOVariableAssignCoordsError,
+    MappingDefinitionError,
     MappingMissingError,
     StoreInvalidMode,
     StoreLoadFailure,
     StoreOpenFailure,
     StoreReadFailure,
 )
-from eopf.exceptions.warnings import EOSafeStoreWarning
-from eopf.product import EOProduct, EOVariable
+from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
+from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
     transformation_astype,
@@ -26,6 +40,7 @@ from eopf.product.utils.transformers_utils import (
     transformation_mask_and_scale,
     transformation_pack_bits,
     transformation_rechunk,
+    transformation_scale,
     transformation_squeeze,
     transformation_sub_array,
     transformation_transpose,
@@ -40,6 +55,181 @@ from ..product.eo_object import EOObject
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.accessor import EOAccessor
 
+TARGET_PATH_SEPARATOR = ":"
+EO_PATH_SEPARATOR = "/"
+COORDS_TAG = f"coords{TARGET_PATH_SEPARATOR}"
+ATTRS_TAG = "attrs:"
+COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+){TARGET_PATH_SEPARATOR}(\w+)$"
+COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
+DEFAULT_COORDS_NAMESPACE = "global"
+EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
+ATTRS_TARGET_PATH_PATTERN = f"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+/]+)$"
+DEFAULT_ATTRS_TARGET = "/"
+ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
+DICT_PATH_DELIMITER = "/"
+
+
+class EOSafeInit(ABC):
+    """
+    Init class abstract to fill the init_function section in the mappings
+
+        "recognition": {
+            "filename_pattern": "test_product.SEN3",
+            "product_type": "new_product_type"
+        },
+        "chunk_sizes": {
+            "rows": 1024,
+            "columns": 1024
+        },
+        "init_function": {
+            "module" : "tests.store.fake_init_function",
+            "class" : "default_init_function" >>> Class implementing this interface
+        },
+        "finalize_function": {
+            "module" : "tests.store.fake_init_function",
+            "function" : "default_finalize_function"
+        },
+        "data_mapping": [
+            {
+            ...
+
+    """
+
+    @abstractmethod
+    def init_product(
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> EOProduct:
+        """
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        name : name of the product
+        attrs : attribute dict loaded from the attr section in the mapping
+        product_type : product type
+        processing_version : processing version
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        An EOProduct
+        """
+
+    @abstractmethod
+    def init_container(
+        self,
+        url: AnyPath,
+        name: str,
+        attrs: Dict[str, Any],
+        product_type: str,
+        processing_version: str,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> EOContainer:
+        """
+
+        Parameters
+        ----------
+        url : AnyPath, path to the product on disc
+        name : name of the product
+        attrs : attribute dict loaded from the attr section in the mapping
+        product_type : product type
+        processing_version : processing version
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        An EOContainer
+        """
+
+
+class EOSafeFinalize(ABC):
+    """
+    Finalize class abstract to fill the finalize_function section in the mappings
+
+        "recognition": {
+            "filename_pattern": "test_product.SEN3",
+            "product_type": "new_product_type"
+        },
+        "chunk_sizes": {
+            "rows": 1024,
+            "columns": 1024
+        },
+        "init_function": {
+            "module" : "tests.store.fake_init_function",
+            "class" : "default_init_function"
+        },
+        "finalize_function": {
+            "module" : "tests.store.fake_init_function",
+            "function" : "default_finalize_function" >>> Class implementing this interface
+        },
+        "data_mapping": [
+            {
+            ...
+
+    """
+
+    @abstractmethod
+    def finalize_product(
+        self,
+        eop: EOProduct,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> None:
+        """
+
+        Parameters
+        ----------
+        eop: EOProduct input eoproduct to finalize
+        url : AnyPath, path to the product on disc
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        None
+        """
+
+    @abstractmethod
+    def finalize_container(
+        self,
+        container: EOContainer,
+        url: AnyPath,
+        mapping: Optional[dict[str, Any]],
+        mapping_manager: EOPFAbstractMappingManager,
+        **eop_kwargs: Any,
+    ) -> None:
+        """
+
+        Parameters
+        ----------
+        container: EOContainer input EOContainer to finalize
+        url : AnyPath, path to the product on disc
+        mapping : Optional[dict[str, Any]] origin mapping
+        mapping_manager : EOPFMappingManager
+        eop_kwargs : other kwargs passed to the load call in eop_kwargs
+
+        Returns
+        -------
+        An EOContainer
+        """
+
 
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
@@ -50,8 +240,12 @@ class EOSafeStore(EOProductStore):
         ("transpose", transformation_transpose),
         ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
+        ("scale", transformation_scale),
         ("astype", transformation_astype),
-        ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+        (
+            "dimensions",
+            transformation_dimensions,
+        ),  # dimensions should be after dimension dependant tranfo
         (
             "rechunk",
             transformation_rechunk,
@@ -60,7 +254,10 @@ class EOSafeStore(EOProductStore):
     DEFAULT_REVERSE_TRANSFORMERS_LIST: list[tuple[str, Callable[["EOObject", Any], "EOObject"]]] = [
         ("transpose", transformation_transpose),
         ("expand_dims", transformation_expand_dims),
-        ("dimensions", transformation_dimensions),  # dimensions should be after dimension dependant tranfo
+        (
+            "dimensions",
+            transformation_dimensions,
+        ),  # dimensions should be after dimension dependant tranfo
     ]
 
     def __init__(
@@ -81,7 +278,7 @@ class EOSafeStore(EOProductStore):
         mapping_manager: EOPFAbstractMappingManager,
             mapping manager to be used upon mappings
         mask_and_scale: Optional[bool] = None
-            apply or not masking and scalling by overiding EOConfiguration
+            apply or not masking and scaling by overriding EOConfiguration
         args:
             None
         kwargs:
@@ -94,19 +291,22 @@ class EOSafeStore(EOProductStore):
         -------
         """
         super().__init__(url, *args, **kwargs)
+        self._original_url: Optional[AnyPath] = None
+        self._accessor_factory = EOAccessorFactory()
         self._logger = EOLogging().get_logger("eopf.store.safe")
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
         self._mapping: Optional[dict[str, Any]] = None
         self._is_loaded: bool = False
-        self._short_names_map: dict[str, str] = dict()
-        self._attrs_map: dict[str, Any] = dict()
-        self._data_map: dict[str, Any] = dict()
-        self._coords_list: list[Any] = list()
-        self._eop: Optional[EOProduct] = None
-        self._eov_kwargs: dict[str, Any] = dict()
-        self._accessors_cache: dict[int, EOAccessor] = dict()
+        self._attrs_map: dict[str, dict[str, Any]] = {}
+        self._data_map: dict[str, Any] = {}
+        self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: []}
+        self._root: Optional[Union[EOProduct, EOContainer]] = None
+        self._eov_kwargs: dict[str, Any] = {}
+        self._accessors_cache: dict[int, EOAccessor] = {}
+        self._eo_init_function: Optional[EOSafeInit] = None
+        self._eo_finalize_function: Optional[EOSafeFinalize] = None
         if mask_and_scale is None:
             eopf_config = EOConfiguration()
             self._mask_and_scale = eopf_config.get("product__mask_and_scale")
@@ -137,32 +337,36 @@ class EOSafeStore(EOProductStore):
 
         return True
 
-    def _eov_assign_coords(self, eov: EOVariable) -> EOVariable:
+    def _eov_assign_coords(self, eov: EOVariable, namespace: str) -> EOVariable:
         """
-        Assign coordinate to the given EOVariable by seaching in the coords_list
+        Assign coordinate to the given EOVariable by searching in the coords_dict
 
         Parameters
         ----------
         eov: EOVariable
             given EOVariable
+        namespace: str
+            coordinates namespace
 
         Raises
         -------
         EOVariableAssignCoordsError
+        MappingDefinitionError
 
         Returns
         -------
         EOVariable
         """
-        from eopf.exceptions.errors import EOVariableAssignCoordsError
-        from eopf.exceptions.warnings import MappingMissingDimensionsWarning
 
-        coords_dict = dict()
+        coords_dict = {}
+        coords_attrs = {}
+        if namespace not in self._coords_dict:
+            raise MappingDefinitionError(f"Coordinates namespace: {namespace} was not defined")
 
         try:
-            for coord_description in self._coords_list:
+            for coord_description in self._coords_dict[namespace]:
                 if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
-                    # TBD, harmonisation, attributes should be under transform not directly under the eo_obj_description
+                    # TBD, harmonization, attributes should be under transform not directly under the eo_obj_description
                     coord_dims = coord_description["attributes"]["dimensions"].split(" ")
                 elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
                     coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
@@ -170,22 +374,65 @@ class EOSafeStore(EOProductStore):
                     coord_dims = coord_description["transform"]["dimensions"]
                 else:
                     self._logger.warning(
-                        f'{coord_description["source_path"]} is missing dimensions',
-                        MappingMissingDimensionsWarning,
+                        f'{coord_description["source_path"]} is missing dimensions.'
+                        f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                     )
                     return eov
 
                 if self._is_coord(eov.dims, coord_dims):
-                    _, coord_name = coord_description["target_path"].split(":")
+                    target_path = coord_description["target_path"]
+                    coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
+                    coord_without_namespace = match(COORDS_WITHOUT_NAMESPACE_PATTERN, target_path)
+                    if coord_with_namespace is not None:
+                        coord_name = coord_with_namespace[2]
+                    elif coord_without_namespace is not None:
+                        coord_name = coord_without_namespace[1]
+                    else:
+                        raise MappingDefinitionError(
+                            f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                        )
                     coord = self._get_eo_obj(coord_description)
-                    if coord is not None and isinstance(coord, EOVariable):
+                    if coord is not NONE_EOObj and isinstance(coord, EOVariable):
                         coords_dict[coord_name] = (coord_dims, coord.data.data)
+                        coords_attrs[coord_name] = coord.attrs
+
+            # warn if no coordinate is assigned, probably the mapping as been defined wrong
+            # pytest patches logging for better test output and stricter argument handling
+            # -> doesn't accept second parameter as message
+            if len(coords_dict) == 0:
+                self._logger.warning(
+                    f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned."
+                    f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
+                )
+                return eov
 
             data_with_coord = eov._data.assign_coords(coords_dict)
+            # update coordinates attributes when empty - temporary fix for issue #543
+            for coord_name, _ in data_with_coord.coords.items():
+                if not data_with_coord[coord_name].attrs:
+                    for key in coords_attrs[coord_name]:
+                        if key == "dimensions":
+                            data_with_coord[coord_name].attrs[key] = list(coords_attrs[coord_name][key])
+                        else:
+                            data_with_coord[coord_name].attrs[key] = coords_attrs[coord_name][key]
+
         except Exception as err:
             raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
 
-        return eov._init_similar(data_with_coord)
+        ret_eov = eov._init_similar(data_with_coord)
+        for coord_name in ret_eov.coords:
+            if (
+                EOV_IS_SCALED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_SCALED] is True
+            ):
+                ret_eov._attrs[EOV_IS_SCALED] = True
+            if (
+                EOV_IS_MASKED in ret_eov.coords[coord_name].attrs
+                and ret_eov.coords[coord_name].attrs[EOV_IS_MASKED] is True
+            ):
+                ret_eov._attrs[EOV_IS_MASKED] = True
+
+        return ret_eov
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """
@@ -215,10 +462,10 @@ class EOSafeStore(EOProductStore):
                         transformation_parameters = eo_obj_description["transform"][transformer_name]["eopf"]
                     else:
                         transformation_parameters = eo_obj_description["transform"][transformer_name]
-                    # Safe store needs to be able to overide EOConfiguration mask and scale
+                    # Safe store needs to be able to override EOConfiguration mask and scale
                     # hence we pass the parameter specifically to this transformer as it is
-                    # also responsible of masking and scalling
-                    if transformer_name == "attributes":
+                    # also responsible of masking and scaling
+                    if transformer_name == "mask_and_scale":
                         transformation_parameters["mask_and_scale"] = self._mask_and_scale
                     eo_obj = transformer_parameters(eo_obj, transformation_parameters)
 
@@ -283,11 +530,11 @@ class EOSafeStore(EOProductStore):
 
         product_file_path = self.url / file_path
 
-        # retrieve accesor configurations as kwargs
+        # retrieve accessor configurations as kwargs
         # the safe store is not aware of the logic of the accessor
         # hence it will pass the accessor kwargs both to the init and open functions
-        # the accessor implementation should extract the propper arguments
-        accessor_config: dict[str, Any] = dict()
+        # the accessor implementation should extract the proper arguments
+        accessor_config: dict[str, Any] = {}
         if "accessor_config" in eo_obj_description:
             accessor_config = eo_obj_description["accessor_config"]
 
@@ -321,7 +568,12 @@ class EOSafeStore(EOProductStore):
             eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
-                eo_obj.replace_attrs({})
+                eo_obj.attrs = {}
+            # remove legacy coords from data
+            if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
         except (FileNotFoundError, KeyError) as err:
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
@@ -329,7 +581,7 @@ class EOSafeStore(EOProductStore):
             else:
                 raise AccessorRetrieveError(f"{err}")
 
-        # apply transformers in neccessary or return the object as read by the accessor
+        # apply transformers in necessary or return the object as read by the accessor
         if "transform" in eo_obj_description:
             return self._apply_transformers(eo_obj_description, eo_obj)
         else:
@@ -356,19 +608,63 @@ class EOSafeStore(EOProductStore):
 
         self.check_is_opened()
 
-        if key.startswith("attrs:"):
-            # this is an attribute of the eop
-            eo_obj_description = self._attrs_map[key]
-            eo_obj = self._get_eo_obj(eo_obj_description)
-            if not is_None_EOObj(eo_obj):
-                return eo_obj
+        if key.startswith(ATTRS_TAG):
+            attrs_pattern_match = match(ATTRS_TARGET_PATH_PATTERN, key)
+            if attrs_pattern_match is not None:
+                eo_path = attrs_pattern_match[1]
+                dict_path = attrs_pattern_match[2]
+
+                # check existence of the eo_path and dictionary path in the mapping
+                if eo_path not in self._attrs_map:
+                    raise KeyError(
+                        f"attributes' eo_path: {eo_path}; is not defined in the mapping",  # noqa: E501
+                    )
+                if dict_path not in self._attrs_map[eo_path] and dict_path != DEFAULT_ATTRS_TARGET:
+                    raise KeyError(
+                        f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
+                    )
+
+                # retrieve all necessary eo_obj descriptions
+                list_eo_obj_description: list[Any] = []
+                if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
+                    # in case we want all attrs related that be retrieved from the specified eo_path
+                    for k in self._attrs_map[eo_path]:
+                        list_eo_obj_description.extend(self._attrs_map[eo_path][k])
+                else:
+                    list_eo_obj_description.extend(self._attrs_map[eo_path][dict_path])
+
+                attrs: dict[str, Any] = {}
+                for eo_obj_description in list_eo_obj_description:
+                    dict_path = eo_obj_description["target_path"].split(TARGET_PATH_SEPARATOR)[2]
+                    if dict_path == ATTRS_DICT_TOP_LEVEL_IDENTIFIER:
+                        cur_attrs = self._get_eo_obj(eo_obj_description).attrs
+                    else:
+                        cur_attrs = {}
+                        dict_path_keys = dict_path.split(DICT_PATH_DELIMITER)
+                        reference = cur_attrs
+                        for k in dict_path_keys:
+                            if k == "":
+                                continue
+                            if k not in reference:
+                                reference[k] = {}
+                            reference = reference[k]
+
+                        eo_obj = self._get_eo_obj(eo_obj_description)
+                        for k in eo_obj.attrs:
+                            reference[k] = eo_obj.attrs[k]
+                    _ = self._merge_dict_attrs(attrs, cur_attrs)
+
+                return EOGroup(attrs=attrs)
+
+            else:
+                raise MappingDefinitionError(
+                    f"attributes' target_path: {key}; need to match: {ATTRS_TARGET_PATH_PATTERN}",  # noqa: E501
+                )
 
         if not key.endswith("/"):
-            if key in self._data_map or key in self._short_names_map:
-                if key not in self._data_map:
-                    key = self._short_names_map[key]
+            if key in self._data_map:
                 eo_obj_description = self._data_map[key]
-                self._logger.debug(f"eo_obj_description: {eo_obj_description}")
+
                 # retrieve short name from mapping and put it into transformation attributes
                 if "short_name" in eo_obj_description:
                     if "transform" not in eo_obj_description:
@@ -376,17 +672,36 @@ class EOSafeStore(EOProductStore):
                     if "attributes" not in eo_obj_description["transform"]:
                         eo_obj_description["transform"]["attributes"] = {}
                     eo_obj_description["transform"]["attributes"]["short_name"] = eo_obj_description["short_name"]
+
                 # retrieve eo_obj based on its description
                 eo_obj = self._get_eo_obj(eo_obj_description)
+
+                # retrieve coords namespace
+                if EO_OBJ_DESCRIPTION_COORDS_NAMESPACE in eo_obj_description:
+                    coords_namespace = eo_obj_description[EO_OBJ_DESCRIPTION_COORDS_NAMESPACE]
+                else:
+                    coords_namespace = DEFAULT_COORDS_NAMESPACE
+
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
-                        return self._eov_assign_coords(eo_obj)
+                        if len(eo_obj.dims) == 0:
+                            self._logger.warning(
+                                f"EOVariable with description:{eo_obj_description}; is missing dimensions",
+                            )
+                            return eo_obj
+                        else:
+                            return self._eov_assign_coords(eo_obj, coords_namespace)
                     else:
                         return eo_obj
             else:
-                self._logger.warning(f"{key} does not exist", EOSafeStoreWarning)
+                self._logger.warning(
+                    f"{key} does not exist. {EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+                )
         else:
-            self._logger.warning("EOSafeStore does not support EOGroup get", EOSafeStoreWarning)
+            self._logger.warning(
+                f"EOSafeStore does not support EOGroup get."
+                f"{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+            )
 
         return NONE_EOObj
 
@@ -417,7 +732,6 @@ class EOSafeStore(EOProductStore):
         EOProductStore
         """
         super().open(mode=mode, **kwargs)
-        self._accessor_factory = EOAccessorFactory()
         if mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
@@ -426,8 +740,7 @@ class EOSafeStore(EOProductStore):
                 raise StoreReadFailure(f"EOSafeStore can not read product at: {self.url}")
 
             # in order read the product we need the mapping
-            self._mapping, short_names_map = self._mapping_manager.parse_mapping(self.url)
-            self._short_names_map = short_names_map if short_names_map is not None else dict()
+            self._mapping, _ = self._mapping_manager.parse_mapping(self.url)
 
             if self._mapping is None:
                 raise MappingMissingError(f"No mapping found for url : {self.url}")
@@ -442,26 +755,128 @@ class EOSafeStore(EOProductStore):
                 if not self.url.islocal():
                     self._original_url = (
                         self.url
-                    )  # The tmp_dir is kept by this instance, is deleted then garbage collect ...
+                    )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
                     self.url = AnyPath.cast(self.url.get(recursive=True))
 
-                # build internal data structures
-                for eo_obj_description in self._mapping["data_mapping"]:
-                    target_path = eo_obj_description["target_path"]
-                    if target_path.startswith("attrs:"):
-                        self._attrs_map[target_path] = eo_obj_description
-                    elif target_path.startswith("coords:"):
-                        self._coords_list.append(eo_obj_description)
-                    else:
-                        self._data_map[target_path] = eo_obj_description
+                # Extract internal data structures
+                self._extract_internal_data_structures()
+                # Detect init and finalize functions
+                self._detect_init_finalize()
 
             except Exception as err:
-                raise StoreOpenFailure(f"{err}")
+                raise StoreOpenFailure(f"{err}") from err
 
         else:
             raise StoreInvalidMode(f"EOSafeStore does not support mode: {mode}")
 
         return self
+
+    def _detect_init_finalize(self) -> None:
+        # detect eo init function
+        if self._mapping is not None and "init_function" in self._mapping:
+            module_name: str = self._mapping["init_function"]["module"]
+            # python function to import from the module
+            class_name: str = self._mapping["init_function"]["class"]
+            try:
+                module = importlib.import_module(module_name)
+                try:
+                    init_class = getattr(module, class_name)
+                except AttributeError as exc:
+                    raise StoreOpenFailure(
+                        f"Class {class_name} not found in module {module_name} for init function",
+                    ) from exc
+            except (
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
+            ) as e:
+                raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
+            if not issubclass(init_class, EOSafeInit):
+                raise StoreOpenFailure(f"{init_class} is not implementing EOSafeInit")
+
+            self._eo_init_function = init_class()
+        # detect eo finalize function
+        if self._mapping is not None and "finalize_function" in self._mapping:
+            module_name = self._mapping["finalize_function"]["module"]
+            # python function to import from the module
+            class_name = self._mapping["finalize_function"]["class"]
+            try:
+                module = importlib.import_module(module_name)
+                try:
+                    finalize_class = getattr(module, class_name)
+                except AttributeError as exc:
+                    raise StoreOpenFailure(
+                        f"Class {class_name} not found in module {module_name} for finalize function",
+                    ) from exc
+            except (
+                ImportError,
+                ModuleNotFoundError,
+                SyntaxError,
+                AttributeError,
+                PermissionError,
+                ValueError,
+                TypeError,
+                OSError,
+                NameError,
+            ) as e:
+                raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
+            if not issubclass(finalize_class, EOSafeFinalize):
+                raise StoreOpenFailure(f"{finalize_class} is not implementing EOSafeFinalize")
+            self._eo_finalize_function = finalize_class()
+
+    def _extract_internal_data_structures(self) -> None:
+        # build internal data structures
+        if self._mapping is None:
+            return
+        for eo_obj_description in self._mapping["data_mapping"]:
+            target_path = eo_obj_description["target_path"]
+
+            if target_path.startswith(ATTRS_TAG):
+                # check and identify patterns of defining attrs
+                attrs_pattern_match = match(ATTRS_TARGET_PATH_PATTERN, target_path)
+                if attrs_pattern_match is not None:
+                    eo_path = attrs_pattern_match[1]
+                    dict_path = attrs_pattern_match[2]
+                else:
+                    raise MappingDefinitionError(
+                        f"attributes' target_path: {target_path}; need to match: {ATTRS_TARGET_PATH_PATTERN}",
+                        # noqa: E501
+                    )
+                if eo_path not in self._attrs_map:
+                    self._attrs_map[eo_path] = {}
+                if dict_path not in self._attrs_map[eo_path]:
+                    self._attrs_map[eo_path][dict_path] = []
+                self._attrs_map[eo_path][dict_path].append(eo_obj_description)
+
+            elif target_path.startswith(COORDS_TAG):
+                # check and identify patterns of defining coords
+                coord_with_namespace = match(COORDS_WITH_NAMESPACE_PATTERN, target_path)
+                coord_without_namespace = match(COORDS_WITHOUT_NAMESPACE_PATTERN, target_path)
+                if coord_with_namespace is not None:
+                    coord_namespace = coord_with_namespace[1]
+                elif coord_without_namespace is not None:
+                    coord_namespace = DEFAULT_COORDS_NAMESPACE
+                else:
+                    raise MappingDefinitionError(
+                        f"coordinates' target_path: {target_path}; "
+                        f"need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",
+                        # noqa: E501
+                    )
+
+                # create namespace operations
+                if coord_namespace not in self._coords_dict:
+                    self._coords_dict[coord_namespace] = []
+
+                # add coordinate to namespace
+                self._coords_dict[coord_namespace].append(eo_obj_description)
+            else:
+                self._data_map[target_path] = eo_obj_description
 
     def _merge_list_attrs(self, list_a: List[Any], list_b: List[Any]) -> List[Any]:
         """Function merging two list of eop attrs recursively.
@@ -530,7 +945,25 @@ class EOSafeStore(EOProductStore):
 
         return dict_a
 
-    def load(self, name: str = "", **kwargs: Any) -> EOProduct:
+    @staticmethod
+    def __get_node_type(attrs: dict[str, Any]) -> str:
+        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
+        return "unknown"
+
+    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
+        self._logger.warning(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOSafeStore.load_container(name, ...) is deprecated. Use EOSafeStore.load(name, ...)",
+            DeprecationWarning,
+        )
+        return EOContainer("empty")
+
+    def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
         Creates and returns an EOProduct
 
@@ -541,6 +974,7 @@ class EOSafeStore(EOProductStore):
         kwargs:
             eop_kwargs: EOProduct init kwargs
             open_kwargs: kwargs for the open function, if open is not called previously
+            metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
 
         Raises
         -------
@@ -548,65 +982,169 @@ class EOSafeStore(EOProductStore):
 
         Returns
         -------
-        EOProduct
+        EOProduct | EOContainer
         """
+        # Default name to basename no ext if not provided
+        if name is None:
+            name = os.path.splitext(self.url.basename)[0]
+
         if not self.is_open():
             open_kwargs = kwargs.get("open_kwargs", {})
             self.open(mode=OpeningMode.OPEN, **open_kwargs)
 
         # if the EOProduct has already been loaded
-        if self._is_loaded is True and self._eop is not None:
-            return self._eop
+        if self._is_loaded is True and self._root is not None:
+            return self._root
+
+        # only to be used when You want just the EOProduct attrs and EOContainers
+        metadata_only: bool = kwargs.get("metadata_only", False)
 
         eop_mapping_manager = self._mapping_manager
-        eop_kwargs = dict()
+        eop_kwargs = {}
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
 
-        # compute the EOP attrs
-        attrs: Dict[str, Any] = dict()
-        for key in self._attrs_map.keys():
-            cur_attr = self.__getitem__(key).attrs
-            _ = self._merge_dict_attrs(attrs, cur_attr)
-
+        processing_version = ""
+        product_type = ""
         # determine EOProduct type
-        if (
-            self._mapping is not None
-            and "recognition" in self._mapping
-            and "product_type" in self._mapping["recognition"]
-        ):
-            product_type = self._mapping["recognition"]["product_type"]
-        else:
-            product_type = ""
-        self._logger.info(f"Found product type : {product_type}")
+        if self._mapping is not None and "recognition" in self._mapping:
+            if "product_type" in self._mapping["recognition"]:
+                product_type = self._mapping["recognition"]["product_type"]
+            if "processing_version" in self._mapping["recognition"]:
+                processing_version = self._mapping["recognition"]["processing_version"]
+            else:
+                processing_version = ""
+        self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
 
         try:
-            self._eop = EOProduct(
-                name=name,
-                attrs=attrs,
-                product_type=product_type,
-                mapping_manager=eop_mapping_manager,
-                **eop_kwargs,
-            )
+            root_obj = self.__getitem__("attrs:/:/")
+            root_node_type = EOSafeStore.__get_node_type(root_obj.attrs)
+            if self._eo_init_function is not None:
+                self._logger.debug(f"Applying init function from {self._eo_init_function}")
+                if root_node_type == "eocontainer":
+                    self._root = self._eo_init_function.init_container(
+                        url=self.url,
+                        name=name,
+                        product_type=product_type,
+                        processing_version=processing_version,
+                        attrs=root_obj.attrs,
+                        mapping=self._mapping,
+                        mapping_manager=eop_mapping_manager,
+                        **eop_kwargs,
+                    )
+                elif root_node_type == "eoproduct":
+                    self._root = self._eo_init_function.init_product(
+                        url=self.url,
+                        name=name,
+                        attrs=root_obj.attrs,
+                        product_type=product_type,
+                        processing_version=processing_version,
+                        mapping=self._mapping,
+                        mapping_manager=eop_mapping_manager,
+                        parent=None,
+                        **eop_kwargs,
+                    )
+                else:
+                    raise StoreLoadFailure(
+                        "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
+                    )
+            else:
+                if root_node_type == "eocontainer":
+                    self._root = EOContainer(name=name, type=product_type, attrs=root_obj.attrs)
+                elif root_node_type == "eoproduct":
+                    self._root = EOProduct(
+                        name=name,
+                        attrs=root_obj.attrs,
+                        product_type=product_type,
+                        processing_version=processing_version,
+                        mapping_manager=eop_mapping_manager,
+                        parent=None,
+                        **eop_kwargs,
+                    )
+                else:
+                    raise StoreLoadFailure(
+                        "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
+                    )
 
-            # add each variable to the EOProduct
-            for var_path in self.iter(""):
-                if var_path not in self._eop:
-                    self._logger.debug(f"Getting  : {var_path}")
-                    eov = self.__getitem__(var_path)
-                    # self._logger.debug(f"Got  : {eov!r}")
-                    if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
-                        self._eop[var_path] = eov
+            # determine the length of each attrs eopath
+            attrs_eopath_len = {}
+            for attr_key in self._attrs_map:
+                key_length = len(attr_key.lstrip("/").rstrip("/").split("/"))
+                attrs_eopath_len[attr_key] = key_length
+
+            # sort the eopaths by length
+            # attributes need to be processed in a hierarhical manner
+            sorted_attrs_eopath_len = dict(sorted(attrs_eopath_len.items(), key=lambda item: item[1]))
+
+            # update each eo_object with attrs
+            for eo_path in sorted_attrs_eopath_len:
+                if eo_path == "/":
+                    continue
+
+                if eo_path.endswith("/"):
+                    name = eo_path[:-1].split("/")[-1]
+                else:
+                    name = eo_path.split("/")[-1]
+                new_attrs = self.__getitem__(f"attrs:{eo_path}:/").attrs
+                node_type = EOSafeStore.__get_node_type(new_attrs)
+                if node_type == "eocontainer":
+                    self._root[eo_path] = EOContainer(name=name, attrs=new_attrs)
+                elif node_type == "eoproduct":
+                    self._root[eo_path] = EOProduct(
+                        name=name,
+                        attrs=new_attrs,
+                        product_type=product_type,
+                        processing_version=processing_version,
+                        mapping_manager=eop_mapping_manager,
+                        eo_path=eo_path,
+                        **eop_kwargs,
+                    )
+                else:
+                    self._root[eo_path] = EOGroup(name=name, attrs=new_attrs)
+
+            if metadata_only is False:
+                # add each variable to the EOProduct
+                for var_path in self.iter(""):
+                    if var_path not in self._root:
+                        # self._logger.debug(f"Getting  : {var_path}")
+                        eov = self.__getitem__(var_path)
+                        # self._logger.debug(f"Got  : {eov!r}")
+                        if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
+                            self._root[var_path] = eov
+
+            # Finalize the root
+            self._finalize_root(eop_kwargs, eop_mapping_manager)
+
         except Exception as err:
-            raise StoreLoadFailure(f"{err}")
+            raise StoreLoadFailure(f"{err}") from err
         finally:
-            # mark product as beeing loaded
+            # mark product as being loaded
             self._is_loaded = True
         self.close_accessors()
-        return self._eop
+        return self._root
+
+    def _finalize_root(self, eop_kwargs: Any, eop_mapping_manager: EOPFAbstractMappingManager) -> None:
+        if self._eo_finalize_function is not None:
+            self._logger.debug(f"Applying finalizing function from {self._eo_finalize_function}")
+            if isinstance(self._root, EOContainer):
+                self._eo_finalize_function.finalize_container(
+                    container=self._root,
+                    url=self.url,
+                    mapping=self._mapping,
+                    mapping_manager=eop_mapping_manager,
+                    **eop_kwargs,
+                )
+            elif isinstance(self._root, EOProduct):
+                self._eo_finalize_function.finalize_product(
+                    eop=self._root,
+                    url=self.url,
+                    mapping=self._mapping,
+                    mapping_manager=eop_mapping_manager,
+                    **eop_kwargs,
+                )
 
     # docstr-coverage: inherited
     def __len__(self) -> int:
@@ -684,15 +1222,13 @@ class EOSafeStore(EOProductStore):
         """
         Closes the store
         """
-        super().close()
-
-        self._is_loaded = False
-        self._mapping = {}
-        self._eov_kwargs = {}
-        self._mapping_manager = EOPFMappingManager()
-        self._short_names_map = {}
-        self._attrs_map = {}
-        self._data_map = {}
-        self._coords_list = []
-        self._eop = None
-        self.close_accessors()
+        if self.is_open():
+            super().close()
+            self._is_loaded = False
+            self._mapping = {}
+            self._eov_kwargs = {}
+            self._attrs_map = {}
+            self._data_map = {}
+            self._coords_dict = {}
+            self._root = None
+            self.close_accessors()

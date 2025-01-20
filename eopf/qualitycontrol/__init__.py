@@ -32,3 +32,7 @@ The EOPF-QC report contains for each inspected product:
     * A summary of statistical information about checks
     * Plots of key EOProduct’s variables
 """
+
+from eopf.qualitycontrol.eo_qc_config import EOQCConfig, EOQCConfigBuilder
+
+__all__ = ["EOQCConfig", "EOQCConfigBuilder"]

@@ -61,6 +61,10 @@ class EOPathError(Exception):
     """Raised by any eopath problem"""
 
 
+class ProductRetrievalError(Exception):
+    """Raised when a legacy product can not be retrieved"""
+
+
 # EOProduct exceptions
 
 
@@ -122,6 +126,19 @@ Store Exceptions
 """
 
 
+class EOContainerError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+class EOContainerSetitemError(Exception):
+    """Parent class of EOContainer Exception"""
+
+
+"""
+Store Exceptions
+"""
+
+
 class EOStoreException(Exception):
     """Parent exception for all store exceptions"""
 
@@ -144,10 +161,6 @@ class EOStoreProductAlreadyExistsError(EOStoreException):
 
 class MappingAccessorNotFoundError(EOStoreException):
     """Raised when the corresponding accessor is not found"""
-
-
-class MappingMissingError(EOStoreException):
-    """Raised when no mapping has been found for a product type"""
 
 
 class MappingConfigurationError(EOStoreException):
@@ -202,8 +215,11 @@ class StoreReadFailure(EOStoreException):
     """Raised when a product can not be read by Store"""
 
 
-"""
+class RecognitionFunctionNotDefinedError(EOStoreException):
+    """Raised when a product can not be read by Store"""
 
+
+"""
 Accessors exceptions
 """
 
@@ -287,12 +303,24 @@ class EOQCError(Exception):
     """Parent class of Quality Control Exceptions"""
 
 
-class EOQCConfigFactoryNoDefaultConfiguration(EOQCError):
+class EOQCInspectionError(Exception):
+    """When an inspection raised an exception"""
+
+
+class EOQCConfigMissing(EOQCError):
     """When there is no default configuration for the given product type"""
 
 
-class EOQCConfigFactoryAlreadyDefaultConfiguration(EOQCError):
-    """When there is already a default configuration for the given product type"""
+class EOQCConfigMalformed(EOQCError):
+    """When there is no default configuration for the given product type"""
+
+
+class EOQCInspectionMissing(EOQCError):
+    """When there is no default configuration for the given product type"""
+
+
+class EOQCInspectionMalformed(EOQCError):
+    """When there is no default configuration for the given product type"""
 
 
 """
@@ -349,3 +377,20 @@ class MappingFormatterError(Exception):
 
 class MissingArgumentsMappingFormatterError(Exception):
     """Raised when arguments are missing for a specific Mapping Formatter"""
+
+
+class MappingDefinitionError(Exception):
+    """When elements of a mapping are not correctly defined or missing"""
+
+
+# MappingFactory errors
+class EOPFMappingFactory(Exception):
+    """Base EOPFMappingFactory error"""
+
+
+class MappingRegistrationError(EOPFMappingFactory):
+    """When registration of mappings fails"""
+
+
+class MappingMissingError(EOPFMappingFactory):
+    """When no mapping is found"""

@@ -36,11 +36,14 @@ class EOFormatterFactory(object):
         if default_formatters:
             from eopf.formatting.basic_formatters import (
                 IsOptional,
+                ToAuto,
                 ToBool,
+                ToCorrectedDateISO8601,
                 ToFloat,
                 ToInt,
                 ToLowerStr,
-                ToNanom,
+                ToMicromFromNanom,
+                ToNumber,
                 ToStr,
             )
             from eopf.formatting.date_formatters import ToISO8601, ToUNIXTimeSLSTRL1
@@ -51,15 +54,24 @@ class EOFormatterFactory(object):
                 ToBoolInt,
                 ToDetectors,
                 ToList,
+                ToListFloat,
+                ToListInt,
                 ToListStr,
                 ToMean,
+                ToPlatform,
                 ToProcessingHistory,
+                ToProcessingSoftware,
+                ToProductTimeliness,
+                ToProviders,
+                ToSarPolarizations,
+                ToSatOrbitState,
+                ToSciDOI,
             )
 
             self.register_formatter(ToStr)
             self.register_formatter(ToLowerStr)
             self.register_formatter(ToFloat)
-            self.register_formatter(ToNanom)
+            self.register_formatter(ToMicromFromNanom)
             self.register_formatter(ToBool)
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
@@ -75,7 +87,19 @@ class EOFormatterFactory(object):
             self.register_formatter(ToList)
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToListStr)
+            self.register_formatter(ToListInt)
+            self.register_formatter(ToListFloat)
             self.register_formatter(ToBoolInt)
+            self.register_formatter(ToProcessingSoftware)
+            self.register_formatter(ToAuto)
+            self.register_formatter(ToNumber)
+            self.register_formatter(ToSciDOI)
+            self.register_formatter(ToProductTimeliness)
+            self.register_formatter(ToCorrectedDateISO8601)
+            self.register_formatter(ToSatOrbitState)
+            self.register_formatter(ToProviders)
+            self.register_formatter(ToPlatform)
+            self.register_formatter(ToSarPolarizations)
         else:
             # to implement another logic of importing formatters
             pass

@@ -23,7 +23,7 @@ User Level Data).   
 
 The key design goals for the EOPF data model are:
 
-·       cloud-optimised – the storage format shall be well-suited for
+·       cloud-optimized – the storage format shall be well-suited for
 use with cloud object storage, suitable for concurrent processing, and
 selective access of data
 
@@ -36,7 +36,7 @@ complete EOProducts and their parts
 ·       self-explaining – with structures for metadata required for the
 interpretation of the data
 
-·       harmonised – providing common structures for all Sentinel
+·       harmonized – providing common structures for all Sentinel
 missions and data types, open for extensions
 
 The EOPF data model is derived from the Unidata Common Data Model CDM

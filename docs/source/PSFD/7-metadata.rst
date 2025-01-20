@@ -92,8 +92,7 @@ functional groups are defined:
 
 ·       SR - elements required by the STAC standard
 
-·       SC - elements optional in STAC and restricted to specific cases
-by EOPF conventions
+·       SC - elements optional in STAC but mandatory in EOPF
 
 ·       SO - elements optional in STAC
 
@@ -138,7 +137,7 @@ Table 7‑1-2-1: STAC Item elements
      - constant
      - SR
    * - stac_version
-     - 1.0.0
+     - 1.1.0
      - STAC version
      - SR
    * - stac_extensions
@@ -146,8 +145,8 @@ Table 7‑1-2-1: STAC Item elements
      - links to extensions used in the item, including eopf extension
      - SC
    * - id
-     - S3OLCEFR_2023…
-     - EOPF product name
+     - S03OLCEFR_2023…
+     - EOPF product name without format extension
      - SR
    * - collection
      - C002
@@ -247,7 +246,7 @@ These are explained in the following section.
 The two mandatory fields **links** and **assets** are related to
 catalogue-functionality and can be left empty for EOPF purposes.
 
-7.1.2.2       STAC Item properties
+7.1.2.2       STAC Item Properties
 ==================================
 
 Strictly following the GeoJSON specification, all additional information
@@ -256,8 +255,7 @@ This is also the location where the STAC extension points fit into the
 core STAC Item.
 
 This section only covers the STAC specification fields of the properties
-object. All tags marked with ER or EO are part of the EOPF extension
-which is explained in a separate section.
+object. All tags marked with ER, ES or EO are part of the EOPF extension.
 
  
 Table 7‑1-2-2: STAC properties and EOPF extension
@@ -301,7 +299,7 @@ Table 7‑1-2-2: STAC properties and EOPF extension
    * - mission
      - sentinel-3
      - STAC mission key
-     - SO
+     - SC
    * - providers
      - list of data providers
      - STAC providers key
@@ -350,7 +348,7 @@ resolutions in the product).
 
 Following the standard and recommendations of the STAC specification, an
 extension for the standard suitable for Sentinel data has been
-developed. See TBD
+developed. See https://github.com/CS-SI/eopf-stac-extension
 
 The name of the structure consists of the extension name and the
 field name, separated by a colon. This matches the STAC specifications.
@@ -373,6 +371,13 @@ Other existing STAC extensions are used as much as possible:
 - STAC projection extension (\ https://github.com/stac-extensions/projection\ )
 - STAC classification extension (\ https://github.com/stac-extensions/classification\ )
 
+For the correct use of EOPF-CPM, the mandatory elements are:
+
+ - processing:version
+ - processing:software
+ - product:type (for the product name and product structure)
+ - product:timeliness_category (for the product name)
+ - sat:relative_orbit (for the product name)
 
 
 7.1.3     Product type-specific and non-discovery metadata
@@ -435,10 +440,6 @@ Table 7-1-3-a: Additional metadata attributes
      - 470
      - relative pass or track number
      - ES
-   * - cycle_number
-     - 2
-     - cycle number to which the oldest data of the object refer
-     - EO
    * - phase_identifier
      - 1
      - phase identifier to which the oldest data of the object refer

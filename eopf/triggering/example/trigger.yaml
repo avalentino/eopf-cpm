@@ -14,6 +14,8 @@ general_configuration: # Optional
   triggering__wait_before_exit: 90
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
+  # breakpoints folder
+  breakpoints__folder: ./breakpoints
 # external modules allows to import needed modules in the global scope
 external_modules: # Optional
   - name : math # Name of the module
@@ -22,36 +24,11 @@ external_modules: # Optional
   - name : tests.store.empty_test_store
 # > breakpoints: activate intermediate data dump
 # see eopf.computing.breakpoint
-# WRITE mode : write the entire outputs EOProducts of the ProcessingUnit in the zarr associated storage
-# FORCE_WRITE mode : Same as WRITE but overload existing breakpoint
-# RETRIEVE mode: replace the computed output of the ProcessingUnit by a disc read product
-# SKIP mode: do nothing
 breakpoints: # Optional
-# name of the step in workflow>name
-- related_step_name: example_processor_1
-  # see eopf.computing.breakpoint.BreakMode
-  break_mode: WRITE
-  storage_dict:
-    # Will write the "out" output of the processing unit to this storage
-    out:
-      storage: breakpoint.zarr
-      store_params:
-      # s3 params taken from the secret files, see EOConfiguration().secrets
-        s3_secret_alias : common
-- related_step_name: example_processor_2
-  break_mode: WRITE
-  storage_dict:
-    # Will write the "out" output of the processing unit to this storage
-    out:
-      storage: breakpoint_2.zarr
-      store_params:
-      # storage options taken from env vars
-        storage_options :
-          key : $S3_KEY
-          secret : $S3_SECRET
-          client_kwargs :
-            endpoint_url : $S3_URL
-            region_name : $S3_REGION
+  all : true # Optional : Activate all breakpoints
+  ids:
+  - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
+  folder: ./breakpoints # define the breakpoint folder
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:
@@ -86,16 +63,19 @@ workflow:
 - name: example_processor_2
   active: false # Optional
   module: eopf.computing.utils
-  processing_unit: EOExtractRoiUnit
+  processing_unit: FullProcessor
   inputs: # Optional
     # in this example we put in input the previous output of the other ProcessingUnit
+    internal_l1a: l1a_output
     l1b: example_processor_1.out
   adfs: # Optional
     dem: DEM
   # outputs : Optional , will write the designated outputs using the I/O output Id
   outputs: # Optional
     # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
-    l1*: output
+    internal_l1a: output_l1a_internal
+    # "processing_unit_output_regex" : "I/O output id", supports regex on the processor output name
+    l1b_.* : output_folder
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.7
@@ -126,8 +106,8 @@ I/O:
     store_params: {}
   # Outputs descriptors
   output_products:
-  - id: output
-    path: output.zarr
+  - id: output_l1a_internal
+    path: internal_l1a.zarr
     # Type can be filename or folder, in case of folder the product naming will depends on the triggering__use_default_filename EOConfiguration
     type: filename
     # Opening mode, should be one of : CREATE CREATE_OVERWRITE or UPDATE(not supported by all stores)
@@ -136,7 +116,7 @@ I/O:
     store_type: zarr
     # Any access parameters
     store_params: {}
-  - id: outputs
+  - id: output_folder
     path: "./finals/"
     opening_mode: "CREATE_OVERWRITE"
     type: folder
@@ -163,3 +143,11 @@ config: # Optional
 # > secret : Any secret files to be loaded in the secrets dictionary of EOConfiguration
 secret: # Optional
   - "$EOPF_CONFIG/secrets.json"
+eoqc: # Optional
+  config_folder: "$EOPF_ROOT/qualitycontrol/config" # Optional
+  parameters: {} # Optional
+  update_attrs: true # Optional
+  report_path: "./reports/" # Optional
+  config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
+  additional_config_folders:
+  - "./config" # Optional

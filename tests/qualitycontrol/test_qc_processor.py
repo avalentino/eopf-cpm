@@ -1,134 +1,19 @@
-import json
 import os
-from typing import Any
-from unittest import mock
 
 import pytest
-from pytest_lazyfixture import lazy_fixture
 
-from eopf.exceptions import InvalidProductError
+from eopf.common.file_utils import AnyPath
+from eopf.exceptions import EOQCConfigMissing, InvalidProductError
 from eopf.product.eo_product import EOProduct
-from eopf.qualitycontrol.abstract import EOQCUnit
-from eopf.qualitycontrol.eo_qc import (
-    EOQCFormula,
-    EOQCProcessingUnitRunner,
-    EOQCValidRange,
-)
-from eopf.qualitycontrol.eo_qc_config import EOPQCConfigFactory, EOQCConfig
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
-from eopf.store.safe import EOSafeStore
-
-
-class QC01Unit(EOQCUnit):
-    def run(
-        self,
-        input: EOProduct,
-        **kwargs: Any,
-    ) -> EOProduct:
-        eoproduct = input
-        eoproduct.attrs["QC01Unit"] = {"status": True}
-        return eoproduct
 
 
 @pytest.fixture
-def config_folder(EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")
-
-
-@pytest.fixture
-def sample_config_path(config_folder, EMBEDED_TEST_DATA_FOLDER):
-    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "test_qc.json")
-
-
-def check_data(id):
-    switcher = {
-        "valid_formula": {
-            "check_id": "check_1",
-            "check_version": "0.0.1",
-            "thresholds": [
-                {"name": "K", "value": 13368936},
-            ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
-            "variables_or_attributes": [
-                {"name": "var1", "short_name": "oa01_radiance"},
-                {"name": "var2", "short_name": "oa02_radiance"},
-            ],
-            "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
-            "message_if_passed": "Message if the check is passed",
-            "message_if_failed": "Message if the check is failed",
-        },
-        "unvalid_formula": {
-            "check_id": "check_1",
-            "check_version": "0.0.1",
-            "thresholds": [{"name": "K", "value": 0}],
-            "variables_or_attributes": [
-                {"name": "var1", "short_name": "oa01_radiance"},
-                {"name": "var2", "short_name": "oa02_radiance"},
-            ],
-            "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
-            "message_if_passed": "Message if the check is passed",
-            "message_if_failed": "Message if the check is failed",
-        },
-        "security_issue_formula": {
-            "check_id": "check_1",
-            "check_version": "0.0.1",
-            "thresholds": [{"name": "K", "value": 0}],
-            "variables_or_attributes": [{"name": "var1", "path": "rm"}, {"name": "var2", "path": "rm"}],
-            "formula": "(var1._data.max() * 2.03 + var2._data.max() ) < K",
-            "message_if_passed": "Message if the check is passed",
-            "message_if_failed": "Message if the check is failed",
-        },
-        "valid_valid_range": {
-            "check_id": "valid_range",
-            "check_version": "0.0.1",
-            "short_name": "oa01_radiance",
-            "valid_min": 0,
-            "valid_max": 65534,
-            "message_if_passed": "PASSED",
-            "message_if_failed": "FAILED",
-        },
-        "unvalid_valid_range": {
-            "check_id": "valid_range",
-            "check_version": "0.0.1",
-            "short_name": "oa01_radiance",
-            "valid_min": 0,
-            "valid_max": 0,
-            "message_if_passed": "PASSED",
-            "message_if_failed": "FAILED",
-        },
-        "eoqc_units": {
-            "check_id": "check_3",
-            "check_version": "0.0.1",
-            "module": "tests.test_qc_processor",
-            "eoqc_unit": "QC01Unit",
-            "parameters": {"threshold": 23, "param_2": 65},
-            "aux_data": [
-                {"path": "path_to_the_needed_aux_data", "format": "json"},
-                {"path": "path_to_the_needed_aux_data", "format": "json"},
-            ],
-            "message_if_passed": "PASSED",
-            "message_if_failed": "FAILED",
-        },
-    }
-    return switcher.get(id, None)
-
-
-@pytest.fixture
-def eoqcProcessor(config_folder):
-    qc_processor = EOQCProcessor()
+def eoqcProcessorFakeConfig(EMBEDED_TEST_DATA_FOLDER):
+    qc_processor = EOQCProcessor(
+        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    )
     return qc_processor
-
-
-@pytest.fixture
-def eoqcConfig(sample_config_path):
-    qc_config = EOQCConfig(sample_config_path)
-    qc_config.default = False
-    return qc_config
-
-
-@pytest.fixture
-def eoqcConfigFactory(config_folder):
-    qc_configFactory = EOPQCConfigFactory()
-    return qc_configFactory
 
 
 """
@@ -138,200 +23,111 @@ Unit tests
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "qc",
-    [
-        EOQCFormula(**check_data("valid_formula")),
-        EOQCValidRange(**check_data("valid_valid_range")),
-        EOQCProcessingUnitRunner(**check_data("eoqc_units")),
-    ],
-)
-def test_eoqcstatus(qc):
-    assert qc.status is False
+def test_EOQCProcessor_init():
+    eoqc = EOQCProcessor()
+    assert eoqc is not None
 
 
 @pytest.mark.unit
-def test_eoqcConfig_qclist(eoqcConfig):
-    assert eoqcConfig.qclist == eoqcConfig._qclist
-
-
-@pytest.mark.unit
-def test_eoqcConfig_set_get_item(eoqcConfig):
-    test_check = EOQCValidRange(**check_data("valid_valid_range"))
-    eoqcConfig["TestCheck"] = test_check
-    assert eoqcConfig["TestCheck"] == test_check
-
-
-@pytest.mark.unit
-def test_eoqcConfig_rm_qc(eoqcConfig):
-    config = eoqcConfig
-    config["TestCheck"] = EOQCValidRange(**check_data("valid_valid_range"))
-    config.rm_qc(check_id="TestCheck")
-    assert "TestCheck" not in config.qclist
-
-
-@pytest.mark.unit
-def test_eoqcConfig_len(eoqcConfig):
-    assert len(eoqcConfig) == len(eoqcConfig.qclist)
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
-def test_eoqcConfigFactory_get_default(eoqcConfigFactory, product_type):
-    default_config = eoqcConfigFactory.get_default(product_type)
-    assert default_config.default is True
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("S03OLCEFR")])
-def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
-    configs = eoqcConfigFactory.get_qc_configs(product_type)
-    assert all([config.product_type == product_type for config in configs]) is True
-
-
-@pytest.mark.unit
-def test_eoqcConfigFactory_add_get_config(eoqcConfigFactory, eoqcConfig):
-    configFactory = eoqcConfigFactory
-    configFactory.add_qc_config(id="Config_test", config=eoqcConfig)
-    assert configFactory.get_config_by_id("Config_test") == eoqcConfig
-
-
-@pytest.mark.unit
-def test_EOQCProcessor_init(sample_config_path):
-    eoqc = EOQCProcessor(config_path=sample_config_path)
-    assert eoqc.qc_config is not None
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-def test_EOQCProcessor_productType(eoqcProcessor):
+def test_EOQCProcessor_noproducttype(eoqcProcessorFakeConfig):
     product = EOProduct("my_product")
     product.product_type = ""
     with pytest.raises(InvalidProductError):
-        eoqcProcessor.run(inputs={"in": product}, update_attrs=False, write_report=False)
+        eoqcProcessorFakeConfig.check(product)
 
 
-@pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_type, sample_product_type",
-    [((lazy_fixture("S3_OL_1")), "S03OLCEFR")],
-)
-def test_create_quality_group(store_type, sample_config_path, sample_product_type):
-    eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
-    empty_product = EOProduct("empty_product")
-    with EOSafeStore(url=store_type).open().load("my_product") as product:
-        eoqcProcessor.run(inputs={"in": product}, update_attrs=True, write_report=False)
-        eoqcProcessor.update_attributs(eoproduct=empty_product, qc_config=eoqcProcessor.qc_config)
-        assert "quality" in empty_product
+def test_EOQCProcessor_wrongproductType(eoqcProcessorFakeConfig):
+    product = EOProduct("my_product")
+    product.product_type = "machinbidule"
+    with pytest.raises(EOQCConfigMissing):
+        eoqcProcessorFakeConfig.check(product)
 
 
-@pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_type, update_attrs",
-    [(lazy_fixture("S3_OL_1"), True), (lazy_fixture("S3_OL_1"), False)],
-)
-def test_update_attribute(store_type, eoqcProcessor, update_attrs):
-    with EOSafeStore(url=store_type).open().load("my_product") as product:
-        eoqcProcessor.run(inputs={"in": product}, update_attrs=update_attrs, write_report=False)
-        if update_attrs:
-            assert product.quality.attrs != {}
-        else:
-            assert product.quality.attrs == {}
+def test_EOQCProcessor_direct_config_load(EMBEDED_TEST_DATA_FOLDER):
+    qc_processor = EOQCProcessor(
+        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
+    )
+    assert qc_processor is not None
 
 
-@pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_type",
-    [(lazy_fixture("S3_OL_1"))],
-)
-def test_qc_exception(store_type, eoqcProcessor):
-    with (
-        EOSafeStore(url=store_type).open().load("my_product") as product,
-        mock.patch("eopf.qualitycontrol.eo_qc.EOQCValidRange.check", side_effect=Exception()),
-        pytest.raises(Exception),
-    ):
-        eoqcProcessor.run(inputs={"in": product}, update_attrs=False, write_report=False)
+def test_EOQCProcessor_direct_config_load_with_replaced(EMBEDED_TEST_DATA_FOLDER):
+    qc_processor = EOQCProcessor(
+        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
+        parameters={"V_MIN": 0},
+    )
+    assert qc_processor is not None
 
 
-@pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_type, write_report, report_path",
-    [
-        (lazy_fixture("S3_OL_1"), True, lazy_fixture("OUTPUT_DIR")),
-        (lazy_fixture("S3_OL_1"), True, None),
-    ],
-)
-def test_write_report(store_type, eoqcProcessor, write_report, report_path):
-    with EOSafeStore(url=store_type).open().load("my_product") as product:
-        if write_report and report_path is not None:
-            eoqcProcessor.run(
-                inputs={"in": product},
-                update_attrs=False,
-                write_report=write_report,
-                report_path=report_path,
-            )
-            assert os.path.isfile(os.path.join(report_path, "QC_report_my_product.json")) is True
-            with open(os.path.join(report_path, "QC_report_my_product.json"), "r") as f:
-                json_data = json.load(f)
-                assert "QC_config_version" in json_data.keys()
-            os.remove(os.path.join(report_path, "QC_report_my_product.json"))
-        else:
-            with pytest.raises(ValueError):
-                eoqcProcessor.run(
-                    inputs={"in": product},
-                    update_attrs=False,
-                    write_report=write_report,
-                    report_path=report_path,
-                )
+def test_EOQCProcessor_direct_config_load_with_replaced_error(EMBEDED_TEST_DATA_FOLDER):
+    with pytest.raises(KeyError):
+        EOQCProcessor(
+            config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+            config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONEREPL_checklist.json"),
+            parameters={},
+        )
 
 
-@pytest.mark.need_files
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "store_type, report_path",
-    [(lazy_fixture("S3_OL_1"), lazy_fixture("OUTPUT_DIR"))],
-)
-def test_error_writing_report(store_type, report_path, sample_config_path):
-    # Initialisation of a qcprocessor with a configuration
-    broken_eoqcProcessor = EOQCProcessor(config_path=sample_config_path)
-    # Creation of a new qcCheck
-    modified_check = EOQCValidRange(**check_data("unvalid_valid_range"))
-    # Make it unserializable
-    modified_check.message_if_failed = EOQCValidRange(**check_data("unvalid_valid_range"))
-    # Change it in the config
-    broken_eoqcProcessor.qc_config["crash_test"] = modified_check
-    with EOSafeStore(url=store_type).open().load() as product:
-        with pytest.raises(Exception):
-            broken_eoqcProcessor.run(
-                inputs={"in": product},
-                update_attrs=False,
-                write_report=True,
-                report_path=report_path,
-            )
-        report_file = os.path.join(report_path, "QC_report_my_product.json")
-        if os.path.isfile(report_file):
-            os.remove(report_file)
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "product_name, test_check, result",
-    [
-        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("valid_valid_range")), True),
-        (lazy_fixture("S3_OL_1"), EOQCValidRange(**check_data("unvalid_valid_range")), False),
-        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("valid_formula")), True),
-        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("unvalid_formula")), False),
-        (lazy_fixture("S3_OL_1"), EOQCFormula(**check_data("security_issue_formula")), False),
-    ],
-)
-def test_checks(product_name, test_check, result):
-    with EOSafeStore(url=product_name).open().load() as product:
-        print(product["oa01_radiance"].compute())
-        assert test_check.check(product) == result
+def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
+    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
+    report_folder.mkdir(exist_ok=True)
+    qc_processor = EOQCProcessor(
+        config_folder=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+        config_path=os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol", "FAKEONE_checklist.json"),
+        report_path=report_folder,
+        update_attrs=True,
+    )
+    assert qc_processor is not None
+    res_product = qc_processor.check(fake_quality_product)
+    assert res_product is not None
+    assert "quality" in res_product
+    print(res_product.quality.attrs)
+    attr_to_check = res_product.quality.attrs
+    attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    assert attr_to_check == {
+        "qc": {
+            "product_name": "test",
+            "product_type": "FAKEONE",
+            "qc_config_version": "01.00.00",
+            "qc_config_identifier": "FAKEY",
+            "inspection_date": "UTC=2024-12-10T23:17:14",
+            "global_status": "PASSED",
+            "inspections": {
+                "fake_inspection": {
+                    "id": "fake_inspection",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+                "fake_inspection_bis": {
+                    "id": "fake_inspection_bis",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+                "fake_inspection_ter": {
+                    "id": "fake_inspection_ter",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+            },
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "relative_orbit": 238,
+            "absolute_orbit": 32936,
+        },
+    }
+    assert len(report_folder.glob("*json")) == 1

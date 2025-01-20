@@ -9,7 +9,6 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import AccessorNotOpenError
-from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -128,7 +127,7 @@ class EOAccessor(MutableMapping[str, Any]):
             extra kwargs of open on library used
         """
         if self._status == AccessorStatus.OPEN:
-            self._logger.warning(AlreadyOpen())
+            self._logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
         self._mode = mode
         self._chunk_sizes = chunk_sizes

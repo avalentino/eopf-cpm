@@ -1,13 +1,22 @@
 import copy
+import pprint
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 from warnings import warn
 
-from eopf.common.constants import DIMENSIONS_NAME, EOPF_CPM_PATH
+from deepdiff import DeepDiff
+
+from eopf.common.constants import (
+    DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+    DIMENSIONS_NAME,
+    EOPF_CPM_PATH,
+    Style,
+)
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import is_last
 from eopf.exceptions.errors import EOGroupInvalidRequestError
 from eopf.logging import EOLogging
-from eopf.product.eo_object import EOObject
+from eopf.product.eo_object import EOObject, EOObjectWithDims
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import (
@@ -21,7 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_product import EOProduct
 
 
-class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
+class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
     """Abstract class implemented by EOProduct and EOGroup.
     Storage of EOVariable and EOGroup, linked to their EOProduct's EOProductStore (if existing).
     Read and write both dynamically, or on demand to the EOProductStore.
@@ -55,11 +64,39 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 if not isinstance(key, str):
                     raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
         if parent is not None and not isinstance(parent, EOGroup):
-            raise TypeError("Only eogroup accepted as parent of group")
+            raise TypeError("Only EOGroup accepted as parent of group")
         # Need to init the EOObject after attr sets
         EOObject.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
+
+    def __eq__(self, other: Any) -> bool:
+        # Check if the other object is an instance of EOGroup
+        if not isinstance(other, EOGroup):
+            return False
+
+        # Check if the two EOGroup have the same structure
+        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+            return False
+
+        # Compare the two EOGroup attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare each contained EOGroup or EOVariable
+        for item_key in self:
+            if self[item_key] != other[item_key]:  # compare sub-groups or eovariables
+                return False
+
+        return True
+
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
 
     def __copy__(self) -> "EOObject":
         cls = type(self)
@@ -157,7 +194,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
-        # fixme should probably register_requested_parameter the product and path
+        # fixme should probably register the product and path
         key, subkeys = downsplit_eo_path(key)
         if subkeys:
             if key in self._groups:
@@ -205,12 +242,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def __len__(self) -> int:
         return len(set(self))
 
-    def __str__(self) -> str:
-        return self.__repr__()
-
-    def __repr__(self) -> str:
-        return f"[EOGroup]{hex(id(self))}"
-
     def _repr_html_(self, prettier: bool = True) -> str:  # pragma: no cover
         """Returns the html representation of the current group displaying the tree.
 
@@ -219,8 +250,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         prettier: str
             Flag for using SVG as label for each Product, Group, Variable, Attribute.
         """
-        eopf_cpm_path = AnyPath(EOPF_CPM_PATH)
-        css_file = eopf_cpm_path / "product/templates/static/css/style.css"
+        css_file = EOPF_CPM_PATH / "product/templates/static/css/style.css"
 
         with css_file.open(mode="r") as css:
             css_content = css.read()
@@ -230,6 +260,47 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         final_str = css_str + rendered_template
 
         return final_str
+
+    def _print_tree_structure(
+        self,
+        buffer: List[str],
+        group: Union["EOObject", tuple[str, "EOObject"]],
+        continues: tuple[bool, ...],
+        level: int,
+        detailed: bool,
+    ) -> None:
+        style = Style()
+        if isinstance(group, tuple):
+            group = group[1]
+        if not isinstance(group, EOGroup):
+            return
+
+        fill, pre = EOObject._compute_tree_indents(continues)
+
+        if group.is_root:
+            buffer.append(f"{pre}{group.name}")
+        else:
+            buffer.append(f"{pre}Group({group.name})")
+
+        # Do we print the attributes in case of detailed ?
+        if detailed:
+            if len(group.attrs) != 0:
+                if len(group._variables) != 0 or len(group._groups) != 0:
+                    buffer.append(f"{fill}{style.cont}Attributes:")
+                else:
+                    buffer.append(f"{fill}{style.end}Attributes:")
+                pretty_attrs = pprint.pformat(group.attrs)
+                if len(group._variables) != 0 or len(group._groups) != 0:
+                    buffer.extend([f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()])
+                else:
+                    buffer.extend([f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+        level += 1
+
+        for var, last in is_last(group._variables.values()):
+            var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
+
+        for grp, last in is_last(group._groups.values()):
+            self._print_tree_structure(buffer, grp, continues + (not last,), level, detailed)
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product
@@ -270,8 +341,6 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         raise AttributeError(attr)
 
     def __contains__(self, key: Any) -> bool:
-        if is_absolute_eo_path(key):
-            raise KeyError("__contains__ can't take an absolute path as argument")
         direct_key, subkey = downsplit_eo_path(key)
         if direct_key in self._variables:
             return subkey is None
@@ -325,6 +394,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         self._recognize_child_group(group, new_group_name)
         # Add it to the memory group list
         self._groups[new_group_name] = group
+        group.parent = self
         return group
 
     def _recognize_child_variable(self, variable: "EOVariable", name: str = "") -> None:
@@ -384,6 +454,7 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
                 self._recognize_child_variable(data, name)
                 variable = data
         self._variables[name] = variable
+        variable.parent = self
 
         return variable
 
@@ -420,17 +491,39 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """
 
         self._logger.warning(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
-            DeprecationWarning,
+            "eoproduct.add_group(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            "eoproduct.add_group(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
             DeprecationWarning,
         )
         self[name] = EOGroup(attrs=attrs, dims=dims)
 
         # We want the method of the subtype.
         return cast(EOGroup, self[name])
+
+    def __enter__(self) -> "EOGroup":
+        self._logger.warning(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            DeprecationWarning,
+        )
+        return self
+
+    def __exit__(self, *args: Any) -> None:
+        self._logger.warning(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
+        )
+        warn(
+            "EOGroup/EOProduct context manager is deprecated, do not use the context manager",
+            DeprecationWarning,
+        )
+        pass
 
     def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
         """Construct and add an EOVariable to this container.
@@ -460,46 +553,17 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
         """
 
         self._logger.warning(
-            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
-            DeprecationWarning,
+            "eoproduct.add_variable(name, ...) is deprecated. Use eogroup[name] = EOVariable(...) instead",
+            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
         )
         warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
+            "eoproduct.add_variable(name, ...) is deprecated. Use eogroup[name] = EOGroup(...) instead",
             DeprecationWarning,
         )
         self[name] = EOVariable(data=data, **kwargs)
 
         # We want the method of the subtype.
         return cast(EOVariable, self[name])
-
-    def tree(self, interactive: bool = True, detailed: bool = False) -> None:
-        """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable, print to console (STDOUT).
-
-        Parameters
-        ----------
-        interactive: bool, optional
-            prefer an interactive html representation to a console print.
-        """
-        try:  # pragma: no cover
-            from IPython import display, get_ipython
-            from IPython.terminal.interactiveshell import TerminalInteractiveShell
-
-            py_type = get_ipython()  # Recover python environment from which this is used
-            if interactive and py_type and not isinstance(py_type, TerminalInteractiveShell):
-                # Return EOProduct if environment is interactive
-                display.display(display.HTML(self._repr_html_()))
-                return
-        except ModuleNotFoundError:  # pragma: no cover
-            self._logger.warning("IPython not found")
-
-        # Iterate and print EOProduct structure otherwise (CLI)
-        if detailed:
-            self._create_structure(self, level=0, detailed=True)
-        else:
-            self._create_structure(self, level=0, detailed=False)
-        return
 
     def compute(self) -> None:
         """
@@ -571,6 +635,10 @@ class EOGroup(EOObject, MutableMapping[str, "EOObject"]):
     def attrs(self) -> dict[str, Any]:
         """dict[str, Any]: Attributes defined by this object"""
         return self._attrs
+
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
 
     @property
     def data(self) -> Any:

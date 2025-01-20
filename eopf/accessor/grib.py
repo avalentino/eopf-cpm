@@ -119,7 +119,6 @@ class EOGribAccessor(EOReadOnlyAccessor):
 
         """
         self.check_is_opened()
-
         if self.is_group(key):
             return EOGroup()
         if not self.is_variable(key):

@@ -14,6 +14,7 @@ from eopf.common.constants import (
     EOPRODUCT_CATEGORY,
     EOV_IS_MASKED,
     EOV_IS_SCALED,
+    NO_PATH_MATCH,
 )
 from eopf.common.file_utils import AnyPath
 
@@ -527,6 +528,13 @@ class EOSafeStore(EOProductStore):
         else:
             file_path = eo_obj_description["source_path"]
             var_path = ""
+
+        if file_path == NO_PATH_MATCH:
+            is_optional = eo_obj_description.get("is_optional")
+            if is_optional is True:
+                return NONE_EOObj
+            else:
+                raise FileNotFoundError(f"No file was found under {self.url} for eo_obj: {eo_obj_description}")
 
         product_file_path = self.url / file_path
 

@@ -131,3 +131,83 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
         },
     }
     assert len(report_folder.glob("*json")) == 1
+
+
+@pytest.mark.unit
+def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR):
+    report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
+    report_folder.mkdir(exist_ok=True)
+    qc_processor = EOQCProcessor(report_path=report_folder, update_attrs=True)
+    assert qc_processor is not None
+    res_product = qc_processor.check(fake_template_product)
+    assert res_product is not None
+    assert "quality" in res_product
+    print(res_product.quality.attrs)
+    attr_to_check = res_product.quality.attrs
+    attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    assert attr_to_check == {
+        "qc": {
+            "product_name": "test",
+            "product_type": "TEMPLATE_PRODUCT_TYPE",
+            "qc_config_version": "01.00.00",
+            "qc_config_identifier": "TEMPLATE",
+            "inspection_date": "UTC=2024-12-10T23:17:14",
+            "global_status": "PASSED",
+            "inspections": {
+                "product_data_size": {
+                    "id": "product_data_size",
+                    "version": "1.0.0",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "Evaluate the data size in Bytes for anomaly detection",
+                    "status": True,
+                    "message": "PASSED: The product test datasize (16000000) is within range [1048576,10737418240]",
+                },
+                "product_attr_size": {
+                    "id": "product_attr_size",
+                    "version": "1.0.0",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "Evaluate the attr size in Bytes for anomaly detection",
+                    "status": True,
+                    "message": "PASSED: The product test attr size (501) is within range [128,1048576]",
+                },
+                "validate_product": {
+                    "id": "validate_product",
+                    "version": "1.0.0",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validity product check",
+                    "status": True,
+                    "message": "PASSED: The product test has valid structure;STAC datetime are valid",
+                },
+                "absolute_orbit": {
+                    "id": "absolute_orbit",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that absolute orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < absolute_orbit < v_max evaluate True on the product test",
+                },
+                "relative_orbit": {
+                    "id": "relative_orbit",
+                    "version": "0.0.1",
+                    "thematic": "GENERAL_QUALITY",
+                    "description": "validate that relative orbit number is between value",
+                    "status": True,
+                    "message": "PASSED: Formula v_min < relative_orbit < v_max evaluate True on the product test",
+                },
+            },
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "relative_orbit": 238,
+            "absolute_orbit": 32936,
+        },
+    }
+    mandatory_checks = [
+        "product_data_size",
+        "product_attr_size",
+        "validate_product",
+        "absolute_orbit",
+        "relative_orbit",
+    ]
+    assert mandatory_checks == list(attr_to_check["qc"]["inspections"].keys())
+
+    assert len(report_folder.glob("*json")) == 1

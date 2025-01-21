@@ -9,8 +9,22 @@ eopf-cpm provide a mechanism that allow users to convert legacy products to othe
 * :py:class:`~eopf.store.conveniences.convert` Function that perform product conversion
 * :py:class:`~eopf.store.safe.EOSafeStore` Class that can read legacy SAFE products.
 * :py:class:`~eopf.store.zarr.EOZarrStore` Class that can read / write Zarr products.
-* :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products.
-* :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products.
+* :py:class:`~eopf.store.cog.EOCogStore` Class that can read / write COG products ( No yet available ).
+* :py:class:`~eopf.store.netcdf.EONetCDFStore` Class that can read / write netCDF products ( No yet available ).
+
+
+
+Dask resources configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
+within :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` using :py:func:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`.
+
+See :ref:`dask` to get the possibility to configure dask.
+
+If no dask configuration is provided it will use the default : local cluster using all CPUs.
+
+
 
 Converting a local legacy product (safe format) into new Zarr format
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,6 +55,15 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 |
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
+
+.. warning::
+
+   Due to some current limitations a product on an s3 will first be downloaded in a temporary folder /tmp/eopf_<> so make sure to have enought space in it.
+
+.. note::
+
+   If you aim at reading/exploiting the whole product it is much more efficient to first download it
+   locally as the performance can be 5 to 10 times worst when reading from a slow s3.
 
 In order to establish connection to an S3 bucket, you must provide credentials in python-like structure. (Dictionary)
 Passing the structure to convert method is performed by ``source_kwargs`` (if the source path is an s3 bucket) and

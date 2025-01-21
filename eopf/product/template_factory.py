@@ -15,10 +15,7 @@ from jinja2 import Template
 
 from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
-from eopf.exceptions import (
-    EOQCConfigFactoryNoDefaultConfiguration,
-    MissingConfigurationParameterError,
-)
+from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import MissingArgumentError, TemplateMissingError
 from eopf.logging import EOLogging
 
@@ -61,7 +58,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             path_directory = Path(EOConfiguration().template_folder)
             for template_path in path_directory.glob("*.jinja"):
                 self._register_template_internal(str(template_path))
-        except (MissingConfigurationParameterError, EOQCConfigFactoryNoDefaultConfiguration):
+        except MissingConfigurationParameterError:
             # template has not been provided in configuration
             pass
         for resource in importlib.metadata.entry_points(group="eopf.store.template_folder"):

@@ -107,6 +107,7 @@ ZARR_EOV_ATTRS = "_eopf_attrs"
 EOPF_CATEGORY_ATTR = "eopf_category"
 EOPRODUCT_CATEGORY = "eoproduct"
 EOCONTAINER_CATEGORY = "eocontainer"
+NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
 EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"

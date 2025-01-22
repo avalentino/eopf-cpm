@@ -47,14 +47,13 @@ is compatible with the UNIDATA CDM model. This class have many features includin
 * Writing an EOProduct to different external representations, formats and file systems.
 * Reading an EOProduct from different external representations including the legacy file format (mostly SAFE).
 
+
 EOPF container (:py:class:`~eopf.product.eo_container.EOContainer`)
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 Dict-like container for EOProducts with dedicated attributes. Allows to store multiple EOProduct in a single structure.
 Can only be written to zarr. Zarr representation of an EOContainer is compatible with EOProduct, thus it can be opened
 as an EOProduct even thought it will not be valid against PDFS.
-EOContainer will copy the attributes of the first product added to it if no attributes have been set before.
-Only EOProduct of the same type are allowed in a container.
 A container can be recognized by the attributes "stac_discovery/properties/eopf:category=eocontainer".
 If this attributes is not present the file is considered an EOProduct.
 

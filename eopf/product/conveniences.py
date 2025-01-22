@@ -69,13 +69,7 @@ def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional
         product:type
 
     """
-    if type is not None:
-        if "stac_discovery" not in eo_obj.attrs:
-            eo_obj.attrs["stac_discovery"] = dict()
-        if "properties" not in eo_obj.attrs["stac_discovery"]:
-            eo_obj.attrs["stac_discovery"]["properties"] = dict()
-        if "product:type" not in eo_obj.attrs["stac_discovery"]["properties"]:
-            eo_obj.attrs["stac_discovery"]["properties"]["product:type"] = intype
+    eo_obj.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
 
 # -----------------------------------------------

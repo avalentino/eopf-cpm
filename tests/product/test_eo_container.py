@@ -97,7 +97,7 @@ def nested_container(product) -> EOContainer:
     cont = EOContainer.create_from_products("test", [product])
     cont.attrs["stac_discovery"] = {
         "properties": {
-            "product:type": "S02MSIL1C",
+            "product:type": "S02MSIL1CC",
             "start_datetime": "2021-01-01T01:01:01",
             "end_datetime": "2021-01-01T01:01:01",
             "platform": "S2B",
@@ -124,17 +124,25 @@ def test_empty_container():
 
 @pytest.mark.unit
 def test_add_product_container(product, container):
-    eocontainer = EOContainer("test")
+    eocontainer = EOContainer("test", type="S2MSIL1CC")
     eocontainer["test"] = product
     eocontainer["nest"] = container
     assert len(eocontainer) == 2
     assert isinstance(eocontainer["nest"], EOContainer)
     assert isinstance(eocontainer["test"], EOProduct)
+    assert eocontainer["test"].product_type != eocontainer.container_type
 
 
 @pytest.mark.unit
 def test_container_is_root(container):
     assert container.is_root
+
+
+@pytest.mark.unit
+def test_container_type(container):
+    assert container.container_type == "S02MSIL1C"
+    container.container_type = "truc"
+    assert container.container_type == "truc"
 
 
 @pytest.mark.unit

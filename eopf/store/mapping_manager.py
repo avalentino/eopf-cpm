@@ -8,6 +8,7 @@ from typing import Any, Callable, Dict, List, Optional, Type, Union
 
 from lxml import etree
 
+from eopf.common.constants import NO_PATH_MATCH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     MappingConfigurationError,
@@ -71,7 +72,7 @@ class FindFormatter(AbstractMappingFormatter):
             # find all files matching the pattern
             files: list[AnyPath] = product_url.find(pattern)
             if len(files) == 0:
-                return "NO FILE/DIR MATCH"
+                return NO_PATH_MATCH
 
             # get relative path to the product url respective for the first file
             # we do not need the entire path since the accessor will know the product_url also

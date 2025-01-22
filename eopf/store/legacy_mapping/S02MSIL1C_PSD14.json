@@ -1855,6 +1855,7 @@
         {
             "short_name": "geopotential",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/geopotential",
             "accessor_id": "grib",
             "transform": {
@@ -1875,6 +1876,7 @@
         {
             "short_name": "aod469",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/aod469",
             "accessor_id": "grib",
             "transform": {
@@ -1894,6 +1896,7 @@
         {
             "short_name": "aod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/aod550",
             "accessor_id": "grib",
             "transform": {
@@ -1913,6 +1916,7 @@
         {
             "short_name": "aod670",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/aod670",
             "accessor_id": "grib",
             "transform": {
@@ -1932,6 +1936,7 @@
         {
             "short_name": "aod865",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/aod865",
             "accessor_id": "grib",
             "transform": {
@@ -1951,6 +1956,7 @@
         {
             "short_name": "aod1240",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/aod1240",
             "accessor_id": "grib",
             "transform": {
@@ -1970,6 +1976,7 @@
         {
             "short_name": "bcaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/bcaod550",
             "accessor_id": "grib",
             "transform": {
@@ -1989,6 +1996,7 @@
         {
             "short_name": "duaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/duaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2008,6 +2016,7 @@
         {
             "short_name": "omaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/omaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2027,6 +2036,7 @@
         {
             "short_name": "ssaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/ssaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2046,6 +2056,7 @@
         {
             "short_name": "suaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteo/suaod550",
             "accessor_id": "grib",
             "transform": {

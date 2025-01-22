@@ -1,6 +1,6 @@
 import os
 import os.path as osp
-from typing import Any, Dict, Optional, cast
+from typing import Any, Dict, Optional
 
 import dask.array as da
 import numpy as np
@@ -95,8 +95,8 @@ class ProcessVariablesUnit(EOProcessingUnit):
             raise TypeError(f"Missing parameter: {e}")
 
         # Get the variables we want to use for the computation
-        sensor1_data = cast(da.Array, my_eoproduct.measurements.image.sensor1.data)
-        sensor2_data = cast(da.Array, my_eoproduct.measurements.image.sensor2.data)
+        sensor1_data = my_eoproduct.measurements.image.sensor1.data.data
+        sensor2_data = my_eoproduct.measurements.image.sensor2.data.data
 
         # Instanciate your processing step
         process_variable_step = ProcessVariablesStep()
@@ -127,6 +127,7 @@ class ProcessVariablesUnit(EOProcessingUnit):
 class MyNewProcessor(EOProcessingUnit):
     def __init__(self):
         # Get a logger from your logging configuration
+        super().__init__()
         self._log = EOLogging().get_logger(name="proto_s3_olci")
 
     def run(
@@ -185,22 +186,14 @@ new_eoproduct.is_valid()
 # Write the input product on disk on zarr format
 # EDIT THE FOLLOWING PATH
 PATH_TO_WRITE_YOUR_PRODUCT = osp.abspath(os.path.join(os.getcwd(), "docs", "build"))
+os.makedirs(PATH_TO_WRITE_YOUR_PRODUCT, exist_ok=True)
 # write an EOProduct in zarr format
 # Edit url with an existing path to make it work
 # Edit the opening mode
-with new_eoproduct.open(
-    storage_driver=EOZarrStore,
-    url=osp.join(PATH_TO_WRITE_YOUR_PRODUCT, "new_zarr_product.zarr"),
-    mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE,
-):
-    # Actually write the product to the store
-    new_eoproduct.write()
-    # the product will be automatically closed as it is a context manager
-    # but you can manually use new_eoproduct.close()
-
+with EOZarrStore(url=PATH_TO_WRITE_YOUR_PRODUCT).open(mode=eopf.common.constants.OpeningMode.CREATE_OVERWRITE) as st:
+    st["new_zarr_product"] = new_eoproduct
 
 # Instantiate and run your new processor
 processor = MyNewProcessor()
 chunks = {"dim_0": 10, "dim_1": -1}
-final_product = processor.run(inputs={"l1": new_eoproduct}, adfs=None, chunks=chunks)
-final_product["l1_sum_data"].tree()
+final_product = processor.run(inputs={"l1": new_eoproduct}, adfs=None, chunks={"dim_0": 10, "dim_1": -1})

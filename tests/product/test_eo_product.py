@@ -1022,3 +1022,11 @@ def test_existence_mandatory_attr_in_mappings_properties():
             for attr in MANDATORY_ATTRS:
                 if attr not in mapping_content["stac_discovery"]["properties"]:
                     assert False, f"mandatory attr: {attr} is missing from mapping: {file.path}"
+
+
+@pytest.mark.unit
+def test_eoproduct_name(product):
+    assert product.name == "product_name"
+    product.name = "test_product"
+    assert product.name == "test_product"
+    product.name = "product_name"

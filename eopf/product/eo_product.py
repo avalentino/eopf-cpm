@@ -477,6 +477,14 @@ class EOProduct(EOGroup):
             self.dump_short_names_to_variables()
 
     @property
+    def name(self) -> str:
+        return self._name
+
+    @name.setter
+    def name(self, aname: str) -> None:
+        self._name = aname
+
+    @property
     def mission_specific(self) -> Optional[str]:
         return self._mission_specific
 

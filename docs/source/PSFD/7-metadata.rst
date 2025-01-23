@@ -292,12 +292,16 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - sentinel-3b
      - required field to be set
      - SR
-   * - instrument
-     - slstr
+   * - instruments
+     - ["slstr","olci","synergy"]
      - required field to be set
      - SR
-   * - mission
+   * - constellation
      - sentinel-3
+     - STAC constellation key
+     - SC
+   * - mission
+     - copernicus
      - STAC mission key
      - SC
    * - providers
@@ -334,9 +338,6 @@ timestamps, named **created** and **updated**.
 
 All time information fields must be formatted according to the ISO8601
 specifications.
-
-The mission field contains short descriptive name of the
-satellite mission.
 
 The field **gsd** provides the spatial data resolution
 (ground sample distance) in meters (the best resolution in case of several
@@ -681,7 +682,7 @@ Table 7-1-3-f: product_unit structure
      - EO
    * - tile_identifier
      - WEST_ASIA
-     - identifier of tile
+     - identifier of tile or zone
      - EO
 
 
@@ -726,87 +727,51 @@ and it increases like the number of missing files for interpolation.
 Although the **discovery_metadata** already provide the software identification
 used to produce the EOPF data object, the list of ancillary and auxiliary input data
 data files is also necessary, therefore
-the metadata of EOPF products can contain the complete **history** of the
+the metadata of EOPF products must contain the complete **history** of the
 main processing steps that have been applied to the data after acquisition.
-For each step, the information that can be provided is
 
-·       step type or level, software and version, organisation,
-processing entity, processing time
+The metadata part “processing_history” should include for each processing step:
 
-·       inputs, ancillary and auxiliary data files, output(s)
+- Processing level, processing facility, processing time
+- List of input product file names used to process
+- List of ADF file names used during the process
+- List of output product file names
+- Gitlab version of EOPF-CPM 
+- Name of SW processor and its gitlab version
+- Execution parameters
 
-·       parameters, configuration
+The processing steps are represented as a flattened list, ordered by ascending processing time.
+The information provided shall be sufficient to repeat identically the processing chain.
 
-In principle, several inputs of a step may have a history as well. In
-complicated cases, the history logically forms a tree. But instead of
-representing the tree, the processing steps are represented as a
-flattened list (ordered by processing ascending time and linked by
-inputs and outputs) to ease the reading access.
-
+Figure 7‑1-4 defines the json schema of the list of entries in the **processing history**.
  
-
-Figure 7‑1-4 defines the structure of the list of entries in the
-processing **history**.
-
- 
-
-.. container::
+.. code-block:: json
 
    { "type": "array",
-
      "items": {
-
        "type": "object",
-
        "properties": {
-
-         "type": { "type": "string" },
-
+         "level": { "type": "string" },
          "processor": { "type": "string" },
-
          "version": { "type": "string" },
-
          "facility": { "type": "string" },
-
-         "inputs": { "type": "object",
-
-         "output": { "type": "string" },
-
-         "parameters": { "type": "object" }
-
+         "time": { "type": "string" },
+         "inputs": { "type": "object" },
+         "adfs": { "type": "object" },
+         "outputs": { "type": "object" },
+         "eopf_cpm_version": { "type": "string" },
+         "execution_parameters": { "type": "object" }
        }
-
      }
-
    }
 
 Figure 7‑1-4: JSON schema for the detailed processing history
 
-The attributes for each step characterise what has been applied when and
-where to which input using certain parameters.
+Processing parameters should not be confused with executing parameters.
 
-·       type characterises the category of the output
+Processing parameters are in ADF, while execution parameters are provided here 
+and in another external file mentioned in the task table and the job order.
 
-·       processor and version identify the processor used in the step
-
-·       facility is the name of the entity or operational service having
-generated the product
-
-·       inputs is a key-value structure of roles and product
-identifiers. Duplicate keys shall be numbered <key>1, <key>2, … to make
-them unique. The concrete key names are defined by the respective
-processor.
-
-·       output is the product identifier of the output of the processing
-step. It may occur as input in other steps.
-
-·       parameters is an optional key-value structure with parameters
-used for processing. It shall be avoided for systematic processing where
-a versioned parameter file serves as auxiliary input. It shall contain
-parameters used for on-demand processing.
-
-The information provided shall be sufficient to repeat identically the
-processing chain.
 
  
 

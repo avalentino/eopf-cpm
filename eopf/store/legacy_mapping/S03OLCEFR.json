@@ -134,7 +134,7 @@
                     "dimensions": "rows columns",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -159,7 +159,7 @@
                     "dimensions": "rows columns",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -296,7 +296,7 @@
                     "dimensions": "tp_rows tp_columns",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -359,7 +359,7 @@
                     "dimensions": "tp_rows tp_columns",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2928,26 +2928,14 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "pressure_level",
                         "tp_rows",
-                        "tp_columns"
+                        "tp_columns",
+                        "pressure_level"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "tie_pressure_levels"
-                    ]
-                },
-                "transpose": {
-                    "eopf": [
-                        2,
-                        0,
-                        1
-                    ],
-                    "safe": [
-                        1,
-                        2,
-                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -2956,7 +2944,7 @@
                     "valid_max": 400.0
                 },
                 "attributes": {
-                    "coordinates": "pressure_level tp_latitude tp_longitude",
+                    "coordinates": "tp_latitude tp_longitude pressure_level",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dimensions": "pressure_level tp_rows tp_columns",
@@ -2973,26 +2961,14 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "wind_vector",
                         "tp_rows",
-                        "tp_columns"
+                        "tp_columns",
+                        "wind_vector"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "wind_vectors"
-                    ]
-                },
-                "transpose": {
-                    "eopf": [
-                        2,
-                        0,
-                        1
-                    ],
-                    "safe": [
-                        1,
-                        2,
-                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -3001,7 +2977,7 @@
                     "valid_max": 100.0
                 },
                 "attributes": {
-                    "coordinates": "wind_vector tp_latitude tp_longitude",
+                    "coordinates": "tp_latitude tp_longitude wind_vector",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dimensions": "wind_vector tp_rows tp_columns",
                     "units": "m.s-1",

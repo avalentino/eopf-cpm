@@ -10,6 +10,26 @@
     },
     "data_mapping": [
         {
+            "target_path": "attrs:/:stac_discovery",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "xfdumanifest.xml:conditions",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "coords:rows",
             "source_path": "geo_coordinates.nc:rows",
             "accessor_id": "netcdf-dimension",
@@ -722,26 +742,14 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "pressure_level",
                         "tp_rows",
-                        "tp_columns"
+                        "tp_columns",
+                        "pressure_level"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "tie_pressure_levels"
-                    ]
-                },
-                "transpose": {
-                    "eopf": [
-                        2,
-                        0,
-                        1
-                    ],
-                    "safe": [
-                        1,
-                        2,
-                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -750,7 +758,7 @@
                     "valid_max": 400.0
                 },
                 "attributes": {
-                    "coordinates": "pressure_level tp_latitude tp_longitude",
+                    "coordinates": "tp_latitude tp_longitude pressure_level",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dimensions": "pressure_level tp_rows tp_columns",
@@ -767,9 +775,9 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "wind_vector",
                         "tp_rows",
-                        "tp_columns"
+                        "tp_columns",
+                        "wind_vector"
                     ],
                     "safe": [
                         "tie_rows",
@@ -777,25 +785,14 @@
                         "wind_vectors"
                     ]
                 },
-                "transpose": {
-                    "eopf": [
-                        2,
-                        0,
-                        1
-                    ],
-                    "safe": [
-                        1,
-                        2,
-                        0
-                    ]
-                },
+
                 "mask_and_scale": {
                     "valid_min": -100.0,
                     "fill_value": 999,
                     "valid_max": 100.0
                 },
                 "attributes": {
-                    "coordinates": "wind_vector tp_latitude tp_longitude",
+                    "coordinates": "tp_latitude tp_longitude wind_vector",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dimensions": "wind_vector tp_rows tp_columns",
                     "units": "m.s-1",

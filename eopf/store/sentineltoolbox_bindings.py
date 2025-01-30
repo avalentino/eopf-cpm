@@ -43,6 +43,7 @@ class SentinelToolBoxSafeInit(EOSafeInit):
         processing_version: str,
         mapping: Optional[dict[str, Any]],
         mapping_manager: EOPFAbstractMappingManager,
+        metadata_only: bool = True,
         **eop_kwargs: Any,
     ) -> EOProduct:
         logger = EOLogging().get_logger("eopf.store.sentineltoolbox")

@@ -7,7 +7,7 @@ from xarray.core.datatree import DataTree
 from eopf.common.file_utils import AnyPath
 
 
-def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree[Any]:
+def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree:
     """Constructs a DataTree from a given Zarr group
 
     Parameters
@@ -22,11 +22,11 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
 
     Returns
     -------
-    DataTree[Any]
+    DataTree
         The constructed DataTree object with nodes corresponding to datasets and groups within the Zarr hierarchy.
     """
 
-    def create_tree_from_group(group: zarr.Group, node_path: AnyPath, **kwargs: Any) -> DataTree[Any]:
+    def create_tree_from_group(group: zarr.Group, node_path: AnyPath, **kwargs: Any) -> DataTree:
         """Recursive function that performs the construction of the DataTree by traversing the Zarr group hierarchy.
 
         Parameters
@@ -46,9 +46,9 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
         except ValueError:  # Handle the case where the group does not contain a dataset
             ds = xr.Dataset()
 
-        node: DataTree[Any] = DataTree(
+        node: DataTree = DataTree(
             name=node_path.basename if node_path.original_url else name,
-            data=ds,
+            dataset=ds,
         )
 
         for key, value in group.groups():
@@ -64,7 +64,7 @@ def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: An
     return create_tree_from_group(zarr_group, root_node_path, **kwargs)
 
 
-def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree[Any]:
+def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> DataTree:
     """Open and decode a EOPF-like Zarr product
 
     Parameters

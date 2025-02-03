@@ -182,7 +182,7 @@ def write_xarray_dataarray(
 
 
 def write_xarray_datatree(
-    da: DataTree[Any],
+    da: DataTree,
     path: AnyPath,
     filename_prefix: Optional[str] = None,
 ) -> None:

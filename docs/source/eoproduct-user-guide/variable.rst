@@ -128,7 +128,7 @@ you also can set the chunking with :py:meth:`~eopf.product.eo_variable.EOVariabl
 
 .. jupyter-execute::
 
-   variable.chunk((2,))
+   variable.chunk((2,1))
 
 
 Plotting an EOVariable

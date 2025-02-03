@@ -736,7 +736,7 @@ The metadata part “processing_history” should include for each processing st
 - List of input product file names used to process
 - List of ADF file names used during the process
 - List of output product file names
-- Gitlab version of EOPF-CPM 
+- Gitlab version of EOPF-CPM
 - Name of SW processor and its gitlab version
 - Execution parameters
 
@@ -769,7 +769,7 @@ Figure 7‑1-4: JSON schema for the detailed processing history
 
 Processing parameters should not be confused with executing parameters.
 
-Processing parameters are in ADF, while execution parameters are provided here 
+Processing parameters are in ADF, while execution parameters are provided here
 and in another external file mentioned in the task table and the job order.
 
 

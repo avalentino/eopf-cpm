@@ -6,7 +6,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "eopf"
-version = "2.5.2"
+version = "2.5.3"
 authors = []
 dynamic = ["description"]
 readme = "README.rst"

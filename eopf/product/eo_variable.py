@@ -706,6 +706,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._attrs[SCALE_FACTOR] = scale_factor
         if add_offset is not None:
             self._attrs[ADD_OFFSET] = add_offset
+        if target_dtype is not None:
+            self._attrs[TARGET_DTYPE] = target_dtype
 
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled
         # the scale_factor can still be retrieved from self.attrs
@@ -716,7 +718,9 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         for coord_name in self._data.coords:
             if coord_name not in self._data.coords.indexes.dims:
                 coord = self._data.coords[coord_name]
-                scale_factor = coord.attrs.get(SCALE_FACTOR, None)
+                scale_factor = coord.attrs.get(
+                    SCALE_FACTOR,
+                )
                 add_offset = coord.attrs.get(ADD_OFFSET, None)
                 target_dtype = coord.attrs.get(target_dtype, None)
                 # use the target_dtype of scale factor if it exists and target_dtype was not specified

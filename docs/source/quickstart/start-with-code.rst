@@ -35,7 +35,7 @@ Create your first product
 
     # Create an EOProduct and give it a name
     name = "eoproduct.zarr"
-    new_eoproduct = EOProduct(name = "start")
+    new_eoproduct = EOProduct(name = "start_name")
     # Change the name of the product
     new_eoproduct.name = name
 

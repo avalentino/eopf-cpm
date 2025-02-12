@@ -74,6 +74,10 @@ class EOObject(EOAbstract, ABC):
     def name(self) -> str:
         return self._name
 
+    @name.setter
+    def name(self, aname: str) -> None:
+        self._name = aname
+
     @property
     def is_root(self) -> "bool":
         """

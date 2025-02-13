@@ -388,3 +388,11 @@ def test_load_container(product_path):
     eov_p1 = eoc_c2["p1"].measurements["rasters_60m"]["b01_60m"]
     eov_p2 = eoc_c2["p2"].measurements["rasters_60m"]["b01_60m"]
     assert str(eov_p1._repr_html_) != str(eov_p2._repr_html_)
+
+
+@pytest.mark.unit
+def test_eocontainer_name(container):
+    assert container.name == "test"
+    container.name = "test_product"
+    assert container.name == "test_product"
+    container.name = "test"

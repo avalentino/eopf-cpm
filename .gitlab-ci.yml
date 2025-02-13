@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/cpm-build-environment:latest
+  image: registry.eopf.copernicus.eu/cpm/cpm-build-environment:latest
 
 stages:
 - test
@@ -555,15 +555,15 @@ sonar-job:
 # Triggers
 #
 # When a new version of the CPM is created,
-# some dependent SDE projects should be built.
+# some dependent CPM projects should be built.
 #
 # Please see the following resources for more information:
 # - https://docs.gitlab.com/ee/ci/pipelines/downstream_pipelines.html?tab=Multi-project+pipeline#trigger-a-downstream-pipeline-from-a-job-in-the-gitlab-ciyml-file
 # - https://docs.gitlab.com/ee/ci/yaml/#trigger
-trigger-sde-cpm-build-env-pipeline:
+trigger-cpm-build-env-pipeline:
   stage: trigger
   trigger:
-    project: sde/cpm-build-environment
+    project: cpm/cpm-build-environment
     branch: main
   rules:
     - if: $CI_COMMIT_TAG

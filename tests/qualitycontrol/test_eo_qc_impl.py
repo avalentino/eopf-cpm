@@ -21,6 +21,8 @@ from tests.qualitycontrol import check_data
         ("attr_exists", check_data("passed_attr_exists")),
         ("attr_count", check_data("passed_attr_count")),
         ("attr_in_range", check_data("passed_attr_in_range")),
+        ("product_data_size", check_data("passed_product_data_size")),
+        ("product_attr_size", check_data("passed_product_attr_size")),
     ],
 )
 def test_eoqc_impl_init(name, qc_dict):
@@ -108,7 +110,36 @@ def test_eoqc_impl_init(name, qc_dict):
             False,
             "FAILED: Formula (var1._data.max() * coeff + var2._data.max() ) < K evaluate False on the product test",
         ),
-        ("validate", check_data("validate"), True, "PASSED: The product test is valid"),
+        (
+            "validate",
+            check_data("validate"),
+            True,
+            "PASSED: The product test has valid structure;STAC datetime are valid",
+        ),
+        (
+            "product_data_size",
+            check_data("passed_product_data_size"),
+            True,
+            "PASSED: The product test datasize (16000000) is within range [1048576,10737418240]",
+        ),
+        (
+            "product_data_size",
+            check_data("failed_product_data_size"),
+            False,
+            "FAILED: The product test datasize (16000000) is not within range [10737418240,10737418240]",
+        ),
+        (
+            "product_attr_size",
+            check_data("passed_product_attr_size"),
+            True,
+            "PASSED: The product test attr size (487) is within range [1,1048576]",
+        ),
+        (
+            "product_attr_size",
+            check_data("failed_product_attr_size"),
+            False,
+            "FAILED: The product test attr size (487) is not within range [1048576,1048576]",
+        ),
         (
             "attr_in_list",
             check_data("passed_attr_in_list"),

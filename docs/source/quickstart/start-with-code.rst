@@ -181,6 +181,61 @@ Open an existing product
          # You can now read and use you product
          new_eoproduct.tree()
 
+Update an existing zarr product
+--------------------------------
+
+- Let's now open the ``zarr`` product you have just written in update mode.
+  Specify the right url (path to your product) and the right store to use (here EOZarrStore).
+  Update mode allows to add new groups/variables on an existing zarr product.
+
+.. warning::
+      As for current implementation will overwrite an existing group or product. No merging strategy implemented
+
+
+.. jupyter-execute::
+
+     from eopf.product import EOProduct
+     from eopf.store.zarr import EOZarrStore
+     import eopf.common.constants
+
+     # input is a product in zarr format on local disk
+     input_product_id = "new_product" # select a name for your product
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+
+     with EOZarrStore(url=input_dir).open(
+         mode=eopf.common.constants.OpeningMode.UPDATE
+     ) as st:
+        st['measurements/image/radiance'] = EOGroup("radiance", variables = { "sensor1" : np.random.randint(0,100,(1024,1024))}
+                                                    )
+
+Append to an existing zarr product
+--------------------------------
+
+- Let's now open the ``zarr`` product you have just written in append mode.
+  Specify the right url (path to your product) and the right store to use (here EOZarrStore).
+  Append mode will allow to append new data on the first dimension.
+
+.. warning::
+      Append will append on the first dimension of the variable
+
+
+.. jupyter-execute::
+
+     from eopf.product import EOProduct
+     from eopf.store.zarr import EOZarrStore
+     import eopf.common.constants
+
+     # input is a product in zarr format on local disk
+     input_product_id = "new_product" # select a name for your product
+     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+
+     with EOZarrStore(url=input_dir).open(
+         mode=eopf.common.constants.OpeningMode.APPEND
+     ) as st:
+        st['measurements/image/radiance'] = EOGroup("radiance", variables = { "sensor1" : np.random.randint(0,100,(1024,1024))})
+
+
+
 Open a legacy product
 ------------------------
 

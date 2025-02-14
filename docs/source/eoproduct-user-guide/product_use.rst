@@ -56,7 +56,7 @@ the product and create an EOProduct with these data. For now, the store has to b
 
 Open an EOProduct
 ------------------
-The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from EOProduct enables EOProduct functionalities.
+The use of the :py:meth:`~eopf.store.EOProductStore.open` function from EOProductStore enables to load EOProducts.
 
 .. code-block:: python
 
@@ -70,8 +70,6 @@ The use of the :py:meth:`~eopf.product.eo_product.EOProduct.open` function from 
     input_product = EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
     input_product
 
-The method :py:meth:`~eopf.product.eo_product.EOProduct.open` from the EOProduct class calls the method ``open`` from the used EOStore and
-then set up the attributes and the product type needed for the retrieval with the short_name.
 
 Create an OLCI L1 EOProduct from scratch
 ----------------------------------------
@@ -244,9 +242,6 @@ The short_name attribute of each EOVariable is automatically updated/created whe
 .. jupyter-execute::
 
     eop.v1.attrs["short_name"]
-
-
-
 
 
 

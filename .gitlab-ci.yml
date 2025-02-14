@@ -245,6 +245,7 @@ deps-sec-safety:
     - pip install --upgrade pip
     - pip install .[security]
   script:
+    - pip install . .[dev]
     - safety check --full-report
   allow_failure: true
 

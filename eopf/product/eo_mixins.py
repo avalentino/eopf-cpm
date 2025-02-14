@@ -104,12 +104,6 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
     def __ge__(self: EOV_TYPE, other: Any) -> EOV_TYPE:
         return self.__apply_binary_ops__(other, operator.ge)
 
-    def __eq__(self: EOV_TYPE, other: Any) -> bool:
-        return self.__apply_binary_ops__(other, operator.eq)
-
-    def __ne__(self: EOV_TYPE, other: Any) -> bool:
-        return self.__apply_binary_ops__(other, operator.ne)
-
     def __radd__(self: EOV_TYPE, other: Any) -> EOV_TYPE:
         return self.__apply_binary_ops__(other, operator.add, reflexive=True)
 
@@ -222,8 +216,6 @@ class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
     __le__.__doc__ = operator.le.__doc__
     __gt__.__doc__ = operator.gt.__doc__
     __ge__.__doc__ = operator.ge.__doc__
-    __eq__.__doc__ = xr.DataArray.__eq__.__doc__
-    __ne__.__doc__ = xr.DataArray.__ne__.__doc__
     __radd__.__doc__ = operator.add.__doc__
     __rsub__.__doc__ = operator.sub.__doc__
     __rmul__.__doc__ = operator.mul.__doc__

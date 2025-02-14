@@ -24,7 +24,7 @@ Product support status:
 
 .. note::
 
-  We only support products under the responsibility of ESA; hence, marine products are not supported as they are under the responsability of EUMETSAT.
+  We only support products under the responsibility of ESA; hence, marine products are not supported as they are under the responsibility of EUMETSAT.
 
 .. note::
 
@@ -81,7 +81,7 @@ S03SYNVGP                  R W             R W            R(+) W(+)        R(+) 
 
 
 
-|br| Although we strive to support as many product versions per product type as possible, some product-versions are not yet supported; mainly due to the continous evolution of legacy SAFE/SEN3 products.
+|br| Although we strive to support as many product versions per product type as possible, some product-versions are not yet supported; mainly due to the continuous evolution of legacy SAFE/SEN3 products.
 Below we mention the list of legacy products used for testing, just to give the user a broad idea on the supported product versions.
 
 

@@ -58,7 +58,7 @@ class EOQCFormula(EOQC):
     id: str
         The identifier of the quality check.
     version: str
-        The version of the quality check in formt XX.YY.ZZ .
+        The version of the quality check in format XX.YY.ZZ .
     thematic: str
         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
     description: str
@@ -94,7 +94,7 @@ class EOQCValid(EOQC):
     id: str
         The identifier of the quality check.
     version: str
-        The version of the quality check in formt XX.YY.ZZ .
+        The version of the quality check in format XX.YY.ZZ .
     thematic: str
         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
     description: str
@@ -143,14 +143,14 @@ class EOQCValid(EOQC):
 @EOQCFactory.register_eoqc("eoqc_runner")
 class EOQCRunner(EOQC):
     """
-    This EOQC allows to dynamiccaly load an  EOQC and run it.
+    This EOQC allows to dynamically load an  EOQC and run it.
 
     Parameters
     ----------
     id: str
         The identifier of the quality check.
     version: str
-        The version of the quality check in formt XX.YY.ZZ .
+        The version of the quality check in format XX.YY.ZZ .
     thematic: str
         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
     description: str
@@ -162,7 +162,7 @@ class EOQCRunner(EOQC):
     eoqc_class: str
         eoqc class to be executed in the module.
     parameters: dict[str, Any]
-        Parameters to instanciate the eoqc_class.
+        Parameters to instance the eoqc_class.
 
 
     """
@@ -203,7 +203,7 @@ class EOQCProductDataSize(EOQC):
      id: str
          The identifier of the quality check.
      version: str
-         The version of the quality check in formt XX.YY.ZZ .
+         The version of the quality check in format XX.YY.ZZ .
      thematic: str
          Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
      description: str
@@ -240,14 +240,14 @@ class EOQCProductDataSize(EOQC):
 @EOQCFactory.register_eoqc("product_attr_size")
 class EOQCProductAttrSize(EOQC):
     """
-     This EOQC checks that the product attr filesize in json is within range.
+     This EOQC checks that the product attr file size in json is within range.
 
     Parameters
      ----------
      id: str
          The identifier of the quality check.
      version: str
-         The version of the quality check in formt XX.YY.ZZ .
+         The version of the quality check in format XX.YY.ZZ .
      thematic: str
          Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
      description: str

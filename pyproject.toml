@@ -30,6 +30,7 @@ dependencies = [
     "tornado >= 6.4.2", # deps-sec
     "overrides == 7.7.0", # sentineltoolbox
     "IPython", # sentineltoolbox
+    "Jinja2 ==3.1.5",
     "sentineltoolbox >=0.4.0", # sentineltoolbox
     "beautifulsoup4 == 4.12.3",
     "future == 1.0.0",
@@ -109,7 +110,6 @@ notebook = [
     "bokeh ==3.4.1",
     "graphviz ==0.20.3",
     "jupyter ==1.0.0",
-    "Jinja2 ==3.1.4",
     "matplotlib ==3.7.1",
 ]
 # The documentation dependencies are sorted in alphabetical

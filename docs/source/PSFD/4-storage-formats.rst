@@ -262,7 +262,7 @@ THEN convert to TIFF images.
 
 Each TIFF image has the two last dimensions of the variable (i.e. y,x dimensions).
 
-All variables in 1D or non-tiffable are discarded from the resulting COG product.
+All variables in 1D or non tiff-able are discarded from the resulting COG product.
 
 There is no COG formatting possibility for SRAL products.
 

@@ -45,7 +45,7 @@ class EOZarrAccessor(EOAccessor):
 
     Notes
     -----
-    Non local URL should be passed as an AnyPath ( see eopf.commmon.path_utils)
+    Non local URL should be passed as an AnyPath ( see eopf.common.path_utils)
 
     See Also
     -------
@@ -67,9 +67,9 @@ class EOZarrAccessor(EOAccessor):
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
         self._delayed_list: list[Delayed] = []
-        self._zarr_kwargs: dict[str, Any] = dict()
-        self._dask_kwargs: dict[str, Any] = dict()
-        self._waiting_attrs: dict[str, Any] = dict()
+        self._zarr_kwargs: dict[str, Any] = {}
+        self._dask_kwargs: dict[str, Any] = {}
+        self._waiting_attrs: dict[str, Any] = {}
 
         if isinstance(url, Store):
             self._zstore = url
@@ -98,6 +98,8 @@ class EOZarrAccessor(EOAccessor):
 
         Parameters
         ----------
+        mask_apply
+            Apply or not the mask
         chunk_sizes
         mode: str, optional
             mode to open the store

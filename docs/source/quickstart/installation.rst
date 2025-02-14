@@ -22,7 +22,7 @@ Supported Operating Systems
 eopf-cpm was developed and tested on the "Debian 11 bullseye" Operating System.
 Hence, you can install eopf-cpm on any Debian (e.g., Ubuntu) based Operating System that can install Python and pip packages.
 Moreover, we are aware that eopf-cpm works on multiple UNIX-like operating systems, e.g., MacOs, Fedora; however, we do not ensure compatibility in any formal way.
-Starting with version 2.2 we also support Windows based instalations; Windows 10 and 11.
+Starting with version 2.2 we also support Windows based installations; Windows 10 and 11.
 
 
 .. note::

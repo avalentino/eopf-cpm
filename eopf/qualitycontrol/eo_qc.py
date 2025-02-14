@@ -64,7 +64,7 @@ class EOQC(ABC):
     id: str
         The identifier of the quality check.
     version: str
-        The version of the quality check in formt XX.YY.ZZ .
+        The version of the quality check in format XX.YY.ZZ .
     thematic: str
         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
     description: str

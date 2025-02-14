@@ -130,7 +130,7 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
-        Recognise L2A as defined by PSD 15
+        Recognize L2A as defined by PSD 15
         """
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
@@ -157,7 +157,7 @@ class EOS02MSIL1CPSD14Recognition(EOProductRecognition):
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
-        Recognise L2A as defined by PSD 14
+        Recognize L2A as defined by PSD 14
         """
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
@@ -184,7 +184,7 @@ class EOS02MSIL2APSD14Recognition(EOProductRecognition):
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
-        Recognise L2A as defined by PSD 14
+        Recognize L2A as defined by PSD 14
         """
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
@@ -214,7 +214,7 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
-        Recognise L2A as defined by PSD 15
+        Recognize L2A as defined by PSD 15
         """
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil2a_path = product_path / "MTD_MSIL2A.xml"
@@ -253,7 +253,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
     def __init__(self, mapping_path: Optional[Union[AnyPath, str]] = "default", **kwargs: Any) -> None:
         """
-        Initialisation of mapping set from a folder
+        Initialization of mapping set from a folder
 
         Parameters
         ----------
@@ -365,7 +365,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         **kwargs: Any,
     ) -> Optional[MappingContentType]:
         """
-        Get the mapping contents assoaciated with a product at product_path
+        Get the mapping contents associated with a product at product_path
 
         Parameters
         ----------
@@ -445,7 +445,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
     def register_mapping(self, path: str | AnyPath, **kwargs: Any) -> None:
         """
-        Method to register new mappigs
+        Method to register new mappings
 
         Parameters
         ----------

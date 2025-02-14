@@ -58,7 +58,7 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
 .. warning::
 
-   Due to some current limitations a product on an s3 will first be downloaded in a temporary folder /tmp/eopf_<> so make sure to have enought space in it.
+   Due to some current limitations a product on an s3 will first be downloaded in a temporary folder /tmp/eopf_<> so make sure to have enough space in it.
 
 .. note::
 

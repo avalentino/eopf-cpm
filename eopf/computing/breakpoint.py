@@ -161,7 +161,7 @@ def write_xarray_dataarray(
     filename_prefix: Optional[str] = None,
 ) -> None:
     """
-    Write an xarray datarray in zarr.
+    Write an xarray dataarray in zarr.
 
     Parameters
     ----------

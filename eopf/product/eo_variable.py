@@ -161,67 +161,26 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
     def __eq__(self, other: Any) -> bool:
         # Check if the other object is an instance of EOVariable
         if not isinstance(other, EOVariable):
+            raise NotImplementedError
+
+        if not super().__eq__(other):
             return False
 
-        if self.name != other.name:
-            return False  # EOVariable names are different
-
-        if self.is_scaled != other.is_scaled:
-            return False  # not both scaled or unscaled
-
-        if self.is_masked != other.is_masked:
+        if self.is_scaled != other.is_scaled or self.is_masked != other.is_masked:
             return False  # not both masked or unmasked
 
-        if self.dims != other.dims:
-            return False  # not the same dimensions
-
-        # Compare EOVariables attributes
-        if DeepDiff(
-            self.attrs,
-            other.attrs,
-            ignore_order=True,
-            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-        ):  # True when DeepDiff returns not empty dict
+        if not self.__compare_attrs(other):
             return False
 
-        # Compare EOVariables data attributes
-        if DeepDiff(
-            self.data.attrs,
-            other.data.attrs,
-            ignore_order=True,
-            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-        ):  # True when DeepDiff returns not empty dict
+        if not self.__compare_data_values(other):
             return False
 
-        if self._data.dtype != other._data.dtype:
-            return False  # not the same data type
-        if self._data.ndim != other._data.ndim:
-            return False  # not the same number of array dimensions
-        if self._data.shape != other._data.shape:
-            return False  # not the same array dimensions
-        if self._data.chunksizes != other._data.chunksizes:
-            return False  # not the same chunksizes
-        if self._data.chunks != other._data.chunks:
-            return False  # not the same block lengths for this dataarray's data, in order of dimensions
-        if self._data.sizes != other._data.sizes:
-            return False  # not the same sizes
+        if not self.__compare_data_coords(other):
+            return False
 
-        if hasattr(self.data.data, "_meta") and isinstance(self.data.data._meta, np.ma.core.MaskedArray):
-            atol = np.finfo(float).eps  # smallest non-zero atol
-            if not np.ma.allclose(self.data.data.compute(), other.data.data.compute(), atol=atol):
-                return False
-        elif np.issubdtype(self._data.dtype, np.floating):
-            atol = np.finfo(float).eps  # smallest non-zero atol
-            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                return False
-        elif np.issubdtype(self._data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
-            atol = self.attrs[SCALE_FACTOR]
-            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
-                return False
-        else:
-            if not da.all(self.data.data == other.data.data).compute():
-                return False
+        return True
 
+    def __compare_data_coords(self, other: "EOVariable") -> bool:
         if set(self.data.coords) != set(other.data.coords):
             return False  # coordinates in self not as in other
 
@@ -273,6 +232,59 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             ):
                 return False  # True when DeepDiff returns not empty dict
+        return True
+
+    def __compare_data_values(self, other: "EOVariable") -> bool:
+        if self._data.dtype != other._data.dtype:
+            return False  # not the same data type
+        if self._data.ndim != other._data.ndim:
+            return False  # not the same number of array dimensions
+        if self._data.shape != other._data.shape:
+            return False  # not the same array dimensions
+        if self._data.chunksizes != other._data.chunksizes:
+            return False  # not the same chunksizes
+        if self._data.chunks != other._data.chunks:
+            return False  # not the same block lengths for this dataarray's data, in order of dimensions
+        if self._data.sizes != other._data.sizes:
+            return False  # not the same sizes
+
+        if hasattr(self.data.data, "_meta") and isinstance(self.data.data._meta, np.ma.core.MaskedArray):
+            atol = np.finfo(float).eps  # smallest non-zero atol
+            if not np.ma.allclose(self.data.data.compute(), other.data.data.compute(), atol=atol):
+                return False
+        elif np.issubdtype(self._data.dtype, np.floating):
+            atol = np.finfo(float).eps  # smallest non-zero atol
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        elif np.issubdtype(self._data.dtype, np.integer) and SCALE_FACTOR in self.attrs:
+            atol = self.attrs[SCALE_FACTOR]
+            if not da.allclose(self.data.data, other.data.data, equal_nan=True, atol=atol).compute():
+                return False
+        else:
+            if not da.all(self.data.data == other.data.data).compute():
+                return False
+
+        return True
+
+    def __compare_attrs(self, other: "EOVariable") -> bool:
+        # Compare EOVariables attributes
+        if DeepDiff(
+            self.attrs,
+            other.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
+        # Compare EOVariables data attributes
+        if DeepDiff(
+            self.data.attrs,
+            other.data.attrs,
+            ignore_order=True,
+            ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+        ):  # True when DeepDiff returns not empty dict
+            return False
+
         return True
 
     def __ne__(self, other: Any) -> bool:

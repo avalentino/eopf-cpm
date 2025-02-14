@@ -10,14 +10,25 @@ from yaml import SafeLoader
 
 from eopf.config.config import EOConfiguration
 
-EOConfiguration().register_requested_parameter("logging__folder", param_is_optional=True)
-EOConfiguration().register_requested_parameter("logging__level", param_is_optional=True)
+DEFAULT_CFG_DIR = Path(__file__).parent / "conf"
+
+EOConfiguration().register_requested_parameter(
+    "logging__folder",
+    param_is_optional=True,
+    default_value=DEFAULT_CFG_DIR,
+    description="Folder to look for json/yaml logging dictConfig files ",
+)
+EOConfiguration().register_requested_parameter(
+    "logging__level",
+    param_is_optional=True,
+    default_value="INFO",
+    description="Default logging level",
+)
 
 
 class EOLogging(object):
     """A factory generating Python Logger based on given configuration"""
 
-    DEFAULT_CFG_DIR = Path(__file__).parent / "conf"
     DEFAULT_LOG_FORMAT = "%(asctime)s - %(name)s : [%(levelname)s] %(module)s : %(funcName)s :: %(message)s"
     DEFAULT_LOG_LEVEL = logging.INFO
     """Default directory containing configurations"""
@@ -163,7 +174,7 @@ class EOLogging(object):
             if conf.has_value("logging__folder"):
                 self.default_cfg_dir = Path(conf.logging__folder)
             else:
-                self.default_cfg_dir = self.DEFAULT_CFG_DIR
+                self.default_cfg_dir = DEFAULT_CFG_DIR
         return self.default_cfg_dir
 
     def register_cfg(self, cfg_name: str, cfg_path: Union[Path, str]) -> None:

@@ -322,7 +322,7 @@ Variable/Group exists
 
 This inspection allows to verify that the variable/group exists in the product
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCVarAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarAvailable
 
 **Json sample :**
 
@@ -346,7 +346,7 @@ This inspection allows to verify that the variable data values are within a rang
 
 All checks will be performed using numpy float64.
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCVarInRange
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarInRange
 
 **Json sample :**
 
@@ -373,7 +373,7 @@ Variable has data
 This inspection allows to verify that the variable has data attached.
 
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCNotZeroSizeVar
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCNotZeroSizeVar
 
 **Json sample :**
 

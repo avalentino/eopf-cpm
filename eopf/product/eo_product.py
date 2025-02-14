@@ -107,10 +107,7 @@ class EOProduct(EOGroup):
         self._strict = strict
         self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
-            self._logger.warning(
-                "The EOProduct has no store attached since version 2.0.0",
-                EOPFDeprecated,
-            )
+            self._logger.warning("The EOProduct has no store attached since version 2.0.0")
             warn(
                 "The EOProduct has no store attached since version 2.0.0",
                 EOPFDeprecated,

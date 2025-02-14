@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/cpm/cpm-build-environment:latest
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:2-2-1
 
 stages:
 - test

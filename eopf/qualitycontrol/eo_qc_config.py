@@ -6,6 +6,7 @@ from typing import Any, Mapping, Optional, Union
 import dacite
 
 import eopf.qualitycontrol.impl  # noqa
+from eopf import EOLogging
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import nested_apply
@@ -53,6 +54,8 @@ class EOQCConfigBuilder:
     PATTERN_REPLACE = r"@@@(\w+)@@@"
 
     def __init__(self, config_folder: Optional[Union[AnyPath, str]] = "default") -> None:
+        # logger
+        self._logger = EOLogging().get_logger("eopf.quality_control.config")
         # Cache
         self._configs: dict[str, EOQCConfig] = {}
         self._inspections: dict[str, EOQC] = {}
@@ -73,6 +76,8 @@ class EOQCConfigBuilder:
             [j for j in qc_base_folder.glob("*json") if not j.path.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(qc_base_folder.glob("*_inspections.json"))
+        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
+        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def add_config_folder(self, config_folder: Union[AnyPath, str]) -> None:
         """
@@ -93,6 +98,8 @@ class EOQCConfigBuilder:
             [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
+        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
+        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def get_qc_config(self, product_type: str, parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """Get all the quality control configuration for a specific product type.
@@ -153,8 +160,9 @@ class EOQCConfigBuilder:
             if config_content["product_type"] == product_type:
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
+                self._logger.debug(f"Found config file {config_file} for {product_type}")
                 return config_content
-        raise EOQCConfigMissing(f"No config was found for product_type : {product_type}")
+        raise EOQCConfigMissing(f"No config was found for product_type : {product_type} in {self._qc_config_files}")
 
     def _load_config(self, config_dict: dict[str, Any], parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """

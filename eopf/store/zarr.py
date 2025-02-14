@@ -19,6 +19,7 @@ from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
     EOPF_CATEGORY_ATTR,
     EOPRODUCT_CATEGORY,
+    UNKNOWN_CATEGORY,
     XARRAY_FILL_VALUE,
     ZARR_DECODE_DATETIME_ATTR,
     ZARR_EOV_ATTRS,
@@ -346,10 +347,20 @@ class EOZarrStore(EOProductStore):
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
-        if "other_metadata" in attrs and EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
-            if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
-                return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
-        return "unknown"
+        if "other_metadata" in attrs:
+            if EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
+                if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
+                    return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
+                else:
+                    return UNKNOWN_CATEGORY
+            else:
+                warn(
+                    "EOProducts or EOContainers should contain {EOPF_CATEGORY_ATTR} under other_metadata attributes",
+                    DeprecationWarning,
+                )
+                return EOPRODUCT_CATEGORY
+        else:
+            return UNKNOWN_CATEGORY
 
     def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
         self._logger.warning(

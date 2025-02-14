@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
-from typing import Any, Self, Union, cast
+from typing import Any, MutableMapping, Self, Union, cast
 from warnings import warn
 
 import fsspec
@@ -614,6 +614,27 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
             return json_data
         except json.JSONDecodeError as e:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
+
+
+def compute_json_size(adict: MutableMapping[str, Any]) -> int:
+    """
+    Compute the octet size of an exported dict to json
+
+    Parameters
+    ----------
+    adict : dict to compute size of
+
+    Returns
+    -------
+    Number of Bytes of the dict in json format
+    """
+
+    json_bytes = json.dumps(adict).encode("utf-8")
+
+    # Get the size in octets
+    size_in_octets = len(json_bytes)
+
+    return size_in_octets
 
 
 def load_yaml_file(yaml_path: Union[str, AnyPath]) -> Any:

@@ -1,3 +1,9 @@
+
+.. image:: https://esamultimedia.esa.int/docs/corporate/ESA_logo_2020_Deep.png
+   :width: 400
+   :alt: [Image not found]
+
+
 EOPF CPM: Earth Observation Platform framework for python developers
 ====================================================================
 
@@ -5,12 +11,6 @@ EOPF CPM: Earth Observation Platform framework for python developers
 |coverage|
 |docstr-coverage|
 
-
-
-[!WARNING]
-Some dependencies seems to be missing at installation :
- * bs4 : BeautifulSoup4
- * IPython
 
 
 
@@ -38,26 +38,13 @@ See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/quickstart/installation.h
 Contributing
 ============
 
-See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/developer-guide/index.html for developer documentation
+See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/contributing.html for contributing documentation
 
 
 API Reference
 =============
 
 See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/api/eopf.html for the latest release API
-
-
-Creating a changelog file for a new release
-===========================================
-
-The first step when preparing a new release is updating the
-[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). If you want to generate a changelog file from
-scratch, you can launch the script "docs/source/_scripts_and_notebooks/generate_changelog_markdown_file.py" which will build a new
-markdown file containing information about previous and current releases (the markdown file is generated to the path
-eopf_cpm_folder/docs/build/changelog_files/changelog.md folder). To launch this script, you will need to generate a Gitlab token so that
-the script can use the Gitlab API to generate the changelog page: follow the instructions of the page
-`Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_ to generate your
-Gitlab token.
 
 
 License
@@ -69,7 +56,7 @@ EOPF CPM is licensed under the Apache License, Version 2.0. See LICENSE.txt for 
 Copyright
 =========
 
-Copyright (C)  2021-2023 ESA
+Copyright (C)  2021-2025 ESA
 
 
 

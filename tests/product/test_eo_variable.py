@@ -1063,3 +1063,50 @@ def test_eovariables_eq():
     )
 
     assert eov_test == eov_test2
+
+
+@pytest.mark.unit
+def test_eovariable_datasize():
+    # Build the EOVariable
+    # Create a 10x10 Dask array filled with ones
+    array_ones = da.ones((10, 10), chunks=(10, 10))
+
+    # Define the coordinates for rows and columns
+    rows = da.arange(10, chunks=(10,))
+    columns = da.arange(10, chunks=(10,))
+
+    # Create a DataArray with coordinates for "rows" and "columns"
+    data_array = xarray.DataArray(array_ones, coords={"rows": rows, "columns": columns}, dims=["rows", "columns"])
+    data_array.name = ""
+    data_array.attrs["scale_factor"] = 0.1
+
+    # Define the new coordinate array
+    long_vals = da.linspace(-180000000, 180000000, 10, chunks=(10,))
+    longitude_2d = da.meshgrid(rows, long_vals)[1]  # the input coordinate data
+
+    # Create a masked array for longitude (meta)
+    longitude_meta = np.ma.masked_array(longitude_2d, mask=False)
+
+    # the "scale_factor" for coordinates
+    coords_scale_factor = 1e-06
+    coords_add_offset = 2.0
+
+    # Add "longitude" coordinate to the DataArray
+    data_array = data_array.assign_coords(longitude=(("rows", "columns"), longitude_2d))
+    data_array.coords["longitude"].attrs = {
+        "fill_value": -2147483648,
+        "scale_factor": coords_scale_factor,
+        "add_offset": coords_add_offset,
+        "valid_max": 180000000,
+        "valid_min": -180000000,
+        "meta": longitude_meta,
+    }
+
+    # Create the EOVariable
+    eov_test = EOVariable(
+        "eov_test_name",
+        data=data_array,
+        attrs={"valid_min": 0.0, "valid_max": 10.0, "scale_factor": 0.1},
+    )
+
+    assert eov_test.datasize == 220 * 8

@@ -236,13 +236,13 @@ class EOSafeFinalize(ABC):
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
+        ("astype", transformation_astype),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
         ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
         ("scale", transformation_scale),
-        ("astype", transformation_astype),
         (
             "dimensions",
             transformation_dimensions,
@@ -372,7 +372,11 @@ class EOSafeStore(EOProductStore):
                 elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
                     coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
                 elif "dimensions" in coord_description["transform"]:
-                    coord_dims = coord_description["transform"]["dimensions"]
+                    if "eopf" in coord_description["transform"]["dimensions"]:
+                        # when both the eopf and legacy safe dimensions are specified
+                        coord_dims = coord_description["transform"]["dimensions"]["eopf"]
+                    else:
+                        coord_dims = coord_description["transform"]["dimensions"]
                 else:
                     self._logger.warning(
                         f'{coord_description["source_path"]} is missing dimensions.'

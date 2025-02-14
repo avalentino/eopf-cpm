@@ -35,7 +35,9 @@ Create your first product
 
     # Create an EOProduct and give it a name
     name = "eoproduct.zarr"
-    new_eoproduct = EOProduct(name = name)
+    new_eoproduct = EOProduct(name = "start_name")
+    # Change the name of the product
+    new_eoproduct.name = name
 
 
 - Now that your product is created, you can add some groups (:py:class:`~eopf.product.eo_group.EOGroup`),
@@ -216,7 +218,9 @@ Write your new product in an EOContainer
     from eopf.product import EOContainer
 
     # Create a container from existing products, key in dict will be the product name
-    new_eocontainer = EOContainer.create_from_products("new_zarr_container",[new_eoproduct])
+    new_eocontainer = EOContainer.create_from_products("dummy_name",[new_eoproduct])
+    # change the name of the container
+    new_eocontainer.name = "new_zarr_container"
     # Container will copy the product attributes
     print(new_eocontainer.attrs)
 

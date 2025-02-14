@@ -50,6 +50,8 @@ class EOQCFormulaEvaluator:
         # Getting and defining thresholds
         for param in self.parameters:
             local_var[param["name"]] = param["value"]
+        # The eoproduct is available under eoproduct
+        local_var["eoproduct"] = eoproduct
 
         # Applying the formula
         return safe_eval(f"{self.formula}", variables=local_var)

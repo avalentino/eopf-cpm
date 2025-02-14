@@ -54,19 +54,17 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         self._groups: dict[str, "EOGroup"] = {}
         self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         # Add variables
-        self._variables: dict[str, "EOVariable"] = dict()
-        if variables is None:
-            variables = dict()
-        else:
-            if not isinstance(variables, MutableMapping):
-                raise TypeError("dataset parameters must be a MutableMapping")
-            for key in variables:
-                if not isinstance(key, str):
-                    raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
+        self._variables: dict[str, "EOVariable"] = {}
+        variables = {} if variables is None else variables
+        if not isinstance(variables, MutableMapping):
+            raise TypeError("dataset parameters must be a MutableMapping")
+        for key in variables:
+            if not isinstance(key, str):
+                raise TypeError(f"The dataset key {str(key)} is type {type(key)} instead of str")
         if parent is not None and not isinstance(parent, EOGroup):
             raise TypeError("Only EOGroup accepted as parent of group")
-        # Need to init the EOObject after attr sets
-        EOObject.__init__(self, name, parent, dims=dims)
+        # Need to init the EOObjectWithDims after attr sets
+        EOObjectWithDims.__init__(self, name, parent, dims=dims)
         for var_name in variables:
             self[var_name] = variables[var_name]
 
@@ -655,6 +653,16 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=self.attrs)
 
         return ds
+
+    @property
+    def datasize(self) -> int:
+        total_size = 0
+        for var_name, var in self.variables:
+            total_size += var.datasize
+        for group_name, group in self.groups:
+            total_size += group.datasize
+
+        return total_size
 
     @property
     def groups(self) -> Iterator[tuple[str, "EOGroup"]]:

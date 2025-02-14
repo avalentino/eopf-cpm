@@ -9,11 +9,12 @@ from typing import (
     Tuple,
     Union,
 )
+from warnings import warn
 
 import dask.array as da
 import numpy as np
 from lxml import etree
-from xarray import DataArray
+from xarray import DataArray, Dataset, decode_cf
 
 from eopf import EOConfiguration
 from eopf.common.constants import (
@@ -47,15 +48,31 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
     except KeyError:
         raise KeyError("Unknown dtype")
 
-    eo_obj.attrs[DTYPE] = parameter
     if isinstance(eo_obj, EOVariable):
-        eov = EOVariable(
-            name=eo_obj.name,
-            data=eo_obj.data.astype(scale_dtype),
-            attrs=eo_obj.attrs,
-            dims=eo_obj.dims,
-            parent=eo_obj.parent,
-        )
+        if np.issubdtype(parameter, np.datetime64):
+            # xarray by default converts to times to nanosecods, see issue below
+            # https://github.com/pydata/xarray/issues/4427, 15.02.25
+            eov_attrs = eo_obj.attrs
+            xds = decode_cf(Dataset({"time": (eo_obj.data.dims, eo_obj.data.data, eo_obj.data.attrs)}))
+            # xarray does not like to pass units of datetime as attribute, see section CF time encoding from
+            # https://docs.xarray.dev/en/stable/internals/time-coding.html, 15.02.25
+            eov_attrs.pop("units", None)
+            eov_attrs[DTYPE] = "<M8[ns]"
+            eov = EOVariable(
+                name=eo_obj.name,
+                data=xds["time"],
+                attrs=eov_attrs,
+                parent=eo_obj.parent,
+            )
+        else:
+            eo_obj.attrs[DTYPE] = parameter
+            eov = EOVariable(
+                name=eo_obj.name,
+                data=eo_obj.data.astype(scale_dtype),
+                attrs=eo_obj.attrs,
+                dims=eo_obj.dims,
+                parent=eo_obj.parent,
+            )
         return eov
     else:
         return eo_obj
@@ -161,12 +178,23 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
         # dimensions are treated by a separate transformer
         # we keep them in the mapping for the sake of backwards compatibility
         if "dimensions" in parameter:
+            warn(
+                "Please remove dimensions from EOVariable attributes tranformer,"
+                + "dimensions are treated under dedicated tranformer",
+                DeprecationWarning,
+            )
             parameter.pop("dimensions")
-        if DTYPE in parameter:
-            transformation_astype(eo_obj, parameter[DTYPE])
-        xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
-        eo_obj._attrs = eovar_attrs
-        eo_obj._data.attrs = xarray_attrs
+        if "dtype" in parameter:
+            warn(
+                "Please remove dtype from EOVariable attributes tranformer,"
+                + "type conversions are treated under astype tranformer",
+                DeprecationWarning,
+            )
+            parameter.pop("dtype")
+        if isinstance(eo_obj, EOVariable):
+            xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
+            eo_obj._attrs = eovar_attrs
+            eo_obj._data.attrs = xarray_attrs
 
     return eo_obj
 

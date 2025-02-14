@@ -9,7 +9,7 @@ import numpy as np
 from dask.delayed import Delayed
 from numcodecs import Blosc
 from numpy import isnan
-from xarray import Dataset, open_zarr
+from xarray import Dataset, decode_cf, open_zarr
 from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
@@ -20,7 +20,6 @@ from eopf.common.constants import (
     EOPF_CATEGORY_ATTR,
     EOPRODUCT_CATEGORY,
     XARRAY_FILL_VALUE,
-    ZARR_DECODE_DATETIME_ATTR,
     ZARR_EOV_ATTRS,
     OpeningMode,
 )
@@ -121,28 +120,12 @@ class EOZarrStore(EOProductStore):
     def _decode_xarray_dataset(self, dataset: Dataset) -> None:
         """Applies decoding on the read xarray dataset"""
         for var_name in dataset.variables:
-            # manage datatime64
-            # convert to datetime64 when _datetime64 attr is found as decode_cf is set to False
-            if (
-                ZARR_EOV_ATTRS in dataset[var_name].attrs
-                and ZARR_DECODE_DATETIME_ATTR in dataset[var_name].attrs[ZARR_EOV_ATTRS]
-            ):
-                datetime64_dtype = dataset[var_name].attrs[ZARR_EOV_ATTRS].pop(ZARR_DECODE_DATETIME_ATTR)
-                if var_name not in dataset.coords:
-                    # decode eovariables' data
-                    dataset[var_name].data = dataset[var_name].data.astype(datetime64_dtype)
-                else:
-                    # decode coordinates' data
-                    # coordinates can not be directly converted to a specific dtype
-                    # we need to drop the coordinate convert to specific dtype
-                    # and ultimately reassign the coordinates
-                    # only ZARR_DECODE_DATETIME_ATTR uses coordinates ZARR_EOV_ATTRS, hence we drop it
-                    dataset[var_name].attrs.pop(ZARR_EOV_ATTRS)
-                    tmp_var = dataset[var_name].astype(datetime64_dtype)
-                    tmp_var.attrs["dtype"] = np.dtype(datetime64_dtype)
-                    dataset = dataset.drop(var_name)
-                    dataset.assign_coords({var_name: tmp_var})
-                    dataset[var_name] = tmp_var
+            # decode datatime64
+            cur_var = dataset[var_name]
+            cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
+            if np.issubdtype(cur_var_dtype, np.datetime64):
+                xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
+                dataset[var_name] = xds["time"]
 
             # the cpm does not allow nan in fill_value, hence only xarray can add it
             # when mask_and_scale parameter of open_zarr is set to false
@@ -535,15 +518,6 @@ class EOZarrStore(EOProductStore):
 
         # create xarray dataset with data and coords
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
-
-        # manage datetime64 writing
-        # as decode_cf is False on reading a zarr with xarray datetime variables will be decoded as integers
-        # hence, we introduce a private attrs _datetime64 to force datetime decoding
-        for var_name in ds.variables:  # type: ignore
-            if np.issubdtype(ds[var_name].dtype, np.datetime64):
-                if ZARR_EOV_ATTRS not in ds[var_name].attrs:
-                    ds[var_name].attrs[ZARR_EOV_ATTRS] = dict()
-                ds[var_name].attrs[ZARR_EOV_ATTRS][ZARR_DECODE_DATETIME_ATTR] = str(ds[var_name].dtype)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

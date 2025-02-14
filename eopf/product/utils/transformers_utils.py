@@ -18,6 +18,7 @@ from xarray import DataArray
 from eopf import EOConfiguration
 from eopf.common.constants import (
     ADD_OFFSET,
+    DTYPE,
     FILL_VALUE,
     SCALE_FACTOR,
     TARGET_DTYPE,
@@ -46,6 +47,7 @@ def transformation_astype(eo_obj: "EOObject", parameter: str) -> "EOObject":
     except KeyError:
         raise KeyError("Unknown dtype")
 
+    eo_obj.attrs[DTYPE] = parameter
     if isinstance(eo_obj, EOVariable):
         eov = EOVariable(
             name=eo_obj.name,
@@ -157,9 +159,11 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
         pass
     else:
         # dimensions are treated by a separate transformer
-        # we keep them in the mapping for the sake of backwards copatibility
+        # we keep them in the mapping for the sake of backwards compatibility
         if "dimensions" in parameter:
             parameter.pop("dimensions")
+        if DTYPE in parameter:
+            transformation_astype(eo_obj, parameter[DTYPE])
         xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
         eo_obj._attrs = eovar_attrs
         eo_obj._data.attrs = xarray_attrs
@@ -221,6 +225,8 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         if add_offset is not None:
             eo_obj._data.attrs[ADD_OFFSET] = add_offset
             eo_obj._attrs[ADD_OFFSET] = add_offset
+        if target_dtype is not None:
+            eo_obj._data.attrs[TARGET_DTYPE] = target_dtype
 
     return eo_obj
 

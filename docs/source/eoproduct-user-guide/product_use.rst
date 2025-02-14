@@ -89,7 +89,9 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
     # give a name to the EOProduct to be created , the only mondatory field.
     name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR"
     # Strict parameters will create the requested groups such as "measurements"
-    olci_l1 = EOProduct(name = name, strict = True)
+    olci_l1 = EOProduct(name = "some_name", strict = True)
+    # Change the name
+    olci_l1.name = name
     olci_l1
 
 | **Adding Groups**

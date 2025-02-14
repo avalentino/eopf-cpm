@@ -94,6 +94,8 @@ class EOQCProcessor:
         self._qc_parameters: Optional[dict[str, Any]] = parameters
         self._update_attrs: bool = update_attrs
         self._write_report: bool = report_path is not None
+        if not self._write_report and not self._update_attrs:
+            raise ValueError("Neither update_attr nor write_report are activated, doing nothing !!!")
         self._report_path: Optional[AnyPath] = AnyPath.cast(report_path) if report_path is not None else None
         if self._write_report:
             if self._report_path is None:

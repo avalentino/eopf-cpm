@@ -10,8 +10,8 @@ from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
 import xarray as xr
-from datatree import DataTree
 from jinja2 import Template
+from xarray import DataTree
 
 from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
@@ -306,7 +306,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             else:
                 product_types_availables.append(product_type)
 
-    def create_from_tempate(self, data_variables: Dict[str, Any]) -> DataTree[Any]:
+    def create_from_tempate(self, data_variables: Dict[str, Any]) -> DataTree:
         """
         Builds a DataTree object from a dictionary of data variables.
 
@@ -319,11 +319,11 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         # Initialize the root DataTree node
         root_attrs = data_variables["data"]["/"]["attrs"]
 
-        root: DataTree[Any] = DataTree(name="root")
+        root: DataTree = DataTree(name="root")
         root.attrs = root_attrs
 
         # Function to create DataTree nodes recursively
-        def create_tree(parent: DataTree[Any], path: str, content: Dict[str, Any]) -> None:
+        def create_tree(parent: DataTree, path: str, content: Dict[str, Any]) -> None:
             parts = path.strip("/").split("/")
             for i, part in enumerate(parts):
                 # Check if the part already exists as a child
@@ -360,10 +360,10 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
                         dataset = xr.Dataset(data_vars=data_var_data, coords=coord_data, attrs=attrs)
 
                         # Add the dataset to the current node
-                        DataTree(name=part, parent=parent, data=dataset)
+                        DataTree(name=part, dataset=dataset)
                     else:
                         # Create a new child node if it doesn't exist
-                        new_child: DataTree[Any] = DataTree(name=part, parent=parent)
+                        new_child: DataTree = DataTree(name=part)
                         parent = new_child
 
         # Start the recursive creation of the tree

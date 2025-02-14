@@ -83,11 +83,9 @@ class EOProduct(EOGroup):
         kwargs: Any
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
-        if parent is not None:
-            self.parent = parent
         self.eo_path: Optional[str] = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
-        EOGroup.__init__(self, attrs=attrs)
+        EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
 
         # set user given short_names
         if len(short_names) == 0:
@@ -106,7 +104,6 @@ class EOProduct(EOGroup):
             # TMP FIX, need to change the manner in which short names are retrieved, TBD 2.5.1
             # currently retrieve from mapping is not possible with zarr products, as we would need also the legacy url
             pass
-        self._name: str = name
         self._strict = strict
         self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
@@ -475,14 +472,6 @@ class EOProduct(EOGroup):
             # shortnames where never set -> generate the shortnames
             self.__short_names = self._get_short_names(product_type=product_type, processing_version=processing_version)
             self.dump_short_names_to_variables()
-
-    @property
-    def name(self) -> str:
-        return self._name
-
-    @name.setter
-    def name(self, aname: str) -> None:
-        self._name = aname
 
     @property
     def mission_specific(self) -> Optional[str]:

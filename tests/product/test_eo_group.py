@@ -153,3 +153,9 @@ def test_group_relative_path(group):
 @pytest.mark.parametrize("group", [group()])
 def test_group_equal(group):
     assert group == group
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("group", [group()])
+def test_group_datasize(group):
+    assert group.datasize == 16000136

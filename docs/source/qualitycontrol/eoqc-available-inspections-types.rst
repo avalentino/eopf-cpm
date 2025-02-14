@@ -163,7 +163,7 @@ This inspection allows to run any external EOQC class
 Attributes inspections
 --------------------------------
 
-Attributes inspections allows to check various criterias on attributes.
+Attributes inspections allows to check various criteria on attributes.
 These inspections takes a list of attributes to check so that multiple attributes such as all bands can be checked in
 a single inspection.
 
@@ -290,7 +290,7 @@ All checks will be performed using numpy float64.
 Variables/Groups inspections
 --------------------------------
 
-Variables and groups inspections allows to check various criterias on variables or groups.
+Variables and groups inspections allows to check various criteria on variables or groups.
 These inspections takes a list of attributes to check so that multiple attributes such as all bands can be checked in
 a single inspection.
 

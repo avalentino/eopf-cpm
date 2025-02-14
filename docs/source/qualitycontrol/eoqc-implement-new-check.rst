@@ -11,7 +11,7 @@ Any check must implement the EOQC interface :
 .. autoclass:: eopf.qualitycontrol.eo_qc.EOQC
 
 
-Then it can be registered to the EOQCFactory with a meaningfull type name in the register_eoqc decorator call :
+Then it can be registered to the EOQCFactory with a meaningfully type name in the register_eoqc decorator call :
 
 .. jupyter-execute::
 
@@ -32,7 +32,7 @@ Then it can be registered to the EOQCFactory with a meaningfull type name in the
             id: str
                 The identifier of the quality check.
             version: str
-                The version of the quality check in formt XX.YY.ZZ .
+                The version of the quality check in format XX.YY.ZZ .
             thematic: str
                 Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
             description: str

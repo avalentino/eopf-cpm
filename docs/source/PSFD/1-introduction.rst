@@ -11,7 +11,7 @@
 In the Earth Observation Processing Frame (EOPF),
 this document defines the EOPF data model for a harmonised
 representation of the Copernicus Space Component missions user level
-data, focussing on Sentinel-1, -2, -3 mission Level-0/1/2 data. The
+data, focusing on Sentinel-1, -2, -3 mission Level-0/1/2 data. The
 model is here defined for Copernicus missions but could be extended to
 any Earth Observation data. For the Copernicus Sentinels missions, the
 EOPF data model is the successor of the SAFE format. It is a new

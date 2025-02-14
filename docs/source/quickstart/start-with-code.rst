@@ -355,4 +355,4 @@ A command line is also available:
         >> --list-params
         >> --help              Show this message and exit.
 
-See :ref:`tasktables` for a tasktable exemple
+See :ref:`tasktables` for a tasktable example

@@ -63,7 +63,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # the workflow should describe an acyclic graph
     workflow:
     - name: example_processor_1
-      # Activate or not this unit, if not actived its outputs will not be available
+      # Activate or not this unit, if not active its outputs will not be available
       active : true # Optional
       # python module to import from
       module: eopf.computing.utils
@@ -240,7 +240,7 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output to use, output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for exemple.
+        * **"outputs"**: dict of output product with their I/O output to use, output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for example.
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 

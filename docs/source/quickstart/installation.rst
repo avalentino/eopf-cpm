@@ -61,11 +61,7 @@ with the following steps:
 
 - Install Docker if not already done
 
-- Log in with your EOPF Copernicus account:
-
-  .. code-block:: bash
-
-     $ docker login registry.eopf.copernicus.eu
+- No need to log in, the repo is public
 
 - Pull the Docker image:
 
@@ -155,30 +151,35 @@ You can proceed with one of the following installations.
 
 Installation with the pip package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 Once your virtual environment is created and activated, you can now install the eopf-cpm library with all required dependencies using pip.
+
+.. note::
+
+   eopf if publicly available on pypi : https://pypi.org/project/eopf/
+
 
 To install the last version of eopf-cpm, type the following:
 
 .. code-block:: bash
 
-   $ pip install eopf --no-cache-dir --extra-index-url https://__token__:<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
-
-The ``--extra-index-url`` option allows to help pip retrieving necessary dependencies. In order to generate your access tokens, read
-the following tutorial:  `Generate your personal API token  <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/gitlab-setup.html>`_
-
+   $ pip install eopf --no-cache-dir
 
 If you want to install a specific version of eopf-cpm, first use ``eopf==`` syntax to read all available versions of eopf-cpm:
 
 .. code-block:: bash
 
-   pip install eopf== --no-cache-dir --extra-index-url https://__token__:\<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+   pip install eopf== --no-cache-dir
 
 You can then select the version that you want to use (for example 1.5.2):
 
 .. code-block:: bash
 
-   pip install eopf==1.5.1 --no-cache-dir --extra-index-url https://__token__:\<your_personal_token>@gitlab.eopf.copernicus.eu/api/v4/projects/14/packages/pypi/simple
+   pip install eopf==1.5.1 --no-cache-dir
 
+.. warning::
+
+    Not all version have been pushed to the pypi repo as the code was made public in January 2025. If you need a particular version let us know
 
 Installation by cloning the eopf-cpm GitLab repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -191,8 +192,8 @@ Installation by cloning the eopf-cpm GitLab repository
 
   **Remarks:**
 
-  - To clone the project, you need the login and password for the EOPF Copernicus platform. If you do not have access to the platform,
-    please contact the development team.)
+  - Repository is public in read only mode. You don't need account to clone yet if you want to submit issues or contribute you have to request a formal account.
+    In this case contact the developpers.
   - If you want to install a specific version/tag of eopf-cpm, you can consult available tags on page
     `eopf-cpm tags <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags>`_
 

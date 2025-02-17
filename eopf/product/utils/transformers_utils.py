@@ -184,17 +184,13 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
                 DeprecationWarning,
             )
             parameter.pop("dimensions")
-        if "dtype" in parameter:
-            warn(
-                "Please remove dtype from EOVariable attributes tranformer,"
-                + "type conversions are treated under astype tranformer",
-                DeprecationWarning,
-            )
-            parameter.pop("dtype")
         if isinstance(eo_obj, EOVariable):
             xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
             eo_obj._attrs = eovar_attrs
             eo_obj._data.attrs = xarray_attrs
+
+        if DTYPE in parameter:
+            eo_obj = transformation_astype(eo_obj, parameter[DTYPE])
 
     return eo_obj
 

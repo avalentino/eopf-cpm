@@ -206,7 +206,7 @@ In case for the specific variable there are no attributes for mask and scale, ev
     product.quality.lqsf.is_scaled
 
 Example for convert function can be seen below.
-Having the flag as False, it will not apply the masking and scalling when converting from SAFE to ZARR
+Having the flag as False, it will not apply the masking and scaling when converting from SAFE to ZARR
 
 .. jupyter-execute::
 

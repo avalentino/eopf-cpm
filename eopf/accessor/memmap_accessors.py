@@ -202,7 +202,7 @@ class MemMapAccessor(EOAccessor):
         Parameters
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
-             stop is not used, exemple (startbits,..., lengthinbits)
+             stop is not used, example (startbits,..., lengthinbits)
         value : values to set to each packet, should be array of array in car of *bytearray target_type
 
         Returns
@@ -347,7 +347,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         Parameters
         ----------
         key: slice containing the first bit to extract in start and the length in step,
-             stop is not used, exemple (startbits,..., lengthinbits), handling depends on the target_type
+             stop is not used, example (startbits,..., lengthinbits), handling depends on the target_type
              ( see MemMapAccessor.open docstring)
 
 
@@ -391,7 +391,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         Parameters
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
-             stop is not used, exemple (startbits,..., lengthinbits)
+             stop is not used, example (startbits,..., lengthinbits)
         value : values to set to each packet, should be array of array in car of *bytearray target_type
 
         Returns
@@ -520,7 +520,7 @@ class FixedMemMapAccessor(EOAccessor):
         Parameters
         ----------
         key: slice containing the first bit to extract in start and the length in step,
-             stop is not used, exemple (startbits,..., lengthinbits), handling depends on the target_type
+             stop is not used, example (startbits,..., lengthinbits), handling depends on the target_type
              ( see MemMapAccessor.open docstring)
 
 
@@ -563,7 +563,7 @@ class FixedMemMapAccessor(EOAccessor):
         Parameters
         ----------
         key : slice containing the first bit to set in start and the length in step for each packet,
-             stop is not used, exemple (startbits,..., lengthinbits)
+             stop is not used, example (startbits,..., lengthinbits)
         value : values to set to each packet, should be array of array in car of *bytearray target_type
 
         Returns

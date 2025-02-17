@@ -372,7 +372,11 @@ class EOSafeStore(EOProductStore):
                 elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
                     coord_dims = coord_description["transform"]["attributes"]["dimensions"].split(" ")
                 elif "dimensions" in coord_description["transform"]:
-                    coord_dims = coord_description["transform"]["dimensions"]
+                    if "eopf" in coord_description["transform"]["dimensions"]:
+                        # when both the eopf and legacy safe dimensions are specified
+                        coord_dims = coord_description["transform"]["dimensions"]["eopf"]
+                    else:
+                        coord_dims = coord_description["transform"]["dimensions"]
                 else:
                     self._logger.warning(
                         f'{coord_description["source_path"]} is missing dimensions.'

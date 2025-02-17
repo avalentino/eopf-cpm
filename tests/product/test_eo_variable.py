@@ -211,8 +211,6 @@ def test_binary_ops_eovar_mixin(dask_context, a, b, ops_name):
         "__lt__",
         "__ge__",
         "__gt__",
-        "__eq__",
-        "__ne__",
         "__pow__",
         "__rpow__",
         "__rmod__",
@@ -230,22 +228,14 @@ def test_binary_ops_eovar_mixin(dask_context, a, b, ops_name):
     b=st.one_of(st.integers(min_value=-10, max_value=10)),
 )
 def test_binary_ops_scalar_mixin(dask_context, a, b, ops_name):
-    if (ops_name == "__eq__") or (ops_name == "__ne__"):
-        ops_eo = getattr(a, ops_name)(b)
-        assert isinstance(ops_eo, bool)
-        if ops_name == "__eq__":
-            assert not ops_eo
-        else:
-            assert ops_eo
-    else:
-        ops_eo = getattr(a, ops_name)(b).compute()
-        assert isinstance(ops_eo, EOVariable)
-        ops_xr = getattr(a._data, ops_name)(b).compute()
-        assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
-        ops_eo = getattr(a, ops_name)(1.2).compute()
-        assert isinstance(ops_eo, EOVariable)
-        ops_xr = getattr(a._data, ops_name)(1.2).compute()
-        assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+    ops_eo = getattr(a, ops_name)(b).compute()
+    assert isinstance(ops_eo, EOVariable)
+    ops_xr = getattr(a._data, ops_name)(b).compute()
+    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
+    ops_eo = getattr(a, ops_name)(1.2).compute()
+    assert isinstance(ops_eo, EOVariable)
+    ops_xr = getattr(a._data, ops_name)(1.2).compute()
+    assert np.array_equal(ops_eo, ops_xr, equal_nan=True)
 
 
 @pytest.mark.unit

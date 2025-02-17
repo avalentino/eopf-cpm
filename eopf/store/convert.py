@@ -19,7 +19,12 @@ from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
 
-EOConfiguration().register_requested_parameter("store__convert__use_multithreading", True, True)
+EOConfiguration().register_requested_parameter(
+    "store__convert__use_multithreading",
+    True,
+    True,
+    description="Activate Dask LocalCluster if no Dask client detected",
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.daskconfig.dask_context_manager import DaskContext

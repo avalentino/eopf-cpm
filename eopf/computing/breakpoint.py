@@ -27,6 +27,7 @@ EOConfiguration().register_requested_parameter(
 )
 EOConfiguration().register_requested_parameter(
     name="breakpoints__folder",
+    default_value=os.path.join(os.getcwd(), "breakpoints"),
     param_is_optional=True,
     description="Folder to put breakpoints in",
 )
@@ -160,7 +161,7 @@ def write_xarray_dataarray(
     filename_prefix: Optional[str] = None,
 ) -> None:
     """
-    Write an xarray datarray in zarr.
+    Write an xarray dataarray in zarr.
 
     Parameters
     ----------
@@ -413,7 +414,6 @@ def eopf_breakpoint_decorator(
                 brkp_storage_options = EOConfiguration().get("breakpoints__storage_options", {})
                 brkp_storage_options = brkp_storage_options if brkp_storage_options is not None else {}
                 breakpoint_folder = AnyPath.cast(f"{brkp_path}/{identifier}", **brkp_storage_options)
-
             else:
                 breakpoint_folder = AnyPath.cast(os.getcwd()) / "breakpoints" / identifier
             breakpoint_folder.mkdir(exist_ok=True)

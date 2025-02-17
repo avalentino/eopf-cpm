@@ -60,7 +60,7 @@ from eopf.logging.log import EOLogging
 @EOAccessorFactory.register_accessor("xmlangles")
 class XMLAnglesAccessor(EOAccessor):
     """
-    Acessor use to extract arrays from an xml file to an EOVariable.
+    Accessor use to extract arrays from an xml file to an EOVariable.
 
 
 
@@ -108,7 +108,7 @@ class XMLAnglesAccessor(EOAccessor):
 
     def __getitem__(self, key: str) -> "EOObject":
         """
-        This method is used to return the eo_variables containing the xml data at xpat
+        This method is used to return the eo_variables containing the xml data at xpath
 
         Parameters
         ----------
@@ -1544,12 +1544,12 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
     def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variables that allow to build coordinates
-        dependending on multiple variables.
+        depending on multiple variables.
 
         Parameters
         ----------
         key: str
-            String containing an xpath expression separated by the '#' character.
+            String containing a xpath expression separated by the '#' character.
 
         Return
         ----------

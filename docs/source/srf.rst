@@ -26,6 +26,7 @@ The eopf-cpm dependencies are listed in the following table.
     docutils
     dotenv
     eval
+    exceptiongroup
     filelock
     fonttools
     genutils

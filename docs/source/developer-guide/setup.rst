@@ -5,7 +5,7 @@
 How to initiate new project
 ###########################
 
-As a developper, if you want to implement your own processor, the first step is to build a clean Python project.
+As a developer, if you want to implement your own processor, the first step is to build a clean Python project.
 
 If you want to officially publish your processor on the
 `Gitlab eopf platform <https://gitlab.eopf.copernicus.eu/>`_, you will need to respect the following

@@ -240,7 +240,7 @@ class EONetCDFAccessor(EOAccessor):
 class EONetCDFDimensionAccessor(EOAccessor):
     """
     Accessor to access NetCDF format of the given URL.
-    Specific to extract Dimensions infos
+    Specific to extract Dimensions info
 
     Parameters
     ----------

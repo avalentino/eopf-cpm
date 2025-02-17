@@ -26,7 +26,7 @@ class EOQCProcessor:
 
     parameters : Optional[dict[str,Any]]
         Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
-        replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exeption will occur.
+        replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exception will occur.
         Default None
 
     update_attrs : bool,optional
@@ -70,7 +70,7 @@ class EOQCProcessor:
 
         parameters (Optional[dict[str,Any]]) :
             Parameters dict to replace in inspection. for example @@@V_MIN@@@ will be
-            replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exeption will occur.
+            replaced by the V_MIN entry of this dict. If some @@@KEY@@@ are not replaced an exception will occur.
             Default None
 
         update_attrs (bool,optional) :

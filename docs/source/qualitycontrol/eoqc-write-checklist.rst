@@ -8,7 +8,7 @@ How to write new checklist and inspections
 
 The EOQC Processor will gather json checklist and inspection files in the configuration folders.
 
-The checklist contains the list of checklist_id to be applied and the product_type on wich to apply it.
+The checklist contains the list of checklist_id to be applied and the product_type on which to apply it.
 
 These IDs will then be seek in the various inspection files.
 

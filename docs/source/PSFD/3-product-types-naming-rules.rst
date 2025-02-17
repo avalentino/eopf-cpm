@@ -117,7 +117,7 @@ Table 3‑1: EOPF Sentinel Product Types
      - RAW
      - IW_RAW__0A
    * - S01CEWRAW
-     - Calib.
+     - Calibration
      - EW
      - RAW
      - EW_RAW__0C
@@ -357,7 +357,7 @@ Sentinel product (file) names are build using a schema:
 
 MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[\_Z\*]
 
-(type, time, duration, platform and relorbit, aux level and quasi-unique identification,
+(type, time, duration, platform and relative orbit, aux level and quasi-unique identification,
 type-specific part)
 
 with
@@ -401,7 +401,7 @@ UTM zone identifier for Sentinel-2
 
 ·       3 digits ZZZ processing baseline for SRAL and MSI products
 
-These extensions are rather free and are not yet defined for the nomminal production.
+These extensions are rather free and are not yet defined for the nominal production.
 
 Example:
 

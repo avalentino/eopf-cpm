@@ -93,9 +93,7 @@ EOPF computing (:py:mod:`eopf.computing`)
 """""""""""""""""""""""""""""""""""""""""
 
 Homogeneous API allowing to build a processor with its different components: a processor can
-be composed of one or several processing units (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, represents an entire part of a processor)
-which can themselves be broken down into processing steps (:py:class:`~eopf.computing.abstract.EOProcessingStep`, represents a specific
-algorithm that is used at a certain point in the processor).
+be composed of one or several processing units (:py:class:`~eopf.computing.abstract.EOProcessingUnit`, represents an entire part of a processor).
 Each processor takes one or several EOProduct in input and produces one or several EOProducts in output.
 
 

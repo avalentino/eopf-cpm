@@ -1,3 +1,4 @@
+import os
 import re
 from dataclasses import dataclass
 from typing import Any, Mapping, Optional, Union
@@ -23,9 +24,8 @@ from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 
 EOConfiguration().register_requested_parameter(
     name="qualitycontrol__folder",
-    default_value=EOPF_CPM_PATH / "qualitycontrol/config/",
-    param_is_optional=False,
-    description="path to the folder where mappings are stored",
+    default_value=os.path.join(EOPF_CPM_PATH.path, "qualitycontrol/config/"),
+    description="path to the folder where checklist *.json and inspections *_inspections.json are stored",
 )
 
 

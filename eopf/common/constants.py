@@ -106,6 +106,7 @@ ZARR_EOV_ATTRS = "_eopf_attrs"
 EOPF_CATEGORY_ATTR = "eopf_category"
 EOPRODUCT_CATEGORY = "eoproduct"
 EOCONTAINER_CATEGORY = "eocontainer"
+UNKNOWN_CATEGORY = "unknown"
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])

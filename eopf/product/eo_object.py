@@ -43,6 +43,21 @@ class EOObject(EOAbstract, ABC):
     def __reduce__(self) -> Union[str, Tuple[Any, ...]]:
         raise TypeError("Class is not serializable !!! ")
 
+    def __eq__(self, other: Any) -> bool:
+        """
+        test the equal ==
+        Parameters
+        ----------
+        other
+
+        Returns
+        -------
+
+        """
+        if not isinstance(other, EOObject):
+            raise NotImplementedError
+        return self.name == other.name
+
     def _repath(self, name: str, parent: Optional["EOObject"]) -> None:
         """Set the name, product and relative_path attributes of this EObject.
         This method does not modify the path of the object, even if this is the child of a multiple product.
@@ -289,6 +304,13 @@ class EOObjectWithDims(EOObject, ABC):
     ) -> None:
         super().__init__(name, parent, **kwargs)
         self.assign_dims(dims=dims)
+
+    def __eq__(self, other: Any) -> bool:
+        if not isinstance(other, EOObjectWithDims):
+            raise NotImplementedError
+        if not super().__eq__(other):
+            return False
+        return self.dims == other.dims
 
     @abstractmethod
     def assign_dims(self, dims: tuple[Hashable, ...]) -> None:

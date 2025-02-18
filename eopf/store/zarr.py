@@ -124,7 +124,7 @@ class EOZarrStore(EOProductStore):
             # decode datatime64
             cur_var = dataset[var_name]
             cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
-            if np.issubdtype(cur_var_dtype, np.datetime64):
+            if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
                 xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 dataset[var_name] = xds["time"]
 

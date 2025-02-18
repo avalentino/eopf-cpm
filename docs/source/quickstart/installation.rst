@@ -175,7 +175,7 @@ You can then select the version that you want to use (for example with version 1
 
 .. code-block:: bash
 
-   pip install eopf==1.5.1 --no-cache-dir
+   pip install eopf==1.5.2 --no-cache-dir
 
 .. warning::
 

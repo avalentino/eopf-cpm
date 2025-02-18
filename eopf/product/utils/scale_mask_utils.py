@@ -91,7 +91,7 @@ def scale_dask_array(
     try:
         scale_applied: bool = False
 
-        if scale_factor is None and add_offset is None:
+        if scale_factor is None and add_offset is None and target_dtype is None:
             return data, scale_applied
 
         # non numeric data types will not be scaled

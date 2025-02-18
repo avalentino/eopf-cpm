@@ -28,15 +28,14 @@
                 "mask_and_scale":{
                     "valid_max": 100.0,
                     "valid_min": 0.0,
-                    "fill_value": -1.0
+                    "fill_value": -1.0,
+                    "eopf_target_dtype": "<f8"
                 },
                 "attributes": {
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "units": "kg.m-2",
-                    "dtype": "<f4",
-                    "eopf_target_dtype": "<f8"
-
+                    "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -60,14 +59,14 @@
                     "fill_value": -2147483648,
                     "scale_factor": 1e-06,
                     "valid_max": 90000000,
-                    "valid_min": -90000000
+                    "valid_min": -90000000,
+                    "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "dtype": "<i4",
-                    "eopf_target_dtype": "<f4"
+                    "dtype": "<i4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

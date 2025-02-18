@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.3 - Due date: 03/02/2025
+## Release 2.5.4 - Due date: 18/02/2025
 
 ### Description
 
@@ -19,26 +19,35 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 626 | closed | EOContainer Restriction to Same Product Types in EOPF 2.5.1 |
-| 620 | opened | S1 OCN and S2 L1C conversions error |
+| 673 | closed | CI : use tagged version of Python Build Env Docker instead of CPM build ones |
+| 653 | closed | Coordinates not associated to variables |
+| 652 | closed | Mapping: final variable dtype is wrong. |
+| 651 | closed | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
+| 649 | closed | Update PyPi pckaging infos |
+| 647 | closed | Update Docs on EOProduct Update/Append mode |
+| 640 | closed | Add all the triggering parameters possible in docs |
+| 637 | closed | Conflict with units Attribute in EOZarrStore Writing Using eopf_2.5.2 |
+| 667 | closed | Docs: Update doc according to public gitlab + pypi |
 
 
 
 # Future/unreleased milestones
 
-## Milestone 2.6.0 - Due date: 2025-02-07
+## Milestone 2.6.0 - Due date: 2025-02-28
 
 ### Description
 
 
-Evolution of 2.5.0
+Evolutions of 2.6.0
+
 - remove EOProduct and EOGroup add_group methods, they are deprecated
-- remote EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
+- remoee EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
+| 668 | opened | New EOContainer naming convention |
 | 630 | opened | Remove IPython dependecy from base eopf-cpm dependecies |
 | 629 | opened | Remove deprecated add_group and load_container methods |
 | 594 | opened | Update/Enhance short_names retrieval mechanism |
@@ -56,7 +65,7 @@ Templates mechanism for mappings
 
 | id | state | title |
 |-----|-----|-----|
-| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 608 | opened | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
 | 624 | closed | STAC definition in metadata (stac_discovery) |
 | 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
 | 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
@@ -66,6 +75,7 @@ Templates mechanism for mappings
 | 612 | closed | converting to zarr format bug |
 | 611 | closed | How to decode read data to datetime? |
 | 604 | closed | Container structure distorted when stored in zarr |
+| 523 | closed | Triggering for EOQC |
 
 
 
@@ -215,6 +225,21 @@ Fix 2.3.0 issues
 
 # Past releases
 
+## Release 2.5.3 - Release date: 03/02/2025
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 626 | closed | EOContainer Restriction to Same Product Types in EOPF 2.5.1 |
+
+
+
 ## Release 2.5.2 - Release date: 16/01/2025
 
 ### Description
@@ -244,6 +269,7 @@ Fix 2.3.0 issues
 | 612 | closed | converting to zarr format bug |
 | 611 | closed | How to decode read data to datetime? |
 | 604 | closed | Container structure distorted when stored in zarr |
+| 523 | closed | Triggering for EOQC |
 
 
 

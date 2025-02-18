@@ -236,11 +236,11 @@ class EOSafeFinalize(ABC):
 class EOSafeStore(EOProductStore):
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
+        ("mask_and_scale", transformation_mask_and_scale),
         ("astype", transformation_astype),
         ("sub_array", transformation_sub_array),
         ("pack_bits", transformation_pack_bits),
         ("transpose", transformation_transpose),
-        ("mask_and_scale", transformation_mask_and_scale),
         ("squeeze", transformation_squeeze),
         ("scale", transformation_scale),
         (
@@ -476,7 +476,7 @@ class EOSafeStore(EOProductStore):
 
             except Exception as err:
                 raise EOStoreInvalidRequestError(
-                    f"Applying parameter {transformer_name} on {eo_obj_description} failed.",
+                    f"Applying parameter {transformer_name} on {eo_obj_description} failed due to {err}",
                 ) from err
 
         return eo_obj

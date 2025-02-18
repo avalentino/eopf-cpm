@@ -660,7 +660,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         target_dtype : Optional[np.dtype[Any]]
             dtype of the scaled data
         """
-
         from eopf.product.utils.scale_mask_utils import (
             scale_dask_array,
             scale_numpy_array,
@@ -732,7 +731,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if add_offset is not None:
             self._attrs[ADD_OFFSET] = add_offset
         if target_dtype is not None:
-            self._attrs[TARGET_DTYPE] = target_dtype.str
+            self._attrs[TARGET_DTYPE] = np.dtype(target_dtype).str
 
         # remove scale_factor and add_offset from _data.attrs to mark EOVariable has been scaled
         # the scale_factor can still be retrieved from self.attrs
@@ -750,7 +749,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 elif scale_factor is not None:
                     # use the target_dtype of scale factor if it exists and target_dtype was not specified
                     target_dtype = np.dtype(type(scale_factor))
-                    coord.attrs[TARGET_DTYPE] = target_dtype.str
+                    coord.attrs[TARGET_DTYPE] = np.dtype(target_dtype).str
                 else:
                     target_dtype = None
 

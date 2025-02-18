@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.3 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.3>`_,
+`2.5.4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.4>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.3>`_,
+eopf-cpm last release: `2.5.4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.4>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -40,15 +40,14 @@ Evolution since previous version
 
 **Content of the release:**
 
-- add EOProduct template generation functionality, see issue `463 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/463>`_
-- upgrade Xarray to 2024.11: see MR `762 https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/762`_
-- fix conversions for old legacy Sentinel 1 OCN, see issue `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
-- fix Sentinel 2 L1C conversion for legacy product, see issue `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
-- remove EOContainer restrictions for same EOProduct type, see issue `626 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/626>`_
-- update of PDFS section on metadata, see issue `638 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/638>`_
-- document the handling of resources within convert, see issue `632 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/632>`_
-- fix set Name for an EOProduct, see issue `635 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/635>`_
-
+- add additional QC checks: see MR `779 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/779>`_
+- fix coordinates association with variables, see issue `653 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/653>`_
+- fix dtype conversion with mapping: see issue `652 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/652>`_
+- fix support old Sentinel products: see issue `651 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/651>`_
+- fix update PyPi packaging infos: see issue `649 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/649>`_
+- fix Zarr writing for datetime data: see issue `637 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/637>`_
+- update docs on EOProduct Update/Append mode: see issue `647 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/647>`_
+- update docs on triggering parameters: see issue `640 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/640>`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

@@ -141,7 +141,7 @@ Table 7‑1-2-1: STAC Item elements
      - STAC version
      - SR
    * - stac_extensions
-     - https://stac-extensions.github.io/eopf/v1.0.0/schema.json
+     - https://stac-extensions.github.io/eopf/v1.2.0/schema.json
      - links to extensions used in the item, including eopf extension
      - SC
    * - id
@@ -269,8 +269,8 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - Comment
      - Req.
    * - datetime
-     - null
-     - set to null, indicating that start and stop times are set
+     - 2016-03-29T08:46:52.000000Z
+     - set to the middle of the start and stop times of the acquisition
      - SR
    * - start_datetime
      - 2016-03-29T08:45:22.000000Z
@@ -314,24 +314,27 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - SO
    * - eopf:datatake_id
      - 208100
-     - unique acquisition identifier for S1
+     - unique acquisition identifier for Sentinel-1
      - ES
    * - eopf:datastrip_id
      - 208100
-     - unique acquisition identifier for S2
+     - unique acquisition identifier for Sentinel-2
      - ES
    * - eopf:instrument_mode
      - HR
      - instrument mode
      - EO
-
+   * - eopf:origin_datetime
+     - 2020-04-30T19:51:46.000000Z
+     - timestamp of the availability of all CADU data on the CADIP/XBIP
+     - EO
 
  
 
 A **datetime** field is required to be present by STAC specification. As for
 satellite data, a single time stamp is not sufficient to describe the
-acquisition process, so this field is required to be set to “null” indicating
-the use of **start_datetime** and **end_datetime**.
+acquisition process, so this field is required to be set to the middle
+of **start_datetime** and **end_datetime**.
 
 The metadata item should contain creation and optionnaly update
 timestamps, named **created** and **updated**.
@@ -376,6 +379,7 @@ For the correct use of EOPF-CPM, the mandatory elements are:
 
  - processing:version
  - processing:software
+ - processing:datetime
  - product:type (for the product name and product structure)
  - product:timeliness_category (for the product name)
  - sat:relative_orbit (for the product name)

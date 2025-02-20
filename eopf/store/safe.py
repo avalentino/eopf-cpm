@@ -495,6 +495,35 @@ class EOSafeStore(EOProductStore):
             if accessor.status is AccessorStatus.OPEN:
                 accessor.close()
 
+    def _parse_eo_obj_description_for_legacy_attributes(
+        self,
+        eo_obj_description: dict[str, Any],
+        eo_obj_attrs: dict[str, Any],
+    ) -> dict[str, Any]:
+        """
+        Parses and eo_obj_description and replaces values marked as <from_legacy:legacy_attr_name>
+        with the value of the attr from legacy retrieve eo_obj.attrs
+        """
+
+        for k, v in eo_obj_description.items():
+            if isinstance(v, dict):
+                # parse sub dictionaries
+                eo_obj_description[k] = self._parse_eo_obj_description_for_legacy_attributes(v, eo_obj_attrs)
+            elif isinstance(v, str):
+                legacy_match = match("^from_legacy_attr:(.*)$", v)
+                if legacy_match is not None:
+                    legacy_attribute_name = legacy_match[1]
+                    if legacy_attribute_name in eo_obj_attrs:
+                        eo_obj_description[k] = eo_obj_attrs[legacy_attribute_name]
+                    else:
+                        raise StoreLoadFailure(f"Legacy attribute: {legacy_attribute_name} can not be found!")
+                else:
+                    pass
+            else:
+                pass
+
+        return eo_obj_description
+
     def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> "EOObject":
         """
         Retrieve an EOObject based on mapping description of the EObject
@@ -580,6 +609,7 @@ class EOSafeStore(EOProductStore):
             eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
+                self._parse_eo_obj_description_for_legacy_attributes(eo_obj_description, eo_obj_attrs=eo_obj.attrs)
                 eo_obj.attrs = {}
             # remove legacy coords from data
             if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:

@@ -112,17 +112,17 @@ Table 3‑1: EOPF Sentinel Product Types
      - RAW
      - WV_RAW__0S
    * - S01AIWRAW
-     - Annot.
+     - Annot.+Calib.+Noise
      - IW
      - RAW
      - IW_RAW__0A
-   * - S01CEWRAW
-     - Calibration
+   * - S01AEWRAW
+     - Annot.+Calib.+Noise
      - EW
      - RAW
      - EW_RAW__0C
-   * - S01NWVRAW
-     - Noise
+   * - S01AWVRAW
+     - Annot.+Calib.+Noise
      - WV
      - RAW
      - WV_RAW__0N
@@ -176,11 +176,16 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - RAW
      - GP_RAW__0\_
-   * - S01HKTRAW
+   * - S01HKMRAW
      - HKTM
      -
      - RAW
      - HK_RAW__0\_
+   * - S01AISRAW
+     - AIS
+     -
+     - RAW
+     -
    * - *S02MSIL0\_*
      - MSI
      -

@@ -823,12 +823,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if add_offset is None and ADD_OFFSET in self._attrs:
             add_offset = self._attrs[ADD_OFFSET]
 
-        if add_offset is None and scale_factor is None:
-            self._logger.debug(
-                f"{self.path}. Unscaling not applied: Neither scale_factor nor add_offset were specified",
-            )
-            return self
-
         # determine target_dtype
         if target_dtype is None:
             if DTYPE in self._attrs:

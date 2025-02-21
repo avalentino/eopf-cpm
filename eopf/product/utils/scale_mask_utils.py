@@ -12,6 +12,7 @@ def mask_array(
     valid_min: Optional[np.number[Any]],
     valid_max: Optional[np.number[Any]],
     fill_value: Optional[np.number[Any]],
+    create_mask: Optional[bool] = False,
 ) -> tuple[da.Array, bool]:
     """
     Mask a dask array
@@ -57,7 +58,11 @@ def mask_array(
         if valid_max is not None:
             mask = da.logical_or(mask, data > valid_max)
 
-        return da.ma.masked_array(data, mask, fill_value=fill_value), masked_applied
+        if create_mask is True:
+            return da.ma.masked_array(data, mask, fill_value=fill_value), masked_applied
+        else:
+            return da.where(mask, np.nan, data), masked_applied
+
     except Exception as e:
         raise MaskingError(f"{e}")
 

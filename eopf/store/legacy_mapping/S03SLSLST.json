@@ -1767,8 +1767,8 @@
                     "long_name": "synoptic times of time series meteo fields",
                     "standard_name": "time",
                     "dimensions": "t_series",
-                    "dtype": "<M4[h]",
-                    "units": "hours UTC"
+                    "dtype": "<M8[h]",
+                    "units": "hours since 2000"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

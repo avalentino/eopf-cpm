@@ -48,9 +48,13 @@ Scale and mask configuration is handled through the variable attributes, they ar
 - ``valid_max`` : used for masking values that are bigger than it, values of the packed data.
 - ``scale_factor`` : scaling factor to apply/unapply.
 - ``add_offset`` : used for offsetting/unoffsetting after/before applying the scale factor.
+- ``eopf_target_dtype`` : used to specify the decoded/unpacked data type
+- ``dtype`` : used to specify the encoded/packed data type
+- ``eopf_is_scaled`` : present under EOVariable.attrs if scalling was already applied on the EOVariable
+- ``eopf_is_masked`` : present under EOVariable.attrs if masking was already applied on the EOVariable
 
-The scaling is applied automatically on the EOVariable if one of the ``scale_factor`` or ``add_offset`` attributes are present in the ``EOVariable._data.attrs`` (Xarray attrs).
-Masking is   applied automatically on the EOVariable if one of ``valid_min`` or ``valid_max`` attributes are present in the ``EOVariable._attrs`` or if ``_FillValue is under EOVariable._data.atrs (Xarray attrs).
+The scaling is applied automatically on the EOVariable if one of the ``scale_factor``, ``add_offset`` or ``eopf_target_dtype`` attributes are present in the ``EOVariable._data.attrs`` (Xarray attrs).
+Masking is   applied automatically on the EOVariable if one of ``valid_min``, ``valid_max``, ``fill_value`` or ``_FillValue``  attributes are present in the ``EOVariable._attrs`` or if ``_FillValue is under EOVariable._data.atrs (Xarray attrs).
 Note that if the ``_FillValue`` is not provided as a parameter or available in EOVariable attributes a default value is computed via ``numpy.ma.default_fill_value`` for the specific data type of the EOVariable.
 Scaling/unscaling and masking can also be applied manually by the user, via calling the above mentioned methods
 
@@ -59,21 +63,40 @@ The coordinates are also masked as per their ``fill_value``, ``valid_min`` and `
 Masking is applied on all coordinates except index coordinates, at EOVariable masking.
 
 One can check if an EOVariable is masked or scaled via the following functions:
-- ``is_masked`` : return True if _FillValue is not among EOVariable._data.attrs and fill_value is among EOVariable._attrs else False
-- ``is_scaled`` : return True if add_offset is not among EOVariable._data.attrs and add_offset is among EOVariable._attrs or scale_factor is not among EOVariable._data.attrs and scale_factor is among EOVariable._attrs else False
+- ``is_masked`` : return True if ``eopf_is_scaled`` is among EOVariable._attrs else False
+- ``is_scaled`` : return True if ``eopf_is_masked` is among EOVariable._attrs else False
 
 Default behavior
 ~~~~~~~~~~~~~~~~~
 
 Default behavior for EOVariable is to encode and mask data when such attributes are present.
-Default behavior for stores/accessors is to provide an encoded data upon reading and decoded upon writing.
-However the user has the capability to change the default behavior in two ways:
+However, the user has the capability to change the default behavior in two ways:
 
 - via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale``, this parameter being on by default.
 - via mappings, where the user can individually add or remove scaling and masking attributes.
 - via ``mask_and_scale`` parameter passed to EOPF Stores, i.e. ``EOSafeStore``, ``EOZarrStore``.
 - via ``mask_and_scale`` parameter passed to ``convert`` function from ``eopf.store.convert``.
 - via the ``scale_apply`` and ``mask_apply`` parameter of scaling and masking functions, needs code changes.
+
+Default behaviour for masking is provide an array with masked values replaced by ``numpy.nan``.
+However, the user has the capability to change the default and obtain ``numpy.MaskedArray``, with data and mask fields, via:
+- via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__create_mask``, this parameter is off by default.
+- via the ``create_mask`` parameter of the EOVariable ``mask`` function.
+
+Usage scenarios
+~~~~~~~~~~~~~~~~~
+
+- A user wants to convert legacy products and store the products as decoded/unpacked, nothing to do.
+- A user wants to convert legacy products and store the products as encoded/packed. Set the ``mask_and_scale`` in the "EOConfiguration" to false.
+- A user wants to open a legacy product as EOProduct as decoded/unpacked, make some operations over selected variables, and then write the EOProduct to disk as encoded/packed.
+    - set ``mask_and_scale`` under "EOConfiguration" to false
+    - open legacy product with "EOSafeStore"
+    - call ``mask`` and ``scale`` on the selected EOVariables
+    - apply user operations
+    - call  ``unscale`` on the selected EOVariables
+    - write the EOProduct with the "EOZarrStore", or any other store
+
+
 
 Usage examples
 ~~~~~~~~~~~~~~~~~

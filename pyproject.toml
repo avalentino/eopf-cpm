@@ -56,7 +56,7 @@ dependencies = [
     "fastapi ==0.115.5",
     "uvicorn[standard] ==0.34.0",
     "requests ==2.32.2",
-    "aiokafka ==0.8.1",
+    "aiokafka ==0.12.0",
     "pytz ==2024.1",
     "Shapely ==2.0.2",
     "importlib-metadata ==6.8.0",

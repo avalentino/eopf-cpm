@@ -23,6 +23,11 @@ def custom_safe_container_mapping(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.fixture
+def from_legacy_attr_mapping(EMBEDED_TEST_DATA_FOLDER):
+    return os.path.join(EMBEDED_TEST_DATA_FOLDER, "custom_mappings", "from_legacy_attr.json")
+
+
+@pytest.fixture
 def custom_transformer_mapping(EMBEDED_TEST_DATA_FOLDER):
     return os.path.join(EMBEDED_TEST_DATA_FOLDER, "custom_mappings", "transformer_test_mapping_file.json")
 
@@ -33,6 +38,35 @@ def custom_sen3_product(EMBEDED_TEST_DATA_FOLDER):
 
 
 @pytest.mark.unit
+def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
+    my_mapping_factory = EOPFMappingFactory(default_mappings=False)
+    my_mapping_factory.register_mapping(from_legacy_attr_mapping)
+
+    my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
+    product = (
+        EOSafeStore(
+            url=custom_sen3_product,
+            mapping_manager=my_mapping_manager,
+        )
+        .open()
+        .load("test")
+    )
+    assert product is not None
+
+    # test variable for which legacy attr were retrieved is in the EOProduct
+    assert "conditions/meteo/total_ozone" in product
+
+    # compare attr between legacy and eopf
+    eop_attr = product["conditions/meteo/total_ozone"].attrs["units"]
+    import netCDF4 as nc
+
+    legacy_file = os.path.join(custom_sen3_product, "tie_meteo.nc")
+    nds = nc.Dataset(legacy_file)
+    legacy_attr = nds["total_ozone"].units
+    nds.close()
+    assert eop_attr == legacy_attr
+
+
 def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_product):
     """
     Test realistic transformer operations in one mapping, when scalling is applied

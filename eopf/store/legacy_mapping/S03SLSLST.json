@@ -1768,7 +1768,7 @@
                     "standard_name": "time",
                     "dimensions": "t_series",
                     "dtype": "<M8[h]",
-                    "units": "hours UTC"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2803,7 +2803,7 @@
                     "standard_name": "time",
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2829,7 +2829,7 @@
                     "standard_name": "time",
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2907,7 +2907,7 @@
                     "standard_name": "time",
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2933,7 +2933,7 @@
                     "standard_name": "time",
                     "dimensions": "rows_in",
                     "dtype": "<M8[us]",
-                    "units": "microseconds UTC"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

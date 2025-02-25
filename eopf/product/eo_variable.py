@@ -524,6 +524,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         valid_max: Optional[np.number[Any]] = None,
         fill_value: Optional[np.number[Any]] = None,
         mask_apply: Optional[bool] = None,
+        create_mask: Optional[bool] = None,
     ) -> Self:
         """
         Mask the data of the current EOVariable.
@@ -539,6 +540,8 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             fill value
         mask_apply : Optional[bool]
             turn masking on or off
+        create_mask : Optional[bool]
+            creates a mask as per np.MaskedArray
 
         """
         from eopf.product.utils.scale_mask_utils import mask_array
@@ -546,6 +549,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if mask_apply is None:
             eopf_config = EOConfiguration()
             mask_apply = eopf_config.get("product__mask_and_scale")
+
+        if create_mask is None:
+            eopf_config = EOConfiguration()
+            create_mask = eopf_config.get("product__create_mask")
 
         if not mask_apply:
             self._logger.debug(f"{self.path}. Masking not applied: mask_apply is False")
@@ -586,6 +593,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             valid_min=valid_min,
             valid_max=valid_max,
             fill_value=fill_value,
+            create_mask=create_mask,
         )
 
         # update eov attrs

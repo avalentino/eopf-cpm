@@ -2506,7 +2506,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "<M8[us]",
+                        "dtype": "S1",
                         "coordinates": "latitude longitude",
                         "dimensions": "azimuth range swath"
                     },

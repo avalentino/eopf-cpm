@@ -38,7 +38,9 @@ from eopf.common.constants import (
     FLAG_MASKS,
     FLAG_MEANINGS,
     FLAG_VALUES,
+    LONG_NAME,
     SCALE_FACTOR,
+    STANDARD_NAME,
     TARGET_DTYPE,
     UNITS,
     VALID_MAX,
@@ -67,6 +69,9 @@ XARRAY_TO_EOV_ATTRS = [
     FLAG_MASKS,
     FLAG_MEANINGS,
     DIMENSIONS,
+    STANDARD_NAME,
+    LONG_NAME,
+    DTYPE,
 ]
 
 # Conversion from xarray names to eovar names

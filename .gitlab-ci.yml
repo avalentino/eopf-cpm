@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/cpm-build-environment:latest
+  image: registry.eopf.copernicus.eu/cpm/cpm-build-environment:latest
 
 stages:
 - test
@@ -138,7 +138,7 @@ unit-tests:
 
 unit-tests-windows:
   stage: test
-  image: python:3.11-windowsservercore-ltsc2022
+  image: registry.eopf.copernicus.eu/cpm/cpm-build-environment:windows_latest
   tags:
     - Windows
   # Empty to force the start of the job at the start of the pipeline.

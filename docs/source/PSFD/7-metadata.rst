@@ -10,7 +10,7 @@ particular, two distinct metadata sections shall be implemented: The
 STAC convention with a limited set of "global" attributes which also
 serve as discovery metadata for catalogue searches, and a custom set of
 fields and structured data to cover the metadata not directly related to
-catalogue collections, like the processing history or the sensor state.
+catalogue collections, like the sensor status information.
 
 The “global” attributes section is implemented using an extension to the
 STAC standard that suits the data model of the legacy XFDU
@@ -186,10 +186,6 @@ All extensions to the standard that are used in the metadata element
 require to be listed in the **stac_extensions** field. An extension is added
 by listing the URL of the extension schema.
 
-The **geometry** field can be set to null if **bbox** is sufficient
-to describe product location. The **bbox** field is provided only if
-**geometry** is null.
-
 **geometry** must follow the GeoJSON definition of geometry
 objects (https://datatracker.ietf.org/doc/html/rfc7946#section-3.1). For
 EOPF, this entity shall contain the bounding polygon of the satellite
@@ -219,8 +215,7 @@ northing, in that order. The geometry field can be set to null if the
 bounding box field is set and is sufficiently precise to describe the
 data location.
 
-The bounding box field **bbox** is an optional element that is only required
-if the geometry field is set to null. Its content must follow the
+The bounding box field **bbox** content must follow the
 GeoJSON definition for a bounding box
 (\ https://datatracker.ietf.org/doc/html/rfc7946#section-5\ ). A
 bounding box consists of four values that represent the south-west
@@ -460,10 +455,6 @@ Table 7-1-3-a: Additional metadata attributes
    * - leap_second
      - no
      - leap second occurrence in the product
-     - EO
-   * - history
-     - see description below
-     - processing history of the product
      - EO
 
 

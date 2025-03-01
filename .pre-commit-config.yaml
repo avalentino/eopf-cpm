@@ -124,6 +124,7 @@ repos:
     id: check-print
     language: script
     name: check print() command
+    exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
   - entry: ./pre-commit-hook/check-breakpoints.sh
     files: \.py$
     id: check-breakpoint

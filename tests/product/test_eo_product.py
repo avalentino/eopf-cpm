@@ -485,10 +485,9 @@ def test_product_must_have_mandatory_group():
 @pytest.mark.unit
 def test_product_tree(product, capsys):
     product.tree()
-    # captured = capsys.readouterr()
-    # TODO to be refactored to output the tree in a str instead of std out, then the user does what he wants
+    captured = capsys.readouterr()
     return
-    """assert captured.out == (
+    assert captured.out == (
         "├── measurements\n"
         "|  ├── group1\n"
         "|    └── variable_a\n"
@@ -509,37 +508,7 @@ def test_product_tree(product, capsys):
         "|  └── coord_d\n"
         "|  ├── g1\n"
         "|    └── coord_c\n├── group0\n"
-    )"""
-
-
-@pytest.mark.unit
-def test_product_tree_detailed(product, capsys):
-    product.tree(detailed=True)
-    # captured = capsys.readouterr()
-    # TODO to be refactored to output the tree in a str instead of std out, then the user does what he wants
-    return
-    """assert captured.out == (
-        "├── measurements\n"
-        "|  ├── group1\n"
-        "|    └── variable_a\n"
-        "|    ├── group2\n"
-        "|      └── variable_b\n"
-        "|      └── variable_c\n"
-        "|      └── variable_d\n"
-        "|    ├── group2b\n"
-        "|      ├── group3\n"
-        "|      ├── group3b\n"
-        "|  ├── group3\n"
-        "|    └── variable_e\n"
-        "|    ├── sgroup3\n"
-        "|      └── variable_f\n"
-        "├── coordinates\n"
-        "|  └── coord_a\n"
-        "|  └── coord_b\n"
-        "|  └── coord_d\n"
-        "|  ├── g1\n"
-        "|    └── coord_c\n├── group0\n"
-    )"""
+    )
 
 
 @pytest.mark.unit

@@ -119,7 +119,7 @@ def test_group_does_not_contain_root_paths(group):
 def test_group_compute(group):
     assert isinstance(group["measurements/group1/group2/variable_b"].data.data, da.core.Array)
     group.compute()
-    group.tree(detailed=True)
+    group.tree()
     assert isinstance(group["measurements/group1/group2/variable_b"].data.data, np.ndarray)
 
 

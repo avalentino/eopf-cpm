@@ -26,7 +26,7 @@ This section constitutes the Software release note (SRN) for the eopf-cpm, relea
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.4>`_,
+eopf-cpm last release: `2.5.5 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.5>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -40,14 +40,14 @@ Evolution since previous version
 
 **Content of the release:**
 
-- add additional QC checks: see MR `779 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/779>`_
-- fix coordinates association with variables, see issue `653 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/653>`_
-- fix dtype conversion with mapping: see issue `652 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/652>`_
-- fix support old Sentinel products: see issue `651 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/651>`_
-- fix update PyPi packaging infos: see issue `649 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/649>`_
-- fix Zarr writing for datetime data: see issue `637 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/637>`_
-- update docs on EOProduct Update/Append mode: see issue `647 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/647>`_
-- update docs on triggering parameters: see issue `640 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/640>`_
+- update uvicorn: see issue `648 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/648>`_
+- move Ipython depency to notebooks tag: see issue `630 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/630>`_
+- handle specific SCALE_FACTORS: see issue `547 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/547>`_
+- handle masked arrays as Xarray: see issue `534 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/534>`_
+- EOObject tree method was refactored: see MR `811 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/811>`_
+- temporary fix for Sentinel 1 OCN product: see MR `809 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/809>`_
+- allow additional attributes under Xarray attributes: see MR `808 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/808>`_
+
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

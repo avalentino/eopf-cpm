@@ -200,7 +200,7 @@ def test_custom_mapping(custom_safe_mapping, custom_sen3_product):
         .load("test")
     )
     assert product is not None
-    product.tree(detailed=True, interactive=False)
+    product.tree()
     print(product.attrs)
     # Added by init function in tests.store.fake_init_function
     assert "/measurements/image/b01" in product
@@ -223,7 +223,7 @@ def test_custom_container_mapping(custom_safe_container_mapping, custom_sen3_pro
         .load("test")
     )
     assert container is not None
-    container.tree(detailed=True, interactive=False)
+    container.tree()
     print(container.attrs)
     # Added by init function in tests.store.fake_init_function
     assert "p1" in container

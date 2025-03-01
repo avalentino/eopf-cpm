@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from os import linesep
 from typing import TYPE_CHECKING, Any, Hashable, Iterable, List, Optional, Tuple, Union
 
 from eopf.common.constants import DIMENSIONS_NAME, Style
@@ -177,43 +178,30 @@ class EOObject(EOAbstract, ABC):
         """
         return self.attrs["stac_discovery"]["eopf:type"]
 
-    def tree(self, interactive: bool = True, detailed: bool = False) -> str:
-        """Display the hierarchy of the product.
-        Default to an interactive html representation  in interactive shell (ex : JupyterHub).
-        If unavailable, print to console (STDOUT) and returns the str representation.
+    def tree(self, return_tree: bool = False) -> Optional[str]:
+        """Display or return the hierarchy of the EOObject.
 
         Parameters
         ----------
-        detailed
-        interactive: bool, optional
-            prefer an interactive html representation to a console print.
+        return_tree: bool
+            return hierarchy as string representation and not print it
 
         Returns
         -------
-        The tree in str in case of non interactive call
+        The tree in str
         """
-        if interactive:
-            try:  # pragma: no cover
-                from IPython import display, get_ipython
-                from IPython.terminal.interactiveshell import TerminalInteractiveShell
 
-                py_type = get_ipython()  # Recover python environment from which this is used
-                if py_type and not isinstance(py_type, TerminalInteractiveShell):
-                    # Return EOProduct if environment is interactive
-                    display.display(display.HTML(self._repr_html_()))
-            except ModuleNotFoundError:  # pragma: no cover
-                import warnings
+        # Iterate and print EOObject structure
+        buffer: List[str] = []
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
 
-                warnings.warn("IPython not found")
-            return ""
+        indent = ""
+        tree_str_repr = f"{indent}{linesep}".join(buffer)
+        if return_tree is True:
+            return tree_str_repr
         else:
-            # Iterate and print EOProduct structure otherwise (CLI)
-            buffer: List[str] = []
-            self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
-            # To print or not to print ?
-            indent = ""
-            print(f"{indent}\n".join(buffer))
-            return "\n".join(buffer)
+            print(tree_str_repr)
+            return None
 
     def __repr__(self) -> str:
         # Iterate and print EOProduct structure otherwise (CLI)

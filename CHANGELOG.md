@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.4 - Due date: 18/02/2025
+## Release 2.5.5 - Due date: 01/03/2025
 
 ### Description
 
@@ -19,82 +19,11 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 673 | closed | CI : use tagged version of Python Build Env Docker instead of CPM build ones |
-| 653 | closed | Coordinates not associated to variables |
-| 652 | closed | Mapping: final variable dtype is wrong. |
-| 651 | closed | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
-| 649 | closed | Update PyPi pckaging infos |
-| 647 | closed | Update Docs on EOProduct Update/Append mode |
-| 640 | closed | Add all the triggering parameters possible in docs |
-| 637 | closed | Conflict with units Attribute in EOZarrStore Writing Using eopf_2.5.2 |
-| 667 | closed | Docs: Update doc according to public gitlab + pypi |
-
-
-
-# Future/unreleased milestones
-
-## Milestone 2.6.0 - Due date: 2025-02-28
-
-### Description
-
-
-Evolutions of 2.6.0
-
-- remove EOProduct and EOGroup add_group methods, they are deprecated
-- remoee EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 668 | opened | New EOContainer naming convention |
-| 630 | opened | Remove IPython dependecy from base eopf-cpm dependecies |
-| 629 | opened | Remove deprecated add_group and load_container methods |
-| 594 | opened | Update/Enhance short_names retrieval mechanism |
-
-
-
-## Milestone 2.5.2 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 608 | opened | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
-| 624 | closed | STAC definition in metadata (stac_discovery) |
-| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
-| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
-| 618 | closed | Missing dependencies : BS4 + IPython ... |
-| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
-| 616 | closed | Add Version of CPM in the pyproject file ? |
-| 612 | closed | converting to zarr format bug |
-| 611 | closed | How to decode read data to datetime? |
-| 604 | closed | Container structure distorted when stored in zarr |
-| 523 | closed | Triggering for EOQC |
-
-
-
-## Milestone 2.5.1 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 599 | closed | Add legacy mappings in version 2.5.1 |
-| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 596 | closed | overrides package missing in pyproject |
-| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
-
+| 648 | closed | Update uvicorn |
+| 630 | closed | Remove IPython dependecy from base eopf-cpm dependecies |
+| 547 | closed | Handle specific SCALE_FACTORS |
+| 534 | closed | Why the EOPF-CPM opens arrays as masked arrays? |
+| 669 | closed | Changes in PFSD |
 
 
 ## Milestone 3.0.0 - Due date: Unknown
@@ -224,6 +153,39 @@ Fix 2.3.0 issues
 
 
 # Past releases
+
+## Release 2.5.4 - Release date: 18/02/2025
+
+### Description
+
+
+- add additional QC checks: see MR [779](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/779)
+- fix coordinates association with variables, see issue [653](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/653)
+- fix dtype conversion with mapping: see issue [652](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/652)
+- fix support old Sentinel products: see issue [651](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/651)
+- fix update PyPi packaging infos: see issue [649](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/649)
+- fix Zarr writing for datetime data: see issue [637](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/637)
+- update docs on EOProduct Update/Append mode: see issue [647](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/647)
+- update docs on triggering parameters: see issue [640](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/640)
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 652 | opened | Mapping: final variable dtype is wrong. |
+| 651 | opened | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
+| 649 | opened | Update PyPi pckaging infos |
+| 640 | opened | Add all the triggering parameters possible in docs |
+| 639 | opened | Unable to open product samples from EOPF website with CPM 2.5.2 |
+| 637 | opened | Conflict with units Attribute in EOZarrStore Writing Using eopf_2.5.2 |
+| 673 | closed | CI : use tagged version of Python Build Env Docker instead of CPM build ones |
+| 667 | closed | Docs: Update doc according to public gitlab + pypi |
+| 653 | closed | Coordinates not associated to variables |
+| 647 | closed | Update Docs on EOProduct Update/Append mode |
+| 493 | closed | Jinja2 security issue |
+
+
 
 ## Release 2.5.3 - Release date: 03/02/2025
 

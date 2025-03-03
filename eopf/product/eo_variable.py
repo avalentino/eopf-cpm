@@ -823,7 +823,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. Unscaling not applied: the EOVariable dtype is non numeric")
             return self
 
-        # let the user know it is performing an unscalling over a variable which was not scaled previously
+        # let the user know it is performing an unscaling over a variable which was not scaled previously
         if self.is_scaled is False:
             self._logger.debug(f"{self.path}. The current EOVariable is not scaled")
             return self

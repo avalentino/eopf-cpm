@@ -517,6 +517,11 @@ class EOZarrStore(EOProductStore):
 
         append_dim = None
 
+        # apply mask and scale when writing
+        for var_name, var in eo_obj.variables:
+            if self._mask_and_scale is True and var.is_scaled is True:
+                var.unscale()
+
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
             # serialise eov as xarray.dataarray

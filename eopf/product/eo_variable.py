@@ -604,13 +604,11 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self._attrs[FILL_VALUE] = np.ma.default_fill_value(self._data.data)
             else:
                 self._attrs[FILL_VALUE] = fill_value
+            self.data.attrs[XARRAY_FILL_VALUE] = self._attrs[FILL_VALUE]
             if valid_min is not None:
                 self._attrs[VALID_MIN] = valid_min
             if valid_max is not None:
                 self._attrs[VALID_MAX] = valid_max
-
-        # remove fill_value from xarray.attrs
-        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
 
         # mask the coordinates: all except index coordinates
         for coord_name in self._data.coords:

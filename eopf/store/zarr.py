@@ -128,17 +128,6 @@ class EOZarrStore(EOProductStore):
                 xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 dataset[var_name] = xds["time"]
 
-            # the cpm does not allow nan in fill_value, hence only xarray can add it
-            # when mask_and_scale parameter of open_zarr is set to false
-            # this will break the logic of is_masked, hence we need to pop it
-            if XARRAY_FILL_VALUE in dataset[var_name].attrs:
-                try:
-                    if isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
-                        dataset[var_name].attrs.pop(XARRAY_FILL_VALUE)
-                except TypeError:
-                    # isnan does not work on non-numeric data
-                    pass
-
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
 
@@ -517,13 +506,11 @@ class EOZarrStore(EOProductStore):
 
         append_dim = None
 
-        # apply mask and scale when writing
-        for var_name, var in eo_obj.variables:
-            if self._mask_and_scale is True and var.is_scaled is True:
-                var.unscale()
-
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
+            # apply mask and scale when writing
+            if self._mask_and_scale is True and var.is_scaled is True:
+                var.unscale()
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs

@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 import toml
 import yaml
 
+from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.common.type_utils import Singleton
 from eopf.exceptions.errors import (
     InvalidConfigurationError,
@@ -133,7 +134,12 @@ class EOConfiguration(metaclass=Singleton):
         EOConfiguration.__assign(keys, value, self._config_internal)
 
     @staticmethod
-    def __assign(keys: Sequence[str], value: Any, d: dict[str, Any], policy: Literal["old", "new"] = "new") -> None:
+    def __assign(
+        keys: Sequence[str],
+        value: Any,
+        d: dict[str, Any],
+        policy: Literal["old", "new"] = "new",
+    ) -> None:
         key = EOConfiguration.to_internal_naming_convention(keys[0])
 
         if len(keys) == 1 and (policy == "new" or key not in d):
@@ -235,12 +241,18 @@ class EOConfiguration(metaclass=Singleton):
         """
         try:
             with open(secret_file, "r", encoding="utf-8") as fid:
-                secrets = json.load(fid)
+                secrets = expand_env_var_in_dict(json.load(fid))
+
             self._secrets.update(secrets)
         except Exception as e:
             raise InvalidConfigurationError(f"Error loading secret file {secret_file} : {e}") from e
 
-    def load_file(self, config_file: str, file_config_type: Optional[ConfigFileType] = None, prefix: str = "") -> None:
+    def load_file(
+        self,
+        config_file: str,
+        file_config_type: Optional[ConfigFileType] = None,
+        prefix: str = "",
+    ) -> None:
         """Parse and load_file the given configuration file
 
         Parameters
@@ -314,7 +326,12 @@ class EOConfiguration(metaclass=Singleton):
 
         return config_to_update
 
-    def load_dict(self, entry_dict: dict[str, Any], prefix: str = "", policy: Literal["new", "old"] = "new") -> None:
+    def load_dict(
+        self,
+        entry_dict: dict[str, Any],
+        prefix: str = "",
+        policy: Literal["new", "old"] = "new",
+    ) -> None:
         """
         Load a dict into the config
         Parameters
@@ -477,7 +494,12 @@ class EOConfiguration(metaclass=Singleton):
         self._param_file_list = set()
         self._param_list_requested_mandatory = set()
         self._param_list_requested_optional = set()
-        for param_name, param_default_value, param_is_optional, description in self._registered_params.values():
+        for (
+            param_name,
+            param_default_value,
+            param_is_optional,
+            description,
+        ) in self._registered_params.values():
             self.register_requested_parameter(param_name, param_default_value, param_is_optional, description)
 
     def requested_params_description(self) -> Dict[str, Any]:
@@ -518,7 +540,10 @@ class EOConfiguration(metaclass=Singleton):
     def _load_ini(self, filename: str, prefix: str = "") -> None:
         base_config_data = configparser.ConfigParser()
         base_config_data.read(filenames=[filename])
-        self.load_dict({s: dict(base_config_data.items(s)) for s in base_config_data.sections()}, prefix)
+        self.load_dict(
+            {s: dict(base_config_data.items(s)) for s in base_config_data.sections()},
+            prefix,
+        )
 
     def _load_toml(self, filename: str, prefix: str = "") -> None:
         with open(filename) as f:

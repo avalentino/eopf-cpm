@@ -99,6 +99,7 @@ def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
 @pytest.mark.no_autouse_fixture
 def test_load_secrets(clean_conf, SECRET_CONF_FILE):
     config = EOConfiguration()
+    os.environ["SECRET_PASS"] = "<SECRET>"
     config.load_secret_file(SECRET_CONF_FILE)
     print(config.secrets())
     assert config.secrets("common") == {

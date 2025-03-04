@@ -499,6 +499,8 @@ class EOSafeStore(EOProductStore):
         self,
         eo_obj_description: dict[str, Any],
         eo_obj_attrs: dict[str, Any],
+        file_path="",
+        var_path="",
     ) -> dict[str, Any]:
         """
         Parses and eo_obj_description and replaces values marked as <from_legacy:legacy_attr_name>
@@ -508,7 +510,12 @@ class EOSafeStore(EOProductStore):
         for k, v in eo_obj_description.items():
             if isinstance(v, dict):
                 # parse sub dictionaries
-                eo_obj_description[k] = self._parse_eo_obj_description_for_legacy_attributes(v, eo_obj_attrs)
+                eo_obj_description[k] = self._parse_eo_obj_description_for_legacy_attributes(
+                    v,
+                    eo_obj_attrs,
+                    file_path=file_path,
+                    var_path=var_path,
+                )
             elif isinstance(v, str):
                 legacy_match = match("^from_legacy_attr:(.*)$", v)
                 if legacy_match is not None:
@@ -516,7 +523,9 @@ class EOSafeStore(EOProductStore):
                     if legacy_attribute_name in eo_obj_attrs:
                         eo_obj_description[k] = eo_obj_attrs[legacy_attribute_name]
                     else:
-                        raise StoreLoadFailure(f"Legacy attribute: {legacy_attribute_name} can not be found!")
+                        raise StoreLoadFailure(
+                            f"{file_path}:{var_path}: Legacy attribute {legacy_attribute_name} can not be found!",
+                        )
                 else:
                     pass
             else:
@@ -609,7 +618,12 @@ class EOSafeStore(EOProductStore):
             eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
             # remove attrs from accessor not retrieving attrs data
             if not eo_obj_description["target_path"].startswith("attrs:"):
-                self._parse_eo_obj_description_for_legacy_attributes(eo_obj_description, eo_obj_attrs=eo_obj.attrs)
+                self._parse_eo_obj_description_for_legacy_attributes(
+                    eo_obj_description,
+                    eo_obj_attrs=eo_obj.attrs,
+                    file_path=file_path,
+                    var_path=var_path,
+                )
                 eo_obj.attrs = {}
             # remove legacy coords from data
             if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
@@ -1075,6 +1089,7 @@ class EOSafeStore(EOProductStore):
                         attrs=root_obj.attrs,
                         mapping=self._mapping,
                         mapping_manager=eop_mapping_manager,
+                        metadata_only=metadata_only,
                         **eop_kwargs,
                     )
                 elif root_node_type == "eoproduct":
@@ -1086,6 +1101,7 @@ class EOSafeStore(EOProductStore):
                         processing_version=processing_version,
                         mapping=self._mapping,
                         mapping_manager=eop_mapping_manager,
+                        metadata_only=metadata_only,
                         parent=None,
                         **eop_kwargs,
                     )

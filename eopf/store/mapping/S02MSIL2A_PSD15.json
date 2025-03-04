@@ -224,7 +224,7 @@
                     },
                     {
                         "name": "Text(08)",
-                        "common_name": "Text(nir)",
+                        "common_name": "Text(NIR)",
                         "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
                         "full_width_half_max": "to_float(0.105)",
                         "solar_illumination": "n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7']"

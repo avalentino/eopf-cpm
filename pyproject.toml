@@ -63,6 +63,8 @@ dependencies = [
     "toml ==0.10.2",
     "configparser ==7.0.0",
     "deepdiff == 8.0.1",
+    "shapely",
+    "geopandas"
 ]
 license = {file = "LICENSE"}
 

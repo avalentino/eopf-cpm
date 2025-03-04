@@ -1,7 +1,7 @@
 default_language_version:
   python: python3.11
 default_stages:
-- commit
+- pre-commit
 repos:
 - hooks:
   - id: check-merge-conflict

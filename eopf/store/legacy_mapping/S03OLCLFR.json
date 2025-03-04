@@ -785,7 +785,6 @@
                         "wind_vectors"
                     ]
                 },
-
                 "mask_and_scale": {
                     "valid_min": -100.0,
                     "fill_value": 999,

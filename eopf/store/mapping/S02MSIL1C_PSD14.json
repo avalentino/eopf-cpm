@@ -88,7 +88,7 @@
             }
         },
         {
-            "target_path": "attrs:/:other_metadata4",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "MTD_MSIL1C.xml",
             "accessor_id": "xmlmetadata",
             "accessor_config": {

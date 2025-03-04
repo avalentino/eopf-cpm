@@ -1,3 +1,4 @@
+import copy
 import warnings
 from pathlib import PurePosixPath
 from typing import (
@@ -270,6 +271,18 @@ class EOContainer(EOObject):
 
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOContainer":
+        new_instance: EOContainer = EOContainer(
+            self.name,
+            copy.deepcopy(self.attrs),
+            self.type if self.type is not None else "",
+        )
+        for k, v in self._prod_dict.items():
+            new_instance[k] = copy.deepcopy(v)
+        new_instance._mission_specific = copy.deepcopy(self._mission_specific)
+        memo[id(self)] = new_instance
+        return new_instance
 
     def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current container displaying the tree.

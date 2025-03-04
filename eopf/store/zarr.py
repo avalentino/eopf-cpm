@@ -647,10 +647,13 @@ class EOZarrStore(EOProductStore):
             )
             return
 
+        # make sure we do not modify the eo_obj when writing it
+        eo_obj = copy.deepcopy(__value)
+
         self._delayed_list = []
-        if isinstance(__value, (EOProduct, EOContainer)):
+        if isinstance(eo_obj, (EOProduct, EOContainer)):
             if __key == "":
-                product_name = __value.get_default_file_name_no_extension()
+                product_name = eo_obj.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
             else:
@@ -667,19 +670,19 @@ class EOZarrStore(EOProductStore):
             if group_fspath.exists():
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
-            if isinstance(__value, EOProduct):
-                __value.clean_short_names_in_variables()
-                __value.dump_short_names_to_variables()
-                self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+            if isinstance(eo_obj, EOProduct):
+                eo_obj.clean_short_names_in_variables()
+                eo_obj.dump_short_names_to_variables()
+                self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
             else:
-                self._write_eoc(group_fspath, __value)
-        elif isinstance(__value, EOGroup):
+                self._write_eoc(group_fspath, eo_obj)
+        elif isinstance(eo_obj, EOGroup):
             if __key != "":
                 group_fspath = self.url / __key
             else:
                 group_fspath = self.url
-            self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
-        elif isinstance(__value, EOVariable):
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
+        elif isinstance(eo_obj, EOVariable):
             if __key == "":
                 raise KeyError("Missing name for EOVariable")
             dummy_group = EOGroup()
@@ -690,7 +693,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url / group_eopath
             else:
                 group_fspath = self.url
-            dummy_group[var_name] = __value
+            dummy_group[var_name] = eo_obj
             self._write_eog(group_fspath, group_fspath.to_zarr_store(), dummy_group)
         else:
             self.LOGGER.warning("Only EOProducts, EOContainer and EOGroup can be written")

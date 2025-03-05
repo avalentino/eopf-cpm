@@ -14,7 +14,7 @@ from logging import (
 )
 from logging.config import dictConfig
 from pathlib import Path
-from typing import Any, Callable, Optional, Union
+from typing import Any, Optional, Union
 
 import yaml
 from yaml import SafeLoader
@@ -47,12 +47,6 @@ class PasswordFilter(logging.Filter):
     def filter(self, record: LogRecord) -> bool:
         record.msg = obfuscate_passwords(record.getMessage())
         return True
-
-    def _wrap_get_message(self, original_get_message: Callable[[], str]) -> Callable[[], str]:
-        def wrapped() -> str:
-            return obfuscate_passwords(original_get_message())
-
-        return wrapped
 
 
 SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret", "address"]

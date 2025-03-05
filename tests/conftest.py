@@ -1078,7 +1078,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
 
     yield
 
-    conf.reset()
+    conf.clear_loaded_configurations()
     eo_logging.reset()
     print("Finished log and conf setup")
 

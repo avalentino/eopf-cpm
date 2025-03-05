@@ -10,7 +10,7 @@ from eopf.exceptions import MissingConfigurationParameterError
 
 @pytest.fixture
 def clean_conf():
-    EOConfiguration.reset()
+    EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.fixture
@@ -54,7 +54,7 @@ def test_load(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
         config.load_file(INI_CONF_FILE)
         print(config.param_list_available)
         assert config.eopf__configuration_folder == "ini_parsed_value"
-        EOConfiguration.reset()
+        EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -63,7 +63,7 @@ def test_load_ini(clean_conf, FOLDER_WITH_CONFIGS, INI_CONF_FILE):
     config = EOConfiguration()
     config.load_file(INI_CONF_FILE)
     assert config.eopf__configuration_folder == "ini_parsed_value"
-    EOConfiguration.reset()
+    EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -72,7 +72,7 @@ def test_load_toml(clean_conf, FOLDER_WITH_CONFIGS, TOML_CONF_FILE):
     config = EOConfiguration()
     config.load_file(TOML_CONF_FILE, file_config_type=ConfigFileType.TOML)
     assert config.tool__eopf__configuration_folder == "toml_parsed_value"
-    EOConfiguration.reset()
+    EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -92,7 +92,7 @@ def test_load_environ(clean_conf, FOLDER_WITH_CONFIGS):
         with pytest.raises(MissingConfigurationParameterError):
             config.get("machin", throws=True)
         assert config.get("machin") is None
-        EOConfiguration.reset()
+        EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -120,15 +120,18 @@ def test_requested_params_description(clean_conf, CONFIGURATION_FOLDER):
         },
     ):
         config = EOConfiguration()
+        description = config.requested_params_description()
+        base_num = len(description["optional"])
         config.register_requested_parameter("foo", "bar", description="foobar")
         config.register_requested_parameter(
             "foo1",
             param_is_optional=False,
         )  # in case the user wants to handle the missing case
+        config["foo1"] = "truc"
         config.register_requested_parameter("foo1")
         description = config.requested_params_description()
         print(description["optional"])
-        assert len(description["optional"]) == 1
+        assert len(description["optional"]) == base_num + 1
         assert len(description["mandatory"]) == 1
         assert description["optional"]["foo"] == {
             "name": "foo",
@@ -136,7 +139,7 @@ def test_requested_params_description(clean_conf, CONFIGURATION_FOLDER):
             "default": "bar",
             "description": "foobar",
         }
-        EOConfiguration.reset()
+        EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -148,10 +151,11 @@ def test_register_parameter_with_default(
     config.register_requested_parameter("foo", "bar")
     config.register_requested_parameter("foo2", param_is_optional=False)
     config.register_requested_parameter("foo3", param_is_optional=True)
+    config["foo2"] = "truc"
     assert config.foo == "bar"
     assert "foo2" in config.mandatory_list()
     assert "foo3" in config.optional_list()
-    EOConfiguration.reset()
+    EOConfiguration().clear_loaded_configurations()
 
 
 @pytest.mark.unit
@@ -162,11 +166,13 @@ def test_register_parameter_no_default(
     from eopf.exceptions.errors import MissingConfigurationParameterError
 
     config = EOConfiguration()
-    config.register_requested_parameter("foo", param_is_optional=False)
+    config.register_requested_parameter("foonodefaults", param_is_optional=False)
     with pytest.raises(MissingConfigurationParameterError):
-        print(config.foo)
+        print(config.foonodefaults)
     with pytest.raises(MissingConfigurationParameterError):
         config.validate_mandatory_parameters()
-    config.register_requested_parameter("foo", "machin")
+    config["foonodefaults"] = "machin"
+    config["foo2"] = "truc"
+    config["foo1"] = "truc"
     config.validate_mandatory_parameters()
-    EOConfiguration.reset()
+    EOConfiguration().clear_loaded_configurations()

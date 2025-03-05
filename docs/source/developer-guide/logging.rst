@@ -212,9 +212,8 @@ To use the logging configuration you previously created, apply the following ste
 
     .. jupyter-execute::
 
-       logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
+        logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
 
-    |
 
     **Remark:** Python Loggers are indexed by their name, so if you need a logger multiple times just
     request the same name. This helps avoid creating many objects of the same type:

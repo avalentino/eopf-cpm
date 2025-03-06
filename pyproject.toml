@@ -96,6 +96,7 @@ typing = [
     "types-pytz ==2023.3.1.1",
     "types-setuptools ==68.2.0.1",
     "types-toml ==0.10.8.7",
+    "lxml-stubs",
     "eopf[cluster-plugin]",
 ]
 formatter = [

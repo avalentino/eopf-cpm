@@ -16,7 +16,6 @@ from eopf.exceptions.errors import (
 from eopf.logging import EOLogging
 from eopf.product import EOContainer, EOGroup, EOProduct
 from eopf.store import EOProductStore
-from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
 
@@ -38,7 +37,7 @@ def convert(
     mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
-) -> EOProduct | EOContainer:
+) -> EOProduct | EOContainer | EOGroup:
     """
     Converts a product from one format to another
 

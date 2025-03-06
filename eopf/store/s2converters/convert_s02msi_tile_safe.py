@@ -10,7 +10,6 @@ Metadata might be lost during the conversion process. Example: DataStrip metadat
 
 __all__ = ["open_s2msi_tile_safe_product"]
 
-import json
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal, Sequence, get_args
@@ -27,21 +26,28 @@ from eopf.formatting.geometry_formatters import ToBbox, ToGeoJson
 from eopf.formatting.xml_formatters import ToListStr
 
 FALLBACK_PSD_VERSION = 14  # used only if PSD location is not found in input paths, so normally never used.
-DEFAULT_CHUNKS = True
+DEFAULT_CHUNKS: Any = {}
+
+S2L1CProductMetadata = dict[str, Any]
+ResolutionType = Literal[10, 20, 60]
+
+DEFAULT_CHUNK_SIZE: dict[ResolutionType | int, int] = {
+    10: 1830,
+    20: 915,
+    60: 305,
+}
 
 to_geojson = ToGeoJson()._format
 to_bbox = ToBbox()._format
 to_list_str = ToListStr()._format
 
 
-S2L1CProductMetadata = dict[str, Any]
-
-L2A_NATIVE_RESOLUTION = 20  # in meters
-
 ProductLevelType = Literal["L1C", "L2A"]
 
 # Standalone Conversion - Taken from s2msi - START - 20240916
-ResolutionType = Literal[10, 20, 60]
+
+L2A_NATIVE_RESOLUTION: ResolutionType = 20  # in meters
+
 BandNameType = Literal[
     "b01",
     "b02",
@@ -57,7 +63,7 @@ BandNameType = Literal[
     "b11",
     "b12",
 ]
-BandNameToResolutionMapping: dict[BandNameType, ResolutionType] = {
+BandNameToResolutionMapping: dict[BandNameType | str, ResolutionType] = {
     "b01": 60,
     "b02": 10,
     "b03": 10,
@@ -357,140 +363,6 @@ class S02MSITileZarrPathRenderer:
         return lowest_resolution
 
 
-def repr_datatree(
-    xdt: DataTree,
-    *,
-    tabsize: int = 4,
-    offset: int = 1,
-    with_full_path: bool = False,
-    with_group_variables: bool = False,
-    rich: bool = False,
-    rich_plot: bool = False,
-    rich_txt_dataset: bool = True,
-    opened: bool = False,
-) -> str:
-    """
-    Represent a DataTree
-
-    Parameters
-    ----------
-    xdt
-        DataTree to represent
-    tabsize, optional
-        If ``rich`` is OFF, amount of tabs in the text representation, by default 4
-    offset, optional
-        If ``rich`` is OFF, initial amount of tabs, by default 1
-    with_full_path, optional
-        Whether to repr the full path or the stem of a Node., by default False
-    with_group_variables, optional
-        Whether to repr groups only, or groups with their variables, by default False
-    rich, optional
-        Use rich HTML representation, by default False
-    rich_plot, optional
-        If ``rich`` is ON, call the default xarray's ``plot`` on the node being currently represented, by default False
-    rich_txt_dataset, optional
-        If ``rich`` is ON, whether to display text-version or HTML-version of the node being repred, by default True
-    opened, optional
-        If ``rich`` is ON, whether to initially display opened or closed detail sections, by default False
-
-    Returns
-    -------
-        String representation
-    """
-    try:
-        from IPython.display import HTML, Markdown
-    except ImportError:
-        print("Please install IPython to get rich display")
-        return repr_datatree_text(xdt)
-
-    lines = []
-
-    for node in sorted(xdt.subtree, key=lambda n: n.path):
-        path = PurePosixPath(node.path)
-        tabs = len(path.parts)
-        path_str = f"{(node.name or '') if not with_full_path else path}"
-        group_title = f"{path_str} <small> (<code>{path}</code>) </small>"
-        if len(node.data_vars) == 0:
-            if rich:
-                lines.append(Markdown(f"{'#' * tabs} {group_title}"))
-            else:
-                lines.append(f'{" " * ((tabs - offset) * tabsize)}{group_title}')
-
-            if node.attrs:
-                lines.append(
-                    Markdown(
-                        wrap_in_details(
-                            f"```json\n{json.dumps(node.attrs, indent=4)}\n```",
-                            summary=f"Attributes <small> (`{path}`) </small>",
-                            opened=opened,
-                        ),
-                    ),
-                )
-
-        if with_group_variables:
-            for varname in node.ds.data_vars:
-                varname_str = f"{path / varname if with_full_path else varname}"
-                if rich:
-                    if rich_plot:
-                        lines.append(Markdown(varname_str))
-                        lines.append(node.ds.data_vars[varname].plot())
-                else:
-                    lines.append(f'{" " * (tabs * tabsize)}{varname_str}')
-        elif rich:
-            if len(node.data_vars) > 0:
-                if rich_txt_dataset:
-                    lines.append(
-                        HTML(wrap_in_details(node.to_dataset()._repr_html_(), summary=group_title, opened=opened)),
-                    )
-                    # lines.append(node.ds)
-                else:
-                    code = f"```python\n{str(node.ds)}\n```"
-                    lines.append(Markdown(wrap_in_details(code, summary=group_title, opened=opened)))
-    if rich:
-        return lines
-    else:
-        return "\n".join(lines)
-
-
-def repr_datatree_text(
-    xdt: DataTree,
-    *,
-    tabsize: int = 4,
-    offset: int = 1,
-    with_full_path: bool = False,
-    with_group_variables: bool = False,
-) -> str:
-    """
-    Represent a DataTree as text
-
-    Parameters
-    ----------
-    xdt
-        DataTree to represent
-    tabsize, optional
-        If ``rich`` is OFF, amount of tabs in the text representation, by default 4
-    offset, optional
-        If ``rich`` is OFF, initial amount of tabs, by default 1
-    with_full_path, optional
-        Whether to repr the full path or the stem of a Node., by default False
-    with_group_variables, optional
-        Whether to repr groups only, or groups with their variables, by default False
-
-    Returns
-    -------
-        DataTree text representation
-    """
-    lines = []
-    for node in xdt.subtree:
-        path = PurePosixPath(node.path)
-        tabs = len(path.parts)
-        lines.append(f'{" " * ((tabs - offset) * tabsize)}{(path.stem) if not with_full_path else path}')
-        if with_group_variables:
-            for varname in node.ds.data_vars:
-                lines.append(f'{" " * (tabs * tabsize)}{path / varname if with_full_path else varname}')
-    return "\n".join(lines)
-
-
 def wrap_in_details(contents: str, *, summary: str | None = None, opened: bool = True) -> str:
     """
     Wrap a string in details
@@ -554,7 +426,7 @@ class AccessorXML:
     namespaces: dict[str, dict[str, str]]
     roots: Any  # XML Node loaded from etree
 
-    def findone(self, path) -> Any:
+    def findone(self, path: str) -> Any:
         """
         Find one element. Errors if not found.
 
@@ -570,7 +442,7 @@ class AccessorXML:
         allfound = self.findall(path)
         return allfound[0].text
 
-    def findoptional(self, path) -> Any:
+    def findoptional(self, path: str) -> Any:
         """
         Optionally find one element
 
@@ -589,7 +461,7 @@ class AccessorXML:
         else:
             return allfound[0].text
 
-    def findoneattr(self, path) -> Any:
+    def findoneattr(self, path: str) -> Any:
         """
         Find one attribute. Errors if not found.
 
@@ -604,7 +476,7 @@ class AccessorXML:
         """
         return self.findall(path)[0]
 
-    def findalltext(self, path):
+    def findalltext(self, path: str) -> list[Any]:
         """
         Find all elements, get their text values.
 
@@ -619,7 +491,7 @@ class AccessorXML:
         """
         return [el.text for el in self.findall(path)]
 
-    def findall(self, path):
+    def findall(self, path: str) -> Any:
         """
         Find all elements
 
@@ -697,10 +569,10 @@ def open_s2msi_tile_safe_product(
         default_chunks=kwargs.get("default_chunks", DEFAULT_CHUNKS),
     )
     xdt.name = safe_path.stem
-    xdt.attrs.update(attrs_from_xml)
+    xdt.attrs.update(attrs_from_xml)  # type: ignore
 
-    # Geometry Data (Solar and Viewing ANgles)
-    granule_metadata = read_product_granule_metadata((safe_path))
+    # Geometry Data (Solar and Viewing Angles)
+    granule_metadata = read_product_granule_metadata(safe_path)
     xdt[str(S02MSITileZarrPathRenderer().geometry)] = DataTree(
         granule_metadata[
             ["sun_angles", "viewing_incidence_angles", "mean_sun_angles", "mean_viewing_incidence_angles"]
@@ -753,16 +625,14 @@ def guess_product_level(safe_path: Path) -> Literal["L1C", "L2A"]:
         If the product level could not be guessed
     """
     if "MSIL1C" in safe_path.stem:
-        product_level = "L1C"
+        return "L1C"
     elif "MSIL2A" in safe_path.stem:
-        product_level = "L2A"
+        return "L2A"
     else:
         raise ValueError(
             "Cannot guess product level from SAFE path (neither L1C nor L2A). "
             "Try to provide an argument for the 'product_level parameter",
         )
-
-    return product_level
 
 
 def read_product_granule_metadata(safe_path: Path, *, band_dim_name: str = "band") -> xr.Dataset:
@@ -841,7 +711,7 @@ def load_meteo_data(safe_path: Path, filename: str) -> xr.Dataset:
     return xds
 
 
-def convert_xml_metadata(safe_path: Path, *, product_level: Literal["L1C", "L2A"]) -> dict[str, Any]:
+def convert_xml_metadata(safe_path: Path, *, product_level: Literal["L1C", "L2A"] | str) -> dict[str, Any]:
     """
     Convert XML Metadata
 
@@ -985,9 +855,9 @@ def read_product_raster_data(
     safe_path: Path,
     *,
     product_level: str,
-    eo_band_metadata: dict[str, str | float],
+    eo_band_metadata: list[dict[str, Any]],
     perform_bitpacking: bool = True,
-    default_chunks=DEFAULT_CHUNKS,
+    default_chunks: Any = DEFAULT_CHUNKS,
 ) -> DataTree:
     """
     Read Product Raster Data
@@ -1020,7 +890,7 @@ def read_product_raster_data(
         If a band name is not supported, when iterating over the found ``.jp2`` files.
     """
     root_xdt = DataTree()
-
+    resolution: ResolutionType | int
     band_name_to_wavelength = {v["name"]: v["center_wavelength"] for v in eo_band_metadata}
 
     # IMG_DATA
@@ -1160,12 +1030,13 @@ def read_product_raster_data(
         root_xdt["measurements/reflectance"] = xdt  # For L2A
 
     # QI_DATA/MSK_CLASSI
+    available_masks: tuple[str, ...]
     xdt = DataTree.from_dict({"r60m": DataTree()})
     for band_file_path in sorted(safe_path.glob("GRANULE/*/QI_DATA/MSK_CLASSI*")):
         band_name = extract_band_name_from_band_file_path(band_file_path)
         raster = open_raster(band_file_path, remove_encoding=True, default_chunks=default_chunks)
 
-        available_masks: tuple[str, ...] = ("OPAQUE", "CIRRUS", "SNOW_ICE")
+        available_masks = ("OPAQUE", "CIRRUS", "SNOW_ICE")
 
         # raster = raster.assign_coords({"mask_sub_type": xr.DataArray(list(available_masks), dims="band")})
 
@@ -1193,7 +1064,7 @@ def read_product_raster_data(
         band_name = extract_band_name_from_band_file_path(band_file_path)
         raster = open_raster(band_file_path, remove_encoding=True, default_chunks=default_chunks)
 
-        available_masks: tuple[str, ...] = (
+        available_masks = (
             "ANC_LOST",
             "ANC_DEG",
             "MSI_LOST",
@@ -1333,7 +1204,7 @@ def open_raster(
     remove_encoding: bool = False,
     convert_spatial_ref_to_stac_proj: bool = True,
     band_name: str | None = None,
-    resolution: ResolutionType | None = None,
+    resolution: ResolutionType | int | None = None,
     default_chunks: Any = True,
 ) -> xr.DataArray:
     """
@@ -1373,11 +1244,14 @@ def open_raster(
         elif band_name in ("aot", "wvp", "scl", "cld", "snw"):
             resolution = L2A_NATIVE_RESOLUTION
         else:
-            # print(f"{band_name=} <- {band_file_path=}")
             resolution = get_band_name_to_resolution_mapping(band_name)
     # Note: chunking significantly slows down datatree writing
     raster = rioxarray.open_rasterio(band_file_path, chunks=default_chunks)
-    raster = raster.chunk(get_chunk_size(resolution))
+    if resolution is not None:
+        if isinstance(raster, list):
+            raster = [raster_i.chunk(get_chunk_size(resolution)) for raster_i in raster]
+        else:
+            raster = raster.chunk(get_chunk_size(resolution))
 
     if not isinstance(raster, xr.DataArray):
         raise TypeError
@@ -1528,87 +1402,6 @@ def read_product_metadata(safe_path: Path, *, band_dim_name: str = "band") -> S2
     return dictionary
 
 
-def extract_radio_add_offset_from_metadata(
-    metadata: S2L1CProductMetadata,
-    band_name_set: list[str],
-    band_dim_name: str = "band",
-) -> xr.DataArray:
-    """
-    Extract the radiometric add offset from metadata
-
-    .. note
-
-        This function is unused in the conversion process as it contains not enough metadata.
-
-    Parameters
-    ----------
-    metadata
-        S2 L1C Product Metadata
-    band_name_set
-        Set of band names
-    band_dim_name, optional
-        Band dimension-name, by default "band".
-        rioxarray uses "band" by default when loading multi-band rasters.
-
-    Returns
-    -------
-        DataArray reprensenting the radiometric add offset.
-    """
-    # Regarding the radio_add_offset, use an xarray with correct bands for broadcast
-
-    radio_add_offset_dict = {
-        band_name: band.radio_add_offset for band_name, band in metadata.bands.items() if band_name in band_name_set
-    }
-
-    radio_add_offset = xr.DataArray(
-        list(radio_add_offset_dict.values()),
-        coords={band_dim_name: list(radio_add_offset_dict.keys())},
-        dims=band_dim_name,
-        name="radio_add_offset (Radiometric Offset)",
-    )
-
-    return radio_add_offset
-
-
-def extract_official_calibration_coefficients_from_metadata(
-    metadata: S2L1CProductMetadata,
-    band_name_set: list[str],
-    band_dim_name: str = "band",
-):
-    """
-    Extract official calibration coefficients from S2 L1C Product Metadata
-
-    .. note
-
-        This function is unused in the conversion process as it contains not enough metadata.
-
-    Parameters
-    ----------
-    metadata
-        S2 L1C Product Metadata
-    band_name_set
-        Set of band names
-    band_dim_name, optional
-        Band dimension-name, by default "band".
-        rioxarray uses "band" by default when loading multi-band rasters.
-
-    Returns
-    -------
-        DataArray reprensenting the official calibration coefficients.
-    """
-    a_off_k_dict = {
-        band_name: band.physical_gain for band_name, band in metadata.bands.items() if band_name in band_name_set
-    }
-    a_off_k = xr.DataArray(
-        list(a_off_k_dict.values()),
-        coords={band_dim_name: list(a_off_k_dict.keys())},
-        dims=band_dim_name,
-        name="a_off_k (Official Calibration Coefficients)",
-    )
-
-    return a_off_k
-
-
 def load_datastrip_metadata(safe_path: Path) -> BeautifulSoup:
     """
     Load Datastrip Metadata
@@ -1634,7 +1427,7 @@ def load_datastrip_metadata(safe_path: Path) -> BeautifulSoup:
     return soup
 
 
-def read_product_datastrip_metadata(safe_path: Path) -> dict:
+def read_product_datastrip_metadata(safe_path: Path) -> dict[str, Any]:
     """
     Read Product Datastrip Metadata
 
@@ -1697,7 +1490,7 @@ def load_granule_metadata(safe_path: Path) -> BeautifulSoup:
     return soup
 
 
-def analyze_tie_points_grid_from_xml(grid) -> Any:
+def analyze_tie_points_grid_from_xml(grid: Any) -> Any:
     """
     Analyze Tie-Points (angles) Grid from XML.
 
@@ -1717,7 +1510,7 @@ def analyze_tie_points_grid_from_xml(grid) -> Any:
     return {"col_step": col_step, "row_step": row_step, "values": values}
 
 
-def xarrayize_xml_table(grid, grid_info: GridInfo, crs: str, angle_type: str) -> xr.DataArray:
+def xarrayize_xml_table(grid: Any, grid_info: GridInfo, crs: str, angle_type: str) -> xr.DataArray:
     """
     Convert a XML Table to an xarray DataArray
 
@@ -1771,7 +1564,7 @@ def xarrayize_xml_table(grid, grid_info: GridInfo, crs: str, angle_type: str) ->
 
 def fill_grid_dict(
     soup: BeautifulSoup,
-    grid_dict: dict,
+    grid_dict: dict[str, Any],
     grid_info: GridInfo,
     crs: str,
 ) -> xr.DataArray:
@@ -1810,7 +1603,7 @@ def fill_grid_dict(
     return xr.concat(angle_xdas, dim="angle")
 
 
-def validate_granule_metadata(grids):
+def validate_granule_metadata(grids: dict[str, Any]) -> bool:
     """
     Validate Granule Metadata.
 
@@ -1866,7 +1659,7 @@ def extract_angles(soup: BeautifulSoup, band_dim_name: str) -> xr.Dataset:
     )
 
     # Sun Angles Grid
-    grids = {}
+    grids: dict[str, Any] = {}
     grids["sun_angles_grid"] = {}
     xda_sag = fill_grid_dict(
         soup.Tile_Angles.Sun_Angles_Grid,
@@ -2858,7 +2651,7 @@ def normalize_band_name(physical_band: str) -> str:
     return physical_band
 
 
-def get_chunk_size(resolution: ResolutionType) -> tuple[int, int, int]:
+def get_chunk_size(resolution: ResolutionType | int) -> tuple[int, int, int]:
     """
     Get default square chunk size for Tile Zarr Products for given resolution
 
@@ -2871,12 +2664,7 @@ def get_chunk_size(resolution: ResolutionType) -> tuple[int, int, int]:
     -------
         Chunk size for resolution
     """
-    mapping: dict[ResolutionType, int] = {
-        10: 1830,
-        20: 915,
-        60: 305,
-    }
-    return (1, mapping[resolution], mapping[resolution])
+    return 1, DEFAULT_CHUNK_SIZE[resolution], DEFAULT_CHUNK_SIZE[resolution]
 
 
 def glob_unique_result(search_dir: Path, glob_pattern: str) -> Path:
@@ -2908,7 +2696,7 @@ def glob_unique_result(search_dir: Path, glob_pattern: str) -> Path:
     return path
 
 
-def get_band_name_to_resolution_mapping(band_name: str) -> dict[str, ResolutionType]:
+def get_band_name_to_resolution_mapping(band_name: str) -> ResolutionType:
     """
     For a given band name, return the corresponding resolution.
 

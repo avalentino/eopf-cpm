@@ -626,7 +626,7 @@ class S02MSIL1ABProductConversion:
         # -------------------------------------------------------------------------------------------------------
         # Get the along satellite track chunk size for a 60m resolution band (to be used as along satellite track
         # chunk size for the footprint variables since their resolution is that of 60m band)
-        alt_60m_chunk_size: ALTChunkSizeType = ALT_CHUNK_SIZES["b01"] * 4
+        alt_60m_chunk_size: int = ALT_CHUNK_SIZES["b01"] * 4
 
         # Build the footprint variables (longitude & latitude) data by combining and chunking the detector swath two
         # sides
@@ -659,7 +659,7 @@ class S02MSIL1ABProductConversion:
 
         # Append the footprint longitude variable to the product
         new_product[vname_detector_footprint_longitudes] = detector_footprint_longitudes_xda
-        new_product[vname_detector_footprint_longitudes].attrs = {  # type: ignore
+        new_product[vname_detector_footprint_longitudes].attrs = {
             "long_name": "The longitudes of the detector swath sides (left, right) footprint",
             "short_name": "lon",
             "dimensions": "alt side",
@@ -667,7 +667,7 @@ class S02MSIL1ABProductConversion:
 
         # Append the footprint latitude variable to the product
         new_product[vname_detector_footprint_latitudes] = detector_footprint_latitudes_xda
-        new_product[vname_detector_footprint_latitudes].attrs = {  # type: ignore
+        new_product[vname_detector_footprint_latitudes].attrs = {
             "long_name": "The latitudes of the detector swath sides (left, right) footprint",
             "short_name": "lat",
             "dimensions": "alt side",

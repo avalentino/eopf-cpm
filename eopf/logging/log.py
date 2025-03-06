@@ -49,7 +49,7 @@ class PasswordFilter(logging.Filter):
         return True
 
 
-SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret", "address"]
+SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret"]
 
 
 def obfuscate_passwords(text: str, mask: str = "****") -> str:

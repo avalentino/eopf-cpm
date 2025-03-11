@@ -100,7 +100,7 @@ I/O:
           endpoint_url : <url>
           region_name : <region>
   - id: SLICES
-    path: s3::zip::${TEST_DATA_FOLDER}
+    path: zip::${TEST_DATA_FOLDER}
     store_type: safe
     type: regex
     store_params:

@@ -9,7 +9,7 @@ from typing import Any, Iterable, Mapping, Type, Union, cast
 from xarray.core.datatree import DataTree
 from zarr.errors import GroupNotFoundError
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, EOContainer
 from eopf.common import file_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
@@ -209,10 +209,12 @@ class EORunner(ABC):
         -------
         None
         """
-        self.logger.info("Starting outputs gathering")
+        self.logger.info(f"Starting outputs gathering {outputs.keys()}")
         already_used_output_payload_io_id = []
-        for output_unit_id, data in outputs.items():
 
+        for output_unit_id, data in outputs.items():
+            self.logger.info(f"id : {output_unit_id}")
+            self.logger.info(f"data: {data}")
             output_payload_io_id: str
             pu_identifier, processing_unit_output_name, output_payload_io_id = output_unit_id.split(".")
             try:
@@ -224,11 +226,13 @@ class EORunner(ABC):
                 raise TriggerInvalidWorkflow(f"Multiple reuse of a non folder output io id : {output_payload_io_id}")
             store = output_io_param["store_class"]
             storage_options = output_io_param["store_params"]
-
-            if isinstance(data, Iterable):
+            if not isinstance(data, (EOProduct, EOContainer, DataTree)):
+                self.logger.info(f"Iterable {data}")
                 for eo_data in data:
-                    if not isinstance(eo_data, str):
+                    if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
                         self._write_single_output(eo_data, eoqc_processor, output_io_param, storage_options, store)
+            else:
+                self._write_single_output(data, eoqc_processor, output_io_param, storage_options, store)
             already_used_output_payload_io_id.append(output_payload_io_id)
 
     def _write_single_output(
@@ -239,6 +243,7 @@ class EORunner(ABC):
         storage_options: dict[str, Any],
         store: Type[EOProductStore],
     ) -> None:
+        self.logger.info(f"In single product write {output_io_param}")
         if bool(EOConfiguration().triggering__use_datatree):
             if isinstance(eo_data, DataTree):
                 eo_product = EOProduct.from_datatree(eo_data)
@@ -250,6 +255,8 @@ class EORunner(ABC):
                     f"Product type: {type(eo_data)}",
                 )
                 eo_product = cast(EOProduct, eo_data)
+        else:
+            eo_product = cast(EOProduct, eo_data)
         if output_io_param["type"] == PathType.Folder:
             if EOConfiguration().triggering__use_default_filename:
                 product_name = ""
@@ -353,11 +360,37 @@ class EORunner(ABC):
                 if "regex" not in input_product["store_params"]:
                     raise KeyError("missing regex param in store_params for regex selection")
                 product_path_list = input_product_anypath.glob(input_product["store_params"]["regex"])
+                if "multiplicity" in input_product["store_params"]:
+                    if input_product["store_params"]["multiplicity"] == "exactly_one":
+                        if len(product_path_list) != 1:
+                            raise TriggerInvalidWorkflow(
+                                f"Requested a single product for {product_id}, found {len(product_path_list)}",
+                            )
+                    elif input_product["store_params"]["multiplicity"] == "at_least_one":
+                        if len(product_path_list) == 0:
+                            raise TriggerInvalidWorkflow(f"Requested at least one product for {product_id}, found 0")
+                    elif input_product["store_params"]["multiplicity"] == "more_than_one":
+                        if len(product_path_list) < 2:
+                            raise TriggerInvalidWorkflow(
+                                f"Requested more than one product for {product_id}, found {len(product_path_list)}",
+                            )
+                    elif input_product["store_params"]["multiplicity"].isdigit():
+                        number_of_res = int(input_product["store_params"]["multiplicity"])
+                        if len(product_path_list) < number_of_res:
+                            raise TriggerInvalidWorkflow(
+                                f"Requested at least {number_of_res} product for {product_id},"
+                                f" found {len(product_path_list)}",
+                            )
+                    else:
+                        raise TriggerInvalidWorkflow(
+                            "Unknown multiplicity value : exactly_one, at_least_one,"
+                            " more_than_one or a digit requested",
+                        )
             elif input_type == PathType.Folder:
                 product_path_list = input_product_anypath.ls()
-            if len(product_path_list) == 0:
-                raise TriggerInvalidWorkflow(f"No product found for : {input_product} !!!!")
             try:
+                if len(product_path_list) == 0:
+                    raise TriggerInvalidWorkflow(f"No product found for : {input_product} !!!!")
                 if len(product_path_list) > 1:
                     io_opened_products[product_id] = []
                     for p in product_path_list:
@@ -365,12 +398,13 @@ class EORunner(ABC):
                         # Ignore type as it seems mypy doesn't detect that it is a list
                         io_opened_products[product_id].append(product)  # type: ignore
                 else:
+                    self.logger.info(f"Opening {product_path_list}")
                     io_opened_products[product_id] = self._open_input_product(
                         input_product,
                         product_path_list[0],
                         product_id,
                     )
-            except (StoreLoadFailure, EOStoreInvalidPathError, GroupNotFoundError) as err:
+            except (StoreLoadFailure, EOStoreInvalidPathError, TriggerInvalidWorkflow, GroupNotFoundError) as err:
                 if product_id in processing_workflow.requested_io_inputs:
                     raise TriggerInvalidWorkflow(
                         f"{product_id} input is requested for {processing_workflow.requested_io_inputs[product_id]}"

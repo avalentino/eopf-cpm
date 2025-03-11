@@ -889,14 +889,16 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     FOLDER_WITH_LOGGING_CONFIGS,
     FOLDER_WITH_CONFIGS,
     OUTPUT_DIR,
-    S2_MSIL2A,
 ):
     trigger_filename = "trigger.yaml"
     filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
     with open(filepath) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
-    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
+    data["I/O"]["input_products"][0]["path"] = TEST_DATA_PATH
+    data["I/O"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
+    data["I/O"]["input_products"][0]["store_type"] = "safe"
+    data["I/O"]["input_products"][0]["type"] = "regex"
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
     data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
     data["breakpoints"]["folder"] = os.path.join(

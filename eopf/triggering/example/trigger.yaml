@@ -89,7 +89,7 @@ I/O:
   # input products descriptions and access parameters
   input_products:
   - id: OLCI
-    path: zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+    path: s3::zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
     store_type: safe
     store_params:
     # storage options directly in the payload ( not recommended )
@@ -99,6 +99,20 @@ I/O:
         client_kwargs :
           endpoint_url : <url>
           region_name : <region>
+  - id: SLICES
+    path: s3::zip::${TEST_DATA_FOLDER}
+    store_type: safe
+    type: regex
+    store_params:
+      # glob regex to apply
+      regex: "S3A_OL*"
+      # storage options directly in the payload ( not recommended )
+      storage_options:
+        key: <key>
+        secret: <secret>
+        client_kwargs:
+          endpoint_url: <url>
+          region_name: <region>
   # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
   adfs: # Optional
   - id: DEM

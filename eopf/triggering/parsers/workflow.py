@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, List, Optional, Sequence, Union
+from typing import Any, Iterable, List, Optional, Sequence, Union
 
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import (
@@ -214,8 +214,8 @@ class EOProcessorWorkFlow(EOProcessingUnit):
             {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
 
         """
-        prod: dict[str, DataType] = {}
-        available_products: dict[str, DataType] = {product.name: product for product in inputs.values()}
+        prod: dict[str, DataType | Iterable[DataType]] = {}
+        available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
         if adfs is not None:
             available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
         else:

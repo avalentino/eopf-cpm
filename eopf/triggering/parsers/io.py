@@ -13,6 +13,7 @@ from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_p
 class PathType(enum.Enum):
     Filename = "filename"
     Folder = "folder"
+    Regex = "regex"
 
 
 class ProductStoreParser(EOTriggeringKeyParser, ABC):
@@ -94,7 +95,10 @@ class EOInputProductParser(ProductStoreParser):
 
     KEY = "input_products"
     MANDATORY_KEYS = ("id", "path", "store_type")
-    OPTIONAL_KEYS = ("store_params",)
+    OPTIONAL_KEYS = (
+        "store_params",
+        "type",
+    )
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)

@@ -884,6 +884,36 @@ def TRIGGER_YAML_FILE_FILLED(
 
 
 @pytest.fixture
+def TRIGGER_YAML_REGEX_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["breakpoints"]["folder"] = os.path.join(
+        OUTPUT_DIR,
+        data["breakpoints"]["folder"],
+    )
+    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
 def TRIGGER_YAML_DATATREE_FILE_FILLED(
     EMBEDED_TEST_DATA_FOLDER,
     FOLDER_WITH_LOGGING_CONFIGS,

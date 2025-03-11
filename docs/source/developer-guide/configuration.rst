@@ -166,14 +166,14 @@ When using a S3 bucket to store data (for instance data products), one can store
 specific file. To do this, apply the following steps:
 
 - Create a secrets.json file and fill it with the credentials. Here is an example of an S3 bucket configuration for the ``common`` s3 alias:
-  paste the following in the .json file and edit it with the credentials to the S3 bucket:
+  paste the following in the .json file and edit it with the credentials to the S3 bucket, it supports environment variable substitution:
 
   .. code-block:: json
 
      {
       "common": {
           "key": "YOUR_S3_BUCKET_ACCESS_KEY",
-          "secret": "YOUR_S3_BUCKET_SECRET_KEY",
+          "secret": "${YOUR_S3_BUCKET_SECRET_KEY}",
           "endpoint_url": "URL",
           "region_name": "REGION"
       }
@@ -181,6 +181,8 @@ specific file. To do this, apply the following steps:
 
   The ``common`` term is an alias that is used to identify this bucket and to recover the secret information (this alias name can be changed): this alias is then used later in the triggering functionality (:ref:`triggering <triggering-usage>`) that allows
   to chain the different components of a processor.
+
+
 
 
 - Load the secret file in the configuration :

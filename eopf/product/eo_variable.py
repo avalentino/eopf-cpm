@@ -558,10 +558,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. Masking not applied: mask_apply is False")
             return self
 
-        if self.is_masked is True:
-            self._logger.debug(f"{self.path}. Masking not applied EOVariable is already masked")
-            return self
-
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
             if FILL_VALUE in self._attrs:

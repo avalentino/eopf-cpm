@@ -238,6 +238,7 @@ def unscale_array(
     scale_factor: Optional[np.number[Any]],
     add_offset: Optional[np.number[Any]],
     target_dtype: Optional[np.dtype[Any]],
+    fill_value: Optional[np.dtype[Any]],
 ) -> tuple[da.Array, bool]:
     """
     Un-scale and/or un-offset a dask array
@@ -265,26 +266,42 @@ def unscale_array(
         if not np.issubdtype(data.dtype, np.number):
             return data, unscale_applied
 
-        # the data mask is needed to avoid unscalling masked data
+        mask_available = False
         if hasattr(data, "_meta") and isinstance(data._meta, np.ma.core.MaskedArray):
+            mask_available = True
+
+        # the data mask is needed to avoid unscalling masked data
+        if mask_available is True:
             data_mask = da.ma.getmaskarray(data)
-        else:
-            data_mask = False
 
         # unapply offset if present
         if add_offset is not None:
+            if mask_available is True:
+                data = da.subtract(data, add_offset, where=data_mask == False)  # noqa: E712
+            else:
+                data = da.subtract(data, add_offset)  # noqa: E712
             unscale_applied = True
-            data = da.subtract(data, add_offset, where=data_mask == False)  # noqa: E712
 
         # unapply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
+            if mask_available is True:
+                data = da.divide(data, scale_factor, where=data_mask == False)  # noqa: E712
+            else:
+                data = da.divide(data, scale_factor)  # noqa: E712
             unscale_applied = True
-            data = da.divide(data, scale_factor, where=data_mask == False)  # noqa: E712
 
         # make sure the unscaled data has the target_dtype if present
         if target_dtype is not None:
-            unscale_applied = True
+            if mask_available is False:
+                # replace nan with fill_value
+                if fill_value is None:
+                    fill_value = np.ma.default_fill_value(data)
+                data = da.where(da.isnan(data), fill_value, data)
+            # round to the nearest integer as encoded data should always be integers
+            if np.issubdtype(target_dtype, np.integer):
+                data = da.round(data)
             data = data.astype(target_dtype)
+            unscale_applied = True
 
         return data, unscale_applied
     except Exception as e:

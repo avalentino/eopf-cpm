@@ -842,12 +842,21 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype = self._data.dtype
                 self._logger.debug(f"{self.path}. Target dtype was not specified, using dtype of the data")
 
+        if self.is_masked is True:
+            if FILL_VALUE in self.attrs:
+                fill_value = self._attrs[FILL_VALUE]
+            elif XARRAY_FILL_VALUE in self.data.attrs:
+                fill_value = self.data.attrs[XARRAY_FILL_VALUE]
+            else:
+                fill_value = None
+
         # unscale the data
         self._data.data, unscale_applied = unscale_array(
             self._data.data,
             scale_factor=scale_factor,
             add_offset=add_offset,
             target_dtype=target_dtype,
+            fill_value=fill_value,
         )
 
         # put the scale_factor and add_offset in xarray to allow re-scalling
@@ -863,6 +872,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 scale_factor = coord.attrs.get(SCALE_FACTOR, None)
                 add_offset = coord.attrs.get(ADD_OFFSET, None)
                 target_dtype = coord.attrs.get(DTYPE, None)
+                fill_value = coord.attrs.get(FILL_VALUE, None)
                 if target_dtype is None:
                     target_dtype = coord.data.dtype
                     # use scale_factor/add_offset type as target_dtype
@@ -872,6 +882,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
+                    fill_value=fill_value,
                 )
                 if unscale_applied_on_coord is True:
                     unscale_applied = True

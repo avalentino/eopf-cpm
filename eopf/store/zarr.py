@@ -510,7 +510,7 @@ class EOZarrStore(EOProductStore):
         for var_name, var in eo_obj.variables:
             # apply mask and scale when writing
             if self._mask_and_scale is True and var.is_scaled is True:
-                var.unscale()
+                var.unscale(scale_apply=self._mask_and_scale)
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs

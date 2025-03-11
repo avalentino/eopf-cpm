@@ -1105,7 +1105,8 @@
                     "fill_value": -32768,
                     "scale_factor": 0.002,
                     "valid_min": 0,
-                    "valid_max": 4000
+                    "valid_max": 4000,
+                    "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
                     "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
@@ -2547,7 +2548,8 @@
                     "fill_value": -32768,
                     "scale_factor": 0.002,
                     "valid_min": -32767,
-                    "valid_max": 32767
+                    "valid_max": 32767,
+                    "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
                     "long_name": "gridded land surface temperature",

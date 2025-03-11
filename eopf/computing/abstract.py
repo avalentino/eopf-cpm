@@ -1,5 +1,6 @@
 import inspect
 import os.path
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
@@ -72,6 +73,7 @@ class EOProcessingStep(EOProcessingBase):
     """
 
     def __init__(self, identifier: Any = ""):
+        warnings.warn("Deprecated, we no longer enforce the use of ProcessingSteps", DeprecationWarning)
         super().__init__(identifier)
 
     @abstractmethod

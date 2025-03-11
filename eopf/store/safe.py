@@ -1078,6 +1078,7 @@ class EOSafeStore(EOProductStore):
                         **eop_kwargs,
                     )
                 elif root_node_type == "eoproduct":
+                    self._logger.info(f"url: {self.url}")
                     self._root = self._eo_init_function.init_product(
                         url=self.url,
                         name=name,

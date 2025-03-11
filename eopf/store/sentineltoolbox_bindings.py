@@ -46,7 +46,9 @@ class SentinelToolBoxSafeInit(EOSafeInit):
         **eop_kwargs: Any,
     ) -> EOProduct:
         logger = EOLogging().get_logger("eopf.store.sentineltoolbox")
-        logger.info(f"Using sentineltoolbox to load {url}")
-        dtree = eopf_interface.convert_safe_to_datatree(url, product_type=product_type, attrs=attrs, name=name)
+        logger.info(f"Using sentineltoolbox to load {url.__repr__()} : {type(url)}")
+
+        # TODO : remove the .path once sentineltoolbox stops using original_url
+        dtree = eopf_interface.convert_safe_to_datatree(url.path, product_type=product_type, attrs=attrs, name=name)
 
         return EOProduct.from_datatree(dtree)

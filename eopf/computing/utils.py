@@ -2,7 +2,6 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
 import numpy as np
-from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
 from eopf.computing import eopf_breakpoint_decorator
@@ -69,8 +68,8 @@ class EOExtractRoiUnit(EOProcessingUnit):
         # return the ROI
         ret: dict[str, DataType] = {}
         for key, eoproduct in inputs.items():
-            if isinstance(eoproduct, (EOContainer, DataTree)):
-                raise TypeError("EOContainer not allowed on this processing Unit")
+            if not isinstance(eoproduct, EOProduct):
+                raise TypeError("EOContainer/Datatree/Iterable not allowed on this processing Unit")
             ret[key] = eoproduct.subset(region=ast.literal_eval(region), reference=ref_variable)
         return ret
 
@@ -107,8 +106,9 @@ class EORechunkingUnit(EOProcessingUnit):
         """
         chunks: Dict[str, int] = kwargs["chunks"]
         for key, eoproduct in inputs.items():
-            if not isinstance(eoproduct, DataTree):
-                self.rechunk_product(eoproduct, chunks)
+            if not isinstance(eoproduct, EOProduct):
+                raise TypeError("Only EOProduct allowed on this ProcessingUnit")
+            self.rechunk_product(eoproduct, chunks)
         return inputs
 
     def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
@@ -183,8 +183,8 @@ class EOConstantUnit(EOProcessingUnit):
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
         for key, eoproduct in inputs.items():
-            if isinstance(eoproduct, (EOContainer, DataTree)):
-                raise TypeError("EOContainer not allowed on this ProcessingUnit")
+            if not isinstance(eoproduct, EOProduct):
+                raise TypeError("Only EOProduct allowed on this ProcessingUnit")
             eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))
         return inputs
 

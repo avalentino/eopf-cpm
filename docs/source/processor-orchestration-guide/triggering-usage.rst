@@ -110,7 +110,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       # input products descriptions and access parameters
       input_products:
       - id: OLCI
-        path: zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+        path: s3::zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
         store_type: safe
         store_params:
         # storage options directly in the payload ( not recommended )
@@ -120,6 +120,16 @@ The payload data is a yaml file that follows the below pattern, the following ya
             client_kwargs :
               endpoint_url : <url>
               region_name : <region>
+      - id: SLICES
+        path: zip::/mnt/1TERA/EOPF/Test_data_unit/
+        store_type: safe
+        # Optional : can be filename, folder or regex (default to filename)
+        type: regex
+        store_params:
+          # glob regex to apply
+          regex: "S3A_OL*"
+          # Optional : multiplicity of the glob : exactly_one, at_least_one, more_than_one or a digit
+          multiplicity: exactly_one
       # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
       adfs: # Optional
       - id: DEM
@@ -250,15 +260,17 @@ I/O:
     * **"input_products"**: dictionary used to identify inputs  product to use
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
+        - **"type"** : (optional, default to filename) "filename" for a single product output. "folder" to list multiple products and regex to apply a regex
         - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-        - **"store_params"** : parameters of the store see the "store_params" section
+        - **"store_params"** : parameters of the store see the "store_params" section. Must include "regex" if the type is set to regex. Can also contains "multiplicity" for regex
+
 
     * **"output_products"**: dictionary used to identify outputs product to use :
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
         - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
         - **"store_params"** : parameters of the store see the "store_params" section
-        - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
+        - **"type"** : (optional, default to filename ). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 

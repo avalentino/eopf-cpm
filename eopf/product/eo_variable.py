@@ -712,6 +712,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             else:
                 pass
 
+        # this is done to avoid scalling values equal to fill_value (masked)
+        if self.is_masked is True:
+            self.mask()
+
         # scale the data
         if isinstance(self.data.data, np.ndarray):
             # numpy scaling
@@ -838,13 +842,12 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype = self._data.dtype
                 self._logger.debug(f"{self.path}. Target dtype was not specified, using dtype of the data")
 
-        if self.is_masked is True:
-            if FILL_VALUE in self.attrs:
-                fill_value = self._attrs[FILL_VALUE]
-            elif XARRAY_FILL_VALUE in self.data.attrs:
-                fill_value = self.data.attrs[XARRAY_FILL_VALUE]
-            else:
-                fill_value = None
+        if FILL_VALUE in self.attrs:
+            fill_value = self._attrs[FILL_VALUE]
+        elif XARRAY_FILL_VALUE in self.data.attrs:
+            fill_value = self.data.attrs[XARRAY_FILL_VALUE]
+        else:
+            fill_value = None
 
         # unscale the data
         self._data.data, unscale_applied = unscale_array(

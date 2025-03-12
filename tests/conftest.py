@@ -1088,6 +1088,10 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
 
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
+    # TODO : These have been added by the conf test, unregister requirement param might be needed at some point
+    conf["foo2"] = "truc"
+    conf["foonodefaults"] = "machin"
+    conf["foo1"] = "truc"
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_parameter("logging__level", "DEBUG")
@@ -1111,6 +1115,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     yield
 
     conf.clear_loaded_configurations()
+
     eo_logging.reset()
     print("Finished log and conf setup")
 

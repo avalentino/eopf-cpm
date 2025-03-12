@@ -6,24 +6,23 @@ Scaling and masking EOVariables
 What are scaling and masking ?
 ------------------------------
 
-When we write an EOProduct on disk, the data arrays will be packed/compressed (in a specific way according to the format you want to use)
+When we write an EOProduct on disk, the data arrays could be packed/compressed/encoded (in a specific way according to the format you want to use)
 in order to limit disk space usage. Then, when you want to load your product in memory (as an EOProduct), you have to
-apply a ``masking and scaling`` process in order to recover the original unpacked data. Here are some definitions:
+apply a ``masking and scaling`` process in order to recover the original unpacked/decompressed/decoded data. Here are some definitions:
 
-- **Packed Data:** Refers to the data array as it is stored in the ZARR file, which may be in a packed/compressed representation
-  to save space.
+- **Packed Data:** Refers to the data array as it is stored on disk in a file, which may be in a packed/compressed/encoded representation
+  to save space. Usually, the packed data type is an integer.
 
-- **Unpacked Data:** Refers to the data array after it has been read from the ZARR file and decoded into its original form.
+- **Unpacked Data:** Refers to the data array after it has been read from disk, i.e. ZARR file, and unpacked/decompressed/decoded into its original form.
+  Usually, the unpacked data is a floating point number.
 
-- **Scaling:** when loading a product in memory, scaling involves converting packed data values to their corresponding unpacked (decoded)
-  values by applying scaling factors. Scaling factors are used to convert the packed integer or floating-point values stored in the file to
-  their actual physical units or meaningful values. For example, if the data is stored as packed integers with a scale factor of 0.1,
-  unpacking would involve multiplying the packed integer values by 0.1 to obtain the real original values for this data.
+- **Scaling:** involves converting packed data values to their corresponding unpacked (decoded) values by applying an offset and scale factor.
+  Scaling factors are used to convert the packed integer or floating-point values stored in the file to their actual physical units or meaningful values.
+  For example, if the data is stored as packed integers with a scale factor of 0.1, unpacking would involve multiplying the packed integer values by 0.1 to obtain the real original values for this data.
 
-- **Masking:** Masking involves applying a mask to the unpacked data to identify and handle missing or invalid values.
+- **Masking:** involves applying a mask to the unpacked data to identify and handle missing, invalid or out of range values.
   Masks are often specified using variable attributes such as fill_value, valid_min, and valid_max. These attributes are used to fill/set
-  values that are considered missing or invalid, and they are typically applied after scaling in order to identify and handle such values in
-  the unpacked data.
+  values that are considered missing, out of range or invalid.
 
 The order of operations when unpacking data is masking followed by scaling. This ensures that masked data is not scaled as it is considered invalid.
 Moreover, this is the order of operations carried by Xarray with which EOPF-CPM is compatible in reading and writing data.
@@ -31,7 +30,7 @@ Moreover, this is the order of operations carried by Xarray with which EOPF-CPM 
 How to handle scaling and masking ?
 -----------------------------------
 
-eopf-cpm provide a mechanism that allow users to apply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
+eopf-cpm provide a mechanism that allow users to apply/unapply a scaling (i.e., scaling and offsetting) and masking on a EOVariable.
 
 * :py:func:`~eopf.product.eo_variable.EOVariable.scale` function that performs scaling
 * :py:func:`~eopf.product.eo_variable.EOVariable.unscale` function that perform unscaling
@@ -44,27 +43,27 @@ Scale and mask configuration is handled through the variable attributes, they ar
 
 - ``_FillValue`` : used for masking invalid or missing values under EOVariable._data.attrs (Xarray specific attributes).
 - ``fill_value`` : used for masking invalid or missing values under EOVariable._attrs (EOVariable specific attributes).
-- ``valid_min`` : used for masking values that are less than it, values of the packed data.
-- ``valid_max`` : used for masking values that are bigger than it, values of the packed data.
-- ``scale_factor`` : scaling factor to apply/unapply.
-- ``add_offset`` : used for offsetting/unoffsetting after/before applying the scale factor.
+- ``valid_min`` : used for masking values that are strictly smaller than it, values of the packed data.
+- ``valid_max`` : used for masking values that are strictly bigger than it, values of the packed data.
+- ``scale_factor`` : scaling factor to apply/un-apply.
+- ``add_offset`` : used for offsetting/un-offsetting after/before applying the scale factor.
 - ``eopf_target_dtype`` : used to specify the decoded/unpacked data type
 - ``dtype`` : used to specify the encoded/packed data type
-- ``eopf_is_scaled`` : present under EOVariable.attrs if scalling was already applied on the EOVariable
+- ``eopf_is_scaled`` : present under EOVariable.attrs if scaling was already applied on the EOVariable
 - ``eopf_is_masked`` : present under EOVariable.attrs if masking was already applied on the EOVariable
 
 The scaling is applied automatically on the EOVariable if one of the ``scale_factor``, ``add_offset`` or ``eopf_target_dtype`` attributes are present in the ``EOVariable._data.attrs`` (Xarray attrs).
 Masking is   applied automatically on the EOVariable if one of ``valid_min``, ``valid_max``, ``fill_value`` or ``_FillValue``  attributes are present in the ``EOVariable._attrs`` or if ``_FillValue is under EOVariable._data.atrs (Xarray attrs).
-Note that if the ``_FillValue`` is not provided as a parameter or available in EOVariable attributes a default value is computed via ``numpy.ma.default_fill_value`` for the specific data type of the EOVariable.
+If the fill value is not provided as a parameter or available in EOVariable attributes a default value is computed via ``numpy.ma.default_fill_value`` for the specific data type of the EOVariable.
 Scaling/unscaling and masking can also be applied manually by the user, via calling the above mentioned methods
 
 The coordinates are also scaled (or un-scaled) based on their ``scale_factor`` and ``add_offset`` attributes, if either is present.
 The coordinates are also masked as per their ``fill_value``, ``valid_min`` and ``valid_max`` attributes, if attributes are present. If not, the fill_value is automatically set to numpy default fill value for coordinate data type.
-Masking is applied on all coordinates except index coordinates, at EOVariable masking.
+Masking is applied on all coordinates asociated to an EOVariable except index coordinates, at EOVariable masking.
 
 One can check if an EOVariable is masked or scaled via the following functions:
-- ``is_masked`` : return True if ``eopf_is_scaled`` is among EOVariable._attrs else False
-- ``is_scaled`` : return True if ``eopf_is_masked` is among EOVariable._attrs else False
+- ``is_masked`` : return True if ``eopf_is_scaled`` is among EOVariable.attrs else False
+- ``is_scaled`` : return True if ``eopf_is_masked` is among EOVariable.attrs else False
 
 Default behavior
 ~~~~~~~~~~~~~~~~~
@@ -75,10 +74,12 @@ However, the user has the capability to change the default behavior in two ways:
 - via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__mask_and_scale``, this parameter being on by default.
 - via mappings, where the user can individually add or remove scaling and masking attributes.
 - via ``mask_and_scale`` parameter passed to EOPF Stores, i.e. ``EOSafeStore``, ``EOZarrStore``.
-- via ``mask_and_scale`` parameter passed to ``convert`` function from ``eopf.store.convert``.
+- via ``mask_and_scale`` parameter passed in ``source_store_kwargs`` or ``target_store_kwargs`` to ``convert`` function from ``eopf.store.convert``.
 - via the ``scale_apply`` and ``mask_apply`` parameter of scaling and masking functions, needs code changes.
 
-Default behaviour for masking is provide an array with masked values replaced by ``numpy.nan``.
+Default behavior for ``convert`` si to produce encoded/packed data; no masking and scaling is carried. However, this can be changed via source/target store kwargs
+
+Default behavior for masking is provide an array with masked values replaced by ``numpy.nan``.
 However, the user has the capability to change the default and obtain ``numpy.MaskedArray``, with data and mask fields, via:
 - via the "EOConfiguration", where one can globally turn on or off the scaling and masking via ``product__create_mask``, this parameter is off by default.
 - via the ``create_mask`` parameter of the EOVariable ``mask`` function.
@@ -86,17 +87,14 @@ However, the user has the capability to change the default and obtain ``numpy.Ma
 Usage scenarios
 ~~~~~~~~~~~~~~~~~
 
-- A user wants to convert legacy products and store the products as decoded/unpacked, nothing to do.
-- A user wants to convert legacy products and store the products as encoded/packed. Set the ``mask_and_scale`` in the "EOConfiguration" to false.
-- A user wants to open a legacy product as EOProduct as decoded/unpacked, make some operations over selected variables, and then write the EOProduct to disk as encoded/packed.
-    - set ``mask_and_scale`` under "EOConfiguration" to false
-    - open legacy product with "EOSafeStore"
-    - call ``mask`` and ``scale`` on the selected EOVariables
-    - apply user operations
-    - call  ``unscale`` on the selected EOVariables
-    - write the EOProduct with the "EOZarrStore", or any other store
+- A user wants to load a product (packed) as decoded/unpacked EOProduct, nothing to do.
+- A user wants to open a product (packed) as encoded/packed EOProduct. Set the ``mask_and_scale`` parameter of the EOStore producing the EOProduct to false
+- A user wants to convert a legacy product (packed) and store the product as encoded/packed, nothing to do.
+- A user wants to convert a legacy product (packed) and store the product as decoded/un-packed. Set the ``mask_and_scale`` parameter of ``source_store_kwargs`` to False and pass the kwargs to ``convert``.
+- A user wants to open a product as decoded/unpacked EOProduct , make some operations over selected variables, and then write the EOProduct to disk as encoded/packed, nothing to do.
 
-
+Note that the EOSafeStore and EOZarrStore are not able to mask and scale an EOProduct for writing purposes, only to un-scale.
+Thus, if one wants to write a product as decoded/unpacked the input EOProduct needs to be decoded/unpacked and set the ``mask_and_scale`` parameter of the EOStore to False.
 
 Usage examples
 ~~~~~~~~~~~~~~~~~
@@ -239,7 +237,7 @@ Having the flag as False, it will not apply the masking and scaling when convert
     url_zarr = "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002_new.zarr/"
 
     # convert from a legacy product to zarr format with passing the parameter for mask and scale
-    convert(url, url_zarr, mask_and_scale=False)
+    convert(url, url_zarr)
 
 Example for EOZarrStore:
 

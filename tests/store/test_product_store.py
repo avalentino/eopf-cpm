@@ -78,13 +78,19 @@ def zarr_file(OUTPUT_DIR: str):
     root["coordinates"].create_group("grid")
     root["coordinates"].create_group("tie_point")
     xarray.Dataset(
-        {"radiance": (("rows", "columns"), np.zeros((2, 3))), "orphan": (("depths", "length"), np.zeros((2, 3)))},
+        {
+            "radiance": (("rows", "columns"), np.zeros((2, 3))),
+            "orphan": (("depths", "length"), np.zeros((2, 3))),
+        },
     ).to_zarr(
         store=f"{file_name}/coordinates/grid",
         mode="a",
     )
     xarray.Dataset(
-        {"radiance": (("rows", "columns"), np.zeros((2, 3))), "orphan": (("depths", "length"), np.zeros((2, 3)))},
+        {
+            "radiance": (("rows", "columns"), np.zeros((2, 3))),
+            "orphan": (("depths", "length"), np.zeros((2, 3))),
+        },
     ).to_zarr(
         store=f"{file_name}/coordinates/tie_point",
         mode="a",
@@ -99,7 +105,10 @@ def zarr_file(OUTPUT_DIR: str):
 
     xarray.Dataset(
         {
-            "polarian": xarray.DataArray([[12, 4], [3, 8]], attrs={dims: ["rows", "dim2"], eova: {shn: "alt_pol"}}),
+            "polarian": xarray.DataArray(
+                [[12, 4], [3, 8]],
+                attrs={dims: ["rows", "dim2"], eova: {shn: "alt_pol"}},
+            ),
             "cartesian": xarray.DataArray(
                 [[5, -3], [-55, 66]],
                 attrs={dims: ["rows", "dim2"], eova: {shn: "alt_cart"}},
@@ -109,7 +118,10 @@ def zarr_file(OUTPUT_DIR: str):
     xarray.Dataset(
         {
             "polarian": xarray.DataArray([[1, 2], [3, 4]], attrs={dims: ["rows", "dim2"], eova: {shn: "lat_pol"}}),
-            "cartesian": xarray.DataArray([[9, 7], [-12, 81]], attrs={dims: ["rows", "dim2"], eova: {shn: "lat_cart"}}),
+            "cartesian": xarray.DataArray(
+                [[9, 7], [-12, 81]],
+                attrs={dims: ["rows", "dim2"], eova: {shn: "lat_cart"}},
+            ),
         },
     ).to_zarr(store=f"{file_name}/measurements/geo_position/latitude", mode="a")
     xarray.Dataset(
@@ -132,7 +144,10 @@ def zarr_file(OUTPUT_DIR: str):
 def zarr_container_written_on_disk(OUTPUT_DIR: str):
     file_name = f"file://{os.path.join(OUTPUT_DIR, )}"
     with EOZarrStore(url=file_name).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        container = EOContainer("test", attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}})
+        container = EOContainer(
+            "test",
+            attrs={"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}},
+        )
         attrs = {
             "stac_discovery": {
                 "properties": {
@@ -241,41 +256,40 @@ def test_update_product_from_local_workers(dask_context, OUTPUT_DIR, zarr_file: 
 
 
 # to be re-added after the dask image has been update with the new version of xarray
-# @pytest.mark.real_s3
-# @pytest.mark.only_ci
-# @pytest.mark.unit
-# def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str):
-#     path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
-#     url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
-#     remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
+@pytest.mark.real_s3
+@pytest.mark.only_ci
+@pytest.mark.unit
+def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str):
+    path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
+    url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
+    remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
+    in_store = EOZarrStore(url=zarr_file)
+    in_store.open()
+    eop = in_store.load()
 
-#     in_store = EOZarrStore(url=zarr_file)
-#     in_store.open()
-#     eop = in_store.load()
+    # only for initialization
+    with EOZarrStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+        st["test_update_product_from_remote_workers"] = eop
 
-#     # only for initialization
-#     with EOZarrStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-#         st["test_update_product_from_remote_workers"] = eop
+    in_store.close()
 
-#     in_store.close()
+    # choose a random value for this test
+    rand_value = random.random()
+    data_array = xarray.DataArray(
+        data=np.full((6, 3), rand_value, dtype="float64"),
+        coords={"rows": np.arange(6), "columns": np.arange(3)},
+        dims=["rows", "columns"],
+    )
+    data_da = data_array.chunk({"rows": 2})
+    chunked_var = EOVariable(data=data_da, dims=["rows", "columns"])
 
-#     # choose a random value for this test
-#     rand_value = random.random()
-#     data_array = xarray.DataArray(
-#         data=np.full((6, 3), rand_value, dtype="float64"),
-#         coords={"rows": np.arange(6), "columns": np.arange(3)},
-#         dims=["rows", "columns"],
-#     )
-#     data_da = data_array.chunk({"rows": 2})
-#     chunked_var = EOVariable(data=data_da, dims=["rows", "columns"])
+    with EOZarrStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
+        st["measurement/chunked_var"] = chunked_var
 
-#     with EOZarrStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
-#         st["measurement/chunked_var"] = chunked_var
-
-#     # check the written zarr
-#     with EOZarrStore(url=remote_zarr_path).open() as st:
-#         product = st.load()
-#         assert np.all(np.array(product.measurement["chunked_var"].data) == rand_value)
+    # check the written zarr
+    with EOZarrStore(url=remote_zarr_path).open() as st:
+        product = st.load()
+        assert np.all(np.array(product.measurement["chunked_var"].data) == rand_value)
 
 
 @pytest.mark.unit
@@ -468,9 +482,24 @@ def validate_zarr_product_load(product):
     assert_contain(product, "measurements", EOGroup)
     assert product["measurements"].attrs["description"] == "measurements Data Group"
     assert_contain(product.measurements, "geo_position", EOGroup, "/measurements/")
-    assert_contain(product.measurements.geo_position, "altitude", EOGroup, "/measurements/geo_position/")
-    assert_contain(product.measurements.geo_position, "latitude", EOGroup, "/measurements/geo_position/")
-    assert_contain(product.measurements.geo_position, "longitude", EOGroup, "/measurements/geo_position/")
+    assert_contain(
+        product.measurements.geo_position,
+        "altitude",
+        EOGroup,
+        "/measurements/geo_position/",
+    )
+    assert_contain(
+        product.measurements.geo_position,
+        "latitude",
+        EOGroup,
+        "/measurements/geo_position/",
+    )
+    assert_contain(
+        product.measurements.geo_position,
+        "longitude",
+        EOGroup,
+        "/measurements/geo_position/",
+    )
     assert_contain(
         product.measurements.geo_position.altitude,
         "polarian",
@@ -865,7 +894,10 @@ def test_read_real_s3_not_found(store: Type[EOProductStore], path: str, open_kwa
     ],
 )
 def test_write_real_s3(dask_context, w_store: type, w_path: str, w_kwargs: dict[str, Any]):
-    in_path = AnyPath(f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip", **S3_CONFIG_REAL)
+    in_path = AnyPath(
+        f"zip::{S3_TEST_DATA_PROTOCOL}://{S3_TEST_DATA_PATH}/olci_zarr_test.zip",
+        **S3_CONFIG_REAL,
+    )
     in_store = EOZarrStore(in_path)
     in_store.open()
     eop = in_store.load()

@@ -188,8 +188,8 @@ class EOProcessParser(ParseLoader):
 
 def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
-    s3_alias = store_params.get("s3_secret_alias", None)
-    storage_options: Optional[dict[str, Any]] = store_params.get("storage_options", None)
+    s3_alias = store_params.pop("s3_secret_alias", None)
+    storage_options: Optional[dict[str, Any]] = store_params.pop("storage_options", None)
     if s3_alias is not None:
         s3_cloud = EOConfiguration().secrets(s3_alias)
         if (
@@ -200,15 +200,15 @@ def parse_store_params(store_params: dict[str, Any]) -> dict[str, Any]:
         ):
             raise MissingConfigurationParameterError
 
-        return {
-            "storage_options": {
-                "key": s3_cloud["key"],
-                "secret": s3_cloud["secret"],
-                "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
-            },
+        store_params["storage_options"] = {
+            "key": s3_cloud["key"],
+            "secret": s3_cloud["secret"],
+            "client_kwargs": {"endpoint_url": s3_cloud["endpoint_url"], "region_name": s3_cloud["region_name"]},
         }
     elif storage_options is not None:
-        return {"storage_options": expand_env_var_in_dict(storage_options)}
+        store_params["storage_options"] = expand_env_var_in_dict(storage_options)
     else:
         # nothing provided
-        return {"storage_options": {}}
+        store_params["storage_options"] = {}
+
+    return store_params

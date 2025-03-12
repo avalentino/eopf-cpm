@@ -135,8 +135,8 @@ If you want to use an additional configuration file, apply the following steps:
     .. jupyter-execute::
         :hide-output:
 
-        # Edit this line with the name of your logger and its path
-        EOLogging().register_cfg("logging_proto_s2_msi", osp.join(PATH_TO_YOUR_CONFIG_FILES, "logging_conf", "logging_proto_s2_msi.json"))
+       # Edit this line with the name of your logger and its path
+       EOLogging().register_cfg("logging_proto_s2_msi", osp.join(PATH_TO_YOUR_CONFIG_FILES, "logging_conf", "logging_proto_s2_msi.json"))
 
   * If you want to register all configurations files from a configuration folder, use :py:meth:`~eopf.logging.log.EOLogging.register_cfg_dir`:
 

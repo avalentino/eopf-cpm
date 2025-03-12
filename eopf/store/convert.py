@@ -43,6 +43,8 @@ def convert(
 
     Parameters
     ----------
+    target_path: AnyPath|str
+        file system path. If doesn't contains extension '.zarr' will use the default_filename_convention
     source_path: AnyPath|str
         file system path to an existing product
     source_path: AnyPath|str

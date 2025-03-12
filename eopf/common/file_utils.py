@@ -296,6 +296,7 @@ class AnyPath:
         Return a copy of this object
         """
         out = type(self)("")
+        out._original_url = self._original_url
         out._path = self._path
         out._fs = self._fs
         out._parent = self._parent

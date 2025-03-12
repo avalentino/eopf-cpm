@@ -334,8 +334,7 @@ Use an existing processor with your product
 -------------------------------------------
 
 To launch an existing processor, the easiest option is to run a triggering file (that we will call a ``job order``): it is a ``yaml``
-file designed to chain the different part of the processors (:py:class:`~eopf.computing.abstract.EOProcessingUnit` and
-:py:class:`~eopf.computing.abstract.EOProcessingStep`).
+file designed to chain the different part of the processors (:py:class:`~eopf.computing.abstract.EOProcessingUnit`).
 
 In order to have a concrete example, we advise you to launch the
 `S2-MSI-L1  <https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example/>`_ processor (which is a demonstration

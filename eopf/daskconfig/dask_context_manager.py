@@ -9,6 +9,7 @@ from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.exceptions import TriggeringConfigurationError
+from eopf.exceptions.errors import DaskClusterNotFound
 from eopf.logging.log import EOLogging
 
 
@@ -201,32 +202,38 @@ class DaskContext:
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
             auth_kwargs = self._cluster_config.pop("auth", {})
-            workers = self._cluster_config.pop("workers", 1)
+            n_workers = self._cluster_config.pop("n_workers", None)
             auth_type = auth_kwargs.pop("type")
             dask.config.set(gateway__auth__kwargs=auth_kwargs)
             auth = get_auth(auth_type)
             # setup gateway
             gateway_url = self._cluster_config.pop("address")
             gateway = Gateway(address=gateway_url, auth=auth)
-            available_clusters = gateway.list_clusters()
             # reuse existing cluster ?
             previous_cluster_name = self._cluster_config.pop("reuse_cluster", None)
-            if previous_cluster_name is not None and any(
-                previous_cluster_name == cluster.name for cluster in available_clusters
-            ):
-                self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
-                self._logger.debug(
-                    f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
-                )
-                cluster = gateway.connect(previous_cluster_name)
+            if previous_cluster_name is not None:
+                available_clusters = gateway.list_clusters()
+                if any(previous_cluster_name == cluster.name for cluster in available_clusters):
+                    self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
+                    self._logger.debug(
+                        f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
+                    )
+                    cluster = gateway.connect(previous_cluster_name)
+                else:
+                    raise DaskClusterNotFound(f"Previous cluster not found on the gateway : {previous_cluster_name}")
             else:
                 self._logger.info(f"Creating new cluster with config {self._cluster_config}")
                 cluster = gateway.new_cluster(**self._cluster_config)
             # scale the cluster
-            if isinstance(workers, int):
-                cluster.scale(workers)
-            elif isinstance(workers, dict):
-                cluster.adapt(**workers)
+            if n_workers is not None:
+                if isinstance(n_workers, int):
+                    cluster.scale(n_workers)
+                elif isinstance(n_workers, dict):
+                    cluster.adapt(
+                        minimum=n_workers["minimum"],
+                        maximum=n_workers["maximum"],
+                        active=n_workers.get("active", True),
+                    )
             self._cluster = cluster
         except ModuleNotFoundError:
             raise PackageNotFoundError("Package dask_gateway should be installed.")
@@ -251,7 +258,7 @@ class DaskContext:
         self._logger.info(f"DASK Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.__enter__()
-
+        self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         if self._performance_report:
             self._performance_report.__enter__()
         return self

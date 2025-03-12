@@ -31,34 +31,15 @@ The main steps to build a processor are:
 Definition of the main components of a processor
 ------------------------------------------------
 
-EOPF-CPM provide distinct concepts, :py:class:`~eopf.computing.abstract.EOProcessingStep` and
-:py:class:`~eopf.computing.abstract.EOProcessingUnit`, that are used at different processing levels:
+EOPF-CPM provide the concept of :py:class:`~eopf.computing.abstract.EOProcessingUnit`
 
-
-
-* :py:class:`~eopf.computing.abstract.EOProcessingStep`:
-
-  This class provides a simple interface to write low-level algorithm (working with
-  :py:class:`~numpy.ndarray`) being part of a processor. A processing step can take one or many numpy arrays in input and provides
-  one output. The content of the algorithm has to be defined in the :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method  of the processing step.
-  The :py:meth:`~eopf.computing.abstract.EOProcessingStep.apply` method is compatible with Dask
-  `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ and
-  `map_overlap <https://docs.dask.org/en/latest/generated/dask.array.map_overlap.html>`_ functions (that can be used in
-  :py:class:`~eopf.computing.abstract.EOProcessingUnit`) for easy integration if needed but some algorithms might not be Dask
-  compatible by essence. If an overlap is needed, it is the caller that is in charge of defining it and providing the overlap
-  information as arguments (kwargs).
-
-  .. note::
-
-      Algorithms defined in a processing step should not be tied to Dask and should be executable in standalone without any
-      additional context.
 
 
 * :py:class:`~eopf.computing.abstract.EOProcessingUnit`:
 
-  This interface is in charge of taking one or multiple EOProducts in input and
+  This interface is in charge of taking one or multiple EOProducts or EOContainer in input and
   generates an updated version of this product in output. To do so, a processing unit can be composed with one or many
-  :py:class:`~eopf.computing.abstract.EOProcessingStep` implementing specific algorithms.
+  sub processing unit or function implementing specific algorithms.
   The :py:class:`~eopf.computing.abstract.EOProcessingUnit` can make use of Dask to orchestrate the computation but it is not
   mandatory: using Dask is up to the developer choices and aims.
   Please note that the input EOProduct contains Dask Arrays as variables and a call of the Dask
@@ -108,7 +89,6 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       from eopf.computing.abstract import ADF, EOProcessingUnit
       from eopf.logging import EOLogging
 
-      from eopf.computing.abstract import EOProcessingStep
       from eopf.product.utils.eoobj_utils import copy_variable
 
 - Now, create a new :py:class:`~eopf.product.eo_product.EOProduct`:
@@ -263,26 +243,21 @@ Create the processing units and processing steps
 - Then, one can build the second processing unit that is used to sum two EOVariables.
 
   If one wishes to implement an algorithm that can be reused in several processors, then one can implement
-  a class that inherits from the class :py:class:`~eopf.computing.abstract.EOProcessingStep`. This allows to compartmentalize a
+  this function in a generic manner and put it in a common module. This allows to compartmentalize a
   specific algorithm from the rest of the processor and thus to provide modular building blocks for the various processing stages.
 
-  Example of a simple processing step (inside the processing unit) that sums two EOVariables of the input
+  Example of a simple processing function (inside the processing unit) that sums two EOVariables of the input
   EOProduct:
 
   .. jupyter-execute::
 
-      # Implementation of the processing steps
-      class ProcessVariablesStep(EOProcessingStep):
-          def __init__(self):
-              # Apply eopf-cpm logging configuration if necessary
-              self._log = EOLogging().get_logger(name="proto_s3_olci")
-
-          def apply(self, sensor1:np.ndarray, sensor2:np.ndarray) -> np.ndarray:  # type: ignore
-              """
-              Implement a very basic computation as an example: both sensor values are added together
-              """
-              result = sensor1 + sensor2
-              return result
+      # Implementation of function
+      def sum_of_two(sensor1:np.ndarray, sensor2:np.ndarray) -> np.ndarray:  # type: ignore
+          """
+          Implement a very basic computation as an example: both sensor values are added together
+          """
+          result = sensor1 + sensor2
+          return result
 
 
   Define the processing unit that uses the processing step:
@@ -310,9 +285,8 @@ Create the processing units and processing steps
               sensor1_data =  cast(da.Array,my_eoproduct.measurements.image.sensor1.data.data)
               sensor2_data =  cast(da.Array,my_eoproduct.measurements.image.sensor2.data.data)
 
-              # Instantiate the processing step
-              process_variable_step = ProcessVariablesStep()
-              final_data = da.map_blocks(process_variable_step.apply, sensor1_data, sensor2_data, dtype=np.dtype("int16")).compute()
+              # Use the function
+              final_data = da.map_blocks(sum_of_two, sensor1_data, sensor2_data, dtype=np.dtype("int16")).compute()
               # Create the output product for this processing unit
               result = EOProduct("my_eoproduct_after_processvariable_unit")
 
@@ -332,10 +306,9 @@ Create the processing units and processing steps
   |br| Here are the main steps of this processing unit:
 
   * Extract the chosen variables for the computation
-  * Instantiate the processing step
   * Use the Dask `map_blocks  <https://docs.dask.org/en/stable/generated/dask.array.map_blocks.html>`_ method which
     allows to map the function across all blocks of a Dask array and thus to parallelize the process.
-    In this Dask method, one has to specify the :py:class:`~eopf.computing.abstract.EOProcessingStep` object.
+    In this Dask method, one has to specify the function to use.
   * Create a new output EOProduct (because one cannot make any changes directly on the input EOProduct)
     and fill it with the necessary variables to be used (including the new variable ``final_data`` returned by the Dask processing).
     One can also copy variables from the input product and paste them into the new product if necessary.

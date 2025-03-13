@@ -140,6 +140,8 @@ def test_requested_params_description(clean_conf, CONFIGURATION_FOLDER):
             "description": "foobar",
         }
         EOConfiguration().clear_loaded_configurations()
+        config["foo2"] = "truc"
+        config["foo1"] = "truc"
 
 
 @pytest.mark.unit
@@ -156,6 +158,8 @@ def test_register_parameter_with_default(
     assert "foo2" in config.mandatory_list()
     assert "foo3" in config.optional_list()
     EOConfiguration().clear_loaded_configurations()
+    config["foo2"] = "truc"
+    config["foo1"] = "truc"
 
 
 @pytest.mark.unit
@@ -176,3 +180,6 @@ def test_register_parameter_no_default(
     config["foo1"] = "truc"
     config.validate_mandatory_parameters()
     EOConfiguration().clear_loaded_configurations()
+    config["foo2"] = "truc"
+    config["foonodefaults"] = "machin"
+    config["foo1"] = "truc"

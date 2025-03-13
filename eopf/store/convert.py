@@ -79,8 +79,8 @@ def convert(
     if mask_and_scale is None:
         mask_and_scale = eopf_config.get("product__mask_and_scale")
 
-    source_fspath: AnyPath = AnyPath.cast(url=source_path, kwargs=source_store_kwargs)
-    target_fspath: AnyPath = AnyPath.cast(url=target_path, kwargs=target_store_kwargs)
+    source_fspath: AnyPath = AnyPath.cast(url=source_path, **source_store_kwargs)
+    target_fspath: AnyPath = AnyPath.cast(url=target_path, **target_store_kwargs)
 
     # determine the source store
     source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
@@ -164,11 +164,11 @@ def convert(
                 source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
 
         # when creating the eop the data should be kept as on disk
-        if "mask_and_scale" not in source_store_kwargs:
-            source_store_kwargs["mask_and_scale"] = mask_and_scale
+        if "mask_and_scale" in source_store_kwargs:
+            mask_and_scale = source_store_kwargs.pop("mask_and_scale")
 
         # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath.path, **source_store_kwargs)
+        source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
         eop: EOProduct | EOContainer | EOGroup = source_store.load()
         source_store.close()
@@ -176,11 +176,13 @@ def convert(
         LOGGER.info(f"EOProduct {eop} successfully loaded, starting to write")
 
         # when writing the eop the data should be kept as on disk
-        if "mask_and_scale" not in target_store_kwargs:
-            target_store_kwargs["mask_and_scale"] = False
+        if "mask_and_scale" in target_store_kwargs:
+            mask_and_scale = target_store_kwargs["mask_and_scale"]
+        else:
+            mask_and_scale = False
 
         # write the EOProduct with the target_store at the target_path
-        target_store = target_store_class(output_dir, **target_store_kwargs)
+        target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)
         target_store.open(mode=OpeningMode.CREATE_OVERWRITE)
         target_store[product_name] = eop
         target_store.close()

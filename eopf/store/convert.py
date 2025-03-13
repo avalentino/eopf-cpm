@@ -34,6 +34,7 @@ def convert(
     source_path: AnyPath | str,
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
+    mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
 ) -> None:
@@ -49,6 +50,8 @@ def convert(
         the product will be placed under the dir and named via the default_filename_convention
     target_format: EOProductFormat
         format in which the source product will be converted
+    mask_and_scale: Optional[bool]
+        mask and scale the output product
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}
@@ -72,6 +75,9 @@ def convert(
     product_name: str
 
     eopf_config = EOConfiguration()
+
+    if mask_and_scale is None:
+        mask_and_scale = eopf_config.get("product__mask_and_scale")
 
     source_fspath: AnyPath = AnyPath.cast(url=source_path, kwargs=source_store_kwargs)
     target_fspath: AnyPath = AnyPath.cast(url=target_path, kwargs=target_store_kwargs)
@@ -159,7 +165,7 @@ def convert(
 
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" not in source_store_kwargs:
-            source_store_kwargs["mask_and_scale"] = False
+            source_store_kwargs["mask_and_scale"] = mask_and_scale
 
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath.path, **source_store_kwargs)

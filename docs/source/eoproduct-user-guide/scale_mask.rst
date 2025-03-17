@@ -24,8 +24,10 @@ apply a ``masking and scaling`` process in order to recover the original unpacke
   Masks are often specified using variable attributes such as fill_value, valid_min, and valid_max. These attributes are used to fill/set
   values that are considered missing, out of range or invalid.
 
-The order of operations when unpacking data is masking followed by scaling. This ensures that masked data is not scaled as it is considered invalid.
-Moreover, this is the order of operations carried by Xarray with which EOPF-CPM is compatible in reading and writing data.
+.. note::
+
+    The order of operations when unpacking data is masking followed by scaling. This ensures that masked data is not scaled as it is considered invalid.
+    Moreover, this is the order of operations carried by Xarray with which EOPF-CPM is compatible in reading and writing data.
 
 How to handle scaling and masking ?
 -----------------------------------
@@ -77,7 +79,7 @@ However, the user has the capability to change the default behavior in two ways:
 - via ``mask_and_scale`` parameter passed in ``source_store_kwargs`` or ``target_store_kwargs`` to ``convert`` function from ``eopf.store.convert``.
 - via the ``scale_apply`` and ``mask_apply`` parameter of scaling and masking functions, needs code changes.
 
-Default behavior for ``convert`` si to produce encoded/packed data; no masking and scaling is carried. However, this can be changed via source/target store kwargs
+Default behavior for ``convert`` is to produce encoded/packed data; no masking and scaling is carried. However, this can be changed via source/target store kwargs
 
 Default behavior for masking is provide an array with masked values replaced by ``numpy.nan``.
 However, the user has the capability to change the default and obtain ``numpy.MaskedArray``, with data and mask fields, via:
@@ -87,14 +89,20 @@ However, the user has the capability to change the default and obtain ``numpy.Ma
 Usage scenarios
 ~~~~~~~~~~~~~~~~~
 
-- A user wants to load a product (packed) as decoded/unpacked EOProduct, nothing to do.
+- A user wants to load a product (packed) as decoded/unpacked EOProduct, nothing to do (default behavior).
 - A user wants to open a product (packed) as encoded/packed EOProduct. Set the ``mask_and_scale`` parameter of the EOStore producing the EOProduct to false
-- A user wants to convert a legacy product (packed) and store the product as encoded/packed, nothing to do.
-- A user wants to convert a legacy product (packed) and store the product as decoded/un-packed. Set the ``mask_and_scale`` parameter of ``source_store_kwargs`` to False and pass the kwargs to ``convert``.
-- A user wants to open a product as decoded/unpacked EOProduct , make some operations over selected variables, and then write the EOProduct to disk as encoded/packed, nothing to do.
+- A user wants to ``convert`` a legacy product (packed) and store the product as encoded/packed, nothing to do (default behavior).
+- A user wants to ``convert`` a legacy product (packed) and store the product as decoded/un-packed. Set the ``mask_and_scale`` parameter to False..
+- A user wants to open a product as decoded/unpacked EOProduct , make some operations over selected variables, and then write the EOProduct to disk as encoded/packed, nothing to do (default behavior).
 
-Note that the EOSafeStore and EOZarrStore are not able to mask and scale an EOProduct for writing purposes, only to un-scale.
-Thus, if one wants to write a product as decoded/unpacked the input EOProduct needs to be decoded/unpacked and set the ``mask_and_scale`` parameter of the EOStore to False.
+.. note::
+
+    The default Xarray behavior is to decode the data upon reading, that is ``decode_cf`` parameter is True if not specified otherwise.
+
+.. note::
+
+    Note that the EOZarrStore is not able to mask and scale an EOProduct for writing purposes, the input EOProduct would be
+    Thus, if one wants to write a product as decoded/unpacked, the input EOProduct needs to be decoded/unpacked.
 
 Usage examples
 ~~~~~~~~~~~~~~~~~

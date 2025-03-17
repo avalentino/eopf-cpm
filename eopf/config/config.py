@@ -5,12 +5,12 @@ import logging
 import os
 import threading
 from collections.abc import MutableMapping
-from pathlib import Path
 from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 
 import toml
 import yaml
 
+from eopf.common.constants import EOPF_CPM_DEFAULT_CONFIG_FILE
 from eopf.common.functions_utils import expand_env_var_in_dict
 from eopf.common.type_utils import Singleton
 from eopf.exceptions.errors import (
@@ -30,8 +30,6 @@ class ConfigFileType(enum.Enum):
     YAML = ".yaml"
 
 
-DEFAULT_CFG_DIR: Path = Path(__file__).parent / "default"
-DEFAULT_CONFIG_FILE = os.path.join(DEFAULT_CFG_DIR, "eopf.toml")
 SUB_DICT_SEPARATOR = "__"
 ENVIRON_PREFIX = "EOPF_"
 
@@ -96,7 +94,7 @@ class EOConfiguration(metaclass=Singleton):
                     f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
                 )
         else:
-            self.load_file(DEFAULT_CONFIG_FILE)
+            self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE.path)
 
     def __getattr__(self, item: str) -> Any:
         try:

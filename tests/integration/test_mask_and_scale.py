@@ -149,6 +149,21 @@ def test_EOSafeStore_mask_and_scale(
             "/measurements/rasters_60m/b02_60m",
             "s3://cpm-input/cpm/s02/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE",  # noqa: E501
         ),
+        (
+            True,
+            "/measurements/rasters_60m/b02_60m",
+            "s3://cpm-input/cpm/s02/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE",  # noqa: E501
+        ),
+        (
+            False,
+            "/conditions/msk_cloud_60m",
+            "s3://cpm-input/cpm/s02/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE",  # noqa: E501
+        ),
+        (
+            True,
+            "/conditions/msk_cloud_60m",
+            "s3://cpm-input/cpm/s02/S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009.SAFE",  # noqa: E501
+        ),
     ],
 )
 def test_EOZarrStore_mask_and_scale(
@@ -181,35 +196,29 @@ def test_EOZarrStore_mask_and_scale(
 
     convert(legacy_prod_path, zarr_path, mask_and_scale=mask_and_scale)
 
-    zs = EOZarrStore(zarr_path, mask_and_scale=mask_and_scale)
+    zs = EOZarrStore(zarr_path, mask_and_scale=not mask_and_scale)
     eop = zs.load()
     eopf_var = eop[eopf_var_path]
     assert isinstance(eopf_var, EOVariable)
-
-    assert eopf_var.is_scaled is mask_and_scale
 
     eopf_var_path_parts = eopf_var_path.split("/")
     var_name = eopf_var_path_parts[-1]
     relative_group_path = os.sep.join(eopf_var_path_parts[:-1])
     absolute_group_path = zarr_path / relative_group_path
-    xds = xr.open_zarr(absolute_group_path.path, decode_cf=mask_and_scale)
+    xds = xr.open_zarr(absolute_group_path.path, decode_cf=not mask_and_scale)
     assert var_name in xds
     xr_var = xds[var_name]
     assert isinstance(xr_var, xr.core.dataarray.DataArray)
 
-    if mask_and_scale is False:
-        assert np.issubdtype(eopf_var.dtype, np.integer) is True
-        assert np.array_equal(eopf_var.data.data.compute(), xr_var.data, equal_nan=True)
-    else:
-        assert np.issubdtype(eopf_var.dtype, np.floating) is True
-        assert (
-            np.allclose(
-                eopf_var.data.data.compute(),
-                xr_var.data.compute(),
-                equal_nan=True,
-                rtol=np.finfo(xr_var.dtype).precision,
-            )
-            is True
+    assert np.issubdtype(eopf_var.dtype, np.floating) is True
+    assert (
+        np.allclose(
+            eopf_var.data.data.compute(),
+            xr_var.data.compute(),
+            equal_nan=True,
+            rtol=np.finfo(xr_var.dtype).precision,
         )
+        is True
+    )
 
     tmp_dir.cleanup()

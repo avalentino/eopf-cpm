@@ -25,6 +25,7 @@ MappingContentType: TypeAlias = dict[str, Any]
 
 EOConfiguration().register_requested_parameter(
     name="mapping__folder",
+    default_value="store/mapping/",
     param_is_optional=False,
     description="path to the folder where mappings are stored",
 )

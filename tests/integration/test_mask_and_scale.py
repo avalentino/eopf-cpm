@@ -124,26 +124,26 @@ def test_EOSafeStore_mask_and_scale(
 @pytest.mark.parametrize(
     ("mask_and_scale", "eopf_var_path", "legacy_product_url"),
     [
-        # (
-        #     False,
-        #     "measurements/lst_inadir",
-        #     "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
-        # ),
-        # (
-        #     True,
-        #     "measurements/lst_inadir",
-        #     "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
-        # ),
-        # (
-        #     False,
-        #     "quality/inadir/lst_uncertainty_atm",
-        #     "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
-        # ),
-        # (
-        #     True,
-        #     "quality/inadir/lst_uncertainty_atm",
-        #     "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
-        # ),
+        (
+            False,
+            "measurements/lst_inadir",
+            "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
+        ),
+        (
+            True,
+            "measurements/lst_inadir",
+            "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
+        ),
+        (
+            False,
+            "quality/inadir/lst_uncertainty_atm",
+            "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
+        ),
+        (
+            True,
+            "quality/inadir/lst_uncertainty_atm",
+            "s3://cpm-input/cpm/s03/S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004.SEN3",  # noqa: E501
+        ),
         (
             False,
             "/measurements/rasters_60m/b02_60m",

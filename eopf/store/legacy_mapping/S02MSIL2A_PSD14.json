@@ -314,7 +314,8 @@
                     "fill_value": 0,
                     "scale_factor": 0.0001,
                     "valid_min": 1,
-                    "valid_max": 65535
+                    "valid_max": 65535,
+                    "eopf_target_dtype": "<f4"
                 },
                 "attributes": {
                     "long_name": "BOA reflectance from MSI acquisition at spectral band 02 490 nm",

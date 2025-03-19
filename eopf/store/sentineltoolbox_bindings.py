@@ -1,6 +1,6 @@
 import copy
 from pathlib import Path
-from typing import Any, Dict, Hashable, Optional
+from typing import Any, Dict, Optional
 
 import xarray as xr
 from overrides import overrides
@@ -16,8 +16,8 @@ from eopf.store.safe import EOSafeInit
 
 
 def recursive_update(
-    d1: Dict[Hashable, Any],
-    d2: Dict[Hashable, Any],
+    d1: dict[Any, Any],
+    d2: dict[Any, Any],
     mode_for_dict: str = "merge",
     mode_for_list: str = "replace",
     mode_for_set: str = "replace",
@@ -79,7 +79,7 @@ def recursive_update(
             d1[key] = copy.deepcopy(value)  # Add new keys from d2
 
 
-def decode_datasets(dtree):
+def decode_datasets(dtree: xr.DataTree) -> None:
     for ds_path, ds in dtree.to_dict().items():
         try:
             dtree[ds_path] = xr.decode_cf(ds)

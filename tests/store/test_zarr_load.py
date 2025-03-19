@@ -11,8 +11,8 @@ from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
-INPUT_DIR = EOPF_CPM_PATH / "../docs/source/_data/"
-OUTPUT_DIR = EOPF_CPM_PATH / "../tests/data/store/"
+INPUT_DIR = AnyPath.cast(EOPF_CPM_PATH) / "../docs/source/_data/"
+OUTPUT_DIR = AnyPath.cast(EOPF_CPM_PATH) / "../tests/data/store/"
 
 
 @pytest.mark.unit

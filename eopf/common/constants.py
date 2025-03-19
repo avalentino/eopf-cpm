@@ -1,10 +1,10 @@
+import os
 from enum import Enum
 
 import numpy as np
 from xarray.backends import zarr
 
 import eopf
-from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
@@ -109,8 +109,8 @@ EOCONTAINER_CATEGORY = "eocontainer"
 UNKNOWN_CATEGORY = "unknown"
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
-EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
-EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
+EOPF_CPM_PATH = eopf.__path__[0]
+EOPF_CPM_TESTS_PATH = os.path.join(os.path.dirname(EOPF_CPM_PATH), "tests")
 
 ROOT_PATH_DATATREE = "/"
 

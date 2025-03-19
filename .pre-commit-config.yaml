@@ -76,7 +76,7 @@ repos:
     - pydantic >=2.5.0
     - tornado >= 6.4.2
     - overrides == 7.7.0
-    - IPython
+    - Jinja2 ==3.1.5
     - sentineltoolbox >=0.4.0
     - beautifulsoup4 == 4.12.3
     - future == 1.0.0
@@ -100,9 +100,9 @@ repos:
     - click ==8.1.7
     - starlette[full] ==0.40.0
     - fastapi ==0.115.5
-    - uvicorn[standard] ==0.29.0
+    - uvicorn[standard] ==0.34.0
     - requests ==2.32.2
-    - aiokafka ==0.8.1
+    - aiokafka ==0.12.0
     - pytz ==2024.1
     - Shapely ==2.0.2
     - importlib-metadata ==6.8.0
@@ -120,11 +120,11 @@ repos:
   rev: v1.10.0
 - hooks:
   - entry: ./pre-commit-hook/check-print.sh
+    exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
     files: \.py$
     id: check-print
     language: script
     name: check print() command
-    exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"
   - entry: ./pre-commit-hook/check-breakpoints.sh
     files: \.py$
     id: check-breakpoint

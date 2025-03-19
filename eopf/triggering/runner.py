@@ -13,7 +13,7 @@ from eopf import EOConfiguration, EOContainer
 from eopf.common import file_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import AnyPath, EOTemporaryFolder
 from eopf.computing.abstract import (
     AuxiliaryDataFile,
     DataType,
@@ -21,6 +21,7 @@ from eopf.computing.abstract import (
     MappingDataType,
 )
 from eopf.daskconfig import DaskContext, init_from_eo_configuration
+from eopf.daskconfig.dask_utils import is_worker_reachable
 from eopf.exceptions.errors import (
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
@@ -77,6 +78,19 @@ EOConfiguration().register_requested_parameter(
     False,
     description="Use Datatree as product type in processor unit",
 )
+
+EOConfiguration().register_requested_parameter(
+    "triggering__create_temporary",
+    True,
+    description="Create a temporary folder at startup available in EOTemporaryFolder singleton",
+)
+
+EOConfiguration().register_requested_parameter(
+    "triggering__temporary_shared",
+    False,
+    description="Ensure that the temporary folder is reachable from all the dask worker",
+)
+
 
 ParsersResults = namedtuple(
     "ParsersResults",
@@ -534,6 +548,12 @@ class EORunner(ABC):
         for d in general_config:
             # register the dict
             EOConfiguration().load_dict(d)
+        # Temporary dictionary ?
+        if EOConfiguration().get("triggering__create_temporary", True):
+            temp_dir = EOTemporaryFolder().get()
+            if EOConfiguration().get("triggering__temporary_shared", False):
+                if not is_worker_reachable(temp_dir):
+                    raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
         # basic config ?
         if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()

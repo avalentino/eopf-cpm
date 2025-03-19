@@ -80,8 +80,8 @@ One can find here a few rules on how to write input parameters in a new configur
        export EOPF_CONFIGURATION_FOLDER = '/path/to/your/default/configuration/folder'
 
 
-Set an additional configuration file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Set an additional configuration parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On top of the default configuration file ``eopf.toml`` which is always loaded in eopf-cpm, one can choose to add
 chosen configuration parameters. There are several ways to do it:
@@ -157,6 +157,18 @@ chosen configuration parameters. There are several ways to do it:
          os.environ["EOPF_BAND_RESOLUTION"] = "60"
 
    **Remark:** Environment variable prevails on any other configuration as it is the strongest way to configure.
+
+
+#. **directly set the parameters:**
+
+    .. jupyter-execute::
+
+       EOConfiguration()["temporary__folder"] = "/tmp"
+
+    .. warning::
+
+       EOConfiguration().temporary__folder = "/tmp" is not working as the set_attr is kind of complex to mix with the set_item
+
 
 
 Set the secret file

@@ -102,7 +102,7 @@ class DaskContext:
             if client is not None:
                 self._logger.warning(f"A Dask client is already active: {id(client)} : {client}")
         except Exception:
-            self._logger.debug("No Dask client found")
+            self._logger.debug("No Dask client active, proceeding")
 
         # setup cluster
         if cluster_type == ClusterType.LOCAL:
@@ -254,6 +254,7 @@ class DaskContext:
             self._logger.debug(f"Starting dask cluster : {id(self._cluster)}")
             self._client = Client(address=self._cluster, **self._client_config)
         else:
+            self._logger.debug(f"No cluster created at init(), using Client({self._client_config})")
             self._client = Client(**self._client_config)
         self._logger.info(f"DASK Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")

@@ -979,7 +979,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
     excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json", "S02MSIL1A.json", "S02MSIL1B.json"}
 
     mapping_folder = EOConfiguration().get("mapping__folder")
-    mapping_path = EOPF_CPM_PATH / mapping_folder
+    mapping_path = AnyPath.cast(EOPF_CPM_PATH) / mapping_folder
     for file in mapping_path.ls():
         if file.suffix != ".json":
             continue

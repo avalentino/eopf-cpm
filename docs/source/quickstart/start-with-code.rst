@@ -143,9 +143,11 @@ Write your new product on disk (zarr format)
     # The first thing to do is importing the desired Store
     from eopf.store.zarr import EOZarrStore
     import eopf.common.constants
+    from eopf.common.file_utils import EOTemporaryFolder, AnyPath
 
-    # Edit the following path
-    DIR_TO_WRITE_YOUR_PRODUCT  = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build'))
+    # Get a temporary folder to work in
+    # It will be automatically deleted at the end of execution
+    DIR_TO_WRITE_YOUR_PRODUCT = EOTemporaryFolder().get()
     # write an EOProduct in zarr format
     # Edit url with an existing path to make it work
     # Edit the opening mode
@@ -172,7 +174,7 @@ Open an existing product
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+     input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
 
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.OPEN
@@ -200,7 +202,7 @@ Update an existing zarr product
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+     input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
 
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.UPDATE
@@ -227,7 +229,7 @@ Append to an existing zarr product
 
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
-     input_dir = osp.join(DIR_TO_WRITE_YOUR_PRODUCT, 'new_zarr_product.zarr')
+     input_dir = DIR_TO_WRITE_YOUR_PRODUCT / 'new_zarr_product.zarr'
 
      with EOZarrStore(url=input_dir).open(
          mode=eopf.common.constants.OpeningMode.APPEND

@@ -137,7 +137,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
 
 @pytest.mark.unit
 def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED_TEST_DATA_FOLDER):
-    EOConfiguration().qualitycontrol__folder = EOPF_CPM_PATH / "qualitycontrol/config/"
+    EOConfiguration().qualitycontrol__folder = AnyPath.cast(EOPF_CPM_PATH) / "qualitycontrol/config/"
     print(EOConfiguration().qualitycontrol__folder)
     report_folder = AnyPath(os.path.join(OUTPUT_DIR, "reports"))
     report_folder.mkdir(exist_ok=True)

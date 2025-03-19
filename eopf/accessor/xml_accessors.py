@@ -414,7 +414,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self.url = self.url.glob("")[0] if self.url.glob("") else self.url
+        self.url: AnyPath = self.url.glob("")[0] if self.url.glob("") else self.url
         self._attrs: MutableMapping[str, Any] = {}
         self._parsed_xml: Optional[lxml.etree._ElementTree] = None
         self._product_name = str()

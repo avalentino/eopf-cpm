@@ -41,7 +41,7 @@ class EOAccessor(MutableMapping[str, Any]):
     _dynamic_params: list[str] = []
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+        self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
         self._config: dict[str, Any] = dict()

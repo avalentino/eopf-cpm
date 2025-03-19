@@ -4,8 +4,9 @@ from typing import Any, Callable
 
 import dask
 from dask.array import Array
-from distributed import Future, get_client
+from distributed import Client, Future, get_client
 
+from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
@@ -197,10 +198,7 @@ def compute(*args: Any, **kwargs: Any) -> None:
     # Check if a Dask client is already instantiated
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
-    try:
-        client = get_client()
-    except Exception:
-        client = None
+    client = get_distributed_client()
 
     start_idx = 0
     step = int(EOConfiguration().__getattr__("dask_utils__compute__step"))
@@ -230,10 +228,7 @@ def compute(*args: Any, **kwargs: Any) -> None:
 
 def scatter(data: Array, **kwargs: Any) -> Future | Array:
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
-    try:
-        client = get_client()
-    except Exception:
-        client = None
+    client = get_distributed_client()
 
     if client is not None:
         logger.debug(f"scattering on client client {id(client)} with options : {kwargs}")
@@ -242,3 +237,69 @@ def scatter(data: Array, **kwargs: Any) -> Future | Array:
         # No client, can't future the data
         logger.debug("No client in scatter : returning data itself ")
         return data
+
+
+def get_distributed_client() -> Client | None:
+    """
+    Get the client, None if not available
+    """
+    try:
+        client = get_client()
+    except Exception:
+        client = None
+    return client
+
+
+def is_distributed() -> bool:
+    """
+    Get the distributed status
+    Returns True only if a distributed client is available and un running status
+
+    """
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    client = get_distributed_client()
+
+    if client is not None and client.status == "running":
+        logger.debug(f"Distributed client detected : {id(client)}")
+        return True
+    else:
+        # No client, can't future the data
+        logger.debug("No distributed client detected")
+        return False
+
+
+def is_worker_reachable(a_path: AnyPath) -> bool:
+    """
+    Test if an AnyPath is reachable from the workers
+    This is primarily to test if it is a shared folder or an S3 folder
+
+    warning ; Do this test after creating the daskcontext/client or it will only test local access to the path
+
+     Parameters
+    ----------
+    a_path: AnyPath
+        AnyPath to test access to
+
+    Returns
+    ----------
+    bool : reachable or not
+
+
+    """
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    if is_distributed():
+        client = get_distributed_client()
+        if client is not None:
+            global_result = True
+            results = client.run(a_path.exists)
+            for worker, is_reachable in results.items():
+                if is_reachable:
+                    logger.debug(f"Path {a_path} reachable for {worker}")
+                else:
+                    global_result = False
+                    logger.debug(f"Path {a_path} NOT reachable for {worker}")
+            return global_result
+        else:
+            return a_path.exists()
+    else:
+        return a_path.exists()

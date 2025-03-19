@@ -149,7 +149,8 @@ class EOConfiguration(metaclass=Singleton):
     def secrets(self, secret_name: Optional[str] = None) -> dict[str, Any]:
         """
         Return the secret dict for the secret name where keys are the first level groups:
-        for example if you loaded a json file containing :
+        For example if you loaded a json file containing ::
+
             {
             "common" : {
                             "key" : "key",
@@ -206,9 +207,15 @@ class EOConfiguration(metaclass=Singleton):
     def mandatory_list(self, prefix: str = "") -> Set[str]:
         """
         Get the list of mandatory parameters registered
-         Parameters
+
+        Parameters
         ----------
-        prefix: The prefix to search for. For example to get only the logging parameters do
+        prefix: str
+
+        Example
+        --------
+        To get only the logging parameters do::
+
                 EOConfiguration().mandatory_list("logging")
 
         Returns

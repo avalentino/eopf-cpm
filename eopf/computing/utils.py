@@ -36,29 +36,20 @@ class EOExtractRoiUnit(EOProcessingUnit):
     ) -> MappingDataType:  # pragma: no cover
         """
         Processing unit implementation method for ROI filtering.
-        EOContainer are not allowed
+        EOContainers are not allowed
+
         Parameters
         ----------
         inputs: Mapping[str, DataType]
             The products from which we want to extract the region of interest.
-
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
-
-        region: Str
-            region of interest to be extracted as string "(x,y,w,h)", w,h positive
-            x and y can be indices or the geodetic coordinates lon and lat depending on the region type
-        type: Str
-            the region type, can be one of the following :
-            "slice" or "geo_region"
-
-        ref_variable: Str, optional
-            processing context, not used by this processing unit
+        kwargs: Any
 
 
         Returns
         -------
-        Mapping[str, DataType]
+        MappingDataType
             containing the ROI processed
         """
         region: str = kwargs["region"]
@@ -204,13 +195,13 @@ class EODummyUnit(EOProcessingUnit):
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
-        Return the input
-        ----------
-        inputs: Mapping[str, DataType]
+        Parameters
+        -----------------
+        inputs: MappingDataType
             The product that is going to be modified.
-
-        adfs: Mapping[str,ADF]
+        adfs: Optional[MappingAuxiliary]
             all the ADFs needed to process
+        kwargs: Any
 
         Returns
         -------

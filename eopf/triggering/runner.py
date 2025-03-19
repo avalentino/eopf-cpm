@@ -202,7 +202,10 @@ class EORunner(ABC):
         eoqc_processor
         output_io_products : payload output descriptors
         outputs: MappingDataType
-         Output keys are constructed as i workflow:
+        eoqc_processor: EOQCProcessor,
+
+        Output keys are constructed as i workflow::
+
             {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
 
         Returns

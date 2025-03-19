@@ -57,9 +57,16 @@ def obfuscate_passwords(text: str, mask: str = "****") -> str:
     Obfuscates sensitive data in a given string.
     Supports common formats like key-value pairs and JSON-like structures.
 
-    :param text: The input string containing sensitive data.
-    :param mask: The mask to replace sensitive data with (default: "****").
-    :return: The string with sensitive data obfuscated.
+    Parameters
+    ----------
+    text: str
+        the input string containing sensitive data.
+    mask: str
+        the mask to replace sensitive data with (default: "****").
+
+    Returns
+    --------
+    The string with sensitive data obfuscated.
     """
     # Regular expression to match sensitive data patterns with optional quotes
     sensitive_pattern = rf'(["\']?({"|".join(SENSITIVE_TAGS)})["\']?\s*[:=]\s*["\']?)([^"\'\s]+)(["\']?)'
@@ -124,10 +131,9 @@ class EOLogging(object):
     @property
     def config_dict(self) -> dict[str, Path]:
         """
-
-        Returns the dictionary of loaded files
+        Returns
         -------
-
+        The dictionary of loaded files
         """
         return self._cfgs
 

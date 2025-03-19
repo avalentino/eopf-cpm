@@ -99,20 +99,26 @@ class WorkFlowUnitDescription:
     processing_unit: EOProcessingUnit
     """Wrapped EOProcessingUnit"""
     inputs: dict[str, str]
-    """ Description of the inputs to use
+    """ Description of the inputs to use::
+
         "inputs": {
                     "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
                    }
+
     """
     adfs: dict[str, str]
-    """ Description of the input adfs to use
+    """ Description of the input adfs to use::
+
         "adfs": {
                     "adf_input_name" : "I/O adf id"
                    }
+
     """
     outputs: dict[str, str]
-    """ Description of the outputs to write
+    """ Description of the outputs to write::
+
         "outputs": { "processing_unit_output_name" : {"id" : "I/O id"} }
+
     """
     parameters: dict[str, Any]
     """all kwargs to use a execution time"""

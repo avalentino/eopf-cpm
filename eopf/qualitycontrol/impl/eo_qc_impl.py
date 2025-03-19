@@ -19,6 +19,8 @@ class EOQCFormula(EOQC):
       eval of the formula given, parameters, variables and attributes are available under their alias
       eoproduct is also available as 'eoproduct'.
 
+      .. code-block:: JSON
+
         {
             "id": "fake_inspection",
             "version": "0.0.1",
@@ -196,24 +198,24 @@ class EOQCRunner(EOQC):
 @EOQCFactory.register_eoqc("product_data_size")
 class EOQCProductDataSize(EOQC):
     """
-     This EOQC checks that the product data size is within range.
+    This EOQC checks that the product data size is within range.
 
     Parameters
-     ----------
-     id: str
-         The identifier of the quality check.
-     version: str
-         The version of the quality check in format XX.YY.ZZ .
-     thematic: str
-         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
-     description: str
-         Simple description of the check (less than 100 chars)
-     precondition: EOQCFormulaEvaluator
-         Precondition evaluator
-     min: int
-         Min of the range
-     max: int
-         Maximum of the range
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    min: int
+        Min of the range
+    max: int
+        Maximum of the range
 
     """
 
@@ -240,24 +242,24 @@ class EOQCProductDataSize(EOQC):
 @EOQCFactory.register_eoqc("product_attr_size")
 class EOQCProductAttrSize(EOQC):
     """
-     This EOQC checks that the product attr file size in json is within range.
+    This EOQC checks that the product attr file size in json is within range.
 
     Parameters
-     ----------
-     id: str
-         The identifier of the quality check.
-     version: str
-         The version of the quality check in format XX.YY.ZZ .
-     thematic: str
-         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
-     description: str
-         Simple description of the check (less than 100 chars)
-     precondition: EOQCFormulaEvaluator
-         Precondition evaluator
-     min: int
-         Min of the range
-     max: int
-         Maximum of the range
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    min: int
+        Min of the range
+    max: int
+        Maximum of the range
 
     """
 

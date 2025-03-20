@@ -78,13 +78,16 @@ class XMLAnglesAccessor(EOAccessor):
         **kwargs: Any,
     ) -> "EOAccessor":
         """
-         Parameters
+        Parameters
         ----------
-        url : file or regex to search for file, if multiple found will take the first of the list
-        args :
-        kwargs :
-            should contain at least these elements:
-             "namespace" : list of etree namespaces to apply to the xml file
+        mode: OpeningMode
+        chunk_sizes: Optional[Chunk]
+        kwargs: Any
+
+        Kwargs
+        -------
+        Should contain at least these elements:
+        -"namespace" : list of etree namespaces to apply to the xml file
         """
 
         if mode != OpeningMode.OPEN:
@@ -143,14 +146,18 @@ class XMLAnglesAccessor(EOAccessor):
         """
         This method is used to recover and create datasets with list values stored under
         <<VALUES>> tag.
-        Such as:
-        <Sun_Angles_Grid>
-         <Zenith>
-          <COL_STEP unit="m">5000</COL_STEP>
-          <ROW_STEP unit="m">5000</ROW_STEP>
-          <Values_List>
-            <VALUES>30.9922 30.9691 30.9461 30.9232 30.9003 30.8774 30.8546 30.809 30.7863 30.7637 30.741</VALUES>
-            ...
+
+        Example
+        --------
+        ::
+
+                <Sun_Angles_Grid>
+                 <Zenith>
+                  <COL_STEP unit="m">5000</COL_STEP>
+                  <ROW_STEP unit="m">5000</ROW_STEP>
+                  <Values_List>
+                    <VALUES>30.9922 30.9691 30.9461 30.9232 30.9003 30.8774 30.8546 30.809 30.7863 30.7637 30.741</VALUES> # noqa: E501
+                    ...
 
         """
         if len(xpath_result) == 1:
@@ -253,15 +260,18 @@ class XMLTPAccessor(EOAccessor):
         **kwargs: Any,
     ) -> "EOAccessor":
         """
-         Parameters
+        Parameters
         ----------
-        url : file xml
-        args :
-        kwargs :
-            should contain at least these elements:
-             'step_path' : step subpath to get the data stepping
-             'values_path' : subpath to get the actual values
-             'namespaces' : namespaces to apply to the xml etree
+        mode: OpeningMode
+        chunk_sizes : Optional[Chunk]
+        kwargs: Any
+
+        Kwargs
+        -------
+        Should contain at least these elements:
+        - 'step_path' : step subpath to get the data stepping
+        - 'values_path' : subpath to get the actual values
+        - 'namespaces' : namespaces to apply to the xml etree
         """
 
         if mode == OpeningMode.OPEN:
@@ -381,30 +391,31 @@ class XMLTPAccessor(EOAccessor):
 class XMLManifestAccessor(EOAccessor):
     """
     Accessor to handle xml files to extract a list of xpath to corresponding eoproduct attribute.
-    Mapping is provided in dict like this :
-    "stac_discovery": {
-            "type": "Text(Feature)",
-            "stac_version": "Text(1.0.0)",
-            "stac_extensions": [
-                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-            ],
-            "id": "n1:General_Info/Product_Info/PRODUCT_URI",
-            "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
-            "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
-            "properties": {
-                "datetime": "Text(null)",
-                "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
-                "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
-                "created": "n1:General_Info/Product_Info/GENERATION_TIME",
-                "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
-                "instrument": "Text(msi)",
-                "mission": "Text(Sentinel-2)",
-                ....
+    Mapping is provided in dict like this ::
+
+            "stac_discovery": {
+                    "type": "Text(Feature)",
+                    "stac_version": "Text(1.0.0)",
+                    "stac_extensions": [
+                        "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+                    ],
+                    "id": "n1:General_Info/Product_Info/PRODUCT_URI",
+                    "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
+                    "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
+                    "properties": {
+                        "datetime": "Text(null)",
+                        "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
+                        "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
+                        "created": "n1:General_Info/Product_Info/GENERATION_TIME",
+                        "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
+                        "instrument": "Text(msi)",
+                        "mission": "Text(Sentinel-2)",
+                        ....
 
 
     """
@@ -962,17 +973,22 @@ class PatternWriter:
         templates_path: str,
         template_name: str,
     ) -> "PatternWriter":
-        """Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
-            Writing different patterns on one url is not supported.
+        """
+        Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
+        Writing different patterns on one url is not supported.
+
         Parameters
         ----------
-        url : url of the written file
-        templates_path : path to the pattenr folder
-        template_name : name of the pattern file used (in the pattern folder)
+        url: AnyPath
+            url of the written file
+        templates_path: str
+            path to the pattenr folder
+        template_name: str
+            name of the pattern file used (in the pattern folder)
 
         Returns
         -------
-            PatternWriter of url according to templates_path/template_name
+        PatternWriter of url according to templates_path/template_name
         """
 
         # Only one when multiple accessor try to write in the same file.

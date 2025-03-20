@@ -13,9 +13,9 @@ packet_cache_size = 30000
 
 [mapping]
 # relative to eopf-cpm folder
-folder = "store/mapping/"
+# folder = "store/mapping/"
 # legacy mappings, as in version 2.4.5
-# folder = "store/legacy_mapping/"
+folder = "store/legacy_mapping/"
 
 [product]
 mask_and_scale = true

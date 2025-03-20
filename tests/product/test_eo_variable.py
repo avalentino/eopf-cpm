@@ -511,11 +511,12 @@ def scaled_mask_eovar():
 def test_scale_unscale_variable(scaled_mask_eovar):
     assert scaled_mask_eovar.is_scaled
     assert scaled_mask_eovar.is_masked
-    original_data = copy(scaled_mask_eovar.data.data)
-    scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
+    original_data = deepcopy(scaled_mask_eovar.data.data)
     scaled_mask_eovar.unscale()
-    assert not scaled_mask_eovar.is_scaled
-    assert np.allclose(original_data, scaled_mask_eovar.data.data * scale_factor, equal_nan=True, rtol=0.01)
+    assert scaled_mask_eovar.is_scaled is False
+    scaled_mask_eovar.scale()
+    assert scaled_mask_eovar.is_scaled is True
+    assert np.allclose(original_data, scaled_mask_eovar.data.data, equal_nan=True, rtol=0.01)
 
 
 @pytest.mark.unit

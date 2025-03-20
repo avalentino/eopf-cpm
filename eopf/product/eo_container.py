@@ -1,3 +1,4 @@
+import copy
 import warnings
 from pathlib import PurePosixPath
 from typing import (
@@ -271,6 +272,18 @@ class EOContainer(EOObject):
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
 
+    def __deepcopy__(self, memo: dict[int, Any]) -> "EOContainer":
+        new_instance: EOContainer = EOContainer(
+            self.name,
+            copy.deepcopy(self.attrs),
+            self.type if self.type is not None else "",
+        )
+        for k, v in self._prod_dict.items():
+            new_instance[k] = copy.deepcopy(v)
+        new_instance._mission_specific = copy.deepcopy(self._mission_specific)
+        memo[id(self)] = new_instance
+        return new_instance
+
     def _repr_html_(self, prettier: bool = True) -> str:
         """Returns the html representation of the current container displaying the tree.
 
@@ -328,22 +341,20 @@ class EOContainer(EOObject):
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
-            - Take product:type or internal product_type (8 characters, see #97)
-            - Add "_"
-            - Take start_datetime as YYYYMMDDTHHMMSS
-            - Add "_"
-            - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-            - Add "_"
-            - Take the last character of "platform"  (A or B)
-            - Take sat:relative_orbit (between 000 and 999)
-            - Add "_"
-            - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-            - Generate CRC on 3 characters
-            if mission specific provided :
-            - Add "_"
-            - Add <mission_specific>
-
-
+        - Take product:type or internal product_type (8 characters, see #97)
+        - Add "_"
+        - Take start_datetime as YYYYMMDDTHHMMSS
+        - Add "_"
+        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
+        - Add "_"
+        - Take the last character of "platform"  (A or B)
+        - Take sat:relative_orbit (between 000 and 999)
+        - Add "_"
+        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+        - Generate CRC on 3 characters
+        If mission specific provided :
+        - Add "_"
+        - Add <mission_specific>
         """
         _req_attr_in_properties = [
             "start_datetime",

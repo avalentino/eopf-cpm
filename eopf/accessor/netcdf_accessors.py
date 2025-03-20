@@ -37,8 +37,8 @@ class EONetCDFAccessor(EOAccessor):
     """
     Accessor to access NetCDF files of the given URL.
     It uses internally an other accessor depending on the use case:
-     - In Open mode is uses kerchunk/zarr
-     - In Create is uses Netcdf4Py
+    - In Open mode is uses kerchunk/zarr
+    - In Create is uses Netcdf4Py
 
     Parameters
     ----------
@@ -52,11 +52,14 @@ class EONetCDFAccessor(EOAccessor):
 
 
     Examples:
+    ----------
 
-    >>> netcdf_accessor = EONetCDFAccessor("S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
-    >>> netcdf_accessor.open()
-    >>> data = netcdf_accessor["x_an"]
-    >>> print(data)
+    ::
+
+            >>> netcdf_accessor = EONetCDFAccessor("S3B_SL_1_RBT____20230824T091058_cartesian_an.nc")
+            >>> netcdf_accessor.open()
+            >>> data = netcdf_accessor["x_an"]
+            >>> print(data)
 
     """
 

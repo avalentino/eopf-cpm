@@ -246,7 +246,8 @@ def test_netcdf_dimension_accessor_not_open_errors(EMBEDED_TEST_DATA_FOLDER: str
         ),
     )
     # Not supported, should raise an error ?
-    netcdf_accessor.open(mode=OpeningMode.CREATE)
+    with pytest.raises(NotImplementedError):
+        netcdf_accessor.open(mode=OpeningMode.CREATE)
     with pytest.raises(AccessorNotOpenError):
         len(netcdf_accessor)
     with pytest.raises(AccessorNotOpenError):

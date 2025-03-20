@@ -62,7 +62,9 @@ class EOCogStore(EOProductStore):
         }
         self._netCDF4_kwargs: Dict[Any, Any] = {}
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+        mode = OpeningMode.cast(mode)
+
         if mode == OpeningMode.OPEN and not self.url.exists():
             raise FileNotFoundError(f"File {self.url} not Found")
 

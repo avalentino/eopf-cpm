@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Any
 
 import numpy as np
 from xarray.backends import zarr
@@ -14,10 +15,25 @@ class OpeningInfo:
 
 class OpeningMode(Enum):
     CREATE: OpeningInfo = OpeningInfo("w")
-    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w")
+    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w+")
     OPEN: OpeningInfo = OpeningInfo("r")
     UPDATE: OpeningInfo = OpeningInfo("r+")
     APPEND: OpeningInfo = OpeningInfo("a")
+
+    @classmethod
+    def cast(cls, value: Any) -> "OpeningMode":
+        if isinstance(value, OpeningMode):
+            return value
+        if isinstance(value, str):
+            return OpeningMode.from_standard_str_mode(value)
+        raise NotImplementedError(f"Construction of OpeningMode from {type(value)} is not implemented")
+
+    @classmethod
+    def from_standard_str_mode(cls, mode: str) -> "OpeningMode":
+        for v in OpeningMode:
+            if v.value.file_opening_mode == mode:
+                return v
+        raise ValueError(f"Mode {mode} is not available in OpeningMode")
 
 
 class ProductType(Enum):

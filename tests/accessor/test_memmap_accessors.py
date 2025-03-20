@@ -14,7 +14,6 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     AccessorInvalidMappingParameters,
-    AccessorInvalidMode,
     AccessorRetrieveError,
     MissingArgumentError,
 )
@@ -316,7 +315,7 @@ def test_memmap_to_attr_error_cases(EMBEDED_TEST_DATA_FOLDER: str):
         memmap_to_att_accessor.open(**memmap_kwargs)
 
     # Missing invalid open mode w
-    with pytest.raises(AccessorInvalidMode):
+    with pytest.raises(NotImplementedError):
         memmap_to_att_accessor = MemMapToAttrAccessor(EMBEDED_TEST_DATA_FOLDER)
 
         memmap_kwargs = {

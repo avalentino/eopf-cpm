@@ -111,7 +111,7 @@ class EOAccessor(MutableMapping[str, Any]):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -119,8 +119,8 @@ class EOAccessor(MutableMapping[str, Any]):
 
         Parameters
         ----------
-        mode: OpeningMode, optional
-            mode to open the store
+        mode: OpeningMode | str , optional
+            mode to open the store; default to open
         chunk_sizes: Chunk
             Chunk sizes along each dimension
         **kwargs: Any
@@ -129,7 +129,7 @@ class EOAccessor(MutableMapping[str, Any]):
         if self._status == AccessorStatus.OPEN:
             self._logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
-        self._mode = mode
+        self._mode = OpeningMode.cast(mode)
         self._chunk_sizes = chunk_sizes
         return self
 
@@ -339,13 +339,14 @@ class EOReadOnlyAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            raise NotImplementedError
+
         super().open(mode, chunk_sizes, **kwargs)
+        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+            raise NotImplementedError("Read only accessor, only ")
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

@@ -1,5 +1,4 @@
 import gc
-import json
 import os.path
 import time
 
@@ -7,12 +6,8 @@ import botocore
 import pytest
 
 from eopf import EOConfiguration
-from eopf.common.file_utils import AnyPath, EOTemporaryFolder
-from tests.data_retrieval import (
-    S3_OUTPUT_CONFIG_REAL,
-    S3_OUTPUT_TEST_DATA_PATH,
-    S3_OUTPUT_TEST_DATA_PROTOCOL,
-)
+from eopf.common.temp_utils import EOTemporaryFolder
+from tests.data_retrieval import S3_OUTPUT_TEST_DATA_PATH, S3_OUTPUT_TEST_DATA_PROTOCOL
 
 
 @pytest.mark.unit
@@ -43,17 +38,17 @@ def test_local_temp_dir_error_cases(OUTPUT_DIR):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-def test_s3_temp_dir(OUTPUT_DIR):
+def test_s3_temp_dir(OUTPUT_DIR, TEST_DATA_SECRET):
 
     EOConfiguration()[
         "temporary__folder"
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
 
     EOConfiguration()["temporary__folder_s3_secret"] = "test_data"
-    test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
-    with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
-        json.dump(test_data_secret, f)
-    EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    # test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    # with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
+    #    json.dump(test_data_secret, f)
+    # EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()
     new_file = temp_dir / "testfile.txt"

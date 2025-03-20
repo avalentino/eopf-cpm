@@ -8,7 +8,8 @@ import yaml
 from eopf import EOZarrStore
 from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
-from eopf.common.file_utils import AnyPath, EOTemporaryFolder
+from eopf.common.file_utils import AnyPath
+from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.daskconfig import DaskContext
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EORunner
@@ -21,7 +22,7 @@ from tests.data_retrieval import (
 
 
 @pytest.mark.unit
-def test_extract_payload_template(TRIGGER_YAML_TEMPLATE):
+def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
     payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
     parser_results = EORunner().extract_from_payload_and_init_conf_logging(
         payload,

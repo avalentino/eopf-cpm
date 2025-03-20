@@ -1,4 +1,3 @@
-import os
 from tempfile import TemporaryDirectory
 
 import pytest
@@ -10,7 +9,7 @@ from eopf.config import EOConfiguration
 from eopf.exceptions.errors import MappingMissingError, MappingRegistrationError
 from eopf.store.mapping_factory import MAPPING_FILE_PATTERN, EOPFMappingFactory
 
-TEST_DATA_FOLDER = AnyPath.cast(os.path.join(EOPF_CPM_TESTS_PATH, "data/store/mapping_factory"))
+TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/store/mapping_factory"
 
 
 @pytest.mark.unit

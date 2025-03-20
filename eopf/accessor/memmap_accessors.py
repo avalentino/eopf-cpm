@@ -63,14 +63,13 @@ class MemMapAccessor(EOAccessor):
              "packet_length_stop_position_bytes" : packet length info in packets stop position
         """
         super().__init__(url, *args, **kwargs)
-        # For some obscur reason mypy doesn't get it
-        if not self.url.exists():  # type: ignore
+        if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
-            # For some obscur reason mypy doesn't get it
-            file_regex = self.url.basename  # type: ignore
-            existing_urls = self.url.dirname().find(file_regex)  # type: ignore
+            file_regex = self.url.basename
+            existing_urls = self.url.dirname().find(file_regex)
             if len(existing_urls) > 0:
                 self.url = existing_urls[0]
+
         try:
             self._primary_header_length_bytes = kwargs["primary_header_length_bytes"]
             self._ancillary_header_length_bytes = kwargs["ancillary_header_length_bytes"]
@@ -459,8 +458,7 @@ class FixedMemMapAccessor(EOAccessor):
             should at least contains 'packet_length_bytes', the fixed length of each packet
         """
         super().__init__(url, *args, **kwargs)
-        # For some obscur reason mypy doesn't get it
-        existing_urls = self.url.glob("")  # type: ignore
+        existing_urls = self.url.glob("")
         if len(existing_urls) > 0:
             self.url = existing_urls[0]
 

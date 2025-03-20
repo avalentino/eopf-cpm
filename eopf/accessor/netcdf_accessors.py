@@ -542,8 +542,6 @@ class EONetCDFAccessorNCpy(EOAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._scale_apply = True
-        self._mask_apply = True
         self._root: Optional[Dataset] = None
         self.compression: bool = True
         self.complevel: int = 4

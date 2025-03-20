@@ -24,7 +24,7 @@ from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 
 EOConfiguration().register_requested_parameter(
     name="qualitycontrol__folder",
-    default_value=os.path.join(EOPF_CPM_PATH, "qualitycontrol/config/"),
+    default_value=os.path.join(EOPF_CPM_PATH.path, "qualitycontrol/config/"),
     description="path to the folder where checklist *.json and inspections *_inspections.json are stored",
 )
 

@@ -19,7 +19,7 @@ general_configuration: # Optional
   # Temporary folder parameters, optional, folder default to gettempdir()
   temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
   # S3 secret name to get in secrets files, optional, only if using S3
-  temporary__folder_s3_secret: test_data
+  temporary__folder_s3_secret: common
   # Create the temporary_folder if doesn't exist, optional, default to true
   temporary__folder_create_folder: true
   # Export the dask graph for variables at writing time

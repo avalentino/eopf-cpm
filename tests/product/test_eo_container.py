@@ -1,4 +1,3 @@
-import os
 from copy import copy
 from unittest.mock import patch
 
@@ -9,7 +8,6 @@ from pytest_lazyfixture import lazy_fixture
 
 from eopf import OpeningMode
 from eopf.common.constants import EOPF_CPM_TESTS_PATH
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import StoreMissingAttr
 from eopf.product import EOGroup, EOProduct
 from eopf.product.eo_container import EOContainer
@@ -20,7 +18,7 @@ from eopf.store.safe import EOSafeStore
 from tests.product.test_eo_product import EmptyTestStore
 from tests.utils import compute_tree_structure
 
-TEST_DATA_FOLDER = AnyPath.cast(os.path.join(EOPF_CPM_TESTS_PATH, "data/product/eo_container"))
+TEST_DATA_FOLDER = EOPF_CPM_TESTS_PATH / "data/product/eo_container"
 
 
 @pytest.fixture

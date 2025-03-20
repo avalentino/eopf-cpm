@@ -13,7 +13,8 @@ from eopf import EOConfiguration, EOContainer
 from eopf.common import file_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
-from eopf.common.file_utils import AnyPath, EOTemporaryFolder
+from eopf.common.file_utils import AnyPath
+from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.computing.abstract import (
     AuxiliaryDataFile,
     DataType,
@@ -145,6 +146,12 @@ class EORunner(ABC):
 
         self.logger.debug(f" >> {EORunner.run.__qualname__}")
         parsers_results = self.extract_from_payload_and_init_conf_logging(payload)
+        # Temporary dictionary ?
+        if EOConfiguration().get("triggering__create_temporary", True):
+            temp_dir = EOTemporaryFolder().get()
+            if EOConfiguration().get("triggering__temporary_shared", False):
+                if not is_worker_reachable(temp_dir):
+                    raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
         # If datatree option then deactivate validation
         if bool(EOConfiguration().triggering__use_datatree):
             self.logger.info("Datatree mode activated, deactivating validation")
@@ -548,12 +555,7 @@ class EORunner(ABC):
         for d in general_config:
             # register the dict
             EOConfiguration().load_dict(d)
-        # Temporary dictionary ?
-        if EOConfiguration().get("triggering__create_temporary", True):
-            temp_dir = EOTemporaryFolder().get()
-            if EOConfiguration().get("triggering__temporary_shared", False):
-                if not is_worker_reachable(temp_dir):
-                    raise TriggerInvalidWorkflow(f"Temporary folder {temp_dir} is not reachable from the workers !!!!")
+
         # basic config ?
         if EOConfiguration().get("triggering__use_basic_logging", False):
             EOLogging.setup_basic_config()

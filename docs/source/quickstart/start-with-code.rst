@@ -143,7 +143,8 @@ Write your new product on disk (zarr format)
     # The first thing to do is importing the desired Store
     from eopf.store.zarr import EOZarrStore
     import eopf.common.constants
-    from eopf.common.file_utils import EOTemporaryFolder, AnyPath
+    from eopf.common.file_utils import AnyPath
+    from eopf.common.temp_utils import EOTemporaryFolder
 
     # Get a temporary folder to work in
     # It will be automatically deleted at the end of execution

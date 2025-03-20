@@ -4,13 +4,13 @@ Temporary folder handling
 ===============================
 
 In some cases you need a temporary folder in your processing unit to store intermediate results.
-The class :py:class:`~eopf.common.file_utils.EOTemporaryFolder` provides a temporary folder that will subsist along all
+The class :py:class:`~eopf.common.temp_utils.EOTemporaryFolder` provides a temporary folder that will subsist along all
 the execution. It can also be checked if this folder is reachable from the dask workers to share data between dask jobs.
 
   .. jupyter-execute::
 
     from eopf import EOConfiguration
-    from eopf.common.file_utils import EOTemporaryFolder
+    from eopf.common.temp_utils import EOTemporaryFolder
     from eopf.daskconfig import dask_utils
 
     # Setup the parameters

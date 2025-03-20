@@ -412,7 +412,12 @@ class AnyPath:
         """
         Create the directory where I am pointing
         """
-        self._fs.makedirs(self._path, exist_ok=exist_ok)
+        if self.islocal():
+            self._fs.makedirs(self._path, exist_ok=exist_ok)
+        else:
+            # Create a marker file to ensure the "folder" exists
+            keep_file = self / ".keep"
+            keep_file.touch()
         return self
 
     def touch(self) -> Self:

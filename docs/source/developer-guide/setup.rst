@@ -9,7 +9,7 @@ As a developer, if you want to implement your own processor, the first step is t
 
 If you want to officially publish your processor on the
 `Gitlab eopf platform <https://gitlab.eopf.copernicus.eu/>`_, you will need to respect the following
-`Python project template <https://gitlab.eopf.copernicus.eu/sde/project-template/>`_ (you can fork this project to
+`Processor project template <https://gitlab.eopf.copernicus.eu/cpm/processor-template/>`_ (you can fork this project to
 start the implementation of your processor).
 
 You can also consult the `Project template documentation <https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/project-template.html>`_

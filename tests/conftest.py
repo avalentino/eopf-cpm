@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import timedelta
 
@@ -6,7 +7,8 @@ import pytest
 import yaml
 from hypothesis import HealthCheck, settings
 
-from eopf import EOLogging
+from eopf import EOConfiguration, EOLogging
+from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.product.conveniences import init_product
@@ -1062,8 +1064,17 @@ def TRIGGER_YAML_S3_FILE_FILLED(
 
 
 @pytest.fixture
-def TRIGGER_YAML_TEMPLATE():
+def TRIGGER_YAML_TEMPLATE(TEST_DATA_SECRET):
     return TRIGGER_TEMPLATE_PATH
+
+
+@pytest.fixture
+def TEST_DATA_SECRET(OUTPUT_DIR):
+    test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
+        json.dump(test_data_secret, f)
+    EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    return AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json"
 
 
 @pytest.fixture(scope="module")

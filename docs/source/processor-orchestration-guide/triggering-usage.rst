@@ -46,6 +46,16 @@ The payload data is a yaml file that follows the below pattern, the following ya
       dask__export_graphs: ./graphs/
       # breakpoints folder
       breakpoints__folder: ./breakpoints
+      # Create a temp folder at startup, optional, default to true
+      triggering__create_temporary: true
+      # Ensure that the temporary is reachable from the workers, default to false
+      triggering__temporary_shared: true
+      # Temporary folder parameters, optional, folder default to gettempdir()
+      temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
+      # S3 secret name to get in secrets files, optional, only if using S3
+      temporary__folder_s3_secret: test_data
+      # Create the temporary_folder if doesn't exist, optional, default to true
+      temporary__folder_create_folder: true
     # external modules allows to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -224,6 +234,11 @@ general_configuration:
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed along the software
     * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
+    * **"triggering__create_temporary"** : Create a temp folder at startup, optional, default to true
+    * **"triggering__temporary_shared"** : Ensure that the temporary is reachable from the workers, default to false
+    * **"temporary__folder"** : Temporary folder parameters, optional, folder default to gettempdir()
+    * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
+    * **"temporary__folder_create_folder"** : Create the temporary_folder if doesn't exist, optional, default to true
 
 external_modules:
     (``optional``) Add optional external module to the imports, can be useful for new stores or accessors to be registered

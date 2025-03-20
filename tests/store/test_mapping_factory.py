@@ -17,7 +17,7 @@ def test_init_default_mappings():
     """Test the registry of the default mappings"""
     mf = EOPFMappingFactory()
     default_mapping_path = EOConfiguration().get("mapping__folder")
-    dir_path = EOPF_CPM_PATH / default_mapping_path
+    dir_path = AnyPath.cast(EOPF_CPM_PATH) / default_mapping_path
     expected_maps = set(dir_path.glob(MAPPING_FILE_PATTERN))
     mf_maps = {item.path for item in mf.mapping_set}
     assert expected_maps == mf_maps

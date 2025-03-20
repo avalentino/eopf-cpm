@@ -250,7 +250,7 @@ def assert_eovariable_equal(variable1: EOVariable, variable2: EOVariable):
                 compResult = np.array_equal(
                     source_data,
                     target_data,
-                    equal_nan=(source_data.dtype.type is not np.string_),
+                    equal_nan=(source_data.dtype.type is not np.bytes_),
                 )
         if isinstance(compResult, dask.array.Array):
             compResult = compResult.compute()

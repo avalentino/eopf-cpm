@@ -110,7 +110,7 @@ notebook = [
     "bokeh ==3.4.1",
     "graphviz ==0.20.3",
     "jupyter ==1.0.0",
-    "matplotlib ==3.7.1",
+    "matplotlib ==3.10.1",
 ]
 # The documentation dependencies are sorted in alphabetical
 # order to be easily compared with the dependency of the

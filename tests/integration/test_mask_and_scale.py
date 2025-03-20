@@ -6,10 +6,14 @@ import pytest
 import s3fs
 import xarray as xr
 
+from eopf.common.constants import EOPF_CPM_PATH
+
 # from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.product import EOVariable
 from eopf.store.convert import convert
+from eopf.store.mapping_factory import EOPFMappingFactory
+from eopf.store.mapping_manager import EOPFMappingManager
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
@@ -63,10 +67,6 @@ def test_EOSafeStore_mask_and_scale(
     xarray_engine: str,
     legacy_product_url: str,
 ):
-    from eopf.config import EOConfiguration
-
-    EOConfiguration()["mapping__folder"] = "store/legacy_mapping"
-
     s3_key = os.environ.get("S3_KEY")
     s3_secret = os.environ.get("S3_SECRET")
     s3_region = os.environ.get("S3_REGION")
@@ -82,7 +82,9 @@ def test_EOSafeStore_mask_and_scale(
     legacy_prod_path = AnyPath(legacy_product_url, **s3_config)
     assert legacy_prod_path.exists() is True
 
-    ss = EOSafeStore(legacy_prod_path, mask_and_scale=mask_and_scale)
+    mf = EOPFMappingFactory(mapping_path=EOPF_CPM_PATH / "store/legacy_mapping")
+    mm = EOPFMappingManager(mapping_factory=mf)
+    ss = EOSafeStore(legacy_prod_path, mapping_manager=mm, mask_and_scale=mask_and_scale)
     eop = ss.load()
     eopf_var = eop[eopf_var_path]
     assert isinstance(eopf_var, EOVariable)
@@ -171,10 +173,6 @@ def test_EOZarrStore_mask_and_scale(
     eopf_var_path: str,
     legacy_product_url: str,
 ):
-    from eopf.config import EOConfiguration
-
-    EOConfiguration()["mapping__folder"] = "store/legacy_mapping"
-
     s3_key = os.environ.get("S3_KEY")
     s3_secret = os.environ.get("S3_SECRET")
     s3_region = os.environ.get("S3_REGION")
@@ -194,7 +192,9 @@ def test_EOZarrStore_mask_and_scale(
     tmp_dir_path = tmp_dir.name
     zarr_path = AnyPath.cast(tmp_dir_path) / "eopf.zarr"
 
-    convert(legacy_prod_path, zarr_path, mask_and_scale=mask_and_scale)
+    mf = EOPFMappingFactory(mapping_path=EOPF_CPM_PATH / "store/legacy_mapping")
+    mm = EOPFMappingManager(mapping_factory=mf)
+    convert(legacy_prod_path, zarr_path, mask_and_scale=mask_and_scale, source_store_kwargs={"mapping_manager": mm})
 
     zs = EOZarrStore(zarr_path, mask_and_scale=not mask_and_scale)
     eop = zs.load()

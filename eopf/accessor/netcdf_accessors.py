@@ -562,13 +562,13 @@ class EONetCDFAccessorNCpy(EOAccessor):
         except IndexError as e:  # if key is invalid, netcdf4 raise IndexError ...
             raise KeyError(e)
         attrs = decode_all_attrs(obj.__dict__)
-        if self.is_group(key):
+        if isinstance(obj, (Dataset, Group)):
             return EOGroup(attrs=attrs)
-
-        raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
-        # manually apply msk and scaling
-        # is equivalent to netcdf default mask_and_scale behaviour.
-        return raw_eovar
+        else:
+            raw_eovar = EOVariable(data=obj[:], attrs=attrs, dims=obj.dimensions, **self._kwargs)
+            # manually apply msk and scaling
+            # is equivalent to netcdf default mask_and_scale behaviour.
+            return raw_eovar
 
     def __iter__(self) -> Iterator[str]:
         if self._root is None:
@@ -620,9 +620,9 @@ class EONetCDFAccessorNCpy(EOAccessor):
             else:
                 fill_value = None
 
-            variable: Variable = self._root.createVariable(
+            variable: Variable[Any] = self._root.createVariable(
                 key,
-                dtype,
+                dtype,  # type: ignore
                 dimensions=value_conv.dims,
                 zlib=self.compression,
                 complevel=self.complevel,
@@ -703,7 +703,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         self.complevel = kwargs.pop("netcdf_comp_level", self.complevel)
         self.shuffle = kwargs.pop("netcdf_shuffle", self.shuffle)
         try:
-            self._root = Dataset(local_path, mode.value.file_opening_mode, **kwargs)
+            self._root = Dataset(local_path, mode.value.file_opening_mode, **kwargs)  # type: ignore
         except PermissionError:
             if self.url.exists():
                 self._root = Dataset(local_path, mode="a", **kwargs)
@@ -735,7 +735,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         conv_attr = encode_all_attrs(attrs)
         current_node.setncatts(conv_attr)
 
-    def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:
+    def _select_node(self, key: str) -> Union[Dataset, Group, Variable[Any]]:
         """Retrieve and return the netcdf4 object corresponding to the node at the given path
 
         Returns

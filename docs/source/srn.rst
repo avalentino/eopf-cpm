@@ -41,11 +41,15 @@ Evolution since previous version
 **Content of the release:**
 
 - update numpy to version 2, and related dependencies upgrades: see MR `825 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/825>`_
-- mask and scale updates to match Xarray: see MR `815 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/815>`_
+- mask and scale updates to match Xarray: see issue `695 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/695>`_
 - Triggering: add as_datatree switch also for output writing; see issue `703 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/703>`_
 - Triggering: setup a temporary working folder; see issue `659 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/659>`_
 - Triggering: input folder with a regex selector; see issue `656 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/656>`_
 - write some specification on intermediate product naming convention in PDFS; see issue `613 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/613>`_
+
+API breakdowns
+- parameter <workers> becomes <n_workers> in DaskContext; thus, also in Triggering
+
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

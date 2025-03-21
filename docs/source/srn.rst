@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.4 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.4>`_,
+`2.5.6 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.6>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.5 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.5>`_,
+eopf-cpm last release: `2.5.6 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.6>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -41,7 +41,11 @@ Evolution since previous version
 **Content of the release:**
 
 - update numpy to version 2, and related dependencies upgrades: see MR `825 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/825>`_
-- mask and scale updates to match Xarray default: see MR `815 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/815>`_
+- mask and scale updates to match Xarray: see MR `815 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/815>`_
+- Triggering: add as_datatree switch also for output writing; see issue `703 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/703>`_
+- Triggering: setup a temporary working folder; see issue `659 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/659>`_
+- Triggering: input folder with a regex selector; see issue `656 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/656>`_
+- write some specification on intermediate product naming convention in PDFS; see issue `613 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/613>`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

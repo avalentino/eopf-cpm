@@ -12,8 +12,18 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 ### Description
 
-- Update of numpy to version 2 and related dependencies
-- Update of mask and scale operations on EOStores and EOVariables to match Xarray default
+Evolutions of 2.5.x
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 703 | closed | Add as_datatree switch also for output writing in triggering |
+| 659 | closed | Triggering: setup a temporary working folder |
+| 656 | closed | Triggering: input folder with a regex selector |
+| 613 | closed | write some specification on intermediate product naming convention in PDFS |
+
 
 
 # Future/unreleased milestones
@@ -24,6 +34,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 Evolutions of 2.6.0
+
 - remove EOProduct and EOGroup add_group methods, they are deprecated
 - remote EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
 - remove EOPRoduct set_type, deprecated
@@ -44,7 +55,6 @@ Deprecated:
 | 672 | opened | Mapping issue when converting old met_tx variable (2019) |
 | 668 | opened | New EOContainer naming convention |
 | 664 | opened | product conversion: encoding information lost for products comming from init_function ? |
-| 659 | opened | Triggering: setup a temporary working folder |
 | 643 | opened | Datetime value of 'null' must be without double quotes |
 | 639 | opened | Unable to open product samples from EOPF website with CPM 2.5.2 |
 | 629 | opened | Remove deprecated add_group and load_container methods |
@@ -58,7 +68,6 @@ Deprecated:
 | 678 | closed | Update dask context documentation |
 | 677 | closed | Offuscate s3 credentials in logs |
 | 657 | closed | Computing: Allows list of products/container in PU input dicts |
-| 656 | closed | Triggering: input folder with a regex selector |
 
 
 
@@ -69,6 +78,16 @@ Deprecated:
 
 - update to numpy version 2, and related dependencies upgrades !825
 - mask and scale updates to match Xarray default !815
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 703 | opened | Add as_datatree switch also for output writing in triggering |
+| 659 | opened | Triggering: setup a temporary working folder |
+| 656 | closed | Triggering: input folder with a regex selector |
+| 613 | closed | write some specification on intermediate product naming convention in PDFS |
+
 
 
 ## Milestone 2.7.0 - Due date: 2025-04-18

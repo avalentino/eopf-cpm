@@ -735,7 +735,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
         conv_attr = encode_all_attrs(attrs)
         current_node.setncatts(conv_attr)
 
-    def _select_node(self, key: str) -> Union[Dataset, Group, Variable[Any]]:
+    def _select_node(self, key: str) -> Union[Dataset, Group, Variable]:  # type: ignore
         """Retrieve and return the netcdf4 object corresponding to the node at the given path
 
         Returns

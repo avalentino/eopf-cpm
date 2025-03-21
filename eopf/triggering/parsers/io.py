@@ -70,7 +70,12 @@ class EOOutputProductStoreParser(ProductStoreParser):
             return None, errors
         # Check the opening mode, Open is not valid
         opening_mode = OpeningMode[data_to_parse.get("opening_mode", "CREATE")]
-        if opening_mode not in (OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE):
+        if opening_mode not in (
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+        ):
             errors.append(
                 f"{opening_mode} not allowed, should be one of "
                 f"{(OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE)}.",

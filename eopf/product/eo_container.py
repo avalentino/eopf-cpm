@@ -28,7 +28,7 @@ from eopf.common.constants import (
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
 from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
-from eopf.product.conveniences import get_product_type, set_product_type
+from eopf.product.conveniences import set_product_type
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
@@ -141,22 +141,52 @@ class EOContainer(EOObject):
     @property
     def container_type(self) -> Optional[str]:
         """
+        Retrieve product_type, None if not set
 
         Returns
         -------
-
+        from attribute ["stac_discovery"]["properties"]["product:type"]
         """
-        return get_product_type(self)
+        try:
+            return self.attrs["stac_discovery"]["properties"]["product:type"]
+        except KeyError:
+            return None
 
     @container_type.setter
-    def container_type(self, intype: Optional[str]) -> None:
+    def container_type(self, intype: str) -> None:
         """
+        Set product_type
+
+        Parameters
+        ----------
+        inversion: str
+        """
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+
+    @property
+    def processing_version(self) -> Optional[str]:
+        """
+        Retrieve processing_version
 
         Returns
         -------
-
+        from attribute ["stac_discovery"]["properties"]["processing:version"]
         """
-        set_product_type(self, intype)
+        try:
+            return self.attrs["stac_discovery"]["properties"]["processing:version"]
+        except KeyError:
+            return None
+
+    @processing_version.setter
+    def processing_version(self, inversion: str) -> None:
+        """
+        Set processing_version
+
+        Parameters
+        ----------
+        inversion: str
+        """
+        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
     def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
         """

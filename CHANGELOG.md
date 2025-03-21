@@ -8,22 +8,118 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.5 - Due date: 01/03/2025
+## Release 2.5.6 - Due date: 21/03/2025
+
+### Description
+
+- Update of numpy to version 2 and related dependencies
+- Update of mask and scale operations on EOStores and EOVariables to match Xarray default
+
+
+# Future/unreleased milestones
+
+## Milestone 2.6.0 - Due date: 2025-03-21
 
 ### Description
 
 
+Evolutions of 2.6.0
+- remove EOProduct and EOGroup add_group methods, they are deprecated
+- remote EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
+- remove EOPRoduct set_type, deprecated
 
+API Breaking changes:
+ - Dask context gateway "workers" params become "n_workers" to be in accordance with the localCluster n_worker param
+
+Deprecated:
+- ProcessingStep : We no longer enforce a specific API for function calls for algorithm as it doesn't add anything but constraints. You are free on your xarray/numpy function signature
+- Conveniences.get_product_type and set_product_type set as deprecated, should directly use the EOProduct/EOcontainer methods to avoid cirular dependencies.
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 648 | closed | Update uvicorn |
-| 630 | closed | Remove IPython dependecy from base eopf-cpm dependecies |
-| 547 | closed | Handle specific SCALE_FACTORS |
-| 534 | closed | Why the EOPF-CPM opens arrays as masked arrays? |
-| 669 | closed | Changes in PFSD |
+| 695 | opened | Scaling/unscaling when writing |
+| 675 | opened | mapping: error converting some meteo variables |
+| 672 | opened | Mapping issue when converting old met_tx variable (2019) |
+| 668 | opened | New EOContainer naming convention |
+| 664 | opened | product conversion: encoding information lost for products comming from init_function ? |
+| 659 | opened | Triggering: setup a temporary working folder |
+| 643 | opened | Datetime value of 'null' must be without double quotes |
+| 639 | opened | Unable to open product samples from EOPF website with CPM 2.5.2 |
+| 629 | opened | Remove deprecated add_group and load_container methods |
+| 620 | opened | S1 OCN and S2 L1C conversions error |
+| 606 | opened | Fill STAC asset dictionary when writing EOProduct |
+| 594 | opened | Update/Enhance short_names retrieval mechanism |
+| 697 | closed | Outdated eopf on PyPi (2.5.2) |
+| 686 | closed | Update documentation on Converter |
+| 681 | closed | Triggering : Add global s3 secret direclty in the payload + resolve secret VENV |
+| 680 | closed | `DaskContext::_setup_gateway_cluster` should fail if the `reuse_cluster` cluster does not exist |
+| 678 | closed | Update dask context documentation |
+| 677 | closed | Offuscate s3 credentials in logs |
+| 657 | closed | Computing: Allows list of products/container in PU input dicts |
+| 656 | closed | Triggering: input folder with a regex selector |
+
+
+
+## Milestone 2.5.6 - Due date: 2025-03-22
+
+### Description
+
+
+- update to numpy version 2, and related dependencies upgrades !825
+- mask and scale updates to match Xarray default !815
+
+
+## Milestone 2.7.0 - Due date: 2025-04-18
+
+### Description
+
+
+
+
+
+## Milestone 2.5.2 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 608 | opened | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
+| 624 | closed | STAC definition in metadata (stac_discovery) |
+| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
+| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
+| 618 | closed | Missing dependencies : BS4 + IPython ... |
+| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
+| 616 | closed | Add Version of CPM in the pyproject file ? |
+| 612 | closed | converting to zarr format bug |
+| 611 | closed | How to decode read data to datetime? |
+| 604 | closed | Container structure distorted when stored in zarr |
+| 523 | closed | Triggering for EOQC |
+
+
+
+## Milestone 2.5.1 - Due date: Unknown
+
+### Description
+
+
+Templates mechanism for mappings
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 599 | closed | Add legacy mappings in version 2.5.1 |
+| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
+| 596 | closed | overrides package missing in pyproject |
+| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
+
 
 
 ## Milestone 3.0.0 - Due date: Unknown
@@ -154,6 +250,31 @@ Fix 2.3.0 issues
 
 # Past releases
 
+## Release 2.5.5 - Release date: 01/03/2025
+
+### Description
+
+
+- update uvicorn: see issue #648
+- move Ipython depency to notebooks tag: see issue #630
+- handle specific SCALE_FACTORS: see issue #547
+- handle masked arrays as Xarray: see issue #534
+- EOObject tree method was refactored: see MR !811
+- temporary fix for Sentinel 1 OCN product: see MR !809
+- allow additional attributes under Xarray attributes: see MR !808
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 669 | closed | Changes in PFSD |
+| 648 | closed | Update uvicorn |
+| 630 | closed | Remove IPython dependecy from base eopf-cpm dependecies |
+| 547 | closed | Handle specific SCALE_FACTORS |
+| 534 | closed | Why the EOPF-CPM opens arrays as masked arrays? |
+
+
+
 ## Release 2.5.4 - Release date: 18/02/2025
 
 ### Description
@@ -173,16 +294,15 @@ Fix 2.3.0 issues
 
 | id | state | title |
 |-----|-----|-----|
-| 652 | opened | Mapping: final variable dtype is wrong. |
 | 651 | opened | Open Sentinel-3 Zarr products fails with EOZarrStore (CPM 2.5.2) |
-| 649 | opened | Update PyPi pckaging infos |
-| 640 | opened | Add all the triggering parameters possible in docs |
-| 639 | opened | Unable to open product samples from EOPF website with CPM 2.5.2 |
-| 637 | opened | Conflict with units Attribute in EOZarrStore Writing Using eopf_2.5.2 |
 | 673 | closed | CI : use tagged version of Python Build Env Docker instead of CPM build ones |
 | 667 | closed | Docs: Update doc according to public gitlab + pypi |
 | 653 | closed | Coordinates not associated to variables |
+| 652 | closed | Mapping: final variable dtype is wrong. |
+| 649 | closed | Update PyPi pckaging infos |
 | 647 | closed | Update Docs on EOProduct Update/Append mode |
+| 640 | closed | Add all the triggering parameters possible in docs |
+| 637 | closed | Conflict with units Attribute in EOZarrStore Writing Using eopf_2.5.2 |
 | 493 | closed | Jinja2 security issue |
 
 

@@ -40,14 +40,8 @@ Evolution since previous version
 
 **Content of the release:**
 
-- update uvicorn: see issue `648 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/648>`_
-- move Ipython depency to notebooks tag: see issue `630 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/630>`_
-- handle specific SCALE_FACTORS: see issue `547 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/547>`_
-- handle masked arrays as Xarray: see issue `534 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/534>`_
-- EOObject tree method was refactored: see MR `811 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/811>`_
-- temporary fix for Sentinel 1 OCN product: see MR `809 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/809>`_
-- allow additional attributes under Xarray attributes: see MR `808 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/808>`_
-
+- update numpy to version 2, and related dependencies upgrades: see MR `825 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/825>`_
+- mask and scale updates to match Xarray default: see MR `815 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/815>`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

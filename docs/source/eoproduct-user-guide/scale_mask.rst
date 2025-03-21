@@ -65,7 +65,7 @@ Masking is applied on all coordinates asociated to an EOVariable except index co
 
 One can check if an EOVariable is masked or scaled via the following functions:
 - ``is_masked`` : return True if ``eopf_is_scaled`` is among EOVariable.attrs else False
-- ``is_scaled`` : return True if ``eopf_is_masked` is among EOVariable.attrs else False
+- ``is_scaled`` : return True if ``eopf_is_masked`` is among EOVariable.attrs else False
 
 Default behavior
 ~~~~~~~~~~~~~~~~~

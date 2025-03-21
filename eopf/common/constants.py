@@ -123,7 +123,7 @@ DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
     # Grouping unsigned integer types with int
     (int, np.uint8, np.uint16, np.uint32, np.uint64),
     # Grouping floating-point types with float
-    (float, np.float_, np.float16, np.float32, np.float64),
+    (float, np.float16, np.float32, np.float64),
     # Grouping complex number types with complex
-    (complex, np.complex_, np.complex64, np.complex128),
+    (complex, np.complex64, np.complex128),
 ]

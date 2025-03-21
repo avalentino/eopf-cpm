@@ -15,6 +15,7 @@ class OpeningInfo:
 class OpeningMode(Enum):
     CREATE: OpeningInfo = OpeningInfo("w")
     CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w")
+    CREATE_NO_OVERWRITE: OpeningInfo = OpeningInfo("w-")
     OPEN: OpeningInfo = OpeningInfo("r")
     UPDATE: OpeningInfo = OpeningInfo("r+")
     APPEND: OpeningInfo = OpeningInfo("a")

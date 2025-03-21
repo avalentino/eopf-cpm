@@ -10,7 +10,7 @@ from xarray.core.datatree import DataTree
 from zarr.errors import GroupNotFoundError
 
 from eopf import EOConfiguration, EOContainer
-from eopf.common import file_utils
+from eopf.common import dtree_utils, file_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
@@ -270,10 +270,35 @@ class EORunner(ABC):
         self.logger.info(f"In single product write {output_io_param}")
         if bool(EOConfiguration().triggering__use_datatree):
             if isinstance(eo_data, DataTree):
-                eo_product = EOProduct.from_datatree(eo_data)
+                if store == EOZarrStore:
+                    if output_io_param["type"] == PathType.Folder:
+                        if EOConfiguration().triggering__use_default_filename:
+                            product_name = dtree_utils.get_default_file_name_datatree(eo_data)
+                        else:
+                            product_name = eo_data.name if eo_data.name is not None else ""
+                        dirpath_anypath: AnyPath = output_io_param["path"]
+                    else:
+                        dirpath_anypath = output_io_param["path"].dirname()
+                        product_name = output_io_param["path"].basename
+                    if not dirpath_anypath.exists():
+                        dirpath_anypath.mkdir()
+
+                    self.logger.info(
+                        f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} "
+                        f"with params {storage_options}",
+                    )
+                    dtree_utils.write_datatree(
+                        eo_data,
+                        dirpath_anypath / product_name,
+                        mode=output_io_param["opening_mode"].value.file_opening_mode,
+                        **storage_options,
+                    )
+                    return
+                else:
+                    eo_product = EOProduct.from_datatree(eo_data)
             else:
                 self.logger.warning(
-                    "Output product is not a DataTree, product will not be formatted back to EOProduct.",
+                    "Output product is not a DataTree, product will not be written with xarray.",
                 )
                 self.logger.warning(
                     f"Product type: {type(eo_data)}",
@@ -286,7 +311,7 @@ class EORunner(ABC):
                 product_name = ""
             else:
                 product_name = eo_product.name if eo_product.name is not None else ""
-            dirpath_anypath: AnyPath = output_io_param["path"]
+            dirpath_anypath = output_io_param["path"]
         else:
             dirpath_anypath = output_io_param["path"].dirname()
             product_name = output_io_param["path"].basename

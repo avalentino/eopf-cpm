@@ -51,22 +51,61 @@ class TestAbstractProcessor(EOProcessingUnit):
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
         output_product.attrs["stac_discovery"]["properties"].update(
             {
-                "start_datetime": "2022-06-14T13:00:43.45Z",
-                "end_datetime": "2022-06-14T13:12:40.45Z",
-                "sat:relative_orbit": 238,
+                "product:type": "FAKEONE",
+                "processing:version": "04.00",
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "product:timeliness_category": "NR",
+                "product:timeliness": "PT3H",
+                "sat:absolute_orbit": 32936,
+            },
+        )
+
+        multi1 = init_product("multi1")
+        multi1.product_type = "FAKEONE"
+        multi1.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        multi1.attrs["stac_discovery"]["properties"].update(
+            {
+                "product:type": "FAKEONE",
+                "processing:version": "04.00",
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "product:timeliness_category": "NR",
+                "product:timeliness": "PT3H",
+                "sat:absolute_orbit": 32936,
+            },
+        )
+
+        multi2 = init_product("multi2")
+        multi2.product_type = "FAKEONE"
+        multi2.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        multi2.attrs["stac_discovery"]["properties"].update(
+            {
+                "product:type": "FAKEONE",
+                "processing:version": "04.00",
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "product:timeliness_category": "NR",
+                "product:timeliness": "PT3H",
                 "sat:absolute_orbit": 32936,
             },
         )
 
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
-                return {"out": output_product, "multi1": init_product("multi1"), "multi2": init_product("multi2")}
+                return {"out": output_product, "multi1": multi1, "multi2": multi2}
             else:
                 output_product["measurements/image"] = da.zeros_like((100, 100))
                 return {
                     "out": output_product.to_datatree(),
-                    "multi1": init_product("multi1").to_datatree(),
-                    "multi2": init_product("multi2").to_datatree(),
+                    "multi1": multi1.to_datatree(),
+                    "multi2": multi2.to_datatree(),
                 }
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:

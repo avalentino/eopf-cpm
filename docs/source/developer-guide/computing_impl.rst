@@ -238,7 +238,7 @@ Create the processing units and processing steps
                           var.chunk(new_chunks)
 
               return my_eoproduct
-|
+
 
 - Then, one can build the second processing unit that is used to sum two EOVariables.
 

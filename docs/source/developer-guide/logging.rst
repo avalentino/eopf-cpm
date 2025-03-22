@@ -208,13 +208,14 @@ To use the logging configuration you previously created, apply the following ste
                 "propagate" : 1
             }
         }
+
+
     In this case, to get your newly created logger ``proto_s2_msi.radiometric``, use:
 
     .. jupyter-execute::
 
-       logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
+        logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
 
-    |
 
     **Remark:** Python Loggers are indexed by their name, so if you need a logger multiple times just
     request the same name. This helps avoid creating many objects of the same type:
@@ -229,19 +230,19 @@ To use the logging configuration you previously created, apply the following ste
         print(id(logger2))
 
 
-- You can now use your logger as any standard python logger, as exemplified below:
+    You can now use your logger as any standard python logger, as exemplified below:
 
-  .. jupyter-execute::
+    .. jupyter-execute::
 
-    logger1.info("a random message")
+        logger1.info("a random message")
 
-    a_parameter = "text of the parameter"
-    logger1.error(f"a random message with a parameter: {a_parameter}")
+        a_parameter = "text of the parameter"
+        logger1.error(f"a random message with a parameter: {a_parameter}")
 
-    try:
-        float("xxx")
-    except Exception as e:
-        logger1.exception(f"Exception {e} encountered when converting to float")
+        try:
+            float("xxx")
+        except Exception as e:
+            logger1.exception(f"Exception {e} encountered when converting to float")
 
 
 Reset your logging configuration
@@ -249,9 +250,9 @@ Reset your logging configuration
 
 You can finally reset all registered logging configuration using:
 
-.. jupyter-execute::
+    .. jupyter-execute::
 
-   EOLogging().reset()
+        EOLogging().reset()
 
 
 Logging with Dask

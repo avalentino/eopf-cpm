@@ -936,9 +936,12 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["general_configuration"]["triggering__use_default_filename"] = True
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["I/O"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"] + "_datatree",

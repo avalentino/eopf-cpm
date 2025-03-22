@@ -15,7 +15,8 @@ class OpeningInfo:
 
 class OpeningMode(Enum):
     CREATE: OpeningInfo = OpeningInfo("w")
-    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w+")
+    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w")
+    CREATE_NO_OVERWRITE: OpeningInfo = OpeningInfo("w-")
     OPEN: OpeningInfo = OpeningInfo("r")
     UPDATE: OpeningInfo = OpeningInfo("r+")
     APPEND: OpeningInfo = OpeningInfo("a")
@@ -126,6 +127,7 @@ UNKNOWN_CATEGORY = "unknown"
 NO_PATH_MATCH = "NO FILE/DIR MATCH"
 
 EOPF_CPM_PATH = AnyPath.cast(eopf.__path__[0])
+EOPF_CPM_DEFAULT_CONFIG_FILE = EOPF_CPM_PATH / "config" / "default" / "eopf.toml"
 EOPF_CPM_TESTS_PATH = EOPF_CPM_PATH.dirname() / "tests"
 
 ROOT_PATH_DATATREE = "/"
@@ -137,7 +139,7 @@ DEEP_DIFF_IGNORE_TYPE_IN_GROUPS = [
     # Grouping unsigned integer types with int
     (int, np.uint8, np.uint16, np.uint32, np.uint64),
     # Grouping floating-point types with float
-    (float, np.float_, np.float16, np.float32, np.float64),
+    (float, np.float16, np.float32, np.float64),
     # Grouping complex number types with complex
-    (complex, np.complex_, np.complex64, np.complex128),
+    (complex, np.complex64, np.complex128),
 ]

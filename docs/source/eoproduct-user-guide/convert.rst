@@ -103,13 +103,13 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
 
 .. jupyter-execute::
-   :hide-code:
+    :hide-code:
 
-   # Check that the environment variables are defined
-   s3_key  = os.environ.get('S3_KEY')
-   s3_secret = os.environ.get('S3_SECRET')
-   if s3_key is None or s3_secret is None:
-       raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
+    # Check that the environment variables are defined
+    s3_key = os.environ.get('S3_KEY')
+    s3_secret = os.environ.get('S3_SECRET')
+    if s3_key is None or s3_secret is None:
+        raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
 
 .. jupyter-execute::
 

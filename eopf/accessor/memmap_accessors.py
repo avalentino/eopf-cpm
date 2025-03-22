@@ -33,6 +33,10 @@ class MemMapAccessor(EOAccessor):
     Accessor to read data from binary files organised in packets, for example ISP packets
 
     Examples:
+    =========
+
+    ::
+
         >>>  memmap_accesssor = MemMapAccessor(
         >>>     "MemMap_s1a-ew-raw-s-hh-20230103t225516-20230103t225554-046625-059698-index.dat",
         >>>     primary_header_length_bytes=6,
@@ -102,19 +106,23 @@ class MemMapAccessor(EOAccessor):
             Chunk sizes along each dimension to be applied
         **kwargs: Any
             extra kwargs of open on library used.
-            Should contain at least "target_type" to specify the target type of get_item value.
-            'get_item' will interpret the input slice as (startbit, ..., lengthbit) except in the var_bytearry where it
-            take the whole data from start to the end of the packet.
-            "target_type" can be one of:
-             - var_bytearray : will extract all the packets data from (startbit, ..., packet_length) in
-               get_item as array of arrays
-             - bytearray : will extract the packets data between (startbit, startbit+lengthbit) in
-               get_item as array of arrays
-             - numpy_type : will extract the numpy_type(packet[startbit, startbit+lengthbit]) as array of numpy_type,
-               one for each packet
-             - s_numpy_type : the additional 's_' will trigger a single value get from the first packet of the
-               first file with the same characteristics as the numpy_type target_type.
-            Same behaviour are implemented when writing to it.
+
+        Kwargs
+        ======
+
+        Should contain at least "target_type" to specify the target type of get_item value.
+        'get_item' will interpret the input slice as (startbit, ..., lengthbit) except in the var_bytearry where it
+        take the whole data from start to the end of the packet.
+        "target_type" can be one of:
+        - var_bytearray : will extract all the packets data from (startbit, ..., packet_length) in
+           get_item as array of arrays
+        - bytearray : will extract the packets data between (startbit, startbit+lengthbit) in
+           get_item as array of arrays
+        - numpy_type : will extract the numpy_type(packet[startbit, startbit+lengthbit]) as array of numpy_type,
+           one for each packet
+        - s_numpy_type : the additional 's_' will trigger a single value get from the first packet of the
+           first file with the same characteristics as the numpy_type target_type.
+        Same behaviour are implemented when writing to it.
 
         """
         try:

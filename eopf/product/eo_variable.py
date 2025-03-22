@@ -558,10 +558,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. Masking not applied: mask_apply is False")
             return self
 
-        if self.is_masked is True:
-            self._logger.debug(f"{self.path}. Masking not applied EOVariable is already masked")
-            return self
-
         # numpy default fill values are considered if not fill value is given
         if fill_value is None:
             if FILL_VALUE in self._attrs:
@@ -604,13 +600,11 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self._attrs[FILL_VALUE] = np.ma.default_fill_value(self._data.data)
             else:
                 self._attrs[FILL_VALUE] = fill_value
+            self.data.attrs[XARRAY_FILL_VALUE] = self._attrs[FILL_VALUE]
             if valid_min is not None:
                 self._attrs[VALID_MIN] = valid_min
             if valid_max is not None:
                 self._attrs[VALID_MAX] = valid_max
-
-        # remove fill_value from xarray.attrs
-        self._data.attrs.pop(XARRAY_FILL_VALUE, None)
 
         # mask the coordinates: all except index coordinates
         for coord_name in self._data.coords:
@@ -718,6 +712,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             else:
                 pass
 
+        # this is done to avoid scalling values equal to fill_value (masked)
+        if self.is_masked is True:
+            self.mask()
+
         # scale the data
         if isinstance(self.data.data, np.ndarray):
             # numpy scaling
@@ -823,7 +821,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. Unscaling not applied: the EOVariable dtype is non numeric")
             return self
 
-        # let the user know it is performing an unscalling over a variable which was not scaled previously
+        # let the user know it is performing an unscaling over a variable which was not scaled previously
         if self.is_scaled is False:
             self._logger.debug(f"{self.path}. The current EOVariable is not scaled")
             return self
@@ -844,12 +842,20 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 target_dtype = self._data.dtype
                 self._logger.debug(f"{self.path}. Target dtype was not specified, using dtype of the data")
 
+        if FILL_VALUE in self.attrs:
+            fill_value = self._attrs[FILL_VALUE]
+        elif XARRAY_FILL_VALUE in self.data.attrs:
+            fill_value = self.data.attrs[XARRAY_FILL_VALUE]
+        else:
+            fill_value = None
+
         # unscale the data
         self._data.data, unscale_applied = unscale_array(
             self._data.data,
             scale_factor=scale_factor,
             add_offset=add_offset,
             target_dtype=target_dtype,
+            fill_value=fill_value,
         )
 
         # put the scale_factor and add_offset in xarray to allow re-scalling
@@ -865,6 +871,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 scale_factor = coord.attrs.get(SCALE_FACTOR, None)
                 add_offset = coord.attrs.get(ADD_OFFSET, None)
                 target_dtype = coord.attrs.get(DTYPE, None)
+                fill_value = coord.attrs.get(FILL_VALUE, None)
                 if target_dtype is None:
                     target_dtype = coord.data.dtype
                     # use scale_factor/add_offset type as target_dtype
@@ -874,6 +881,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     scale_factor=scale_factor,
                     add_offset=add_offset,
                     target_dtype=target_dtype,
+                    fill_value=fill_value,
                 )
                 if unscale_applied_on_coord is True:
                     unscale_applied = True

@@ -445,7 +445,7 @@
                         128
                     ],
                     "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag TCI_flag",
-                    "long_name": "OLCI terrestrial vegetation index quality flags",
+                    "long_name": "OLCI terrestrial chlorophyll index quality flags",
                     "dimensions": "rows columns",
                     "dtype": "<u1"
                 },

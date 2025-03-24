@@ -611,8 +611,8 @@ class S02MSIL1ABProductConversion:
         npts_act: int = 2  # two point representing the left and right sides of the granule footprint
 
         # Build the detector attribute that contains the footprint info
-        # detector_group_attrs = build_detector_footprint(grouped_granule_metadata_paths_dict)
-        detector_swath_footprint = build_detector_swath_footprint(
+        # detector_group_attrs = build_detector_footprint_(grouped_granule_metadata_paths_dict)
+        detector_swath_footprint = build_detector_swath_footprint_(
             grouped_granule_metadata_paths_dict,
             npts_alt,
             npts_act,
@@ -1546,7 +1546,7 @@ def footprint_variables_building(
     return footprint_vars
 
 
-def build_detector_swath_footprint(
+def build_detector_swath_footprint_(
     grouped_granule_metadata_paths_dict: dict[str, list[Path]],
     npts_alt: int,
     npts_act: int,

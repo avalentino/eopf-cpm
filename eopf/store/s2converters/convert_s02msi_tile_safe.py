@@ -162,7 +162,7 @@ class S02MSITileZarrPathRenderer:
         return self.geometry / "viewing_incidence_angles"
 
     @property
-    def detector_footprint(self) -> PurePosixPath:
+    def detector_footprint_(self) -> PurePosixPath:
         path = PurePosixPath("/conditions/mask/detector_footprint/")
         return path if self.resolution is None else (path / self.resolution_group)
 
@@ -1117,7 +1117,7 @@ def read_product_raster_data(
 
         xdt[f"r{BandNameToResolutionMapping[band_name]}m"][band_name] = raster
 
-    root_xdt[str(S02MSITileZarrPathRenderer().detector_footprint)] = xdt
+    root_xdt[str(S02MSITileZarrPathRenderer().detector_footprint_)] = xdt
 
     if product_level == "L2A":
         # Keep the 20m resolution

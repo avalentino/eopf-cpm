@@ -742,14 +742,26 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
+                        "pressure_level",
                         "tp_rows",
-                        "tp_columns",
-                        "pressure_level"
+                        "tp_columns"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "tie_pressure_levels"
+                    ]
+                },
+                "transpose": {
+                    "eopf": [
+                        2,
+                        0,
+                        1
+                    ],
+                    "safe": [
+                        1,
+                        2,
+                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -758,7 +770,7 @@
                     "valid_max": 400.0
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude pressure_level",
+                    "coordinates": "pressure_level tp_latitude tp_longitude",
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dimensions": "pressure_level tp_rows tp_columns",
@@ -775,14 +787,26 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
+                        "wind_vector",
                         "tp_rows",
-                        "tp_columns",
-                        "wind_vector"
+                        "tp_columns"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "wind_vectors"
+                    ]
+                },
+                "transpose": {
+                    "eopf": [
+                        2,
+                        0,
+                        1
+                    ],
+                    "safe": [
+                        1,
+                        2,
+                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -791,7 +815,7 @@
                     "valid_max": 100.0
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude wind_vector",
+                    "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dimensions": "wind_vector tp_rows tp_columns",
                     "units": "m.s-1",

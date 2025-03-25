@@ -11,7 +11,7 @@ What is Dask and how to use it in eopf-cpm ?
 Dask is a Python library allowing to achieve parallel computation. Dask can run on a local or a remote Dask cluster to parallelize
 some processes. |br|
 In the frame of eopf-cpm, all underneath computations are done using Dask as backend to allow multi-thread/multi-node computation:
-for example, Dask can be used in order to parallelize the different sub-units of a processor (EOProcessingunits and EOProcessingSteps).
+for example, Dask can be used in order to parallelize the different sub-units of a processor (EOProcessingunits).
 
 
 .. figure:: _static/dask_eopf_cpm.png
@@ -27,7 +27,7 @@ This diagram shows a typical Dask workflow on eopf-cpm: here a process (part of 
 of an EOProduct.  If an EOVariable is a numpy array, it can be defined as a Dask array which allows to split this array
 into chunks: in this way, each chunk of the grid can be processed in parallel by a specific Dask worker.
 
-When a specific EOProcessingStep is called, the Dask client triggers the parallelized calculation by calling the Dask scheduler.
+When a specific map_block or compute is called, the Dask client triggers the parallelized calculation by calling the Dask scheduler.
 The scheduler then distributes the calculations to be performed in parallel among the various workers. Once the computations have been done,
 each worker send its results back to the scheduler, and the final result is finally sent back to the client.
 
@@ -48,9 +48,28 @@ One can configure a Dask cluster context in different ways:
 #. Manually instantiate an eopf-cpm :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext`.
    This method is the most suitable for a developer who wants to quickly execute tests with DaskContext without having to use a configuration file.
 
+#. Use one of the decorators :py:meth:`~eopf.daskconfig.dask_utils.remote_dask_cluster_decorator` and :py:meth:`~eopf.daskconfig.dask_utils.local_dask_cluster_decorator`
+
 #. Otherwise, one can also setup a Dask context following the Dask documentation https://tutorial.dask.org/00_overview.html
 
 The first two methods are explained below.
+
+.. note::
+
+   In all cases except Gateway mode all the cluster_config parameters will go directly to the cluster constructor while the client_config will go to the client constructor
+
+Specific gateway parameters handling
+---------------------------------------
+
+When connecting to a gateway the cluster_config parameters are handled differently.
+Here are the several parameters and their means:
+
+#. "auth" : will provide the authentication parameters to pass to dask_gateway.get_auth
+#. "n_workers" :  Number of worker to scale the cluster, can be dict[minimum, maximum, active] to activate dynamic scaling
+#. "address" : gateway url
+#. "reuse_cluster" : To reuse an existing cluster on the gateway, if not available will throw a ClusterNotFoundException
+#. all the remaining cluster_config parameters : passed to the gateway.new_cluster() when not reusing a previous cluster
+
 
 
 Instantiate a Dask context Using :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` and EOConfiguration
@@ -77,6 +96,9 @@ Use the following snippet to instantiate the Dask context (examples for both loc
     import eopf
     from eopf.daskconfig.dask_utils import init_from_eo_configuration
 
+    # Activate graph exporting in ./graphs folder for each written zarr array in EOZarrStore
+    eopf.EOConfiguration()["dask__export_graphs"] = "./graphs/"
+
     # 1- Instantiate a local Dask cluster
     # Load the configuration
     eopf.EOConfiguration().load_dict({"dask_context" : {"performance_report_file" : "./report.html", "cluster_type": "local", "cluster_config" : {"n_workers" : 5, "memory_limit" : 0.1}}})
@@ -87,7 +109,7 @@ Use the following snippet to instantiate the Dask context (examples for both loc
     # 2 - Connect to a remote cluster using a Dask gateway
     # In order to connect to the gateway of the remote cluster, the configuration has already been done
     # by a system administrator
-    eopf.EOConfiguration().load_dict({"dask_context" : {"cluster_type": "gateway", "cluster_config" : {"auth" : {"auth" : "jupyterhub"} , "workers" : 5, "worker_memory" : 10.0}}})
+    eopf.EOConfiguration().load_dict({"dask_context" : {"cluster_type": "gateway", "cluster_config" : {"auth" : {"auth" : "jupyterhub"} , "n_workers" : 5, "worker_memory" : 10.0}}})
     with init_from_eo_configuration() as ctx:
         print(ctx)
         # print the gateway available options
@@ -130,7 +152,7 @@ To manually instantiate a Dask context, use the following snippet:
     # connect to a gateway, considering that the auth configuration has been done by sysadmin
     with DaskContext(
         cluster_type=eopf.daskconfig.ClusterType.GATEWAY,
-        cluster_config={"address": "<IP>", "workers": 5, "worker_memory": 1.0},
+        cluster_config={"address": "<IP>", "n_workers": 5, "worker_memory": 1.0},
     ) as d:
         print(d)
         # print the gateway available options
@@ -144,7 +166,7 @@ To manually instantiate a Dask context, use the following snippet:
         cluster_config={
             "auth": {"auth": "jupyterhub", "api_token": "<token>"},
             "address": "<IP>",
-            "workers": 5,
+            "n_workers": 5,
             "worker_memory": 1.0,
         },
     ) as d:
@@ -161,7 +183,7 @@ To manually instantiate a Dask context, use the following snippet:
             "reuse_cluster": "<previous_cluster>",
             "auth": {"auth": "jupyterhub", "api_token": "<token>"},
             "address": "<IP>",
-            "workers": {"minimum" : 0, "maximum" : 5},
+            "n_workers": {"minimum" : 0, "maximum" : 5},
             "worker_memory": 1.0,
         },
     ) as d:
@@ -170,6 +192,9 @@ To manually instantiate a Dask context, use the following snippet:
         print(d.cluster.gateway.cluster_options())
         # print the gateway available clusters
         print(d.cluster.gateway.list_clusters())
+
+
+
 
 
 Additional functionality

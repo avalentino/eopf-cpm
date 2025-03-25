@@ -173,6 +173,7 @@ class EORasterIOAccessor(EOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """TBD"""
         super().open(mode=mode, chunk_sizes=chunk_sizes)
         if "scale_apply" in kwargs:
             kwargs.pop("scale_apply")
@@ -267,14 +268,18 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
     ) -> "EOAccessor":
         """
         Open the files
+
         Parameters
         ----------
-        mode
-        chunk_sizes
-        kwargs :
-           must contains at least the source_order params defining the order to stack files.
-           for example if you have *hh*, *hv* *vv* files and source_order = [ "vv", "hh", "hv" ]
-           then the files will be concatenated with this order
+        mode: OpeningMode
+        chunk_sizes: Optional[chunk]
+        kwargs: Any
+
+        Kwargs
+        -------
+        Must contains at least the source_order params defining the order to stack files.
+        For example if you have *hh*, *hv* *vv* files and source_order = [ "vv", "hh", "hv" ]
+        then the files will be concatenated with this order
 
         Returns
         -------
@@ -426,6 +431,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
+        """TBD"""
         super().open(chunk_sizes=chunk_sizes, **kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]

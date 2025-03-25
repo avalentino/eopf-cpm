@@ -91,10 +91,13 @@ class SentinelToolBoxSafeInit(EOSafeInit):
     """
     Bind the sentinel toolbox converter to the SafeStore
 
-    "init_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
-           "class" : "SentinelToolBoxSafeInit"
-       },
+    .. code-block:: JSON
+
+            "init_function": {
+                   "module" : "eopf.store.sentineltoolbox_bindings",
+                   "class" : "SentinelToolBoxSafeInit"
+            },
+
     """
 
     def init_container(

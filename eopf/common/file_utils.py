@@ -296,6 +296,7 @@ class AnyPath:
         Return a copy of this object
         """
         out = type(self)("")
+        out._original_url = self._original_url
         out._path = self._path
         out._fs = self._fs
         out._parent = self._parent
@@ -411,7 +412,12 @@ class AnyPath:
         """
         Create the directory where I am pointing
         """
-        self._fs.makedirs(self._path, exist_ok=exist_ok)
+        if self.islocal():
+            self._fs.makedirs(self._path, exist_ok=exist_ok)
+        else:
+            # Create a marker file to ensure the "folder" exists
+            keep_file = self / ".keep"
+            keep_file.touch()
         return self
 
     def touch(self) -> Self:

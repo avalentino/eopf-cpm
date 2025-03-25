@@ -7,11 +7,7 @@ import numpy as np
 from xarray.core.datatree import DataTree
 
 import eopf.common.constants
-from eopf.computing.abstract import (
-    AuxiliaryDataFile,
-    EOProcessingStep,
-    EOProcessingUnit,
-)
+from eopf.computing.abstract import AuxiliaryDataFile, EOProcessingUnit
 from eopf.logging import EOLogging
 
 # EOPF libraries
@@ -23,18 +19,13 @@ from eopf.product.utils.eoobj_utils import copy_variable
 from eopf.store.zarr import EOZarrStore
 
 
-# Implementation of the processing steps
-class ProcessVariablesStep(EOProcessingStep):
-    def __init__(self):
-        # Apply your eopf-cpm logging configuration if necessary
-        self._log = EOLogging().get_logger(name="proto_s3_olci")
-
-    def apply(self, sensor1: np.ndarray, sensor2: np.ndarray) -> np.ndarray:  # type: ignore
-        """
-        Here we implement avery basic computation as an example: both sensor values are added together
-        """
-        result = sensor1 + sensor2
-        return result
+# Implementation of the processing function
+def sum_of_two(sensor1: np.ndarray, sensor2: np.ndarray) -> np.ndarray:  # type: ignore
+    """
+    Here we implement avery basic computation as an example: both sensor values are added together
+    """
+    result = sensor1 + sensor2
+    return result
 
 
 # Implementation of the processing units
@@ -99,9 +90,9 @@ class ProcessVariablesUnit(EOProcessingUnit):
         sensor2_data = my_eoproduct.measurements.image.sensor2.data.data
 
         # Instanciate your processing step
-        process_variable_step = ProcessVariablesStep()
+
         final_data = da.map_blocks(
-            process_variable_step.apply,
+            sum_of_two,
             sensor1_data,
             sensor2_data,
             dtype=np.dtype("int16"),

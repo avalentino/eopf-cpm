@@ -12,24 +12,22 @@ from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 @dataclass
 class EOQCVarBase(EOQC):
     """
-     This EOQC is the base of all variables checks.
+    This EOQC is the base of all variables checks.
 
     Parameters
-     ----------
-     id: str
-         The identifier of the quality check.
-     version: str
-         The version of the quality check in format XX.YY.ZZ .
-     thematic: str
-         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
-     description: str
-         Simple description of the check (less than 100 chars)
-     precondition: EOQCFormulaEvaluator
-         Precondition evaluator
-     variables: list[str]
-         List of the variables to check
-
-
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    variables: list[str]
+        List of the variables to check
 
     """
 
@@ -64,23 +62,22 @@ class EOQCVarBase(EOQC):
 @EOQCFactory.register_eoqc("var_exists")
 class EOQCVarAvailable(EOQCVarBase):
     """
-     This EOQC checks that the variables/groups are available in the product.
+    This EOQC checks that the variables/groups are available in the product.
 
     Parameters
-     ----------
-     id: str
-         The identifier of the quality check.
-     version: str
-         The version of the quality check in format XX.YY.ZZ .
-     thematic: str
-         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
-     description: str
-         Simple description of the check (less than 100 chars)
-     precondition: EOQCFormulaEvaluator
-         Precondition evaluator
-     variables: list[str]
-         List of the variables to check
-
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    variables: list[str]
+        List of the variables to check
 
     """
 
@@ -100,28 +97,28 @@ class EOQCVarAvailable(EOQCVarBase):
 @EOQCFactory.register_eoqc("var_in_range")
 class EOQCVarInRange(EOQCVarBase):
     """
-     This EOQC checks that the variables values are within range.
+    This EOQC checks that the variables values are within range.
 
     Parameters
-     ----------
-     id: str
-         The identifier of the quality check.
-     version: str
-         The version of the quality check in format XX.YY.ZZ .
-     thematic: str
-         Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
-     description: str
-         Simple description of the check (less than 100 chars)
-     precondition: EOQCFormulaEvaluator
-         Precondition evaluator
-     variables: list[str]
-         List of the variables to check
-     min: np.float64
-         Min of the range
-     max: np.float64
-         Maximum of the range
-     strict: bool
-         Perform a strict compare < of an equal one <=
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+    variables: list[str]
+        List of the variables to check
+    min: np.float64
+        Min of the range
+    max: np.float64
+        Maximum of the range
+    strict: bool
+        Perform a strict compare < of an equal one <=
 
     """
 

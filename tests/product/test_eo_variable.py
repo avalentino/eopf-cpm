@@ -271,8 +271,8 @@ def test_binary_heterogen_ufunc(dask_context, a, b):
 @pytest.mark.unit
 @pytest.mark.parametrize("ops_name", ["__and__", "__or__", "__xor__", "__rand__", "__ror__", "__rxor__"])
 @given(
-    a=eovariable_strategie(data=xps.arrays(dtype="bool8", shape=(3, 3, 3), elements=st.booleans()), with_input=False),
-    b=eovariable_strategie(data=xps.arrays(dtype="bool8", shape=(3, 3, 3), elements=st.booleans()), with_input=False),
+    a=eovariable_strategie(data=xps.arrays(dtype="bool", shape=(3, 3, 3), elements=st.booleans()), with_input=False),
+    b=eovariable_strategie(data=xps.arrays(dtype="bool", shape=(3, 3, 3), elements=st.booleans()), with_input=False),
 )
 def test_boolean_ops_mixin(dask_context, a, b, ops_name):
     ops_eo = getattr(a, ops_name)(b).compute()
@@ -344,8 +344,8 @@ def test_ops_inplace(dask_context, a, b, ops_name):
     ],
 )
 @given(
-    a=eovariable_strategie(data=xps.arrays(dtype="bool8", shape=(3, 3, 3)), with_input=False),
-    b=eovariable_strategie(data=xps.arrays(dtype="bool8", shape=(3, 3, 3)), with_input=False),
+    a=eovariable_strategie(data=xps.arrays(dtype="bool", shape=(3, 3, 3)), with_input=False),
+    b=eovariable_strategie(data=xps.arrays(dtype="bool", shape=(3, 3, 3)), with_input=False),
 )
 def test_bool_ops_inplace(dask_context, a, b, ops_name):
     new_a = a._data.copy()
@@ -511,11 +511,12 @@ def scaled_mask_eovar():
 def test_scale_unscale_variable(scaled_mask_eovar):
     assert scaled_mask_eovar.is_scaled
     assert scaled_mask_eovar.is_masked
-    original_data = copy(scaled_mask_eovar.data.data)
-    scale_factor = float(scaled_mask_eovar.attrs["scale_factor"])
+    original_data = deepcopy(scaled_mask_eovar.data.data)
     scaled_mask_eovar.unscale()
-    assert not scaled_mask_eovar.is_scaled
-    assert np.allclose(original_data, scaled_mask_eovar.data.data * scale_factor, equal_nan=True, rtol=0.01)
+    assert scaled_mask_eovar.is_scaled is False
+    scaled_mask_eovar.scale()
+    assert scaled_mask_eovar.is_scaled is True
+    assert np.allclose(original_data, scaled_mask_eovar.data.data, equal_nan=True, rtol=0.01)
 
 
 @pytest.mark.unit

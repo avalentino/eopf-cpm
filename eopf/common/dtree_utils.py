@@ -1,10 +1,11 @@
-from typing import Any
+from typing import Any, Dict, cast
 
 import xarray as xr
 import zarr
 from xarray.core.datatree import DataTree
 
 from eopf.common.file_utils import AnyPath
+from eopf.product.conveniences import get_default_file_name_no_extension
 
 
 def create_dtree_from_zarr_group(zarr_group: zarr.Group, name: str, **kwargs: Any) -> DataTree:
@@ -87,3 +88,28 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
     data_tree = create_dtree_from_zarr_group(root_group, product_id, **kwargs)
 
     return data_tree
+
+
+def write_datatree(eo_data: DataTree, output_anypath: AnyPath, **kwargs: Any) -> None:
+    """
+    Write a datatree to zarr
+    """
+    used_kwargs = kwargs.copy()
+    used_kwargs.setdefault("consolidated", True)
+    used_kwargs.setdefault("mode", "w")
+    used_kwargs.pop("storage_options")
+    eo_data.to_zarr(store=output_anypath.to_zarr_store(), **used_kwargs)
+
+
+def get_default_file_name_datatree(eo_data: DataTree) -> str:
+
+    mission_specific = None
+    product_type = eo_data.attrs["stac_discovery"]["properties"]["product:type"]
+    return (
+        get_default_file_name_no_extension(
+            product_type,
+            cast(Dict[str, Any], eo_data.attrs),
+            mission_specific=mission_specific,
+        )
+        + ".zarr"
+    )

@@ -85,9 +85,7 @@ def reverse_conv(data_type: Any, obj: Any) -> Any:
 
 def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
     """Retrieve OS dependent dtype for numpy"""
-    managed_type: dict[str, Sequence[str]] = {
-        "uint": ("uint64", "uint32", "uint16", "uint8"),
-    }
+    managed_type: dict[str, Sequence[str]] = {"uint": ("uint64", "uint32", "uint16", "uint8")}
     managed_type["int"] = ("int64", "int32", "int16", "int8", *managed_type["uint"])
     managed_type["float"] = ("float64", "float32", "float16")
     if type_:
@@ -107,7 +105,7 @@ Chunk = Union[
 
 
 class Singleton(type):
-    _instances: Any = {}
+    _instances: dict[Any, Any] = {}
 
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
         if cls not in cls._instances:
@@ -115,4 +113,4 @@ class Singleton(type):
         return cls._instances[cls]
 
     def clear(cls) -> None:
-        cls._instances = {}
+        cls._instances.pop(cls, None)

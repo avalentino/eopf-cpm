@@ -74,25 +74,25 @@ class EOSafeInit(ABC):
     """
     Init class abstract to fill the init_function section in the mappings
 
-        "recognition": {
-            "filename_pattern": "test_product.SEN3",
-            "product_type": "new_product_type"
-        },
-        "chunk_sizes": {
-            "rows": 1024,
-            "columns": 1024
-        },
-        "init_function": {
-            "module" : "tests.store.fake_init_function",
-            "class" : "default_init_function" >>> Class implementing this interface
-        },
-        "finalize_function": {
-            "module" : "tests.store.fake_init_function",
-            "function" : "default_finalize_function"
-        },
-        "data_mapping": [
-            {
-            ...
+    .. code-block:: JSON
+      :emphasize-lines: 6,7,8
+
+        {
+                "recognition": {
+                    "filename_pattern": "test_product.SEN3",
+                    "product_type": "new_product_type"
+                },
+                "init_function": {
+                    "module" : "tests.store.fake_init_function",
+                    "class" : "default_init_function"
+                },
+                "finalize_function": {
+                    "module" : "tests.store.fake_init_function",
+                    "function" : "default_finalize_function"
+                },
+                "data_mapping": [
+                    ]
+        }
 
     """
 
@@ -161,25 +161,25 @@ class EOSafeFinalize(ABC):
     """
     Finalize class abstract to fill the finalize_function section in the mappings
 
-        "recognition": {
-            "filename_pattern": "test_product.SEN3",
-            "product_type": "new_product_type"
-        },
-        "chunk_sizes": {
-            "rows": 1024,
-            "columns": 1024
-        },
-        "init_function": {
-            "module" : "tests.store.fake_init_function",
-            "class" : "default_init_function"
-        },
-        "finalize_function": {
-            "module" : "tests.store.fake_init_function",
-            "function" : "default_finalize_function" >>> Class implementing this interface
-        },
-        "data_mapping": [
-            {
-            ...
+    .. code-block:: JSON
+      :emphasize-lines: 10,11,12
+
+        {
+                "recognition": {
+                    "filename_pattern": "test_product.SEN3",
+                    "product_type": "new_product_type"
+                },
+                "init_function": {
+                    "module" : "tests.store.fake_init_function",
+                    "class" : "default_init_function"
+                },
+                "finalize_function": {
+                    "module" : "tests.store.fake_init_function",
+                    "function" : "default_finalize_function"
+                },
+                "data_mapping": [
+                    [
+        }
 
     """
 
@@ -499,8 +499,8 @@ class EOSafeStore(EOProductStore):
         self,
         eo_obj_description: dict[str, Any],
         eo_obj_attrs: dict[str, Any],
-        file_path="",
-        var_path="",
+        file_path: str = "",
+        var_path: str = "",
     ) -> dict[str, Any]:
         """
         Parses and eo_obj_description and replaces values marked as <from_legacy:legacy_attr_name>
@@ -1093,6 +1093,7 @@ class EOSafeStore(EOProductStore):
                         **eop_kwargs,
                     )
                 elif root_node_type == "eoproduct":
+                    self._logger.info(f"url: {self.url}")
                     self._root = self._eo_init_function.init_product(
                         url=self.url,
                         name=name,

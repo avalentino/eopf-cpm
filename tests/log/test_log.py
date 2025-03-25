@@ -11,6 +11,7 @@ from eopf.exceptions.warnings import (
     NoLoggingConfigurationFile,
 )
 from eopf.logging import EOLogging
+from eopf.logging.log import obfuscate_passwords
 
 
 @pytest.mark.unit
@@ -133,3 +134,20 @@ def test_override_log_cfg_level_with_none_and_notset(given_log_level: int):
 
     logger = EOLogging().get_logger(level=given_log_level)
     assert logger.level == expected_log_level
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "instr,outstr",
+    [
+        (
+            "'address': 'http://localhost:8702', 'reuse_cluster': '${CLUSTER_NAME}','auth': {'type': 'basic', "
+            "'username': 'jgaucher','password': 'F_41_bugNEkAQ7A...'",
+            "'address': 'http://localhost:8702', 'reuse_cluster': '${CLUSTER_NAME}',"
+            "'auth': {'type': 'basic', 'username': '****',"
+            "'password': '****'",
+        ),
+    ],
+)
+def test_password_filter(instr: str, outstr: str):
+    assert outstr == obfuscate_passwords(instr)

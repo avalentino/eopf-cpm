@@ -45,12 +45,13 @@ def convert(
     ----------
     source_path: AnyPath|str
         file system path to an existing product
-    source_path: AnyPath|str
-        file system path to where we want the converted to be written
+    target_path: AnyPath|str
+        file system path. If exiting folder name is provided,
+        the product will be placed under the dir and named via the default_filename_convention
     target_format: EOProductFormat
         format in which the source product will be converted
-    mask_and_scale: Optional[bool] = None
-        apply or not masking and scaling by overriding EOConfiguration
+    mask_and_scale: Optional[bool]
+        mask and scale the output product
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}
@@ -59,6 +60,7 @@ def convert(
     Raises
     -------
     EOStoreFactoryNoRegisteredStoreError
+    ProductRetrievalError
 
     Returns
     -------
@@ -77,8 +79,8 @@ def convert(
     if mask_and_scale is None:
         mask_and_scale = eopf_config.get("product__mask_and_scale")
 
-    source_fspath: AnyPath = AnyPath.cast(url=source_path, kwargs=source_store_kwargs)
-    target_fspath: AnyPath = AnyPath.cast(url=target_path, kwargs=target_store_kwargs)
+    source_fspath: AnyPath = AnyPath.cast(url=source_path, **source_store_kwargs)
+    target_fspath: AnyPath = AnyPath.cast(url=target_path, **target_store_kwargs)
 
     # determine the source store
     source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
@@ -122,10 +124,6 @@ def convert(
         LOGGER.debug(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
 
-        # when creating the eop the data should be kept as on disk
-        if "eov_kwargs" not in source_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
-
         # TMP FIX sentineltoolbox does not support s3 access
         is_remote: bool = False
         if source_fspath.islocal() is False:
@@ -165,6 +163,10 @@ def convert(
                 # source_fspath is replaced by the extracted product
                 source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
 
+        # when creating the eop the data should be kept as on disk
+        if "mask_and_scale" in source_store_kwargs:
+            mask_and_scale = source_store_kwargs.pop("mask_and_scale")
+
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
@@ -174,8 +176,10 @@ def convert(
         LOGGER.info(f"EOProduct {eop} successfully loaded, starting to write")
 
         # when writing the eop the data should be kept as on disk
-        if "eov_kwargs" not in target_store_kwargs:
-            source_store_kwargs["source_store_kwargs"] = {"mask_and_scale": False}
+        if "mask_and_scale" in target_store_kwargs:
+            mask_and_scale = target_store_kwargs["mask_and_scale"]
+        else:
+            mask_and_scale = False
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)

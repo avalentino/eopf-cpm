@@ -1,6 +1,17 @@
 import logging
+import re
 from json import load
-from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger, getLogger
+from logging import (
+    CRITICAL,
+    DEBUG,
+    ERROR,
+    INFO,
+    NOTSET,
+    WARNING,
+    Logger,
+    LogRecord,
+    getLogger,
+)
 from logging.config import dictConfig
 from pathlib import Path
 from typing import Any, Optional, Union
@@ -24,6 +35,45 @@ EOConfiguration().register_requested_parameter(
     default_value="INFO",
     description="Default logging level",
 )
+EOConfiguration().register_requested_parameter(
+    "logging__obfuscate",
+    param_is_optional=True,
+    default_value=True,
+    description="Obfuscate or not the sensitive elements : password;usernam etc",
+)
+
+
+class PasswordFilter(logging.Filter):
+    def filter(self, record: LogRecord) -> bool:
+        record.msg = obfuscate_passwords(record.getMessage())
+        return True
+
+
+SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret"]
+
+
+def obfuscate_passwords(text: str, mask: str = "****") -> str:
+    """
+    Obfuscates sensitive data in a given string.
+    Supports common formats like key-value pairs and JSON-like structures.
+
+    Parameters
+    ----------
+    text: str
+        the input string containing sensitive data.
+    mask: str
+        the mask to replace sensitive data with (default: "****").
+
+    Returns
+    --------
+    The string with sensitive data obfuscated.
+    """
+    # Regular expression to match sensitive data patterns with optional quotes
+    sensitive_pattern = rf'(["\']?({"|".join(SENSITIVE_TAGS)})["\']?\s*[:=]\s*["\']?)([^"\'\s]+)(["\']?)'
+
+    text = re.sub(sensitive_pattern, lambda m: m.group(1) + mask + m.group(4), text)
+
+    return text
 
 
 class EOLogging(object):
@@ -81,10 +131,9 @@ class EOLogging(object):
     @property
     def config_dict(self) -> dict[str, Path]:
         """
-
-        Returns the dictionary of loaded files
+        Returns
         -------
-
+        The dictionary of loaded files
         """
         return self._cfgs
 
@@ -355,5 +404,7 @@ class EOLogging(object):
                 )
             logger.setLevel(level_str)
 
+        if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
+            logger.addFilter(PasswordFilter())
         logging.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger

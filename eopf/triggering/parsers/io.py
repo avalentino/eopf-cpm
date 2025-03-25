@@ -13,6 +13,7 @@ from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_p
 class PathType(enum.Enum):
     Filename = "filename"
     Folder = "folder"
+    Regex = "regex"
 
 
 class ProductStoreParser(EOTriggeringKeyParser, ABC):
@@ -69,7 +70,12 @@ class EOOutputProductStoreParser(ProductStoreParser):
             return None, errors
         # Check the opening mode, Open is not valid
         opening_mode = OpeningMode[data_to_parse.get("opening_mode", "CREATE")]
-        if opening_mode not in (OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE):
+        if opening_mode not in (
+            OpeningMode.CREATE,
+            OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
+            OpeningMode.UPDATE,
+        ):
             errors.append(
                 f"{opening_mode} not allowed, should be one of "
                 f"{(OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE)}.",
@@ -94,7 +100,10 @@ class EOInputProductParser(ProductStoreParser):
 
     KEY = "input_products"
     MANDATORY_KEYS = ("id", "path", "store_type")
-    OPTIONAL_KEYS = ("store_params",)
+    OPTIONAL_KEYS = (
+        "store_params",
+        "type",
+    )
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)

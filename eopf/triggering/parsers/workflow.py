@@ -3,7 +3,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, List, Optional, Sequence, Union
+from typing import Any, Iterable, List, Optional, Sequence, Union
 
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import (
@@ -99,20 +99,26 @@ class WorkFlowUnitDescription:
     processing_unit: EOProcessingUnit
     """Wrapped EOProcessingUnit"""
     inputs: dict[str, str]
-    """ Description of the inputs to use
+    """ Description of the inputs to use::
+
         "inputs": {
                     "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"
                    }
+
     """
     adfs: dict[str, str]
-    """ Description of the input adfs to use
+    """ Description of the input adfs to use::
+
         "adfs": {
                     "adf_input_name" : "I/O adf id"
                    }
+
     """
     outputs: dict[str, str]
-    """ Description of the outputs to write
+    """ Description of the outputs to write::
+
         "outputs": { "processing_unit_output_name" : {"id" : "I/O id"} }
+
     """
     parameters: dict[str, Any]
     """all kwargs to use a execution time"""
@@ -214,8 +220,8 @@ class EOProcessorWorkFlow(EOProcessingUnit):
             {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
 
         """
-        prod: dict[str, DataType] = {}
-        available_products: dict[str, DataType] = {product.name: product for product in inputs.values()}
+        prod: dict[str, DataType | Iterable[DataType]] = {}
+        available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
         if adfs is not None:
             available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
         else:

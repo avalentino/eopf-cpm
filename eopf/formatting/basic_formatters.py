@@ -125,7 +125,7 @@ class ToInt(EOAbstractFormatter):
         """
         try:
             if input == "N/A":
-                return numpy.NAN
+                return numpy.nan
             return int(input)
         except Exception as e:
             raise FormattingError(f"{e}")

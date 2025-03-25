@@ -362,7 +362,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.013387260027229786,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -388,7 +388,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.012148120440542698,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -414,7 +414,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.011519820429384708,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -440,7 +440,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.010095260106027126,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -466,7 +466,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.012353800237178802,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -492,7 +492,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.008791609667241573,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -518,7 +518,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.008765390142798424,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -544,7 +544,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.009510300122201443,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -570,7 +570,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.007733779959380627,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -596,7 +596,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.006755230017006397,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -622,7 +622,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.007199599873274565,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -648,7 +648,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.007496839854866266,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -674,7 +674,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.008651199750602245,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -700,7 +700,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.005267790053039789,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -726,7 +726,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.005302669946104288,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -752,7 +752,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.004930039867758751,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -778,7 +778,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.0054996199905872345,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -804,7 +804,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.005028469953685999,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -830,7 +830,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.003263779915869236,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -856,7 +856,7 @@
                 "mask_and_scale": {
                     "add_offset": 0.0,
                     "scale_factor": 0.0032411799766123295,
-                    "_FillValue": 65535,
+                    "fill_value": 65535,
                     "valid_min": 0,
                     "valid_max": 65534
                 },
@@ -917,7 +917,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.193583,
                     "scale_factor": 0.005472,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -944,7 +944,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.215237,
                     "scale_factor": 0.005103,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -971,7 +971,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.271474,
                     "scale_factor": 0.005387,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -998,7 +998,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.309644,
                     "scale_factor": 0.005244,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1025,7 +1025,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.370684,
                     "scale_factor": 0.005743,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1052,7 +1052,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.444358,
                     "scale_factor": 0.006068,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1079,7 +1079,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.572183,
                     "scale_factor": 0.006867,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1106,7 +1106,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.670704,
                     "scale_factor": 0.007137,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1133,7 +1133,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.621169,
                     "scale_factor": 0.00655,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1160,7 +1160,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.679264,
                     "scale_factor": 0.00678,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1187,7 +1187,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.737785,
                     "scale_factor": 0.007145,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1214,7 +1214,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.781871,
                     "scale_factor": 0.006775,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1241,7 +1241,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.722058,
                     "scale_factor": 0.005899,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1268,7 +1268,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.691792,
                     "scale_factor": 0.006148,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1295,7 +1295,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.722513,
                     "scale_factor": 0.006641,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1322,7 +1322,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.984846,
                     "scale_factor": 0.008099,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1349,7 +1349,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.987349,
                     "scale_factor": 0.00839,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1376,7 +1376,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.790826,
                     "scale_factor": 0.007825,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1403,7 +1403,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.83446,
                     "scale_factor": 0.007403,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1430,7 +1430,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.924365,
                     "scale_factor": 0.008166,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1457,7 +1457,7 @@
                 "mask_and_scale": {
                     "add_offset": -0.592938,
                     "scale_factor": 0.005783,
-                    "_FillValue": 255,
+                    "fill_value": 255,
                     "valid_min": 0,
                     "valid_max": 254
                 },
@@ -1487,7 +1487,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -2147483648,
+                    "fill_value": -2147483648,
                     "valid_min": -180000000,
                     "valid_max": 180000000,
                     "scale_factor": 1e-06
@@ -1518,7 +1518,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": 4294967295,
+                    "fill_value": 4294967295,
                     "valid_min": 0,
                     "valid_max": 180000000,
                     "scale_factor": 1e-06
@@ -1549,7 +1549,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -2147483648,
+                    "fill_value": -2147483648,
                     "valid_min": -180000000,
                     "valid_max": 180000000,
                     "scale_factor": 1e-06
@@ -1580,7 +1580,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": 4294967295,
+                    "fill_value": 4294967295,
                     "valid_min": 0,
                     "valid_max": 180000000,
                     "scale_factor": 1e-06
@@ -1638,7 +1638,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 400.0
                 },
@@ -1671,7 +1671,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": 999.999,
+                    "fill_value": 999.999,
                     "valid_min": -100.0,
                     "valid_max": 100.0
                 },
@@ -1701,7 +1701,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 100.0
                 },
@@ -1732,7 +1732,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 1500.0
                 },
@@ -1763,7 +1763,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 100.0
                 },
@@ -1794,7 +1794,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 100.0
                 },
@@ -1819,7 +1819,7 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 0.0,
                     "valid_max": 650.0
                 },
@@ -1842,7 +1842,7 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 390.0,
                     "valid_max": 1040.0
                 },
@@ -1882,7 +1882,7 @@
                     "detectors"
                 ],
                 "mask_and_scale": {
-                    "_FillValue": -1.0,
+                    "fill_value": -1.0,
                     "valid_min": 500.0,
                     "valid_max": 2500.0
                 },

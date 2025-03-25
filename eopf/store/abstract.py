@@ -8,7 +8,7 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreInvalidPathError
-from eopf.exceptions.warnings import AlreadyOpen, StoreNotOpen
+from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -193,7 +193,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence
             if self._status == StorageStatus.CLOSE:
-                self._logger.warning(StoreNotOpen())
+                self._logger.warning("Store is not open while trying to close it")
             self._status = StorageStatus.CLOSE
 
     @property

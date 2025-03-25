@@ -46,6 +46,16 @@ The payload data is a yaml file that follows the below pattern, the following ya
       dask__export_graphs: ./graphs/
       # breakpoints folder
       breakpoints__folder: ./breakpoints
+      # Create a temp folder at startup, optional, default to true
+      triggering__create_temporary: true
+      # Ensure that the temporary is reachable from the workers, default to false
+      triggering__temporary_shared: true
+      # Temporary folder parameters, optional, folder default to gettempdir()
+      temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
+      # S3 secret name to get in secrets files, optional, only if using S3
+      temporary__folder_s3_secret: test_data
+      # Create the temporary_folder if doesn't exist, optional, default to true
+      temporary__folder_create_folder: true
     # external modules allows to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -110,7 +120,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       # input products descriptions and access parameters
       input_products:
       - id: OLCI
-        path: zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+        path: s3::zip::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
         store_type: safe
         store_params:
         # storage options directly in the payload ( not recommended )
@@ -120,6 +130,16 @@ The payload data is a yaml file that follows the below pattern, the following ya
             client_kwargs :
               endpoint_url : <url>
               region_name : <region>
+      - id: SLICES
+        path: zip::/mnt/1TERA/EOPF/Test_data_unit/
+        store_type: safe
+        # Optional : can be filename, folder or regex (default to filename)
+        type: regex
+        store_params:
+          # glob regex to apply
+          regex: "S3A_OL*"
+          # Optional : multiplicity of the glob : exactly_one, at_least_one, more_than_one or a digit
+          multiplicity: exactly_one
       # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
       adfs: # Optional
       - id: DEM
@@ -214,6 +234,11 @@ general_configuration:
     * **"triggering__use_default_filename"** : Use get_default_filename on eoproduct to construct the path in case of "folder" output, else use eoproduct.name
     * **"triggering__load_default_logging"** : Load the default EOPF logging configuration files installed along the software
     * **"triggering__wait_before_exit"** : Wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
+    * **"triggering__create_temporary"** : Create a temp folder at startup, optional, default to true
+    * **"triggering__temporary_shared"** : Ensure that the temporary is reachable from the workers, default to false
+    * **"temporary__folder"** : Temporary folder parameters, optional, folder default to gettempdir()
+    * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
+    * **"temporary__folder_create_folder"** : Create the temporary_folder if doesn't exist, optional, default to true
 
 external_modules:
     (``optional``) Add optional external module to the imports, can be useful for new stores or accessors to be registered
@@ -250,15 +275,17 @@ I/O:
     * **"input_products"**: dictionary used to identify inputs  product to use
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
+        - **"type"** : (optional, default to filename) "filename" for a single product output. "folder" to list multiple products and regex to apply a regex
         - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
-        - **"store_params"** : parameters of the store see the "store_params" section
+        - **"store_params"** : parameters of the store see the "store_params" section. Must include "regex" if the type is set to regex. Can also contains "multiplicity" for regex
+
 
     * **"output_products"**: dictionary used to identify outputs product to use :
         - **"id"**: name to give to :py:class:`~eopf.product.eo_product.EOProduct`
         - **"path"**: uri or path (relative to the runner) to the product (ex: ``data/S3A_OL_1_EFR____NT_002.SEN3``)
         - **"store_type"**: :py:class:`~eopf.store.store_factory.EOStoreFactory` identifier of the store for the given product
         - **"store_params"** : parameters of the store see the "store_params" section
-        - **"type"** : (optional, default to filename ) only for outputs. "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
+        - **"type"** : (optional, default to filename ). "filename" for a single product output. "folder" to retain multiple products underneath, default is to use the get_default_filename of each products. To use the eoproduct.name set "triggering__use_default_filename" to false in the configuration.
         - **"opening_mode"** : (optional, default to CREATE). Specify the opening mode of the output product, only CREATE CREATE_OVERWRITE or UPDATE supported
         - **"apply_eoqc"** : (optional, default to False). Apply the eoqc processor to the output if true
 

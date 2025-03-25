@@ -1,9 +1,10 @@
 import inspect
 import os.path
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, List, Mapping, Optional, TypeAlias, Union
+from typing import Any, Iterable, List, Mapping, Optional, TypeAlias, Union
 
 from xarray.core.datatree import DataTree
 
@@ -14,7 +15,7 @@ from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
-MappingDataType: TypeAlias = Mapping[str, DataType]
+MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
 
 
 @dataclass
@@ -72,6 +73,7 @@ class EOProcessingStep(EOProcessingBase):
     """
 
     def __init__(self, identifier: Any = ""):
+        warnings.warn("Deprecated, we no longer enforce the use of ProcessingSteps", DeprecationWarning)
         super().__init__(identifier)
 
     @abstractmethod

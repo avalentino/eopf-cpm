@@ -42,6 +42,8 @@
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/classification/v2.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/projection/v2.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
@@ -83,6 +85,36 @@
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
             "processing:level": "Text(L2)",
+            "proj:shape": [
+                "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
+                "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)"
+            ],
+            "classification:classes": [
+                                {
+                    "name": "Text(saline_water)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+                },
+                {
+                    "name": "Text(coastal)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
+                },
+                {
+                    "name": "Text(fresh_water)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+                },
+                {
+                    "name": "Text(tidal)",
+                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                },
+                {
+                    "name": "Text(land)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                },
+                {
+                    "name": "Text(cloudy)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                }
+            ]
             "eo:bands": [
                     {
                         "name": "Text(syn01)",

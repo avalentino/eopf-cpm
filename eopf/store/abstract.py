@@ -192,8 +192,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         if hasattr(self, "_status"):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence
-            if self._status == StorageStatus.CLOSE:
-                self._logger.warning("Store is not open while trying to close it")
             self._status = StorageStatus.CLOSE
 
     @property

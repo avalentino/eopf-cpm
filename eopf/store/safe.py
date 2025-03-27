@@ -234,6 +234,8 @@ class EOSafeFinalize(ABC):
 
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
+
+    EXTENSION = ".SAFE"
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("mask_and_scale", transformation_mask_and_scale),

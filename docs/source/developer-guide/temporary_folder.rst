@@ -31,6 +31,8 @@ the execution. It can also be checked if this folder is reachable from the dask 
     new_file.touch()
     new_dir = temp_dir / "testfolder"
     new_dir.mkdir()
+    # Request a sub uuid4 folder
+    new_uuid_temp = EOTemporaryFolder().get_uuid_subfolder()
     # Manually clear the Temporary folder if needed, a garbage call might be needed
     # Else it will be automatically done
     EOTemporaryFolder.clear()

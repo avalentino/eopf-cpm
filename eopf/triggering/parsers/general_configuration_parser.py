@@ -1,6 +1,6 @@
 from typing import Any
 
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EOGeneralConfigurationParser(EOTriggeringKeyParser):

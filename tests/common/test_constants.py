@@ -12,8 +12,8 @@ from eopf import OpeningMode
             OpeningMode.CREATE,
         ),
         (
-            "w+",
-            OpeningMode.CREATE_OVERWRITE,
+            "w",
+            OpeningMode.CREATE,
         ),
         (
             "r",

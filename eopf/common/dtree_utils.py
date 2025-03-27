@@ -97,12 +97,14 @@ def write_datatree(eo_data: DataTree, output_anypath: AnyPath, **kwargs: Any) ->
     used_kwargs = kwargs.copy()
     used_kwargs.setdefault("consolidated", True)
     used_kwargs.setdefault("mode", "w")
-    used_kwargs.pop("storage_options")
+    # remove storage options if any provided
+    used_kwargs.pop("storage_options", None)
     eo_data.to_zarr(store=output_anypath.to_zarr_store(), **used_kwargs)
 
 
 def get_default_file_name_datatree(eo_data: DataTree) -> str:
 
+    # TODO: mission specific for datatree
     mission_specific = None
     product_type = eo_data.attrs["stac_discovery"]["properties"]["product:type"]
     return (

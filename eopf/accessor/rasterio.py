@@ -12,7 +12,7 @@ import rioxarray
 import xarray
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus
+from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -169,7 +169,7 @@ class EORasterIOAccessor(EOAccessor):
     # docstr-coverage: inherited
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -182,7 +182,7 @@ class EORasterIOAccessor(EOAccessor):
         kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
         if chunk_sizes is None:
             self._chunk_sizes = True
-        if mode == OpeningMode.OPEN:
+        if self._mode == OpeningMode.OPEN:
             if self.url.islocal():
                 self._ref = rioxarray.open_rasterio(
                     self.url.path,
@@ -237,7 +237,7 @@ class EORasterIOAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("multi_source_raster")
-class EOMultiSourceRasterIOAccessor(EOAccessor):
+class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
     """Accessor representation to access rasters like jpg2000 or tiff from multiple files and stacking them together.
 
     Parameters
@@ -262,7 +262,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -286,6 +286,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
         self
 
         """
+        mode = OpeningMode.cast(mode)
         if mode != OpeningMode.OPEN:
             raise NotImplementedError()
 
@@ -303,7 +304,7 @@ class EOMultiSourceRasterIOAccessor(EOAccessor):
             self.LOGGER.debug(f"Opening : {store.url}")
             # FIXME: rioxarray fails to open the raster in case of complex data if chunks != None
             store.open(mode)
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
         return self
 
     def close(self) -> None:
@@ -427,12 +428,11 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        """TBD"""
-        super().open(chunk_sizes=chunk_sizes, **kwargs)
+        super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)
         try:
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]

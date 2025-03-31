@@ -227,7 +227,7 @@ class EOZarrStore(EOProductStore):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
         chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -238,7 +238,7 @@ class EOZarrStore(EOProductStore):
 
         Parameters
         ----------
-        mode: OpeningMode
+        mode: OpeningMode | str
             default OPEN
 
         delayed_writing: bool
@@ -265,7 +265,7 @@ class EOZarrStore(EOProductStore):
             return self
 
         super().open(mode=mode, **kwargs)
-        if mode == OpeningMode.OPEN:
+        if self._mode == OpeningMode.OPEN:
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
                 pass
@@ -283,7 +283,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [
+        elif self._mode in [
             OpeningMode.CREATE,
             OpeningMode.CREATE_OVERWRITE,
             OpeningMode.UPDATE,
@@ -297,7 +297,7 @@ class EOZarrStore(EOProductStore):
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
         else:
-            raise StoreInvalidMode(f"EOZarrStore does not support mode: {mode}")
+            raise StoreInvalidMode(f"EOZarrStore does not support mode: { self._mode }")
 
         return self
 

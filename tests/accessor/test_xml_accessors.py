@@ -233,7 +233,7 @@ def test_sub_xml_angle(EMBEDED_TEST_DATA_FOLDER, mapping):
     config = {"namespace": map_config["xml_mapping"]["namespace"]}
     accessor = XMLAnglesAccessor(os.path.join(EMBEDED_TEST_DATA_FOLDER, "MTD_TL.xml"))
 
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(ValueError):
         accessor.open(mode="wrong_mode")
         assert True
 
@@ -380,7 +380,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
             conditions_metadata["ephemeris"]["start"]["TAI"],
             "%Y-%m-%dT%H:%M:%S.%f",
         )
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(ValueError):
         manifest_accessor.open(mode="wrong_mode")
 
 

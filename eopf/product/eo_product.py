@@ -242,12 +242,8 @@ class EOProduct(EOGroup):
         - Add "_"
         - Add <mission_specific>
         """
-        if mission_specific is not None:
-            mission_specific = f"_{mission_specific}"
-        elif self.mission_specific is not None:
-            mission_specific = f"_{self.mission_specific}"
-        else:
-            mission_specific = ""
+        if mission_specific is None and self.mission_specific is not None:
+            mission_specific = self.mission_specific
         return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
 
     def is_valid(self) -> bool:

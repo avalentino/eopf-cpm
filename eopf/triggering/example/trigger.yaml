@@ -24,8 +24,6 @@ general_configuration: # Optional
   temporary__folder_create_folder: true
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
-  # breakpoints folder
-  breakpoints__folder: ./breakpoints
 # external modules allows to import needed modules in the global scope
 external_modules: # Optional
   - name : math # Name of the module
@@ -39,6 +37,14 @@ breakpoints: # Optional
   ids:
   - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
+  store_params:
+    # storage options directly in the payload ( not recommended )
+    storage_options:
+      key: <key>
+      secret: <secret>
+      client_kwargs:
+        endpoint_url: <url>
+        region_name: <region>
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:
@@ -63,6 +69,14 @@ workflow:
     # An ADF is considered optional and will not trigger exception either if not in the payload or doesn't exists
     # if the processing unit doesn't declare it as mandatory in the pu.get_mandatory_adf_list()
     pod: NotAvailable
+  outputs: # Optional
+    # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
+    l1a: output_l1a_internal
+    # "processing_unit_output_regex" : "I/O output id", supports regex on the processor output name
+    l1b_.*: output_folder
+    # special output to put the product in a temporary folder then reload from disc, will be cleanup at end
+    # Only working if triggering__create_temporary=True
+    l1b_intermediate: cache
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.5
@@ -76,8 +90,10 @@ workflow:
   processing_unit: FullProcessor
   inputs: # Optional
     # in this example we put in input the previous output of the other ProcessingUnit
-    internal_l1a: l1a_output
-    l1b: example_processor_1.out
+    # This will do a write of l1a from example_processor_1 to disc than reload it to put in input
+    internal_l1a: output_l1a_internal
+    # This will automatically plug the output data in "l1b_intermediate" output of example_processor_1
+    l1b: example_processor_1.l1b_intermediate
   adfs: # Optional
     dem: DEM
   # outputs : Optional , will write the designated outputs using the I/O output Id

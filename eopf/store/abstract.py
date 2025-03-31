@@ -100,7 +100,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def __iter__(self) -> Iterator[str]:
         return self.iter("")
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         """Open the store in the given mode
 
         Parameters
@@ -113,7 +113,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         if self._status == StorageStatus.OPEN:
             self._logger.warning(AlreadyOpen())
         self._status = StorageStatus.OPEN
-        self._mode = mode
+        self._mode = OpeningMode.cast(mode)
         return self
 
     def is_open(self) -> bool:
@@ -192,8 +192,6 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         if hasattr(self, "_status"):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence
-            if self._status == StorageStatus.CLOSE:
-                self._logger.warning("Store is not open while trying to close it")
             self._status = StorageStatus.CLOSE
 
     @property
@@ -365,10 +363,11 @@ class EOReadOnlyStore(EOProductStore, ABC):
         """bool: this store can be write or not"""
         return False
 
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
-        if mode != "r":
-            raise NotImplementedError
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
         super().open(mode, **kwargs)
+        if self._mode != OpeningMode.OPEN:
+            raise NotImplementedError("Read only product store")
+
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:

@@ -1,6 +1,7 @@
 from typing import Any
 
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.general_utils import EOTriggeringKeyParser
+from eopf.triggering.interfaces import EOExternalModuleImportParserResult
 
 
 class EOExternalModuleImportParser(EOTriggeringKeyParser):
@@ -8,7 +9,7 @@ class EOExternalModuleImportParser(EOTriggeringKeyParser):
     OPTIONAL: bool = True
     MANDATORY_KEYS = ("name",)
     OPTIONAL_KEYS = ("alias", "nested")
-    DEFAULT: list[str] = []
+    DEFAULT: list[EOExternalModuleImportParserResult] = []
     LOAD_JSON: bool = False
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
@@ -16,9 +17,9 @@ class EOExternalModuleImportParser(EOTriggeringKeyParser):
         if errors:
             return None, errors
 
-        data_parsed = {
-            "name": data_to_parse.get("name"),
-            "alias": data_to_parse.get("alias", None),
-            "nested": data_to_parse.get("nested", None),
-        }
+        data_parsed = EOExternalModuleImportParserResult(
+            name=data_to_parse.get("name"),
+            alias=data_to_parse.get("alias", None),
+            nested=bool(data_to_parse.get("nested", None)),
+        )
         return data_parsed, errors

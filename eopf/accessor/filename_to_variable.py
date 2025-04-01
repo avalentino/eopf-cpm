@@ -97,7 +97,7 @@ class PathToAttrAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         storage_options: dict[str, Any] = {},
         **kwargs: Any,

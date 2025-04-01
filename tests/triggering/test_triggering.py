@@ -13,7 +13,7 @@ from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.daskconfig import DaskContext
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EORunner
-from eopf.triggering.parsers.general import parse_store_params
+from eopf.triggering.general_utils import parse_store_params
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
@@ -39,10 +39,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
         print(parameters)
         assert all(
             (unit.processing_unit.__class__.__name__ in units_classes)
-            for unit in parser_results.processing_workflow.workflow
+            for unit in parser_results.processing_workflow._workflow
         )
 
-        for unit in parser_results.processing_workflow.workflow:
+        for unit in parser_results.processing_workflow._workflow:
             for unit_payload in payload["workflow"]:
                 if unit_payload["name"] == unit.identifier:
                     print(unit_payload["parameters"])
@@ -53,31 +53,31 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
                     )
 
     else:
-        assert parser_results.processing_workflow.workflow[0].processing_unit.__class__.__name__ == payload[
+        assert parser_results.processing_workflow._workflow[0].processing_unit.__class__.__name__ == payload[
             "workflow"
         ].get(
             "processing_unit",
         )
-        assert parser_results.processing_workflow.workflow[0].parameters == payload["workflow"].get("parameters", {})
+        assert parser_results.processing_workflow._workflow[0].parameters == payload["workflow"].get("parameters", {})
 
     inputs_products_data = payload["I/O"].get("input_products")
-    inputs_products = parser_results.io_config["input_products"]
+    inputs_products = parser_results.io_config.input_products
     for product, input_product_data in zip(inputs_products, inputs_products_data):
-        store_class = product["store_class"]
+        store_class = product.store_class
         assert store_class is EOStoreFactory.get_product_stores_available()[input_product_data.get("store_type")]
 
-        assert AnyPath.cast(product["path"]).path == AnyPath.cast(input_product_data.get("path")).path
-        assert product["store_params"] == parse_store_params(input_product_data.get("store_params", {}))
+        assert AnyPath.cast(product.path).path == AnyPath.cast(input_product_data.get("path")).path
+        assert product.store_params == parse_store_params(input_product_data.get("store_params", {}))
 
     output_product_data = payload["I/O"].get("output_products")
 
-    print(parser_results.io_config["output_products"])
-    output_store_driver = parser_results.io_config["output_products"][0]["store_class"]
+    print(parser_results.io_config.output_products)
+    output_store_driver = parser_results.io_config.output_products[0].store_class
 
     assert (
         output_store_driver == EOStoreFactory.get_product_stores_available()[output_product_data[0].get("store_type")]
     )
-    assert parser_results.io_config["output_products"][0]["store_params"] == parse_store_params(
+    assert parser_results.io_config.output_products[0].store_params == parse_store_params(
         payload["I/O"]
         .get("output_products", {})[0]
         .get(

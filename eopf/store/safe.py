@@ -234,6 +234,8 @@ class EOSafeFinalize(ABC):
 
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
+
+    EXTENSION = ".SAFE"
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
         ("attributes", transformation_attributes),
         ("mask_and_scale", transformation_mask_and_scale),
@@ -763,7 +765,7 @@ class EOSafeStore(EOProductStore):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         **kwargs: Any,
     ) -> "EOProductStore":
         """
@@ -771,8 +773,8 @@ class EOSafeStore(EOProductStore):
 
         Parameters
         ----------
-        mode: OpeningMode
-            opening mode of the store
+        mode: OpeningMode | str
+            opening mode of the store, default to open
         mapping_manager: Optional[type[EOPFAbstractMappingManager]]
             manager used to acquire mapping
         kwargs:
@@ -788,7 +790,7 @@ class EOSafeStore(EOProductStore):
         EOProductStore
         """
         super().open(mode=mode, **kwargs)
-        if mode == OpeningMode.OPEN:
+        if self._mode == OpeningMode.OPEN:
             if not self.url.exists():
                 raise FileNotFoundError("{self.url} does not exist")
 
@@ -823,7 +825,7 @@ class EOSafeStore(EOProductStore):
                 raise StoreOpenFailure(f"{err}") from err
 
         else:
-            raise StoreInvalidMode(f"EOSafeStore does not support mode: {mode}")
+            raise StoreInvalidMode(f"EOSafeStore does not support mode: {self._mode}")
 
         return self
 

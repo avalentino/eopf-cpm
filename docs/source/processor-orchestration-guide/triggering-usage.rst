@@ -65,10 +65,18 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # > breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
-    all : false # Optional : Activate all breakpoints if true
-    ids:
-    - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
-    folder: ./breakpoints # define the breakpoint folder
+      all : false # Optional : Activate all breakpoints if true
+      ids:
+      - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
+      folder: ./breakpoints # define the breakpoint folder
+      store_params:
+      # storage options directly in the payload ( not recommended )
+        storage_options:
+          key: <key>
+          secret: <secret>
+          client_kwargs:
+            endpoint_url: <url>
+            region_name: <region>
     # > worflow : define the processing unit orchestration workflow
     # the workflow should describe an acyclic graph
     workflow:
@@ -87,6 +95,14 @@ The payload data is a yaml file that follows the below pattern, the following ya
       adfs: # Optional
         # ADFS I/O Id
         dem: DEM
+      outputs: # Optional
+        # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
+        l1a: output_l1a_internal
+        # "processing_unit_output_regex" : "I/O output id", supports regex on the processor output name
+        l1b_.*: output_folder
+        # special "cache" output to put the product in a temporary folder then reload from disc
+        # Only working if triggering__create_temporary=True, will be cleanup at end
+        l1b_intermediate: cache
       # Any parameters to pass to the **kwargs of the ProcessingUnit
       parameters: # Optional
         value: 0.5
@@ -100,7 +116,11 @@ The payload data is a yaml file that follows the below pattern, the following ya
       processing_unit: EOExtractRoiUnit
       inputs: # Optional
         # in this example we put in input the previous output of the other ProcessingUnit
-        l1b: example_processor_1.out
+        # This will do a write of l1a from example_processor_1 to disc than reload it to put in input
+        internal_l1a: output_l1a_internal
+        # This will automatically plug the output data in "l1b_intermediate" output of example_processor_1
+        # In this case since it was "cached" it will come from disc in temporary folder
+        l1b: example_processor_1.l1b_intermediate
       adfs: # Optional
         dem: DEM
       # outputs : Optional , will write the designated outputs using the I/O output Id
@@ -253,7 +273,7 @@ breakpoints:
 
     * **"activate_all"**: activate all breakpoints
     * **"folder"**: Folder to put the breakpoints
-    * **"storage_options"**: S3 options
+    * **"store_params"**: S3 options
     * **"ids"**: list of activated breakpoint ids
 
 
@@ -265,7 +285,11 @@ workflow:
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (ex: "SumProcessor")
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs.
-        * **"outputs"**: dict of output product with their I/O output to use, output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for example.
+          Can also use an output id from output I/O section if a previous processing unit had used it for output writing.
+          In this case will first write it to disc then reload it for the next PU.
+        * **"outputs"**: dict of output product with their I/O output to use,
+          output product name supports python regex matching 'l1b_.*' for example will match l1b_11100 for example.
+          Special "cache" output type to put the output in temporary cache disc
         * **"adfs"**: dict of adfs identifier to use.
         * **"parameters"**: parameters to give to the processing unit at run time
 

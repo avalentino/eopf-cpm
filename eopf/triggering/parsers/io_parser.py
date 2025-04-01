@@ -1,4 +1,3 @@
-import enum
 from abc import ABC
 from typing import Any, Optional, Type
 
@@ -7,13 +6,14 @@ from eopf.common.file_utils import AnyPath
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.store.abstract import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
-from eopf.triggering.parsers.general import EOTriggeringKeyParser, parse_store_params
-
-
-class PathType(enum.Enum):
-    Filename = "filename"
-    Folder = "folder"
-    Regex = "regex"
+from eopf.triggering.general_utils import EOTriggeringKeyParser, parse_store_params
+from eopf.triggering.interfaces import (
+    EOADFStoreParserResult,
+    EOInputProductParserResult,
+    EOIOParserResult,
+    EOOutputProductParserResult,
+    PathType,
+)
 
 
 class ProductStoreParser(EOTriggeringKeyParser, ABC):
@@ -82,16 +82,16 @@ class EOOutputProductStoreParser(ProductStoreParser):
             )
             return None, errors
         store_params = parse_store_params(data_to_parse.get("store_params", {}))
-        data_parsed = {
-            "id": data_to_parse.get("id"),
-            "store_class": self.get_store_driver_cls(**data_to_parse),
-            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
-            "type": PathType(data_to_parse.get("type", "filename")),
-            "opening_mode": OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
-            "store_type": data_to_parse.get("store_type"),
-            "store_params": store_params,
-            "apply_eoqc": bool(data_to_parse.get("apply_eoqc", False)),
-        }
+        data_parsed = EOOutputProductParserResult(
+            id=data_to_parse.get("id"),
+            store_class=self.get_store_driver_cls(**data_to_parse),
+            path=AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
+            type=PathType(data_to_parse.get("type", "filename")),
+            opening_mode=OpeningMode[data_to_parse.get("opening_mode", "CREATE")],
+            store_type=data_to_parse.get("store_type"),
+            store_params=store_params,
+            apply_eoqc=bool(data_to_parse.get("apply_eoqc", False)),
+        )
         return data_parsed, errors
 
 
@@ -118,14 +118,14 @@ class EOInputProductParser(ProductStoreParser):
             return None, errors
 
         store_params = parse_store_params(data_to_parse.get("store_params", {}))
-        data_parsed = {
-            "id": data_to_parse.get("id"),
-            "store_class": self.get_store_driver_cls(**data_to_parse),
-            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
-            "type": PathType(data_to_parse.get("type", "filename")),
-            "store_type": data_to_parse.get("store_type"),
-            "store_params": store_params,
-        }
+        data_parsed = EOInputProductParserResult(
+            id=data_to_parse.get("id"),
+            store_class=self.get_store_driver_cls(**data_to_parse),
+            path=AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
+            type=PathType(data_to_parse.get("type", "filename")),
+            store_type=data_to_parse.get("store_type"),
+            store_params=store_params,
+        )
         return data_parsed, errors
 
 
@@ -142,11 +142,11 @@ class EOADFStoreParser(EOTriggeringKeyParser):
         if errors:
             return None, errors
         store_params = parse_store_params(data_to_parse.get("store_params", {}))
-        data_parsed = {
-            "id": data_to_parse.get("id"),
-            "path": AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
-            "store_params": store_params,
-        }
+        data_parsed = EOADFStoreParserResult(
+            id=data_to_parse.get("id"),
+            path=AnyPath.cast(data_to_parse.get("path"), **store_params["storage_options"]),
+            store_params=store_params,
+        )
         return data_parsed, errors
 
 
@@ -162,11 +162,11 @@ class EOIOParser(EOTriggeringKeyParser):
         if errors:
             return None, errors
 
-        loaded_io_config: dict[str, Any] = {
-            "output_products": EOOutputProductStoreParser().parse(data_to_parse),
-            "input_products": EOInputProductParser().parse(data_to_parse),
-            "adfs": EOADFStoreParser().parse(data_to_parse),
-        }
+        loaded_io_config: EOIOParserResult = EOIOParserResult(
+            output_products=EOOutputProductStoreParser().parse(data_to_parse),
+            input_products=EOInputProductParser().parse(data_to_parse),
+            adfs=EOADFStoreParser().parse(data_to_parse),
+        )
         return loaded_io_config, errors
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:

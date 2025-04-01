@@ -120,6 +120,9 @@ class EOTemporaryFolder(metaclass=Singleton):
     def get(self) -> AnyPath:
         return self._user_anypath
 
+    def get_uuid_subfolder(self) -> AnyPath:
+        return (self._user_anypath / str(uuid.uuid4())).mkdir()
+
     @classmethod
     def _cleanup(cls, tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory, warn_message: str) -> None:
         tmp_dir.cleanup()

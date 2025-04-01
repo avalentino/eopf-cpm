@@ -22,6 +22,7 @@ import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
@@ -33,11 +34,7 @@ from eopf.exceptions import (
     XmlManifestNetCDFError,
     XmlParsingError,
 )
-from eopf.exceptions.errors import (
-    AccessorInvalidMode,
-    MissingArgumentError,
-    XmlXpathError,
-)
+from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
@@ -58,7 +55,7 @@ from eopf.logging.log import EOLogging
 
 
 @EOAccessorFactory.register_accessor("xmlangles")
-class XMLAnglesAccessor(EOAccessor):
+class XMLAnglesAccessor(EOReadOnlyAccessor):
     """
     Accessor use to extract arrays from an xml file to an EOVariable.
 
@@ -73,7 +70,7 @@ class XMLAnglesAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -90,9 +87,7 @@ class XMLAnglesAccessor(EOAccessor):
         -"namespace" : list of etree namespaces to apply to the xml file
         """
 
-        if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         if not self.url.isfile():
             raise FileNotFoundError(f"Can't find file at {self.url}")
@@ -240,7 +235,7 @@ class XMLAnglesAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("xmltp")
-class XMLTPAccessor(EOAccessor):
+class XMLTPAccessor(EOReadOnlyAccessor):
     """
     Specific XML accessor to access TiePoints data in xml
 
@@ -255,7 +250,7 @@ class XMLTPAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -273,7 +268,7 @@ class XMLTPAccessor(EOAccessor):
         - 'values_path' : subpath to get the actual values
         - 'namespaces' : namespaces to apply to the xml etree
         """
-
+        mode = OpeningMode.cast(mode)
         if mode == OpeningMode.OPEN:
             try:
                 self._xmltp_step = kwargs["step_path"]  # replace Any with actual type (typing issue)
@@ -285,7 +280,7 @@ class XMLTPAccessor(EOAccessor):
                 raise FileNotFoundError(f"Can't find file {self.url}")
             with self.url.open() as xml_fobj:
                 self._root = xml_utils.parse_xml(xml_fobj)
-            super().open(chunk_sizes=chunk_sizes)
+            super().open(chunk_sizes=chunk_sizes, mode=mode)
         else:
             # do nothing
             pass
@@ -434,7 +429,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -450,6 +445,7 @@ class XMLManifestAccessor(EOAccessor):
             'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
         self.LOGGER.debug(f"Opening file {self.url}")
+        mode = OpeningMode.cast(mode)
         if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             try:
                 pattern_infos = kwargs["path_template"]
@@ -1183,7 +1179,7 @@ class NDimensionalXPath:
 
 
 @EOAccessorFactory.register_accessor("xmlmultifiles")
-class XMLMultipleFilesAccessor(EOAccessor):
+class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
     """Store representation to access multiple XML files and convert their fields in N-dimensional variables
 
     Inherits from EOAccessor
@@ -1213,7 +1209,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -1226,10 +1222,8 @@ class XMLMultipleFilesAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used
         """
-        if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
 
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
             self._source_order = kwargs["source_order"]
@@ -1356,7 +1350,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("xmlsinglefile")
-class XMLSingleFileAccessor(EOAccessor):
+class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
     _dynamic_params: list[str] = ["target_type"]
 
@@ -1374,15 +1368,12 @@ class XMLSingleFileAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
 
-        if mode != OpeningMode.OPEN:
-            raise AccessorInvalidMode()
-
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
             # mandatory
@@ -1519,7 +1510,7 @@ class XMLSingleFileAccessor(EOAccessor):
 
 # TODO remove this accessor and use MR #675
 @EOAccessorFactory.register_accessor("xmlsinglefile_builder")
-class XMLSingleFileBuilderAccessor(EOAccessor):
+class XMLSingleFileBuilderAccessor(EOReadOnlyAccessor):
 
     _dynamic_params: list[str] = ["builder", "burst_idx"]
 
@@ -1535,21 +1526,17 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open(chunk_sizes=chunk_sizes, **kwargs)
-
-        if mode != OpeningMode.OPEN:
-            raise AccessorInvalidMode()
-
-        super().open(chunk_sizes=chunk_sizes)
 
         try:
             self._builder = kwargs["builder"]
         except KeyError as e:
             raise MissingConfigurationParameterError(e)
+
+        super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)
 
         self._root = []
         for url in self.urls:

@@ -1,6 +1,7 @@
 from typing import Any, Optional
 
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.general_utils import EOTriggeringKeyParser
+from eopf.triggering.interfaces import EOQCTriggeringConf
 
 
 class EOQualityControlParser(EOTriggeringKeyParser):
@@ -16,20 +17,24 @@ class EOQualityControlParser(EOTriggeringKeyParser):
         "additional_config_folders",
     )
     OPTIONAL = True
-    DEFAULT: Optional[dict[str, Any]] = None
+    DEFAULT: Optional[EOQCTriggeringConf] = None
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> tuple[Any, list[str]]:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)
         if errors:
             return None, errors
 
-        return {
-            "config_folder": data_to_parse.get("config_folder", None),
-            "parameters": data_to_parse.get("parameters", None),
-            "update_attrs": data_to_parse.get("update_attrs", None),
-            "report_path": data_to_parse.get("report_path", None),
-            "config_path": data_to_parse.get("config_path", None),
-        }, errors
+        return (
+            EOQCTriggeringConf(
+                config_folder=data_to_parse.get("config_folder", None),
+                parameters=data_to_parse.get("parameters", None),
+                update_attrs=bool(data_to_parse.get("update_attrs", None)),
+                report_path=data_to_parse.get("report_path", None),
+                config_path=data_to_parse.get("config_path", None),
+                additional_config_folders=data_to_parse.get("additional_config_folders", None),
+            ),
+            errors,
+        )
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         result = super().parse(data_to_parse, **kwargs)

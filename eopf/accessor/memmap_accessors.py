@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any, Dict, Iterator, MutableMapping, Optional
 import numpy as np
 
 from eopf.accessor import EOAccessorFactory
-from eopf.accessor.abstract import AccessorStatus, EOAccessor
+from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
 from eopf.accessor.memmap_accessors_impl import FixedMemMap, MemMap, MultipleFileMemMap
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -15,7 +15,6 @@ from eopf.common.type_utils import Chunk
 from eopf.exceptions.errors import (
     AccessorError,
     AccessorInvalidMappingParameters,
-    AccessorInvalidMode,
     AccessorRetrieveError,
     MissingArgumentError,
 )
@@ -93,7 +92,7 @@ class MemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -101,8 +100,8 @@ class MemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode: OpeningMode, optional
-            mode to open the file
+        mode: OpeningMode | str, optional
+            mode to open the file, default OPEN
         chunk_sizes: Chunk
             Chunk sizes along each dimension to be applied
         **kwargs: Any
@@ -134,6 +133,7 @@ class MemMapAccessor(EOAccessor):
         if self._status == AccessorStatus.OPEN:
             return self
 
+        mode = OpeningMode.cast(mode)
         if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
@@ -302,7 +302,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -326,6 +326,8 @@ class MultipleFilesMemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return self
+
+        mode = OpeningMode.cast(mode)
         if len(self._urls) == 0 and mode == OpeningMode.OPEN:
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
@@ -479,7 +481,7 @@ class FixedMemMapAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -488,7 +490,8 @@ class FixedMemMapAccessor(EOAccessor):
 
         Parameters
         ----------
-        mode
+        mode: OpeningMode | str , optional
+            mode to open the store; default to open
         chunk_sizes
         kwargs
 
@@ -496,6 +499,7 @@ class FixedMemMapAccessor(EOAccessor):
         -------
 
         """
+
         try:
             self._target_type = kwargs["target_type"]
         except KeyError as e:
@@ -503,17 +507,17 @@ class FixedMemMapAccessor(EOAccessor):
 
         if self._status == AccessorStatus.OPEN:
             return self
-
+        mode = OpeningMode.cast(mode)
         if mode == OpeningMode.OPEN and not self.url.isfile():
             raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
 
-        super().open(mode=mode, chunk_sizes=chunk_sizes)
         if mode == OpeningMode.OPEN:
             self._memmap.load_buffer_infos()
         elif mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE]:
             self._memmap._to_be_saved = True
         else:
             raise AccessorError(f"Unsupported mode : {mode}")
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         return self
 
     def close(self) -> None:
@@ -685,7 +689,7 @@ class DatAttr:
 
 
 @EOAccessorFactory.register_accessor("MemMapToAttrAccessor")
-class MemMapToAttrAccessor(EOAccessor):
+class MemMapToAttrAccessor(EOReadOnlyAccessor):
     """
     Accessor transforming
 
@@ -707,7 +711,7 @@ class MemMapToAttrAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -719,14 +723,11 @@ class MemMapToAttrAccessor(EOAccessor):
         # save kwargs for later user
         self.kwargs = kwargs
 
+        # Will raise an exception in EOReadOnlyAccessor if mode is not Open
+        super().open(mode=mode, chunk_sizes=chunk_sizes)
         # check the existence of the product when reading
-        if mode == OpeningMode.OPEN:
-            if not self.url.exists():
-                raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
-            else:
-                super().open(mode=mode, chunk_sizes=chunk_sizes)
-        else:
-            raise AccessorInvalidMode("This accessor is read only")
+        if not self.url.exists():
+            raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
         return self
 
     def close(self) -> None:

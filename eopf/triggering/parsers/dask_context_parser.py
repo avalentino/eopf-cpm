@@ -3,7 +3,7 @@ from typing import Any
 
 from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_context_manager import get_enum_from_value
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EODaskContextParser(EOTriggeringKeyParser):

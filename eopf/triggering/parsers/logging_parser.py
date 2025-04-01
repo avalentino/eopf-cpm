@@ -1,11 +1,11 @@
-import os
+import os.path
 from typing import Any
 
-from eopf.triggering.parsers.general import EOTriggeringKeyParser
+from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
-class EOSecretConfParser(EOTriggeringKeyParser):
-    KEY: str = "secret"
+class EOLoggingConfParser(EOTriggeringKeyParser):
+    KEY: str = "logging"
     OPTIONAL: bool = True
     DEFAULT: list[str] = []
     LOAD_JSON: bool = False
@@ -14,7 +14,7 @@ class EOSecretConfParser(EOTriggeringKeyParser):
         if data_to_parse is None:
             return self.DEFAULT, []
         if not isinstance(data_to_parse, str):
-            return self.DEFAULT, [f"secrets misconfigured, should be a str, but is {type(data_to_parse)}"]
+            return self.DEFAULT, [f"logging misconfigured, should be a str, but is {type(data_to_parse)}"]
         return os.path.expandvars(data_to_parse), []
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> dict[str, Any]:

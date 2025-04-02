@@ -159,8 +159,6 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
             # The coordinates are not scaled; have the same values as in EOProduct loaded with EOSafeStore
             expected_data = eop._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
             output_data = eo_ll._groups.get("measurements")._variables[eovname].coords[coord_name].compute().data
-            if (output_data == expected_data).all() is False:
-                breakpoint()
             assert (output_data == expected_data).all()
 
     # delete the zarr file

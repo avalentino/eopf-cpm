@@ -227,6 +227,20 @@ def test_trigger_temporary_not_shared_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILL
     assert temp_dir.exists()
 
 
+@pytest.mark.unit
+def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
+    with open(TRIGGER_YAML_HEAVY_FILE_FILLED) as f:
+        yaml_data = yaml.safe_load(f)
+    runner = EORunner()
+    runner.run(yaml_data)
+
+    output_product = AnyPath.cast(yaml_data["I/O"]["output_products"][0]["path"])
+    assert output_product.exists()
+    with EOZarrStore(url=output_product).open() as st:
+        loaded_prod = st.load("test")
+        assert "measurements" in loaded_prod
+
+
 def run_runner(yaml_file):
 
     with open(yaml_file) as f:
@@ -247,7 +261,7 @@ def run_runner_data(yaml_data):
     with EOZarrStore(url=output_product).open() as st:
         loaded_prod = st.load("test")
         assert "measurements" in loaded_prod
-    output_product.rm(recursive=True)
+    # output_product.rm(recursive=True)
     outputs_product = AnyPath.cast(yaml_data["I/O"]["output_products"][1]["path"])
     assert outputs_product.exists()
     assert len(outputs_product.glob("multi*")) == 2

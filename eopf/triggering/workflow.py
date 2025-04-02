@@ -1,7 +1,9 @@
+import gc
 import os.path
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from time import sleep
 from types import MappingProxyType
 from typing import Any, Iterable, List, Mapping, Optional, Sequence, Type, cast
 
@@ -46,10 +48,17 @@ class Graph:
         self._graph: defaultdict[Any, Any] = defaultdict(list)  # dictionary containing adjacency List
         self.V = nb_vertices  # Number of vertices
 
-    def add_edge(self, u: Any, v: Any) -> None:
+    @property
+    def graph(self) -> defaultdict[Any, Any]:
+        return self._graph
+
+    def add_edge(self, u: int, v: int) -> None:
         """Function to add an edge to graph"""
 
         self._graph[u].append(v)
+
+    def is_leaf(self, u: int) -> bool:
+        return len(self._graph[u]) == 0
 
     def topological_sort_util(self, v: int, visited: List[Any], stack: List[Any]) -> None:
         """A recursive function used by topological sort"""
@@ -188,15 +197,15 @@ class EOProcessorWorkFlow:
             raise TriggerInvalidWorkflow("Twice the same unit identifier in the workflow !!!!")
 
         index = 0
-        punits_indices = {}
-        indexed_unit_workflow = {}
+        self._punits_indices = {}
+        self._indexed_unit_workflow = {}
         output_of_units_dict: dict[str, list[str]] = {}
         # Build some infos and validate mandatory inputs of units
         for workflow_unit in workflow_units:
             if not workflow_unit.active:
                 break
-            punits_indices[workflow_unit.identifier] = index
-            indexed_unit_workflow[index] = workflow_unit
+            self._punits_indices[workflow_unit.identifier] = index
+            self._indexed_unit_workflow[index] = workflow_unit
             index += 1
             mandatory_input_list = workflow_unit.processing_unit.get_mandatory_input_list(
                 **workflow_unit.parameters,
@@ -216,7 +225,8 @@ class EOProcessorWorkFlow:
                 output_of_units_dict.setdefault(output[1], [])
                 output_of_units_dict[output[1]].append(workflow_unit.identifier)
 
-        processing_units_graph = Graph(len(punits_indices))
+        self._processing_units_graph = Graph(len(self._punits_indices))
+        self._processing_units_weak_graph = Graph(len(self._punits_indices))
         # create vertices of the processing_units_graph
         for workflow_unit in workflow_units:
             if not workflow_unit.active:
@@ -227,13 +237,20 @@ class EOProcessorWorkFlow:
                 # input id is either an I/O Id or <source_process_uni>.<outputid>
                 pu_id = input_product_id.split(".")[0]
                 if pu_id in processing_units_names:
-                    processing_units_graph.add_edge(punits_indices[workflow_unit.identifier], punits_indices[pu_id])
+                    self._processing_units_graph.add_edge(
+                        self._punits_indices[workflow_unit.identifier],
+                        self._punits_indices[pu_id],
+                    )
+                    self._processing_units_weak_graph.add_edge(
+                        self._punits_indices[workflow_unit.identifier],
+                        self._punits_indices[pu_id],
+                    )
                 elif input_product_id in output_of_units_dict:
                     for unit_id in output_of_units_dict[input_product_id]:
                         if unit_id != workflow_unit.identifier:
-                            processing_units_graph.add_edge(
-                                punits_indices[workflow_unit.identifier],
-                                punits_indices[unit_id],
+                            self._processing_units_graph.add_edge(
+                                self._punits_indices[workflow_unit.identifier],
+                                self._punits_indices[unit_id],
                             )
                 else:
                     # create the list of products that will be requested in io section
@@ -259,11 +276,11 @@ class EOProcessorWorkFlow:
                 self._requested_io_outputs[output_id] = self._requested_io_outputs.get(output_id, [])
                 self._requested_io_outputs[output_id].append(f"{workflow_unit.identifier}.{output_name}")
 
-        if processing_units_graph.has_cyclic_dependency():
+        if self._processing_units_graph.has_cyclic_dependency():
             raise TriggerInvalidWorkflow("Workflow has cyclic dependencies, only acyclic allowed")
-        order = processing_units_graph.topological_sort()
-        self._logger.debug(f"Dependency graph : {processing_units_graph._graph}")
-        self._workflow = [indexed_unit_workflow[o] for o in order]
+        order = self._processing_units_graph.topological_sort()
+        self._logger.debug(f"Dependency graph : {self._processing_units_graph.graph}")
+        self._workflow = [self._indexed_unit_workflow[o] for o in order]
 
     def run_workflow(self, io_config: EOIOParserResult, eoqc: Optional[EOQCTriggeringConf]) -> None:
 
@@ -372,7 +389,7 @@ class EOProcessorWorkFlow:
                 self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
                 break
 
-            unit_outputs = self.run_processing_unit(
+            unit_outputs: MappingDataType = self.run_processing_unit(
                 available_adfs,
                 available_products,
                 available_store_instances,
@@ -469,15 +486,28 @@ class EOProcessorWorkFlow:
                         f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
                         f"available outputs : {unit_outputs.keys()}",
                     )
-            for unit_output in unit_outputs.items():
-                available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
+            sleep(200)
+            if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
+                for unit_output in unit_outputs.items():
+                    available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
+            del unit_outputs
+        # No longer needed at this point
+        available_products.clear()
+        available_store_instances.clear()
+        gc.collect()
 
         for output_unit_id, store_results in store_instances.items():
+
             self._logger.info(f"id : {output_unit_id}")
             self._logger.info(f"Stores: {store_results}")
             for store_result in store_results:
                 if store_result.store_instance is not None and store_result.store_instance.is_open():
                     store_result.store_instance.close()
+                    store_result.store_instance = None
+                    gc.collect()
+            store_results.clear()
+        store_instances.clear()
+        gc.collect()
 
         return None
 
@@ -504,6 +534,7 @@ class EOProcessorWorkFlow:
                                         f"Previous store {prod_tuple.store_instance} is not closed, closing it",
                                     )
                                     prod_tuple.store_instance.close()
+                                    prod_tuple.store_instance = None
                                 unit_inputs[prod_name].append(
                                     self._open_product(
                                         store_params=prod_tuple.store_params,
@@ -519,6 +550,7 @@ class EOProcessorWorkFlow:
                         if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
                             self._logger.info(f"Previous store {prod_tuple.store_instance} is not closed, closing it")
                             prod_tuple.store_instance.close()
+                            prod_tuple.store_instance = None
 
                         unit_inputs[prod_name] = self._open_product(
                             store_params=prod_tuple.store_params,

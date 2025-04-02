@@ -1,11 +1,17 @@
+import gc
 from typing import Any, Optional, Type
 from unittest import mock
 
 import numpy as np
 import pytest
 from dask import array as da
+from dask_image.ndfilters import gaussian_filter, sobel
+from dask_image.ndinterp import rotate
+from dask_image.ndmorph import binary_opening
+from numpy.fft import fft2
 from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
+from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
 from eopf import EOContainer
@@ -46,6 +52,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
+
         output_product = init_product("")
         output_product.product_type = "FAKEONE"
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -62,6 +69,32 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "sat:absolute_orbit": 32936,
             },
         )
+
+        output_product["measurements/image/x"] = EOVariable(
+            name="x",
+            data=da.arange(0, kwargs.get("size_x", 500000), chunks=kwargs.get("chunk_x", 50000)),
+            dims=("x",),
+        )
+        output_product["measurements/image/y"] = EOVariable(
+            name="y",
+            data=da.arange(0, kwargs.get("size_y", 50000), chunks=kwargs.get("chunk_y", 50000)),
+            dims=("y",),
+        )
+
+        for n in range(kwargs.get("nb_var", 12)):
+            output_product["measurements/image/b{n}"] = EOVariable(
+                name=f"b{n}",
+                data=da.random.randint(
+                    kwargs.get("min_value", 0),
+                    kwargs.get("max_value", 100),
+                    size=(kwargs.get("size_x", 500000), kwargs.get("size_y", 50000)),
+                    chunks=(kwargs.get("chunk_x", 50000), kwargs.get("chunk_y", 50000)),
+                ),
+                dims=("x", "y"),
+            ).assign_coords(
+                x=output_product["measurements/image/x"],
+                y=output_product["measurements/image/y"],
+            )
 
         multi1 = init_product("multi1")
         multi1.product_type = "FAKEONE"
@@ -80,6 +113,21 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
+        for n in range(kwargs.get("nb_var", 0)):
+            multi1[f"measurements/image/b{n}"] = EOVariable(
+                name=f"b{n}",
+                data=da.random.randint(
+                    kwargs.get("min_value", 0),
+                    kwargs.get("max_value", 100),
+                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
+                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
+                ),
+                dims=("x", "y"),
+            ).assign_coords(
+                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
+                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
+            )
+
         multi2 = init_product("multi2")
         multi2.product_type = "FAKEONE"
         multi2.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -97,6 +145,23 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
+        for n in range(kwargs.get("nb_var", 0)):
+            multi2["measurements/image/b{n}"] = EOVariable(
+                name=f"b{n}",
+                data=da.random.randint(
+                    kwargs.get("min_value", 0),
+                    kwargs.get("max_value", 100),
+                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
+                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
+                ),
+                dims=("x", "y"),
+            ).assign_coords(
+                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
+                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
+            )
+
+        if len(inputs) == 0:
+            return {"out": output_product, "multi1": multi1, "multi2": multi2}
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
                 return {"out": output_product, "multi1": multi1, "multi2": multi2}
@@ -107,9 +172,95 @@ class TestAbstractProcessor(EOProcessingUnit):
                     "multi1": multi1.to_datatree(),
                     "multi2": multi2.to_datatree(),
                 }
+        return {}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
+
+
+class TestHeavyProcessingProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        input = inputs["in"]
+        output = init_product("output")
+        for va in input["measurements/image"].variables:
+            smoothed = gaussian_filter(va[1].data.data.astype(np.float32), sigma=1)
+
+            # Step 2: Mask Computation (Thresholding)
+            def compute_mask(block, threshold=75):
+                """Creates a binary mask where pixel intensity > threshold"""
+                return (block > threshold).astype(np.uint8) * 255  # Convert to binary mask (0 or 255)
+
+            mask = smoothed.map_blocks(compute_mask, dtype=np.uint8)
+
+            # Step 3: Binary Opening on the Mask (Morphological Operation)
+            # Binary opening is applied to remove small white noise
+            opened_mask = binary_opening(mask, structure=np.ones((3, 3)))
+
+            # Step 4: Affine Transformation using dask-image (Rotation and Scaling)
+            def affine_transform_block(block, angle=30, scale=1.2):
+                """Applies affine transformation (rotation + scaling)."""
+                return rotate(block, angle=angle, reshape=False, mode="nearest")
+
+            transformed_smoothed = affine_transform_block(smoothed)
+
+            # Step 5: Edge Detection using dask-image (Sobel Filter)
+            edges = sobel(transformed_smoothed)
+
+            # Step 6: Fourier Transform (FFT)
+            def compute_fft(block):
+                return np.abs(fft2(block))  # Compute magnitude spectrum
+
+            fft_magnitude = transformed_smoothed.map_blocks(compute_fft, dtype=np.float32)
+
+            # Step 7: Denoising with Median Filter
+            def median_denoise(block):
+                return median_filter(block, size=3)
+
+            denoised = transformed_smoothed.map_blocks(median_denoise, dtype=np.float32)
+
+            # Normalize function
+            def normalize(block):
+                return ((block - block.min()) / (block.max() - block.min()) * 255).astype(np.uint8)
+
+            # Normalize all processed outputs
+
+            edges = edges.map_blocks(normalize, dtype=np.uint8)
+            # fft_magnitude = fft_magnitude.map_blocks(normalize, dtype=np.uint8)
+            denoised = denoised.map_blocks(normalize, dtype=np.uint8)
+            print(va[1].data.coords)
+            output[f"measurements/image/edges/{va[0]}"] = EOVariable(
+                f"edges_{va[0]}",
+                data=edges,
+                dims=("x", "y"),
+            ).assign_coords(va[1].data.coords)
+            output[f"measurements/image/fft/{va[0]}"] = EOVariable(
+                f"fft_{va[0]}",
+                data=fft_magnitude,
+                dims=("x", "y"),
+            ).assign_coords(va[1].data.coords)
+            output[f"measurements/image/denoised/{va[0]}"] = EOVariable(
+                f"{va[0]}",
+                data=denoised,
+                dims=("x", "y"),
+            ).assign_coords(va[1].data.coords)
+            output[f"conditions/mask/{va[0]}"] = EOVariable(
+                f"mask_{va[0]}",
+                data=opened_mask,
+                dims=("x", "y"),
+            ).assign_coords(va[1].data.coords)
+            gc.collect()
+
+        return {"out": output}
+
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        return ["in"]
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):

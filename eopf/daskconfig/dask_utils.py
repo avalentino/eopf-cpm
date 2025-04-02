@@ -1,10 +1,10 @@
-import time
+import gc
 from functools import wraps
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
-from distributed import Client, Future, get_client
+from distributed import Client, Future, as_completed, get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
@@ -188,42 +188,80 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-def compute(*args: Any, **kwargs: Any) -> None:
+class FutureLike:
+    """Simulates a Dask Future when no distributed client exists."""
+
+    def __init__(self, value: Any) -> None:
+        self.value = value
+
+    def result(self, timeout: Optional[int] = None) -> Any:
+        """Returns the computed result immediately."""
+        return self.value
+
+    def done(self) -> bool:
+        """A FakeFuture is always 'done' since it's computed synchronously."""
+        return True
+
+    def cancel(self) -> bool:
+        """Mimic cancel method (does nothing here)."""
+        return False
+
+    def exception(self) -> None:
+        """No exception handling needed for immediate computation."""
+        return None
+
+    def __repr__(self) -> str:
+        return f"FakeFuture({self.value})"
+
+
+def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
     Otherwise, it falls back to dask.compute.
-    Blocking call until everything is done
     """
     # Check if a Dask client is already instantiated
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     client = get_distributed_client()
 
-    start_idx = 0
-    step = int(EOConfiguration().__getattr__("dask_utils__compute__step"))
-    total_futures = len(collection)
-    while start_idx < total_futures:
-        end_index = min(start_idx + step, total_futures)
-        if client is None:
-            logger.debug("Computing without client ")
-            dask.compute(collection[start_idx:end_index], **kwargs)
-        else:
-            logger.debug(f"Computing using client {id(client)}")
-            fu = []
-            for idx, d in enumerate(collection[start_idx:end_index]):
-                logger.debug(f"Sending {d} to the client with priority {10*idx}")
-                fu.append(client.compute(d, priority=10 * idx, **kwargs))
-            while fu:
-                for idx, r in enumerate(fu):
-                    if r.done():
-                        logger.debug(f"{idx}:{r} is finished !")
-                        fu[idx] = None
-                fu = [x for x in fu if x is not None]
-                # wait not to have an infinite loop
-                if fu:
-                    time.sleep(0.1)
-        start_idx += step
+    if client is None:
+        logger.debug("Computing without client ")
+        return [FutureLike(v) for v in dask.compute(collection, **kwargs)]
+    else:
+        logger.debug(f"Computing using client {id(client)}")
+        fu = []
+        for idx, d in enumerate(collection):
+            logger.debug(f"Sending {d} to the client with priority {10*idx}")
+            fu.append(client.compute(d, priority=10 * idx, **kwargs))
+        return fu
+
+
+def wait_and_get_results(
+    futures: list[FutureLike | Future],
+    timeout: Optional[int] = None,
+) -> list[Any]:
+
+    indexed_futures = {i: f for i, f in enumerate(futures)}  # Store index-future mapping
+    results = [None] * len(futures)  # Pre-allocate results list
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+    fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
+
+    # Process real Dask Futures as they complete
+    if len(real_futures) != 0:
+        for future in as_completed(real_futures.values(), timeout=timeout):
+            index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
+            if isinstance(index, int) and int is not None:
+                results[index] = future.result()
+                del real_futures[index]
+                gc.collect()
+
+    # Process FakeFutures (already done)
+    for index, future in fake_futures.items():
+        results[index] = future.result()
+        gc.collect()
+
+    return results  # Returns results in correct order
 
 
 def scatter(data: Array, **kwargs: Any) -> Future | Array:

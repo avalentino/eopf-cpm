@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
 import zarr
 from dask import array as da
-from dask.delayed import Delayed
+from distributed import Future
 from numcodecs import Blosc
 from zarr.storage import Store, contains_array, contains_group
 
@@ -14,6 +14,7 @@ from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.daskconfig import dask_utils
+from eopf.daskconfig.dask_utils import FutureLike
 from eopf.exceptions import AccessorNotOpenError
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -66,7 +67,7 @@ class EOZarrAccessor(EOAccessor):
         self._zstore: Optional[Store] = None
         self._logger = EOLogging().get_logger("eopf.accessor.zarr")
         self._delayed_writing: bool = True
-        self._delayed_list: list[Delayed] = []
+        self._futures_list: list[Future | FutureLike] = []
         self._zarr_kwargs: dict[str, Any] = {}
         self._dask_kwargs: dict[str, Any] = {}
         self._waiting_attrs: dict[str, Any] = {}
@@ -165,15 +166,15 @@ class EOZarrAccessor(EOAccessor):
         return self
 
     def _compute(self) -> None:
-        if len(self._delayed_list) > 0:
+        if len(self._futures_list) > 0:
             self._logger.debug("Starting Dask delayed computation")
-            dask_utils.compute(self._delayed_list)
+            dask_utils.wait_and_get_results(self._futures_list)
             self._logger.debug("Dask delayed computation finished")
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
         for group_path, attrs in self._waiting_attrs.items():
             self._root[group_path].attrs.update(convert_to_native_python_type(attrs))  # type: ignore[index]
-        self._delayed_list = []
+        self._futures_list = []
         self._waiting_attrs = {}
 
     # docstr-coverage: inherited
@@ -304,7 +305,7 @@ class EOZarrAccessor(EOAccessor):
                         **self._dask_kwargs,
                     )
                     if delayed_val is not None:
-                        self._delayed_list.append(delayed_val)
+                        self._futures_list.extend(dask_utils.compute(delayed_val))
             else:
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

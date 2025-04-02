@@ -6,7 +6,7 @@ from typing import Any, Dict, Iterator, Optional
 from warnings import warn
 
 import numpy as np
-from dask.delayed import Delayed
+from distributed import Future
 from numcodecs import Blosc
 from numpy import isnan
 from xarray import Dataset, decode_cf, open_zarr
@@ -14,6 +14,7 @@ from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
 from zarr.errors import GroupNotFoundError
+from zarr.storage import FSStore
 
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
@@ -26,7 +27,7 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
-from eopf.daskconfig.dask_utils import compute
+from eopf.daskconfig.dask_utils import FutureLike
 from eopf.exceptions.errors import (
     EOGroupReadError,
     EOStoreInvalidPathError,
@@ -39,11 +40,12 @@ from eopf.exceptions.warnings import EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.utils.eoobj_utils import NONE_EOObj
-from eopf.store.abstract import EOProductStore
+from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
 from ..common.type_utils import Chunk
+from ..daskconfig import dask_utils
 from ..product.eo_container import EOContainer
 from ..product.eo_object import EOObject
 
@@ -99,7 +101,8 @@ class EOZarrStore(EOProductStore):
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
-        self._delayed_list: list[Delayed] = list()
+        self._futures_list: list[Future | FutureLike] = list()
+        self._consolidate_list: list[FSStore] = list()
         self._cache: dict[str, EOProduct | EOContainer] = dict()
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
@@ -305,17 +308,25 @@ class EOZarrStore(EOProductStore):
         """
         Closes the store
         """
-        super().close()
+        if hasattr(self, "_status"):
+            if self._status == StorageStatus.OPEN:
+                if len(self._futures_list) != 0:
+                    dask_utils.wait_and_get_results(self._futures_list)
+                for fs in self._consolidate_list:
+                    self._logger.debug(f"Consolidating : {fs}")
+                    consolidate_metadata(fs)
+            self._compressor = None
+            self._delayed_writing = True
+            self._cache = {}
+            self._futures_list = []
+            self._consolidate_list = []
+            self._mapping = {}
+            self._chunking = None
+            self._read_zarr_kwargs = {}
+            self._write_zarr_kwargs = {}
+            self._eov_kwargs = {}
 
-        self._compressor = None
-        self._delayed_writing = True
-        self._cache = {}
-        self._delayed_list = []
-        self._mapping = {}
-        self._chunking = None
-        self._read_zarr_kwargs = {}
-        self._write_zarr_kwargs = {}
-        self._eov_kwargs = {}
+        super().close()
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
@@ -553,7 +564,7 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._delayed_list.append(delayed_zarr)
+            self._futures_list.extend(dask_utils.compute(delayed_zarr))
         else:
             ds.to_zarr(
                 store=group_fsstore,
@@ -578,10 +589,7 @@ class EOZarrStore(EOProductStore):
             )
         # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
         if sub_group_prefix is None:
-            if self._delayed_writing:
-                compute(self._delayed_list)
-                self._delayed_list = []
-            consolidate_metadata(group_fsstore)
+            self._consolidate_list.append(group_fsstore)
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """
@@ -650,7 +658,7 @@ class EOZarrStore(EOProductStore):
         # make sure we do not modify the eo_obj when writing it
         eo_obj = copy.deepcopy(__value)
 
-        self._delayed_list = []
+        self._futures_list = []
         if isinstance(eo_obj, (EOProduct, EOContainer)):
             if __key == "":
                 product_name = eo_obj.get_default_file_name_no_extension()

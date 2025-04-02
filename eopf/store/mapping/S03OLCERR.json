@@ -141,7 +141,7 @@
                     "valid_min": 0,
                     "fill_value": -1,
                     "valid_max": 3699,
-                    "eopf_target_dtype": "<u2"
+                    "eopf_target_dtype": "<i2"
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",

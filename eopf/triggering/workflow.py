@@ -305,9 +305,9 @@ class EOProcessorWorkFlow:
         if eoqc is not None:
             self._logger.debug("Instanciating EOQCProcessor")
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
-                config_folder=eoqc.config_folder if eoqc.config_folder is not None else "default",
+                config_folder=(eoqc.config_folder if eoqc.config_folder is not None else "default"),
                 parameters=eoqc.parameters,
-                update_attrs=eoqc.update_attrs if eoqc.update_attrs is not None else True,
+                update_attrs=(eoqc.update_attrs if eoqc.update_attrs is not None else True),
                 report_path=eoqc.report_path,
                 config_path=eoqc.config_path,
                 additional_config_folders=eoqc.additional_config_folders,
@@ -396,7 +396,10 @@ class EOProcessorWorkFlow:
                 unit_description,
                 validate,
             )
-            for output_payload_regex, output_payload_id in unit_description.outputs.items():
+            for (
+                output_payload_regex,
+                output_payload_id,
+            ) in unit_description.outputs.items():
                 matched: bool = False
                 for output_name in unit_outputs.keys():
                     if re.match(output_payload_regex, output_name):
@@ -486,11 +489,16 @@ class EOProcessorWorkFlow:
                         f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
                         f"available outputs : {unit_outputs.keys()}",
                     )
-            sleep(200)
+
             if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
                 for unit_output in unit_outputs.items():
+                    self._logger.info(f"Retaining {unit_output[0]}")
                     available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
+
             del unit_outputs
+            gc.collect()
+            sleep(200)
+
         # No longer needed at this point
         available_products.clear()
         available_store_instances.clear()
@@ -699,7 +707,12 @@ class EOProcessorWorkFlow:
                         product_path_list[0],
                         product_id,
                     )
-            except (StoreLoadFailure, EOStoreInvalidPathError, TriggerInvalidWorkflow, GroupNotFoundError) as err:
+            except (
+                StoreLoadFailure,
+                EOStoreInvalidPathError,
+                TriggerInvalidWorkflow,
+                GroupNotFoundError,
+            ) as err:
                 if product_id in self._requested_io_inputs:
                     raise TriggerInvalidWorkflow(
                         f"{product_id} input is requested for {self._requested_io_inputs[product_id]}"

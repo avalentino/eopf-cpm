@@ -82,7 +82,7 @@ class TestAbstractProcessor(EOProcessingUnit):
         )
 
         for n in range(kwargs.get("nb_var", 12)):
-            output_product["measurements/image/b{n}"] = EOVariable(
+            output_product[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
                 data=da.random.randint(
                     kwargs.get("min_value", 0),
@@ -113,7 +113,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        for n in range(kwargs.get("nb_var", 0)):
+        for n in range(kwargs.get("nb_var_1", 0)):
             multi1[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
                 data=da.random.randint(
@@ -145,8 +145,8 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        for n in range(kwargs.get("nb_var", 0)):
-            multi2["measurements/image/b{n}"] = EOVariable(
+        for n in range(kwargs.get("nb_var_1", 0)):
+            multi2[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
                 data=da.random.randint(
                     kwargs.get("min_value", 0),

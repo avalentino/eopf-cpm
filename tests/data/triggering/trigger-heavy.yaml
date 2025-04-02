@@ -13,6 +13,13 @@ workflow:
   outputs:
     out: output
   parameters:
+    size_x : 500000
+    size_y : 50000
+    chunk_x: 5000
+    chunk_y: 5000
+    min_value: 0
+    max_value: 100
+    nb_var: 1
     variables_paths:
     - "/measurements/image/oa01_radiance"
     - "/measurements/image/oa02_radiance"

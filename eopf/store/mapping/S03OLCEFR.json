@@ -3522,7 +3522,7 @@
                     "name": "Text(tidal)",
                     "percentage": "to_float(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
                 }
-            ]
+            ],
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber[@type='start']/@groundTrackDirection",
@@ -3640,7 +3640,7 @@
                     "eo:center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:centralWavelength)",
                     "eo:full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:bandDescriptions/sentinel3:band[@name='Oa21']/sentinel3:bandwidth)"
                 }
-            ]
+            ],
             "mission": "Text(copernicus)"
         },
         "links": [
@@ -3652,7 +3652,7 @@
         ],
         "assets": {
             "analytic": {
-                "href": "Text(null)",
+                "href": "Text(null)"
             }
         }
     },

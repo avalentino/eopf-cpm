@@ -12,6 +12,7 @@ from typing import (
 from warnings import warn
 
 import dask.array as da
+import lxml
 import numpy as np
 from lxml import etree
 from xarray import DataArray, Dataset, decode_cf
@@ -323,14 +324,26 @@ def transformation_scale(eo_obj: "EOObject", parameter: dict[str, Any]) -> "EOOb
     with abspath.open("r") as fin:
         tree = etree.parse(fin)
 
-    # Extract elements matching the XPath expressions
-    spacing = np.float32(tree.xpath("//" + parameter["spacing"])[0].text)
-    n_lines = np.int16(tree.xpath("//" + parameter["n_lines"])[0].text)
+    spacing_tag = tree.xpath("//" + parameter["spacing"])
+    n_lines_tag = tree.xpath("//" + parameter["n_lines"])
+    if (
+        isinstance(spacing_tag, list)
+        and isinstance(n_lines_tag, list)
+        and isinstance(spacing_tag[0], lxml.etree._Element)
+        and isinstance(n_lines_tag[0], lxml.etree._Element)
+        and hasattr(spacing_tag[0], "text")
+        and hasattr(n_lines_tag[0], "text")
+    ):
+        # Extract elements matching the XPath expressions
+        spacing = np.float32(str(spacing_tag[0].text))
+        n_lines = np.int16(str(n_lines_tag[0].text))
+        coeff = spacing * (n_lines - 1)
+        # Scale variable
+        return eo_obj * coeff
+    else:
+        return eo_obj
 
     # Scale variable
-    coeff = spacing * (n_lines - 1)
-
-    return eo_obj * coeff
 
 
 def _xarray_to_data_map_block(

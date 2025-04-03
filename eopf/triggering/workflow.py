@@ -22,6 +22,7 @@ from eopf.computing.abstract import (
     MappingAuxiliary,
     MappingDataType,
 )
+from eopf.daskconfig import dask_utils
 from eopf.exceptions.errors import (
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
@@ -283,7 +284,7 @@ class EOProcessorWorkFlow:
         self._workflow = [self._indexed_unit_workflow[o] for o in order]
 
     def run_workflow(self, io_config: EOIOParserResult, eoqc: Optional[EOQCTriggeringConf]) -> None:
-
+        dask_utils.add_gc_collect_plugin()
         # If datatree option then deactivate validation
         if bool(EOConfiguration().triggering__use_datatree):
             self._logger.info("Datatree mode activated, deactivating validation")
@@ -491,10 +492,10 @@ class EOProcessorWorkFlow:
                     )
 
             if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
+                self._logger.info(f"Is not leaf : {unit_description.identifier}")
                 for unit_output in unit_outputs.items():
                     self._logger.info(f"Retaining {unit_output[0]}")
                     available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
-
             del unit_outputs
             gc.collect()
             sleep(200)

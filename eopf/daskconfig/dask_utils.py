@@ -4,7 +4,7 @@ from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
-from distributed import Client, Future, as_completed, get_client
+from distributed import Client, Future, Worker, WorkerPlugin, as_completed, get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
@@ -341,3 +341,16 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
             return a_path.exists()
     else:
         return a_path.exists()
+
+
+class AutoGCPlugin(WorkerPlugin):
+    def setup(self, worker: Worker) -> None:
+        worker.loop.call_later(10, self.collect)
+
+    def collect(self) -> None:
+        gc.collect()
+
+
+def add_gc_collect_plugin() -> None:
+    if is_distributed() and (client := get_distributed_client()) is not None:
+        client.register_plugin(AutoGCPlugin(), name="auto-gc")

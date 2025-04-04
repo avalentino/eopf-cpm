@@ -4,7 +4,9 @@ from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
-from distributed import Client, Future, Worker, WorkerPlugin, as_completed, get_client
+from dask.typing import Key
+from distributed import Client, Future, WorkerPlugin, as_completed, get_client
+from distributed.worker_state_machine import TaskStateState
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
@@ -344,11 +346,11 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
 
 
 class AutoGCPlugin(WorkerPlugin):
-    def setup(self, worker: Worker) -> None:
-        worker.loop.call_later(10, self.collect)
 
-    def collect(self) -> None:
-        gc.collect()
+    def transition(self, key: Key, start: TaskStateState, finish: TaskStateState, **kwargs: Any) -> None:
+        """Run GC when tasks move from 'processing' to 'memory' or 'erred'."""
+        if start == "processing" and finish in {"memory", "erred"}:
+            gc.collect()
 
 
 def add_gc_collect_plugin() -> None:

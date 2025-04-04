@@ -13,7 +13,7 @@ workflow:
   outputs:
     out: output
   parameters:
-    size_x : 500000
+    size_x : 50000
     size_y : 50000
     chunk_x: 5000
     chunk_y: 5000

@@ -4,11 +4,9 @@ from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional,
 from warnings import warn
 
 # TODO replace by something in compute or common utils
-import numpy as np
 from deepdiff import DeepDiff
 from xarray.core.datatree import DataTree
 
-from eopf.common import date_utils
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     EOPF_CATEGORY_ATTR,
@@ -18,10 +16,11 @@ from eopf.common.constants import (
     SHORT_NAME,
 )
 from eopf.common.file_utils import AnyPath
-from eopf.exceptions import InvalidProductError, StoreMissingAttr
+from eopf.exceptions import InvalidProductError
 from eopf.exceptions.errors import EOPathError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
+from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
@@ -55,6 +54,16 @@ class EOProduct(EOGroup):
 
     MANDATORY_FIELD = ("measurements",)
     _TYPE_ATTR_STR = "product_type"
+
+    @classmethod
+    def init_product(cls, product_name: str, **kwargs: Any) -> "EOProduct":
+
+        product = EOProduct(product_name, **kwargs)
+
+        # TODO : open the product ?
+        for group_name in product.MANDATORY_FIELD:
+            product[group_name] = EOGroup(group_name)
+        return product
 
     def __init__(
         self,
@@ -218,93 +227,24 @@ class EOProduct(EOGroup):
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
-            - Take product:type or internal product_type (8 characters, see #97)
-            - Add "_"
-            - Take start_datetime as YYYYMMDDTHHMMSS
-            - Add "_"
-            - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-            - Add "_"
-            - Take the last character of "platform"  (A or B)
-            - Take sat:relative_orbit (between 000 and 999)
-            - Add "_"
-            - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-            - Generate CRC on 3 characters
-            if mission specific provided :
-            - Add "_"
-            - Add <mission_specific>
+        - Take product:type or internal product_type (8 characters, see #97)
+        - Add "_"
+        - Take start_datetime as YYYYMMDDTHHMMSS
+        - Add "_"
+        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
+        - Add "_"
+        - Take the last character of "platform"  (A or B)
+        - Take sat:relative_orbit (between 000 and 999)
+        - Add "_"
+        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
+        - Generate CRC on 3 characters
+        if mission specific provided :
+        - Add "_"
+        - Add <mission_specific>
         """
-        _req_attr_in_properties = [
-            "start_datetime",
-            "end_datetime",
-            "platform",
-            "sat:relative_orbit",
-        ]
-        filename = ""
-        # get the properties attribute dict
-        attributes_dict: dict[str, Any] = self.attrs
-        if "stac_discovery" not in attributes_dict:
-            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
-        if "properties" not in attributes_dict["stac_discovery"]:
-            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
-        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
-        for attrib in _req_attr_in_properties:
-            if attrib not in attributes_dict_properties:
-                raise StoreMissingAttr(
-                    f"Missing one required property in product to generate default filename : {attrib}",
-                )
-        # get the product type
-        if self.product_type is None or self.product_type == "":
-            try:
-                product_type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-            except KeyError:
-                # TMP FIX for sentineltoolbox
-                product_type = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
-            if product_type is None:
-                raise StoreMissingAttr("Missing product type and product:type attributes")
-        else:
-            product_type = self.product_type
-        start_datetime = attributes_dict_properties["start_datetime"]
-        start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
-            date_utils.get_datetime_from_utc(start_datetime),
-        )
-        end_datetime = attributes_dict_properties["end_datetime"]
-        duration_in_second = int(
-            (
-                date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
-            ).total_seconds(),
-        )
-        platform_unit = attributes_dict_properties["platform"][-1].upper()
-        relative_orbit = attributes_dict_properties["sat:relative_orbit"]
-        timeline_tag = "X"
-        if "product:timeliness_category" in attributes_dict_properties:
-            timeliness_category = attributes_dict_properties["product:timeliness_category"]
-        elif "eopf:timeline" in attributes_dict_properties:
-            # TMP FIX for sentineltoolbox
-            timeliness_category = attributes_dict_properties["eopf:timeline"]
-        else:
-            raise StoreMissingAttr("Missing product:timeliness / eopf:timeline attr")
-        if timeliness_category in ["NR", "NRT", "NRT-3h"]:
-            timeline_tag = "T"
-        elif timeliness_category in ["ST", "24H", "STC", "Fast-24h", "AL"]:
-            timeline_tag = "_"
-        elif timeliness_category in ["NTC", "NT"]:
-            timeline_tag = "S"
-        else:
-            raise StoreMissingAttr(
-                "Unrecognized product:timeliness_category / eopf:timeline attribute, should be NRT/24H/STC/NTC",
-            )
-        crc = np.random.randint(100, 999, 1)[0]
-        if mission_specific is not None:
-            mission_specific = f"_{mission_specific}"
-        elif self.mission_specific is not None:
-            mission_specific = f"_{self.mission_specific}"
-        else:
-            mission_specific = ""
-        filename = (
-            f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}{mission_specific}"
-        )
-        return filename
+        if mission_specific is None and self.mission_specific is not None:
+            mission_specific = self.mission_specific
+        return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
 
     def is_valid(self) -> bool:
         """Check if the product is a valid eopf product
@@ -385,7 +325,7 @@ class EOProduct(EOGroup):
     @property
     def product_type(self) -> Optional[str]:
         """
-        Retrieve product_type
+        Retrieve product_type, None if not set
 
         Returns
         -------
@@ -656,7 +596,7 @@ class EOProduct(EOGroup):
             if eo_var is None:
                 eo_var = self.get(key.strip("/"))
             if eo_var is not None:
-                eo_var.attrs[SHORT_NAME] = key
+                eo_var.attrs[SHORT_NAME] = self.short_names[key]
 
     def get_short_names_from_variables(self, group: EOGroup | None = None) -> None:
         cur_group = self if group is None else group

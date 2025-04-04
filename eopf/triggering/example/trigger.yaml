@@ -12,10 +12,18 @@ general_configuration: # Optional
   triggering__use_basic_logging: true
   # Wait before stopping the dask cluster, useful for localCluster to access the dashboard before exit
   triggering__wait_before_exit: 90
+  # Create a temp folder at startup, optional, default to true
+  triggering__create_temporary: true
+  # Ensure that the temporary is reachable from the workers, default to false
+  triggering__temporary_shared: true
+  # Temporary folder parameters, optional, folder default to gettempdir()
+  temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
+  # S3 secret name to get in secrets files, optional, only if using S3
+  temporary__folder_s3_secret: common
+  # Create the temporary_folder if doesn't exist, optional, default to true
+  temporary__folder_create_folder: true
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
-  # breakpoints folder
-  breakpoints__folder: ./breakpoints
 # external modules allows to import needed modules in the global scope
 external_modules: # Optional
   - name : math # Name of the module
@@ -29,6 +37,14 @@ breakpoints: # Optional
   ids:
   - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
   folder: ./breakpoints # define the breakpoint folder
+  store_params:
+    # storage options directly in the payload ( not recommended )
+    storage_options:
+      key: <key>
+      secret: <secret>
+      client_kwargs:
+        endpoint_url: <url>
+        region_name: <region>
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:
@@ -53,6 +69,14 @@ workflow:
     # An ADF is considered optional and will not trigger exception either if not in the payload or doesn't exists
     # if the processing unit doesn't declare it as mandatory in the pu.get_mandatory_adf_list()
     pod: NotAvailable
+  outputs: # Optional
+    # "processing_unit_output_name" : "I/O output id", supports regex on the processor output name
+    l1a: output_l1a_internal
+    # "processing_unit_output_regex" : "I/O output id", supports regex on the processor output name
+    l1b_.*: output_folder
+    # special output to put the product in a temporary folder then reload from disc, will be cleanup at end
+    # Only working if triggering__create_temporary=True
+    l1b_intermediate: cache
   # Any parameters to pass to the **kwargs of the ProcessingUnit
   parameters: # Optional
     value: 0.5
@@ -66,8 +90,10 @@ workflow:
   processing_unit: FullProcessor
   inputs: # Optional
     # in this example we put in input the previous output of the other ProcessingUnit
-    internal_l1a: l1a_output
-    l1b: example_processor_1.out
+    # This will do a write of l1a from example_processor_1 to disc than reload it to put in input
+    internal_l1a: output_l1a_internal
+    # This will automatically plug the output data in "l1b_intermediate" output of example_processor_1
+    l1b: example_processor_1.l1b_intermediate
   adfs: # Optional
     dem: DEM
   # outputs : Optional , will write the designated outputs using the I/O output Id
@@ -89,7 +115,7 @@ I/O:
   # input products descriptions and access parameters
   input_products:
   - id: OLCI
-    path: zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
+    path: s3::zip::${TEST_DATA_FOLDER}/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.zip
     store_type: safe
     store_params:
     # storage options directly in the payload ( not recommended )
@@ -99,6 +125,20 @@ I/O:
         client_kwargs :
           endpoint_url : <url>
           region_name : <region>
+  - id: SLICES
+    path: zip::${TEST_DATA_FOLDER}
+    store_type: safe
+    type: regex
+    store_params:
+      # glob regex to apply
+      regex: "S3A_OL*"
+      # storage options directly in the payload ( not recommended )
+      storage_options:
+        key: <key>
+        secret: <secret>
+        client_kwargs:
+          endpoint_url: <url>
+          region_name: <region>
   # Adf inputs, will not be opened by the triggering, the info are just passed to the ProcessingUnit
   adfs: # Optional
   - id: DEM

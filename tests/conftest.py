@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import timedelta
 
@@ -6,7 +7,8 @@ import pytest
 import yaml
 from hypothesis import HealthCheck, settings
 
-from eopf import EOLogging
+from eopf import EOConfiguration, EOLogging
+from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.product.conveniences import init_product
@@ -873,6 +875,42 @@ def TRIGGER_YAML_FILE_FILLED(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
+
+
+@pytest.fixture
+def TRIGGER_YAML_REGEX_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+):
+    trigger_filename = "trigger.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+    data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["I/O"]["input_products"][0]["path"] = TEST_DATA_PATH
+    data["I/O"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
+    data["I/O"]["input_products"][0]["store_type"] = "safe"
+    data["I/O"]["input_products"][0]["type"] = "regex"
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["breakpoints"]["folder"] = os.path.join(
+        OUTPUT_DIR,
+        data["breakpoints"]["folder"],
+    )
     data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
@@ -898,14 +936,21 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
     data["general_configuration"]["triggering__use_datatree"] = True
     data["general_configuration"]["triggering__validate_run"] = True
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
+    data["general_configuration"]["triggering__use_default_filename"] = True
     data["I/O"]["input_products"][0]["path"] = S2_MSIL2A
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["I/O"]["output_products"][1]["opening_mode"] = "CREATE_NO_OVERWRITE"
     data["breakpoints"]["folder"] = os.path.join(
         OUTPUT_DIR,
         data["breakpoints"]["folder"] + "_datatree",
     )
-    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
@@ -935,7 +980,11 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
         OUTPUT_DIR,
         data["breakpoints"]["folder"] + "_container",
     )
-    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
@@ -965,7 +1014,11 @@ def TRIGGER_YAML_FILE_FILLED_BAD_INPUT(
         OUTPUT_DIR,
         data["breakpoints"][0]["storage_dict"]["out"]["storage"],
     )
-    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
@@ -999,7 +1052,11 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     )
     data["I/O"]["output_products"][0]["store_params"] = {"storage_options": S3_OUTPUT_CONFIG_REAL}
     data["I/O"]["output_products"][0]["opening_mode"] = "CREATE_OVERWRITE"
-    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, "triggers3.yaml")
@@ -1010,8 +1067,17 @@ def TRIGGER_YAML_S3_FILE_FILLED(
 
 
 @pytest.fixture
-def TRIGGER_YAML_TEMPLATE():
+def TRIGGER_YAML_TEMPLATE(TEST_DATA_SECRET):
     return TRIGGER_TEMPLATE_PATH
+
+
+@pytest.fixture
+def TEST_DATA_SECRET(OUTPUT_DIR):
+    test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
+    with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
+        json.dump(test_data_secret, f)
+    EOConfiguration().load_secret_file(os.path.join(OUTPUT_DIR, "test_data_secret.json"))
+    return AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json"
 
 
 @pytest.fixture(scope="module")
@@ -1036,6 +1102,10 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
 
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
+    # TODO : These have been added by the conf test, unregister requirement param might be needed at some point
+    conf["foo2"] = "truc"
+    conf["foonodefaults"] = "machin"
+    conf["foo1"] = "truc"
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_parameter("logging__level", "DEBUG")
@@ -1058,13 +1128,19 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
 
     yield
 
-    conf.reset()
+    conf.clear_loaded_configurations()
+
     eo_logging.reset()
     print("Finished log and conf setup")
 
 
 @pytest.fixture(scope="function")
-def dask_context(setup_log_and_conf, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
+def dask_context(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
     with init_from_eo_configuration() as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
@@ -1092,7 +1168,7 @@ def dask_gateway_context(
             "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
             "worker_memory": 4,
-            "workers": 8,
+            "n_workers": 8,
         },
         client_config={"timeout": "320s"},
     ) as ctx:
@@ -1113,7 +1189,10 @@ def fake_quality_product():
         "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
         "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
     }
-    product.attrs["other_metadata"] = {"radiance_coeff": 2.03, "absolute_orbit_number": 12}
+    product.attrs["other_metadata"] = {
+        "radiance_coeff": 2.03,
+        "absolute_orbit_number": 12,
+    }
     product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
     product.attrs["stac_discovery"]["properties"].update(
         {
@@ -1124,7 +1203,21 @@ def fake_quality_product():
         },
     )
     product.attrs["other_metadata"]["integration_time"] = {}
-    for b in ("b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "B8a", "b09", "b10", "b11", "b12"):
+    for b in (
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+    ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
     return product
@@ -1141,7 +1234,10 @@ def fake_template_product():
         "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
         "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
     }
-    product.attrs["other_metadata"] = {"radiance_coeff": 2.03, "absolute_orbit_number": 12}
+    product.attrs["other_metadata"] = {
+        "radiance_coeff": 2.03,
+        "absolute_orbit_number": 12,
+    }
     product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
     product.attrs["stac_discovery"]["properties"].update(
         {
@@ -1152,7 +1248,21 @@ def fake_template_product():
         },
     )
     product.attrs["other_metadata"]["integration_time"] = {}
-    for b in ("b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "B8a", "b09", "b10", "b11", "b12"):
+    for b in (
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "B8a",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+    ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
     return product

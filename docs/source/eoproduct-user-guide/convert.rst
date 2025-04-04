@@ -52,7 +52,32 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     # Apply conversion
     convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
-|
+Additionally you can provide a folder without the zarr extension to use the default EOPF filename convention:
+
+
+.. jupyter-execute::
+
+    import os
+    import os.path as osp
+    from eopf.store.safe import EOSafeStore
+    from eopf.store.zarr import EOZarrStore
+    from eopf.store.convert import convert
+    from eopf.common.constants import OpeningMode
+    from eopf.common.file_utils import AnyPath
+
+    path_to_safe  = os.path.join(os.getcwd(), 'docs', \
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    folder_to_write = os.path.join(os.getcwd(), 'docs', 'build')
+    # Add this parameter if you want to overwrite the output of the conversion if it already exists
+    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+
+    # Apply conversion
+    convert(path_to_safe, folder_to_write, target_store_kwargs=target_store_config)
+
+    # List product, should have the default filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
+    AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].path
+
+
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 
@@ -78,31 +103,31 @@ If both source / target interact with S3 bucket, both parameters must be filled 
    - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``
 
 .. jupyter-execute::
-   :hide-code:
+    :hide-code:
 
     # Check that the environment variables are defined
-    s3_key  = os.environ.get('S3_KEY')
+    s3_key = os.environ.get('S3_KEY')
     s3_secret = os.environ.get('S3_SECRET')
     if s3_key is None or s3_secret is None:
         raise TypeError(f"Failed because one of the environment variables S3_KEY or S3_SECRET (for access to bucket cpm-input-ro) is not set. Please set these variables")
 
 .. jupyter-execute::
 
-    # EDIT WITH YOUR PATHS
-    path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
-    path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr')
+   # EDIT WITH YOUR PATHS
+   path_to_safe = "s3://cpm-input/cpm/unit_test_data/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
+   path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr')
 
-    # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCKET
-    S3_CONFIG = {
-        "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
-        "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
-        "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
-    }
-    # Add this parameter if you want to overwrite the output of the conversion if it already exists
-    target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
+   # DEFINE CONFIGURATION TO ACCESS DATA FROM YOUR S3 BUCKET
+   S3_CONFIG = {
+       "key": os.environ.get("S3_KEY"), # EDIT WITH YOUR S3 KEY
+       "secret": os.environ.get("S3_SECRET"), # EDIT WITH YOUR S3 SECRET KEY
+       "client_kwargs": { "endpoint_url": "https://s3.sbg.perf.cloud.ovh.net/", "region_name": "sbg"} # EDIT WITH YOUR CLIENT_KWARGS
+   }
+   # Add this parameter if you want to overwrite the output of the conversion if it already exists
+   target_store_config = dict(mode=OpeningMode.CREATE_OVERWRITE)
 
-    # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
-    convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
+   # For the zarr store we don't need to add the storage_options argument because we want to write the target product locally
+   convert(AnyPath(path_to_safe, **S3_CONFIG), path_to_zarr, target_store_kwargs=target_store_config)
 
 .. note::
 

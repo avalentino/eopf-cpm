@@ -135,8 +135,8 @@ If you want to use an additional configuration file, apply the following steps:
     .. jupyter-execute::
        :hide-output:
 
-        # Edit this line with the name of your logger and its path
-        EOLogging().register_cfg("logging_proto_s2_msi", osp.join(PATH_TO_YOUR_CONFIG_FILES, "logging_conf", "logging_proto_s2_msi.json"))
+       # Edit this line with the name of your logger and its path
+       EOLogging().register_cfg("logging_proto_s2_msi", osp.join(PATH_TO_YOUR_CONFIG_FILES, "logging_conf", "logging_proto_s2_msi.json"))
 
   * If you want to register all configurations files from a configuration folder, use :py:meth:`~eopf.logging.log.EOLogging.register_cfg_dir`:
 
@@ -208,13 +208,14 @@ To use the logging configuration you previously created, apply the following ste
                 "propagate" : 1
             }
         }
+
+
     In this case, to get your newly created logger ``proto_s2_msi.radiometric``, use:
 
     .. jupyter-execute::
 
-       logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
+        logger =  EOLogging().get_logger(name="proto_s2_msi.radiometric")
 
-    |
 
     **Remark:** Python Loggers are indexed by their name, so if you need a logger multiple times just
     request the same name. This helps avoid creating many objects of the same type:
@@ -229,19 +230,19 @@ To use the logging configuration you previously created, apply the following ste
         print(id(logger2))
 
 
-- You can now use your logger as any standard python logger, as exemplified below:
+    You can now use your logger as any standard python logger, as exemplified below:
 
-  .. jupyter-execute::
+    .. jupyter-execute::
 
-    logger1.info("a random message")
+        logger1.info("a random message")
 
-    a_parameter = "text of the parameter"
-    logger1.error(f"a random message with a parameter: {a_parameter}")
+        a_parameter = "text of the parameter"
+        logger1.error(f"a random message with a parameter: {a_parameter}")
 
-    try:
-        float("xxx")
-    except Exception as e:
-        logger1.exception(f"Exception {e} encountered when converting to float")
+        try:
+            float("xxx")
+        except Exception as e:
+            logger1.exception(f"Exception {e} encountered when converting to float")
 
 
 Reset your logging configuration
@@ -249,9 +250,9 @@ Reset your logging configuration
 
 You can finally reset all registered logging configuration using:
 
-.. jupyter-execute::
+    .. jupyter-execute::
 
-   EOLogging().reset()
+        EOLogging().reset()
 
 
 Logging with Dask

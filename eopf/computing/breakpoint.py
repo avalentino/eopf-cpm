@@ -234,22 +234,27 @@ class TypeFunctionWritersDispatcher:
     def register_handler(type_: Type[Any], func: Callable[..., Any]) -> None:
         """
         Register a new handler for data writing
-        function should have this signature :
-        def write_<thing>(
-                data: <thing_type>,
-                path: AnyPath,
-                filename_prefix: Optional[str] = None,
-                ) -> None
         Already existing handler can be overloaded
+
+        Function should have this signature ::
+
+                def write_<thing>(
+                        data: <thing_type>,
+                        path: AnyPath,
+                        filename_prefix: Optional[str] = None,
+                ) -> None
+
 
         Parameters
         ----------
-        type_ : type to register the handler for
-        func : handler to set
+        type_: Type[Any]
+             type to register the handler for
+        func: Callable
+            handler to set
 
         Returns
         -------
-
+        None
         """
         if not isinstance(type_, type):
             raise TypeError("The first argument must be a type.")
@@ -300,23 +305,28 @@ def declare_as_breakpoint(
 ) -> Callable[..., Any]:
     """
     Declare a data as a breakpoint.
-     Examples
+
+    Examples
     --------
-    >>> from eopf.computing.breakpoint import declare_as_breakpoint
-    >>> pu_out = EOProduct("toto")
-    >>> brkp_trigger = declare_as_breakpoint(pu_out, "brkp", "brpk for toto data", "brkp_")
-    >>> # ... some other code
-    >>> # ... some other code
-    >>> brkp_trigger()
+    ::
+
+            >>> from eopf.computing.breakpoint import declare_as_breakpoint
+            >>> pu_out = EOProduct("toto")
+            >>> brkp_trigger = declare_as_breakpoint(pu_out, "brkp", "brpk for toto data", "brkp_")
+            >>> # ... some other code
+            >>> # ... some other code
+            >>> brkp_trigger()
 
 
     Parameters
     ----------
+    data: Any
+    identifier: str
+    description: Optional[str]
+        description of the breakpoint
+    filename_prefix: Optional[str]
+        prefix to add to the filename
 
-    identifier : identifier of the breakpoint
-    data : data to handle
-    description : description of the breakpoint
-    filename_prefix : Prefix to add to the filename
     Returns
     -------
     A callable with no params to trigger the writing when desired

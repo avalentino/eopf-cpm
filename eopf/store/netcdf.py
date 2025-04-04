@@ -95,7 +95,8 @@ class EONetCDFStore(EOProductStore):
         super().close()
 
     # docstr-coverage: inherited
-    def open(self, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+    def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":
+        mode = OpeningMode.cast(mode)
         if mode == OpeningMode.CREATE and self.guess_can_read(self.url, **kwargs):
             raise EOStoreProductAlreadyExistsError(
                 f"Product {self.url} already exists and open mode doesn't allow overwriting",

@@ -340,7 +340,11 @@ class BurstFormatter(FindUnrollFormatter):
                 annotation_tree = etree.parse(fin)
 
             # find bursts and replace placeholders
-            for burst_idx, burst in enumerate(annotation_tree.xpath("//product/swathTiming/burstList/burst")):
+            burst_idx = 0
+            bursts: Any = annotation_tree.xpath("//product/swathTiming/burstList/burst")
+            if not isinstance(bursts, list):
+                bursts = list(bursts)
+            for burst in bursts:
                 burst_id = burst.xpath("burstId")[0].text if burst.xpath("burstId") else str(burst_idx + 1)
                 product_burst_eo_obj_template = recursive_replace(
                     eo_obj_template=product_eo_obj_template,
@@ -351,6 +355,7 @@ class BurstFormatter(FindUnrollFormatter):
                     },
                 )
                 product_burst_eo_obj_templates.append(product_burst_eo_obj_template)
+                burst_idx += 1
 
         return product_burst_eo_obj_templates
 

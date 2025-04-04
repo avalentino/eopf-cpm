@@ -111,7 +111,7 @@ class EOAccessor(MutableMapping[str, Any]):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -119,8 +119,8 @@ class EOAccessor(MutableMapping[str, Any]):
 
         Parameters
         ----------
-        mode: OpeningMode, optional
-            mode to open the store
+        mode: OpeningMode | str , optional
+            mode to open the store; default to open
         chunk_sizes: Chunk
             Chunk sizes along each dimension
         **kwargs: Any
@@ -129,7 +129,7 @@ class EOAccessor(MutableMapping[str, Any]):
         if self._status == AccessorStatus.OPEN:
             self._logger.warning(f"Accessor {self} is already open !!!")
         self._status = AccessorStatus.OPEN
-        self._mode = mode
+        self._mode = OpeningMode.cast(mode)
         self._chunk_sizes = chunk_sizes
         return self
 
@@ -149,19 +149,19 @@ class EOAccessor(MutableMapping[str, Any]):
         Returns
         -------
         tuple[dict[str, Any], dict[str, Any]]
-            A tuple containing two dictionaries:
-            - The first dictionary includes the remaining parameters after removing the dynamic parameters.
-            - The second dictionary includes only the dynamic parameters specified in `_dynamic_params`
-              that were found in the input.
+            A tuple containing two dictionaries
 
         Examples
         --------
-        >>> params = {"param1": "value1", "param4": "value4", "param2": "value2"}
-        >>> input_params, trimmed_params = MyClass.trim_params(params)
-        >>> input_params
-        {'param4': 'value4'}
-        >>> trimmed_params
-        {'param1': 'value1', 'param2': 'value2'}
+        ::
+
+                >>> params = {"param1": "value1", "param4": "value4", "param2": "value2"}
+                >>> input_params, trimmed_params = MyClass.trim_params(params)
+                >>> input_params
+                {'param4': 'value4'}
+                >>> trimmed_params
+                {'param1': 'value1', 'param2': 'value2'}
+
         """
         input_params = dict(params)
         trimed_params = {
@@ -339,13 +339,14 @@ class EOReadOnlyAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        if mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
-            raise NotImplementedError
+
         super().open(mode, chunk_sizes, **kwargs)
+        if self._mode not in [OpeningMode.OPEN, OpeningMode.UPDATE]:
+            raise NotImplementedError("Read only accessor, only ")
         return self
 
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:

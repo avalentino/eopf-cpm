@@ -128,17 +128,6 @@ class EOZarrStore(EOProductStore):
                 xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 dataset[var_name] = xds["time"]
 
-            # the cpm does not allow nan in fill_value, hence only xarray can add it
-            # when mask_and_scale parameter of open_zarr is set to false
-            # this will break the logic of is_masked, hence we need to pop it
-            if XARRAY_FILL_VALUE in dataset[var_name].attrs:
-                try:
-                    if isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
-                        dataset[var_name].attrs.pop(XARRAY_FILL_VALUE)
-                except TypeError:
-                    # isnan does not work on non-numeric data
-                    pass
-
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
 
@@ -238,7 +227,7 @@ class EOZarrStore(EOProductStore):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
         chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
@@ -249,7 +238,7 @@ class EOZarrStore(EOProductStore):
 
         Parameters
         ----------
-        mode: OpeningMode
+        mode: OpeningMode | str
             default OPEN
 
         delayed_writing: bool
@@ -276,7 +265,7 @@ class EOZarrStore(EOProductStore):
             return self
 
         super().open(mode=mode, **kwargs)
-        if mode == OpeningMode.OPEN:
+        if self._mode == OpeningMode.OPEN:
             # The given url is already a .zarr
             if self.guess_can_read(self.url):
                 pass
@@ -294,7 +283,7 @@ class EOZarrStore(EOProductStore):
             if "eov_kwargs" in kwargs:
                 self._eov_kwargs = kwargs.pop("eov_kwargs")
 
-        elif mode in [
+        elif self._mode in [
             OpeningMode.CREATE,
             OpeningMode.CREATE_OVERWRITE,
             OpeningMode.UPDATE,
@@ -308,7 +297,7 @@ class EOZarrStore(EOProductStore):
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
         else:
-            raise StoreInvalidMode(f"EOZarrStore does not support mode: {mode}")
+            raise StoreInvalidMode(f"EOZarrStore does not support mode: { self._mode }")
 
         return self
 
@@ -519,6 +508,9 @@ class EOZarrStore(EOProductStore):
 
         # building data and coordinates dict
         for var_name, var in eo_obj.variables:
+            # apply mask and scale when writing
+            if self._mask_and_scale is True and var.is_scaled is True:
+                var.unscale(scale_apply=self._mask_and_scale)
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
@@ -616,9 +608,8 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                # TMP FIX: untill short_name update
-                # prod.clean_short_names_in_variables()
-                # prod.dump_short_names_to_variables()
+                prod.clean_short_names_in_variables()
+                prod.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
             else:
                 # Nested container
@@ -655,10 +646,13 @@ class EOZarrStore(EOProductStore):
             )
             return
 
+        # make sure we do not modify the eo_obj when writing it
+        eo_obj = copy.deepcopy(__value)
+
         self._delayed_list = []
-        if isinstance(__value, (EOProduct, EOContainer)):
+        if isinstance(eo_obj, (EOProduct, EOContainer)):
             if __key == "":
-                product_name = __value.get_default_file_name_no_extension()
+                product_name = eo_obj.get_default_file_name_no_extension()
                 product_name_with_extension = product_name + self.EXTENSION
                 group_fspath: AnyPath = self.url / product_name_with_extension
             else:
@@ -675,19 +669,19 @@ class EOZarrStore(EOProductStore):
             if group_fspath.exists():
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
-            if isinstance(__value, EOProduct):
-                __value.clean_short_names_in_variables()
-                __value.dump_short_names_to_variables()
-                self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+            if isinstance(eo_obj, EOProduct):
+                eo_obj.clean_short_names_in_variables()
+                eo_obj.dump_short_names_to_variables()
+                self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
             else:
-                self._write_eoc(group_fspath, __value)
-        elif isinstance(__value, EOGroup):
+                self._write_eoc(group_fspath, eo_obj)
+        elif isinstance(eo_obj, EOGroup):
             if __key != "":
                 group_fspath = self.url / __key
             else:
                 group_fspath = self.url
-            self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
-        elif isinstance(__value, EOVariable):
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
+        elif isinstance(eo_obj, EOVariable):
             if __key == "":
                 raise KeyError("Missing name for EOVariable")
             dummy_group = EOGroup()
@@ -698,7 +692,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath = self.url / group_eopath
             else:
                 group_fspath = self.url
-            dummy_group[var_name] = __value
+            dummy_group[var_name] = eo_obj
             self._write_eog(group_fspath, group_fspath.to_zarr_store(), dummy_group)
         else:
             self.LOGGER.warning("Only EOProducts, EOContainer and EOGroup can be written")

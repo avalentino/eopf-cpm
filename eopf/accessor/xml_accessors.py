@@ -22,6 +22,7 @@ import xarray as xr
 from jinja2 import Environment, FileSystemLoader
 
 from eopf.accessor import EOAccessor, EOAccessorFactory
+from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
 from eopf.common.constants import OpeningMode
@@ -33,11 +34,7 @@ from eopf.exceptions import (
     XmlManifestNetCDFError,
     XmlParsingError,
 )
-from eopf.exceptions.errors import (
-    AccessorInvalidMode,
-    MissingArgumentError,
-    XmlXpathError,
-)
+from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatter
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
@@ -58,7 +55,7 @@ from eopf.logging.log import EOLogging
 
 
 @EOAccessorFactory.register_accessor("xmlangles")
-class XMLAnglesAccessor(EOAccessor):
+class XMLAnglesAccessor(EOReadOnlyAccessor):
     """
     Accessor use to extract arrays from an xml file to an EOVariable.
 
@@ -73,23 +70,24 @@ class XMLAnglesAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
-         Parameters
+        Parameters
         ----------
-        url : file or regex to search for file, if multiple found will take the first of the list
-        args :
-        kwargs :
-            should contain at least these elements:
-             "namespace" : list of etree namespaces to apply to the xml file
+        mode: OpeningMode
+        chunk_sizes: Optional[Chunk]
+        kwargs: Any
+
+        Kwargs
+        -------
+        Should contain at least these elements:
+        -"namespace" : list of etree namespaces to apply to the xml file
         """
 
-        if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         if not self.url.isfile():
             raise FileNotFoundError(f"Can't find file at {self.url}")
@@ -143,14 +141,18 @@ class XMLAnglesAccessor(EOAccessor):
         """
         This method is used to recover and create datasets with list values stored under
         <<VALUES>> tag.
-        Such as:
-        <Sun_Angles_Grid>
-         <Zenith>
-          <COL_STEP unit="m">5000</COL_STEP>
-          <ROW_STEP unit="m">5000</ROW_STEP>
-          <Values_List>
-            <VALUES>30.9922 30.9691 30.9461 30.9232 30.9003 30.8774 30.8546 30.809 30.7863 30.7637 30.741</VALUES>
-            ...
+
+        Example
+        --------
+        ::
+
+                <Sun_Angles_Grid>
+                 <Zenith>
+                  <COL_STEP unit="m">5000</COL_STEP>
+                  <ROW_STEP unit="m">5000</ROW_STEP>
+                  <Values_List>
+                    <VALUES>30.9922 30.9691 30.9461 30.9232 30.9003 30.8774 30.8546 30.809 30.7863 30.7637 30.741</VALUES> # noqa: E501
+                    ...
 
         """
         if len(xpath_result) == 1:
@@ -163,7 +165,10 @@ class XMLAnglesAccessor(EOAccessor):
             # Recover information about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
-                parent_node = element.getparent().getparent().attrib
+                try:
+                    parent_node = element.getparent().getparent().attrib  # type: ignore
+                except Exception as err:
+                    raise KeyError(f"Can NOT identify parent node of {element} due to: {err}")
                 band, detector = map(int, parent_node.values())
                 detectors_set.add(detector)
                 bands_set.add(band)
@@ -233,7 +238,7 @@ class XMLAnglesAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("xmltp")
-class XMLTPAccessor(EOAccessor):
+class XMLTPAccessor(EOReadOnlyAccessor):
     """
     Specific XML accessor to access TiePoints data in xml
 
@@ -248,22 +253,25 @@ class XMLTPAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
-         Parameters
+        Parameters
         ----------
-        url : file xml
-        args :
-        kwargs :
-            should contain at least these elements:
-             'step_path' : step subpath to get the data stepping
-             'values_path' : subpath to get the actual values
-             'namespaces' : namespaces to apply to the xml etree
-        """
+        mode: OpeningMode
+        chunk_sizes : Optional[Chunk]
+        kwargs: Any
 
+        Kwargs
+        -------
+        Should contain at least these elements:
+        - 'step_path' : step subpath to get the data stepping
+        - 'values_path' : subpath to get the actual values
+        - 'namespaces' : namespaces to apply to the xml etree
+        """
+        mode = OpeningMode.cast(mode)
         if mode == OpeningMode.OPEN:
             try:
                 self._xmltp_step = kwargs["step_path"]  # replace Any with actual type (typing issue)
@@ -275,7 +283,7 @@ class XMLTPAccessor(EOAccessor):
                 raise FileNotFoundError(f"Can't find file {self.url}")
             with self.url.open() as xml_fobj:
                 self._root = xml_utils.parse_xml(xml_fobj)
-            super().open(chunk_sizes=chunk_sizes)
+            super().open(chunk_sizes=chunk_sizes, mode=mode)
         else:
             # do nothing
             pass
@@ -381,30 +389,31 @@ class XMLTPAccessor(EOAccessor):
 class XMLManifestAccessor(EOAccessor):
     """
     Accessor to handle xml files to extract a list of xpath to corresponding eoproduct attribute.
-    Mapping is provided in dict like this :
-    "stac_discovery": {
-            "type": "Text(Feature)",
-            "stac_version": "Text(1.0.0)",
-            "stac_extensions": [
-                "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-                "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-                "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
-            ],
-            "id": "n1:General_Info/Product_Info/PRODUCT_URI",
-            "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
-            "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
-            "properties": {
-                "datetime": "Text(null)",
-                "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
-                "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
-                "created": "n1:General_Info/Product_Info/GENERATION_TIME",
-                "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
-                "instrument": "Text(msi)",
-                "mission": "Text(Sentinel-2)",
-                ....
+    Mapping is provided in dict like this ::
+
+            "stac_discovery": {
+                    "type": "Text(Feature)",
+                    "stac_version": "Text(1.0.0)",
+                    "stac_extensions": [
+                        "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
+                        "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+                    ],
+                    "id": "n1:General_Info/Product_Info/PRODUCT_URI",
+                    "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
+                    "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
+                    "properties": {
+                        "datetime": "Text(null)",
+                        "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
+                        "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
+                        "created": "n1:General_Info/Product_Info/GENERATION_TIME",
+                        "platform": "to_str_lower(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
+                        "instrument": "Text(msi)",
+                        "mission": "Text(Sentinel-2)",
+                        ....
 
 
     """
@@ -423,7 +432,7 @@ class XMLManifestAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -439,6 +448,7 @@ class XMLManifestAccessor(EOAccessor):
             'mapping' : dict of data mapping with attrs_name:[formatter]xpath format
         """
         self.LOGGER.debug(f"Opening file {self.url}")
+        mode = OpeningMode.cast(mode)
         if mode in [OpeningMode.CREATE, OpeningMode.CREATE_OVERWRITE, OpeningMode.UPDATE, OpeningMode.APPEND]:
             try:
                 pattern_infos = kwargs["path_template"]
@@ -962,17 +972,22 @@ class PatternWriter:
         templates_path: str,
         template_name: str,
     ) -> "PatternWriter":
-        """Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
-            Writing different patterns on one url is not supported.
+        """
+        Factory of PatternWriter. Return one PatternWriter by url, and allow opening/closing counting.
+        Writing different patterns on one url is not supported.
+
         Parameters
         ----------
-        url : url of the written file
-        templates_path : path to the pattenr folder
-        template_name : name of the pattern file used (in the pattern folder)
+        url: AnyPath
+            url of the written file
+        templates_path: str
+            path to the pattenr folder
+        template_name: str
+            name of the pattern file used (in the pattern folder)
 
         Returns
         -------
-            PatternWriter of url according to templates_path/template_name
+        PatternWriter of url according to templates_path/template_name
         """
 
         # Only one when multiple accessor try to write in the same file.
@@ -1023,13 +1038,14 @@ class NDimensionalXPath:
         ----------
         list[lxml.etree._ElementTree]
         """
+
         if len(xpath_list) == 1:
             # return [elem.xpath(xpath_list[0]) for elem in elem_list]
             return [
-                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list
+                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list  # type: ignore # noqa
             ]
         else:
-            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
+            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]  # type: ignore # noqa
 
     def _expand_array_nodes(self, sep: Optional[str] = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.
@@ -1040,30 +1056,30 @@ class NDimensionalXPath:
             Separator used to expand the textual content of each XML element
         """
         for idx, elem in self.enumerate():
-            if "count" in elem.attrib:
-                split_array = elem.text.split(sep)
-                self[idx] = []
+            if "count" in elem.attrib:  # type: ignore
+                split_array = elem.text.split(sep)  # type: ignore
+                self[idx] = []  # type: ignore
                 for value in split_array:
-                    new_el = lxml.etree.Element(elem.tag)
+                    new_el = lxml.etree.Element(elem.tag)  # type: ignore
                     new_el.text = value
-                    self[idx].append(new_el)
+                    self[idx].append(new_el)  # type: ignore
 
     def __getitem__(self, key: Sequence[int]) -> lxml.etree._ElementTree:
         to_ret = self._list[key[0]]
         for idx in key[1:]:
-            to_ret = to_ret[idx]
+            to_ret = to_ret[idx]  # type: ignore
         return to_ret
 
     def __setitem__(self, key: Sequence[int], value: lxml.etree._ElementTree) -> None:
         last_list = self._list
         while len(key) > 1:
-            last_list = last_list[key[0]]
+            last_list = last_list[key[0]]  # type: ignore
             key = key[1:]
         last_list[key[0]] = value
 
     def __iter__(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
         self._gen = self.enumerate()
-        return self
+        return self  # type: ignore
 
     def __next__(self) -> lxml.etree._ElementTree:
         next_idx, next_val = next(self._gen)
@@ -1162,12 +1178,12 @@ class NDimensionalXPath:
         array = np.full(shape, default_value, dtype=type_str)
         for index, value in self.enumerate():
             array_index = np.pad(index, (0, len(shape) - len(index)))
-            array[tuple(array_index)] = decode_function(value)
+            array[tuple(array_index)] = decode_function(value)  # type: ignore
         return array
 
 
 @EOAccessorFactory.register_accessor("xmlmultifiles")
-class XMLMultipleFilesAccessor(EOAccessor):
+class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
     """Store representation to access multiple XML files and convert their fields in N-dimensional variables
 
     Inherits from EOAccessor
@@ -1197,7 +1213,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
@@ -1210,10 +1226,8 @@ class XMLMultipleFilesAccessor(EOAccessor):
         **kwargs: Any
             extra kwargs of open on library used
         """
-        if mode != OpeningMode.OPEN:
-            raise NotImplementedError()
 
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
             self._source_order = kwargs["source_order"]
@@ -1254,19 +1268,19 @@ class XMLMultipleFilesAccessor(EOAccessor):
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
         elif self._target_type["name"] == "datetime64[us]":
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
         elif self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)
+            return lambda x: np.int32(x.text)  # type: ignore
 
         elif self._target_type["name"] == "bool":
             return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
@@ -1340,7 +1354,7 @@ class XMLMultipleFilesAccessor(EOAccessor):
 
 
 @EOAccessorFactory.register_accessor("xmlsinglefile")
-class XMLSingleFileAccessor(EOAccessor):
+class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
     _dynamic_params: list[str] = ["target_type"]
 
@@ -1358,15 +1372,12 @@ class XMLSingleFileAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
 
-        if mode != OpeningMode.OPEN:
-            raise AccessorInvalidMode()
-
-        super().open(chunk_sizes=chunk_sizes)
+        super().open(chunk_sizes=chunk_sizes, mode=mode)
 
         try:
             # mandatory
@@ -1443,19 +1454,19 @@ class XMLSingleFileAccessor(EOAccessor):
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
         elif self._target_type["name"] == "datetime64[us]":
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
         elif self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)
+            return lambda x: np.int32(x.text)  # type: ignore
 
         elif self._target_type["name"] == "bool":
             return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
@@ -1503,7 +1514,7 @@ class XMLSingleFileAccessor(EOAccessor):
 
 # TODO remove this accessor and use MR #675
 @EOAccessorFactory.register_accessor("xmlsinglefile_builder")
-class XMLSingleFileBuilderAccessor(EOAccessor):
+class XMLSingleFileBuilderAccessor(EOReadOnlyAccessor):
 
     _dynamic_params: list[str] = ["builder", "burst_idx"]
 
@@ -1519,21 +1530,17 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         **kwargs: Any,
     ) -> "EOAccessor":
-        super().open(chunk_sizes=chunk_sizes, **kwargs)
-
-        if mode != OpeningMode.OPEN:
-            raise AccessorInvalidMode()
-
-        super().open(chunk_sizes=chunk_sizes)
 
         try:
             self._builder = kwargs["builder"]
         except KeyError as e:
             raise MissingConfigurationParameterError(e)
+
+        super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)
 
         self._root = []
         for url in self.urls:
@@ -1562,9 +1569,9 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
 
             tree = self._root[0]
 
-            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)
-            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text
-            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text
+            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)  # type: ignore
+            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text  # type: ignore
+            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text  # type: ignore
 
             azimuth_time = pd.date_range(
                 start=product_first_line_utc_time,
@@ -1581,9 +1588,11 @@ class XMLSingleFileBuilderAccessor(EOAccessor):
             tree = self._root[0]
             burst_index = int(kwargs["burst_idx"]) + 1
 
-            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[0].text
-            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)
-            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)
+            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[
+                0
+            ].text  # type: ignore
+            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)  # type: ignore
+            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)  # type: ignore
             azimuth_time_burst = pd.date_range(
                 start=first_azimuth_time_burst,
                 periods=lines_per_burst,

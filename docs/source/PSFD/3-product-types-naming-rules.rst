@@ -331,6 +331,36 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - L2
      - SY_2_SYN
+   * - S03SYNMIS
+     - SYNERGY
+     -
+     - L1
+     - SY_1_MISR
+   * - S03SYNAOD
+     - SYNERGY
+     -
+     - L2
+     - SY_2_AOD
+   * - S03SYNVGT
+     - SYNERGY
+     -
+     - L2
+     - SY_2_VGT
+   * - S03SYNVGK
+     - SYNERGY
+     -
+     - L2
+     - SY_2_VGK
+   * - S03SYNV01
+     - SYNERGY
+     -
+     - L2
+     - SY_2_VG1
+   * - S03SYNV10
+     - SYNERGY
+     -
+     - L2
+     - SY_2_V10
    * - SXXACQREP
      - XX = 01,02,03,etc
      -
@@ -468,3 +498,8 @@ Examples of product names:
 
 Examples of EOPF products are available on
 \ https://eopf-public.s3.sbg.perf.cloud.ovh.net/index.html\
+
+Intermediate products are products optionally generated during the processing chain, but not officially distributed.
+The naming convention of these products is the same as for the user products.
+Sentinel-1 Level-1 intermediate types are, for example, S01SEWGR2 and S01SIWSL2.
+Sentinel-2 Level-0 intermediate types are, for example, S02MSIISP and S02HKMISP.

@@ -1,4 +1,9 @@
 # Example TOML Configuration File
+
+foo1 = "1"
+foo2 = "1"
+foonodefaults = "1"
+
 [triggering]
 validate_run = true
 use_default_filename = true

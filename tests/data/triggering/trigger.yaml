@@ -21,6 +21,9 @@ workflow:
     burst1 : burst_1796
     burst2 : burst_1586
     burst3 : burst_1155
+  outputs:
+    out: output
+    multi1: cache
   adfs:
     dem : DEM
     tes: pasla
@@ -41,10 +44,9 @@ workflow:
   processing_unit: TestAbstractProcessor
   name: test_abstract_processor_bis
   inputs:
-    in1: OLCI
-    in2: test_abstract_processor.out
+    in1: output
+    in2: test_abstract_processor.multi1
   outputs:
-    out: output
     multi* : outputs
   parameters:
     variables_paths:

@@ -7,7 +7,11 @@ from eopf.logging import EOLogging
 
 
 @contextlib.contextmanager
-def open_accessor(accessor: EOAccessor, mode: OpeningMode = OpeningMode.OPEN, **kwargs: Any) -> Iterator[EOAccessor]:
+def open_accessor(
+    accessor: EOAccessor,
+    mode: OpeningMode | str = OpeningMode.OPEN,
+    **kwargs: Any,
+) -> Iterator[EOAccessor]:
     """Open an EOAccessor in the given mode.
 
     help you to open EOAccessor
@@ -17,8 +21,8 @@ def open_accessor(accessor: EOAccessor, mode: OpeningMode = OpeningMode.OPEN, **
     ----------
     accessor: EOAccessor
         accessor to open
-    mode: str, optional
-        mode to open the store (default = 'r')
+    mode: OpeningMode | str , optional
+       mode to open the store; default to open
     kwargs: any
         store specific kwargs
 

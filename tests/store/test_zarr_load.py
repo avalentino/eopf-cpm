@@ -11,8 +11,8 @@ from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore
 
-INPUT_DIR = EOPF_CPM_PATH / "../docs/source/_data/"
-OUTPUT_DIR = EOPF_CPM_PATH / "../tests/data/store/"
+INPUT_DIR = AnyPath.cast(EOPF_CPM_PATH) / "../docs/source/_data/"
+OUTPUT_DIR = AnyPath.cast(EOPF_CPM_PATH) / "../tests/data/store/"
 
 
 @pytest.mark.unit
@@ -132,7 +132,7 @@ def test_zarr_load_mask_and_scale(legacy_product, mask_and_scale_safe, mask_and_
     safe_store = EOSafeStore(legacy_path, mask_and_scale=mask_and_scale_safe)
     eop = safe_store.load(name=nameprod)
     # save to ZARR
-    write_store = EOZarrStore(OUTPUT_DIR)
+    write_store = EOZarrStore(OUTPUT_DIR, mask_and_scale=mask_and_scale_zarr)
     write_store.open(mode=OpeningMode.CREATE_OVERWRITE)
     write_store[nameprod] = eop
     write_store.close()

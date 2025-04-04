@@ -244,6 +244,7 @@ def test_get_getattr(product):
 def test_get_default_file_name_no_extension(product):
     print(product.get_default_file_name_no_extension())
     assert product.get_default_file_name_no_extension().startswith("S02MSIL1C_20210101T010101_0000_B128_T")
+    assert not product.get_default_file_name_no_extension().endswith("_")
     assert product.get_default_file_name_no_extension(mission_specific="T248").endswith("_T248")
     product.mission_specific = "T248"
     assert product.get_default_file_name_no_extension().endswith("_T248")
@@ -979,7 +980,7 @@ def test_existence_mandatory_attr_in_mappings_properties():
     excluded_mappings = {"S03AHRL2H.json", "S03AHRL1B.json", "S02MSIL1A.json", "S02MSIL1B.json"}
 
     mapping_folder = EOConfiguration().get("mapping__folder")
-    mapping_path = EOPF_CPM_PATH / mapping_folder
+    mapping_path = AnyPath.cast(EOPF_CPM_PATH) / mapping_folder
     for file in mapping_path.ls():
         if file.suffix != ".json":
             continue

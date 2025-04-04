@@ -58,7 +58,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         store_cls: str = "",
         attr_name: str = "",
@@ -72,8 +72,8 @@ class FromAttributesToVariableAccessor(EOAccessor):
         ----------
         chunk_sizes: Optional[Chunk]
             Set the chunking of the output data
-        mode: str, optional
-            mode to open the store
+        mode: OpeningMode | str , optional
+            mode to open the store; default to open
         store_cls: str
             full python path to the store class (ex: eopf.store.EOZarrStore) to use to open the url
         attr_name: str
@@ -87,8 +87,9 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.store = getattr(importlib.import_module(module), klass)(self.url)
         self.attr_name = attr_name
         self.index = index
-        self.store.open(mode, **kwargs)  # type: ignore[union-attr]
         super().open(mode, chunk_sizes, **kwargs)
+        self.store.open(self._mode, **kwargs)  # type: ignore[union-attr]
+
         return self
 
     # docstr-coverage: inherited
@@ -246,7 +247,7 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     def open(
         self,
-        mode: OpeningMode = OpeningMode.OPEN,
+        mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
         store_cls: str = "",
         attr_name: str = "",
@@ -259,8 +260,8 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
         Parameters
         ----------
-        mode: str, optional
-            mode to open the store
+        mode: OpeningMode | str , optional
+            mode to open the store, default to OPEN
         chunk_sizes: optional[Chunk]
             chunking to apply
         store_cls: str

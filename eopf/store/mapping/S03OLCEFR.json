@@ -141,8 +141,7 @@
                 "mask_and_scale": {
                     "valid_min": -15,
                     "fill_value": -128,
-                    "valid_max": 15,
-                    "eopf_target_dtype": "<i1"
+                    "valid_max": 15
                 },
                 "attributes": {
                     "long_name": "resampling along-track frame offset",
@@ -165,8 +164,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": -1,
-                    "valid_max": 3699,
-                    "eopf_target_dtype": "<i2"
+                    "valid_max": 3699
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",
@@ -422,8 +420,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": -1,
-                    "valid_max": 3699,
-                    "eopf_target_dtype": "<i2"
+                    "valid_max": 3699
                 },
                 "attributes": {
                     "coordinates": "latitude longitude",

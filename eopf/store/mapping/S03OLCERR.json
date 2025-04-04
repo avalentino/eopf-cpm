@@ -183,7 +183,7 @@
                     "wind_vector"
                 ],
                 "attributes": {
-                    "long_name": "coordinates of horizontal wind vector",
+                    "long_name": "dimensions of horizontal wind vector",
                     "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1683,14 +1683,26 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
+                        "pressure_level",
                         "tp_rows",
-                        "tp_columns",
-                        "pressure_level"
+                        "tp_columns"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "tie_pressure_levels"
+                    ]
+                },
+                "transpose": {
+                    "eopf": [
+                        2,
+                        0,
+                        1
+                    ],
+                    "safe": [
+                        1,
+                        2,
+                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -1699,7 +1711,7 @@
                     "fill_value": -1.0
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude pressure_level",
+                    "coordinates": "pressure_level tp_latitude tp_longitude",
                     "standard_name": "air_temperature",
                     "long_name": "air temperature vertical profile",
                     "dtype": "<f4",
@@ -1717,14 +1729,26 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
+                        "wind_vector",
                         "tp_rows",
-                        "tp_columns",
-                        "wind_vector"
+                        "tp_columns"
                     ],
                     "safe": [
                         "tie_rows",
                         "tie_columns",
                         "wind_vectors"
+                    ]
+                },
+                "transpose": {
+                    "eopf": [
+                        2,
+                        0,
+                        1
+                    ],
+                    "safe": [
+                        1,
+                        2,
+                        0
                     ]
                 },
                 "mask_and_scale": {
@@ -1733,7 +1757,7 @@
                     "fill_value": 9.969209968386869e+36
                 },
                 "attributes": {
-                    "coordinates": "tp_latitude tp_longitude wind_vector",
+                    "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
                     "data_units": "m.s-1"

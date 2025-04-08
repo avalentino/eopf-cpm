@@ -803,7 +803,7 @@ class XMLManifestAccessor(EOAccessor):
                     "NT": "P1M",
                     "NTC": "P1M",
                 }
-                return to_timeliness_map[timeliness_category]
+                return to_timeliness_map.get(timeliness_category, "Null")
             elif formatter_name in [ToSatOrbitState.name]:
                 try:
                     data = self._get_xml_data(xpath)

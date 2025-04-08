@@ -8,6 +8,8 @@ from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
 from eopf.store.safe import EOSafeInit
 
+# mypy: disable-error-code="union-attr"
+
 
 class SentinelToolBoxSafeInit(EOSafeInit):
     """

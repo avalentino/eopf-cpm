@@ -1263,12 +1263,12 @@ class EOSafeStore(EOProductStore):
             else:
                 return False
 
-    def close(self) -> None:
+    def close(self, cancel_flush: bool = False) -> None:
         """
         Closes the store
         """
         if self.is_open():
-            super().close()
+            super().close(cancel_flush=cancel_flush)
             self._is_loaded = False
             self._mapping = {}
             self._eov_kwargs = {}

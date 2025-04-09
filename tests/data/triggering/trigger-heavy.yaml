@@ -14,7 +14,7 @@ workflow:
     out: output
   parameters:
     size_x : 50000
-    size_y : 50000
+    size_y : 5000
     chunk_x: 5000
     chunk_y: 5000
     min_value: 0
@@ -38,20 +38,7 @@ workflow:
   inputs:
     in: output
   outputs:
-    out : outputs
-  parameters:
-    variables_paths:
-    - "/measurements/image/oa01_radiance"
-    - "/measurements/image/oa02_radiance"
-    - "/measurements/image/oa03_radiance"
-    - "/measurements/image/oa04_radiance"
-    - "/measurements/image/oa05_radiance"
-    - "/measurements/image/oa06_radiance"
-    - "/measurements/image/oa07_radiance"
-    - "/measurements/image/oa08_radiance"
-    - "/measurements/image/oa09_radiance"
-    - "/measurements/image/oa10_radiance"
-    dest_path: "/measurements/variable"
+    out: outputs
 I/O:
   output_products:
   - id: output

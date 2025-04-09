@@ -88,11 +88,11 @@ class EONetCDFStore(EOProductStore):
         return len(self.sub_accessor)
 
     # docstr-coverage: inherited
-    def close(self) -> None:
+    def close(self, cancel_flush: bool = False) -> None:
         if self.status is StorageStatus.OPEN:
             self.sub_accessor.close()
             self._sub_accessor = None
-        super().close()
+        super().close(cancel_flush=cancel_flush)
 
     # docstr-coverage: inherited
     def open(self, mode: OpeningMode | str = OpeningMode.OPEN, **kwargs: Any) -> "EOProductStore":

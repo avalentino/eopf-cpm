@@ -1,17 +1,17 @@
 import gc
+from asyncio import CancelledError
 from functools import wraps
 from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
-from dask.typing import Key
-from distributed import Client, Future, WorkerPlugin, as_completed, get_client
-from distributed.worker_state_machine import TaskStateState
+from distributed import Client, Future, as_completed, get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
+from eopf.exceptions.errors import DaskComputingError
 from eopf.logging.log import EOLogging
 
 
@@ -213,20 +213,20 @@ class FutureLike:
         return None
 
     def __repr__(self) -> str:
-        return f"FakeFuture({self.value})"
+        return f"FutureLike({self.value})"
 
 
 def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
-    Otherwise, it falls back to dask.compute.
+    Otherwise, it falls back to dask.compute and provides FutureLike object mimicking the future api
     """
     # Check if a Dask client is already instantiated
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     client = get_distributed_client()
-
+    priority = kwargs.pop("priority", None)
     if client is None:
         logger.debug("Computing without client ")
         return [FutureLike(v) for v in dask.compute(collection, **kwargs)]
@@ -234,29 +234,55 @@ def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
         logger.debug(f"Computing using client {id(client)}")
         fu = []
         for idx, d in enumerate(collection):
-            logger.debug(f"Sending {d} to the client with priority {10*idx}")
-            fu.append(client.compute(d, priority=10 * idx, **kwargs))
+            priority_used = 10 * idx if priority is None else priority
+            logger.debug(f"Sending {d} to the client with priority {priority_used}")
+            fu.append(client.compute(d, priority=priority_used, **kwargs))
         return fu
 
 
 def wait_and_get_results(
     futures: list[FutureLike | Future],
-    timeout: Optional[int] = None,
+    cancel_at_first_error: Optional[bool] = True,
+    **kwargs: Any,
 ) -> list[Any]:
+    """
+    Function to wait on the futures list and return the results.
+    Order is kept.
+    FutureLike objects are accepted
 
+    """
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     indexed_futures = {i: f for i, f in enumerate(futures)}  # Store index-future mapping
     results = [None] * len(futures)  # Pre-allocate results list
     real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
+    has_failure = False
 
     # Process real Dask Futures as they complete
     if len(real_futures) != 0:
-        for future in as_completed(real_futures.values(), timeout=timeout):
-            index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
-            if isinstance(index, int) and int is not None:
-                results[index] = future.result()
-                del real_futures[index]
-                gc.collect()
+        client = get_distributed_client()
+        if client is not None:
+            for future in as_completed(real_futures.values()):
+                index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
+                if isinstance(index, int) and int is not None:
+                    try:
+                        results[index] = future.result()
+                        del real_futures[index]
+                    except CancelledError as e:
+                        logger.warning(f"Task {future} has been cancelled : {e}")
+                        has_failure = True
+                    except Exception as e:
+                        logger.warning(f"Task {future} is in error : {e}")
+                        if cancel_at_first_error:
+                            client.cancel(real_futures)
+                        has_failure = True
+        else:
+            raise DaskComputingError("Dask future computation requested but no Client available !!!!")
+
+        gc.collect()
+
+    if has_failure:
+        raise DaskComputingError(f"Error occured during dask computation on {futures}")
 
     # Process FakeFutures (already done)
     for index, future in fake_futures.items():
@@ -264,6 +290,31 @@ def wait_and_get_results(
         gc.collect()
 
     return results  # Returns results in correct order
+
+
+def cancel_futures(
+    futures: list[FutureLike | Future],
+    **kwargs: Any,
+) -> None:
+    """
+    Function to cancel the futures list and return the results.
+    Order is kept.
+    FutureLike objects are accepted
+
+    """
+
+    indexed_futures = {i: f for i, f in enumerate(futures)}  # Store index-future mapping
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+
+    # Process real Dask Futures as they complete
+    if len(real_futures) != 0:
+        client = get_distributed_client()
+        if client is not None:
+            client.cancel(real_futures, force=kwargs.get("force", False))
+        else:
+            raise DaskComputingError("Dask future cancellation requested but no Client available !!!!")
+
+        gc.collect()
 
 
 def scatter(data: Array, **kwargs: Any) -> Future | Array:
@@ -343,16 +394,3 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
             return a_path.exists()
     else:
         return a_path.exists()
-
-
-class AutoGCPlugin(WorkerPlugin):
-
-    def transition(self, key: Key, start: TaskStateState, finish: TaskStateState, **kwargs: Any) -> None:
-        """Run GC when tasks move from 'processing' to 'memory' or 'erred'."""
-        if start == "processing" and finish in {"memory", "erred"}:
-            gc.collect()
-
-
-def add_gc_collect_plugin() -> None:
-    if is_distributed() and (client := get_distributed_client()) is not None:
-        client.register_plugin(AutoGCPlugin(), name="auto-gc")

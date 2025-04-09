@@ -1,4 +1,5 @@
 import gc
+from time import sleep
 from typing import Any, Optional, Type
 from unittest import mock
 
@@ -14,9 +15,14 @@ from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
-from eopf import EOContainer
+from eopf import EOContainer, EOLogging
 from eopf.computing import EOProcessingStep, EOProcessingUnit
-from eopf.computing.abstract import AuxiliaryDataFile, DataType
+from eopf.computing.abstract import (
+    AuxiliaryDataFile,
+    DataType,
+    MappingAuxiliary,
+    MappingDataType,
+)
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
@@ -183,13 +189,16 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
     def run(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         input = inputs["in"]
         output = init_product("output")
         for va in input["measurements/image"].variables:
+
+            if not va[0].startswith("b"):
+                continue
             smoothed = gaussian_filter(va[1].data.data.astype(np.float32), sigma=1)
 
             # Step 2: Mask Computation (Thresholding)
@@ -258,6 +267,26 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
             gc.collect()
 
         return {"out": output}
+
+    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+        return ["in"]
+
+
+class TestSleepProcessingProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        **kwargs: Any,
+    ) -> MappingDataType:  # pragma: no cover
+        logger = EOLogging().get_logger("eopf.testsleeppro")
+        logger.info("Start sleep")
+        sleep(kwargs.get("time", 120))
+        logger.info("End sleep")
+        sleep(12)
+        return inputs
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return ["in"]

@@ -106,6 +106,7 @@ class EOZarrStore(EOProductStore):
         self._cache: dict[str, EOProduct | EOContainer] = dict()
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
+        self._delayed_consolidate: bool = False
         self._compressor: Any = None
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
@@ -232,6 +233,7 @@ class EOZarrStore(EOProductStore):
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
+        delayed_consolidate: bool = False,
         chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
@@ -246,6 +248,8 @@ class EOZarrStore(EOProductStore):
 
         delayed_writing: bool
             default True
+        delayed_consolidate: bool
+            default False, expert level parameter to delay the consolidation at close after dask delaying
         chunking: Optional[dict]
             chunking to be used upon reading
         compressor: ANY
@@ -293,6 +297,8 @@ class EOZarrStore(EOProductStore):
             OpeningMode.APPEND,
         ]:
             self._delayed_writing = delayed_writing
+            # Can only be activated if delayed_writing is also on
+            self._delayed_consolidate = delayed_consolidate and delayed_writing
             self._compressor = compressor
 
             # get xarray to_zarr kwargs
@@ -304,29 +310,42 @@ class EOZarrStore(EOProductStore):
 
         return self
 
-    def close(self) -> None:
+    def close(self, cancel_flush: bool = False) -> None:
         """
         Closes the store
         """
         if hasattr(self, "_status"):
+            if cancel_flush:
+                self.dask_cancel_flush()
             if self._status == StorageStatus.OPEN:
-                if len(self._futures_list) != 0:
-                    dask_utils.wait_and_get_results(self._futures_list)
-                for fs in self._consolidate_list:
-                    self._logger.debug(f"Consolidating : {fs}")
-                    consolidate_metadata(fs)
+                self.dask_flush()
             self._compressor = None
             self._delayed_writing = True
+            self._delayed_consolidate = False
             self._cache = {}
-            self._futures_list = []
-            self._consolidate_list = []
             self._mapping = {}
             self._chunking = None
             self._read_zarr_kwargs = {}
             self._write_zarr_kwargs = {}
             self._eov_kwargs = {}
 
-        super().close()
+        super().close(cancel_flush=cancel_flush)
+
+    def dask_flush(self) -> None:
+        if len(self._futures_list) != 0:
+            dask_utils.wait_and_get_results(self._futures_list)
+            self._futures_list = []
+        for fs in self._consolidate_list:
+            self._logger.debug(f"Consolidating : {fs}")
+            consolidate_metadata(fs)
+
+        self._consolidate_list = []
+
+    def dask_cancel_flush(self) -> None:
+        if len(self._futures_list) != 0:
+            dask_utils.cancel_futures(self._futures_list)
+            self._futures_list = []
+        self._consolidate_list = []
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
@@ -492,6 +511,7 @@ class EOZarrStore(EOProductStore):
         group_fsstore: Store,
         eo_obj: EOGroup | EOProduct,
         sub_group_prefix: Optional[str] = None,
+        level: int = 0,
     ) -> None:
         """
         Creates and returns an EOProduct
@@ -564,7 +584,7 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._futures_list.extend(dask_utils.compute(delayed_zarr))
+            self._futures_list.extend(dask_utils.compute(delayed_zarr, priority=level * 10))
         else:
             ds.to_zarr(
                 store=group_fsstore,
@@ -586,10 +606,13 @@ class EOZarrStore(EOProductStore):
                 group_fsstore,
                 sub_group,
                 sub_group_prefix_str + sub_group_name,
+                level=level + 1,
             )
         # If no sub group then we are top level group and we can consolidate after writing all sub group/vars
         if sub_group_prefix is None:
             self._consolidate_list.append(group_fsstore)
+            if not self._delayed_consolidate:
+                self.dask_flush()
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """

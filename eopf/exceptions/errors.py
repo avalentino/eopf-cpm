@@ -57,6 +57,10 @@ class DaskClusterNotFound(Exception):
     """When the dask gateway cluster requested is not available"""
 
 
+class DaskComputingError(Exception):
+    """When a dask computation has gone wrong"""
+
+
 class SingleThreadProfilerError(Exception):
     """When the single_thread_profiler raises any error"""
 

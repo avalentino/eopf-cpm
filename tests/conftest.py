@@ -872,6 +872,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "cluster_type": "local",
         "cluster_config": {"processes": True, "threads_per_worker": 1},
         "client_config": {},
+        "dask_config": {"temporary-directory": OUTPUT_DIR, "distributed.worker.local_directory": OUTPUT_DIR},
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")

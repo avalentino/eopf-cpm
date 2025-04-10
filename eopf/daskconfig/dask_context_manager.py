@@ -99,7 +99,6 @@ class DaskContext:
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
         self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._dask_config_set: Optional[dask.config.set] = None
-        self._failure_monitor: FailureMonitorPlugin = FailureMonitorPlugin()
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {self._client_config} "
             f",cluster config {self._cluster_config} and dask config {self._dask_config}",
@@ -279,7 +278,7 @@ class DaskContext:
             self._client = Client(**self._client_config)
         self._logger.info(f"Dask Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
-        self._client.register_plugin(self._failure_monitor, name="failure-monitor")
+        self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
         self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
         self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")

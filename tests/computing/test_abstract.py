@@ -78,12 +78,12 @@ class TestAbstractProcessor(EOProcessingUnit):
 
         output_product["measurements/image/x"] = EOVariable(
             name="x",
-            data=da.arange(0, kwargs.get("size_x", 500000), chunks=kwargs.get("chunk_x", 50000)),
+            data=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
             dims=("x",),
         )
         output_product["measurements/image/y"] = EOVariable(
             name="y",
-            data=da.arange(0, kwargs.get("size_y", 50000), chunks=kwargs.get("chunk_y", 50000)),
+            data=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
             dims=("y",),
         )
 
@@ -93,8 +93,8 @@ class TestAbstractProcessor(EOProcessingUnit):
                 data=da.random.randint(
                     kwargs.get("min_value", 0),
                     kwargs.get("max_value", 100),
-                    size=(kwargs.get("size_x", 500000), kwargs.get("size_y", 50000)),
-                    chunks=(kwargs.get("chunk_x", 50000), kwargs.get("chunk_y", 50000)),
+                    size=(kwargs.get("size_x", 500), kwargs.get("size_y", 500)),
+                    chunks=(kwargs.get("chunk_x", 125), kwargs.get("chunk_y", 125)),
                 ),
                 dims=("x", "y"),
             ).assign_coords(

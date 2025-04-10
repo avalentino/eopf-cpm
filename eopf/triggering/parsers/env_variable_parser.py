@@ -18,4 +18,7 @@ class EOEnvVarParser(EOTriggeringKeyParser):
 
     def parse(self, data_to_parse: Any, **kwargs: Any) -> dict[str, Any]:
         data = super().parse(data_to_parse, **kwargs)
-        return data
+        if len(data) >= 1:
+            return data[0]
+        else:
+            return {}

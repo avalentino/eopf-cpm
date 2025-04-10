@@ -53,8 +53,8 @@ class FailureMonitorPlugin(SchedulerPlugin):
     def transition(
         self,
         key: Key,
-        start: SchedulerTaskStateState,
-        finish: SchedulerTaskStateState,
+        start: "SchedulerTaskStateState",
+        finish: "SchedulerTaskStateState",
         *args: Any,
         stimulus_id: str,
         **kwargs: Any,
@@ -74,7 +74,13 @@ class AutoGCPlugin(WorkerPlugin):
     Dask worker plugin to automaticcaly garbage collect at end of processing
     """
 
-    def transition(self, key: Key, start: WorkerTaskStateState, finish: WorkerTaskStateState, **kwargs: Any) -> None:
+    def transition(
+        self,
+        key: Key,
+        start: "WorkerTaskStateState",
+        finish: "WorkerTaskStateState",
+        **kwargs: Any,
+    ) -> None:
         """Run GC when tasks move from 'processing' to 'memory' or 'erred'."""
         if start == "processing" and finish in {"memory", "erred"}:
             gc.collect()

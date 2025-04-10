@@ -5,8 +5,8 @@
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.mapping.S01SXXOCN",
-        "class": "DefaultFinalizeClass"
+        "module": "eopf.store.mapping.S01",
+        "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
         {

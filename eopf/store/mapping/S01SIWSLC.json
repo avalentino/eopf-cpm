@@ -5,8 +5,12 @@
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.mapping.S01SXXSLC",
-        "class": "DefaultFinalizeClass"
+        "module": "eopf.store.mapping.S01",
+        "class": "S01SXWSLCSafeFinalize"
+    },
+    "chunk_sizes": {
+        "azimuth_time": -1,
+        "slant_range_time": 5000
     },
     "data_mapping": [
         {
@@ -23,83 +27,67 @@
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
+                "mapping": "@#copy{'map':'<SELF[other_metadata_manifest]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}_{{swath}}_{{burst_id}}:other_metadata",
+                "target_path": "attrs:{{product_name}}:additional_info",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
                     "mapping": {
-                        "product_quality": "@#copy{'map':'<SELF[annotations_metadata/product_quality]>'}#@",
-                        "downlink_information": "@#copy{'map':'<SELF[annotations_metadata/downlink_information]>'}#@",
-                        "raw_data_analysis": "@#copy{'map':'<SELF[annotations_metadata/raw_data_analysis]>'}#@",
-                        "processing_information": "@#copy{'map':'<SELF[annotations_metadata/processing_information]>'}#@",
-                        "image_information": "@#copy{'map':'<SELF[annotations_metadata/image_information]>'}#@",
-                        "swath_merging": "@#copy{'map':'<SELF[annotations_metadata/swath_merging]>'}#@",
-                        "reference_replica": "@#copy{'map':'<SELF[annotations_metadata/reference_replica]>'}#@",
-                        "eopf_category": "Text(eoproduct)"
+                        "image_slant_range_time": "to_float(imageAnnotation/imageInformation/slantRangeTime)",
+                        "number_of_samples": "to_int(imageAnnotation/imageInformation/numberOfSamples)",
+                        "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
+                        "range_pixel_spacing": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+                        "number_of_lines": "to_int(imageAnnotation/imageInformation/numberOfLines)",
+                        "product_first_line_utc_time": "imageAnnotation/imageInformation/productFirstLineUtcTime",
+                        "product_last_line_utc_time": "imageAnnotation/imageInformation/productLastLineUtcTime"
                     },
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/rfi/rfi-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}_{{swath}}_{{burst_id}}:other_metadata_rfi",
+                "target_path": "attrs:{{product_name}}:other_metadata",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
-                    "mapping": {
-                        "radio_frequency_interference": "@#copy{'map':'<SELF[annotations_metadata/radio_frequency_interference]>'}#@"
-                    },
+                    "mapping": "@#copy{'map':'<SELF[other_metadata_annotations]>'}#@",
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url':'<URL>', 'pattern':'annotation/s1.*\\.xml', 'json_data_in': '<VALUE>'}#@": {
-                "source_path": "{{product_path}}://product/swathTiming/burstList/burst#azimuthTime",
-                "target_path": "coords:{{product_name}}_{{swath}}_{{burst_id}}_slc:azimuth_time",
-                "accessor_id": "xmlsinglefile_builder",
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/rfi/rfi-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}",
+                "target_path": "attrs:{{product_name}}:other_metadata_rfi",
+                "is_optional": true,
+                "accessor_id": "xmlmetadata",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@",
-                    "burst_idx": "{{burst_idx}}",
-                    "builder": "azimuth_time_burst"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "burst azimuth time",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
+                    "mapping": "@#copy{'map':'<SELF[other_metadata_annotations_rfi]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url':'<URL>', 'pattern':'measurement/.*\\.tiff', 'json_data_in': '<VALUE>'}#@": {
+            "@#find_unroll{'product_url':'<URL>', 'pattern':'measurement/.*\\.tiff', 'json_data_in': '<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/measurements/slc",
-                "accessor_id": "folded_multi_source_raster",
+                "target_path": "{{product_name}}/measurements/slc",
+                "accessor_id": "multi_source_raster",
                 "is_optional": true,
                 "accessor_config": {
-                    "source_order": "@#copy{'map':'<SELF[xml_mapping/source_order]>'}#@",
-                    "dimension_to_fold": 0,
-                    "folded_dimension_size": "../{{annotation_path}}:swathTiming/linesPerBurst"
+                    "source_order": "@#copy{'map':'<SELF[xml_mapping/source_order]>'}#@"
                 },
-                "local_path": "0:{{burst_idx}}",
-                "coords_namespace": "{{product_name}}_{{swath}}_{{burst_id}}_slc",
                 "transform": {
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                     "attributes": {
                         "long_name": "measurement data set for SLC sub-swath",
-                        "dtype": "<c4",
+                        "dtype": "<c8",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
@@ -128,14 +116,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#dataDcPolynomial",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/data_dc_polynomial",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/data_dc_polynomial",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -152,14 +138,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsError",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/data_dc_rms_error",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/data_dc_rms_error",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -175,14 +159,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsErrorAboveThreshold",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/data_dc_rms_error_above_threshold",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/data_dc_rms_error_above_threshold",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -198,14 +180,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#fineDceAzimuthStartTime",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/fine_dce_azimuth_start_time",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/fine_dce_azimuth_start_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -221,14 +201,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#fineDceAzimuthStopTime",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/fine_dce_azimuth_stop_time",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/fine_dce_azimuth_stop_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -244,14 +222,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#geometryDcPolynomial",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/geometry_dc_polynomial",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/geometry_dc_polynomial",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -268,14 +244,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#t0",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/doppler_centroid/t0",
+                "target_path": "{{product_name}}/conditions/doppler_centroid/t0",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "doppler_centroid",
                 "transform": {
@@ -310,14 +284,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/azimuthFmRateList/azimuthFmRate#azimuthFmRatePolynomial",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/azimuth_fm_rate/azimuth_fm_rate_polynomial",
+                "target_path": "{{product_name}}/conditions/azimuth_fm_rate/azimuth_fm_rate_polynomial",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "azimuth_fm_rate",
                 "transform": {
@@ -335,14 +307,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/azimuthFmRateList/azimuthFmRate#t0",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/azimuth_fm_rate/t0",
+                "target_path": "{{product_name}}/conditions/azimuth_fm_rate/t0",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "azimuth_fm_rate",
                 "transform": {
@@ -377,9 +347,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#absolutePgProductValidFlag",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/absolute_pg_product_valid_flag",
+                "target_path": "{{product_name}}/conditions/replica/absolute_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
@@ -398,9 +368,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPeakLocation",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/cross_correlation_peak_location",
+                "target_path": "{{product_name}}/conditions/replica/cross_correlation_peak_location",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -420,9 +390,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPslr",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/cross_correlation_pslr",
+                "target_path": "{{product_name}}/conditions/replica/cross_correlation_pslr",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -442,9 +412,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#internalTimeDelay",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/internal_time_delay",
+                "target_path": "{{product_name}}/conditions/replica/internal_time_delay",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -464,9 +434,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductAmplitude",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/model_pg_product_amplitude",
+                "target_path": "{{product_name}}/conditions/replica/model_pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -485,9 +455,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductPhase",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/model_pg_product_phase",
+                "target_path": "{{product_name}}/conditions/replica/model_pg_product_phase",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -507,9 +477,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductAmplitude",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/pg_product_amplitude",
+                "target_path": "{{product_name}}/conditions/replica/pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -528,9 +498,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductPhase",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/pg_product_phase",
+                "target_path": "{{product_name}}/conditions/replica/pg_product_phase",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -549,9 +519,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#reconstructedReplicaValidFlag",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/reconstructed_replica_valid_flag",
+                "target_path": "{{product_name}}/conditions/replica/reconstructed_replica_valid_flag",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
@@ -570,9 +540,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#relativePgProductValidFlag",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/replica/relative_pg_product_valid_flag",
+                "target_path": "{{product_name}}/conditions/replica/relative_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
@@ -609,9 +579,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/referenceReplica#amplitudeCoefficients",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/reference_replica/reference_replica_amplitude_coefficients",
+                "target_path": "{{product_name}}/conditions/reference_replica/reference_replica_amplitude_coefficients",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -631,9 +601,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/referenceReplica#phaseCoefficients",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/reference_replica/reference_replica_phase_coefficients",
+                "target_path": "{{product_name}}/conditions/reference_replica/reference_replica_phase_coefficients",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -655,7 +625,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-                "target_path": "coords:gcp_{{acquisition_mode}}:azimuth_time",
+                "target_path": "coords:gcp_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
@@ -664,10 +634,10 @@
                     "attributes": {
                         "long_name": "zero doppler azimuth time to which grid point applies",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
@@ -675,7 +645,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
-                "target_path": "coords:gcp_{{acquisition_mode}}:line",
+                "target_path": "coords:gcp_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
@@ -684,177 +654,161 @@
                     "attributes": {
                         "long_name": "reference image measurement data set line to which this geolocation grid point applies",
                         "dtype": "<u4",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/pixel",
+                "target_path": "coords:gcp_{{product_name}}:pixel",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
                         "dtype": "<u4",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/slant_range_time",
+                "target_path": "coords:gcp_{{product_name}}:slant_range_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time to grid point",
                         "units": "s",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#elevationAngle",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/elevation_angle",
+                "target_path": "{{product_name}}/conditions/gcp/elevation_angle",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#height",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/height",
+                "target_path": "{{product_name}}/conditions/gcp/height",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "height of the grid point above ellipsoid",
                         "units": "m",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#incidenceAngle",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/incidence_angle",
+                "target_path": "{{product_name}}/conditions/gcp/incidence_angle",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#latitude",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/latitude",
+                "target_path": "{{product_name}}/conditions/gcp/latitude",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic latitude of grid point",
                         "units": "degrees",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#longitude",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/gcp/longitude",
+                "target_path": "{{product_name}}/conditions/gcp/longitude",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp_{{acquisition_mode}}",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic longitude of grid point",
                         "units": "degrees",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "grid_point"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "grid_point"
                     ]
                 }
             }
@@ -880,14 +834,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#pitch",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/pitch",
+                "target_path": "{{product_name}}/conditions/attitude/pitch",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -904,14 +856,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#q0",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/q0",
+                "target_path": "{{product_name}}/conditions/attitude/q0",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -927,14 +877,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#q1",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/q1",
+                "target_path": "{{product_name}}/conditions/attitude/q1",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -950,14 +898,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#q2",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/q2",
+                "target_path": "{{product_name}}/conditions/attitude/q2",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -973,14 +919,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#q3",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/q3",
+                "target_path": "{{product_name}}/conditions/attitude/q3",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -996,14 +940,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#roll",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/roll",
+                "target_path": "{{product_name}}/conditions/attitude/roll",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -1020,14 +962,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#wx",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/wx",
+                "target_path": "{{product_name}}/conditions/attitude/wx",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -1044,14 +984,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#wy",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/wy",
+                "target_path": "{{product_name}}/conditions/attitude/wy",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -1068,14 +1006,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#wz",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/wz",
+                "target_path": "{{product_name}}/conditions/attitude/wz",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -1092,14 +1028,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/attitudeList/attitude#yaw",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/attitude/yaw",
+                "target_path": "{{product_name}}/conditions/attitude/yaw",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "attitude_{{acquisition_mode}}",
                 "transform": {
@@ -1136,14 +1070,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/orbitList/orbit#position/*",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/orbit/position",
+                "target_path": "{{product_name}}/conditions/orbit/position",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "orbit_{{acquisition_mode}}",
                 "transform": {
@@ -1161,14 +1093,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/orbitList/orbit#velocity/*",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/orbit/velocity",
+                "target_path": "{{product_name}}/conditions/orbit/velocity",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "orbit_{{acquisition_mode}}",
                 "transform": {
@@ -1234,14 +1164,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#elevationAngle",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/antenna_pattern/elevation_angle",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/elevation_angle",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "antenna_pattern_{{acquisition_mode}}",
                 "transform": {
@@ -1259,14 +1187,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#incidenceAngle",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/antenna_pattern/incidence_angle",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/incidence_angle",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "antenna_pattern_{{acquisition_mode}}",
                 "transform": {
@@ -1284,14 +1210,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#roll",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/antenna_pattern/roll",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/roll",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "antenna_pattern_{{acquisition_mode}}",
                 "transform": {
@@ -1308,14 +1232,12 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#terrainHeight",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/antenna_pattern/terrain_height",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/terrain_height",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "antenna_pattern_{{acquisition_mode}}",
                 "transform": {
@@ -1352,9 +1274,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/terrainHeightList/terrainHeight#value",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/conditions/terrain_height/terrain_height",
+                "target_path": "{{product_name}}/conditions/terrain_height/terrain_height",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1394,9 +1316,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/noiseList/noise#noisePowerCorrectionFactor",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/noise/noise_power_correction_factor",
+                "target_path": "{{product_name}}/quality/noise/noise_power_correction_factor",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1415,9 +1337,9 @@
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/noiseList/noise#numberOfNoiseLines",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/noise/number_of_noise_lines",
+                "target_path": "{{product_name}}/quality/noise/number_of_noise_lines",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
@@ -1458,7 +1380,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector[1]#pixel",
-                "target_path": "coords:noise_range_{{acquisition_mode}}:ground_range",
+                "target_path": "coords:noise_range_{{acquisition_mode}}:slant_range_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1469,7 +1391,7 @@
                             0
                         ],
                         "dimensions": [
-                            "ground_range"
+                            "slant_range_time"
                         ]
                     },
                     "scale": {
@@ -1481,10 +1403,10 @@
                     "attributes": {
                         "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
                         "dtype": "<f8",
-                        "dimensions": "ground_range"
+                        "dimensions": "slant_range_time"
                     },
                     "dimensions": [
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
@@ -1503,24 +1425,24 @@
                             0
                         ],
                         "dimensions": [
-                            "ground_range"
+                            "slant_range_time"
                         ]
                     },
                     "attributes": {
                         "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
                         "dtype": "<u4",
-                        "dimensions": "ground_range"
+                        "dimensions": "slant_range_time"
                     },
                     "dimensions": [
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/noise_range/noise_range_lut",
+                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1530,11 +1452,11 @@
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
@@ -1554,24 +1476,24 @@
                             0
                         ],
                         "dimensions": [
-                            "line"
+                            "azimuth_time"
                         ]
                     },
                     "attributes": {
                         "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
                         "dtype": "<u4",
-                        "dimensions": "line"
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "line"
+                        "azimuth_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector[1]#noiseAzimuthLut",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/noise_azimuth/noise_azimuth_lut",
+                "target_path": "{{product_name}}/quality/noise_azimuth/noise_azimuth_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1584,16 +1506,16 @@
                             0
                         ],
                         "dimensions": [
-                            "line"
+                            "azimuth_time"
                         ]
                     },
                     "attributes": {
                         "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "line"
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "line"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1652,16 +1574,16 @@
                             0
                         ],
                         "dimensions": [
-                            "ground_range"
+                            "slant_range_time"
                         ]
                     },
                     "attributes": {
                         "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
                         "dtype": "<u4",
-                        "dimensions": "ground_range"
+                        "dimensions": "slant_range_time"
                     },
                     "dimensions": [
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
@@ -1669,7 +1591,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:calibrationVectorList/calibrationVector[1]#pixel",
-                "target_path": "coords:calibration_{{acquisition_mode}}:ground_range",
+                "target_path": "coords:calibration_{{acquisition_mode}}:slant_range_time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1680,7 +1602,7 @@
                             0
                         ],
                         "dimensions": [
-                            "ground_range"
+                            "slant_range_time"
                         ]
                     },
                     "scale": {
@@ -1691,42 +1613,40 @@
                     },
                     "attributes": {
                         "dtype": "<f8",
-                        "dimensions": "ground_range"
+                        "dimensions": "slant_range_time"
                     },
                     "dimensions": [
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#dn",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/calibration/dn",
+                "target_path": "{{product_name}}/quality/calibration/dn",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@",
-                    "dimension_index": 0,
-                    "dimension_mask": "{{burst_idx}}"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
                 "coords_namespace": "calibration_{{acquisition_mode}}",
                 "transform": {
                     "attributes": {
                         "long_name": "digital number calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#gamma",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/calibration/gamma",
+                "target_path": "{{product_name}}/quality/calibration/gamma",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1736,19 +1656,19 @@
                     "attributes": {
                         "long_name": "gamma calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#sigmaNought",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/calibration/sigma_nought",
+                "target_path": "{{product_name}}/quality/calibration/sigma_nought",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1758,19 +1678,19 @@
                     "attributes": {
                         "long_name": "sigma nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
         },
         {
-            "@#burst_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/calibration-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:calibrationVectorList/calibrationVector#betaNought",
-                "target_path": "{{product_name}}_{{swath}}_{{burst_id}}/quality/calibration/beta_nought",
+                "target_path": "{{product_name}}/quality/calibration/beta_nought",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
@@ -1780,11 +1700,11 @@
                     "attributes": {
                         "long_name": "beta nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "slant_range_time"
                     ]
                 }
             }
@@ -2113,19 +2033,25 @@
         ],
         "assets": {}
     },
-    "other_metadata": {
+    "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",
-        "title": "Text(MISSING)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
-        "data_take_id": "to_int(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:missionDataTakeID)",
-        "timeliness_category": "Text(MISSING)",
-        "platform_heading": "to_float(0)",
-        "projection": "Text(MISSING)",
-        "pulse_repetition_frequency": "to_float(0)",
-        "range_sampling_rate": "to_float(0)",
-        "azimuth_steering_rate": "to_float(0)"
+        "title": "Text(S01SIWSLC)",
+        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
     },
-    "annotations_metadata": {
+    "other_metadata_annotations": {
+        "burst_info": {
+            "lines_per_burst": "to_int(swathTiming/linesPerBurst)",
+            "azimuth_time_interval": "to_float(imageAnnotation/imageInformation/azimuthTimeInterval)",
+            "burst_id": "swathTiming/burstList/burst/burstId",
+            "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime"
+        },
+        "eopf_category": "Text(eoproduct)",
+        "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
+        "platform_heading": "generalAnnotation/productInformation/platformHeading",
+        "projection": "generalAnnotation/productInformation/projection",
+        "pulse_repetition_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+        "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
+        "azimuth_steering_rate": "to_float(generalAnnotation/productInformation/azimuthSteeringRate)",
         "product_quality": {
             "azimuth_time": "qualityInformation/qualityDataList/qualityData[1]/azimuthTime",
             "downlink_quality": {
@@ -2271,7 +2197,7 @@
             "swath": "to_int(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/swath)",
             "processor_scaling_factor": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/processorScalingFactor)",
             "range_processing": {
-                "window_type": "to_int(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/windowType)",
+                "window_type": "imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/windowType",
                 "window_coefficient": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/windowCoefficient)",
                 "total_bandwidth": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/totalBandwidth)",
                 "processing_bandwidth": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/processingBandwidth)",
@@ -2280,7 +2206,7 @@
                 "look_overlap": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/rangeProcessing/lookOverlap)"
             },
             "azimuth_processing": {
-                "window_type": "to_int(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/azimuthProcessing/windowType)",
+                "window_type": "imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/azimuthProcessing/windowType",
                 "window_coefficient": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/azimuthProcessing/windowCoefficient)",
                 "total_bandwidth": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/azimuthProcessing/totalBandwidth)",
                 "processing_bandwidth": "to_float(imageAnnotation/processingInformation/swathProcParamsList/swathProcParams/azimuthProcessing/processingBandwidth)",
@@ -2313,7 +2239,9 @@
             "gain": "to_complex(generalAnnotation/replicaInformationList/replicaInformation/referenceReplica/gain)",
             "pg_source": "to_str(generalAnnotation/replicaInformationList/replicaInformation/referenceReplica/pgSource)",
             "time_delay": "to_float(generalAnnotation/replicaInformationList/replicaInformation/referenceReplica/timeDelay)"
-        },
+        }
+    },
+    "other_metadata_annotations_rfi": {
         "radio_frequency_interference": {
             "rfi_detection_from_noise_report": {
                 "noise_sensing_time": "to_list_str(rfiDetectionFromNoiseReportList/rfiDetectionFromNoiseReport/noiseSensingTime)",

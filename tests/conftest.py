@@ -1162,7 +1162,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Finished log and conf setup")
 
 
-@pytest.fixture(scope="function")
+@pytest.fixture(scope="module")
 def dask_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,
@@ -1176,7 +1176,7 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
-@pytest.fixture(scope="function")
+@pytest.fixture(scope="module")
 def dask_gateway_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,

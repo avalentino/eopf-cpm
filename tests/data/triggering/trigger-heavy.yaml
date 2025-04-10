@@ -5,7 +5,7 @@ general_configuration:
   # breakpoints folder
   breakpoints__folder: ./breakpoints
   triggering__use_default_filename: False
-  triggering__wait_before_exit: 90
+  triggering__wait_before_exit: 1
 workflow:
 - module: tests.computing.test_abstract
   processing_unit: TestAbstractProcessor

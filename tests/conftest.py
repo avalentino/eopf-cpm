@@ -1176,7 +1176,7 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="function")
 def dask_gateway_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,

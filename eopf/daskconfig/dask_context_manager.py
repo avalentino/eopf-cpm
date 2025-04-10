@@ -1,23 +1,22 @@
-import gc
 import importlib
 from enum import Enum
 from pathlib import Path
 from time import sleep
-from typing import TYPE_CHECKING, Any, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Optional, Union
 
 import dask.config
 from dask.distributed import Client
-from dask.typing import Key
-from distributed import SchedulerPlugin, WorkerPlugin, get_client, performance_report
+from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
+from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
+from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import DaskClusterNotFound
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
-    from distributed.scheduler import TaskStateState as SchedulerTaskStateState
-    from distributed.worker_state_machine import TaskStateState as WorkerTaskStateState
+    pass
 
 
 class ClusterType(Enum):
@@ -39,51 +38,6 @@ def get_enum_from_value(value: str) -> ClusterType:
         if member.value == value:
             return member
     raise ValueError("Value not found in the enum")
-
-
-class FailureMonitorPlugin(SchedulerPlugin):
-    """
-    Dask scheduler plugin to detect failed task
-
-    """
-
-    def __init__(self) -> None:
-        self.failed_tasks: list[Tuple[Key, Any]] = []
-
-    def transition(
-        self,
-        key: Key,
-        start: "SchedulerTaskStateState",
-        finish: "SchedulerTaskStateState",
-        *args: Any,
-        stimulus_id: str,
-        **kwargs: Any,
-    ) -> None:
-
-        if finish == "erred":
-            exception = kwargs.get("exception", None)
-            self.failed_tasks.append((key, exception))
-
-    def get_failed_tasks(self) -> list[Tuple[Key, Any]]:
-        """Return the list of failed tasks."""
-        return self.failed_tasks
-
-
-class AutoGCPlugin(WorkerPlugin):
-    """
-    Dask worker plugin to automaticcaly garbage collect at end of processing
-    """
-
-    def transition(
-        self,
-        key: Key,
-        start: "WorkerTaskStateState",
-        finish: "WorkerTaskStateState",
-        **kwargs: Any,
-    ) -> None:
-        """Run GC when tasks move from 'processing' to 'memory' or 'erred'."""
-        if start == "processing" and finish in {"memory", "erred"}:
-            gc.collect()
 
 
 class DaskContext:

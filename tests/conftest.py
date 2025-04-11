@@ -10,7 +10,7 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.daskconfig import init_from_eo_configuration
+from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -1194,33 +1194,27 @@ def dask_gateway_context(
     FOLDER_WITH_LOGGING_CONFIGS,
     EMBEDED_TEST_DATA_FOLDER,
 ):
-    with init_from_eo_configuration() as ctx:
+    dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
+    jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
+
+    if dask_gateway_address is None or jupyterhub_api_token is None:
+        raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
+
+    with DaskContext(
+        cluster_type=ClusterType.GATEWAY,
+        cluster_config={
+            "address": dask_gateway_address,
+            "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
+            "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+            "worker_memory": 4,
+            "n_workers": 8,
+        },
+        client_config={"timeout": "320s"},
+    ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
     # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
     dask.config.set(scheduler=None)
-
-    # dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
-    # jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-    #
-    # if dask_gateway_address is None or jupyterhub_api_token is None:
-    #     raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-    #
-    # with DaskContext(
-    #     cluster_type=ClusterType.GATEWAY,
-    #     cluster_config={
-    #         "address": dask_gateway_address,
-    #         "auth": {"type": "jupyterhub", "api_token": jupyterhub_api_token},
-    #         "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
-    #         "worker_memory": 4,
-    #         "n_workers": 8,
-    #     },
-    #     client_config={"timeout": "320s"},
-    # ) as ctx:
-    #     print(f"DASK Context : {ctx}")
-    #     yield ctx
-    # # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
-    # dask.config.set(scheduler=None)
 
 
 @pytest.fixture

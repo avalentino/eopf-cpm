@@ -526,6 +526,7 @@ class EOProcessorWorkFlow:
         except Exception as e:
             has_failure = True
             self._logger.error(f"Exception raised during processing : {e}")
+            raise e
         finally:
             # No longer needed at this point
             available_products.clear()

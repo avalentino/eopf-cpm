@@ -35,6 +35,7 @@ dependencies = [
     "future == 1.0.0",
     "dask[distributed] ==2024.5.2",
     "dask[array] ==2024.5.2",
+    "dask_image ==2024.5.2",
     "distributed ==2024.5.2",
     "xarray ==2024.11.0",
     "netcdf4 ==1.7.2",
@@ -81,7 +82,6 @@ cluster-plugin = [
 tests = [
     "pytest ==7.4.3",
     "pytest-cov ==4.1.0",
-    "dask_image ==2024.5.2",
     "hypothesis ==6.88.4",
     "pytest-lazy-fixture ==0.6.3",
     "pytest-error-for-skips ==2.0.2",

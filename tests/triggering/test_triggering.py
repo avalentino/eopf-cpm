@@ -31,7 +31,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_SECRET):
     if isinstance(payload["workflow"], list):
         units_classes, parameters = zip(
             *[
-                (resolve_env_vars(unit["processing_unit"]), resolve_env_vars(unit.get("parameters", {})))
+                (
+                    resolve_env_vars(unit["processing_unit"]),
+                    resolve_env_vars(unit.get("parameters", {})),
+                )
                 for unit in payload["workflow"]
             ],
         )
@@ -115,7 +118,6 @@ def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
 
 @pytest.mark.unit
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
-
     with open(TRIGGER_YAML_FILE_FILLED) as f:
         data = yaml.safe_load(f)
     data["general_configuration"]["triggering__create_temporary"] = "true"
@@ -152,7 +154,7 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.only_ci
+@pytest.mark.only_ci_titi
 def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
@@ -193,7 +195,7 @@ def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLE
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.only_ci
+@pytest.mark.only_ci_titi
 def test_trigger_temporary_not_shared_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
@@ -242,7 +244,6 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED):
 
 
 def run_runner(yaml_file):
-
     with open(yaml_file) as f:
         data = yaml.safe_load(f)
     return run_runner_data(data)

@@ -3,7 +3,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-from eopf import EOContainer, EOGroup, EOProduct, EOVariable
+from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
 from eopf.store.safe import EOSafeFinalize
@@ -89,7 +89,7 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
             EOVariable(
                 data=eovar.data.assign_coords(
                     {
-                        "azimuth_time": [np.datetime64(dt, "ns") for dt in azimuth_time],
+                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time],
                         "slant_range_time": slant_range_time,
                         "line": ("azimuth_time", line),
                         "pixel": ("slant_range_time", pixel),
@@ -319,6 +319,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             **eop_kwargs,
         )
 
+        logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
+
         container_data = {}
 
         for product_name, product in container.items():
@@ -372,7 +374,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                             container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
                         except TypeError as err:
                             # TODO
-                            print(f"quality/{group_name}/{var_name}\n", err)
+                            logger.error(f"quality/{group_name}/{var_name}\n : {err}")
 
         # empty eocontainer
         container_keys = list(container.keys())

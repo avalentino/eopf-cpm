@@ -280,9 +280,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
         safe_data_files: list[AnyPath] = kwargs["product_url"].find(kwargs["pattern"])
         if len(safe_data_files) == 0:
             is_optional = kwargs.get("json_data_in", {}).get("is_optional", False)
-            if is_optional:
-                print(f"{kwargs['pattern']} not found")
-            else:
+            if is_optional is False:
                 raise FileNotFoundError("NO FILE/DIR MATCH")
         safe_data_relpaths = sorted(
             [file.relpath(reference=kwargs["product_url"]) for file in safe_data_files],

@@ -386,9 +386,7 @@ class EOZarrStore(EOProductStore):
             elif root_node_type == EOCONTAINER_CATEGORY:
                 root_eoobj = EOContainer(name=name, attrs=root_attrs, **eoc_kwargs)
             else:
-                raise StoreLoadFailure(
-                    "The root must be an EOContainer or EOProduct and specified in other_metadata/eopf_category",
-                )
+                root_eoobj = EOProduct(name=name, attrs=root_attrs, **eop_kwargs)
 
             # iterate over sub-directories
             for sub_dir in self._iter_sub_dirs(self.url):

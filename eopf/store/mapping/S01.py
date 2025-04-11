@@ -89,7 +89,7 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
             EOVariable(
                 data=eovar.data.assign_coords(
                     {
-                        "azimuth_time": [np.datetime64(dt, "ns") for dt in azimuth_time],
+                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time],
                         "slant_range_time": slant_range_time,
                         "line": ("azimuth_time", line),
                         "pixel": ("slant_range_time", pixel),
@@ -367,12 +367,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
-                        try:
-                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                            container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
-                        except TypeError as err:
-                            # TODO
-                            print(f"quality/{group_name}/{var_name}\n", err)
+                        splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
+                        container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
 
         # empty eocontainer
         container_keys = list(container.keys())

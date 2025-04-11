@@ -4,11 +4,13 @@ from pathlib import Path
 from time import sleep
 from typing import TYPE_CHECKING, Any, Optional, Union
 
+import cloudpickle
 import dask.config
 from dask.distributed import Client
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
+from eopf.daskconfig import auto_gc_plugin, failure_monitor_plugin
 from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
 from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
@@ -17,6 +19,11 @@ from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
     pass
+
+# https://github.com/dask/distributed/issues/8695
+
+cloudpickle.register_pickle_by_value(auto_gc_plugin)
+cloudpickle.register_pickle_by_value(failure_monitor_plugin)
 
 
 class ClusterType(Enum):

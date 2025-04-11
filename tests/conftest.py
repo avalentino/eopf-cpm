@@ -87,7 +87,7 @@ def OUTPUT_DIR(tmp_path):
         yield output_folder
         # shutil.rmtree(output_folder)
     else:
-        yield tmp_path
+        yield str(tmp_path.absolute())
 
 
 @pytest.fixture(scope="session")
@@ -872,7 +872,10 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
         "cluster_type": "local",
         "cluster_config": {"processes": True, "threads_per_worker": 1},
         "client_config": {},
-        "dask_config": {"temporary-directory": OUTPUT_DIR, "distributed.worker.local_directory": OUTPUT_DIR},
+        "dask_config": {
+            "temporary-directory": OUTPUT_DIR,
+            "distributed.worker.local_directory": OUTPUT_DIR,
+        },
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
@@ -930,7 +933,10 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
         data = yaml.safe_load(f)
     data["general_configuration"]["dask__export_graphs"] = os.path.join(OUTPUT_DIR, "graphs")
     data["I/O"]["input_products"][0]["path"] = TEST_DATA_PATH
-    data["I/O"]["input_products"][0]["store_params"] = {"regex": "S2*_MSIL2A*.SAFE", "multiplicity": "exactly_one"}
+    data["I/O"]["input_products"][0]["store_params"] = {
+        "regex": "S2*_MSIL2A*.SAFE",
+        "multiplicity": "exactly_one",
+    }
     data["I/O"]["input_products"][0]["store_type"] = "safe"
     data["I/O"]["input_products"][0]["type"] = "regex"
     data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
@@ -939,7 +945,11 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
-    data["dask_context"] = {"cluster_type": "local", "cluster_config": {"processes": True}, "client_config": {}}
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True},
+        "client_config": {},
+    }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
@@ -1120,7 +1130,6 @@ def FOLDER_WITH_LOGGING_CONFIGS(EMBEDED_TEST_DATA_FOLDER):
 
 @pytest.fixture(autouse=True, scope="module")
 def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS, EMBEDED_TEST_DATA_FOLDER):
-
     if "no_autouse_fixture" in request.keywords:
         # Skip applying the fixture for this test
         yield
@@ -1128,6 +1137,8 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     # TODO : These have been added by the conf test, unregister requirement param might be needed at some point

@@ -154,7 +154,7 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.only_ci_titi
+@pytest.mark.only_titi
 def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
@@ -195,7 +195,7 @@ def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLE
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.only_ci_titi
+@pytest.mark.only_titi
 def test_trigger_temporary_not_shared_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")

@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import re
 from abc import ABC, abstractmethod
 from ast import literal_eval
@@ -6,6 +20,7 @@ from functools import reduce
 from os.path import basename
 from typing import Any, Callable, Dict, List, Optional, Type, Union
 
+from eopf import EOLogging
 from eopf.common.constants import NO_PATH_MATCH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
@@ -243,7 +258,7 @@ SAFE_DATA_RE = r".*(s[1-6].-.*)\.[xml|tiff|nc]"
 class FindUnrollFormatter(AbstractMappingFormatter):
 
     def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
-
+        logger = EOLogging().get_logger("eopf.store.mapping_manager")
         required_kwargs = {"product_url", "pattern", "json_data_in"}
         if missing_kwargs := required_kwargs.difference(kwargs.keys()):
             raise MissingArgumentsMappingFormatterError(f"{','.join(missing_kwargs)} missing")
@@ -281,7 +296,7 @@ class FindUnrollFormatter(AbstractMappingFormatter):
         if len(safe_data_files) == 0:
             is_optional = kwargs.get("json_data_in", {}).get("is_optional", False)
             if is_optional:
-                print(f"{kwargs['pattern']} not found")
+                logger.warning(f"{kwargs['pattern']} not found")
             else:
                 raise FileNotFoundError("NO FILE/DIR MATCH")
         safe_data_relpaths = sorted(

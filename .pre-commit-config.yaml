@@ -127,6 +127,7 @@ repos:
     language: script
     name: check print() command
   - entry: ./pre-commit-hook/check-breakpoints.sh
+    exclude: "(?x)^(\n  eopf/computing/breakpoint.py\n)$\n"
     files: \.py$
     id: check-breakpoint
     language: script

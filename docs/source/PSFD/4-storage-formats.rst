@@ -103,15 +103,15 @@ Section 4.5 explains how EOPF data products are represented in NetCDF4.
 
 A Cloud Optimised GeoTIFF (COG) is a GeoTIFF file with an internal
 organization that enables clients issuing ​\ `HTTP GET range
-requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for 
-parts of a file [COG][COG-OGC]. 
+requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for
+parts of a file [COG][COG-OGC].
 (Partial file access via HTTP GET range requests (1997) has been virtually possible with GeoTIFF since its release in 1995 (Specification 1.0). COG is just a GeoTIFF layout that places all metadata at the beginning, allowing software to fetch metadata in a single range request. It also defines required creation options (https://gdal.org/en/stable/drivers/raster/cog.html#creation-options) and guidelines for generating overviews. However, HTTP GET range requests can work just as well on a standard GeoTIFF.)
 
-COG files are tiled, which is the same as chunked, and they can contain overviews, 
-i.e. downsampled images in addition to the original resolution. 
+COG files are tiled, which is the same as chunked, and they can contain overviews,
+i.e. downsampled images in addition to the original resolution.
 (The COG specification uses the term “shall” rather than “must”, meaning that including overview is not an absolute requirement. In practice, some implementations allow users to specify “no overview”. This is the case in EOPF-CPM: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blame/main/eopf/store/cog.py)
 
-Due to the pyramidal overviews, the size of the representation in COG is in principle 
+Due to the pyramidal overviews, the size of the representation in COG is in principle
 twice the size of the same data in other compressed formats. However, it is entirely possible to create a COG without including overviews, and this is the choice made in EOPF-CPM.
 (Although adding overviews does increase file size, the magnitude of this increase depends on factors such as the spatial autocorrelation, the number of overview levels, the efficiency of the compression algorithm, etc.)
 

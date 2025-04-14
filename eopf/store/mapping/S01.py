@@ -356,7 +356,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))
-                    container_data[product_burst_name]["measurements"][var_name] = splitted_data_var
+                    splitted_data_var_retimed = splitted_data_var.assign_coords({"azimuth_time": azimuth_time_burst})
+                    container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})

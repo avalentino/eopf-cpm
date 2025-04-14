@@ -5,8 +5,8 @@
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.mapping.S01SXXOCN",
-        "class": "DefaultFinalizeClass"
+        "module": "eopf.store.mapping.S01",
+        "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
         {
@@ -253,12 +253,12 @@
                         "units": "m",
                         "long_name": "significant wave height computed from the most energetic wave partitions of the swell wave spectra",
                         "dtype": "<f4",
-                        "dimensions": "azimuth range partition"
+                        "dimensions": "partition azimuth range"
                     },
                     "dimensions": [
+                        "partition",
                         "azimuth",
-                        "range",
-                        "partition"
+                        "range"
                     ]
                 },
                 "local_path": "oswHs"
@@ -280,12 +280,12 @@
                         "units": "1",
                         "long_name": "value of the ocean swell spectrum normalized variance computed for the most energetic wave partitions of the swell wave spectra, weighted by the spectral energy",
                         "dtype": "<f4",
-                        "dimensions": "azimuth range partition"
+                        "dimensions": "partition azimuth range"
                     },
                     "dimensions": [
+                        "partition",
                         "azimuth",
-                        "range",
-                        "partition"
+                        "range"
                     ]
                 },
                 "local_path": "oswHsNV"
@@ -413,12 +413,12 @@
                         "units": "degrees",
                         "long_name": "dominant wave direction of the swell wave spectrum for each wave partition (with respect to North)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth range partition"
+                        "dimensions": "partition azimuth range"
                     },
                     "dimensions": [
+                        "partition",
                         "azimuth",
-                        "range",
-                        "partition"
+                        "range"
                     ]
                 },
                 "local_path": "oswDirmet"
@@ -440,12 +440,12 @@
                         "units": "m",
                         "long_name": "dominant wave length of the swell wave spectrum for each wave partition",
                         "dtype": "<f4",
-                        "dimensions": "azimuth range partition"
+                        "dimensions": "partition azimuth range"
                     },
                     "dimensions": [
+                        "partition",
                         "azimuth",
-                        "range",
-                        "partition"
+                        "range"
                     ]
                 },
                 "local_path": "oswWl"
@@ -491,12 +491,12 @@
                         "units": "1",
                         "long_name": "ambiguity factor measuring the ability to estimate wave propagation direction from the sign of the imaginary part of the cross spectra",
                         "dtype": "<f4",
-                        "dimensions": "azimuth range partition"
+                        "dimensions": "partition azimuth range"
                     },
                     "dimensions": [
+                        "partition",
                         "azimuth",
-                        "range",
-                        "partition"
+                        "range"
                     ]
                 },
                 "local_path": "oswAmbiFac"

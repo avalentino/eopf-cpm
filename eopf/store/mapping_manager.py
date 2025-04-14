@@ -281,7 +281,9 @@ class FindUnrollFormatter(AbstractMappingFormatter):
         # find paths
         safe_data_files: list[AnyPath] = kwargs["product_url"].find(kwargs["pattern"])
         if len(safe_data_files) == 0:
-            raise FileNotFoundError("No file/directory matching pattern")
+            is_optional = kwargs.get("json_data_in", {}).get("is_optional", False)
+            if is_optional is False:
+                raise FileNotFoundError("NO FILE/DIR MATCH")
         safe_data_relpaths = sorted(
             [file.relpath(reference=kwargs["product_url"]) for file in safe_data_files],
             key=lambda relpath: relpath[-7:],
@@ -300,6 +302,8 @@ class FindUnrollFormatter(AbstractMappingFormatter):
             product_name = f"{product_base_name}_{polarisation}"
             if acquisition_mode == "WV":
                 product_name = f"{product_name}_{acquisition_mode_number}_{product_number}"
+            elif product_type == "SLC" and acquisition_mode in ["IW", "EW"]:
+                product_name = f"{product_name}_{acquisition_mode_number}"
 
             product_names.append(product_name.upper())
             annotation_relpaths.append(f"annotation/{basename(safe_data_fn)}.xml")

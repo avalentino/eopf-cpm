@@ -103,23 +103,30 @@ Section 4.5 explains how EOPF data products are represented in NetCDF4.
 
 A Cloud Optimised GeoTIFF (COG) is a GeoTIFF file with an internal
 organization that enables clients issuing ​\ `HTTP GET range
-requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for just
-parts of a file [COG][COG-OGC]. COG files are tiled, which is the same
-as chunked, and they contain overviews, i.e. downsampled images in
-addition to the original resolution. Due to the pyramidal overviews, the
-size of the representation in COG is in principle twice the size of the
-same data in other compressed formats. GeoTIFF files are geo-referenced
-for spatial reference of the data.
+requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for
+parts of a file [COG][COG-OGC].
+(Partial file access via HTTP GET range requests (1997) has been virtually possible with GeoTIFF since its release in 1995 (Specification 1.0). COG is just a GeoTIFF layout that places all metadata at the beginning, allowing software to fetch metadata in a single range request. It also defines required creation options (https://gdal.org/en/stable/drivers/raster/cog.html#creation-options) and guidelines for generating overviews. However, HTTP GET range requests can work just as well on a standard GeoTIFF.)
 
-·       GeoTIFF images are restricted to 2-dimensional arrays.
+COG files are tiled, which is the same as chunked, and they can contain overviews,
+i.e. downsampled images in addition to the original resolution.
+(The COG specification uses the term “shall” rather than “must”, meaning that including overview is not an absolute requirement. In practice, some implementations allow users to specify “no overview”. This is the case in EOPF-CPM: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blame/main/eopf/store/cog.py)
+
+Due to the pyramidal overviews, the size of the representation in COG is in principle
+twice the size of the same data in other compressed formats. However, it is entirely possible to create a COG without including overviews, and this is the choice made in EOPF-CPM.
+(Although adding overviews does increase file size, the magnitude of this increase depends on factors such as the spatial autocorrelation, the number of overview levels, the efficiency of the compression algorithm, etc.)
+
+GeoTIFF files are geo-referenced for spatial reference of the data,
+with inherent capability of the format to support spatial references.
+
+·       GeoTIFF images are generally restricted to 2-dimensional arrays. Although a single GeoTIFF image is typically conceptualized as a 2D array, the GeoTIFF format itself is not strictly limited to two dimensions. Modern implementations, such as GDALGeoTIFF, can represent 1D, 2D, and 3D arrays without breaking compatibility with GIS software. See https://github.com/csaybar/ESA-zar-zip-decision/issues/4
 
 ·       GeoTIFF files can have more than a single image. But all images
-are required to share a common data type.
+are required to share a common data type. The GeoTIFF standard does allow for the inclusion of images (or pages) with different data types. However, in many software implementations, including GDAL, consistency in data types is often enforced to simplify data processing. This constraint is thus a practical consideration rather than an inherent limitation of the format.
 
-·       GeoTIFF images in a GeoTIFF file do not have a name.
+·       GeoTIFF images in a GeoTIFF file do not have a name. TIFF standard includes tags like ImageDescription (tag 270) for storing human-readable information about the image. However, this tag is not commonly used in the Earth Observation (EO) community. Instead, the GDAL_METADATA tag (42112) is used, which allows storing descriptions, including names, at both the band and image levels. This approach is adopted by software like QGIS and ArcGIS.
 
 ·       There are very specific TIFF tags for attributes. There is no
-generic way to store arbitrary attributes in a TIFF file.
+generic way to store arbitrary attributes in a TIFF file. However, for GDALGeoTIFF, it is indeed possible to store arbitrary attributes at both the band and image levels using the GDAL_METADATA tag (42112), which essentially saves metadata using an XML-formatted container. This provides a flexible way to include a wide range of attribute information. However, the current trend in the EO community is using STAC for this purpose.
 
 There are software packages for various programming languages to read
 and write COG files. GDAL is one of the libraries capable of handling COG.

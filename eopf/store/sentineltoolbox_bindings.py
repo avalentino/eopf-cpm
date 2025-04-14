@@ -14,6 +14,8 @@ from eopf.store.s2converters.convert_s02msi_tile_safe import (
 )
 from eopf.store.safe import EOSafeInit
 
+# mypy: disable-error-code="union-attr"
+
 
 def recursive_update(
     d1: dict[Any, Any],

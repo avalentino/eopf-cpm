@@ -162,7 +162,6 @@
             "processing:facility": "Text(ESA)",
             "processing:software": "Text(Sentinel-2 IPF ???",
             "processing:level": "Text(L2A)",
-            "processing:level": "Text(L2A)",
             "classification:classes": [
                 {
                     "name": "Text(cloud over all)",

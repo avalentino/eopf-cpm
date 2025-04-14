@@ -5,8 +5,8 @@
         "processing_version": "004.00"
     },
     "finalize_function": {
-        "module": "eopf.store.mapping.S01SXXOCN",
-        "class": "DefaultFinalizeClass"
+        "module": "eopf.store.mapping.S01",
+        "class": "S01OCNSafeFinalize"
     },
     "data_mapping": [
         {
@@ -2459,13 +2459,12 @@
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth range length",
+                        "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
                     "dimensions": [
                         "azimuth",
-                        "range",
-                        "length"
+                        "range"
                     ]
                 },
                 "local_path": "rvlZeroDopplerTime"

@@ -7,7 +7,7 @@ build-backend = "flit_core.buildapi"
 [project]
 name = "eopf"
 version = "2.5.6"
-authors = [{name="Sopra-CS"}]
+authors = [{ name = "Sopra-CS" }]
 dynamic = ["description"]
 readme = "README.rst"
 classifiers = [
@@ -65,7 +65,7 @@ dependencies = [
     "configparser ==7.0.0",
     "deepdiff == 8.0.1",
 ]
-license = {file = "LICENSE"}
+license = { file = "LICENSE" }
 
 [project.urls]
 Homepage = "https://eopf.copernicus.eu/"
@@ -171,6 +171,7 @@ trigger = "eopf.cli.cli_triggering_triggers:EOCLITriggeringTrigger"
 web-server = "eopf.cli.services.web_server:EOWebServer"
 kafka-consumer = "eopf.cli.services.kafka_server:EOKafkaServer"
 qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigger"
+merge = "eopf.cli.cli_merge:EOCLIMerge"
 
 
 [project.entry-points."eopf.store.mapping_folder"]

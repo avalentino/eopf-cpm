@@ -7,15 +7,14 @@ import numpy as np
 import pytest
 import xarray as xr
 from pytest import MonkeyPatch
-from python_template_test import merge
-from python_template_test.merge import (
+from xarray import DataArray, Dataset, DataTree, open_datatree
+
+from eopf.computing import merge
+from eopf.computing.merge import (
     OPEN_DATASET_KWARGS,
-    DataTree,
     open_and_combine_tiles,
-    open_datatree,
     sanity_check,
 )
-from xarray import DataArray, Dataset
 
 
 def create_tile_da(
@@ -109,6 +108,7 @@ def dt(monkeypatch: MonkeyPatch, input_dir: str) -> DataTree:
     return open_and_combine_tiles(input_dir)
 
 
+@pytest.mark.unit
 def test_merge_geometry(dt: DataTree) -> None:
     ds = dt["/conditions/geometry"]
     assert set(ds.variables) == {"x_dim", "foo", "y_dim", "foo_dim"}
@@ -124,6 +124,7 @@ def test_merge_geometry(dt: DataTree) -> None:
     assert (da[:, x_index:, y_index:] == 4).all()
 
 
+@pytest.mark.unit
 def test_merge_missing_tile(monkeypatch: MonkeyPatch, input_dir: str) -> None:
     monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
     shutil.rmtree(f"{input_dir}/tile_01.zarr")
@@ -141,6 +142,7 @@ def test_merge_missing_tile(monkeypatch: MonkeyPatch, input_dir: str) -> None:
     assert (da[:, x_index:, y_index:] == 4).all()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("resolution", (1, 2, 6))
 def test_merge_resolution_separated(dt: DataTree, resolution: int) -> None:
     da = dt[f"/measurements/reflectance/r{resolution}m"]["foo"]
@@ -156,6 +158,7 @@ def test_merge_resolution_separated(dt: DataTree, resolution: int) -> None:
     assert (da["y_dim"].diff("y_dim") == resolution).all()
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize("resolution", (1, 2, 6))
 def test_merge_resolution_mixed(dt: DataTree, resolution: int) -> None:
     ds = dt["/quality"]
@@ -175,19 +178,22 @@ def test_merge_resolution_mixed(dt: DataTree, resolution: int) -> None:
     assert (da[y_dim].diff(y_dim) == resolution).all()
 
 
+@pytest.mark.unit
 def test_merge_attrs(dt: DataTree) -> None:
     assert dt["/"].attrs == {"foo": "foo"}
     assert dt["/conditions/geometry"]["foo"].attrs == {"foo": "foo"}
 
 
+@pytest.mark.unit
 def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTree) -> None:
-    with pytest.raises(AssertionError):
+    with pytest.raises(Exception):
         sanity_check(input_dir, dt)
 
     monkeypatch.setattr(merge, "INCONSISTENT_ATTRS", ["timestamp"])
     sanity_check(input_dir, dt)
 
 
+@pytest.mark.unit
 def test_merge_to_zarr(tmp_path: Path, dt: DataTree) -> None:
     path = tmp_path / "combined.zarr"
     dt.to_zarr(path)

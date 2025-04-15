@@ -5,6 +5,8 @@ import numpy as np
 import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
+from eopf import EOLogging
+
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
 
@@ -170,7 +172,10 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
     DataTree
         Combined data structure of all tiles.
     """
+    logger = EOLogging().get_logger("eopf.computing.merge")
+    logger.info(f"Searching for products in {input_dir}")
     paths = list(map(str, Path(input_dir).iterdir()))
+    logger.debug(f"{len(paths)} products found")
     slicers = _find_slicers(paths)
 
     sample_dict = open_datatree(paths[0], **OPEN_DATASET_KWARGS).to_dict()

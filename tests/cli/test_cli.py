@@ -34,6 +34,7 @@ Options:
 
 Commands:
   kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
+  merge           Merge multiples S2 L1C or S2 L2A products into a single one
   qualitycontrol  CLI commands to run EOQC processor
   trigger         CLI commands to trigger EOProcessingUnit
   web-server      Run web services to run EOTrigger with post payload

@@ -6,9 +6,8 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "eopf"
-version = "2.5.6"
 authors = [{name="Sopra-CS"}]
-dynamic = ["description"]
+dynamic = ["description","version"]
 readme = "README.rst"
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
@@ -66,6 +65,9 @@ dependencies = [
     "deepdiff == 8.0.1",
 ]
 license = {file = "LICENSE"}
+
+[flit]
+version = {from = "git"}
 
 [project.urls]
 Homepage = "https://eopf.copernicus.eu/"

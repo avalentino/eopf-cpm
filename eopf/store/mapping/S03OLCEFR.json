@@ -7,8 +7,8 @@
     "chunk_sizes": {
         "rows": 1024,
         "columns": 1024,
-        "tp_rows": 4090,
-        "tp_columns": 77,
+        "tp_rows": 1024,
+        "tp_columns": 1024,
         "wind_vector": 2
     },
     "data_mapping": [

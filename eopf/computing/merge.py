@@ -174,6 +174,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
     """
     logger = EOLogging().get_logger("eopf.computing.merge")
     logger.info(f"Searching for products in {input_dir}")
+    logger.info(f"Allow missing tiles: {allow_missing_tiles}")
     paths = list(map(str, Path(input_dir).iterdir()))
     logger.debug(f"{len(paths)} products found")
     slicers = _find_slicers(paths)
@@ -209,12 +210,12 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
         # Process each resolution separately
         # Merge scalar variables (non-spatial)
         spatial_coords = _get_spatial_coords(ds)
-        datasets = [xr.merge([tile.drop_dims(spatial_coords) for tile in tiles], **merge_kwargs)]
+        datasets = [xr.merge([tile.drop_dims(spatial_coords, errors="ignore") for tile in tiles], **merge_kwargs)]
         # Merge spatial variables, grouped by resolution
         for suffix in {coord[1:] for coord in spatial_coords}:
             dims_to_drop = [coord for coord in spatial_coords if not coord[1:] == suffix]
             ds_combined = xr.combine_by_coords(
-                [tile.drop_dims(dims_to_drop) for tile in tiles],
+                [tile.drop_dims(dims_to_drop, errors="ignore") for tile in tiles],
                 **merge_kwargs,
                 data_vars="minimal",
                 coords="minimal",

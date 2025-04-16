@@ -96,11 +96,9 @@ functional groups are defined:
 
 ·       SO - elements optional in STAC
 
-·       EO - elements defined in the EOPF extension as optional but of
-common use
+·       EO - elements defined in the EOPF extension which are optional
 
-·       ER - elements defined in the EOPF extension which are
-mandatory
+·       ER - elements defined in the EOPF extension which are mandatory
 
 ·       ES - elements defined in the EOPF extension which are
 sensor-specific (they are then mandatory for the specific sensor)
@@ -316,7 +314,7 @@ Table 7‑1-2-2: STAC properties and EOPF extension
      - unique acquisition identifier for Sentinel-2
      - ES
    * - eopf:instrument_mode
-     - HR
+     - VIC
      - instrument mode
      - EO
    * - eopf:origin_datetime
@@ -397,6 +395,10 @@ standard, nevertheless a similar structure and a JSON based storage
 format is used to implement a homogeneous data structure.
 These metadata are grouped inside **other_metadata** structure at the same
 level as **discovery_metadata** in the EOPF product.
+
+The other metadata element **eopf_category** is recommanded to differentiate 
+EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer". 
+If it is not provided, the EOPF-CPM considers an EOProduct by default.  
 
 Table 7-1-3-a: Additional metadata attributes
 

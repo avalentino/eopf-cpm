@@ -33,6 +33,7 @@ Options:
   --help  Show this message and exit.
 
 Commands:
+  convert         Convert a product to an other format
   kafka-consumer  Get and load_file messages from kafka an execute EOTrigger
   merge           Merge multiples S2 L1C or S2 L2A products into a single one
   qualitycontrol  CLI commands to run EOQC processor

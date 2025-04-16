@@ -6,7 +6,9 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024
+        "columns": 1024,
+        "tp_rows": 1024,
+        "tp_columns": 1024
     },
     "data_mapping": [
         {
@@ -168,6 +170,7 @@
                     "dtype": "<i4",
                     "data_units": "degrees_north"
                 },
+                "coords_namespace": "tie_point",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
         },
@@ -200,7 +203,8 @@
                     "data_units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "tie_point"
         },
         {
             "target_path": "/measurements/rc681",
@@ -793,6 +797,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "tie_point",
             "short_name": "horizontal_wind"
         },
         {
@@ -824,6 +829,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "tie_point",
             "short_name": "humidity"
         },
         {
@@ -855,6 +861,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "tie_point",
             "short_name": "sea_level_pressure"
         },
         {
@@ -886,6 +893,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "tie_point",
             "short_name": "total_columnar_water_vapour"
         },
         {
@@ -917,6 +925,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "tie_point",
             "short_name": "total_ozone"
         },
         {
@@ -970,6 +979,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "image",
             "short_name": "fwhm"
         },
         {
@@ -1017,6 +1027,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "image",
             "short_name": "lambda0"
         },
         {
@@ -1028,12 +1039,16 @@
                     "bands",
                     "bands2"
                 ],
+                "mask_and_scale": {
+                    "fill_value": 0
+                },
                 "attributes": {
                     "long_name": "relative spectral covariance matrix",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "image",
             "short_name": "relative_spectral_covariance"
         },
         {
@@ -1057,6 +1072,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "image",
             "short_name": "solar_flux"
         },
         {

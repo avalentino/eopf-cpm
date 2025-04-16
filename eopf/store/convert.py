@@ -135,7 +135,7 @@ def convert(
             dask_context_manager = init_from_eo_configuration()
 
     with dask_context_manager:
-        LOGGER.debug(f"Converting {source_fspath.path} to {target_fspath.path}")
+        LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
 
         # TMP FIX sentineltoolbox does not support s3 access

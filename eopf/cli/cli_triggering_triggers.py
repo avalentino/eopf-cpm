@@ -30,6 +30,7 @@ from eopf.cli.cli import (
     async_cmd,
     click_callback,
 )
+from eopf.exceptions.errors import ExceptionWithExitCode
 from eopf.logging import EOLogging
 from eopf.triggering.runner import EORunner
 
@@ -122,8 +123,12 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
 
         Parameters
         ----------
-        yaml_data_file: dict
-            json data used as payload
+        list_params
+        pu_name
+        list_mode
+        mode
+        module_name
+        output_file
         """
 
         logging = EOLogging().get_logger()
@@ -165,6 +170,12 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
         return 0
 
 
+class CustomClickException(click.ClickException):
+    def __init__(self, message: str, exit_code: int = 3) -> None:
+        super().__init__(message)
+        self.exit_code: int = exit_code  # Must be set after super().__init__()
+
+
 class EOLocalCLITrigger(EOPFPluginCommandCLI):
     """EOTrigger cli command to run locally an EOProcessingUnit from a specific
     json file.
@@ -199,15 +210,21 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
             json data used as payload
         """
 
-        logging = EOLogging().get_logger("eopf.trigger.local")
-        logging.info(f"RUN with {yaml_data_file}")
+        logger = EOLogging().get_logger("eopf.trigger.local")
+        logger.info(f"RUN with {yaml_data_file}")
+        exit_code = 0
         runner = EORunner()
         try:
             runner.run(yaml_data_file)
+        except ExceptionWithExitCode as err:
+            logger.error(f"Error running {yaml_data_file} : {err}")
+            exit_code = err.exit_code
+
+            raise CustomClickException(f"{type(err).__name__}: {str(err)}", exit_code=exit_code)
         except Exception as err:
-            logging.error(f"Error running {yaml_data_file}")
+            logger.error(f"Error running {yaml_data_file} : {err}")
             raise err
-        return 0
+        return exit_code
 
 
 class EORequestCLITrigger(EOPFPluginCommandCLI):

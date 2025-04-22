@@ -12,6 +12,27 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+Exception recovering mecanism
+"""
+from typing import Any, Optional
+
+
+# ------------------------
+# Recovery Policy Pattern
+# ------------------------
+class BaseRecoveryPolicy:
+    def recover(self, context: Any) -> bool:
+        """Base recovery logic to be implemented."""
+        raise NotImplementedError()
+
+
+class NoRecoveryPolicy(BaseRecoveryPolicy):
+    def recover(self, context: Any) -> bool:
+        return False
+
+
 """
 
 General exceptions
@@ -19,67 +40,82 @@ General exceptions
 """
 
 
-class MissingArgumentError(Exception):
+class ExceptionWithExitCode(Exception):
+    exit_code = 1
+
+
+class RecoverableException(ExceptionWithExitCode):
+
+    def __init__(self, message: str, context: Any = None, policy: Optional[BaseRecoveryPolicy] = None) -> None:
+        super().__init__(message)
+        self.context = context or {}
+        self.policy = policy or NoRecoveryPolicy()
+
+    def recover(self) -> bool:
+        return self.policy.recover(self.context)
+
+
+class MissingArgumentError(ExceptionWithExitCode):
     """Raised when missing an argument on a function call"""
 
 
-class EOConfigurationError(Exception):
+class EOConfigurationError(ExceptionWithExitCode):
     """Parent class of all configuration errors"""
 
 
-class MissingConfigurationParameterError(Exception):
+class MissingConfigurationParameterError(ExceptionWithExitCode):
     """Raised when object configuration is not register_requested_parameter"""
 
 
-class InvalidConfigurationError(Exception):
+class InvalidConfigurationError(ExceptionWithExitCode):
     """Raised when object configuration is not register_requested_parameter"""
 
 
-class NetcdfIncompatibilityError(Exception):
+class NetcdfIncompatibilityError(ExceptionWithExitCode):
     """Raised when a request is incompatible with the netcdf format or library"""
 
 
-class XmlParsingError(Exception):
+class XmlParsingError(ExceptionWithExitCode):
     """Raised when xml has a non-expected structure"""
 
 
-class XmlXpathError(Exception):
+class XmlXpathError(ExceptionWithExitCode):
     """Raised when an error occurs on an XPath query"""
 
 
-class JSONParsingError(Exception):
+class JSONParsingError(ExceptionWithExitCode):
     """Raised when json have a non-valid structure"""
 
 
-class FormattingError(Exception):
+class FormattingError(ExceptionWithExitCode):
     """When a formatter raises exceptions"""
 
 
-class FormattingDecoratorMissingUri(Exception):
+class FormattingDecoratorMissingUri(ExceptionWithExitCode):
     """When the decorated function is missing an argument path, url or key"""
 
 
-class XmlManifestNetCDFError(Exception):
+class XmlManifestNetCDFError(ExceptionWithExitCode):
     """When trying to compile the manifest from NetCDF data (Sentinel-3)"""
 
 
-class DaskProfilerError(Exception):
+class DaskProfilerError(ExceptionWithExitCode):
     """When the dask_profiler raises any error"""
 
 
-class DaskClusterNotFound(Exception):
+class DaskClusterNotFound(ExceptionWithExitCode):
     """When the dask gateway cluster requested is not available"""
 
 
-class SingleThreadProfilerError(Exception):
+class SingleThreadProfilerError(ExceptionWithExitCode):
     """When the single_thread_profiler raises any error"""
 
 
-class EOPathError(Exception):
+class EOPathError(ExceptionWithExitCode):
     """Raised by any eopath problem"""
 
 
-class ProductRetrievalError(Exception):
+class ProductRetrievalError(ExceptionWithExitCode):
     """Raised when a legacy product can not be retrieved"""
 
 
@@ -144,11 +180,11 @@ Store Exceptions
 """
 
 
-class EOContainerError(Exception):
+class EOContainerError(ExceptionWithExitCode):
     """Parent class of EOContainer Exception"""
 
 
-class EOContainerSetitemError(Exception):
+class EOContainerSetitemError(ExceptionWithExitCode):
     """Parent class of EOContainer Exception"""
 
 
@@ -157,7 +193,7 @@ Store Exceptions
 """
 
 
-class EOStoreException(Exception):
+class EOStoreException(ExceptionWithExitCode):
     """Parent exception for all store exceptions"""
 
 
@@ -242,7 +278,7 @@ Accessors exceptions
 """
 
 
-class AccessorError(Exception):
+class AccessorError(ExceptionWithExitCode):
     """Parent exception on all accessor exceptions"""
 
 
@@ -287,7 +323,7 @@ Logging Exceptions
 """
 
 
-class LoggingError(Exception):
+class LoggingError(ExceptionWithExitCode):
     """Parent exception for all logging exceptions"""
 
 
@@ -317,11 +353,11 @@ QualityControl Exceptions
 """
 
 
-class EOQCError(Exception):
+class EOQCError(ExceptionWithExitCode):
     """Parent class of Quality Control Exceptions"""
 
 
-class EOQCInspectionError(Exception):
+class EOQCInspectionError(ExceptionWithExitCode):
     """When an inspection raised an exception"""
 
 
@@ -347,7 +383,7 @@ Triggering Exceptions
 """
 
 
-class TriggeringError(Exception):
+class TriggeringError(ExceptionWithExitCode):
     """Parent class of Triggering Exceptions"""
 
 
@@ -368,7 +404,7 @@ Tracing Exceptions
 """
 
 
-class TracingError(Exception):
+class TracingError(ExceptionWithExitCode):
     """Parent class of Triggering Exceptions"""
 
 
@@ -389,20 +425,20 @@ class ScalingError(TracingError):
 
 
 # MappingFormatter errors
-class MappingFormatterError(Exception):
+class MappingFormatterError(ExceptionWithExitCode):
     """Base MappingFormatter error"""
 
 
-class MissingArgumentsMappingFormatterError(Exception):
+class MissingArgumentsMappingFormatterError(ExceptionWithExitCode):
     """Raised when arguments are missing for a specific Mapping Formatter"""
 
 
-class MappingDefinitionError(Exception):
+class MappingDefinitionError(ExceptionWithExitCode):
     """When elements of a mapping are not correctly defined or missing"""
 
 
 # MappingFactory errors
-class EOPFMappingFactory(Exception):
+class EOPFMappingFactory(ExceptionWithExitCode):
     """Base EOPFMappingFactory error"""
 
 

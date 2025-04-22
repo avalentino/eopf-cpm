@@ -98,7 +98,6 @@ EOConfiguration().register_requested_parameter(
 
 @dataclass
 class ParsersResults:
-
     breakpoints: Optional[EOBreakPointParserResult]
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow

@@ -180,7 +180,7 @@ def run_cli_trigger(yaml_file, args):
     [
         (
             ["local"],
-            r".*foobar input is requested for.*",
+            r"1",
         ),
     ],
 )

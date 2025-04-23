@@ -264,8 +264,8 @@ class EOContainer(EOObject):
                 if i == len(eopath_parts):
                     # when there is no EOProduct we can not attach the EOV
                     raise EOContainerSetitemError(
-                        "EOVariables and EOGroups can only be added to an EOProduct,",
-                        f"which does not exist in the given path hierarchy {key}",
+                        "EOVariables and EOGroups can only be added to an EOProduct,"
+                        "which does not exist in the given path hierarchy {key}",
                     )
 
                 # attach the EOV to the EOP

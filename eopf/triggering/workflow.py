@@ -492,6 +492,8 @@ class EOProcessorWorkFlow:
                         )
                 for unit_output in unit_outputs.items():
                     available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
+            except (EOFError, KeyboardInterrupt) as e:
+                raise e
             except Exception as e:
                 error_policy_handler.handle(e)
 
@@ -502,6 +504,8 @@ class EOProcessorWorkFlow:
                 for store_result in store_results:
                     if store_result.store_instance is not None and store_result.store_instance.is_open():
                         store_result.store_instance.close()
+        except (EOFError, KeyboardInterrupt) as e:
+            raise e
         except Exception as e:
             error_policy_handler.handle(e)
         # Finalize the error handler

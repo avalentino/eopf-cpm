@@ -164,7 +164,7 @@ class TestAbstractErrorProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        raise ExceptionWithExitCode(message="test", exit_code=kwargs.get("exit_code", 30))
+        raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
 
 
 class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
@@ -176,7 +176,7 @@ class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        raise CriticalException(message="test", exit_code=50)
+        raise CriticalException("test", exit_code=50)
 
 
 @pytest.fixture

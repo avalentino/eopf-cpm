@@ -84,6 +84,12 @@ EOConfiguration().register_requested_parameter(
 )
 
 EOConfiguration().register_requested_parameter(
+    "triggering__error_policy",
+    "FAIL_FAST",
+    description="Error handling policy : default to exit at first error",
+)
+
+EOConfiguration().register_requested_parameter(
     "triggering__create_temporary",
     True,
     description="Create a temporary folder at startup available in EOTemporaryFolder singleton",

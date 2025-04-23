@@ -26,6 +26,7 @@ from eopf import EOContainer
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -152,6 +153,30 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+
+
+class TestAbstractErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise ExceptionWithExitCode(message="test", exit_code=kwargs.get("exit_code", 30))
+
+
+class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise CriticalException(message="test", exit_code=50)
 
 
 @pytest.fixture

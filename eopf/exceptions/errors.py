@@ -41,13 +41,20 @@ General exceptions
 
 
 class ExceptionWithExitCode(Exception):
-    exit_code = 1
+
+    def __init__(self, *args: Any, exit_code: int = 1):
+        super().__init__(*args)
+        self.exit_code = exit_code
+
+
+class CriticalException(ExceptionWithExitCode):
+    """Critical one not recoverable"""
 
 
 class RecoverableException(ExceptionWithExitCode):
 
-    def __init__(self, message: str, context: Any = None, policy: Optional[BaseRecoveryPolicy] = None) -> None:
-        super().__init__(message)
+    def __init__(self, *args: Any, context: Any = None, policy: Optional[BaseRecoveryPolicy] = None) -> None:
+        super().__init__(*args)
         self.context = context or {}
         self.policy = policy or NoRecoveryPolicy()
 

@@ -19,11 +19,15 @@ class ErrorPolicy:
 
 class FailFastPolicy(ErrorPolicy):
     def handle(self, exc: Exception) -> None:
+        # All exceptions
         raise exc
 
 
 class BestEffortPolicy(ErrorPolicy):
     def handle(self, exc: Exception) -> None:
+        # Only our exception get a bypass, all the other ones are re raised
+        if not isinstance(exc, ExceptionWithExitCode):
+            raise exc
         self._errors.append(exc)
 
     def finalize(self) -> None:
@@ -41,7 +45,7 @@ class BestEffortPolicy(ErrorPolicy):
 
 class FailOnCriticalPolicy(BestEffortPolicy):
     def handle(self, exc: Exception) -> None:
-        if isinstance(exc, CriticalException):
+        if isinstance(exc, CriticalException) or not isinstance(exc, ExceptionWithExitCode):
             raise exc
         self.errors.append(exc)
 

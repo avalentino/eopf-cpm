@@ -20,6 +20,7 @@ from eopf.common import date_utils
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.product import EOProduct
+from eopf.product.eo_product_validation import is_valid_product
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
@@ -121,7 +122,7 @@ class EOQCValid(EOQC):
     """
 
     def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        result_valid = eoproduct.is_valid()
+        result_valid, anomalies = is_valid_product(eoproduct, validation_mode="STAC")
         result_sensing_time = True
         message_sensing = "Sensing times are valid"
         start_datetime = "2022-08-31T02:17:58.477712Z"
@@ -130,12 +131,12 @@ class EOQCValid(EOQC):
             start_datetime = resolve_path_in_dict(eoproduct.attrs, "stac_discovery/properties/start_datetime")
         except KeyError:
             result_sensing_time = False
-            message_sensing = "start_datetime is missing"
+            message_sensing = "Start_datetime is missing"
         try:
             end_datetime = resolve_path_in_dict(eoproduct.attrs, "stac_discovery/properties/end_datetime")
         except KeyError:
             result_sensing_time = False
-            message_sensing = "end_datetime is missing"
+            message_sensing = "End_datetime is missing"
 
         if result_sensing_time:
             result_sensing_time = date_utils.get_datetime_from_utc(start_datetime) < date_utils.get_datetime_from_utc(
@@ -151,7 +152,10 @@ class EOQCValid(EOQC):
             else:
                 message = f"FAILED: The product {eoproduct.name} has valid structure;{message_sensing}"
         else:
-            message = f"FAILED: The product {eoproduct.name} has invalid structure;{message_sensing}"
+            message_valid = ""
+            for anom in anomalies:
+                message_valid += f";category : {anom.category}, descr: {anom.description.splitlines()[0]}"
+            message = f"FAILED: The product {eoproduct.name} has invalid structure : {message_valid};{message_sensing}"
         return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
 
 

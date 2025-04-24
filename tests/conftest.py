@@ -1232,8 +1232,18 @@ def fake_quality_product():
     product = init_product("test")
     product.product_type = "FAKEONE"
     product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
     product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
     product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
+    product["measurements/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty"].attrs["dtype"] = "truc"
+
     product.short_names = {
         "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
         "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
@@ -1241,16 +1251,53 @@ def fake_quality_product():
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
         "absolute_orbit_number": 12,
+        "datatake_type": "INS-NOBS",
     }
-    product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-    product.attrs["stac_discovery"]["properties"].update(
-        {
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.45Z",
             "end_datetime": "2022-06-14T13:12:40.45Z",
-            "sat:relative_orbit": 238,
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3A",
+            "instrument": "slstr",
+            "mission": "sentinel-3",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKEONE",
+            "product:timeliness": "PT1H30M",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
         },
-    )
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
     product.attrs["other_metadata"]["integration_time"] = {}
     for b in (
         "b01",
@@ -1277,8 +1324,18 @@ def fake_template_product():
     product = init_product("test")
     product.product_type = "TEMPLATE_PRODUCT_TYPE"
     product["measurements/radiance/oa01_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa01_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa01_radiance"].attrs["dtype"] = "truc"
     product["measurements/radiance/oa02_radiance"] = dask.array.random.random((1000, 1000), (250, 250)) * 2048
+    product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
+    product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
+
     product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
+    product["measurements/empty"].attrs["long_name"] = "truc"
+    product["measurements/empty"].attrs["short_name"] = "truc"
+    product["measurements/empty"].attrs["dtype"] = "truc"
     product.short_names = {
         "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
         "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
@@ -1286,16 +1343,52 @@ def fake_template_product():
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
         "absolute_orbit_number": 12,
+        "datatake_type": "INS-NOBS",
     }
-    product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
-    product.attrs["stac_discovery"]["properties"].update(
-        {
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.45Z",
             "end_datetime": "2022-06-14T13:12:40.45Z",
-            "sat:relative_orbit": 238,
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3A",
+            "instrument": "slstr",
+            "mission": "sentinel-3",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "TEMPLATE_PRODUCT_TYPE",
+            "product:timeliness": "PT1H30M",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
         },
-    )
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
     product.attrs["other_metadata"]["integration_time"] = {}
     for b in (
         "b01",

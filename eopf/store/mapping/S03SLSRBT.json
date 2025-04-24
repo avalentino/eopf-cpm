@@ -20,7 +20,11 @@
         "rows_fn": 600,
         "columns_fn": 750,
         "rows_fo": 600,
-        "columns_fo": 750
+        "columns_fo": 750,
+        "rows_to": 600,
+        "columns_to": 130,
+        "rows_tp": 600,
+        "columns_tp": 130
     },
     "data_mapping": [
         {
@@ -9355,6 +9359,9 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "attributes": {
                     "long_name": "satellite azimuth angle",
                     "standard_name": "satellite_azimuth_angle",
@@ -9363,7 +9370,8 @@
                     "data_units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "sat_path_to",
@@ -9381,6 +9389,9 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "attributes": {
                     "long_name": "distance from satellite to surface",
                     "coordinates": "latitude_tp longitude_tp",
@@ -9388,7 +9399,8 @@
                     "data_units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "sat_zenith_to",
@@ -9406,6 +9418,9 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "attributes": {
                     "long_name": "satellite zenith angle",
                     "standard_name": "satellite_zenith_angle",
@@ -9414,7 +9429,8 @@
                     "data_units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "solar_azimuth_to",
@@ -9432,6 +9448,9 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "attributes": {
                     "long_name": "solar azimuth angle",
                     "standard_name": "solar_azimuth_angle",
@@ -9440,7 +9459,8 @@
                     "data_units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "solar_path_to",
@@ -9464,8 +9484,12 @@
                     "dtype": "<f8",
                     "data_units": "m"
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "solar_zenith_to",
@@ -9483,6 +9507,9 @@
                         "columns"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": 999
+                },
                 "attributes": {
                     "long_name": "solar zenith angle",
                     "standard_name": "solar_zenith_angle",
@@ -9491,7 +9518,8 @@
                     "data_units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "to"
         },
         {
             "short_name": "cloud_fraction_tp",
@@ -10414,6 +10442,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -10435,6 +10466,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -10484,6 +10518,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S1 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -10506,6 +10543,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S1 (A stripe, nadir view)",
@@ -10531,6 +10571,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -10558,6 +10601,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -10584,6 +10630,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -10607,6 +10656,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -10632,6 +10684,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -10654,6 +10709,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -10675,6 +10733,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -10753,6 +10814,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold balck body",
                     "dtype": "<f8",
@@ -10774,6 +10838,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -10823,6 +10890,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S2 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -10845,6 +10915,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S2 (A stripe, nadir view)",
@@ -10870,6 +10943,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -10897,6 +10973,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -10923,6 +11002,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -10946,6 +11028,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -10971,6 +11056,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -10993,6 +11081,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -11014,6 +11105,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -11092,6 +11186,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -11113,6 +11210,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -11162,6 +11262,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S3 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -11184,6 +11287,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S3 (A stripe, nadir view)",
@@ -11209,6 +11315,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -11236,6 +11345,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -11262,6 +11374,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -11285,6 +11400,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -11310,6 +11428,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -11332,6 +11453,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -11353,6 +11477,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -11457,6 +11584,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -11478,6 +11608,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -11553,6 +11686,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S4 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -11575,6 +11711,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S4 (A stripe, nadir view)",
@@ -11600,6 +11739,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -11627,6 +11769,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -11653,6 +11798,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -11676,6 +11824,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -11701,6 +11852,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -11723,6 +11877,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -11744,6 +11901,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -11848,6 +12008,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -11869,6 +12032,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -11944,6 +12110,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S5 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -11966,6 +12135,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S5 (A stripe, nadir view)",
@@ -11991,6 +12163,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -12018,6 +12193,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -12044,6 +12222,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -12067,6 +12248,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -12092,6 +12276,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -12114,6 +12301,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -12135,6 +12325,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -12239,6 +12432,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -12260,6 +12456,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -12335,6 +12534,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S6 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -12357,6 +12559,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S6 (A stripe, nadir view)",
@@ -12382,6 +12587,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -12409,6 +12617,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -12435,6 +12646,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -12458,6 +12672,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -12483,6 +12700,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -12505,6 +12725,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -12526,6 +12749,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -12656,6 +12882,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -12677,6 +12906,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -12752,6 +12984,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S4 (B stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -12774,6 +13009,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S4 (B stripe, nadir view)",
@@ -12799,6 +13037,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -12826,6 +13067,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -12852,6 +13096,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -12875,6 +13122,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -12900,6 +13150,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -12922,6 +13175,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -12943,6 +13199,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -13021,6 +13280,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -13042,6 +13304,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -13117,6 +13382,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S5 (B stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -13139,6 +13407,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S5 (B stripe, nadir view)",
@@ -13164,6 +13435,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -13191,6 +13465,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -13217,6 +13494,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -13240,6 +13520,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -13265,6 +13548,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -13287,6 +13573,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -13308,6 +13597,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -13412,6 +13704,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -13433,6 +13728,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -13508,6 +13806,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S6 (B stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -13530,6 +13831,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S6 (B stripe, nadir view)",
@@ -13555,6 +13859,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -13582,6 +13889,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -13608,6 +13918,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -13631,6 +13944,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -13656,6 +13972,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -13678,6 +13997,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -13699,6 +14021,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -14219,6 +14544,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S7 (1km TIR grid, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -14241,6 +14569,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S7 (1km TIR grid, nadir view)",
@@ -14269,6 +14600,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -14294,6 +14628,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -14321,6 +14658,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -14347,6 +14687,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -14371,6 +14714,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -14392,6 +14738,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -14886,6 +15235,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S8 (1km TIR grid, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -14908,6 +15260,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S8 (1km TIR grid, nadir view)",
@@ -14936,6 +15291,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -14961,6 +15319,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -14988,6 +15349,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -15014,6 +15378,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -15038,6 +15405,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -15059,6 +15429,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -15553,6 +15926,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S9 (1km TIR grid, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -15575,6 +15951,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S9 (1km TIR grid, nadir view)",
@@ -15603,6 +15982,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -15628,6 +16010,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -15655,6 +16040,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -15681,6 +16069,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -15705,6 +16096,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -15726,6 +16120,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -16167,6 +16564,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel F2 (1km TIR grid, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -16189,6 +16589,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel F2 (1km TIR grid, nadir view)",
@@ -16217,6 +16620,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -16242,6 +16648,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -16269,6 +16678,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -16295,6 +16707,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -16319,6 +16734,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -16340,6 +16758,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -16781,6 +17202,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel F1 (1km F1 grid, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -16803,6 +17227,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel F1 (1km F1 grid, nadir view)",
@@ -16831,6 +17258,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -16856,6 +17286,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -16883,6 +17316,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -16909,6 +17345,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -16933,6 +17372,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -16954,6 +17396,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -17032,6 +17477,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -17053,6 +17501,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -17102,6 +17553,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S1 (A stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -17124,6 +17578,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S1 (A stripe, oblique view)",
@@ -17149,6 +17606,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -17176,6 +17636,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -17202,6 +17665,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -17225,6 +17691,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -17250,6 +17719,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -17272,6 +17744,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -17293,6 +17768,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -17371,6 +17849,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -17392,6 +17873,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -17441,6 +17925,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S2 (A stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -17463,6 +17950,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S2 (A stripe, oblique view)",
@@ -17488,6 +17978,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -17515,6 +18008,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -17541,6 +18037,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -17564,6 +18063,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -17589,6 +18091,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -17611,6 +18116,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -17632,6 +18140,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -17710,6 +18221,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -17731,6 +18245,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -17780,6 +18297,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S3 (A stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -17802,6 +18322,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S3 (A stripe, oblique view)",
@@ -17827,6 +18350,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -17854,6 +18380,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -17880,6 +18409,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -17903,6 +18435,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -17928,6 +18463,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -17950,6 +18488,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -17971,6 +18512,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -18075,6 +18619,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -18096,6 +18643,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -18171,6 +18721,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S4 (A stripe, nadir view)",
                     "standard_name": "radiation_wavelength",
@@ -18193,6 +18746,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S4 (A stripe, oblique view)",
@@ -18218,6 +18774,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -18245,6 +18804,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -18271,6 +18833,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -18294,6 +18859,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -18319,6 +18887,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -18341,6 +18912,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -18362,6 +18936,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -18466,6 +19043,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -18487,6 +19067,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -18562,6 +19145,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S5 (A stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -18584,6 +19170,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S5 (A stripe, oblique view)",
@@ -18609,6 +19198,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -18636,6 +19228,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -18662,6 +19257,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -18685,6 +19283,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -18710,6 +19311,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -18732,6 +19336,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -18753,6 +19360,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -18857,6 +19467,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -18878,6 +19491,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -18953,6 +19569,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S6 (A stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -18975,6 +19594,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S6 (A stripe, oblique view)",
@@ -19000,6 +19622,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -19027,6 +19652,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -19053,6 +19681,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -19076,6 +19707,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -19101,6 +19735,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -19123,6 +19760,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -19144,6 +19784,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -19248,6 +19891,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -19269,6 +19915,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -19344,6 +19993,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S4 (B stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -19366,6 +20018,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S4 (B stripe, oblique view)",
@@ -19391,6 +20046,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -19418,6 +20076,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -19444,6 +20105,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -19467,6 +20131,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -19492,6 +20159,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -19514,6 +20184,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -19535,6 +20208,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -19639,6 +20315,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -19660,6 +20339,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -19735,6 +20417,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S5 (B stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -19757,6 +20442,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S5 (B stripe, oblique view)",
@@ -19782,6 +20470,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -19809,6 +20500,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -19835,6 +20529,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -19858,6 +20555,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -19883,6 +20583,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -19905,6 +20608,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -19926,6 +20632,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -20030,6 +20739,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance from cold black body",
                     "dtype": "<f8",
@@ -20051,6 +20763,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance",
@@ -20126,6 +20841,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S6 (B stripe, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -20148,6 +20866,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S6 (B stripe, oblique view)",
@@ -20173,6 +20894,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
@@ -20200,6 +20924,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -32768
+                },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
                     "dtype": "<f8",
@@ -20226,6 +20953,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiance noise from cold black body",
                     "dtype": "<f8",
@@ -20249,6 +20979,9 @@
                         "detectors",
                         "integrators"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "viscal radiance noise",
@@ -20274,6 +21007,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "radiometric uncertainty estimate at Lref",
                     "dtype": "<f8",
@@ -20296,6 +21032,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scene radiance for VIS-SWIR channel calibration uncertainty estimate",
                     "dtype": "<f8",
@@ -20317,6 +21056,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "solar irradiance at top of atmosphere",
@@ -20837,6 +21579,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S7 (1km TIR grid, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -20859,6 +21604,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S7 (1km TIR grid, oblique view)",
@@ -20887,6 +21635,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -20912,6 +21663,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -20939,6 +21693,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -20965,6 +21722,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -20989,6 +21749,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -21010,6 +21773,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -21504,6 +22270,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S8 (1km TIR grid, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -21526,6 +22295,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S8 (1km TIR grid, oblique view)",
@@ -21554,6 +22326,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -21579,6 +22354,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -21606,6 +22384,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -21632,6 +22413,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -21656,6 +22440,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -21677,6 +22464,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -22171,6 +22961,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel S9 (1km TIR grid, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -22193,6 +22986,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel S9 (1km TIR grid, oblique view)",
@@ -22221,6 +23017,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -22246,6 +23045,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -22273,6 +23075,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -22299,6 +23104,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -22323,6 +23131,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -22344,6 +23155,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -22785,6 +23599,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel F2 (1km TIR grid, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -22807,6 +23624,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel F2 (1km TIR grid, oblique view)",
@@ -22835,6 +23655,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -22860,6 +23683,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -22887,6 +23713,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -22913,6 +23742,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -22937,6 +23769,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -22958,6 +23793,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -23399,6 +24237,9 @@
                         "detectors"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "detector filter band centre for channel F1 (1km F1 grid, oblique view)",
                     "standard_name": "radiation_wavelength",
@@ -23421,6 +24262,9 @@
                     "safe": [
                         "detectors"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "detector filter bandwidth for channel F1 (1km F1 grid, oblique view)",
@@ -23449,6 +24293,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "scale factor multiplying detector count",
                     "dtype": "<f8",
@@ -23474,6 +24321,9 @@
                         "integrators",
                         "rows"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "offset added to scaled detector count",
@@ -23501,6 +24351,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 1 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -23527,6 +24380,9 @@
                         "rows"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "black body 2 noise equivalent brightness temperature",
                     "dtype": "<f8",
@@ -23551,6 +24407,9 @@
                         "uncertainties"
                     ]
                 },
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "IR channel radiometric uncertainty estimate at BT in scene temperature array",
                     "dtype": "<f8",
@@ -23572,6 +24431,9 @@
                     "safe": [
                         "uncertainties"
                     ]
+                },
+                "mask_and_scale": {
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "scene temperature for IR channel uncertainty estimate",
@@ -23626,8 +24488,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -23654,8 +24515,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -23710,8 +24570,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -23738,8 +24597,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -23794,8 +24652,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -23822,8 +24679,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -23878,8 +24734,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -23906,8 +24761,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -23962,8 +24816,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -23990,8 +24843,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24046,8 +24898,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24074,8 +24925,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24130,8 +24980,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24158,8 +25007,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24214,8 +25062,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24242,8 +25089,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24297,8 +25143,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24324,8 +25169,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24378,8 +25222,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24405,8 +25248,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24459,8 +25301,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24486,8 +25327,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24540,8 +25380,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24567,8 +25406,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24621,8 +25459,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24648,8 +25485,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24702,8 +25538,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24729,8 +25564,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24783,8 +25617,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24810,8 +25643,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24864,8 +25696,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "gridded pixel number",
@@ -24891,8 +25722,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": 65535,
-                    "eopf_target_dtype": "<i4"
+                    "fill_value": 65535
                 },
                 "attributes": {
                     "long_name": "pixel scan number",
@@ -24912,6 +25742,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "555nm BB1 noise counts",
                     "dtype": "<f4"
@@ -24930,6 +25763,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "555nm BB1 average counts",
                     "dtype": "<f4"
@@ -24948,6 +25784,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "555nm viscal noise counts",
                     "dtype": "<f4"
@@ -25020,6 +25859,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "659nm BB1 noise counts",
                     "dtype": "<f4"
@@ -25038,6 +25880,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "659nm BB1 average counts",
                     "dtype": "<f4"
@@ -25056,6 +25901,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "659nm viscal noise counts",
                     "dtype": "<f4"
@@ -25128,6 +25976,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "865nm BB1 noise counts",
                     "dtype": "<f4"
@@ -25146,6 +25997,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "865nm BB1 average counts",
                     "dtype": "<f4"
@@ -25164,6 +26018,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "865nm viscal noise counts",
                     "dtype": "<f4"
@@ -25236,6 +26093,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1375nm BB1 noise counts",
                     "dtype": "<f4"
@@ -25254,6 +26114,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1375nm BB1 average counts",
                     "dtype": "<f4"
@@ -25272,6 +26135,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1375nm viscal noise counts",
                     "dtype": "<f4"
@@ -25344,6 +26210,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1610nm BB1 noise counts",
                     "dtype": "<f4"
@@ -25362,6 +26231,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1610nm BB1 average counts",
                     "dtype": "<f4"
@@ -25380,6 +26252,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "1610nm viscal noise counts",
                     "dtype": "<f4"
@@ -25452,6 +26327,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "2250nm BB1 noise counts",
                     "dtype": "<f4"
@@ -25470,6 +26348,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "2250nm BB1 average counts",
                     "dtype": "<f4"
@@ -25488,6 +26369,9 @@
                     "views",
                     "integrators"
                 ],
+                "mask_and_scale": {
+                    "fill_value": -1
+                },
                 "attributes": {
                     "long_name": "2250nm viscal noise counts",
                     "dtype": "<f4"
@@ -25566,8 +26450,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first nadir scan contributing to each line",
@@ -25593,8 +26476,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last nadir scan contributing to each line",
@@ -25674,8 +26556,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first oblique scan contributing to each line",
@@ -25701,8 +26582,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last oblique scan contributing to each line",
@@ -25782,8 +26662,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first nadir scan contributing to each line",
@@ -25809,8 +26688,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last nadir scan contributing to each line",
@@ -25890,8 +26768,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first oblique scan contributing to each line",
@@ -25917,8 +26794,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last oblique scan contributing to each line",
@@ -25998,8 +26874,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first nadir scan contributing to each line",
@@ -26025,8 +26900,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last nadir scan contributing to each line",
@@ -26106,8 +26980,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the first oblique scan contributing to each line",
@@ -26133,8 +27006,7 @@
                 "mask_and_scale": {
                     "valid_min": 0,
                     "fill_value": 65535,
-                    "valid_max": 19353,
-                    "eopf_target_dtype": "<i4"
+                    "valid_max": 19353
                 },
                 "attributes": {
                     "long_name": "scan number of the last oblique scan contributing to each line",

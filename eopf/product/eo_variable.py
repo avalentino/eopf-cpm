@@ -235,6 +235,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
                 # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
                 ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+                exclude_paths=XARRAY_FILL_VALUE,
             ):
                 return False  # True when DeepDiff returns not empty dict
         return True
@@ -247,6 +248,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if self._data.shape != other._data.shape:
             return False  # not the same array dimensions
         if self._data.chunksizes != other._data.chunksizes:
+            print(self)
             return False  # not the same chunksizes
         if self._data.chunks != other._data.chunks:
             return False  # not the same block lengths for this dataarray's data, in order of dimensions
@@ -272,12 +274,16 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         return True
 
     def __compare_attrs(self, other: "EOVariable") -> bool:
+
         # Compare EOVariables attributes
+        # exclude FILL_VALUE and XARRAY_FILL_VALUE as dtype may differ
+        # however, if the values are different the data check should catch it
         if DeepDiff(
             self.attrs,
             other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            exclude_paths=[XARRAY_FILL_VALUE, FILL_VALUE],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -287,6 +293,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             other.data.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            exclude_paths=[XARRAY_FILL_VALUE, FILL_VALUE],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -603,8 +610,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self.data.attrs[XARRAY_FILL_VALUE] = self._attrs[FILL_VALUE]
             if valid_min is not None:
                 self._attrs[VALID_MIN] = valid_min
+                self.data.attrs.pop(VALID_MIN, None)
             if valid_max is not None:
                 self._attrs[VALID_MAX] = valid_max
+                self.data.attrs.pop(VALID_MAX, None)
 
         # mask the coordinates: all except index coordinates
         for coord_name in self._data.coords:
@@ -620,7 +629,11 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     fill_value=coord_fill_value,
                 )
                 if mask_applied_on_coord is True:
+                    if coord_fill_value is None:
+                        coord_fill_value = np.ma.default_fill_value(coord.data)
                     mask_applied = True
+                    coord.attrs[FILL_VALUE] = coord_fill_value
+                    coord.attrs[XARRAY_FILL_VALUE] = coord_fill_value
                     coord.attrs[EOV_IS_MASKED] = True
 
         if mask_applied is True:

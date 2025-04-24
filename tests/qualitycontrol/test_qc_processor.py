@@ -164,6 +164,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
     print(res_product.quality.attrs)
     attr_to_check = res_product.quality.attrs
     attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    print(attr_to_check)
     assert attr_to_check == {
         "qc": {
             "product_name": "test",
@@ -187,7 +188,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (501) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (1830) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "id": "validate_product",

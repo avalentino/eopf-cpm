@@ -42,6 +42,7 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
+from eopf.product.eo_product_validation import AllowedValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store import EOProductStore
 from eopf.triggering.interfaces import (
@@ -326,6 +327,7 @@ class EOProcessorWorkFlow:
             output_io_products=output_io_products,
             eoqc_processor=_eoqc_processor,
             validate=EOConfiguration().triggering__validate_run,
+            validation_mode=EOConfiguration().triggering__validate_mode,
         )
 
         # End of computation part
@@ -351,8 +353,9 @@ class EOProcessorWorkFlow:
         inputs: MappingDataType,
         output_io_products: Mapping[str, EOOutputProductParserResult],
         eoqc_processor: EOQCProcessor,
+        validate: bool,
+        validation_mode: AllowedValidationMode,
         adfs: Optional[MappingAuxiliary] = None,
-        validate: bool = False,
         **kwargs: Any,
     ) -> None:
         """
@@ -399,6 +402,7 @@ class EOProcessorWorkFlow:
                     available_store_instances,
                     unit_description,
                     validate,
+                    validation_mode,
                 )
                 for output_payload_regex, output_payload_id in unit_description.outputs.items():
                     matched: bool = False
@@ -520,6 +524,7 @@ class EOProcessorWorkFlow:
         available_store_instances: dict[str, List[OutputStoreStatus]],
         unit_description: WorkFlowUnitDescription,
         validate: bool,
+        validation_mode: AllowedValidationMode,
     ) -> MappingDataType:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():

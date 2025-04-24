@@ -58,6 +58,11 @@ EOConfiguration().register_requested_parameter(
     description="validate outputs of units",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__validate_mode",
+    "STRUCTURE",
+    description="Validation mode : STRUCTURE/STAC",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",
     True,
     description="Use default filename when using folder outputs, else use product.name",

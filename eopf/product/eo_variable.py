@@ -248,7 +248,6 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if self._data.shape != other._data.shape:
             return False  # not the same array dimensions
         if self._data.chunksizes != other._data.chunksizes:
-            print(self)
             return False  # not the same chunksizes
         if self._data.chunks != other._data.chunks:
             return False  # not the same block lengths for this dataarray's data, in order of dimensions

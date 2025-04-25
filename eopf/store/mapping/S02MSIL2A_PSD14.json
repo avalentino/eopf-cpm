@@ -161,7 +161,69 @@
             "processing:software": {
                 "Sentinel-2 IPF": "Text( )"
             },
-            "processing:level": "Text(L2A)"
+            "processing:level": "Text(L2A)",
+            "classification:classes": [
+                {
+                    "name": "Text(cloud over all)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(cloud over land)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_OVER_LAND_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(degraded instrument data)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/DEGRADED_MSI_DATA_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(no-data pixel)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/NODATA_PIXEL_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(saturated or defective pixel)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SATURATED_DEFECTIVE_PIXEL_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(dark feature or shadow)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/DARK_FEATURES_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(cloud shadow)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUD_SHADOW_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(vegetation)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/VEGETATION_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(no vegetation)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/NOT_VEGETATED_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(water)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/WATER_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(unclassified pixel)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/UNCLASSIFIED_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(cloud medium probability)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/MEDIUM_PROBA_CLOUDS_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(cloud high probability)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/HIGH_PROBA_CLOUDS_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(thin cirrus)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/THIN_CIRRUS_PERCENTAGE)"
+                },
+                {
+                    "name": "Text(snow or ice)",
+                    "percentage": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)"
+                }
+            ]
         },
         "links": [
             {

@@ -19,6 +19,7 @@ The main steps to build a processor are:
 #. Create a new :py:class:`~eopf.product.eo_product.EOProduct`
 #. Create the structure of the processor
 #. Create the processing units and processing steps
+#. Create the specific exceptions of the processor
 #. Launch the new processor
 #. Orchestrate the processor with the ``triggering`` functionality
 #. (Optional) Provide the tasktable description for external users to integrate it

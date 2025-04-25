@@ -16,6 +16,7 @@ import copy
 import warnings
 from pathlib import PurePosixPath
 from typing import (
+    TYPE_CHECKING,
     Any,
     ItemsView,
     Iterable,
@@ -48,6 +49,9 @@ from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
+
+if TYPE_CHECKING:  # pragma: no cover
+    from eopf.product.eo_product_validation import AllowedValidationMode
 
 
 class EOContainer(EOObject):
@@ -264,8 +268,8 @@ class EOContainer(EOObject):
                 if i == len(eopath_parts):
                     # when there is no EOProduct we can not attach the EOV
                     raise EOContainerSetitemError(
-                        "EOVariables and EOGroups can only be added to an EOProduct,",
-                        f"which does not exist in the given path hierarchy {key}",
+                        "EOVariables and EOGroups can only be added to an EOProduct,"
+                        "which does not exist in the given path hierarchy {key}",
                     )
 
                 # attach the EOV to the EOP
@@ -378,9 +382,9 @@ class EOContainer(EOObject):
     def values(self) -> ValuesView["EOProduct" | Self]:
         yield from self._prod_dict.values()
 
-    def validate(self) -> None:
+    def validate(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> None:
         for pro in self._prod_dict.items():
-            pro[1].validate()
+            pro[1].validate(validation_mode=validation_mode)
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """

@@ -17,6 +17,7 @@ from time import sleep
 from typing import Any, Optional, Type
 from unittest import mock
 
+import dask
 import numpy as np
 import pytest
 from dask import array as da
@@ -29,7 +30,7 @@ from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
-from eopf import EOContainer, EOLogging
+from eopf import EOContainer, EOGroup, EOLogging
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
     AuxiliaryDataFile,
@@ -38,6 +39,7 @@ from eopf.computing.abstract import (
     MappingDataType,
 )
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -72,7 +74,6 @@ class TestAbstractProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-
         output_product = init_product("")
         output_product.product_type = "FAKEONE"
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -95,12 +96,17 @@ class TestAbstractProcessor(EOProcessingUnit):
             data=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
             dims=("x",),
         )
+        output_product["measurements/image/x"].attrs["long_name"] = "truc"
+        output_product["measurements/image/x"].attrs["short_name"] = "truc"
+        output_product["measurements/image/x"].attrs["dtype"] = "uint16"
         output_product["measurements/image/y"] = EOVariable(
             name="y",
             data=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
             dims=("y",),
         )
-
+        output_product["measurements/image/y"].attrs["long_name"] = "truc"
+        output_product["measurements/image/y"].attrs["short_name"] = "truc"
+        output_product["measurements/image/y"].attrs["dtype"] = "uint16"
         for n in range(kwargs.get("nb_var", 12)):
             output_product[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
@@ -115,6 +121,9 @@ class TestAbstractProcessor(EOProcessingUnit):
                 x=output_product["measurements/image/x"],
                 y=output_product["measurements/image/y"],
             )
+            output_product[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
+            output_product[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
+            output_product[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
 
         multi1 = init_product("multi1")
         multi1.product_type = "FAKEONE"
@@ -147,6 +156,9 @@ class TestAbstractProcessor(EOProcessingUnit):
                 x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
                 y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
             )
+            multi1[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
+            multi1[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
+            multi1[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
 
         multi2 = init_product("multi2")
         multi2.product_type = "FAKEONE"
@@ -179,6 +191,9 @@ class TestAbstractProcessor(EOProcessingUnit):
                 x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
                 y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
             )
+            multi2[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
+            multi2[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
+            multi2[f"measurements/image/b{n}"].attrs["dtype"] = "uint16"
 
         if len(inputs) == 0:
             return {"out": output_product, "multi1": multi1, "multi2": multi2}
@@ -316,7 +331,35 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}
+        output_product = init_product("product_name")
+        output_product.product_type = "FAKEONE"
+        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        output_product.attrs["stac_discovery"]["properties"].update(
+            {
+                "product:type": "FAKEONE",
+                "processing:version": "04.00",
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "product:timeliness_category": "NR",
+                "product:timeliness": "PT3H",
+                "sat:absolute_orbit": 32936,
+            },
+        )
+        for group in output_product.MANDATORY_FIELD:
+            output_product[group] = EOGroup(group)
+            output_product[group]["image/b01"] = EOVariable(
+                data=dask.array.random.randint(
+                    0,
+                    100,
+                    size=(50, 50),
+                ),
+            )
+            output_product[group]["image/b01"].attrs["long_name"] = "truc"
+            output_product[group]["image/b01"].attrs["short_name"] = "truc"
+            output_product[group]["image/b01"].attrs["dtype"] = "uint16"
+        return {"out": EOContainer.create_from_products("test", [output_product])}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -332,6 +375,30 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+
+
+class TestAbstractErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
+
+
+class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise CriticalException("test", exit_code=50)
 
 
 @pytest.fixture
@@ -364,7 +431,33 @@ def output_expected_product(variable_paths):
 @pytest.fixture
 def valide_output_expected_product(variable_paths):
     product = init_product("expected_product")
+    product.product_type = "FAKEONE"
     product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
+    product.attrs["stac_discovery"]["properties"].update(
+        {
+            "product:type": "FAKEONE",
+            "processing:version": "04.00",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
+            "sat:absolute_orbit": 32936,
+        },
+    )
+    for group in product.MANDATORY_FIELD:
+        product[group] = EOGroup(group)
+        product[group]["image/b01"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(50, 50),
+            ),
+        )
+        product[group]["image/b01"].attrs["long_name"] = "truc"
+        product[group]["image/b01"].attrs["short_name"] = "truc"
+        product[group]["image/b01"].attrs["dtype"] = "uint16"
     return product
 
 

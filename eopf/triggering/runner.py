@@ -59,6 +59,11 @@ EOConfiguration().register_requested_parameter(
     description="validate outputs of units",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__validate_mode",
+    "STRUCTURE",
+    description="Validation mode : STRUCTURE/STAC",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",
     True,
     description="Use default filename when using folder outputs, else use product.name",
@@ -82,6 +87,12 @@ EOConfiguration().register_requested_parameter(
     "triggering__use_datatree",
     False,
     description="Use Datatree as product type in processor unit",
+)
+
+EOConfiguration().register_requested_parameter(
+    "triggering__error_policy",
+    "FAIL_FAST",
+    description="Error handling policy : default to exit at first error",
 )
 
 EOConfiguration().register_requested_parameter(

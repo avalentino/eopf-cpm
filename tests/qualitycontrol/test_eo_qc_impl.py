@@ -146,49 +146,49 @@ def test_eoqc_impl_init(name, qc_dict):
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size (487) is within range [1,1048576]",
+            "PASSED: The product test attr size (1816) is within range [1,1048576]",
         ),
         (
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size (487) is not within range [1048576,1048576]",
+            "FAILED: The product test attr size (1816) is not within range [1048576,1048576]",
         ),
         (
             "attr_in_list",
             check_data("passed_attr_in_list"),
             True,
-            "PASSED: stac_discovery/datatake_type:INS-NOBS is in the possible list ['INS-NOBS']",
+            "PASSED: other_metadata/datatake_type:INS-NOBS is in the possible list ['INS-NOBS']",
         ),
         (
             "attr_in_list",
             check_data("failed_attr_in_list"),
             False,
-            "FAILED: stac_discovery/datatake_type:INS-NOBS is not in the possible list ['INS-DASC']",
+            "FAILED: other_metadata/datatake_type:INS-NOBS is not in the possible list ['INS-DASC']",
         ),
         (
             "attr_matches",
             check_data("passed_attr_match"),
             True,
-            "PASSED: stac_discovery/datatake_type value INS-NOBS is matching the pattern INS-[A-Z]{4}",
+            "PASSED: other_metadata/datatake_type value INS-NOBS is matching the pattern INS-[A-Z]{4}",
         ),
         (
             "attr_matches",
             check_data("failed_attr_match"),
             False,
-            "FAILED: stac_discovery/datatake_type value INS-NOBS is not matching the pattern [a-z]*",
+            "FAILED: other_metadata/datatake_type value INS-NOBS is not matching the pattern [a-z]*",
         ),
         (
             "attr_exists",
             check_data("passed_attr_exists"),
             True,
-            "PASSED : Attribute stac_discovery/datatake_type is available in product",
+            "PASSED : Attribute other_metadata/datatake_type is available in product",
         ),
         (
             "attr_exists",
             check_data("failed_attr_exists"),
             False,
-            "FAILED : Attribute stac_discovery/datatake_typop is not available in product for check "
+            "FAILED : Attribute other_metadata/datatake_typop is not available in product for check "
             "EOQCAttrAvailable",
         ),
         (

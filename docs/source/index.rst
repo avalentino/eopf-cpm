@@ -24,6 +24,7 @@ Table of contents
    :caption: For users
 
    Quickstart <quickstart/index>
+   Command Line Tools <command-line-tools>
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>

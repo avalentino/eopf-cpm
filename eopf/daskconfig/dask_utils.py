@@ -380,7 +380,7 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
 
     warning ; Do this test after creating the daskcontext/client or it will only test local access to the path
 
-     Parameters
+    Parameters
     ----------
     a_path: AnyPath
         AnyPath to test access to

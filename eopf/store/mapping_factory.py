@@ -312,8 +312,8 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
             map_paths = mapping_dir.glob(MAPPING_FILE_PATTERN)
             if len(map_paths) == 0:
                 raise MappingRegistrationError(
-                    f"No file inside the mapping_dir {str(mapping_dir)}",
-                    f" match the required mapping pattern: {MAPPING_FILE_PATTERN}",
+                    f"No file inside the mapping_dir {str(mapping_dir)} "
+                    f"match the required mapping pattern: {MAPPING_FILE_PATTERN}",
                 )
 
             for map_path in map_paths:

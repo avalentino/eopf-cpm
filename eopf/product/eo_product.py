@@ -611,7 +611,7 @@ class EOProduct(EOGroup):
             if eo_var is None:
                 eo_var = self.get(key.strip("/"))
             if eo_var is not None:
-                eo_var.attrs[SHORT_NAME] = key
+                eo_var.attrs[SHORT_NAME] = self.short_names[key]
 
     def get_short_names_from_variables(self, group: EOGroup | None = None) -> None:
         cur_group = self if group is None else group

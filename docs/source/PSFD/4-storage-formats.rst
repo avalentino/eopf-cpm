@@ -869,7 +869,7 @@ A later version of the product format may revisit the quicklook question.
 4.9     EOContainer
 ###################
 
-The EOContainer is a ZARR wrapper of several EOProducts, 
+The EOContainer is a ZARR wrapper of several EOProducts,
 with STAC and specific metadata in JSON at top level.
 
 The EOContainer name uses the same naming convention as EOProduct:
@@ -905,9 +905,9 @@ The EOContainer contains at least the STAC Item elements:
 
 **Examples of EOContainer:**
 
-- Sentinel-1 EOContainer including different polarisations 
+- Sentinel-1 EOContainer including different polarisations
 
-- Sentinel-1 Level-0 EOContainer for several burst EOProduct (of the same product:type) 
+- Sentinel-1 Level-0 EOContainer for several burst EOProduct (of the same product:type)
 
 - Sentinel-2 Level-1 EOContainer for several UTM zone EOProduct (of the same product:type)
 

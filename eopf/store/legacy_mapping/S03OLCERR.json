@@ -241,7 +241,7 @@
                 "attributes": {
                     "long_name": "coordinates of horizontal wind vector",
                     "dimensions": "wind_vector",
-                    "dtype": "<u1"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1494,7 +1494,7 @@
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
-                    "long_name": "Observation (Viewing) Azimuth Angle",
+                    "long_name": "observation (viewing) azimuth angle",
                     "dimensions": "tp_rows tp_columns",
                     "units": "degrees",
                     "dtype": "<i4"
@@ -1525,7 +1525,7 @@
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
-                    "long_name": "Observation (Viewing) Zenith Angle",
+                    "long_name": "observation (viewing) zenith angle",
                     "dimensions": "tp_rows tp_columns",
                     "units": "degrees",
                     "dtype": "<i4"
@@ -1556,7 +1556,7 @@
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
-                    "long_name": "Sun Azimuth Angle",
+                    "long_name": "sun azimuth angle",
                     "dimensions": "tp_rows tp_columns",
                     "units": "degrees",
                     "dtype": "<i4"
@@ -1587,7 +1587,7 @@
                 },
                 "attributes": {
                     "coordinates": "tp_latitude tp_longitude",
-                    "long_name": "Sun Zenith Angle",
+                    "long_name": "sun zenith angle",
                     "dimensions": "tp_rows tp_columns",
                     "units": "degrees",
                     "dtype": "<i4"

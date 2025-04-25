@@ -51,14 +51,14 @@ class ToMean(EOAbstractXMLFormatter):
     name = "to_mean"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return numpy.mean([float(element.text) for element in xpath_input])
+        return numpy.mean([float(str(element.text)) for element in xpath_input])
 
 
 class ToList(EOAbstractXMLFormatter):
     name = "to_list"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [float(element.text) for element in xpath_input]
+        return [float(str(element.text)) for element in xpath_input]
 
 
 class ToListStr(EOAbstractXMLFormatter):
@@ -72,14 +72,14 @@ class ToListFloat(EOAbstractXMLFormatter):
     name = "to_list_float"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [float(element) for element in xpath_input]
+        return [float(str(element)) for element in xpath_input]
 
 
 class ToListInt(EOAbstractXMLFormatter):
     name = "to_list_int"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [int(element) for element in xpath_input]
+        return [int(str(element)) for element in xpath_input]
 
 
 class ToProcessingHistory(EOAbstractXMLFormatter):
@@ -325,12 +325,12 @@ class ToPlatform(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_platform"
 
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
         """The platform's name retrived from the resulted list from XML search"""
-        if isinstance(xpath_input, list) and xpath_input:
-            return xpath_input[0].lower()
-        elif isinstance(xpath_input, str) and xpath_input:
-            return xpath_input.lower()
+        if isinstance(xpath_input, list) and xpath_input is not None:
+            return str(xpath_input[0]).lower()
+        elif isinstance(xpath_input, str) and xpath_input is not None:
+            return str(xpath_input).lower()
         else:
             raise FormattingError("No data about stac_discovery/properties/platform")
 
@@ -341,7 +341,7 @@ class ToSarPolarizations(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_sar_polarizations"
 
-    def _format(self, xpath_input: list[str]) -> Any:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
         """The input parameter from this function should be a list with all polarizations"""
         if isinstance(xpath_input, list):
             return xpath_input

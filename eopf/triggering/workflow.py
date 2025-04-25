@@ -424,6 +424,7 @@ class EOProcessorWorkFlow:
             available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
         else:
             available_adfs = {}
+
         for unit_description in self._workflow:
             if not unit_description.active:
                 self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
@@ -479,66 +480,60 @@ class EOProcessorWorkFlow:
                             else:
                                 output_io_param = output_io_products[output_payload_id]
 
-                                available_store_instances[f"outputs.{output_payload_id}"] = (
-                                    available_store_instances.get(
-                                        f"outputs.{output_payload_id}",
-                                        [],
-                                    )
-                                )
-                                current_output = unit_outputs[output_name]
-                                if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
-                                    current_output,
-                                    Iterable,
-                                ):
-                                    self._logger.debug(f"Iterable found in {output_name}")
+                            available_store_instances[f"outputs.{output_payload_id}"] = available_store_instances.get(
+                                f"outputs.{output_payload_id}",
+                                [],
+                            )
+                            current_output = unit_outputs[output_name]
+                            if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
+                                current_output,
+                                Iterable,
+                            ):
+                                self._logger.debug(f"Iterable found in {output_name}")
 
-                                    store_instances[
-                                        f"{unit_description.identifier}.{output_name}.{output_payload_id}"
-                                    ] = []
-                                    for eo_data in current_output:
-                                        if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
-                                            store_instance = self._write_single_output(
-                                                eo_data,
-                                                eoqc_processor,
-                                                output_io_param.store_class,
-                                                output_io_param.store_params,
-                                                output_io_param.id,
-                                                output_io_param.type,
-                                                output_io_param.path,
-                                                output_io_param.opening_mode,
-                                                output_io_param.apply_eoqc,
-                                            )
-                                            store_instances[
-                                                f"{unit_description.identifier}.{output_name}.{output_payload_id}"
-                                            ].append(store_instance)
-                                            available_store_instances[f"outputs.{output_payload_id}"].append(
-                                                store_instance,
-                                            )
-                                        else:
-                                            raise TriggerInvalidWorkflow(
-                                                f"Output {output_name} contains invalid data : "
-                                                f"{type(eo_data)} {type(current_output)}",
-                                            )
-                                elif isinstance(current_output, (EOProduct, EOContainer, DataTree)):
-                                    store_instance = self._write_single_output(
-                                        current_output,
-                                        eoqc_processor,
-                                        output_io_param.store_class,
-                                        output_io_param.store_params,
-                                        output_io_param.id,
-                                        output_io_param.type,
-                                        output_io_param.path,
-                                        output_io_param.opening_mode,
-                                        output_io_param.apply_eoqc,
-                                    )
-                                    store_instances[
-                                        f"{unit_description.identifier}.{output_name}.{output_payload_id}"
-                                    ] = [
-                                        store_instance,
-                                    ]
-                                    available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
-                                else:
-                                    raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+                                store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
+                                for eo_data in current_output:
+                                    if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
+                                        store_instance = self._write_single_output(
+                                            eo_data,
+                                            eoqc_processor,
+                                            output_io_param.store_class,
+                                            output_io_param.store_params,
+                                            output_io_param.id,
+                                            output_io_param.type,
+                                            output_io_param.path,
+                                            output_io_param.opening_mode,
+                                            output_io_param.apply_eoqc,
+                                        )
+                                        store_instances[
+                                            f"{unit_description.identifier}.{output_name}.{output_payload_id}"
+                                        ].append(store_instance)
+                                        available_store_instances[f"outputs.{output_payload_id}"].append(
+                                            store_instance,
+                                        )
+                                    else:
+                                        raise TriggerInvalidWorkflow(
+                                            f"Output {output_name} contains invalid data : "
+                                            f"{type(eo_data)} {type(current_output)}",
+                                        )
+                            elif isinstance(current_output, (EOProduct, EOContainer, DataTree)):
+                                store_instance = self._write_single_output(
+                                    current_output,
+                                    eoqc_processor,
+                                    output_io_param.store_class,
+                                    output_io_param.store_params,
+                                    output_io_param.id,
+                                    output_io_param.type,
+                                    output_io_param.path,
+                                    output_io_param.opening_mode,
+                                    output_io_param.apply_eoqc,
+                                )
+                                store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
+                                    store_instance,
+                                ]
+                                available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
+                            else:
+                                raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
                     if not matched:
                         self._logger.warning(
                             f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
@@ -551,16 +546,17 @@ class EOProcessorWorkFlow:
                 gc.collect()
             except Exception as e:
                 error_policy_handler.handle(e)
-            finally:
-                # No longer needed at this point
-                available_products.clear()
-                available_store_instances.clear()
-                try:
-                    # Close the store, cancel if failures detected
-                    self._close_store_instances(store_instances, cancel_flush=len(error_policy_handler.errors) != 0)
-                except Exception as e:
-                    error_policy_handler.handle(e)
-                error_policy_handler.finalize()
+
+        # No longer needed at this point
+        available_products.clear()
+        available_store_instances.clear()
+        try:
+            # Close the store, cancel if failures detected
+            self._close_store_instances(store_instances, cancel_flush=len(error_policy_handler.errors) != 0)
+        except Exception as e:
+            error_policy_handler.handle(e)
+
+        error_policy_handler.finalize()
 
         return None
 
@@ -592,7 +588,7 @@ class EOProcessorWorkFlow:
     ) -> MappingDataType:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():
-            self._logger.debug(f"Requesting : {prod_id}")
+            self._logger.debug(f"Requesting : {prod_id} in {available_store_instances}")
             try:
                 if f"outputs.{prod_id}" in available_store_instances:
                     output_product_statuses = available_store_instances[f"outputs.{prod_id}"]

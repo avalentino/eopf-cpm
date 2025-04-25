@@ -91,22 +91,22 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        output_product["measurements/image/x"] = EOVariable(
-            name="x",
-            data=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
-            dims=("x",),
-        )
-        output_product["measurements/image/x"].attrs["long_name"] = "truc"
-        output_product["measurements/image/x"].attrs["short_name"] = "truc"
-        output_product["measurements/image/x"].attrs["dtype"] = "uint16"
-        output_product["measurements/image/y"] = EOVariable(
-            name="y",
-            data=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
-            dims=("y",),
-        )
-        output_product["measurements/image/y"].attrs["long_name"] = "truc"
-        output_product["measurements/image/y"].attrs["short_name"] = "truc"
-        output_product["measurements/image/y"].attrs["dtype"] = "uint16"
+        # output_product["measurements/image/x"] = EOVariable(
+        #     name="x",
+        #     data=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
+        #     dims=("x",),
+        # )
+        # output_product["measurements/image/x"].attrs["long_name"] = "truc"
+        # output_product["measurements/image/x"].attrs["short_name"] = "truc"
+        # output_product["measurements/image/x"].attrs["dtype"] = "uint16"
+        # output_product["measurements/image/y"] = EOVariable(
+        #     name="y",
+        #     data=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
+        #     dims=("y",),
+        # )
+        # output_product["measurements/image/y"].attrs["long_name"] = "truc"
+        # output_product["measurements/image/y"].attrs["short_name"] = "truc"
+        # output_product["measurements/image/y"].attrs["dtype"] = "uint16"
         for n in range(kwargs.get("nb_var", 12)):
             output_product[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
@@ -118,8 +118,8 @@ class TestAbstractProcessor(EOProcessingUnit):
                 ),
                 dims=("x", "y"),
             ).assign_coords(
-                x=output_product["measurements/image/x"],
-                y=output_product["measurements/image/y"],
+                x=da.arange(0, kwargs.get("size_x", 500), chunks=kwargs.get("chunk_x", 125)),
+                y=da.arange(0, kwargs.get("size_y", 500), chunks=kwargs.get("chunk_y", 125)),
             )
             output_product[f"measurements/image/b{n}"].attrs["long_name"] = "truc"
             output_product[f"measurements/image/b{n}"].attrs["short_name"] = "truc"
@@ -142,7 +142,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        for n in range(kwargs.get("nb_var_1", 0)):
+        for n in range(kwargs.get("nb_var_1", 1)):
             multi1[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
                 data=da.random.randint(
@@ -177,7 +177,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             },
         )
 
-        for n in range(kwargs.get("nb_var_1", 0)):
+        for n in range(kwargs.get("nb_var_1", 1)):
             multi2[f"measurements/image/b{n}"] = EOVariable(
                 name=f"b{n}",
                 data=da.random.randint(
@@ -278,22 +278,36 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
                 data=edges,
                 dims=("x", "y"),
             ).assign_coords(va[1].data.coords)
+            output[f"measurements/image/edges/{va[0]}"].attrs["long_name"] = "truc"
+            output[f"measurements/image/edges/{va[0]}"].attrs["short_name"] = "truc"
+            output[f"measurements/image/edges/{va[0]}"].attrs["dtype"] = "uint16"
             output[f"measurements/image/fft/{va[0]}"] = EOVariable(
                 f"fft_{va[0]}",
                 data=fft_magnitude,
                 dims=("x", "y"),
             ).assign_coords(va[1].data.coords)
+            output[f"measurements/image/fft/{va[0]}"].attrs["long_name"] = "truc"
+            output[f"measurements/image/fft/{va[0]}"].attrs["short_name"] = "truc"
+            output[f"measurements/image/fft/{va[0]}"].attrs["dtype"] = "uint16"
             output[f"measurements/image/denoised/{va[0]}"] = EOVariable(
                 f"{va[0]}",
                 data=denoised,
                 dims=("x", "y"),
             ).assign_coords(va[1].data.coords)
+            output[f"measurements/image/denoised/{va[0]}"].attrs["long_name"] = "truc"
+            output[f"measurements/image/denoised/{va[0]}"].attrs["short_name"] = "truc"
+            output[f"measurements/image/denoised/{va[0]}"].attrs["dtype"] = "uint16"
             output[f"conditions/mask/{va[0]}"] = EOVariable(
                 f"mask_{va[0]}",
                 data=opened_mask,
                 dims=("x", "y"),
             ).assign_coords(va[1].data.coords)
+            output[f"conditions/mask/{va[0]}"].attrs["long_name"] = "truc"
+            output[f"conditions/mask/{va[0]}"].attrs["short_name"] = "truc"
+            output[f"conditions/mask/{va[0]}"].attrs["dtype"] = "uint16"
+
             gc.collect()
+            output.attrs = input.attrs
 
         return {"out": output}
 

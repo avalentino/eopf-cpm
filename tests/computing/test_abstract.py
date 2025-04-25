@@ -1,6 +1,21 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 from typing import Any, Optional, Type
 from unittest import mock
 
+import dask
 import numpy as np
 import pytest
 from dask import array as da
@@ -8,10 +23,11 @@ from numpy.typing import DTypeLike
 from pytest_lazyfixture import lazy_fixture
 from xarray.core.datatree import DataTree
 
-from eopf import EOContainer
+from eopf import EOContainer, EOGroup
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import AuxiliaryDataFile, DataType
 from eopf.computing.breakpoint import eopf_breakpoint_decorator
+from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
 from eopf.product.eo_variable import EOVariable
@@ -62,6 +78,18 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "sat:absolute_orbit": 32936,
             },
         )
+        for group in output_product.MANDATORY_FIELD:
+            output_product[group] = EOGroup(group)
+            output_product[group]["image/b01"] = EOVariable(
+                data=dask.array.random.randint(
+                    0,
+                    100,
+                    size=(50, 50),
+                ),
+            )
+            output_product[group]["image/b01"].attrs["long_name"] = "truc"
+            output_product[group]["image/b01"].attrs["short_name"] = "truc"
+            output_product[group]["image/b01"].attrs["dtype"] = "uint16"
 
         multi1 = init_product("multi1")
         multi1.product_type = "FAKEONE"
@@ -79,6 +107,18 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "sat:absolute_orbit": 32936,
             },
         )
+        for group in multi1.MANDATORY_FIELD:
+            multi1[group] = EOGroup(group)
+            multi1[group]["image/b01"] = EOVariable(
+                data=dask.array.random.randint(
+                    0,
+                    100,
+                    size=(50, 50),
+                ),
+            )
+            multi1[group]["image/b01"].attrs["long_name"] = "truc"
+            multi1[group]["image/b01"].attrs["short_name"] = "truc"
+            multi1[group]["image/b01"].attrs["dtype"] = "uint16"
 
         multi2 = init_product("multi2")
         multi2.product_type = "FAKEONE"
@@ -96,6 +136,18 @@ class TestAbstractProcessor(EOProcessingUnit):
                 "sat:absolute_orbit": 32936,
             },
         )
+        for group in multi2.MANDATORY_FIELD:
+            multi2[group] = EOGroup(group)
+            multi2[group]["image/b01"] = EOVariable(
+                data=dask.array.random.randint(
+                    0,
+                    100,
+                    size=(50, 50),
+                ),
+            )
+            multi2[group]["image/b01"].attrs["long_name"] = "truc"
+            multi2[group]["image/b01"].attrs["short_name"] = "truc"
+            multi2[group]["image/b01"].attrs["dtype"] = "uint16"
 
         for i in inputs:
             if isinstance(inputs[i], (EOProduct, EOContainer)):
@@ -122,7 +174,35 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        return {"out": EOContainer.create_from_products("test", [init_product("product_name")])}
+        output_product = init_product("product_name")
+        output_product.product_type = "FAKEONE"
+        output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
+        output_product.attrs["stac_discovery"]["properties"].update(
+            {
+                "product:type": "FAKEONE",
+                "processing:version": "04.00",
+                "start_datetime": "2021-01-01T01:01:01",
+                "end_datetime": "2021-01-01T01:01:01",
+                "platform": "S2B",
+                "sat:relative_orbit": 128,
+                "product:timeliness_category": "NR",
+                "product:timeliness": "PT3H",
+                "sat:absolute_orbit": 32936,
+            },
+        )
+        for group in output_product.MANDATORY_FIELD:
+            output_product[group] = EOGroup(group)
+            output_product[group]["image/b01"] = EOVariable(
+                data=dask.array.random.randint(
+                    0,
+                    100,
+                    size=(50, 50),
+                ),
+            )
+            output_product[group]["image/b01"].attrs["long_name"] = "truc"
+            output_product[group]["image/b01"].attrs["short_name"] = "truc"
+            output_product[group]["image/b01"].attrs["dtype"] = "uint16"
+        return {"out": EOContainer.create_from_products("test", [output_product])}
 
     def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
         return []
@@ -138,6 +218,30 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
     __test__ = False
 
     def apply(self, *inputs: np.ndarray[Any, np.dtype[Any]], **kwargs: Any) -> np.ndarray[Any, np.dtype[Any]]: ...
+
+
+class TestAbstractErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
+
+
+class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
+    __test__ = False
+
+    def run(
+        self,
+        inputs: dict[str, DataType],
+        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        **kwargs: Any,
+    ) -> dict[str, DataType]:  # pragma: no cover
+        raise CriticalException("test", exit_code=50)
 
 
 @pytest.fixture
@@ -170,7 +274,33 @@ def output_expected_product(variable_paths):
 @pytest.fixture
 def valide_output_expected_product(variable_paths):
     product = init_product("expected_product")
+    product.product_type = "FAKEONE"
     product["/measurements/variable"] = EOVariable("variable", np.array([15]) * len(variable_paths))
+    product.attrs["stac_discovery"]["properties"].update(
+        {
+            "product:type": "FAKEONE",
+            "processing:version": "04.00",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
+            "sat:absolute_orbit": 32936,
+        },
+    )
+    for group in product.MANDATORY_FIELD:
+        product[group] = EOGroup(group)
+        product[group]["image/b01"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(50, 50),
+            ),
+        )
+        product[group]["image/b01"].attrs["long_name"] = "truc"
+        product[group]["image/b01"].attrs["short_name"] = "truc"
+        product[group]["image/b01"].attrs["dtype"] = "uint16"
     return product
 
 

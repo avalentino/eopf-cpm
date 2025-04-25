@@ -80,40 +80,15 @@ All additional meta information not directly related to discovery
 purposes follows a similar structure as defined for STAC/EOPF extension
 but is not part of the STAC standard.
 
- 
 
-7.1.1     Attribute Provenance
-******************************
-
-The following tables incorporate a case distinction scheme that shall
-facilitate understanding the functionality and the restrictions implied
-on the metadata elements defined for the Sentinel data. Several
-functional groups are defined:
-
-·       SR - elements required by the STAC standard
-
-·       SC - elements optional in STAC but mandatory in EOPF
-
-·       SO - elements optional in STAC
-
-·       EO - elements defined in the EOPF extension as optional but of
-common use
-
-·       ER - elements defined in the EOPF extension which are
-mandatory
-
-·       ES - elements defined in the EOPF extension which are
-sensor-specific (they are then mandatory for the specific sensor)
-
-
-7.1.2     Discovery Metadata Attributes
+7.1.1     Discovery Metadata Attributes
 ***************************************
 
 The set of discovery metadata fields comprises two types of entities,
 the core STAC specifications for the STAC Item and the set of fields
 listed in the item properties section.
 
-7.1.2.1       STAC Item
+7.1.1.1       STAC Item
 =======================
 
 A STAC Item is derived from a GeoJSON Feature element and therefore is
@@ -122,7 +97,7 @@ information comprises the entities required for catalogue-functionality.
 The following table lists the core item attributes:
 
  
-Table 7‑1-2-1: STAC Item elements
+Table 7‑1-1-1: STAC Item elements
 
 .. list-table:: STAC Item elements
    :widths: 20 20 40 5
@@ -135,43 +110,43 @@ Table 7‑1-2-1: STAC Item elements
    * - type
      - Feature
      - constant
-     - SR
+     - Mandatory
    * - stac_version
      - 1.1.0
      - STAC version
-     - SR
+     - Mandatory
    * - stac_extensions
      - https://stac-extensions.github.io/eopf/v1.2.0/schema.json
      - links to extensions used in the item, including eopf extension
-     - SC
+     - Mandatory
    * - id
      - S03OLCEFR_2023…
      - EOPF product name without format extension
-     - SR
+     - Mandatory
    * - collection
      - C002
      - (re)processing collection or baseline identification
-     - SR
+     - Optional
    * - geometry
      - GeoJSON polygon
      - from GML representation or from lon/lat data
-     - SR
+     - Optional
    * - bbox
      - GeoJSON bounding box
      - from GML polygon or from lon/lat data
-     - SR
+     - Optional
    * - properties
      - ...
      - container for further data fields (see below)
-     - SR
+     - Mandatory
    * - links
      - “links” : []
      - only reference to self
-     - SR
+     - Mandatory
    * - assets
      - “assets” : {}
      - list of downloadable components, can be empty
-     - SR
+     - Mandatory
 
 
  
@@ -188,7 +163,7 @@ by listing the URL of the extension schema.
 
 **geometry** must follow the GeoJSON definition of geometry
 objects (https://datatracker.ietf.org/doc/html/rfc7946#section-3.1). For
-EOPF, this entity shall contain the bounding polygon of the satellite
+EOPF, this entity contains the bounding polygon of the satellite
 acquisition (or the line for Sentinel-3 SRAL products), calculated from
 the geolocation data bounding points using a suitable subsampling factor
 or converted from the Manifest content “measurementFrameset” converted
@@ -241,7 +216,7 @@ These are explained in the following section.
 The two mandatory fields **links** and **assets** are related to
 catalogue-functionality and can be left empty for EOPF purposes.
 
-7.1.2.2       STAC Item Properties
+7.1.1.2       STAC Item Properties
 ==================================
 
 Strictly following the GeoJSON specification, all additional information
@@ -253,7 +228,7 @@ This section only covers the STAC specification fields of the properties
 object. All tags marked with ER, ES or EO are part of the EOPF extension.
 
  
-Table 7‑1-2-2: STAC properties and EOPF extension
+Table 7‑1-1-2: STAC properties and EOPF extension
 
 .. list-table:: STAC properties and EOPF extension
    :widths: 20 20 40 5
@@ -266,63 +241,63 @@ Table 7‑1-2-2: STAC properties and EOPF extension
    * - datetime
      - 2016-03-29T08:46:52.000000Z
      - set to the middle of the start and stop times of the acquisition
-     - SR
+     - Mandatory
    * - start_datetime
      - 2016-03-29T08:45:22.000000Z
      - required field to be set
-     - SC
+     - Mandatory
    * - end_datetime
      - 2016-03-29T08:48:22.399810Z
      - required field to be set
-     - SC
+     - Mandatory
    * - created
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
-     - SO
+     - Mandatory
    * - updated
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
-     - SO
+     - Optional
    * - platform
      - sentinel-3b
      - required field to be set
-     - SR
+     - Mandatory
    * - instruments
      - ["slstr","olci","synergy"]
      - required field to be set
-     - SR
+     - Mandatory
    * - constellation
      - sentinel-3
      - STAC constellation key
-     - SC
+     - Mandatory
    * - mission
      - copernicus
      - STAC mission key
-     - SC
+     - Mandatory
    * - providers
      - list of data providers
      - STAC providers key
-     - SR
+     - Optional
    * - gsd
      - 270
      - ground sample distance in m
-     - SO
+     - Optional
    * - eopf:datatake_id
      - 208100
      - unique acquisition identifier for Sentinel-1
-     - ES
+     - Optional
    * - eopf:datastrip_id
      - 208100
      - unique acquisition identifier for Sentinel-2
-     - ES
+     - Optional
    * - eopf:instrument_mode
-     - HR
+     - VIC
      - instrument mode
-     - EO
+     - Optional
    * - eopf:origin_datetime
      - 2020-04-30T19:51:46.000000Z
      - timestamp of the availability of all CADU data on the CADIP/XBIP
-     - EO
+     - Optional
 
  
 
@@ -342,7 +317,7 @@ The field **gsd** provides the spatial data resolution
 resolutions in the product).
 
 
-7.1.2.3       EOPF STAC Extension
+7.1.1.3       EOPF STAC Extension
 =================================
 
 Following the standard and recommendations of the STAC specification, an
@@ -353,7 +328,7 @@ The name of the structure consists of the extension name and the
 field name, separated by a colon. This matches the STAC specifications.
 
 
-7.1.2.4       Other STAC Extensions
+7.1.1.4       Other STAC Extensions
 ===================================
 
 Other existing STAC extensions are used as much as possible:
@@ -370,17 +345,20 @@ Other existing STAC extensions are used as much as possible:
 - STAC projection extension (\ https://github.com/stac-extensions/projection\ )
 - STAC classification extension (\ https://github.com/stac-extensions/classification\ )
 
-For the correct use of EOPF-CPM, the mandatory elements are:
+The mandatory elements are:
 
  - processing:version
  - processing:software
  - processing:datetime
- - product:type (for the product name and product structure)
- - product:timeliness_category (for the product name)
- - sat:relative_orbit (for the product name)
+ - processing:level
+ - product:type (necessary for the product name and product structure)
+ - product:timeliness (necessary for the product name)
+ - sat:relative_orbit (necessary for the product name)
+ - sat:absolute_orbit
+ - sat:orbit_state
 
 
-7.1.3     Product type-specific and non-discovery metadata
+7.1.2     Product type-specific and non-discovery metadata
 **********************************************************
 
 This chapter lists metadata elements not used for product discovery.
@@ -398,7 +376,11 @@ format is used to implement a homogeneous data structure.
 These metadata are grouped inside **other_metadata** structure at the same
 level as **discovery_metadata** in the EOPF product.
 
-Table 7-1-3-a: Additional metadata attributes
+The other metadata element **eopf_category** is recommanded to differentiate
+EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer".
+If it is not provided, the EOPF-CPM considers an EOProduct by default.
+
+Table 7-1-2-a: Additional metadata attributes
 
 .. list-table:: EOPF other_metadata
    :widths: 20 20 40 5
@@ -461,7 +443,7 @@ Table 7-1-3-a: Additional metadata attributes
 The **phase_identifier** denotes the operational phases with different orbit
 configurations (e.g. the tandem phase of Sentinel-3).
 
-Table 7-1-3-b: data_information structure
+Table 7-1-2-b: data_information structure
 
 .. list-table:: data_information structure
    :widths: 20 20 40 5
@@ -520,7 +502,7 @@ parameters and the alignment and distance of the tie-point rasters wrt
 the measurement raster.
 
 
-Table 7-1-3-c: band_description structure
+Table 7-1-2-c: band_description structure
 
 .. list-table:: band_description structure
    :widths: 20 20 40 5
@@ -592,7 +574,7 @@ It is more complete than the STAC EO extension.
 It also provides attributes concerning the spectral sensor.
 
 
-Table 7-1-3-d: orbit_ephemeris structure
+Table 7-1-2-d: orbit_ephemeris structure
 
 .. list-table:: orbit_ephemeris structure
    :widths: 20 20 40 5
@@ -629,7 +611,7 @@ Table 7-1-3-d: orbit_ephemeris structure
 **orbit_ephemeris** is a structure with time in different calendar systems
 and position and velocity vectors.
 
-Table 7-1-3-e: position or velocity structure inside the orbit_ephemeris
+Table 7-1-2-e: position or velocity structure inside the orbit_ephemeris
 
 .. list-table:: position or velocity structure
    :widths: 10 20 5
@@ -653,7 +635,7 @@ Table 7-1-3-e: position or velocity structure inside the orbit_ephemeris
 This small structure provides the three elements for the three spatial dimensions
 in a cartesian coordinate system.
 
-Table 7-1-3-f: product_unit structure
+Table 7-1-2-f: product_unit structure
 
 .. list-table:: product_unit structure
    :widths: 20 20 40 5
@@ -685,7 +667,7 @@ Table 7-1-3-f: product_unit structure
 **product_unit** is a sensor specific structure that specifies parameters
 of the processing frame.
 
-Table 7-1-3-g: meteo structure
+Table 7-1-2-g: meteo structure
 
 .. list-table:: meteo structure
    :widths: 20 20 40 5
@@ -716,7 +698,7 @@ The **missing_time** is equal to 0 if dynamic meteo files are available nominall
 and it increases like the number of missing files for interpolation.
  
 
-7.1.4     Processing History
+7.1.3     Processing History
 ****************************
 
 Although the **discovery_metadata** already provide the software identification
@@ -738,7 +720,7 @@ The metadata part “processing_history” should include for each processing st
 The processing steps are represented as a flattened list, ordered by ascending processing time.
 The information provided shall be sufficient to repeat identically the processing chain.
 
-Figure 7‑1-4 defines the json schema of the list of entries in the **processing history**.
+Figure 7‑1-3 defines the json schema of the list of entries in the **processing history**.
  
 .. code-block:: json
 
@@ -760,7 +742,7 @@ Figure 7‑1-4 defines the json schema of the list of entries in the **processin
      }
    }
 
-Figure 7‑1-4: JSON schema for the detailed processing history
+Figure 7‑1-3: JSON schema for the detailed processing history
 
 Processing parameters should not be confused with executing parameters.
 

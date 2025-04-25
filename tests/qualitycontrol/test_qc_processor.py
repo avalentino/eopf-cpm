@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import os
 
 import pytest
@@ -150,6 +164,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
     print(res_product.quality.attrs)
     attr_to_check = res_product.quality.attrs
     attr_to_check["qc"]["inspection_date"] = "UTC=2024-12-10T23:17:14"
+    print(attr_to_check)
     assert attr_to_check == {
         "qc": {
             "product_name": "test",
@@ -173,7 +188,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (501) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (1830) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "id": "validate_product",

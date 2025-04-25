@@ -866,4 +866,55 @@ both are part of the same product. Copy would be more cumbersome, though.
 
 A later version of the product format may revisit the quicklook question.
 
+4.9     EOContainer
+###################
+
+The EOContainer is a ZARR wrapper of several EOProducts,
+with STAC and specific metadata in JSON at top level.
+
+The EOContainer name uses the same naming convention as EOProduct:
+MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[_Z*]
+where Z* is mission-specific.
+
+If all EOProducts in the EOContainer have the same product type then the EOContainer name has this product type.
+
+If the EOProducts in the EOContainer have mixed processing levels then the processing level is replaced with XXX: e.g. S01SIWXXX
+
+If the EOProducts in the EOContainer have mixed instruments then the instrument is replaced with XXX: e.g. S01XXXSLC
+
+If the EOProducts in the EOContainer have mixed missions then the product type is SXXXXXXXX.
+
+The start datetime is the one of the earliest EOProduct in the EOContainer.
+
+The duration is the total one of all EOProducts in the EOContainer (max is 9999s).
+
+If the EOProducts in the EOContainer have mixed platform units then the platform unit is X.
+
+If the EOProducts in the EOContainer have mixed relative orbits then the orbit is XXX.
+
+If the EOProducts in the EOContainer have mixed timeline tags then the tag is X.
+
+
+The EOContainer contains at least the STAC Item elements:
+
+-	eopf:datastrip_id for Sentinel-2 and eopf:datatake_id for Sentinel-1
+
+-	Links: list of relative paths of all EOProducts inside the EOContainer
+
+-	Other metadata should at least provide eopf_category = eocontainer or eoproduct (if missing, it is an EOProduct by default).
+
+**Examples of EOContainer:**
+
+- Sentinel-1 EOContainer including different polarisations
+
+- Sentinel-1 Level-0 EOContainer for several burst EOProduct (of the same product:type)
+
+- Sentinel-2 Level-1 EOContainer for several UTM zone EOProduct (of the same product:type)
+
+
+
+
+
+
+
  

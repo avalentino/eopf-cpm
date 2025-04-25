@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import importlib
 import os
 import time
@@ -44,6 +58,11 @@ EOConfiguration().register_requested_parameter(
     description="validate outputs of units",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__validate_mode",
+    "STRUCTURE",
+    description="Validation mode : STRUCTURE/STAC",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",
     True,
     description="Use default filename when using folder outputs, else use product.name",
@@ -70,6 +89,12 @@ EOConfiguration().register_requested_parameter(
 )
 
 EOConfiguration().register_requested_parameter(
+    "triggering__error_policy",
+    "FAIL_FAST",
+    description="Error handling policy : default to exit at first error",
+)
+
+EOConfiguration().register_requested_parameter(
     "triggering__create_temporary",
     True,
     description="Create a temporary folder at startup available in EOTemporaryFolder singleton",
@@ -84,7 +109,6 @@ EOConfiguration().register_requested_parameter(
 
 @dataclass
 class ParsersResults:
-
     breakpoints: Optional[EOBreakPointParserResult]
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow

@@ -402,9 +402,9 @@ MMMSSSCCC 9 characters product type
 YYYYMMDDTHHMMSS acquisition start time (time of first instrumental
 measurement without milliseconds and microseconds) in ISO 8601 format
 
-UUUU acquisition duration in seconds, 0000..9999
+UUUU acquisition duration in seconds, 0000..9999 (9999 is used when the duration is more than 9999s)
 
-P platform, A, B, …
+P platform, A, B, C, …
 
 RRR relative orbit number or pass/track number for MWR&SRAL, 000..999
 

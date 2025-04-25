@@ -42,4 +42,4 @@ __all__ = [
     "EOLogging",
     "OpeningMode",
 ]
-__version__ = "2.5.6"
+__version__ = "2.5.7"

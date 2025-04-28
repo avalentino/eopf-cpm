@@ -13,12 +13,13 @@ from eopf.computing import merge
 from eopf.computing.merge import (
     OPEN_DATASET_KWARGS,
     open_and_combine_tiles,
-    sanity_check,
+    sanity_check
 )
 
+# todo recuperation
 FLAG_OPAQUE = 1
 FLAG_CIRRUS = 2
-FLAG_SNOW_ICE = 4
+FLAG_SNOW_ICE = 3
 
 def create_tile_da(
     x_length: int,
@@ -27,26 +28,50 @@ def create_tile_da(
     y_shift: int,
     resolution: int,
     value: Any,
-    name: str,
+    name: str
+) -> DataArray:
+
+    x = np.arange(0, x_length + 1, resolution) + x_shift
+    y = np.arange(0, y_length + 1, resolution) + y_shift
+
+    da = DataArray(
+        np.full((x.size, y.size), value),
+        coords={"x": x, "y": y},
+        name=name,
+    )
+
+    da = da.sortby("y", ascending=False)
+    da = da.chunk({dim: size // 2 for dim, size in da.sizes.items()})
+    da.attrs = {"foo": "foo", "timestamp": datetime.datetime.now().isoformat()}
+    return da
+
+
+def create_tile_l1c_classification_mask(
+        x_length: int,
+        y_length: int,
+        x_shift: int,
+        y_shift: int,
+        resolution: int,
+        value: Any,
+        name: str
 ) -> DataArray:
     x = np.arange(0, x_length + 1, resolution) + x_shift
     y = np.arange(0, y_length + 1, resolution) + y_shift
-    if name == "b00":
-        size = 10 if value == 0 else 20
-        opaque = np.full((size, x.size,), FLAG_OPAQUE)
-        cirrus = np.full((size, x.size), FLAG_CIRRUS)
-        snow = np.full((y.size - size * 2, x.size), FLAG_SNOW_ICE)
-        array = np.vstack((opaque, cirrus, snow))
-    else :
-        array = np.full((x.size, y.size), value)
+
+    size = 10 if value == 0 else 20
+    opaque = np.full((size, x.size,), FLAG_OPAQUE)
+    cirrus = np.full((size, x.size), FLAG_CIRRUS)
+    snow = np.full((y.size - size * 2, x.size), FLAG_SNOW_ICE)
+    array = np.vstack((opaque, cirrus, snow))
+
     da = DataArray(
         array,
-        coords={"x_dim": x, "y_dim": y},
+        coords={"x": x, "y": y},
         name=name,
     )
-    da = da.sortby("y_dim", ascending=False)
+
+    da = da.sortby("y", ascending=False)
     da = da.chunk({dim: size // 2 for dim, size in da.sizes.items()})
-    da.attrs = {"foo": "foo", "timestamp": datetime.datetime.now().isoformat()}
     return da
 
 
@@ -70,11 +95,11 @@ def input_dir(tmp_path: Path) -> str:
                 y_shift=y_shift,
                 resolution=50,
                 value=np.array(counter, dtype="uint8"),
-                name="foo",
+                name="foo"
             )
             da = da.expand_dims(foo_dim=[1, 2])
             ds = da.to_dataset()
-            ds["bar"] = da.mean(["x_dim", "y_dim"])
+            ds["bar"] = da.mean(["x", "y"])
             datatree_dict["/conditions/geometry"] = ds
 
             for resolution in (1, 2, 6):
@@ -85,7 +110,7 @@ def input_dir(tmp_path: Path) -> str:
                     y_shift=y_shift,
                     resolution=resolution,
                     value=float(counter),
-                    name="foo",
+                    name="foo"
                 )
                 ds = da.to_dataset()
                 datatree_dict[f"/measurements/reflectance/r{resolution}m"] = ds
@@ -99,9 +124,10 @@ def input_dir(tmp_path: Path) -> str:
                     y_shift=y_shift,
                     resolution=resolution,
                     value=np.array(counter, dtype="uint8"),
-                    name=f"foo_{resolution}m",
+                    name=f"foo_{resolution}m"
                 )
-                da = da.rename({dim: dim.replace("dim", f"{resolution}m") for dim in da.dims if isinstance(dim, str)})
+                da = da.rename(
+                    {dim: dim.replace(dim, f"{dim}_{resolution}m") for dim in da.dims if isinstance(dim, str)})
                 datasets.append(da.to_dataset())
             ds = xr.merge(datasets)
             datatree_dict["/quality"] = ds
@@ -176,18 +202,135 @@ def input_dir(tmp_path: Path) -> str:
 
 
 @pytest.fixture
+def input_dir_to_update(tmp_path: Path) -> str:
+    length = 1_200
+    y_shift = 0
+    path = tmp_path / "tiles"
+    path.mkdir()
+    counter = 0
+    for x_shift in [0, 1_050]:
+
+        counter += 1
+        datatree_dict = {}
+
+        # Geometry
+        da = create_tile_da(
+            x_length=length,
+            y_length=length,
+            x_shift=x_shift,
+            y_shift=y_shift,
+            resolution=50,
+            value=np.array(counter, dtype="uint8"),
+            name="foo"
+        )
+        da = da.expand_dims(foo_dim=[1, 2])
+        ds = da.to_dataset()
+        ds["bar"] = da.mean(["x", "y"])
+        datatree_dict["/conditions/geometry"] = ds
+
+
+        for resolution, band in ((10, "b02"), (20, "b05"), (60, "b01")):
+            da = create_tile_da(
+                x_length=length,
+                y_length=length,
+                x_shift=x_shift,
+                y_shift=y_shift,
+                resolution=resolution,
+                value=float(counter),
+                name="foo"
+            )
+            ds = da.to_dataset()
+
+            datatree_dict[f"/measurements/reflectance/r{resolution}m/{band}"] = ds
+
+        da = create_tile_l1c_classification_mask(
+            x_length=length,
+            y_length=length,
+            x_shift=x_shift,
+            y_shift=y_shift,
+            resolution=10,
+            value=counter,
+            name="b00"
+        )
+        ds = da.to_dataset()
+        datatree_dict["/conditions/mask/l1c_classification/r60m"] = ds
+
+
+        datasets = []
+        for resolution, band in ((10, "b02"), (20, "b05"), (60, "b01")):
+            da = create_tile_da(
+                x_length=length,
+                y_length=length,
+                x_shift=x_shift,
+                y_shift=y_shift,
+                resolution=resolution,
+                value=np.array(counter, dtype="uint8"),
+                name=f"foo_{resolution}m"
+            )
+            da = da.rename({dim: dim.replace(dim, f"{dim}{resolution}m") for dim in da.dims if isinstance(dim, str)})
+            datasets.append(da.to_dataset())
+        ds = xr.merge(datasets)
+        datatree_dict["/quality"] = ds
+
+
+        if counter % 2:
+            datatree_dict["/"] = Dataset(attrs={
+                "stac_discovery": {
+                    "id": counter,
+                    "properties": {
+                        "eo:cloud_cover": 0.0,
+                        "eo:snow_cover": 0.0,
+                        "eopf:image_size": []
+                    }
+                }
+            }
+            )
+        else:
+            datatree_dict["/"] = Dataset(attrs={
+                "stac_discovery": {
+                    "id": counter,
+                    "properties": {
+                        "eo:cloud_cover": 0.0,
+                        "eo:snow_cover": 0.0,
+                        "eopf:image_size": []
+                    }
+                }
+            }
+            )
+
+        dt = DataTree.from_dict(datatree_dict)
+        dt.to_zarr(path / f"tile_{counter:02d}.zarr")
+    return str(path)
+
+
+@pytest.fixture
 def dt(monkeypatch: MonkeyPatch, input_dir: str) -> DataTree:
     monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
-    return open_and_combine_tiles(input_dir)
+    return open_and_combine_tiles(input_dir, update_mode=False)
+
+@pytest.fixture
+def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree:
+    monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
+    return open_and_combine_tiles(input_dir_to_update, update_mode=True)
+
+
+@pytest.mark.unit
+def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
+    attrs_to_merge = dt_to_update["/"].attrs["stac_discovery"]
+    assert attrs_to_merge["id"] == "new id"
+    assert attrs_to_merge["properties"]["eo:cloud_cover"] == 31.858407079646017 # todo mask no data
+    assert attrs_to_merge["properties"]["eo:snow_cover"] == 68.14159292035397 # todo mask no data
+    assert attrs_to_merge["properties"]["eopf:image_size"] == [{'columns': 226, 'name': 'bands 02, 03, 04, 08', 'rows': 121, 'start_offset': 0, 'track_offset': 0}, {'columns': 114, 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': 121, 'start_offset': 0, 'track_offset': 0}, {'columns': 38, 'name': 'bands 01, 09, 10', 'rows': 121, 'start_offset': 0, 'track_offset': 0}]
+
 
 
 @pytest.mark.unit
 def test_merge_geometry(dt: DataTree) -> None:
     ds = dt["/conditions/geometry"]
-    assert set(ds.variables) == {"x_dim", "foo", "y_dim", "foo_dim"}
+    assert set(ds.variables) == {"x", "foo", "y", "foo_dim"}
 
     da = ds["foo"]
-    assert da.sizes == {"foo_dim": 2, "x_dim": 46, "y_dim": 43}
+    assert da.sizes == {"foo_dim": 2, "x": 46, "y": 43}
 
     x_index = 23
     y_index = 21
@@ -202,9 +345,9 @@ def test_merge_missing_tile(monkeypatch: MonkeyPatch, input_dir: str) -> None:
     monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
     shutil.rmtree(f"{input_dir}/tile_01.zarr")
     with pytest.raises(ValueError, match="hypercube"):
-        open_and_combine_tiles(input_dir)
+        open_and_combine_tiles(input_dir, update_mode = False)
 
-    dt = open_and_combine_tiles(input_dir, allow_missing_tiles=True)
+    dt = open_and_combine_tiles(input_dir, allow_missing_tiles=True, update_mode = False)
     da = dt["/conditions/geometry"]["foo"]
 
     x_index = 23
@@ -220,15 +363,15 @@ def test_merge_missing_tile(monkeypatch: MonkeyPatch, input_dir: str) -> None:
 def test_merge_resolution_separated(dt: DataTree, resolution: int) -> None:
     da = dt[f"/measurements/reflectance/r{resolution}m"]["foo"]
 
-    x_index = da.sizes["x_dim"] // 2
-    y_index = da.sizes["y_dim"] // 2
+    x_index = da.sizes["x"] // 2
+    y_index = da.sizes["y"] // 2
     assert (da[:x_index, :y_index] == 1).all()
     assert (da[:x_index, y_index:] == 2).all()
     assert (da[x_index:, :y_index] == 3).all()
     assert (da[x_index:, y_index:] == 4).all()
 
-    assert (da["x_dim"].diff("x_dim") == resolution).all()
-    assert (da["y_dim"].diff("y_dim") == resolution).all()
+    assert (da["x"].diff("x") == resolution).all()
+    assert (da["y"].diff("y") == resolution).all()
 
 
 @pytest.mark.unit

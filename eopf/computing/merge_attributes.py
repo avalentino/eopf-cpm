@@ -2,13 +2,14 @@ import numpy as np
 from dateutil.parser import parse
 from datetime import timezone, datetime
 from typing import Any
+from xarray import DataTree
 
 from eopf import EOLogging
 logger = EOLogging().get_logger("eopf.computing.merge")
 
 FLAG_OPAQUE = 1
 FLAG_CIRRUS = 2
-FLAG_SNOW_ICE = 4
+FLAG_SNOW_ICE = 3
 
 
 SPECIFIC_ATTRS = [
@@ -182,3 +183,88 @@ def fun_combine_attrs(tiles_attrs, context):
                     logger.debug (f"   {key} error")
 
     return output
+
+
+def compute_clouds_snow_cover(dt: DataTree) -> (float, float):
+    """
+    Compute cloud and snow cover from l1c_classification mask
+
+    @param dt: input datatree
+    @return cloud cover (%), snow cover (%)
+    """
+    array = dt["/conditions/mask/l1c_classification/r60m"].data_vars["b00"]
+    image_length = array.shape[0] * array.shape[1]
+    unique, counts = np.unique(array, return_counts=True)
+    count_flag = dict(zip(unique, counts))
+    cloud_percentage = (count_flag[FLAG_OPAQUE] + count_flag[FLAG_CIRRUS]) / image_length * 100
+    snow_percentage = count_flag[FLAG_SNOW_ICE] / image_length * 100
+    # todo mask no data
+    return cloud_percentage, snow_percentage
+
+
+def get_sun_angles(dt: DataTree) -> (float, float):
+    """
+    Compute azimuth and zenith angles mean
+
+    @param dt: input datatree
+    @return azimuth and zenith angles (degrees)
+    """
+    sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
+    sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
+    type_angles = sun_angles_data.angle
+    dict_angles = {}
+    for a, angle in enumerate(type_angles):
+        dict_angles[angle.values.tolist()] = np.mean(sun_angles_data[a].values)
+    return dict_angles["azimuth"], dict_angles["zenith"] # todo
+
+
+def get_image_size_info(dt) -> list:
+    """
+    Compute output image size by resolution
+
+    @param dt: input datatree
+    @return dict with angles values (degrees)
+    """
+    image_size = []
+    b02 = dt["/measurements/reflectance/r10m/b02"]
+    image_size.append({'columns': len(b02.x), 'name': 'bands 02, 03, 04, 08', 'rows': len(b02.y),
+                            'start_offset': int(b02.x.values[0]), 'track_offset': int(b02.y.values[0])})
+
+    b05 = dt["/measurements/reflectance/r20m/b05"]
+    image_size.append({'columns': len(b05.x), 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': len(b02.y),
+                            'start_offset': int(b05.x.values[0]), 'track_offset': int(b05.y.values[0])})
+
+    b01 = dt["/measurements/reflectance/r60m/b01"]
+    image_size.append({'columns': len(b01.x), 'name': 'bands 01, 09, 10', 'rows': len(b02.y),
+                            'start_offset': int(b01.x.values[0]), 'track_offset': int(b01.y.values[0])})
+    return image_size
+
+
+def update_attrib(dt: DataTree) -> DataTree:
+    """
+    Update attribute with merged data
+
+    @param ds: DataTree
+    @return new DataTree with updated attributes
+    """
+
+    # general information
+    dt.attrs["stac_discovery"]["id"] = "new id"
+
+    # angles azimuth/zenith
+    #dict_angles = get_sun_angles(dt)
+    #dt.attrs["other_metadata"]["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] = dict_angles["azimuth"]
+    #dt.attrs["other_metadata"]["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] = dict_angles["zenith"]
+
+    # cloud and snow cover
+    cloud_percentage, snow_percentage = compute_clouds_snow_cover(dt)
+    dt.attrs["stac_discovery"]["properties"]["eo:cloud_cover"] = cloud_percentage
+    dt.attrs["stac_discovery"]["properties"]["eo:snow_cover"] = snow_percentage
+
+    # image size / resolution
+    dict_image_size = get_image_size_info(dt)
+    dt.attrs["stac_discovery"]["properties"]["eopf:image_size"] = dict_image_size
+
+    return dt
+
+

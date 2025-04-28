@@ -6,7 +6,7 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
-from eopf.computing.merge_attributes import fun_combine_attrs
+from eopf.computing.merge_attributes import fun_combine_attrs, update_attrib
 
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
@@ -161,7 +161,7 @@ def _preprocess(ds: Dataset, slicers: dict[str, dict[str, slice]]) -> Dataset:
 # ----------------------------------------
 
 
-def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) -> DataTree:
+def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, update_mode = True) -> DataTree:
     """
     Opens and combines multiple spatial tiles into a single hierarchical DataTree.
 
@@ -237,7 +237,11 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
             chunks.update(da.encoding["preferred_chunks"])
         output_dict[group] = ds.chunk(chunks)
 
-    return DataTree.from_dict(output_dict)
+    dt = DataTree.from_dict(output_dict)
+    if update_mode :
+        dt = update_attrib(dt)
+
+    return dt
 
 
 # ----------------------------------------

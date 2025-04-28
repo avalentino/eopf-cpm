@@ -6,6 +6,7 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
+from eopf.computing.merge_attributes import fun_combine_attrs
 
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
@@ -49,9 +50,13 @@ GEOMETRY_GROUP = "/conditions/geometry"
 # Attributes to ignore when comparing metadata
 INCONSISTENT_ATTRS = [
     "other_metadata",
+    "other_metadata4",
     "stac_discovery",
+    "coordinates",
     "proj:bbox",
     "proj:transform",
+    "sun_angles",
+    "proj:shape"
 ]
 
 
@@ -193,6 +198,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
             )
             for path in paths
         ]
+        attrs = []
         # Define merge options
         merge_kwargs: MergeKwargs = {
             "compat": "identical",
@@ -204,7 +210,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
                 if allow_missing_tiles
                 else None
             ),
-            "combine_attrs": "drop_conflicts",
+            "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, tiles[0])
         }
 
         # Process each resolution separately
@@ -273,19 +279,26 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
             for dim in ds.dims:
                 if not isinstance(dim, str) or dim[0] not in ("x", "y"):
                     continue
+
                 (delta,) = set(ds[dim].diff(dim).values)
                 digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
                 if not delta == int(digits):
                     raise Exception("")
 
         # Attributes
-        if not ds.attrs == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
-            raise Exception("")
+        ds_attrs_attrs_cons =  {k: v for k, v in ds.attrs.items() if k not in INCONSISTENT_ATTRS}
+        ds_tiles_attrs_attrs_cons =  {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
+
+        if not ds_attrs_attrs_cons == ds_tiles_attrs_attrs_cons:
+             raise Exception("")
+
         for var, da in ds.variables.items():
             da_tile = ds_tile[var]
             if not da.dtype == da_tile.dtype:
                 raise Exception("")
-            if not da.attrs == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+            da_attrs_attrs_cons = {k: v for k, v in da.attrs.items() if k not in INCONSISTENT_ATTRS}
+            da_tiles_attrs_attrs_cons = {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
+            if not da_attrs_attrs_cons == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
                 raise Exception("")
 
 
@@ -304,3 +317,4 @@ def sanity_check(input_dir: str, dt: DataTree | None = None) -> None:
         dt = open_and_combine_tiles(input_dir)
     for path in Path(input_dir).iterdir():
         _sanity_check(path, dt)
+    return dt

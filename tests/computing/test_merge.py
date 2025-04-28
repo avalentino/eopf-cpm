@@ -16,6 +16,9 @@ from eopf.computing.merge import (
     sanity_check,
 )
 
+FLAG_OPAQUE = 1
+FLAG_CIRRUS = 2
+FLAG_SNOW_ICE = 4
 
 def create_tile_da(
     x_length: int,
@@ -28,8 +31,16 @@ def create_tile_da(
 ) -> DataArray:
     x = np.arange(0, x_length + 1, resolution) + x_shift
     y = np.arange(0, y_length + 1, resolution) + y_shift
+    if name == "b00":
+        size = 10 if value == 0 else 20
+        opaque = np.full((size, x.size,), FLAG_OPAQUE)
+        cirrus = np.full((size, x.size), FLAG_CIRRUS)
+        snow = np.full((y.size - size * 2, x.size), FLAG_SNOW_ICE)
+        array = np.vstack((opaque, cirrus, snow))
+    else :
+        array = np.full((x.size, y.size), value)
     da = DataArray(
-        np.full((x.size, y.size), value),
+        array,
         coords={"x_dim": x, "y_dim": y},
         name=name,
     )
@@ -95,7 +106,69 @@ def input_dir(tmp_path: Path) -> str:
             ds = xr.merge(datasets)
             datatree_dict["/quality"] = ds
 
-            datatree_dict["/"] = Dataset(attrs={"foo": "foo", "timestamp": datetime.datetime.now().isoformat()})
+
+            if counter % 2:
+                datatree_dict["/"] = Dataset(attrs={
+                    "test_string_ok": "abc",
+                    "test_list_ok": ["abc", "def"],
+                    "differents_values": {
+                        "test_int": 2,
+                        "test_float": 1.5,
+                        "test_string_ok": "abc",
+                        "test_string_nok": "abc",
+                        "test_date": "2025-02-19T12:04:05.890464Z",
+                        "test_list_ok": ["abc", "def"],
+                        "test_list_ko1": ["abc", "def"],
+                        "test_list_ko2": ["abc", "def"],
+                        "dict_other": {
+                            "dict_str": "xyz",
+                            "dict_list": [{"dict_list_str": "test1"}]  # , {"dict_list_str_ko":  "test1"}]
+                        },
+                        "bbox": [399960.0, 6790200.0, 509760.0, 6900000.0],
+                        "coordinates": [[[0, 0], [x_shift + y_shift, 0], [x_shift + y_shift, x_shift + y_shift],
+                                         [0, x_shift + y_shift], [0, 0]]]
+                    },
+                    "no_correspondance_1": "test",
+                    "stac_discovery": {
+                        "id": counter,
+                        "properties": {
+                            "eo:cloud_cover": 0.0,
+                            "eo:snow_cover": 0.0,
+                            "eopf:image_size": []
+                        }
+                    }
+                }
+                )
+            else:
+                datatree_dict["/"] = Dataset(attrs={
+                    "test_string_ok": "abc",
+                    "test_list_ok": ["abc", "def"],
+                    "differents_values": {
+                        "test_int": 3,
+                        "test_float": 3.5,
+                        "test_string_nok": "def",
+                        "test_date": "2025-02-19T14:04:05.890464Z",
+                        "test_list_ko1": ["abc", "def", "ghi"],
+                        "test_list_ko2": ["def", "def"],
+                        "dict_other": {
+                            "dict_str": "xyz",
+                            "dict_list": [{"dict_list_str": "test1"}]  # , {"dict_list_str_ko":  "test2"}]
+                        },
+                        "bbox": [399960.0, 6890220.0, 509760.0, 7000020.0],
+                        "coordinates": [[[0, 0], [x_shift + y_shift, 0], [x_shift + y_shift, x_shift + y_shift],
+                                         [0, x_shift + y_shift], [0, 0]]]
+                    },
+                    "no_correspondance_2": "test",
+                    "stac_discovery": {
+                        "id": counter,
+                        "properties": {
+                            "eo:cloud_cover": 0.0,
+                            "eo:snow_cover": 0.0,
+                            "eopf:image_size": []
+                        }
+                    }
+                }
+                )
 
             dt = DataTree.from_dict(datatree_dict)
             dt.to_zarr(path / f"tile_{counter:02d}.zarr")
@@ -180,8 +253,26 @@ def test_merge_resolution_mixed(dt: DataTree, resolution: int) -> None:
 
 @pytest.mark.unit
 def test_merge_attrs(dt: DataTree) -> None:
-    assert dt["/"].attrs == {"foo": "foo"}
-    assert dt["/conditions/geometry"]["foo"].attrs == {"foo": "foo"}
+    assert dt["/"].attrs["test_string_ok"] == "abc"
+    assert dt["/"].attrs["test_list_ok"] == ["abc", "def"]
+
+    attrs_to_merge = dt["/"].attrs["differents_values"]
+    assert attrs_to_merge["test_int"] == 2
+    assert attrs_to_merge["test_float"] == 2.5
+    assert attrs_to_merge["test_string_nok"] == None
+    assert attrs_to_merge["test_date"] == "2025-02-19T13:04:05.890464Z"
+    assert attrs_to_merge["test_list_ko1"] == []
+    assert attrs_to_merge["test_list_ko2"] == []
+    assert attrs_to_merge["dict_other"]["dict_str"] == "xyz"
+    assert attrs_to_merge["dict_other"]["dict_list"][0]["dict_list_str"] == "test1"
+    assert "dict_list_str_ko" not in attrs_to_merge["dict_other"]["dict_list"][0]
+    assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0,7000020.0]
+    assert attrs_to_merge["coordinates"] == [[[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
+                                            [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
+                                            [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
+                                            [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]]]
+    assert "no_correspondance_1" not in dt["/"].attrs
+    assert "no_correspondance_2" not in dt["/"].attrs
 
 
 @pytest.mark.unit
@@ -189,8 +280,12 @@ def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTr
     with pytest.raises(Exception):
         sanity_check(input_dir, dt)
 
-    monkeypatch.setattr(merge, "INCONSISTENT_ATTRS", ["timestamp"])
+    # list all keys with differents values
+    inconsistent_attrs = ["differents_values", "stac_discovery", "no_correspondance_1", "no_correspondance_2", "timestamp"]
+    monkeypatch.setattr(merge, "INCONSISTENT_ATTRS", inconsistent_attrs)
     sanity_check(input_dir, dt)
+
+
 
 
 @pytest.mark.unit

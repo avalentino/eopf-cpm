@@ -23,7 +23,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 10m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 10m in meters from up-left pixel",
                     "dimensions": "y_10m",
                     "dtype": "<f4"
                 },
@@ -41,7 +41,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 10m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 10m in meters from up-left pixel",
                     "dimensions": "x_10m",
                     "dtype": "<f4"
                 },
@@ -59,7 +59,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 20m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 20m in meters from up-left pixel",
                     "dimensions": "y_20m",
                     "dtype": "<f4"
                 },
@@ -77,7 +77,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 20m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 20m in meters from up-left pixel",
                     "dimensions": "x_20m",
                     "dtype": "<f4"
                 },
@@ -95,7 +95,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 60m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 60m in meters from up-left pixel",
                     "dimensions": "y_60m",
                     "dtype": "<f4"
                 },
@@ -113,7 +113,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 60m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 60m in meters from up-left pixel",
                     "dimensions": "x_60m",
                     "dtype": "<f4"
                 },
@@ -269,7 +269,7 @@
         {
             "short_name": "b01_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b01_60m",
+            "target_path": "/measurements/reflectances_60m/b01",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -299,7 +299,7 @@
         {
             "short_name": "b02_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b02_10m",
+            "target_path": "/measurements/reflectances_10m/b02",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -329,7 +329,7 @@
         {
             "short_name": "b03_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B03.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b03_10m",
+            "target_path": "/measurements/reflectances_10m/b03",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -359,7 +359,7 @@
         {
             "short_name": "b04_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B04.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b04_10m",
+            "target_path": "/measurements/reflectances_10m/b04",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -389,7 +389,7 @@
         {
             "short_name": "b05_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b05_20m",
+            "target_path": "/measurements/reflectances_20m/b05",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -419,7 +419,7 @@
         {
             "short_name": "b06_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B06.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b06_20m",
+            "target_path": "/measurements/reflectances_20m/b06",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -449,7 +449,7 @@
         {
             "short_name": "b07_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B07.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b07_20m",
+            "target_path": "/measurements/reflectances_20m/b07",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -479,7 +479,7 @@
         {
             "short_name": "b08_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B08.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b08_10m",
+            "target_path": "/measurements/reflectances_10m/b08",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -509,7 +509,7 @@
         {
             "short_name": "b8a_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B8A.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b8a_20m",
+            "target_path": "/measurements/reflectances_20m/b8a",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -539,7 +539,7 @@
         {
             "short_name": "b09_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b09_60m",
+            "target_path": "/measurements/reflectances_60m/b09",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -569,7 +569,7 @@
         {
             "short_name": "b10_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B10.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b10_60m",
+            "target_path": "/measurements/reflectances_60m/b10",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -599,7 +599,7 @@
         {
             "short_name": "b11_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B11.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b11_20m",
+            "target_path": "/measurements/reflectances_20m/b11",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -629,7 +629,7 @@
         {
             "short_name": "b12_20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B12.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b12_20m",
+            "target_path": "/measurements/reflectances_20m/b12",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -669,7 +669,7 @@
                         4
                     ],
                     "flag_meanings": "opaque cirrus snow_ice",
-                    "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
+                    "long_name": "cloud classification bitmask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m"
                 },

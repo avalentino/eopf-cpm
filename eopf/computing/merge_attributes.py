@@ -216,15 +216,15 @@ def get_sun_angles(dt: DataTree) -> (float, float):
     Compute azimuth and zenith angles mean
 
     @param dt: input datatree
-    @return azimuth and zenith angles (degrees)
+    @return zenith and azimuth angles (degrees)
     """
-    sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
     sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
     type_angles = sun_angles_data.angle
     dict_angles = {}
+
     for a, angle in enumerate(type_angles):
         dict_angles[angle.values.tolist()] = np.mean(sun_angles_data[a].values)
-    return dict_angles["azimuth"], dict_angles["zenith"] # todo
+    return dict_angles["zenith"], dict_angles["azimuth"]
 
 
 def get_image_size_info(dt) -> list:
@@ -258,12 +258,12 @@ def update_attrib(dt: DataTree) -> DataTree:
     """
 
     # general information
-    dt.attrs["stac_discovery"]["id"] = "new id"
+    dt.attrs["stac_discovery"]["id"] = "" # todo
 
     # angles azimuth/zenith
-    #dict_angles = get_sun_angles(dt)
-    #dt.attrs["other_metadata"]["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] = dict_angles["azimuth"]
-    #dt.attrs["other_metadata"]["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] = dict_angles["zenith"]
+    zenith_angle, azimuth_angle = get_sun_angles(dt)
+    dt.attrs["other_metadata"]["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] = azimuth_angle
+    dt.attrs["other_metadata"]["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] = zenith_angle
 
     # cloud and snow cover
     cloud_percentage, snow_percentage = compute_clouds_snow_cover(dt)

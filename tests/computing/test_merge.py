@@ -304,7 +304,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
         datatree_dict["/conditions/mask/l1c_classification/r60m"] = ds
 
         datasets = []
-        for resolution, band in ((10, "b02"), (20, "b05"), (60, "b01")):
+        for resolution in (10, 20, 60):
             da = create_tile_da(
                 x_length=length,
                 y_length=length,

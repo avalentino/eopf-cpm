@@ -76,7 +76,7 @@ def specific_treatment_values(key: str, values_key: list[Any] | Any) -> list[Any
     @return merged value | None
     """
     output_value = None
-    if "bbox" in key and isinstance(values_key[0][key], (int, float, complex)):
+    if "bbox" in key and isinstance(values_key[0][0], (int, float, complex)):
         values_key = np.array(values_key)
         x = values_key[:, [0, 2]].flatten()
         y = values_key[:, [1, 3]].flatten()

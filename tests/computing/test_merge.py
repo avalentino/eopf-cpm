@@ -10,16 +10,17 @@ from pytest import MonkeyPatch
 from xarray import DataArray, Dataset, DataTree, open_datatree
 
 from eopf.computing import merge
+
 from eopf.computing.merge import (
     OPEN_DATASET_KWARGS,
     open_and_combine_tiles,
     sanity_check
 )
 
-# todo recuperation
+FLAG_NODATA = 0
 FLAG_OPAQUE = 1
 FLAG_CIRRUS = 2
-FLAG_SNOW_ICE = 3
+FLAG_SNOW_ICE = 4
 
 def create_tile_da(
     x_length: int,
@@ -60,9 +61,10 @@ def create_tile_l1c_classification_mask(
 
     size = 10 if value == 0 else 20
     opaque = np.full((size, x.size,), FLAG_OPAQUE)
-    cirrus = np.full((size, x.size), FLAG_CIRRUS)
-    snow = np.full((y.size - size * 2, x.size), FLAG_SNOW_ICE)
-    array = np.vstack((opaque, cirrus, snow))
+    cirrus = np.full((size, x.size,), FLAG_CIRRUS)
+    snow = np.full((size, x.size), FLAG_SNOW_ICE)
+    nodata = np.full((y.size - size * 3, x.size), FLAG_NODATA)
+    array = np.vstack((opaque, cirrus, snow, nodata))
 
     da = DataArray(
         array,
@@ -71,6 +73,7 @@ def create_tile_l1c_classification_mask(
     )
 
     da = da.sortby("y", ascending=False)
+    da.attrs = {"flag_masks": [FLAG_OPAQUE, FLAG_CIRRUS, FLAG_SNOW_ICE], "flag_meanings": ["OPAQUE", "CIRRUS", "SNOW_ICE"]}
     da = da.chunk({dim: size // 2 for dim, size in da.sizes.items()})
     return da
 
@@ -318,8 +321,8 @@ def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree
 def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     attrs_to_merge = dt_to_update["/"].attrs["stac_discovery"]
     assert attrs_to_merge["id"] == "new id"
-    assert attrs_to_merge["properties"]["eo:cloud_cover"] == 31.858407079646017 # todo mask no data
-    assert attrs_to_merge["properties"]["eo:snow_cover"] == 68.14159292035397 # todo mask no data
+    assert attrs_to_merge["properties"]["eo:cloud_cover"] == 31.858407079646017
+    assert attrs_to_merge["properties"]["eo:snow_cover"] == 17.699115044247787
     assert attrs_to_merge["properties"]["eopf:image_size"] == [{'columns': 226, 'name': 'bands 02, 03, 04, 08', 'rows': 121, 'start_offset': 0, 'track_offset': 0}, {'columns': 114, 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': 121, 'start_offset': 0, 'track_offset': 0}, {'columns': 38, 'name': 'bands 01, 09, 10', 'rows': 121, 'start_offset': 0, 'track_offset': 0}]
 
 

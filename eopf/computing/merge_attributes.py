@@ -7,10 +7,6 @@ from xarray import DataTree
 from eopf import EOLogging
 logger = EOLogging().get_logger("eopf.computing.merge")
 
-FLAG_OPAQUE = 1
-FLAG_CIRRUS = 2
-FLAG_SNOW_ICE = 3
-
 
 SPECIFIC_ATTRS = [
     "proj:bbox",
@@ -190,15 +186,28 @@ def compute_clouds_snow_cover(dt: DataTree) -> (float, float):
     Compute cloud and snow cover from l1c_classification mask
 
     @param dt: input datatree
-    @return cloud cover (%), snow cover (%)
+    @return cloud cover (opaque + cirrus) (%), snow cover (%)
     """
     array = dt["/conditions/mask/l1c_classification/r60m"].data_vars["b00"]
     image_length = array.shape[0] * array.shape[1]
+
     unique, counts = np.unique(array, return_counts=True)
     count_flag = dict(zip(unique, counts))
-    cloud_percentage = (count_flag[FLAG_OPAQUE] + count_flag[FLAG_CIRRUS]) / image_length * 100
-    snow_percentage = count_flag[FLAG_SNOW_ICE] / image_length * 100
-    # todo mask no data
+
+    flags = array.attrs["flag_masks"]
+    flag_meanings = array.attrs["flag_meanings"]
+
+    FLAG_OPAQUE = flags[flag_meanings.index("OPAQUE")]
+    FLAG_CIRRUS = flags[flag_meanings.index("CIRRUS")]
+    FLAG_SNOW_ICE = flags[flag_meanings.index("SNOW_ICE")]
+
+    count_opaque = count_flag[FLAG_OPAQUE] if FLAG_OPAQUE in count_flag else 0
+    count_cirrus = count_flag[FLAG_CIRRUS] if FLAG_CIRRUS in count_flag else 0
+    count_snow = count_flag[FLAG_SNOW_ICE] if FLAG_SNOW_ICE in count_flag else 0
+
+    cloud_percentage = (count_opaque + count_cirrus) / image_length * 100
+    snow_percentage = count_snow / image_length * 100
+
     return cloud_percentage, snow_percentage
 
 

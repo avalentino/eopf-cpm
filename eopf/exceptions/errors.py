@@ -114,6 +114,10 @@ class DaskClusterNotFound(ExceptionWithExitCode):
     """When the dask gateway cluster requested is not available"""
 
 
+class DaskComputingError(ExceptionWithExitCode):
+    """When a dask computation has gone wrong"""
+
+
 class SingleThreadProfilerError(ExceptionWithExitCode):
     """When the single_thread_profiler raises any error"""
 

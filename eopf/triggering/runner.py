@@ -39,6 +39,7 @@ from eopf.triggering.interfaces import (
 from eopf.triggering.parsers.breakpoint_parser import EOBreakPointParser
 from eopf.triggering.parsers.config_parser import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.env_variable_parser import EOEnvVarParser
 from eopf.triggering.parsers.external_module_import_parser import (
     EOExternalModuleImportParser,
 )
@@ -109,6 +110,7 @@ EOConfiguration().register_requested_parameter(
 
 @dataclass
 class ParsersResults:
+    env_vars: dict[str, str]
     breakpoints: Optional[EOBreakPointParserResult]
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow
@@ -171,13 +173,13 @@ class EORunner(ABC):
         else:
             dask_context = parsers_results.dask_context
 
-        with dask_context:
+        with dask_context as dc:
             if dask_context is not None:
                 self.logger.info(f"Dask context : {dask_context}")
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
                 self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
 
-            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, parsers_results.eoqc_config)
+            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, dc, parsers_results.eoqc_config)
 
             # Wait to let the user check the local dask dashboard
             self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
@@ -214,8 +216,16 @@ class EORunner(ABC):
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
         EOConfiguration().clear_loaded_configurations()
+        # load the env vars
+        result = EOProcessParser(EOEnvVarParser).parse(payload)
+        env_vars = result["environment"]
+        BLOCKED_KEYS = {"PATH", "LD_LIBRARY_PATH", "HOME"}
+        for key, var in env_vars.items():
+            if key in BLOCKED_KEYS:
+                raise ValueError(f"Setting venv {key} is not allowed")
+            os.environ[key] = str(var)
 
-        # first load the config
+        # load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]
         # register the provided configuration files
@@ -269,6 +279,7 @@ class EORunner(ABC):
         eoqc_config = result["eoqc"]
 
         return ParsersResults(
+            env_vars=env_vars,
             breakpoints=breakpoints,
             general_config=general_config,
             processing_workflow=processing_workflow,

@@ -194,8 +194,11 @@ The payload data is a yaml file that follows the below pattern, the following ya
         threads_per_worker : 1
       # All these parameters are directly given to the dask client constructor : https://distributed.dask.org/en/stable/api.html#distributed.Client
       client_config: {}
-      # Activate the dask performance report file writing in this file
+      # Optional: Activate the dask performance report file writing in this file
       performance_report_file: report.html
+      # Optional : Set config on dask side, dict same as in dask.config.set
+      dask_config:
+        distributed.worker.local_directory: "~/eopf/output"
     # > logging : Any logging file(s) to load to the EOLogging facility
     logging: # Optional
       - "$EOPF_ROOT/logging/conf/default.json"
@@ -214,6 +217,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
       config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
       additional_config_folders:
       - "./config" # Optional
+    environment: # Optional : set environment variables before starting dask
+      DASK_ROOT_CONFIG : "~/.eopf/dask_config"
 
 
 and the component respects the following rules:

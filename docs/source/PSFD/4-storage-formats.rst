@@ -876,6 +876,9 @@ The EOContainer name uses the same naming convention as EOProduct:
 MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[_Z*]
 where Z* is mission-specific.
 
+In the following text, the character "X" is used for the sake of reading clarity, 
+however, in the real file names, "X" is "_".
+
 If all EOProducts in the EOContainer have the same product type then the EOContainer name has this product type.
 
 If the EOProducts in the EOContainer have mixed processing levels then the processing level is replaced with XXX: e.g. S01SIWXXX
@@ -905,11 +908,11 @@ The EOContainer contains at least the STAC Item elements:
 
 **Examples of EOContainer:**
 
-- Sentinel-1 EOContainer including different polarisations
+- Sentinel-1 EOContainer including different polarisations (of the same product:type)
 
-- Sentinel-1 Level-0 EOContainer for several burst EOProduct (of the same product:type)
+- Sentinel-1 Level-0 EOContainer for several burst EOProducts (of the same product:type)
 
-- Sentinel-2 Level-1 EOContainer for several UTM zone EOProduct (of the same product:type)
+- Sentinel-2 Level-1 EOContainer for several UTM zone EOProducts (of the same product:type)
 
 
 

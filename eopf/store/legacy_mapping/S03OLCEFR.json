@@ -134,7 +134,7 @@
                     "dimensions": "rows columns",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -159,7 +159,7 @@
                     "dimensions": "rows columns",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -296,7 +296,7 @@
                     "dimensions": "tp_rows tp_columns",
                     "standard_name": "latitude",
                     "units": "degrees_north",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -359,7 +359,7 @@
                     "dimensions": "tp_rows tp_columns",
                     "standard_name": "longitude",
                     "units": "degrees_east",
-                    "dtype": "<f8"
+                    "dtype": "<i8"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

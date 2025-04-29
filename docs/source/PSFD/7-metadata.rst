@@ -356,7 +356,7 @@ The mandatory elements are:
  - sat:relative_orbit (necessary for the product name)
  - sat:absolute_orbit
  - sat:orbit_state
- 
+
 
 7.1.2     Product type-specific and non-discovery metadata
 **********************************************************
@@ -376,9 +376,9 @@ format is used to implement a homogeneous data structure.
 These metadata are grouped inside **other_metadata** structure at the same
 level as **discovery_metadata** in the EOPF product.
 
-The other metadata element **eopf_category** is recommanded to differentiate 
-EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer". 
-If it is not provided, the EOPF-CPM considers an EOProduct by default.  
+The other metadata element **eopf_category** is recommanded to differentiate
+EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer".
+If it is not provided, the EOPF-CPM considers an EOProduct by default.
 
 Table 7-1-2-a: Additional metadata attributes
 

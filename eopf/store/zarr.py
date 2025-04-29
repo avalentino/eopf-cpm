@@ -651,9 +651,8 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                # TMP FIX: untill short_name update
-                # prod.clean_short_names_in_variables()
-                # prod.dump_short_names_to_variables()
+                prod.clean_short_names_in_variables()
+                prod.dump_short_names_to_variables()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
             else:
                 # Nested container

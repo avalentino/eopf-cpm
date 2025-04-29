@@ -179,7 +179,10 @@ class XMLAnglesAccessor(EOReadOnlyAccessor):
             # Recover information about each element in xpath's output (bandId, detectorId, data)
             for element in xpath_result:
                 # Get bandId and detectorID from parentID (i.e azimuth / zenith)
-                parent_node = element.getparent().getparent().attrib
+                try:
+                    parent_node = element.getparent().getparent().attrib  # type: ignore
+                except Exception as err:
+                    raise KeyError(f"Can NOT identify parent node of {element} due to: {err}")
                 band, detector = map(int, parent_node.values())
                 detectors_set.add(detector)
                 bands_set.add(band)
@@ -1049,13 +1052,14 @@ class NDimensionalXPath:
         ----------
         list[lxml.etree._ElementTree]
         """
+
         if len(xpath_list) == 1:
             # return [elem.xpath(xpath_list[0]) for elem in elem_list]
             return [
-                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list
+                extracted[0] if len(extracted := elem.xpath(xpath_list[0])) == 1 else extracted for elem in elem_list  # type: ignore # noqa
             ]
         else:
-            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
+            return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]  # type: ignore # noqa
 
     def _expand_array_nodes(self, sep: Optional[str] = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.
@@ -1066,30 +1070,30 @@ class NDimensionalXPath:
             Separator used to expand the textual content of each XML element
         """
         for idx, elem in self.enumerate():
-            if "count" in elem.attrib:
-                split_array = elem.text.split(sep)
-                self[idx] = []
+            if "count" in elem.attrib:  # type: ignore
+                split_array = elem.text.split(sep)  # type: ignore
+                self[idx] = []  # type: ignore
                 for value in split_array:
-                    new_el = lxml.etree.Element(elem.tag)
+                    new_el = lxml.etree.Element(elem.tag)  # type: ignore
                     new_el.text = value
-                    self[idx].append(new_el)
+                    self[idx].append(new_el)  # type: ignore
 
     def __getitem__(self, key: Sequence[int]) -> lxml.etree._ElementTree:
         to_ret = self._list[key[0]]
         for idx in key[1:]:
-            to_ret = to_ret[idx]
+            to_ret = to_ret[idx]  # type: ignore
         return to_ret
 
     def __setitem__(self, key: Sequence[int], value: lxml.etree._ElementTree) -> None:
         last_list = self._list
         while len(key) > 1:
-            last_list = last_list[key[0]]
+            last_list = last_list[key[0]]  # type: ignore
             key = key[1:]
         last_list[key[0]] = value
 
     def __iter__(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
         self._gen = self.enumerate()
-        return self
+        return self  # type: ignore
 
     def __next__(self) -> lxml.etree._ElementTree:
         next_idx, next_val = next(self._gen)
@@ -1188,7 +1192,7 @@ class NDimensionalXPath:
         array = np.full(shape, default_value, dtype=type_str)
         for index, value in self.enumerate():
             array_index = np.pad(index, (0, len(shape) - len(index)))
-            array[tuple(array_index)] = decode_function(value)
+            array[tuple(array_index)] = decode_function(value)  # type: ignore
         return array
 
 
@@ -1278,19 +1282,19 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
         elif self._target_type["name"] == "datetime64[us]":
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
         elif self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)
+            return lambda x: np.int32(x.text)  # type: ignore
 
         elif self._target_type["name"] == "bool":
             return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
@@ -1464,19 +1468,19 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
         elif self._target_type["name"] == "datetime64[us]":
-            return lambda x: np.datetime64(datetime.fromisoformat(x.text))
+            return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
         elif self._target_type["name"] == "int32":
-            return lambda x: np.int32(x.text)
+            return lambda x: np.int32(x.text)  # type: ignore
 
         elif self._target_type["name"] == "bool":
             return lambda x: x.text in ("true", "True")
 
         elif self._target_type["name"] == "complex64":
-            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)
+            return lambda x: float(x.find("re").text) + 1j * float(x.find("im").text)  # type: ignore
 
         elif self._target_type["name"] == "|S128":
             return lambda x: x.text
@@ -1579,9 +1583,9 @@ class XMLSingleFileBuilderAccessor(EOReadOnlyAccessor):
 
             tree = self._root[0]
 
-            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)
-            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text
-            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text
+            number_of_lines = int(tree.xpath(f".//{key}/numberOfLines")[0].text)  # type: ignore
+            product_first_line_utc_time = tree.xpath(f".//{key}/productFirstLineUtcTime")[0].text  # type: ignore
+            product_last_line_utc_time = tree.xpath(f".//{key}/productLastLineUtcTime")[0].text  # type: ignore
 
             azimuth_time = pd.date_range(
                 start=product_first_line_utc_time,
@@ -1598,9 +1602,11 @@ class XMLSingleFileBuilderAccessor(EOReadOnlyAccessor):
             tree = self._root[0]
             burst_index = int(kwargs["burst_idx"]) + 1
 
-            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[0].text
-            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)
-            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)
+            first_azimuth_time_burst = tree.xpath(f"//swathTiming/burstList/burst[{burst_index}]/azimuthTime")[
+                0
+            ].text  # type: ignore
+            lines_per_burst = int(tree.xpath("//swathTiming/linesPerBurst")[0].text)  # type: ignore
+            azimuth_time_interval = float(tree.xpath("//imageInformation/azimuthTimeInterval")[0].text)  # type: ignore
             azimuth_time_burst = pd.date_range(
                 start=first_azimuth_time_burst,
                 periods=lines_per_burst,

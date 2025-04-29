@@ -326,6 +326,11 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - LST
      - SL_2_LST
+   * - *S03SLSFRP*
+     - SLSTR
+     -
+     - FRP
+     - SL_2_FRP
    * - *S03SYNSDR*
      - SYNERGY
      -

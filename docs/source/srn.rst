@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.6 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.6>`_,
+`2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.6 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.6>`_,
+eopf-cpm last release: `2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -40,16 +40,18 @@ Evolution since previous version
 
 **Content of the release:**
 
-- update numpy to version 2, and related dependencies upgrades: see MR `825 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/825>`_
-- mask and scale updates to match Xarray: see issue `695 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/695>`_
-- Triggering: add as_datatree switch also for output writing; see issue `703 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/703>`_
-- Triggering: setup a temporary working folder; see issue `659 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/659>`_
-- Triggering: input folder with a regex selector; see issue `656 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/656>`_
-- write some specification on intermediate product naming convention in PDFS; see issue `613 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/613>`_
-
-API breakdowns
-- parameter <workers> becomes <n_workers> in DaskContext; thus, also in Triggering
-
+- update of Sentinel-1 mappings, including STAC, for all Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
+- update of Sentinel-2 conversion code, including STAC, for all Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
+- update of Sentinel-3 mappings, including STAC, for all OLCI Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
+- define mandatory STAC metadata: see issue `724 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/724>`_
+- triggering : handle exit codes + error handling strategy: see issue `721 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/721>`_
+- add license header in all files: see issue `720 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/720>`_
+- provide retro-compatibility for products created with version 2.5.1: see issue `717 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/717>`_
+- error of missing RFI annotation data in S-1 IW GRDH scene: see issue `709 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/709>`_
+- move back merging tools to CPM: `702 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/702>`_
+- correct misconceptions regarding Cloud Optimized GeoTIFF (COG): see issue `700 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/700>`_
+- insert verifications with official STAC schemas in EOQC: see issue `688 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/688>`_
+- investigate why flit doesn't find the version from git: see issue `674 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/674>`
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

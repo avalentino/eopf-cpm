@@ -1,6 +1,6 @@
 import numpy as np
 from dateutil.parser import parse
-from datetime import timezone, datetime
+from datetime import datetime
 from typing import Any
 from xarray import DataTree
 
@@ -19,7 +19,7 @@ SPECIFIC_ATTRS = [
 ]
 
 
-def general_treatment(key: str, values_key: list) -> Any:
+def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     """
     Get merged output from a list a values
     - if all values arer the same, return this
@@ -41,7 +41,7 @@ def general_treatment(key: str, values_key: list) -> Any:
     elif isinstance(values_key[0], list):
         i = 0
         while i < len(values_key) and values_key[0] == values_key[1]:
-            i=i+1
+            i += 1
         if i == len(values_key) :
             output_value = values_key[0]
         else :
@@ -70,7 +70,7 @@ def general_treatment(key: str, values_key: list) -> Any:
     return output_value
 
 
-def specific_treatment_values(key, values_key) :
+def specific_treatment_values(key: str, values_key: list[Any]) -> Any | None :
     """
     Get merged output from a list a values with a specific treatment
     - if key == bbox: recompute bbox from min/max of each bbox
@@ -105,7 +105,7 @@ def specific_treatment_values(key, values_key) :
     return output_value
 
 
-def fun_combine_attrs(tiles_attrs, context):
+def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
     """
     Customized fonction to merge attributes
 
@@ -129,8 +129,8 @@ def fun_combine_attrs(tiles_attrs, context):
             # store all data in a array
             try :
                 values_key = [tile_attrs[key] for tile_attrs in tiles_attrs]
-            except :
-                logger.debug (f"   {key} is not present everywhere")
+            except Exception:
+                logger.debug(f"   {key} is not present everywhere")
                 continue
 
             if len(values_key) == 1:
@@ -151,8 +151,8 @@ def fun_combine_attrs(tiles_attrs, context):
                 elif isinstance(values_key[0][0], (str, int, float, complex)):
                     i = 0
                     while i < len(values_key) and values_key[0] == values_key[i] :
-                        i=i+1
-                    if i ==  len(values_key) :
+                        i += 1
+                    if i == len(values_key) :
                         output[key] = values_key[0]
                     else :
                         output[key] = []
@@ -227,7 +227,7 @@ def get_sun_angles(dt: DataTree) -> (float, float):
     return dict_angles["zenith"], dict_angles["azimuth"]
 
 
-def get_image_size_info(dt) -> list:
+def get_image_size_info(dt: DataTree) -> list:
     """
     Compute output image size by resolution
 
@@ -237,15 +237,15 @@ def get_image_size_info(dt) -> list:
     image_size = []
     b02 = dt["/measurements/reflectance/r10m/b02"]
     image_size.append({'columns': len(b02.x), 'name': 'bands 02, 03, 04, 08', 'rows': len(b02.y),
-                            'start_offset': int(b02.x.values[0]), 'track_offset': int(b02.y.values[0])})
+                       'start_offset': int(b02.x.values[0]), 'track_offset': int(b02.y.values[0])})
 
     b05 = dt["/measurements/reflectance/r20m/b05"]
     image_size.append({'columns': len(b05.x), 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': len(b02.y),
-                            'start_offset': int(b05.x.values[0]), 'track_offset': int(b05.y.values[0])})
+                       'start_offset': int(b05.x.values[0]), 'track_offset': int(b05.y.values[0])})
 
     b01 = dt["/measurements/reflectance/r60m/b01"]
     image_size.append({'columns': len(b01.x), 'name': 'bands 01, 09, 10', 'rows': len(b02.y),
-                            'start_offset': int(b01.x.values[0]), 'track_offset': int(b01.y.values[0])})
+                       'start_offset': int(b01.x.values[0]), 'track_offset': int(b01.y.values[0])})
     return image_size
 
 
@@ -275,5 +275,3 @@ def update_attrib(dt: DataTree) -> DataTree:
     dt.attrs["stac_discovery"]["properties"]["eopf:image_size"] = dict_image_size
 
     return dt
-
-

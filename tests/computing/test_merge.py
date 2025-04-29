@@ -22,6 +22,7 @@ FLAG_OPAQUE = 1
 FLAG_CIRRUS = 2
 FLAG_SNOW_ICE = 3
 
+
 def create_tile_da(
     x_length: int,
     y_length: int,
@@ -303,11 +304,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             datatree_dict["/"] = Dataset(attrs={
                 "stac_discovery": {
                     "id": counter,
-                    "properties": {
-                        "eo:cloud_cover": 0.0,
-                        "eo:snow_cover": 0.0,
-                        "eopf:image_size": []
-                    }
+                    "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []}
                 },
                 "other_metadata" : {
                     "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors" : 0.0,
@@ -319,11 +316,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             datatree_dict["/"] = Dataset(attrs={
                 "stac_discovery": {
                     "id": counter,
-                    "properties": {
-                        "eo:cloud_cover": 0.0,
-                        "eo:snow_cover": 0.0,
-                        "eopf:image_size": []
-                    }
+                    "properties": { "eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []}
                 },
                 "other_metadata" : {
                     "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors" : 1.0,
@@ -450,10 +443,12 @@ def test_merge_attrs(dt: DataTree) -> None:
     assert attrs_to_merge["dict_other"]["dict_list"][0]["dict_list_str"] == "test1"
     assert "dict_list_str_ko" not in attrs_to_merge["dict_other"]["dict_list"][0]
     assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0,7000020.0]
-    assert attrs_to_merge["coordinates"] == [[[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
-                                            [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
-                                            [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
-                                            [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]]]
+    assert attrs_to_merge["coordinates"] == [
+        [[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
+        [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
+        [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
+        [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]]
+    ]
     assert "no_correspondance_1" not in dt["/"].attrs
     assert "no_correspondance_2" not in dt["/"].attrs
 
@@ -464,7 +459,13 @@ def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTr
         sanity_check(input_dir, dt)
 
     # list all keys with differents values
-    inconsistent_attrs = ["differents_values", "stac_discovery", "no_corres_1", "no_corres_2", "timestamp"]
+    inconsistent_attrs = [
+        "differents_values",
+        "stac_discovery",
+        "no_corres_1",
+        "no_corres_2",
+        "timestamp"
+    ]
     monkeypatch.setattr(merge, "INCONSISTENT_ATTRS", inconsistent_attrs)
     sanity_check(input_dir, dt)
 

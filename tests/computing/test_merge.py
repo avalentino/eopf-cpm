@@ -10,11 +10,10 @@ from pytest import MonkeyPatch
 from xarray import DataArray, Dataset, DataTree, open_datatree
 
 from eopf.computing import merge
-
 from eopf.computing.merge import (
     OPEN_DATASET_KWARGS,
     open_and_combine_tiles,
-    sanity_check
+    sanity_check,
 )
 
 FLAG_NODATA = 0
@@ -30,7 +29,7 @@ def create_tile_da(
     y_shift: int,
     resolution: int,
     value: Any,
-    name: str
+    name: str,
 ) -> DataArray:
 
     x = np.arange(0, x_length + 1, resolution) + x_shift
@@ -49,20 +48,32 @@ def create_tile_da(
 
 
 def create_tile_l1c_classification_mask(
-        x_length: int,
-        y_length: int,
-        x_shift: int,
-        y_shift: int,
-        resolution: int,
-        value: Any,
-        name: str
+    x_length: int,
+    y_length: int,
+    x_shift: int,
+    y_shift: int,
+    resolution: int,
+    value: Any,
+    name: str,
 ) -> DataArray:
     x = np.arange(0, x_length + 1, resolution) + x_shift
     y = np.arange(0, y_length + 1, resolution) + y_shift
 
     size = 10 if value == 0 else 20
-    opaque = np.full((size, x.size,), FLAG_OPAQUE)
-    cirrus = np.full((size, x.size,), FLAG_CIRRUS)
+    opaque = np.full(
+        (
+            size,
+            x.size,
+        ),
+        FLAG_OPAQUE,
+    )
+    cirrus = np.full(
+        (
+            size,
+            x.size,
+        ),
+        FLAG_CIRRUS,
+    )
     snow = np.full((size, x.size), FLAG_SNOW_ICE)
     nodata = np.full((y.size - size * 3, x.size), FLAG_NODATA)
     array = np.vstack((opaque, cirrus, snow, nodata))
@@ -74,26 +85,40 @@ def create_tile_l1c_classification_mask(
     )
 
     da = da.sortby("y", ascending=False)
-    da.attrs = {"flag_masks": [FLAG_OPAQUE, FLAG_CIRRUS, FLAG_SNOW_ICE],
-                "flag_meanings": ["OPAQUE", "CIRRUS", "SNOW_ICE"]}
+    da.attrs = {
+        "flag_masks": [FLAG_OPAQUE, FLAG_CIRRUS, FLAG_SNOW_ICE],
+        "flag_meanings": ["OPAQUE", "CIRRUS", "SNOW_ICE"],
+    }
     da = da.chunk({dim: size // 2 for dim, size in da.sizes.items()})
     return da
 
 
 def create_tile_sun_angles(
-        x_length: int,
-        y_length: int,
-        x_shift: int,
-        y_shift: int,
-        resolution: int,
-        value: Any,
-        name: str
+    x_length: int,
+    y_length: int,
+    x_shift: int,
+    y_shift: int,
+    resolution: int,
+    value: Any,
+    name: str,
 ) -> DataArray:
     x = np.arange(0, x_length + 1, resolution) + x_shift
     y = np.arange(0, y_length + 1, resolution) + y_shift
 
-    zenith = np.full((y.size, x.size,), 1.0 * value)
-    azimuth = np.full((y.size, x.size,), 2.0 * value)
+    zenith = np.full(
+        (
+            y.size,
+            x.size,
+        ),
+        1.0 * value,
+    )
+    azimuth = np.full(
+        (
+            y.size,
+            x.size,
+        ),
+        2.0 * value,
+    )
     array = [zenith, azimuth]
 
     da = DataArray(
@@ -127,7 +152,7 @@ def input_dir(tmp_path: Path) -> str:
                 y_shift=y_shift,
                 resolution=50,
                 value=np.array(counter, dtype="uint8"),
-                name="foo"
+                name="foo",
             )
             da = da.expand_dims(foo_dim=[1, 2])
             ds = da.to_dataset()
@@ -142,7 +167,7 @@ def input_dir(tmp_path: Path) -> str:
                     y_shift=y_shift,
                     resolution=resolution,
                     value=float(counter),
-                    name="foo"
+                    name="foo",
                 )
                 ds = da.to_dataset()
                 datatree_dict[f"/measurements/reflectance/r{resolution}m"] = ds
@@ -156,76 +181,70 @@ def input_dir(tmp_path: Path) -> str:
                     y_shift=y_shift,
                     resolution=resolution,
                     value=np.array(counter, dtype="uint8"),
-                    name=f"foo_{resolution}m"
+                    name=f"foo_{resolution}m",
                 )
                 da = da.rename(
-                    {dim: dim.replace(dim, f"{dim}_{resolution}m") for dim in da.dims if isinstance(dim, str)})
+                    {dim: dim.replace(dim, f"{dim}_{resolution}m") for dim in da.dims if isinstance(dim, str)},
+                )
                 datasets.append(da.to_dataset())
             ds = xr.merge(datasets)
             datatree_dict["/quality"] = ds
 
-
             if counter % 2:
-                datatree_dict["/"] = Dataset(attrs={
-                    "test_string_ok": "abc",
-                    "test_list_ok": ["abc", "def"],
-                    "differents_values": {
-                        "test_int": 2,
-                        "test_float": 1.5,
+                datatree_dict["/"] = Dataset(
+                    attrs={
                         "test_string_ok": "abc",
-                        "test_string_nok": "abc",
-                        "test_date": "2025-02-19T12:04:05.890464Z",
                         "test_list_ok": ["abc", "def"],
-                        "test_list_ko1": ["abc", "def"],
-                        "test_list_ko2": ["abc", "def"],
-                        "dict_other": {
-                            "dict_str": "xyz",
-                            "dict_list": [{"dict_list_str": "test1"}]
+                        "differents_values": {
+                            "test_int": 2,
+                            "test_float": 1.5,
+                            "test_string_ok": "abc",
+                            "test_string_nok": "abc",
+                            "test_date": "2025-02-19T12:04:05.890464Z",
+                            "test_list_ok": ["abc", "def"],
+                            "test_list_ko1": ["abc", "def"],
+                            "test_list_ko2": ["abc", "def"],
+                            "dict_other": {"dict_str": "xyz", "dict_list": [{"dict_list_str": "test1"}]},
+                            "bbox": [399960.0, 6790200.0, 509760.0, 6900000.0],
+                            "coordinates": [
+                                [
+                                    [0, 0],
+                                    [x_shift + y_shift, 0],
+                                    [x_shift + y_shift, x_shift + y_shift],
+                                    [0, x_shift + y_shift],
+                                    [0, 0],
+                                ],
+                            ],
                         },
-                        "bbox": [399960.0, 6790200.0, 509760.0, 6900000.0],
-                        "coordinates": [[[0, 0], [x_shift + y_shift, 0], [x_shift + y_shift, x_shift + y_shift],
-                                         [0, x_shift + y_shift], [0, 0]]]
+                        "no_corres_1": "test",
                     },
-                    "no_corres_1": "test",
-                    "stac_discovery": {
-                        "id": counter,
-                        "properties": {
-                            "eo:cloud_cover": 0.0,
-                            "eo:snow_cover": 0.0,
-                            "eopf:image_size": []
-                        }
-                    }
-                }
                 )
             else:
-                datatree_dict["/"] = Dataset(attrs={
-                    "test_string_ok": "abc",
-                    "test_list_ok": ["abc", "def"],
-                    "differents_values": {
-                        "test_int": 3,
-                        "test_float": 3.5,
-                        "test_string_nok": "def",
-                        "test_date": "2025-02-19T14:04:05.890464Z",
-                        "test_list_ko1": ["abc", "def", "ghi"],
-                        "test_list_ko2": ["def", "def"],
-                        "dict_other": {
-                            "dict_str": "xyz",
-                            "dict_list": [{"dict_list_str": "test1"}]
+                datatree_dict["/"] = Dataset(
+                    attrs={
+                        "test_string_ok": "abc",
+                        "test_list_ok": ["abc", "def"],
+                        "differents_values": {
+                            "test_int": 3,
+                            "test_float": 3.5,
+                            "test_string_nok": "def",
+                            "test_date": "2025-02-19T14:04:05.890464Z",
+                            "test_list_ko1": ["abc", "def", "ghi"],
+                            "test_list_ko2": ["def", "def"],
+                            "dict_other": {"dict_str": "xyz", "dict_list": [{"dict_list_str": "test1"}]},
+                            "bbox": [399960.0, 6890220.0, 509760.0, 7000020.0],
+                            "coordinates": [
+                                [
+                                    [0, 0],
+                                    [x_shift + y_shift, 0],
+                                    [x_shift + y_shift, x_shift + y_shift],
+                                    [0, x_shift + y_shift],
+                                    [0, 0],
+                                ],
+                            ],
                         },
-                        "bbox": [399960.0, 6890220.0, 509760.0, 7000020.0],
-                        "coordinates": [[[0, 0], [x_shift + y_shift, 0], [x_shift + y_shift, x_shift + y_shift],
-                                         [0, x_shift + y_shift], [0, 0]]]
+                        "no_corres_2": "test",
                     },
-                    "no_corres_2": "test",
-                    "stac_discovery": {
-                        "id": counter,
-                        "properties": {
-                            "eo:cloud_cover": 0.0,
-                            "eo:snow_cover": 0.0,
-                            "eopf:image_size": []
-                        }
-                    }
-                }
                 )
 
             dt = DataTree.from_dict(datatree_dict)
@@ -253,7 +272,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             y_shift=y_shift,
             resolution=50,
             value=np.array(counter, dtype="uint8"),
-            name="sun_angles"
+            name="sun_angles",
         )
         ds = da.to_dataset()
         datatree_dict["/conditions/geometry"] = ds
@@ -266,7 +285,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 y_shift=y_shift,
                 resolution=resolution,
                 value=float(counter),
-                name="foo"
+                name="foo",
             )
             ds = da.to_dataset()
 
@@ -279,7 +298,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             y_shift=y_shift,
             resolution=10,
             value=counter,
-            name="b00"
+            name="b00",
         )
         ds = da.to_dataset()
         datatree_dict["/conditions/mask/l1c_classification/r60m"] = ds
@@ -293,7 +312,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 y_shift=y_shift,
                 resolution=resolution,
                 value=np.array(counter, dtype="uint8"),
-                name=f"foo_{resolution}m"
+                name=f"foo_{resolution}m",
             )
             da = da.rename({dim: dim.replace(dim, f"{dim}{resolution}m") for dim in da.dims if isinstance(dim, str)})
             datasets.append(da.to_dataset())
@@ -301,28 +320,30 @@ def input_dir_to_update(tmp_path: Path) -> str:
         datatree_dict["/quality"] = ds
 
         if counter % 2:
-            datatree_dict["/"] = Dataset(attrs={
-                "stac_discovery": {
-                    "id": counter,
-                    "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []}
+            datatree_dict["/"] = Dataset(
+                attrs={
+                    "stac_discovery": {
+                        "id": counter,
+                        "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []},
+                    },
+                    "other_metadata": {
+                        "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 0.0,
+                        "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": 0.0,
+                    },
                 },
-                "other_metadata" : {
-                    "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors" : 0.0,
-                    "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors" : 0.0
-                }
-            }
             )
         else:
-            datatree_dict["/"] = Dataset(attrs={
-                "stac_discovery": {
-                    "id": counter,
-                    "properties": { "eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []}
+            datatree_dict["/"] = Dataset(
+                attrs={
+                    "stac_discovery": {
+                        "id": counter,
+                        "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []},
+                    },
+                    "other_metadata": {
+                        "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 1.0,
+                        "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors": 1.0,
+                    },
                 },
-                "other_metadata" : {
-                    "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors" : 1.0,
-                    "mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors" : 1.0
-                }
-            }
             )
 
         dt = DataTree.from_dict(datatree_dict)
@@ -334,6 +355,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
 def dt(monkeypatch: MonkeyPatch, input_dir: str) -> DataTree:
     monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
     return open_and_combine_tiles(input_dir, update_mode=False)
+
 
 @pytest.fixture
 def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree:
@@ -349,9 +371,10 @@ def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     assert stac_discovery["properties"]["eo:cloud_cover"] == 31.858407079646017
     assert stac_discovery["properties"]["eo:snow_cover"] == 17.699115044247787
     assert stac_discovery["properties"]["eopf:image_size"] == [
-        {'columns': 226, 'name': 'bands 02, 03, 04, 08', 'rows': 121, 'start_offset': 0, 'track_offset': 0},
-        {'columns': 114, 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': 121, 'start_offset': 0, 'track_offset': 0},
-        {'columns': 38, 'name': 'bands 01, 09, 10', 'rows': 121, 'start_offset': 0, 'track_offset': 0}]
+        {"columns": 226, "name": "bands 02, 03, 04, 08", "rows": 121, "start_offset": 0, "track_offset": 0},
+        {"columns": 114, "name": "bands 05, 06, 07, 8A, 11, 12", "rows": 121, "start_offset": 0, "track_offset": 0},
+        {"columns": 38, "name": "bands 01, 09, 10", "rows": 121, "start_offset": 0, "track_offset": 0},
+    ]
     other_metadata = dt_to_update["/"].attrs["other_metadata"]
     assert other_metadata["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] == 1.5
     assert other_metadata["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] == 3.0
@@ -378,9 +401,9 @@ def test_merge_missing_tile(monkeypatch: MonkeyPatch, input_dir: str) -> None:
     monkeypatch.setitem(OPEN_DATASET_KWARGS, "drop_variables", ["bar"])
     shutil.rmtree(f"{input_dir}/tile_01.zarr")
     with pytest.raises(ValueError, match="hypercube"):
-        open_and_combine_tiles(input_dir, update_mode = False)
+        open_and_combine_tiles(input_dir, update_mode=False)
 
-    dt = open_and_combine_tiles(input_dir, allow_missing_tiles=True, update_mode = False)
+    dt = open_and_combine_tiles(input_dir, allow_missing_tiles=True, update_mode=False)
     da = dt["/conditions/geometry"]["foo"]
 
     x_index = 23
@@ -435,19 +458,19 @@ def test_merge_attrs(dt: DataTree) -> None:
     attrs_to_merge = dt["/"].attrs["differents_values"]
     assert attrs_to_merge["test_int"] == 2
     assert attrs_to_merge["test_float"] == 2.5
-    assert attrs_to_merge["test_string_nok"] == None
+    assert attrs_to_merge["test_string_nok"] is None
     assert attrs_to_merge["test_date"] == "2025-02-19T13:04:05.890464Z"
     assert attrs_to_merge["test_list_ko1"] == []
     assert attrs_to_merge["test_list_ko2"] == []
     assert attrs_to_merge["dict_other"]["dict_str"] == "xyz"
     assert attrs_to_merge["dict_other"]["dict_list"][0]["dict_list_str"] == "test1"
     assert "dict_list_str_ko" not in attrs_to_merge["dict_other"]["dict_list"][0]
-    assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0,7000020.0]
+    assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0, 7000020.0]
     assert attrs_to_merge["coordinates"] == [
         [[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
         [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
         [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
-        [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]]
+        [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]],
     ]
     assert "no_correspondance_1" not in dt["/"].attrs
     assert "no_correspondance_2" not in dt["/"].attrs
@@ -459,17 +482,9 @@ def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTr
         sanity_check(input_dir, dt)
 
     # list all keys with differents values
-    inconsistent_attrs = [
-        "differents_values",
-        "stac_discovery",
-        "no_corres_1",
-        "no_corres_2",
-        "timestamp"
-    ]
+    inconsistent_attrs = ["differents_values", "stac_discovery", "no_corres_1", "no_corres_2", "timestamp"]
     monkeypatch.setattr(merge, "INCONSISTENT_ATTRS", inconsistent_attrs)
     sanity_check(input_dir, dt)
-
-
 
 
 @pytest.mark.unit

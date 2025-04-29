@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
 
@@ -26,7 +27,7 @@ MergeKwargs = TypedDict(
     {
         "compat": Literal["identical"],
         "fill_value": dict[str, Any] | None,
-        "combine_attrs": Literal["drop_conflicts"],
+        "combine_attrs": Callable[[Any, Any], list[Any] | Any | None],
     },
 )
 
@@ -56,7 +57,7 @@ INCONSISTENT_ATTRS = [
     "proj:bbox",
     "proj:transform",
     "sun_angles",
-    "proj:shape"
+    "proj:shape",
 ]
 
 
@@ -210,7 +211,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
                 if allow_missing_tiles
                 else None
             ),
-            "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, "")
+            "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, {}),
         }
 
         # Process each resolution separately
@@ -238,7 +239,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
         output_dict[group] = ds.chunk(chunks)
 
     dt = DataTree.from_dict(output_dict)
-    if update_mode :
+    if update_mode:
         dt = update_attrib(dt)
 
     return dt
@@ -291,18 +292,17 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
 
         # Attributes
         ds_attrs_attrs_cons = {k: v for k, v in ds.attrs.items() if k not in INCONSISTENT_ATTRS}
-        ds_tiles_attrs_attrs_cons = {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
-
-        if not ds_attrs_attrs_cons == ds_tiles_attrs_attrs_cons:
+        if not ds_attrs_attrs_cons == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
             raise Exception("")
 
+        # Data variables attributes
         for var, da in ds.variables.items():
             da_tile = ds_tile[var]
             if not da.dtype == da_tile.dtype:
                 raise Exception("")
+
             da_attrs_attrs_cons = {k: v for k, v in da.attrs.items() if k not in INCONSISTENT_ATTRS}
-            da_tiles_attrs_attrs_cons = {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
-            if not da_attrs_attrs_cons == da_tiles_attrs_attrs_cons:
+            if not da_attrs_attrs_cons == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
                 raise Exception("")
 
 
@@ -321,4 +321,3 @@ def sanity_check(input_dir: str, dt: DataTree | None = None) -> None:
         dt = open_and_combine_tiles(input_dir)
     for path in Path(input_dir).iterdir():
         _sanity_check(path, dt)
-    return dt

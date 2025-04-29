@@ -1,22 +1,16 @@
+from datetime import datetime
+from typing import Any, Tuple
+
 import numpy as np
 from dateutil.parser import parse
-from datetime import datetime
-from typing import Any
 from xarray import DataTree
 
 from eopf import EOLogging
+
 logger = EOLogging().get_logger("eopf.computing.merge")
 
 
-SPECIFIC_ATTRS = [
-    "proj:bbox",
-    "proj:transform",
-    "bbox",
-    "coordinates",
-    "eopf:image_size",
-    "history",
-    "proj:wkt2"
-]
+SPECIFIC_ATTRS = ["proj:bbox", "proj:transform", "bbox", "coordinates", "eopf:image_size", "history", "proj:wkt2"]
 
 
 def general_treatment(key: str, values_key: list[Any]) -> Any | None:
@@ -42,15 +36,15 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
         i = 0
         while i < len(values_key) and values_key[0] == values_key[1]:
             i += 1
-        if i == len(values_key) :
+        if i == len(values_key):
             output_value = values_key[0]
-        else :
+        else:
             logger.debug(f"   {key} can't be merged (list case)")
 
     else:
 
         # if all values are the same
-        if len(list(set(values_key))) == 1 :
+        if len(list(set(values_key))) == 1:
             output_value = values_key[0]
 
         # if all values are numbers
@@ -70,7 +64,7 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     return output_value
 
 
-def specific_treatment_values(key: str, values_key: list[Any]) -> Any | None :
+def specific_treatment_values(key: str, values_key: list[Any] | Any) -> list[Any] | Any:
     """
     Get merged output from a list a values with a specific treatment
     - if key == bbox: recompute bbox from min/max of each bbox
@@ -82,30 +76,30 @@ def specific_treatment_values(key: str, values_key: list[Any]) -> Any | None :
     @return merged value | None
     """
     output_value = None
-    if "bbox" in key :
+    if "bbox" in key and isinstance(values_key[0][key], (int, float, complex)):
         values_key = np.array(values_key)
         x = values_key[:, [0, 2]].flatten()
         y = values_key[:, [1, 3]].flatten()
 
         # compute upper left and bottom right of all bbox
-        output_value = ([min(x), min(y), max(x), max(y)])
+        output_value = [min(x), min(y), max(x), max(y)]
 
-    elif key == "coordinates" :
+    elif key == "coordinates":
         if isinstance(values_key[0][0][0], list):
             output_value = [values for values in values_key]
-        else :
+        else:
             output_value = general_treatment(key, values_key)
-    elif key == "proj:transform":
+    elif key == "proj:transform" and isinstance(values_key[0], list):
         output_value = values_key[0]
         output_value[2] = min([values[2] for values in values_key])
         output_value[5] = max([values[5] for values in values_key])
-    else :
+    else:
         logger.debug(f"   {key} computation is not taken into account")
 
     return output_value
 
 
-def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
+def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) -> list[Any] | Any | None:
     """
     Customized fonction to merge attributes
 
@@ -116,18 +110,18 @@ def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
     output = {}
 
     # if there is only one value to merge
-    if len(tiles_attrs) == 1 :
+    if len(tiles_attrs) == 1:
         return tiles_attrs[0]
 
     for key in tiles_attrs[0]:
 
         # if param is a dict, recursive iteration over it
-        if isinstance(tiles_attrs[0][key], dict) :
+        if isinstance(tiles_attrs[0][key], dict):
             output[key] = fun_combine_attrs([attr[key] for attr in tiles_attrs], context)
 
-        else :
+        else:
             # store all data in a array
-            try :
+            try:
                 values_key = [tile_attrs[key] for tile_attrs in tiles_attrs]
             except Exception:
                 logger.debug(f"   {key} is not present everywhere")
@@ -137,11 +131,11 @@ def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
                 output[key] = values_key[0]
 
             # if values are numeric or string
-            elif not isinstance(values_key[0], list) :
+            elif not isinstance(values_key[0], list):
                 output[key] = general_treatment(key, values_key)
 
             # if values are another list
-            else :
+            else:
 
                 # if key need a specific treatement
                 if key in SPECIFIC_ATTRS:
@@ -150,23 +144,22 @@ def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
                 # if values are list of numerical/string
                 elif isinstance(values_key[0][0], (str, int, float, complex)):
                     i = 0
-                    while i < len(values_key) and values_key[0] == values_key[i] :
+                    while i < len(values_key) and values_key[0] == values_key[i]:
                         i += 1
-                    if i == len(values_key) :
+                    if i == len(values_key):
                         output[key] = values_key[0]
-                    else :
+                    else:
                         output[key] = []
                         logger.debug(f"   {key} can't be merged (str list case)")
 
                 # if values are list of dict
-                elif isinstance(values_key[0][0], dict) :
-                    output[key] = []
-                    for b in range(len(values_key[0])) :
-                        output[key].append(fun_combine_attrs([key_[b] for key_ in values_key], context))
-
+                elif isinstance(values_key[0][0], dict):
+                    new_value = []
+                    for b in range(len(values_key[0])):
+                        new_value.append(fun_combine_attrs([key_[b] for key_ in values_key], context))
+                    output[key] = new_value
                 # if values are list of list
                 elif isinstance(values_key[0][0], list):
-
                     i = 0
                     while i < len(values_key) and set(values_key[0]) == set(values_key[i]):
                         i = i + 1
@@ -174,14 +167,14 @@ def fun_combine_attrs(tiles_attrs: dict, context: Any | None) -> dict:
                         output[key] = values_key[0]
                     else:
                         output[key] = []
-                        logger.debug (f"   {key} can't be merged (str list case)")
+                        logger.debug(f"   {key} can't be merged (str list case)")
                 else:
-                    logger.debug (f"   {key} error")
+                    logger.debug(f"   {key} error")
 
     return output
 
 
-def compute_clouds_snow_cover(dt: DataTree) -> (float, float):
+def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
     """
     Compute cloud and snow cover from l1c_classification mask
 
@@ -211,7 +204,7 @@ def compute_clouds_snow_cover(dt: DataTree) -> (float, float):
     return cloud_percentage, snow_percentage
 
 
-def get_sun_angles(dt: DataTree) -> (float, float):
+def get_sun_angles(dt: DataTree) -> Tuple[float, float]:
     """
     Compute azimuth and zenith angles mean
 
@@ -227,7 +220,7 @@ def get_sun_angles(dt: DataTree) -> (float, float):
     return dict_angles["zenith"], dict_angles["azimuth"]
 
 
-def get_image_size_info(dt: DataTree) -> list:
+def get_image_size_info(dt: DataTree) -> list[Any]:
     """
     Compute output image size by resolution
 
@@ -236,16 +229,37 @@ def get_image_size_info(dt: DataTree) -> list:
     """
     image_size = []
     b02 = dt["/measurements/reflectance/r10m/b02"]
-    image_size.append({'columns': len(b02.x), 'name': 'bands 02, 03, 04, 08', 'rows': len(b02.y),
-                       'start_offset': int(b02.x.values[0]), 'track_offset': int(b02.y.values[0])})
+    image_size.append(
+        {
+            "columns": len(b02.x),
+            "name": "bands 02, 03, 04, 08",
+            "rows": len(b02.y),
+            "start_offset": int(b02.x.values[0]),
+            "track_offset": int(b02.y.values[0]),
+        },
+    )
 
     b05 = dt["/measurements/reflectance/r20m/b05"]
-    image_size.append({'columns': len(b05.x), 'name': 'bands 05, 06, 07, 8A, 11, 12', 'rows': len(b02.y),
-                       'start_offset': int(b05.x.values[0]), 'track_offset': int(b05.y.values[0])})
+    image_size.append(
+        {
+            "columns": len(b05.x),
+            "name": "bands 05, 06, 07, 8A, 11, 12",
+            "rows": len(b02.y),
+            "start_offset": int(b05.x.values[0]),
+            "track_offset": int(b05.y.values[0]),
+        },
+    )
 
     b01 = dt["/measurements/reflectance/r60m/b01"]
-    image_size.append({'columns': len(b01.x), 'name': 'bands 01, 09, 10', 'rows': len(b02.y),
-                       'start_offset': int(b01.x.values[0]), 'track_offset': int(b01.y.values[0])})
+    image_size.append(
+        {
+            "columns": len(b01.x),
+            "name": "bands 01, 09, 10",
+            "rows": len(b02.y),
+            "start_offset": int(b01.x.values[0]),
+            "track_offset": int(b01.y.values[0]),
+        },
+    )
     return image_size
 
 
@@ -258,7 +272,7 @@ def update_attrib(dt: DataTree) -> DataTree:
     """
 
     # general information
-    dt.attrs["stac_discovery"]["id"] = "" # todo
+    dt.attrs["stac_discovery"]["id"] = ""  # todo
 
     # angles azimuth/zenith
     zenith_angle, azimuth_angle = get_sun_angles(dt)

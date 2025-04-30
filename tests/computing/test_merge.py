@@ -466,12 +466,18 @@ def test_merge_attrs(dt: DataTree) -> None:
     assert attrs_to_merge["dict_other"]["dict_list"][0]["dict_list_str"] == "test1"
     assert "dict_list_str_ko" not in attrs_to_merge["dict_other"]["dict_list"][0]
     assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0, 7000020.0]
-    assert attrs_to_merge["coordinates"] == [
+
+    coordinates = [
         [[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
         [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
         [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
         [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]],
     ]
+    assert len(coordinates) == len(attrs_to_merge["coordinates"])
+    # coordinates can be in different orders
+    for coord in attrs_to_merge["coordinates"]:
+        assert coord in coordinates
+
     assert "no_correspondance_1" not in dt["/"].attrs
     assert "no_correspondance_2" not in dt["/"].attrs
 

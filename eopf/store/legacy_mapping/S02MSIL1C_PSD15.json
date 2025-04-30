@@ -247,18 +247,18 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "coords:latitude_meteo",
+            "target_path": "coords:latitude",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitudes of ECMWF grid",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo",
+                    "dimensions": "latitude",
                     "units": "degrees_north"
                 },
                 "dimensions": [
-                    "latitude_meteo"
+                    "latitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -266,18 +266,18 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "coords:longitude_meteo",
+            "target_path": "coords:longitude",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitudes of ECMWF grid",
                     "dtype": "<f4",
-                    "dimensions": "longitude_meteo",
+                    "dimensions": "longitude",
                     "units": "degrees_east"
                 },
                 "dimensions": [
-                    "longitude_meteo"
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1129,6 +1129,34 @@
             "local_path": "value"
         },
         {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/TCI.jp2'}#@",
+            "target_path": "/quality/l1c_quicklook/r10m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y",
+                    "x"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value"
+        },
+        {
             "short_name": "b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B01.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r60m/b01",
@@ -1717,13 +1745,13 @@
                 "attributes": {
                     "long_name": "total column vertically-integrated water vapour",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "standard_name": "lwe_thickness_of_atmosphere_mass_content_of_water_vapor",
                     "units": "kg/m2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1739,12 +1767,12 @@
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_mean_sea_level",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "hPa"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1760,12 +1788,12 @@
                     "long_name": "total column ozone",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "kg/m2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1780,12 +1808,12 @@
                 "attributes": {
                     "units": "m/s",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "long_name": "10m eastward wind component"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1800,12 +1828,12 @@
                 "attributes": {
                     "long_name": "10m northward wind component",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "m/s"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1820,12 +1848,12 @@
                 "attributes": {
                     "long_name": "relative humidity at surface pressure",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "%"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1840,12 +1868,12 @@
                 "attributes": {
                     "long_name": "geopotential surface z",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "m2/s2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1860,11 +1888,11 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 469nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1879,11 +1907,11 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1898,11 +1926,11 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 670nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1917,11 +1945,11 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 865nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1936,11 +1964,11 @@
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 1240nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1955,11 +1983,11 @@
                 "attributes": {
                     "long_name": "black carbon aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1974,11 +2002,11 @@
                 "attributes": {
                     "long_name": "dust aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1993,11 +2021,11 @@
                 "attributes": {
                     "long_name": "organic matter aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2012,11 +2040,11 @@
                 "attributes": {
                     "long_name": "sea salt aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2031,11 +2059,11 @@
                 "attributes": {
                     "long_name": "sulphate aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

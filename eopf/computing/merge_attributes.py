@@ -10,7 +10,7 @@ from eopf import EOLogging
 logger = EOLogging().get_logger("eopf.computing.merge")
 
 
-SPECIFIC_ATTRS = ["proj:bbox", "proj:transform", "bbox", "coordinates", "eopf:image_size", "history", "proj:wkt2"]
+SPECIFIC_ATTRS = ["proj:transform", "bbox", "created", "coordinates", "history", "proj:wkt2"]
 
 
 def general_treatment(key: str, values_key: list[Any]) -> Any | None:
@@ -53,12 +53,15 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
 
         # if values are string, try date cast
         elif isinstance(values_key[0], str):
-            try:
-                values_key = [parse(value).timestamp() for value in values_key]
-                output_value = datetime.utcfromtimestamp(np.mean(np.array(values_key))).isoformat()
-                output_value = output_value + "Z"
-            except ValueError:
-                logger.debug(f"   {key} can't be merged (str case)")
+            if key == "created":
+                output_value = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+00:00")
+            else:
+                try:
+                    values_key = [parse(value).timestamp() for value in values_key]
+                    output_value = datetime.utcfromtimestamp(np.mean(np.array(values_key))).isoformat()
+                    output_value = output_value + "Z"
+                except ValueError:
+                    logger.debug(f"   {key} can't be merged (str case)")
         else:
             logger.debug(f"   {key} with no merging solution")
     return output_value
@@ -76,7 +79,7 @@ def specific_treatment_values(key: str, values_key: list[Any] | Any) -> list[Any
     @return merged value | None
     """
     output_value = None
-    if "bbox" in key and isinstance(values_key[0][0], (int, float, complex)):
+    if "bbox" == key and isinstance(values_key[0][0], (int, float, complex)):
         values_key = np.array(values_key)
         x = values_key[:, [0, 2]].flatten()
         y = values_key[:, [1, 3]].flatten()
@@ -93,6 +96,7 @@ def specific_treatment_values(key: str, values_key: list[Any] | Any) -> list[Any
         output_value = values_key[0]
         output_value[2] = min([values[2] for values in values_key])
         output_value[5] = max([values[5] for values in values_key])
+
     else:
         logger.debug(f"   {key} computation is not taken into account")
 
@@ -220,49 +224,6 @@ def get_sun_angles(dt: DataTree) -> Tuple[float, float]:
     return dict_angles["zenith"], dict_angles["azimuth"]
 
 
-def get_image_size_info(dt: DataTree) -> list[Any]:
-    """
-    Compute output image size by resolution
-
-    @param dt: input datatree
-    @return dict with angles values (degrees)
-    """
-    image_size = []
-    b02 = dt["/measurements/reflectance/r10m/b02"]
-    image_size.append(
-        {
-            "columns": len(b02.x),
-            "name": "bands 02, 03, 04, 08",
-            "rows": len(b02.y),
-            "start_offset": int(b02.x.values[0]),
-            "track_offset": int(b02.y.values[0]),
-        },
-    )
-
-    b05 = dt["/measurements/reflectance/r20m/b05"]
-    image_size.append(
-        {
-            "columns": len(b05.x),
-            "name": "bands 05, 06, 07, 8A, 11, 12",
-            "rows": len(b02.y),
-            "start_offset": int(b05.x.values[0]),
-            "track_offset": int(b05.y.values[0]),
-        },
-    )
-
-    b01 = dt["/measurements/reflectance/r60m/b01"]
-    image_size.append(
-        {
-            "columns": len(b01.x),
-            "name": "bands 01, 09, 10",
-            "rows": len(b02.y),
-            "start_offset": int(b01.x.values[0]),
-            "track_offset": int(b01.y.values[0]),
-        },
-    )
-    return image_size
-
-
 def update_attrib(dt: DataTree) -> DataTree:
     """
     Update attribute with merged data
@@ -281,11 +242,7 @@ def update_attrib(dt: DataTree) -> DataTree:
 
     # cloud and snow cover
     cloud_percentage, snow_percentage = compute_clouds_snow_cover(dt)
-    dt.attrs["stac_discovery"]["properties"]["eo:cloud_cover"] = cloud_percentage
-    dt.attrs["stac_discovery"]["properties"]["eo:snow_cover"] = snow_percentage
-
-    # image size / resolution
-    dict_image_size = get_image_size_info(dt)
-    dt.attrs["stac_discovery"]["properties"]["eopf:image_size"] = dict_image_size
+    dt.attrs["stac_discovery"]["assets"]["analytic"]["eo:cloud_cover"] = cloud_percentage
+    dt.attrs["stac_discovery"]["assets"]["analytic"]["eo:snow_cover"] = snow_percentage
 
     return dt

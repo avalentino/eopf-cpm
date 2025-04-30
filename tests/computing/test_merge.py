@@ -324,7 +324,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 attrs={
                     "stac_discovery": {
                         "id": counter,
-                        "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []},
+                        "assets": {"analytic": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0}},
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 0.0,
@@ -337,7 +337,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 attrs={
                     "stac_discovery": {
                         "id": counter,
-                        "properties": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0, "eopf:image_size": []},
+                        "assets": {"analytic": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0}},
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 1.0,
@@ -368,13 +368,8 @@ def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
 
     stac_discovery = dt_to_update["/"].attrs["stac_discovery"]
     assert stac_discovery["id"] == ""
-    assert stac_discovery["properties"]["eo:cloud_cover"] == 31.858407079646017
-    assert stac_discovery["properties"]["eo:snow_cover"] == 17.699115044247787
-    assert stac_discovery["properties"]["eopf:image_size"] == [
-        {"columns": 226, "name": "bands 02, 03, 04, 08", "rows": 121, "start_offset": 0, "track_offset": 0},
-        {"columns": 114, "name": "bands 05, 06, 07, 8A, 11, 12", "rows": 121, "start_offset": 0, "track_offset": 0},
-        {"columns": 38, "name": "bands 01, 09, 10", "rows": 121, "start_offset": 0, "track_offset": 0},
-    ]
+    assert stac_discovery["assets"]["analytic"]["eo:cloud_cover"] == 31.858407079646017
+    assert stac_discovery["assets"]["analytic"]["eo:snow_cover"] == 17.699115044247787
     other_metadata = dt_to_update["/"].attrs["other_metadata"]
     assert other_metadata["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] == 1.5
     assert other_metadata["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] == 3.0

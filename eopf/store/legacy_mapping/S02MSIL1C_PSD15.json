@@ -674,9 +674,9 @@
             "local_path": "value"
         },
         {
-            "short_name": "l1c_classification",
+            "short_name": "b00",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLASSI_B00.jp2'}#@",
-            "target_path": "/conditions/mask/r60m/l1c_classification",
+            "target_path": "/conditions/mask/l1c_classification/r60m/b00",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {

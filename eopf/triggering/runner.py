@@ -14,11 +14,14 @@
 # limitations under the License.
 import importlib
 import os
+import sys
 import time
 from abc import ABC
 from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, List, Optional, Union
+
+from dotenv import load_dotenv
 
 from eopf import EOConfiguration
 from eopf.common import file_utils
@@ -39,6 +42,7 @@ from eopf.triggering.interfaces import (
 from eopf.triggering.parsers.breakpoint_parser import EOBreakPointParser
 from eopf.triggering.parsers.config_parser import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.env_vars_parser import EOEnvVarsParser
 from eopf.triggering.parsers.external_module_import_parser import (
     EOExternalModuleImportParser,
 )
@@ -211,11 +215,24 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
+
+        # First search for dotenv in payload
+        result = EOProcessParser(EOEnvVarsParser).parse(payload)
+        dotenvs = result["dotenv"]
+        # register the provided env files
+        for envfile in dotenvs:
+            if not AnyPath(envfile).exists():
+                raise TriggerInvalidWorkflow(f"{envfile} doesn't exists !!!")
+            self.logger.info(f"Loading {envfile} into env vars")
+            load_dotenv(
+                envfile,
+            )
+
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
         EOConfiguration().clear_loaded_configurations()
 
-        # first load the config
+        # load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]
         # register the provided configuration files
@@ -320,6 +337,17 @@ class EORunner(ABC):
         for module in module_list:
             module_name = module.name
             try:
+                # add folder to sys.path if provided
+                if module.folder is not None:
+
+                    # Convert to absolute string path
+                    import_path = AnyPath.cast(module.folder).absolute
+
+                    # Add to sys.path if not already present
+                    if import_path not in sys.path:
+                        self.logger.info(f"Adding {import_path} to sys.path for imports")
+                        sys.path.insert(0, import_path)
+
                 # Determine the name to use in the global namespace
                 module_name_in_globals = module.alias if module.alias else module.name
                 imported_module = importlib.import_module(module_name)

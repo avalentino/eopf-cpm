@@ -22,7 +22,7 @@ class EOExternalModuleImportParser(EOTriggeringKeyParser):
     KEY: str = "external_modules"
     OPTIONAL: bool = True
     MANDATORY_KEYS = ("name",)
-    OPTIONAL_KEYS = ("alias", "nested")
+    OPTIONAL_KEYS = ("alias", "nested", "folder")
     DEFAULT: list[EOExternalModuleImportParserResult] = []
     LOAD_JSON: bool = False
 
@@ -34,6 +34,7 @@ class EOExternalModuleImportParser(EOTriggeringKeyParser):
         data_parsed = EOExternalModuleImportParserResult(
             name=data_to_parse.get("name"),
             alias=data_to_parse.get("alias", None),
-            nested=bool(data_to_parse.get("nested", None)),
+            nested=bool(data_to_parse.get("nested", False)),
+            folder=data_to_parse.get("folder", None),
         )
         return data_parsed, errors

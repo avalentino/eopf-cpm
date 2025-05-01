@@ -101,7 +101,7 @@ def OUTPUT_DIR(tmp_path):
         yield output_folder
         # shutil.rmtree(output_folder)
     else:
-        yield tmp_path
+        yield str(tmp_path.absolute())
 
 
 @pytest.fixture(scope="session")
@@ -867,6 +867,37 @@ settings.load_profile("function_fixture_fast")
 # ----------------------------------#
 # ---------   TRIGGERING  ----------#
 # ----------------------------------#
+@pytest.fixture
+def TRIGGER_YAML_HEAVY_FILE_FILLED(
+    EMBEDED_TEST_DATA_FOLDER,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    FOLDER_WITH_CONFIGS,
+    OUTPUT_DIR,
+    S2_MSIL2A,
+):
+    trigger_filename = "trigger-heavy.yaml"
+    filepath = os.path.join(EMBEDED_TEST_DATA_FOLDER, "triggering", trigger_filename)
+    with open(filepath) as f:
+        data = yaml.safe_load(f)
+
+    data["I/O"]["output_products"][0]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][0]["path"])
+    data["I/O"]["output_products"][1]["path"] = os.path.join(OUTPUT_DIR, data["I/O"]["output_products"][1]["path"])
+    data["dask_context"] = {
+        "cluster_type": "local",
+        "cluster_config": {"processes": True, "threads_per_worker": 1},
+        "client_config": {},
+        "dask_config": {
+            "temporary-directory": OUTPUT_DIR,
+            "distributed.worker.local_directory": OUTPUT_DIR,
+        },
+    }
+    data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
+    data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    output_name = os.path.join(OUTPUT_DIR, trigger_filename)
+    with open(output_name, mode="w") as f:
+        yaml.safe_dump(data, f)
+
+    return output_name
 
 
 @pytest.fixture
@@ -989,6 +1020,7 @@ def TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED(
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
+
     return output_name
 
 
@@ -1015,6 +1047,7 @@ def TRIGGER_YAML_REGEX_FILE_FILLED(
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
+
     return output_name
 
 
@@ -1078,6 +1111,7 @@ def TRIGGER_YAML_CONTAINER_FILE_FILLED(
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
+
     return output_name
 
 
@@ -1149,6 +1183,8 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Start log and conf setup")
     from eopf.config.config import EOConfiguration
 
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
     conf = EOConfiguration()
     conf.clear_loaded_configurations()
     # TODO : These have been added by the conf test, unregister requirement param might be needed at some point
@@ -1183,7 +1219,7 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     print("Finished log and conf setup")
 
 
-@pytest.fixture(scope="function")
+@pytest.fixture(scope="module")
 def dask_context(
     setup_log_and_conf,
     FOLDER_WITH_CONFIGS,

@@ -113,6 +113,7 @@ class EOInputProductParser(ProductStoreParser):
     """I/O inputs_products section Parser"""
 
     KEY = "input_products"
+    OPTIONAL = True
     MANDATORY_KEYS = ("id", "path", "store_type")
     OPTIONAL_KEYS = (
         "store_params",
@@ -168,8 +169,8 @@ class EOIOParser(EOTriggeringKeyParser):
     """I/O section Parser"""
 
     KEY = "I/O"
-    MANDATORY_KEYS = ("input_products", "output_products")
-    OPTIONAL_KEYS = ("adfs",)
+    MANDATORY_KEYS = ("output_products",)
+    OPTIONAL_KEYS = ("adfs", "input_products")
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)

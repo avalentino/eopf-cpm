@@ -261,6 +261,10 @@ store_params:
           - endpoint_url : <url>
             region_name : <region>
 
+
+dotenv:
+    (``optional``) List of dotenv files to load in env vars
+
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
     Some triggering parameters are also available:
@@ -273,6 +277,7 @@ general_configuration:
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
+    * **"triggering__error_policy"** : FAIL_FAST by default
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
     * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
@@ -283,6 +288,7 @@ external_modules:
     * **"name"** : name of the module to load, must be installed with the user python context (e.g. venv)
     * **"alias"** : (optional) alias to import module, for example import numpy as "np"
     * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
+    * **"folder"** : (optional) folder to add in sys.path to import the requested module
 
 
 breakpoints:
@@ -297,6 +303,7 @@ breakpoints:
 workflow:
     can be an item or a list of
         * **"active"**: (optional) Allows to deactivate this step
+        * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
@@ -342,6 +349,7 @@ dask_context
     * **"cluster_type"**: type of dask cluster that should be used
     * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
     * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
+    * **"dask_config"**: configuration to dask config
     * **"performance_report_file"**: Dask performance report file to write to for example 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
 
 logging:

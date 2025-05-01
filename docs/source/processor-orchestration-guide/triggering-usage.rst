@@ -31,6 +31,9 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # Any tag with #Optional can be absent from the payload
     #
     ---
+    # dotenv : will load these dotenv file into env vars
+    dotenv:
+      - "$EOPF_CONFIG/.env_test"
     # The general configuration populates the EOConfiguration dictionary.
     # The priority policy of parameters is this one :
     # config_files > general_configuration > env variables starting with EOPF_
@@ -49,6 +52,12 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__create_temporary: true
       # Ensure that the temporary folder is reachable from the workers, default to false
       triggering__temporary_shared: true
+      # Validate the outputs of the processing units
+      triggering__validate_run: true
+      # Validation mode on product if validate_run is True
+      triggering__validate_mode: STAC
+      # Triggering error policy
+      triggering__error_policy: FAIL_FAST
       # Temporary folder parameters, optional, folder default to gettempdir()
       temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
       # S3 secret name to get in secrets files, optional, only if using S3
@@ -60,7 +69,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : math # Name of the module
       alias : m # Optional, alias for example import numpy as "np"
       nested : true # Import all sub attributes/functions from the lib from module import "*"
-    - name : tests.store.empty_test_store
+    - name: empty_test_store
+      folder: ./tests/store # Optional, add this folder in sys.path to import
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -82,6 +92,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name: example_processor_1
       # Activate or not this unit, if not active its outputs will not be available
       active : true # Optional
+      # Validate or not the outputs when triggering__validate_run is activated
+      validate : false
       # python module to import from
       module: eopf.computing.utils
       # python class to import from the module

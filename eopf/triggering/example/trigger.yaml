@@ -19,6 +19,12 @@ general_configuration: # Optional
   triggering__create_temporary: true
   # Ensure that the temporary is reachable from the workers, default to false
   triggering__temporary_shared: true
+  # Validate the outputs of the processing units
+  triggering__validate_run: true
+  # Validation mode on product if validate_run is True
+  triggering__validate_mode: STAC
+  # Triggering error policy
+  triggering__error_policy: FAIL_FAST
   # Temporary folder parameters, optional, folder default to gettempdir()
   temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
   # S3 secret name to get in secrets files, optional, only if using S3
@@ -55,6 +61,8 @@ workflow:
   - name: example_processor_1
     # Activate or not this unit, if not actived its outputs will not be available
     active: true # Optional
+    # Validate or not the outputs when triggering__validate_run is activated
+    validate: false
     # python module to import from
     module: eopf.computing.utils
     # python class to import from the module

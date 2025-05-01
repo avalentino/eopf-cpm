@@ -49,6 +49,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         adfs = data_to_parse.get("adfs", {})
         step: int = data_to_parse.get("step", 0)
         active = data_to_parse.get("active", True)
+        validate = data_to_parse.get("validate", True)
         if active:
             try:
                 module = importlib.import_module(module_name)
@@ -83,7 +84,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 )
         else:
             unit = None
-        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step)
+        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step, validate)
 
         return processing_unit_descr, errors
 

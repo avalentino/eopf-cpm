@@ -183,6 +183,9 @@ class WorkFlowUnitDescription:
     step: int
     """ Step integer number, just for information """
 
+    validate: bool
+    """ bool to enable/disable validation if activated in the triggering """
+
     @property
     def identifier(self) -> Any:
         return self.processing_unit.identifier
@@ -649,7 +652,7 @@ class EOProcessorWorkFlow:
             f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
-        if not validate:
+        if not validate or not unit_description.validate:
             unit_outputs = unit_description.processing_unit.run(
                 inputs=unit_inputs,
                 adfs=unit_adfs,

@@ -276,6 +276,13 @@ class AnyPath:
         """
         return Path(self.path).name
 
+    @property
+    def absolute(self) -> str:
+        """
+        Return the path basename
+        """
+        return str(Path(self.path).resolve())
+
     def dirname(self) -> Self:
         """
         Returns the parent directory as a AnyPath instance

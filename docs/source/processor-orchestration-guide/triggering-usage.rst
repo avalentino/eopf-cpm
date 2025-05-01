@@ -31,6 +31,9 @@ The payload data is a yaml file that follows the below pattern, the following ya
     # Any tag with #Optional can be absent from the payload
     #
     ---
+    # dotenv : will load these dotenv file into env vars
+    dotenv:
+      - "$EOPF_CONFIG/.env_test"
     # The general configuration populates the EOConfiguration dictionary.
     # The priority policy of parameters is this one :
     # config_files > general_configuration > env variables starting with EOPF_
@@ -49,6 +52,12 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__create_temporary: true
       # Ensure that the temporary folder is reachable from the workers, default to false
       triggering__temporary_shared: true
+      # Validate the outputs of the processing units
+      triggering__validate_run: true
+      # Validation mode on product if validate_run is True
+      triggering__validate_mode: STAC
+      # Triggering error policy
+      triggering__error_policy: FAIL_FAST
       # Temporary folder parameters, optional, folder default to gettempdir()
       temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
       # S3 secret name to get in secrets files, optional, only if using S3
@@ -60,7 +69,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name : math # Name of the module
       alias : m # Optional, alias for example import numpy as "np"
       nested : true # Import all sub attributes/functions from the lib from module import "*"
-    - name : tests.store.empty_test_store
+    - name: empty_test_store
+      folder: ./tests/store # Optional, add this folder in sys.path to import
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -82,6 +92,8 @@ The payload data is a yaml file that follows the below pattern, the following ya
     - name: example_processor_1
       # Activate or not this unit, if not active its outputs will not be available
       active : true # Optional
+      # Validate or not the outputs when triggering__validate_run is activated
+      validate : false
       # python module to import from
       module: eopf.computing.utils
       # python class to import from the module
@@ -249,6 +261,10 @@ store_params:
           - endpoint_url : <url>
             region_name : <region>
 
+
+dotenv:
+    (``optional``) List of dotenv files to load in env vars
+
 general_configuration:
     (``optional``) Add configuration elements to the EOConfiguration to configure the software behaviour.
     Some triggering parameters are also available:
@@ -261,6 +277,7 @@ general_configuration:
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
+    * **"triggering__error_policy"** : FAIL_FAST by default
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
     * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
@@ -271,6 +288,7 @@ external_modules:
     * **"name"** : name of the module to load, must be installed with the user python context (e.g. venv)
     * **"alias"** : (optional) alias to import module, for example import numpy as "np"
     * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
+    * **"folder"** : (optional) folder to add in sys.path to import the requested module
 
 
 breakpoints:
@@ -285,6 +303,7 @@ breakpoints:
 workflow:
     can be an item or a list of
         * **"active"**: (optional) Allows to deactivate this step
+        * **"validate"**: (optional) Allows to deactivate the validation of this unit outputs
         * **"step"**: (information) Step number information, not used during processing
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
@@ -330,6 +349,7 @@ dask_context
     * **"cluster_type"**: type of dask cluster that should be used
     * **"cluster_config"**: configuration to pass directly to the dask cluster constructor. For example to the dask.distributed.LocalCluster constructor
     * **"client_config"**: configuration to pass directly to the :py:class:`~dask.distributed.Client`
+    * **"dask_config"**: configuration to dask config
     * **"performance_report_file"**: Dask performance report file to write to for example 'report.html' see https://distributed.dask.org/en/latest/diagnosing-performance.html
 
 logging:

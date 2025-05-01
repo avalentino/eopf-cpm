@@ -38,8 +38,9 @@ class EOBreakPointParserResult:
 @dataclass
 class EOExternalModuleImportParserResult:
     name: str
-    alias: str
+    alias: Optional[str]
     nested: bool
+    folder: str
 
 
 @dataclass

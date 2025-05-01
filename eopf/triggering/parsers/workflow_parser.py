@@ -26,7 +26,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
 
     KEY: str = "workflow"
     MANDATORY_KEYS = ("name", "module", "processing_unit")
-    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active")
+    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active", "validate")
 
     def __init__(self) -> None:
         super().__init__()

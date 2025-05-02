@@ -2228,6 +2228,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "an",
             "short_name": "time_stamp"
         },
         {
@@ -2255,6 +2256,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "bn",
             "short_name": "time_stamp_bnadir"
         },
         {
@@ -2282,6 +2284,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "in",
             "short_name": "time_stamp_inadir"
         },
         {
@@ -9701,10 +9704,6 @@
                 "dimensions": [
                     "p_atmos"
                 ],
-                "mask_and_scale": {
-                    "fill_value": -32768,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "atmospheric pressure level coordinates",
                     "standard_name": "air_pressure",
@@ -10091,16 +10090,15 @@
                     "t_series"
                 ],
                 "mask_and_scale": {
-                    "fill_value": -32768,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -32768
                 },
                 "attributes": {
                     "long_name": "synoptic times of time series meteo fields",
                     "standard_name": "time",
-                    "dtype": "<i2",
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units",
                     "axis": "T",
-                    "bounds": "t_bound",
-                    "data_units": "hours UTC"
+                    "bounds": "t_bound"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

@@ -1515,17 +1515,13 @@
                 "dimensions": [
                     "t_series"
                 ],
-                "mask_and_scale": {
-                    "fill_value": -32768,
-                    "eopf_target_dtype": "<M8[ns]"
-                },
                 "attributes": {
                     "long_name": "synoptic times of time series fields",
                     "standard_name": "time",
-                    "dtype": "<i2",
+                    "dtype": "<M8[ns]",
                     "axis": "T",
                     "bounds": "t_bound",
-                    "data_units": "hours since 2019-12-27T15:00:00.000000Z"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1538,10 +1534,6 @@
                 "dimensions": [
                     "p_atmos"
                 ],
-                "mask_and_scale": {
-                    "fill_value": -32768,
-                    "eopf_target_dtype": "<f4"
-                },
                 "attributes": {
                     "long_name": "atmospheric pressure level coordinates",
                     "standard_name": "air_pressure",

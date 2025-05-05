@@ -125,7 +125,7 @@
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "dtype": "<i4",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -156,7 +156,7 @@
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "dtype": "<i4",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -188,7 +188,7 @@
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "standard_name": "surface_altitude",
                     "dtype": "<i2",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -221,7 +221,7 @@
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -253,7 +253,7 @@
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -276,7 +276,7 @@
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "dtype": "<f8",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -299,7 +299,7 @@
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "dtype": "<f8",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -327,7 +327,7 @@
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<f8",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -355,7 +355,7 @@
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "standard_name": "longitude",
                     "dtype": "<f8",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -401,7 +401,7 @@
                 "attributes": {
                     "long_name": "geolocated x (across track) coordinate of detector FOV centre",
                     "dtype": "<i4",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -432,7 +432,7 @@
                 "attributes": {
                     "long_name": "geolocated y (along track) coordinate of detector FOV centre",
                     "dtype": "<i4",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -464,7 +464,7 @@
                     "long_name": "surface elevation of detector FOV centre above reference ellipsoid",
                     "standard_name": "surface_altitude",
                     "dtype": "<i2",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -497,7 +497,7 @@
                     "long_name": "latitude of detector FOV centre on the earth's surface",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -529,7 +529,7 @@
                     "long_name": "longitude of detector FOV centre on the earth's surface",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -820,7 +820,7 @@
                     "standard_name": "satellite_azimuth_angle",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -846,7 +846,7 @@
                     "long_name": "distance from satellite to surface",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -873,7 +873,7 @@
                     "standard_name": "satellite_zenith_angle",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -900,7 +900,7 @@
                     "standard_name": "solar_azimuth_angle",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -926,7 +926,7 @@
                     "long_name": "distance from sun to surface",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -953,7 +953,7 @@
                     "standard_name": "solar_zenith_angle",
                     "coordinates": "latitude_tp longitude_tp",
                     "dtype": "<f8",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1152,7 +1152,7 @@
                     "long_name": "gridded locally correlated LST uncertainties due to atmospheric fit",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1185,7 +1185,7 @@
                     "long_name": "gridded locally correlated LST uncertainties due to geolocation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1218,7 +1218,7 @@
                     "long_name": "gridded locally correlated LST uncertainties due to fractional vegetation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1251,7 +1251,7 @@
                     "long_name": "gridded locally correlated LST uncertainties from pre-launch calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1284,7 +1284,7 @@
                     "long_name": "gridded uncorrelated LST uncertainties from on-board calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1317,7 +1317,7 @@
                     "long_name": "gridded large systematic LST uncertainties",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1350,7 +1350,7 @@
                     "long_name": "ungridded locally correlated LST uncertainties due to atmospheric fit",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1383,7 +1383,7 @@
                     "long_name": "ungridded locally correlated LST uncertainties due to geolocation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1416,7 +1416,7 @@
                     "long_name": "ungridded locally correlated LST uncertainties due to fractional vegetation",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1449,7 +1449,7 @@
                     "long_name": "ungridded locally correlated LST uncertainties from pre-lauch calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1482,7 +1482,7 @@
                     "long_name": "ungridded uncorrelated LST uncertainties from on-board calibration",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1515,7 +1515,7 @@
                     "long_name": "ungridded large systematic LST uncertainties",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1582,7 +1582,7 @@
                     "standard_name": "atmosphere_mass_content_of_water_vapor",
                     "dtype": "<i2",
                     "coordinates": "latitude_in longitude_in",
-                    "data_units": "kg m-2"
+                    "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1758,7 +1758,7 @@
                     "long_name": "Ungridded Total Column Water Vapour",
                     "standard_name": "atmosphere_mass_content_of_water_vapor",
                     "dtype": "<i2",
-                    "data_units": "kg m-2"
+                    "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1912,7 +1912,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "168",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1943,7 +1943,7 @@
                     "model": "ECMWF_F",
                     "parameter": "180",
                     "standard_name": "integral_of_surface_downward_eastward_stress_wrt_time",
-                    "data_units": "N m-2 s"
+                    "units": "N m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1974,7 +1974,7 @@
                     "model": "ECMWF_F",
                     "parameter": "147",
                     "standard_name": "integral_of_surface_downward_latent_heat_flux_wrt_time",
-                    "data_units": "W m-2 s"
+                    "units": "W m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2005,7 +2005,7 @@
                     "model": "ECMWF_F",
                     "parameter": "181",
                     "standard_name": "integral_of_surface_downward_northward_stress_wrt_time",
-                    "data_units": "N m-2 s"
+                    "units": "N m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2080,7 +2080,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "34",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2111,7 +2111,7 @@
                     "model": "ECMWF_F",
                     "parameter": "146",
                     "standard_name": "integral_of_surface_downward_sensible_heat_flux_wrt_time",
-                    "data_units": "W m-2 s"
+                    "units": "W m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2149,7 +2149,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "235",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2224,7 +2224,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "141",
-                    "data_units": "metre"
+                    "units": "metre"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2261,7 +2261,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "39",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2292,7 +2292,7 @@
                     "model": "ECMWF_F",
                     "parameter": "176",
                     "standard_name": "integral_of_surface_net_downward_shortwave_flux_wrt_time",
-                    "data_units": "W m-2 s"
+                    "units": "W m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2312,7 +2312,7 @@
                     "standard_name": "air_pressure",
                     "dtype": "<i2",
                     "axis": "Z",
-                    "data_units": "hPa"
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2350,7 +2350,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "133",
-                    "data_units": "kg/kg"
+                    "units": "kg/kg"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2388,7 +2388,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "134",
-                    "data_units": "hPa"
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2428,7 +2428,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "130",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2469,7 +2469,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "167",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2500,7 +2500,7 @@
                     "model": "ECMWF_F",
                     "parameter": "177",
                     "standard_name": "integral_of_surface_net_downward_longwave_flux_wrt_time",
-                    "data_units": "W m-2 s"
+                    "units": "W m-2 s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2538,7 +2538,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "206",
-                    "data_units": "kg m-2"
+                    "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2576,7 +2576,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "137",
-                    "data_units": "kg m-2"
+                    "units": "kg m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2616,7 +2616,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "165",
-                    "data_units": "m s-2"
+                    "units": "m s-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2656,7 +2656,7 @@
                     "dtype": "<f4",
                     "model": "ECMWF_F",
                     "parameter": "166",
-                    "data_units": "m s-2"
+                    "units": "m s-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2691,7 +2691,7 @@
                     "standard_name": "surface_temperature",
                     "coordinates": "latitude_in longitude_in",
                     "dtype": "<i2",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2726,7 +2726,7 @@
                     "coordinates": "latitude_in longitude_in",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2798,7 +2798,7 @@
                     "long_name": "ungridded land surface temperature",
                     "standard_name": "surface_temperature",
                     "dtype": "<i2",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2832,7 +2832,7 @@
                     "long_name": "ungridded land surface temperature estimated total uncertainty",
                     "dtype": "<i2",
                     "standard_name": "surface_temperature_standard_error",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2951,7 +2951,7 @@
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2978,7 +2978,7 @@
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3059,7 +3059,7 @@
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3086,7 +3086,7 @@
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "from_legacy_attr:units"
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3113,7 +3113,7 @@
                     "long_name": "time at which the sub-satellite point crosses the image row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "microseconds since 2000-01-01T00:00:00Z"
+                    "units": "microseconds since 2000-01-01T00:00:00Z"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

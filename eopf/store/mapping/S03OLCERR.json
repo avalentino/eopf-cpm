@@ -74,7 +74,7 @@
                     "long_name": "DEM corrected latitude",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -99,7 +99,7 @@
                     "long_name": "DEM corrected longitude",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -169,7 +169,7 @@
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
                     "dtype": "<i8",
-                    "data_units": "microseconds"
+                    "units": "microseconds"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -215,7 +215,7 @@
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -261,7 +261,7 @@
                     "long_name": "longitude of tie points",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -288,7 +288,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 01",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -317,7 +317,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 02",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -346,7 +346,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 03",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -375,7 +375,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 04",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -404,7 +404,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 05",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -433,7 +433,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 06",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -462,7 +462,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 07",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -491,7 +491,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 08",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -520,7 +520,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 09",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -549,7 +549,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 10",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -578,7 +578,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 11",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -607,7 +607,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 12",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -636,7 +636,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 13",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -665,7 +665,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 14",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -694,7 +694,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 15",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -723,7 +723,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 16",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -752,7 +752,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 17",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -781,7 +781,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 18",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -810,7 +810,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 19",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -839,7 +839,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 20",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -868,7 +868,7 @@
                     "long_name": "TOA radiance for OLCI acquisition band 21",
                     "dtype": "<u2",
                     "standard_name": "toa_upwelling_spectral_radiance",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -932,7 +932,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 01",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -961,7 +961,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 02",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -990,7 +990,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 03",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1019,7 +1019,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 04",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1048,7 +1048,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 05",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1077,7 +1077,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 06",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1106,7 +1106,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 07",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1135,7 +1135,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 08",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1164,7 +1164,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 09",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1193,7 +1193,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 10",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1222,7 +1222,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 11",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1251,7 +1251,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 12",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1280,7 +1280,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 13",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1309,7 +1309,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 14",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1338,7 +1338,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 15",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1367,7 +1367,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 16",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1396,7 +1396,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 17",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1425,7 +1425,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 18",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1454,7 +1454,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 19",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1483,7 +1483,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 20",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1512,7 +1512,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "log10 scaled radiometric uncertainty estimate for OLCI acquisition band 21",
                     "dtype": "<u1",
-                    "data_units": "lg(re mW.m-2.sr-1.nm-1)"
+                    "units": "lg(re mW.m-2.sr-1.nm-1)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1545,7 +1545,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1578,7 +1578,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1611,7 +1611,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1644,7 +1644,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1671,7 +1671,7 @@
                     "standard_name": "altitude",
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "dtype": "<i2",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1715,7 +1715,7 @@
                     "standard_name": "air_temperature",
                     "long_name": "air temperature vertical profile",
                     "dtype": "<f4",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1760,7 +1760,7 @@
                     "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
-                    "data_units": "m.s-1"
+                    "units": "m.s-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1792,7 +1792,7 @@
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
-                    "data_units": "%"
+                    "units": "%"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1824,7 +1824,7 @@
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
-                    "data_units": "hPa"
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1856,7 +1856,7 @@
                     "standard_name": "atmosphere_water_vapor_content",
                     "long_name": "total column water vapour content",
                     "dtype": "<f4",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1888,7 +1888,7 @@
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1912,7 +1912,7 @@
                 "attributes": {
                     "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                     "dtype": "<f4",
-                    "data_units": "nm"
+                    "units": "nm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1935,7 +1935,7 @@
                 "attributes": {
                     "long_name": "OLCI characterised central wavelength",
                     "dtype": "<f4",
-                    "data_units": "nm"
+                    "units": "nm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1978,7 +1978,7 @@
                 "attributes": {
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "dtype": "<f4",
-                    "data_units": "mW.m-2.nm-1"
+                    "units": "mW.m-2.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

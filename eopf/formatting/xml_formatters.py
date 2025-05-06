@@ -299,8 +299,10 @@ class ToUTMZone(EOAbstractXMLFormatter):
 
         # read https://github.com/stac-extensions/product/blob/main/README.md
         # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
-        utm_zone = str(xpath_input[0]).split("/")[1]
-        return utm_zone.lstrip()
+        utm_zone = str(xpath_input[0]).split("/")
+        if len(utm_zone) < 2:
+            raise FormattingError("No L1C UTM zone format found")
+        return utm_zone[1].lstrip()
 
 
 class ToSatOrbitState(EOAbstractXMLFormatter):

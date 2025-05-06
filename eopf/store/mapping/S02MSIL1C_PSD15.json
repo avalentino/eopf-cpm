@@ -254,7 +254,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "UTM_zone_identification": "n1:General_Info/TILE_ID",
+        "UTM_zone_identification": "to_utm_zone(n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME)",
         "mean_sensing_time": "n1:General_Info/SENSING_TIME",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizontal_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",

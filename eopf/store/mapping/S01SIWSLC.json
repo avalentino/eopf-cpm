@@ -139,27 +139,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "annotation/s1*001.xml:dopplerCentroid/dcEstimateList/dcEstimate[1]#dataDcPolynomial/@count",
-                "target_path": "coords:doppler_centroid:degree",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "Degree of Doppler centroid estimated from data",
-                        "dtype": "<u4",
-                        "dimensions": "degree"
-                    },
-                    "dimensions": [
-                        "degree"
-                    ],
-                    "to_range": {}
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:dopplerCentroid/dcEstimateList/dcEstimate#dataDcRmsError",
                 "target_path": "{{product_name}}/conditions/doppler_centroid/data_dc_rms_error",
                 "accessor_id": "xmlsinglefile",

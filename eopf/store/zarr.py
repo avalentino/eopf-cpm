@@ -131,11 +131,7 @@ class EOZarrStore(EOProductStore):
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
 
-        if (
-            XARRAY_FILL_VALUE in dataset[var_name].attrs
-            and np.isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE])
-            and "fill_value" not in dataset[var_name].attrs[ZARR_EOV_ATTRS]
-        ):
+        if XARRAY_FILL_VALUE in dataset[var_name].attrs and np.isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
             # open_zarr with decode_cf=False will add a default _FillValue=nan
             # even if there is no fill_value necessary
             del dataset[var_name].attrs[XARRAY_FILL_VALUE]

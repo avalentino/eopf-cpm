@@ -76,6 +76,7 @@ Homepage = "https://eopf.copernicus.eu/"
 Documentation = "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/index.html"
 Repository = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git"
 Issues = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues"
+Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 cluster-plugin = [

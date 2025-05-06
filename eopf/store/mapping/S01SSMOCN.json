@@ -1856,7 +1856,6 @@
                 "coords_namespace": "owi",
                 "transform": {
                     "mask_and_scale": {
-                        "fill_value": -128,
                         "valid_min": 0,
                         "valid_max": 3
                     },

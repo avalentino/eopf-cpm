@@ -2363,14 +2363,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2498,14 +2497,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2525,14 +2523,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2552,14 +2549,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2579,14 +2575,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2606,14 +2601,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2741,14 +2735,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2768,14 +2761,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2795,14 +2787,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2822,14 +2813,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2849,14 +2839,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at which the sub-satellite point crosses the image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2984,14 +2973,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3011,14 +2999,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the first scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3038,14 +3025,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each nadir image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3065,14 +3051,13 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "fill_value": -9223372036854775808,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -9223372036854775808
                 },
                 "attributes": {
                     "standard_name": "time",
                     "long_name": "time at SCANSYNC of the last scan contributing to each oblique image row",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -3138,13 +3123,10 @@
                 "attributes": {
                     "long_name": "time",
                     "standard_name": "time",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<M8[ns]"
-                }
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "an",
             "short_name": "time"
@@ -3645,13 +3627,10 @@
                 "attributes": {
                     "long_name": "time",
                     "standard_name": "time",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<M8[ns]"
-                }
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "bn",
             "short_name": "time_bnadir"
@@ -4152,13 +4131,10 @@
                 "attributes": {
                     "long_name": "time",
                     "standard_name": "time",
-                    "dtype": "<i8",
-                    "units": "microseconds since 2000-01-01T00:00:00Z"
+                    "dtype": "<M8[ns]",
+                    "units": "from_legacy_attr:units"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
-                "mask_and_scale": {
-                    "eopf_target_dtype": "<M8[ns]"
-                }
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "in",
             "short_name": "time_inadir"

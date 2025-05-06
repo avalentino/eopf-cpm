@@ -162,14 +162,13 @@
                     "rows"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 9999,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
-                    "dtype": "<i8",
-                    "units": "microseconds"
+                    "dtype": "<M8[ns]",
+                    "units": "microseconds since 2000-01-01 00:00:00"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

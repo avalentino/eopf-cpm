@@ -1,15 +1,31 @@
-import time
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+import gc
+from asyncio import CancelledError
 from functools import wraps
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 import dask
 from dask.array import Array
-from distributed import Client, Future, get_client
+from distributed import Client, Future, as_completed, get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
 from eopf.daskconfig import ClusterType
 from eopf.daskconfig.dask_context_manager import DaskContext
+from eopf.exceptions.errors import DaskComputingError
 from eopf.logging.log import EOLogging
 
 
@@ -188,42 +204,131 @@ EOConfiguration().register_requested_parameter(
 )
 
 
-def compute(*args: Any, **kwargs: Any) -> None:
+class FutureLike:
+    """Simulates a Dask Future when no distributed client exists."""
+
+    def __init__(self, value: Any) -> None:
+        self.value = value
+
+    def result(self, timeout: Optional[int] = None) -> Any:
+        """Returns the computed result immediately."""
+        return self.value
+
+    def done(self) -> bool:
+        """A FakeFuture is always 'done' since it's computed synchronously."""
+        return True
+
+    def cancel(self) -> bool:
+        """Mimic cancel method (does nothing here)."""
+        return False
+
+    def exception(self) -> None:
+        """No exception handling needed for immediate computation."""
+        return None
+
+    def __repr__(self) -> str:
+        return f"FutureLike({self.value})"
+
+
+def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
-    Otherwise, it falls back to dask.compute.
-    Blocking call until everything is done
+    Otherwise, it falls back to dask.compute and provides FutureLike object mimicking the future api
     """
     # Check if a Dask client is already instantiated
     logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     client = get_distributed_client()
+    priority = kwargs.pop("priority", None)
+    if client is None:
+        logger.debug("Computing without client ")
+        return [FutureLike(v) for v in dask.compute(collection, **kwargs)]
+    else:
+        logger.debug(f"Computing using client {id(client)}")
+        fu = []
+        for idx, d in enumerate(collection):
+            priority_used = 10 * idx if priority is None else priority
+            logger.debug(f"Sending {d} to the client with priority {priority_used}")
+            fu.append(client.compute(d, priority=priority_used, **kwargs))
+        return fu
 
-    start_idx = 0
-    step = int(EOConfiguration().__getattr__("dask_utils__compute__step"))
-    total_futures = len(collection)
-    while start_idx < total_futures:
-        end_index = min(start_idx + step, total_futures)
-        if client is None:
-            logger.debug("Computing without client ")
-            dask.compute(collection[start_idx:end_index], **kwargs)
+
+def wait_and_get_results(
+    futures: list[FutureLike | Future],
+    cancel_at_first_error: Optional[bool] = True,
+    **kwargs: Any,
+) -> list[Any]:
+    """
+    Function to wait on the futures list and return the results.
+    Order is kept.
+    FutureLike objects are accepted
+
+    """
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    indexed_futures = {i: f for i, f in enumerate(futures)}  # Store index-future mapping
+    results = [None] * len(futures)  # Pre-allocate results list
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+    fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
+    has_failure = False
+
+    # Process real Dask Futures as they complete
+    if len(real_futures) != 0:
+        client = get_distributed_client()
+        if client is not None:
+            for future in as_completed(real_futures.values()):
+                index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
+                if isinstance(index, int) and int is not None:
+                    try:
+                        results[index] = future.result()
+                        del real_futures[index]
+                    except CancelledError as e:
+                        logger.warning(f"Task {future} has been cancelled : {e}")
+                        has_failure = True
+                    except Exception as e:
+                        logger.warning(f"Task {future} is in error : {e}")
+                        if cancel_at_first_error:
+                            client.cancel(real_futures)
+                        has_failure = True
         else:
-            logger.debug(f"Computing using client {id(client)}")
-            fu = []
-            for idx, d in enumerate(collection[start_idx:end_index]):
-                logger.debug(f"Sending {d} to the client with priority {10*idx}")
-                fu.append(client.compute(d, priority=10 * idx, **kwargs))
-            while fu:
-                for idx, r in enumerate(fu):
-                    if r.done():
-                        logger.debug(f"{idx}:{r} is finished !")
-                        fu[idx] = None
-                fu = [x for x in fu if x is not None]
-                # wait not to have an infinite loop
-                if fu:
-                    time.sleep(0.1)
-        start_idx += step
+            raise DaskComputingError("Dask future computation requested but no Client available !!!!")
+
+        gc.collect()
+
+    if has_failure:
+        raise DaskComputingError(f"Error occured during dask computation on {futures}")
+
+    # Process FakeFutures (already done)
+    for index, future in fake_futures.items():
+        results[index] = future.result()
+        gc.collect()
+
+    return results  # Returns results in correct order
+
+
+def cancel_futures(
+    futures: list[FutureLike | Future],
+    **kwargs: Any,
+) -> None:
+    """
+    Function to cancel the futures list and return the results.
+    Order is kept.
+    FutureLike objects are accepted
+
+    """
+
+    indexed_futures = {i: f for i, f in enumerate(futures)}  # Store index-future mapping
+    real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
+
+    # Process real Dask Futures as they complete
+    if len(real_futures) != 0:
+        client = get_distributed_client()
+        if client is not None:
+            client.cancel(real_futures, force=kwargs.get("force", False))
+        else:
+            raise DaskComputingError("Dask future cancellation requested but no Client available !!!!")
+
+        gc.collect()
 
 
 def scatter(data: Array, **kwargs: Any) -> Future | Array:
@@ -275,7 +380,7 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
 
     warning ; Do this test after creating the daskcontext/client or it will only test local access to the path
 
-     Parameters
+    Parameters
     ----------
     a_path: AnyPath
         AnyPath to test access to

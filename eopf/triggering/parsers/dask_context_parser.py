@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 from contextlib import nullcontext
 from typing import Any
 
@@ -11,7 +25,14 @@ class EODaskContextParser(EOTriggeringKeyParser):
 
     KEY = "dask_context"
     OPTIONAL = True
-    OPTIONAL_KEYS = ("cluster_type", "address", "cluster_config", "client_config", "performance_report_file")
+    OPTIONAL_KEYS = (
+        "cluster_type",
+        "address",
+        "cluster_config",
+        "client_config",
+        "dask_config",
+        "performance_report_file",
+    )
     MANDATORY_KEYS = ()
     DEFAULT = nullcontext()
 
@@ -31,6 +52,7 @@ class EODaskContextParser(EOTriggeringKeyParser):
             "address": data_to_parse.get("address", None),
             "cluster_config": data_to_parse.get("cluster_config", None),
             "client_config": data_to_parse.get("client_config", None),
+            "dask_config": data_to_parse.get("dask_config", None),
             "performance_report_file": data_to_parse.get("performance_report_file", None),
         }
         return DaskContext(**data_parsed), errors

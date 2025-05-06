@@ -139,3 +139,6 @@ dmypy.json
 
 /data
 /notebooks
+
+#pycharm project
+.idea

@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import os
 import os.path
 import random
@@ -255,41 +269,41 @@ def test_update_product_from_local_workers(dask_context, OUTPUT_DIR, zarr_file: 
         assert np.all(np.array(product.another_group["var_4"].data) == 4 * np.ones((3,)))
 
 
-# to be re-added after the dask image has been update with the new version of xarray
-@pytest.mark.real_s3
-@pytest.mark.only_ci
-@pytest.mark.unit
-def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str):
-    path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
-    url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
-    remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
-    in_store = EOZarrStore(url=zarr_file)
-    in_store.open()
-    eop = in_store.load()
-
-    # only for initialization
-    with EOZarrStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
-        st["test_update_product_from_remote_workers"] = eop
-
-    in_store.close()
-
-    # choose a random value for this test
-    rand_value = random.random()
-    data_array = xarray.DataArray(
-        data=np.full((6, 3), rand_value, dtype="float64"),
-        coords={"rows": np.arange(6), "columns": np.arange(3)},
-        dims=["rows", "columns"],
-    )
-    data_da = data_array.chunk({"rows": 2})
-    chunked_var = EOVariable(data=data_da, dims=["rows", "columns"])
-
-    with EOZarrStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
-        st["measurement/chunked_var"] = chunked_var
-
-    # check the written zarr
-    with EOZarrStore(url=remote_zarr_path).open() as st:
-        product = st.load()
-        assert np.all(np.array(product.measurement["chunked_var"].data) == rand_value)
+# TODO : to be re-added after the dask image has been update with the dask_image
+# @pytest.mark.real_s3
+# @pytest.mark.only_ci
+# @pytest.mark.unit
+# def test_update_product_from_remote_workers(dask_gateway_context, zarr_file: str):
+#     path = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}"
+#     url = AnyPath(path, **S3_OUTPUT_CONFIG_REAL)
+#     remote_zarr_path = url / "test_update_product_from_remote_workers.zarr"
+#     in_store = EOZarrStore(url=zarr_file)
+#     in_store.open()
+#     eop = in_store.load()
+#
+#     # only for initialization
+#     with EOZarrStore(url).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
+#         st["test_update_product_from_remote_workers"] = eop
+#
+#     in_store.close()
+#
+#     # choose a random value for this test
+#     rand_value = random.random()
+#     data_array = xarray.DataArray(
+#         data=np.full((6, 3), rand_value, dtype="float64"),
+#         coords={"rows": np.arange(6), "columns": np.arange(3)},
+#         dims=["rows", "columns"],
+#     )
+#     data_da = data_array.chunk({"rows": 2})
+#     chunked_var = EOVariable(data=data_da, dims=["rows", "columns"])
+#
+#     with EOZarrStore(url=remote_zarr_path).open(mode=OpeningMode.UPDATE, delayed_writing=True) as st:
+#         st["measurement/chunked_var"] = chunked_var
+#
+#     # check the written zarr
+#     with EOZarrStore(url=remote_zarr_path).open() as st:
+#         product = st.load()
+#         assert np.all(np.array(product.measurement["chunked_var"].data) == rand_value)
 
 
 @pytest.mark.unit

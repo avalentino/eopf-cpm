@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import enum
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
@@ -187,8 +201,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         self.check_is_opened()
 
-    def close(self) -> None:
-        """Close the store"""
+    def close(self, cancel_flush: bool = False) -> None:
+        """
+        Close the store
+        cancel_flush: cancel any ongoing operations, used on case of crash on dak for example to cancel the futures
+        """
         if hasattr(self, "_status"):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence
@@ -196,7 +213,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     @property
     def is_erasable(self) -> bool:
-        """bool: this store can be erase or not"""
+        """bool: this store can be erased or not"""
         return True
 
     @property

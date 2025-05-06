@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import inspect
 import os.path
 import warnings
@@ -13,6 +27,7 @@ from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
+from eopf.product.eo_product_validation import AllowedValidationMode
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
@@ -220,6 +235,7 @@ class EOProcessingUnit(EOProcessingBase):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        validation_mode: AllowedValidationMode = "STRUCTURE",
         **kwargs: Any,
     ) -> MappingDataType:
         """Transforms input products into a new valid EOProduct/EOContainer/DataTree with new variables.
@@ -230,6 +246,8 @@ class EOProcessingUnit(EOProcessingBase):
             all the products to process in this processing unit
         adfs: Optional[dict[str,AuxiliaryDataFile]]
             all the ADFs needed to process
+        validation_mode: AllowedValidationMode
+            Mode to validate see eo_product_validation
 
         **kwargs: any
             any needed kwargs
@@ -252,10 +270,10 @@ class EOProcessingUnit(EOProcessingBase):
             result_product = self.run(inputs, adfs, **kwargs)
         else:
             result_product = self.run(inputs, **kwargs)
-        self.validate_output_products(result_product)
+        self.validate_output_products(result_product, validation_mode)
         return result_product
 
-    def validate_output_products(self, products: MappingDataType) -> None:
+    def validate_output_products(self, products: MappingDataType, validation_mode: AllowedValidationMode) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.
@@ -267,4 +285,4 @@ class EOProcessingUnit(EOProcessingBase):
         for p in products.items():
             # Can't validate a datatree
             if isinstance(p[1], (EOProduct, EOContainer)):
-                p[1].validate()
+                p[1].validate(validation_mode)

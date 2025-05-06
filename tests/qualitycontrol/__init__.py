@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import os
 from dataclasses import dataclass
 
@@ -79,7 +93,7 @@ def check_data(id):
                     {"name": "ACCTYPE", "value": "INS-NOBS"},
                 ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
                 "variables": [],
-                "attributes": [{"name": "DTYPE", "path": "stac_discovery/datatake_type"}],
+                "attributes": [{"name": "DTYPE", "path": "other_metadata/datatake_type"}],
                 "formula": "DTYPE == ACCTYPE",
             },
             "evaluator": {
@@ -104,7 +118,7 @@ def check_data(id):
                     {"name": "ACCTYPE", "value": "INS-DASC"},
                 ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
                 "variables": [],
-                "attributes": [{"name": "DTYPE", "path": "stac_discovery/datatake_type"}],
+                "attributes": [{"name": "DTYPE", "path": "other_metadata/datatake_type"}],
                 "formula": "DTYPE == ACCTYPE",
             },
             "evaluator": {
@@ -276,7 +290,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr in list check",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["other_metadata/datatake_type"],
             "possible_values": ["INS-NOBS"],
         },
         "failed_attr_in_list": {
@@ -285,7 +299,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr in list check",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["other_metadata/datatake_type"],
             "possible_values": ["INS-DASC"],
         },
         "passed_attr_match": {
@@ -294,7 +308,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr match regex",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["other_metadata/datatake_type"],
             "pattern": "INS-[A-Z]{4}",
         },
         "failed_attr_match": {
@@ -303,7 +317,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr match",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["other_metadata/datatake_type"],
             "pattern": "[a-z]*",
         },
         "passed_attr_exists": {
@@ -312,7 +326,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "passed attr exist",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["other_metadata/datatake_type"],
         },
         "failed_attr_exists": {
             "id": "attr_exists",
@@ -320,7 +334,7 @@ def check_data(id):
             "thematic": "GENERAL_QUALITY",
             "description": "failed attr exists",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_typop"],
+            "attributes": ["other_metadata/datatake_typop"],
         },
         "passed_attr_count": {
             "id": "attr_count",

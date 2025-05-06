@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import importlib
 from typing import Any, Union
 
@@ -12,7 +26,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
 
     KEY: str = "workflow"
     MANDATORY_KEYS = ("name", "module", "processing_unit")
-    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active")
+    OPTIONAL_KEYS = ("parameters", "inputs", "outputs", "adfs", "step", "active", "validate")
 
     def __init__(self) -> None:
         super().__init__()
@@ -35,6 +49,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
         adfs = data_to_parse.get("adfs", {})
         step: int = data_to_parse.get("step", 0)
         active = data_to_parse.get("active", True)
+        validate = data_to_parse.get("validate", True)
         if active:
             try:
                 module = importlib.import_module(module_name)
@@ -69,7 +84,7 @@ class EOTriggerWorkflowParser(EOTriggeringKeyParser):
                 )
         else:
             unit = None
-        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step)
+        processing_unit_descr = WorkFlowUnitDescription(active, unit, inputs, adfs, outputs, parameters, step, validate)
 
         return processing_unit_descr, errors
 

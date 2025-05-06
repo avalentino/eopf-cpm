@@ -1,3 +1,5 @@
+.. _product_use:
+
 How to use an EOProduct ?
 =========================
 
@@ -6,7 +8,7 @@ How to use an EOProduct ?
     meteo
 
 
-First let's import the necessary libraries:
+Firstly, import the necessary libraries:
 
 .. jupyter-execute::
 
@@ -27,20 +29,20 @@ First let's import the necessary libraries:
 
 .. hint::
 
-    You can have a first overview on how to use an EOProduct with the :ref:`start-with-code` section.
+    The user can have a first overview on how to use an EOProduct with the :ref:`start-with-code` section.
 
-    You can also learn how to use an EOProduct by running the notebook
+    The user can also learn how to use an EOProduct by executing the notebook
     `EOProduct creation example  <https://gitlab.eopf.copernicus.eu/cpm/cpm-notebooks/-/blob/main/eoproduct_creation.ipynb?ref_type=heads>`_
 
 
-We present below the main uses of an EOProduct:
+Presented below are the main uses of an EOProduct:
 
 
 Open an external product
 ------------------------
 
 An external product is a product that is not in EOProduct format. For example it can be a SAFE product
-(e.g. S2 MSI L1C SAFE product). To open an external product, you need to use a store object that is used to extract data from
+(e.g. S2 MSI L1C SAFE product). To open an external product, one needs to use a store object that is used to extract data from
 the product and create an EOProduct with these data. For now, the store has to be manually selected and only
 :py:class:`~eopf.store.safe.EOSafeStore` is available for external SAFE products.
 
@@ -63,16 +65,16 @@ The use of the :py:meth:`~eopf.store.EOProductStore.open` function from EOProduc
     # Set the name of the EOProduct
     input_product_id = 'S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753'
 
-    # Take a Safe product as example
+    # Take a SAFE product as example
     path_to_product = "/path/to/S1A_S3_RAW__0SDV_20230103T171935_20230103T172005_046622_059673_0753.SAFE"
 
-    # Open the Safe product
+    # Open the SAFE product
     input_product = EOSafeStore(url=path_to_product).open(mode=OpeningMode.OPEN).load(input_product_id)
     input_product
 
 
-Create an OLCI L1 EOProduct from scratch
-----------------------------------------
+Create an OLCI L1 EFR EOProduct from scratch
+--------------------------------------------
 
 Creating an EOProduct is very simple, just instantiate the :py:class:`~eopf.product.eo_product.EOProduct` class and add the groups and
 subgroups that form the structure of the product, then fill these groups with variables.
@@ -85,19 +87,19 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 
     # Create an EOProduct
     # give a name to the EOProduct to be created , the only mondatory field.
-    name = "S3OL1EFR_20221005T144345_0119_073_247_LN1_O_NR"
-    # Strict parameters will create the requested groups such as "measurements"
+    name = "S3OLCEFR_20221005T144345_0119_073_247_LN1_O_NR"
+    # Strict parameters create the requested groups such as "measurements"
     olci_l1 = EOProduct(name = "some_name", strict = True)
     # Change the name
     olci_l1.name = name
     olci_l1
 
-| **Adding Groups**
+| **Add Groups**
 
 .. jupyter-execute::
 
-    # Create a top level group, this is most of the time not necessary, because when adding variables
-    # intermediate needed groups will be created if not exists, only to this if you want a custom group
+    # Create a top-level group (this is most of the time not necessary, because when adding variables,
+    # intermediate needed groups will be created if missing) only do this if a custom group is wanted
     olci_l1['quality'] = EOGroup()
     olci_l1
 
@@ -106,21 +108,21 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 .. jupyter-execute::
 
     # Prepare the variable's attributes
-    attrs = { 'Fill_Value': 65535,
+    attrs = { 'fill_value': 65535,
             'add_offset': 0.0,
             'scale_factor': 0.013946459628641605,
             'valid_max': 65534,
             'valid_min': 0,
-            'long_name': 'TOA radiance for OLCI acquisition band Oa01',
+            'long_name': 'TOA radiance for OLCI acquisition band oa01',
             'standard_name': 'toa_upwelling_spectral_radiance',
             'units': 'mW.m-2.sr-1.nm-1'
             }
     # Prepare the variable's data
     data = np.random.randint(0,65535,(1024,1024))
-    #Variable's dimensions names
+    # and the variable's dimensions names
     dims = ("rows","columns")
 
-    # Adding the variable to the measurements/image subgroup
+    # Add the variable to the measurements/image subgroup
     olci_l1["measurements/image/oa01_radiance"] = EOVariable("oa01_radiance", data = data, attrs = attrs,dims=dims)
     oa01_radiance = olci_l1["measurements/image/oa01_radiance"]
     oa01_radiance
@@ -128,10 +130,10 @@ Let's create an example of an OLCI L1 product with the same top-level structure 
 
 | **EOVariable chunking**
 
-Dask uses chunks of data to split the workload among workers. The chunksize is then use to define the size of the chunks
+Dask uses chunks of data to split the workload among workers. The chunk size is then used to define the size of the chunks.
 
 .. hint::
-    If no chunksize has been specified while creating the variable then the Dask default one will be used.
+    If no chunk size has been specified while creating the variable then the Dask default one is used.
 
 .. jupyter-execute::
 
@@ -143,11 +145,11 @@ Dask uses chunks of data to split the workload among workers. The chunksize is t
 
 | **EOVariable coordinates**
 
-EOVariable coordinates are directly tied to the underlying xarray dataset. You can manually assign the coordinates using assign_coords
+EOVariable coordinates are directly tied to the underlying xarray dataset. One can manually assign the coordinates using assign_coords
 
 .. jupyter-execute::
 
-    # Let's add some coordinate variables to be associated to our newly created oa01_radiance variable.
+    # add some coordinate variables to be associated to the newly created oa01_radiance variable
     nx, ny = (1024,1024)
     lon = np.linspace(0, 90, nx)
     lat = np.linspace(0, 70, ny)
@@ -162,12 +164,12 @@ EOVariable coordinates are directly tied to the underlying xarray dataset. You c
 
 .. jupyter-execute::
 
-    #let's assign the right dimensions names to the oa02_radiance variable
+    # assign the right dimensions names to the oa02_radiance variable
     oa02_radiance.assign_dims(('rows','columns'))
 
 
 
-| **Adding/Retrieving EOVariables using short_names**
+| **Add/Retrieve EOVariables using short_names**
 
 The eopf-cpm framework has a mechanism based on short names that allows to easily retrieve and write EOProduct variables.
 Each EOProduct tagged with its STAC attribute "product:type" has its own structure with groups, subgroups and the variables definitions,
@@ -176,18 +178,18 @@ so the short names are introduced like keywords to facilitate referencing paths 
 .. jupyter-execute::
 
     # The OLCI L1 product is supported by eopf-cpm,
-    # so we can provide a product type and start using the short name facility.
-    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
+    # so one can provide a product type and start using the short name facility.
+    olci_l1.attrs["product:type"] = "S03OLCEFR"
     # adding a new variable using short_names
     olci_l1['measurements/image/oa03_radiance'] = EOVariable('oa03_radiance' , data = data, dims = ('rows','columns'))
     olci_l1
 
 | **Setting EOProduct short_names**
 
-EOProduct short_names can be set either by setting the product_type or via providing a custom dictionary.
-Once the EOP.short_names are computed, we will also update the "short_name" attribute of each EOVariable
+EOProduct short_names can be set either by setting the product_type or by providing a custom dictionary.
+Once the EOP.short_names are computed, this also updates the "short_name" attribute of each EOVariable.
 
-The product_type can be set at the creating of the EOProduct.
+The product_type can be set at the creation of the EOProduct.
 
 .. jupyter-execute::
 
@@ -214,7 +216,7 @@ The user can provide a custom dictionary of short_names.
     eop["group1/group3/variable3"] = EOVariable("var3")
     eop.tree()
 
-At this point not short_names exist
+At this point, no short_names exist
 
 .. jupyter-execute::
 
@@ -231,7 +233,7 @@ Set the short_names with custom dictionary
     }
     eop.short_names
 
-User newly update short_names to access an EOVariable
+Use changed short_names to access an EOVariable
 
 .. jupyter-execute::
 
@@ -252,13 +254,13 @@ defined in a similar way as the "product:type" attribute defined before via the 
 
 .. jupyter-execute::
 
-    # The OLCI L1 product is supported by eopf-cpm,
-    olci_l1.attrs["product:type"] = "S3_OL_1_EFR"
+    # The OLCI L1 EFR product is supported by eopf-cpm,
+    olci_l1.attrs["product:type"] = "S03OLCEFR"
     olci_l1.attrs["bbox"] = [52.455, 3.16201, 39.5462, 23.1664]
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1
 
-You can also retrieve the processing history in the attributes of the SAFE product using:
+One can also retrieve the processing history in the attributes of the SAFE product using:
 
 .. jupyter-execute::
 
@@ -273,32 +275,31 @@ You can also retrieve the processing history in the attributes of the SAFE produ
 
 Writing an EOProduct
 --------------------
-You can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE original format. However there are some limitations :
+One can write an EOProduct in Zarr, NetCDF, CoG or in the SAFE legacy format. However there are some limitations :
 
 +----------------------+------------------------------------------------------------------------------------------------------+
 | Storage Format       | Known limitations                                                                                    |
 +----------------------+------------------------------------------------------------------------------------------------------+
-| Zarr                 | Output format will not be 100% compatible with zarr libraries as we use multiple folders hierarchy   |
+| Zarr                 | Output format is not 100% compatible with zarr libraries due to multiple folders hierarchy           |
 +----------------------+------------------------------------------------------------------------------------------------------+
-| NetCDF               | Netcdf doesn't have attributes so they are stored in a separate file                                 |
+| NetCDF               | TBD                                                                                                  |
 +----------------------+------------------------------------------------------------------------------------------------------+
 | COG                  | TBD                                                                                                  |
 +----------------------+------------------------------------------------------------------------------------------------------+
-| SAFE original        | Best effort back-conversion, some format are not possible, might have missing information            |
+| SAFE original        | Best-effort back-conversion, some formats are not possible, might have missing information           |
 +----------------------+------------------------------------------------------------------------------------------------------+
 
-|br| **EOProduct writing:**
+|br| **EOProduct writing**
 
-eopf-cpm provides the writing of your EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
-(``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it will be compressed  in a certain way in order to
-limit the amount of memory consumed (the compression can be different according to the format you want to use for writing your data).
+eopf-cpm provides the writing of an EOProduct on disk storage to a specific format (``netcdf``, ``cog``,...) by using the associated store
+(``EONetCDFStore``, ``EOCoGStore``,...). When an EOProduct is written on disk storage, it is compressed in a certain way in order to
+limit the amount of memory consumed (the compression can be different according to the chosen format for writing the data).
 
-Then, when you want to open/load again your written product, the latter will be decompressed, and a ``scaling and masking`` process
-will be applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how
-this process works.
+Then, when one wants to open/load again the written product, the latter is decompressed, and a ``scaling and masking`` process
+is applied to recover the original uncompressed data. Please consult the :ref:`scale_mask` section to have more details on how this process works.
 
 
-To have an example of how to write your EOProduct, please consult section ``Write your new product on disk (zarr format)`` of the
+To have an example of how to write an EOProduct, please consult section ``Write a new product on disk (zarr format)`` of the
 :ref:`start-with-code` page.
 
 .. _Common data model: https://docs.unidata.ucar.edu/netcdf-c/current/netcdf_data_model.html
@@ -308,3 +309,103 @@ To have an example of how to write your EOProduct, please consult section ``Writ
 .. |br| raw:: html
 
       <br>
+
+
+.. _product_validation:
+
+Validate an EOProduct
+-----------------------
+
+Multiple levels of product validation are provided:
+
+- STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
+- STAC : STRUCTURE + Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
+  and that a listed extension is used in the properties.
+
+Here is an exemple of a valid EOProduct :
+
+.. jupyter-execute::
+
+    import dask
+
+    product = EOProduct("product_name")
+
+    for group in product.MANDATORY_FIELD:
+        product[group] = EOGroup(group)
+        product[group]["image/b01"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(50, 50),
+            ),
+        )
+        product[group]["image/b01"].attrs["long_name"] = "dummy"
+        product[group]["image/b01"].attrs["short_name"] = "truc"
+        product[group]["image/b01"].attrs["dtype"] = "<u2"
+        product.attrs["stac_discovery"] = {}
+        product.attrs["other_metadata"] = {}
+        product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S03SLSLST_20220614T130003_0300_A238_TCRC",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]]
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": {},
+            "datetime": "2022-06-14T13:02:12.000000Z",
+            "start_datetime": "2022-06-14T13:00:43.459284Z",
+            "end_datetime": "2022-06-14T13:03:43.459284Z",
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3a",
+            "instrument": "slstr",
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "earth observation",
+            "eopf:datatake_id": "350542",
+            "product:type": "S03SLSLST",
+            "product:timeliness": "PT2H",
+            "processing:version": "ESA S3MPC",
+            "processing:software": {"Sentinel-3 SLSTR IPF": "002.71"},
+            "processing:datetime": "2022-06-14T13:57:33Z",
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+    print(product.is_valid(validation_mode="STAC"))
+    assert product.is_valid(validation_mode="STAC")
+
+
+Anomalies are printed to log if any. In order to retrieve them, one can instead use :
+
+
+.. jupyter-execute::
+
+    from eopf.product import eo_product_validation
+
+    # Purposely injecting anomaly
+    product.attrs["stac_discovery"]["stac_extensions"] = [
+            "https://cs-si.github.io/eopf-stac-extension/v1.0.0/schema.json"]
+    flag, anomalies = eo_product_validation.is_valid_product(product, validation_mode="STAC")
+
+    print(flag)
+    for anom in anomalies:
+        print(f"category : {anom.category}, descr: {anom.description}")

@@ -7,24 +7,16 @@
     "chunk_sizes": {
         "rows_an": 1200,
         "columns_an": 1500,
-        "fires_an": 600,
         "rows_bn": 1200,
         "columns_bn": 1500,
-        "fires_bn": 600,
         "rows_in": 600,
         "columns_in": 750,
-        "fires_in": 600,
         "rows_fn": 600,
-        "columns_fn": 750,
-        "fires_fn": 600,
-        "columns_tp": 1024,
-        "rows_tp": 1024,
-        "columns_tn": 1024,
-        "t_series": 1024,
-        "orphan_pixels_in": 1024,
-        "orphan_pixels_fn": 1024,
-        "p_atmos": 1024,
-        "rows_tn": 1024
+        "columns_fn": 750
+    },
+    "init_function": {
+        "module": "eopf.store.sentineltoolbox_bindings",
+        "class": "SentinelToolBoxSafeInit"
     },
     "data_mapping": [
         {
@@ -4750,19 +4742,27 @@
             }
         },
         {
+            "source_path": "xfdumanifest.xml",
             "target_path": "attrs:/:other_metadata",
-            "source_path": "xfdumanifest.xml:conditions",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
+        },
+        {
+            "target_path": "attrs:/:other_metadata",
+            "source_path": "",
+            "accessor_id": "NcToAttr",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[other_metadata]>'}#@"
+            }
         }
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.1.0)",
+        "stac_version": "Text(1.0.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
@@ -4775,7 +4775,7 @@
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
-        "collection": "is_optional(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline)",
+        "collection": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:baselineCollection",
         "properties": {
             "datetime": "Text(null)",
             "start_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:startTime",
@@ -4800,58 +4800,6 @@
                 }
             ],
             "product:type": "Text(S03SLSFRP)",
-            "classification:classes": [
-                {
-                    "name": "Text(nb_fire_in)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_in/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_in/@percentage)"
-                },
-                {
-                    "name": "Text(nb_fire_an)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_an/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_an/@percentage)"
-                },
-                {
-                    "name": "Text(nb_fire_bn)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_bn/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_bn/@percentage)"
-                },
-                {
-                    "name": "Text(nb_fire_in)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_in/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:nbFire_in/@percentage)"
-                },
-                {
-                    "name": "Text(saline_water_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:salineWaterPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:salineWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(land_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:landPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:landPixels/@percentage)"
-                },
-                {
-                    "name": "Text(coastal_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:coastalPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:coastalPixels/@percentage)"
-                },
-                {
-                    "name": "Text(fresh_inland_water_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:freshInlandWaterPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:freshInlandWaterPixels/@percentage)"
-                },
-                {
-                    "name": "Text(tidal_region_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:tidalRegionPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:tidalRegionPixels/@percentage)"
-                },
-                {
-                    "name": "Text(cloudy_pixels)",
-                    "count": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cloudyPixels/@value)",
-                    "percentage": "to_float(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:pixelQualitySummary/slstr:cloudyPixels/@percentage)"
-                }
-            ],
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
@@ -4861,12 +4809,7 @@
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:expression": "Text(systematic)",
             "processing:level": "Text(L2)",
-            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
-            "mission": "Text(copernicus)",
-            "proj:shape": [
-                "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
-                "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:columns)"
-            ]
+            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)"
         },
         "links": [
             {
@@ -4879,7 +4822,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
         "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
         "a_nadir_first_pixel_acquisition": "time_an.nc:NADIR_FIRST_PIXEL_a",

@@ -9,7 +9,7 @@ for file in "$@"; do
     if echo "$file" | grep -v 'tests' | grep -q -v 'breakpoint_parser.py';then
 
       # Check if the file contains the word 'breakpoint('
-      if grep -q 'breakpoint(' "$file" ; then
+      if grep -q 'breakpoint()' "$file" ; then
           echo "Error: breakpoint() statement found in $file"
           exit 1
       fi

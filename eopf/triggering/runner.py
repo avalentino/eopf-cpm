@@ -1,10 +1,27 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import importlib
 import os
+import sys
 import time
 from abc import ABC
 from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, List, Optional, Union
+
+from dotenv import load_dotenv
 
 from eopf import EOConfiguration
 from eopf.common import file_utils
@@ -25,6 +42,7 @@ from eopf.triggering.interfaces import (
 from eopf.triggering.parsers.breakpoint_parser import EOBreakPointParser
 from eopf.triggering.parsers.config_parser import EOConfigConfParser
 from eopf.triggering.parsers.dask_context_parser import EODaskContextParser
+from eopf.triggering.parsers.env_vars_parser import EOEnvVarsParser
 from eopf.triggering.parsers.external_module_import_parser import (
     EOExternalModuleImportParser,
 )
@@ -42,6 +60,11 @@ EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
     True,
     description="validate outputs of units",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__validate_mode",
+    "STRUCTURE",
+    description="Validation mode : STRUCTURE/STAC",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",
@@ -70,6 +93,12 @@ EOConfiguration().register_requested_parameter(
 )
 
 EOConfiguration().register_requested_parameter(
+    "triggering__error_policy",
+    "FAIL_FAST",
+    description="Error handling policy : default to exit at first error",
+)
+
+EOConfiguration().register_requested_parameter(
     "triggering__create_temporary",
     True,
     description="Create a temporary folder at startup available in EOTemporaryFolder singleton",
@@ -84,7 +113,6 @@ EOConfiguration().register_requested_parameter(
 
 @dataclass
 class ParsersResults:
-
     breakpoints: Optional[EOBreakPointParserResult]
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow
@@ -147,13 +175,13 @@ class EORunner(ABC):
         else:
             dask_context = parsers_results.dask_context
 
-        with dask_context:
+        with dask_context as dc:
             if dask_context is not None:
                 self.logger.info(f"Dask context : {dask_context}")
             if isinstance(dask_context, DaskContext) and dask_context.client is not None:
                 self.logger.info(f"Dask dashboard can be reached at : {dask_context.client.dashboard_link}")
 
-            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, parsers_results.eoqc_config)
+            parsers_results.processing_workflow.run_workflow(parsers_results.io_config, dc, parsers_results.eoqc_config)
 
             # Wait to let the user check the local dask dashboard
             self.logger.info(f"Sleeping for {EOConfiguration().triggering__wait_before_exit}s")
@@ -187,11 +215,17 @@ class EORunner(ABC):
         tuple:
             All component corresponding to the metadata
         """
+
+        # First search for dotenv in payload
+        result = EOProcessParser(EOEnvVarsParser).parse(payload)
+        dotenvs = result["dotenv"]
+        self._load_dotenvs(dotenvs)
+
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
         EOConfiguration().clear_loaded_configurations()
 
-        # first load the config
+        # load the config
         result = EOProcessParser(EOConfigConfParser).parse(payload)
         config = result["config"]
         # register the provided configuration files
@@ -256,6 +290,16 @@ class EORunner(ABC):
             eoqc_config=eoqc_config,
         )
 
+    def _load_dotenvs(self, dotenvs: list[str]) -> None:
+        # register the provided env files
+        for envfile in dotenvs:
+            if not AnyPath(envfile).exists():
+                raise TriggerInvalidWorkflow(f"{envfile} doesn't exists !!!")
+            self.logger.info(f"Loading {envfile} into env vars")
+            load_dotenv(
+                envfile,
+            )
+
     @staticmethod
     def activate_breakpoints(io_breakpoint: EOBreakPointParserResult | None) -> None:
         """
@@ -296,6 +340,17 @@ class EORunner(ABC):
         for module in module_list:
             module_name = module.name
             try:
+                # add folder to sys.path if provided
+                if module.folder is not None:
+
+                    # Convert to absolute string path
+                    import_path = AnyPath.cast(module.folder).absolute
+
+                    # Add to sys.path if not already present
+                    if import_path not in sys.path:
+                        self.logger.info(f"Adding {import_path} to sys.path for imports")
+                        sys.path.insert(0, import_path)
+
                 # Determine the name to use in the global namespace
                 module_name_in_globals = module.alias if module.alias else module.name
                 imported_module = importlib.import_module(module_name)

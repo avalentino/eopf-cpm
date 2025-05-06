@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 from abc import ABC
 from typing import Any, Optional, Type
 
@@ -99,6 +113,7 @@ class EOInputProductParser(ProductStoreParser):
     """I/O inputs_products section Parser"""
 
     KEY = "input_products"
+    OPTIONAL = True
     MANDATORY_KEYS = ("id", "path", "store_type")
     OPTIONAL_KEYS = (
         "store_params",
@@ -154,8 +169,8 @@ class EOIOParser(EOTriggeringKeyParser):
     """I/O section Parser"""
 
     KEY = "I/O"
-    MANDATORY_KEYS = ("input_products", "output_products")
-    OPTIONAL_KEYS = ("adfs",)
+    MANDATORY_KEYS = ("output_products",)
+    OPTIONAL_KEYS = ("adfs", "input_products")
 
     def _parse(self, data_to_parse: Any, **kwargs: Any) -> Any:
         errors = self.check_mandatory(data_to_parse) + self.check_unknown(data_to_parse)

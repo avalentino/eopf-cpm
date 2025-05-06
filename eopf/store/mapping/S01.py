@@ -3,7 +3,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-from eopf import EOContainer, EOGroup, EOProduct, EOVariable
+from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
 from eopf.store.mapping_manager import EOPFAbstractMappingManager
 from eopf.store.safe import EOSafeFinalize
@@ -319,6 +319,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             **eop_kwargs,
         )
 
+        logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
+
         container_data = {}
 
         for product_name, product in container.items():
@@ -367,8 +369,12 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
-                        splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                        container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                        try:
+                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
+                            container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                        except TypeError as err:
+                            # TODO
+                            logger.error(f"quality/{group_name}/{var_name}\n : {err}")
 
         # empty eocontainer
         container_keys = list(container.keys())

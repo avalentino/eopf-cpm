@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import importlib
 import os
 from abc import ABC, abstractmethod
@@ -1279,12 +1293,12 @@ class EOSafeStore(EOProductStore):
             else:
                 return False
 
-    def close(self) -> None:
+    def close(self, cancel_flush: bool = False) -> None:
         """
         Closes the store
         """
         if self.is_open():
-            super().close()
+            super().close(cancel_flush=cancel_flush)
             self._is_loaded = False
             self._mapping = {}
             self._eov_kwargs = {}

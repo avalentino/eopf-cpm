@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 import datetime
 import logging
 import re
@@ -166,7 +180,7 @@ def run_cli_trigger(yaml_file, args):
     [
         (
             ["local"],
-            r".*foobar input is requested for.*",
+            r"1",
         ),
     ],
 )
@@ -185,6 +199,31 @@ def test_cli_trigger_exception_missing_input(TRIGGER_YAML_FILE_FILLED, args, mat
     assert re.match(match_output, str(r.exception)) is not None
     assert r.exception is not None
     assert r.exit_code != 0
+
+
+@pytest.mark.unit
+def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
+    cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, ["local"], 30)
+
+
+def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
+    runner = CliRunner()
+    r = runner.invoke(EOCLITriggeringTrigger(), args=" ".join([*args, TRIGGER_YAML_ERROR_FILE_FILLED]))
+    if r.exception is not None:
+        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
+    print(r.exception)
+    assert r.exception is not None
+    assert r.exit_code == exit_code
+
+
+@pytest.mark.unit
+def test_cli_trigger_best_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED):
+    cli_test_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED, ["local"], 1796)
+
+
+@pytest.mark.unit
+def test_cli_trigger_critical_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED):
+    cli_test_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED, ["local"], 50)
 
 
 @pytest.mark.real_s3

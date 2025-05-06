@@ -1,30 +1,30 @@
 .. _eoqc-available-inspections:
 
-What are the available inspection types out of the box
-=======================================================
+What are the available inspection types
+=======================================
 
 .. spelling:word-list::
 
-CPM come with a series of preinstalled EOQC classes that allows to write inspections in your inspection list.
-The "type" field will drive the kind of EOQC used.
+CPM come with a series of preinstalled EOQC classes that allow to write inspections in the inspection list.
+The "type" field drives the kind of EOQC used.
 
 All the checks types are implemented using the EOQC interface :
 
 .. autoclass:: eopf.qualitycontrol.eo_qc.EOQC
 
-They are dataclasses. We use the from_dict dacite functionality to instanciate them from the inspection definitions
+They are dataclasses. CPM use the from_dict dacite functionality to instanciate them from the inspection definitions.
 
-Check are usually done on a single EOProduct attributes or EOVariable but the functionality can be extended.
+Checks are usually done on a single EOProduct attribute or EOVariable but the functionality can be extended.
 
-Some inspections might require additional external parameters to be provided at runtime. Example from the legacy S2 OLQC
-check on the processing baseline corresponding to the one in the PROBA GIPP.
+Some inspections might require additional external parameters to be provided at execution time. For example, the legacy Sentinel-2 OLQC
+check on the processing baseline corresponds to the one in the Sentinel-2 PROBA GIPP.
 
 preconditions
 --------------
 
-Every inspection can have a precondition to be launched for example a specific DATATAKE_TYPE.
+Every inspection can have a precondition to be launched, for example a specific instrument mode.
 
-Preconditions use the same configuration as the Formula inspection and will be evaluated to boolean :
+Preconditions use the same configuration as the Formula inspection and is evaluated to boolean :
 
 .. code-block:: json
 
@@ -36,11 +36,11 @@ Preconditions use the same configuration as the Formula inspection and will be e
             "type": "formulas",
             "precondition": {
                 "parameters": [
-                    {"name": "ACCTYPE", "value": "INS-NOBS"},
+                    {"name": "ACQTYPE", "value": "INS-NOBS"},
                 ],
                 "variables": [],
-                "attributes": [{"name": "DTYPE", "path": "stac_discovery/datatake_type"}],
-                "formula": "DTYPE == ACCTYPE",
+                "attributes": [{"name": "DTYPE", "path": "stac_discovery/instrument_mode"}],
+                "formula": "DTYPE == ACQTYPE",
             },
             "evaluator": {
                 "parameters": [
@@ -55,7 +55,7 @@ Preconditions use the same configuration as the Formula inspection and will be e
             },
     }
 
-In case the precondition evaluate false then the result status will be PASSED with a SKIPPED message
+In case the precondition evaluates false, then the result status will be PASSED with a SKIPPED message.
 
 
 
@@ -76,10 +76,10 @@ same list:
 
 
 
-General purpose inspections
---------------------------------
+general purpose inspections
+----------------------------
 
-General purpose inspections are not tied to EOVariable or attributes and can work on a general scope
+General purpose inspections are not tied to EOVariable or attribute and can work on a general scope.
 
 
 formulas inspections
@@ -117,11 +117,11 @@ Formulas inspections allows to apply a simple formula using specific product att
 Validate inspections
 ~~~~~~~~~~~~~~~~~~~~~
 
-Validate inspections validate the accordance of the eoproduct with the STAC definition and with the ProductType
+Validate inspections validate the accordance of the eoproduct with the EOProduct requirements, the STAC definition and the product type.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCValid
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -134,14 +134,14 @@ Validate inspections validate the accordance of the eoproduct with the STAC defi
             "precondition": {},
     }
 
-EOQC Runner inspections
+EOQC runner inspections
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to run any external EOQC class
+This inspection allows to execute any external EOQC class
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCRunner
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -149,7 +149,7 @@ This inspection allows to run any external EOQC class
             "id": "check_3",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
-            "description": "eoqc_runner check",
+            "description": "eoqc runner check",
             "type": "eoqc_runner",
             "precondition": {},
             "module": "s2msi.qualitycontrol",
@@ -160,11 +160,11 @@ This inspection allows to run any external EOQC class
     }
 
 
-Attributes inspections
---------------------------------
+attributes inspections
+----------------------------
 
 Attributes inspections allows to check various criteria on attributes.
-These inspections takes a list of attributes to check so that multiple attributes such as all bands can be checked in
+These inspections take a list of attributes to be checked, so that multiple attributes such as all bands can be checked in
 a single inspection.
 
 Also the path of the attribute is a posix-like path in the EOProduct attributes.
@@ -177,7 +177,7 @@ This inspection allows to verify that the value of an attribute is in a specifie
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrInPossibleValues
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -185,10 +185,10 @@ This inspection allows to verify that the value of an attribute is in a specifie
             "id": "attr_in_list",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
-            "description": "passed attr in list check",
+            "description": "passed attr in list",
             "type" : "attr_in_list",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["stac_discovery/instrument_mode"],
             "possible_values": ["INS-NOBS"],
     }
 
@@ -196,11 +196,11 @@ This inspection allows to verify that the value of an attribute is in a specifie
 Attribute matches a pattern
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the value of an attribute is matching a pattern
+This inspection allows to verify that the value of an attribute matches a pattern
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrRegexMatch
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -211,18 +211,18 @@ This inspection allows to verify that the value of an attribute is matching a pa
             "description": "Attribute matched the pattern INS-[A-Z]{4}",
             "type" : "attr_matches",
             "precondition": {},
-            "attributes": ["stac_discovery/datatake_type"],
+            "attributes": ["stac_discovery/instrument_mode"],
              "pattern": "INS-[A-Z]{4}",
     }
 
 Attribute sub elements count
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the number of sub element of the attribute is the one expected
+This inspection allows to verify that the number of sub-elements in the attribute is the one expected
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCCountAttr
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -230,7 +230,7 @@ This inspection allows to verify that the number of sub element of the attribute
             "id": "integration_time_count",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
-            "description": "Integration time should contains the 13 bands",
+            "description": "Integration time should contain the 13 bands",
             "type": "attr_count",
             "precondition": {},
             "attributes": ["other_metadata/integration_time"],
@@ -244,7 +244,7 @@ This inspection allows to verify that the attribute exists
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrAvailable
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -264,13 +264,13 @@ This inspection allows to verify that the attribute exists
 Attribute value is in range
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the attribute value is between a range.
+This inspection allows to verify that the attribute value is in a specified range.
 
-All checks will be performed using numpy float64.
+All checks are performed using numpy float64.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrInRange
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -279,7 +279,7 @@ All checks will be performed using numpy float64.
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "attr_in_range",
-            "description": "Integration time is between range",
+            "description": "Integration time is inside range",
             "precondition": {},
             "attributes": ["other_metadata/integration_time/b01","other_metadata/integration_time/b02"],
             "min": "0.1",
@@ -291,18 +291,16 @@ Variables/Groups inspections
 --------------------------------
 
 Variables and groups inspections allows to check various criteria on variables or groups.
-These inspections takes a list of attributes to check so that multiple attributes such as all bands can be checked in
-a single inspection.
 
 
-Group sub elements count
+Group elements count
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the number of sub element of the group is the one expected
+This inspection allows to verify that the number of elements in the group is the one expected.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCCountVar
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -317,14 +315,14 @@ This inspection allows to verify that the number of sub element of the group is 
             "expected": 13,
    }
 
-Variable/Group exists
+Group/Variable exists
 ~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the variable/group exists in the product
+This inspection allows to verify that the group/variable exists in the product.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarAvailable
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -332,7 +330,7 @@ This inspection allows to verify that the variable/group exists in the product
             "id": "radiance_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
-            "description": "Integration time exists for all bands",
+            "description": "Band 01 exists",
             "type": "var_exists",
             "precondition": {},
             "variables": ["measurements/radiance/oa01_radiance"],
@@ -342,13 +340,13 @@ This inspection allows to verify that the variable/group exists in the product
 Variable values are in range
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This inspection allows to verify that the variable data values are within a range.
+This inspection allows to verify that the variable data values are within a specified range.
 
-All checks will be performed using numpy float64.
+All checks are performed using numpy float64.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarInRange
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
@@ -357,7 +355,7 @@ All checks will be performed using numpy float64.
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "var_in_range",
-            "description": "Integration time is between range",
+            "description": "Radiance is inside range",
             "precondition": {},
             "variables": ["measurements/radiance/oa01_radiance"],
             "min": "0.1",
@@ -375,12 +373,12 @@ This inspection allows to verify that the variable has data attached.
 
 .. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCNotZeroSizeVar
 
-**Json sample :**
+**json sample :**
 
 .. code-block:: json
 
     {
-            "id": "radiance_range",
+            "id": "radiance_filled",
             "version": "0.0.1",
             "thematic": "RADIOMETRIC_QUALITY",
             "type": "var_notzerosize",

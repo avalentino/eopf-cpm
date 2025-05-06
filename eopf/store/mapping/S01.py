@@ -35,10 +35,10 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
+def build_gcp_variables(gcp: EOGroup, azimuth_time: Any, range_coord: Any, range_coord_name: str = "slant_range_time") -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
-    from 1D (grid_point) to 2D (azimuth_time, slant_range_time).
+    from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
     """
 
     # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
@@ -50,26 +50,28 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
         for idx, v in enumerate(var_values.values):
             geolocation_grid_points[idx].update({var_name: v})
 
-    azimuth_time = []
-    slant_range_time = []
+    azimuth_time_sel = []
+    range_coord_sel = []
     line_set = set()
     pixel_set = set()
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            azimuth_time.append(np.datetime64(ggp["azimuth_time"], "ns"))
+            azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
-            slant_range_time.append(ggp["slant_range_time"])
+            range_coord_sel.append(range_coord[ggp["pixel"]])
             pixel_set.add(ggp["pixel"])
 
-    shape = (len(azimuth_time), len(slant_range_time))
-    dims = ("azimuth_time", "slant_range_time")
+    shape = (len(azimuth_time_sel), len(range_coord_sel))
+    dims = ("azimuth_time", range_coord_name)
     data_vars = {
         "latitude": (dims, np.full(shape, np.nan), gcp.attrs),
         "longitude": (dims, np.full(shape, np.nan), gcp.attrs),
         "height": (dims, np.full(shape, np.nan), gcp.attrs),
         "incidence_angle": (dims, np.full(shape, np.nan), gcp.attrs),
         "elevation_angle": (dims, np.full(shape, np.nan), gcp.attrs),
+        "azimuth_time_gcp": (dims, np.full(shape, np.nan), gcp.attrs),
+        "slant_range_time_gcp": (dims, np.full(shape, np.nan), gcp.attrs),
     }
     line = sorted(line_set)
     pixel = sorted(pixel_set)
@@ -78,21 +80,21 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
             j = line.index(ggp["line"])
             i = pixel.index(ggp["pixel"])
             var[1][j, i] = ggp[var_name]
-
     for var_name, var in data_vars.items():  # cannot assign directly a Dataset to an EOGroup
+        var1 = var[1].astype(ggp[var_name].dtype)
         eovar = EOVariable(
-            data=var[1],
-            dims=("azimuth_time", "slant_range_time"),
+            data=var1,
+            dims=dims,
         )
         yield (
             var_name,
             EOVariable(
                 data=eovar.data.assign_coords(
                     {
-                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time],
-                        "slant_range_time": slant_range_time,
+                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time_sel],
+                        range_coord_name: range_coord_sel,
                         "line": ("azimuth_time", line),
-                        "pixel": ("slant_range_time", pixel),
+                        "pixel": (range_coord_name, pixel),
                     },
                 ),
                 attrs=gcp.attrs,
@@ -173,7 +175,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             )
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp):
+            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, ground_range, "ground_range"):
                 product.conditions.gcp[var_name] = eovar
 
 
@@ -277,7 +279,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             )
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp):
+            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):
                 product.conditions.gcp[var_name] = eovar
 
 

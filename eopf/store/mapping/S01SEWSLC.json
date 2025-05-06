@@ -618,78 +618,86 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-            "target_path": "coords:gcp:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time to which grid point applies",
-                    "dtype": "<M8[us]",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
+                "target_path": "coords:gcp_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "reference image measurement data set line to which this geolocation grid point applies",
+                        "dtype": "<u4",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
-            "target_path": "coords:gcp:line",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "reference image measurement data set line to which this geolocation grid point applies",
-                    "dtype": "<u4",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
+                "target_path": "coords:gcp_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
+                        "dtype": "<u4",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
-            "target_path": "coords:gcp:pixel",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "coords_namespace": "gcp",
-            "transform": {
-                "attributes": {
-                    "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
-                    "dtype": "<u4",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
+                "target_path": "{{product_name}}/conditions/gcp/azimuth_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time to which grid point applies",
+                        "dtype": "<M8[us]",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-            "target_path": "coords:gcp:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "coords_namespace": "gcp",
-            "transform": {
-                "attributes": {
-                    "long_name": "two-way slant range time to grid point",
-                    "units": "s",
-                    "dtype": "<f8",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/gcp/slant_range_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "two-way slant range time to grid point",
+                        "units": "s",
+                        "dtype": "<f8",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
@@ -700,7 +708,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
@@ -722,7 +730,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "height of the grid point above ellipsoid",
@@ -744,7 +752,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
@@ -766,7 +774,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic latitude of grid point",
@@ -788,7 +796,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic longitude of grid point",

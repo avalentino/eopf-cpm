@@ -645,26 +645,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-                "target_path": "coords:gcp_{{product_name}}:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[us]",
-                        "dimensions": "grid_point"
-                    },
-                    "dimensions": [
-                        "grid_point"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
                 "target_path": "coords:gcp_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
@@ -705,12 +685,34 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
+                "target_path": "{{product_name}}/conditions/gcp/azimuth_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
+                },
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time to which grid point applies",
+                        "dtype": "<M8[us]",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-                "target_path": "coords:gcp_{{product_name}}:slant_range_time",
+                "target_path": "{{product_name}}/conditions/gcp/slant_range_time_gcp",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time to grid point",

@@ -243,8 +243,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
         output_dict[group] = ds.chunk(chunks)
 
     dt = DataTree.from_dict(output_dict)
-    if update_mode:
-        dt = recompute_attributes(dt)
+    dt = recompute_attributes(dt, heavy_compute=update_mode)
 
     return dt
 

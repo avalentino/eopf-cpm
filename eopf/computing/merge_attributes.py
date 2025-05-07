@@ -7,6 +7,7 @@ from eopf.computing.merge_attributes_utils import (
     general_treatment,
     merge_bbox,
     merge_coordinates,
+    merge_created,
     merge_ignore,
     merge_proj_transform,
     recompute_s2_l1c_l2a_attributes,
@@ -16,7 +17,7 @@ from eopf.computing.merge_attributes_utils import (
 SPECIFIC_ATTRS_HANDLERS_DICT = {
     "proj:transform": merge_proj_transform,
     "bbox": merge_bbox,
-    "created": merge_ignore,
+    "created": merge_created,
     "coordinates": merge_coordinates,
     "history": merge_ignore,
     "proj:wkt2": merge_ignore,
@@ -94,7 +95,7 @@ PRODUCT_TYPE_RECOMP_ATTR_DICT = {
 }
 
 
-def recompute_attributes(dt: DataTree) -> DataTree:
+def recompute_attributes(dt: DataTree, heavy_compute: bool = False) -> DataTree:
     """
     Update attribute with merged data
 
@@ -102,9 +103,12 @@ def recompute_attributes(dt: DataTree) -> DataTree:
     @return new DataTree with updated attributes
     """
 
-    # general information
-    dt.attrs["stac_discovery"]["id"] = ""  # todo
+    # general information not depending on the product type
+    dt.attrs["stac_discovery"]["id"] = "TODO"  # todo
 
-    PRODUCT_TYPE_RECOMP_ATTR_DICT.get(dt.attrs["stac_discovery"]["product:type"], lambda b: b)(dt)
+    PRODUCT_TYPE_RECOMP_ATTR_DICT.get(
+        dt.attrs["stac_discovery"]["properties"]["product:type"],
+        lambda b, heavy_compute: b,
+    )(dt, heavy_compute)
 
     return dt

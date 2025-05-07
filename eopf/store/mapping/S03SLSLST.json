@@ -10,10 +10,6 @@
         "rows_tp": 600,
         "columns_tp": 130
     },
-    "init_function": {
-        "module": "eopf.store.sentineltoolbox_bindings",
-        "class": "SentinelToolBoxSafeInit"
-    },
     "data_mapping": [
         {
             "target_path": "attrs:/:stac_discovery",

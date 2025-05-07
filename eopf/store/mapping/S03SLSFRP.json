@@ -12,11 +12,9 @@
         "rows_in": 600,
         "columns_in": 750,
         "rows_fn": 600,
-        "columns_fn": 750
-    },
-    "init_function": {
-        "module": "eopf.store.sentineltoolbox_bindings",
-        "class": "SentinelToolBoxSafeInit"
+        "columns_fn": 750,
+        "rows_tp": 600,
+        "columns_tp": 130
     },
     "data_mapping": [
         {

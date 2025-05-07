@@ -876,7 +876,7 @@ The EOContainer name uses the same naming convention as EOProduct:
 MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[_Z*]
 where Z* is mission-specific.
 
-In the following text, the character "X" is used for the sake of reading clarity, 
+In the following text, the character "X" is used for the sake of reading clarity,
 however, in the real file names, "X" is "_".
 
 If all EOProducts in the EOContainer have the same product type then the EOContainer name has this product type.

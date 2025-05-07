@@ -7,7 +7,7 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
-from eopf.computing.merge_attributes import fun_combine_attrs, update_attrib
+from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
 
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
@@ -168,10 +168,14 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
 
     Parameters
     ----------
+
     input_dir : str
         Path to a directory containing Zarr tiles.
     allow_missing_tiles : bool
         Whether to allow missing data and fill with defaults.
+    update_mode: bool
+        Whether or not recompute the attributes
+
 
     Returns
     -------
@@ -240,7 +244,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
 
     dt = DataTree.from_dict(output_dict)
     if update_mode:
-        dt = update_attrib(dt)
+        dt = recompute_attributes(dt)
 
     return dt
 

@@ -420,5 +420,4 @@ class EOLogging(object):
 
         if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
             logger.addFilter(PasswordFilter())
-        logging.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger

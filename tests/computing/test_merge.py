@@ -31,7 +31,6 @@ def create_tile_da(
     value: Any,
     name: str,
 ) -> DataArray:
-
     x = np.arange(0, x_length + 1, resolution) + x_shift
     y = np.arange(0, y_length + 1, resolution) + y_shift
 
@@ -325,6 +324,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                     "stac_discovery": {
                         "id": counter,
                         "assets": {"analytic": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0}},
+                        "product:type": "S02MSIL1C",
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 0.0,
@@ -338,6 +338,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
                     "stac_discovery": {
                         "id": counter,
                         "assets": {"analytic": {"eo:cloud_cover": 0.0, "eo:snow_cover": 0.0}},
+                        "product:type": "S02MSIL1C",
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 1.0,
@@ -365,7 +366,6 @@ def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree
 
 @pytest.mark.unit
 def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
-
     stac_discovery = dt_to_update["/"].attrs["stac_discovery"]
     assert stac_discovery["id"] == ""
     assert stac_discovery["assets"]["analytic"]["eo:cloud_cover"] == 31.858407079646017

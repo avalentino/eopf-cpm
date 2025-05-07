@@ -51,7 +51,7 @@ def convert(
     mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
-) -> None:
+) -> EOProduct | EOContainer | EOGroup:
     """
     Converts a product from one format to another
 
@@ -208,3 +208,5 @@ def convert(
             rmtree(tmp_download_dir)
         if is_zip is True:
             rmtree(tmp_unzip_dir)
+
+        return eop

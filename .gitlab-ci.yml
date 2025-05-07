@@ -10,11 +10,11 @@ default:
   image: registry.eopf.copernicus.eu/sde/python-build-environment:2-2-1
 
 stages:
-- test
-- sonarqube-runner
-- build
-- deploy
-- trigger
+  - test
+  - sonarqube-runner
+  - build
+  - deploy
+  - trigger
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
@@ -35,15 +35,15 @@ variables:
 
 workflow:
   rules:
-  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    variables:
-      BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    variables:
-      BRANCH_NAME: $CI_COMMIT_BRANCH
-  - if: $CI_COMMIT_TAG
-    variables:
-      BRANCH_NAME: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      variables:
+        BRANCH_NAME: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      variables:
+        BRANCH_NAME: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+      variables:
+        BRANCH_NAME: $CI_COMMIT_TAG
 
 #############################################
 ############ PIP SECTION #################
@@ -66,17 +66,17 @@ linter:
 formater:
   stage: test
   before_script:
-  - pip install .[formatter]
+    - pip install .[formatter]
   script:
-  - python -m black --check --diff .
-  - python -m isort ${SOURCES} ${TESTS} --check --diff
+    - python -m black --check --diff .
+    - python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
   stage: test
   before_script:
-  - pip install .[typing]
+    - pip install .[typing]
   script:
-  - python -m mypy ${SOURCES}
+    - python -m mypy ${SOURCES}
 
 # Generate dependency management information with pipdeptree
 freeze-environment:
@@ -100,30 +100,30 @@ freeze-environment:
 unit-tests:
   stage: test
   # Empty to force the start of the job at the start of the pipeline.
-  needs: []
+  needs: [ ]
   before_script:
-  - pip install .[tests] .[notebook]
+    - pip install .[tests] .[notebook]
   script:
-  - >-
-    export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
-  - >-
-    echo \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
-  - >-
-    echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
-  - >-
-    echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
-  - >-
-    python tests/data_retrieval.py
-  - >-
-    python -m pytest
-    --cov=${SOURCES}
-    --junit-xml=${REPORTS}/TEST-pytests.xml
-    --cov-report=xml:${REPORTS}/coverage.xml
-    --s3
-    --ci
-    -m unit
-    --durations=0
-    --error-for-skips
+    - >-
+      export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
+    - >-
+      echo \"S3_TEST_DATA_FOLDER : ${S3_TEST_DATA_FOLDER}\"
+    - >-
+      echo \"TEST_DATA_FOLDER : ${TEST_DATA_FOLDER}\"
+    - >-
+      echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
+    - >-
+      python tests/data_retrieval.py
+    - >-
+      python -m pytest
+      --cov=${SOURCES}
+      --junit-xml=${REPORTS}/TEST-pytests.xml
+      --cov-report=xml:${REPORTS}/coverage.xml
+      --s3
+      --ci
+      -m unit
+      --durations=0
+      --error-for-skips
   artifacts:
     expire_in: 1h
     reports:
@@ -133,85 +133,85 @@ unit-tests:
       junit:
         - $REPORTS/TEST-*.xml
     paths:
-    - $REPORTS
-    - .coverage
+      - $REPORTS
+      - .coverage
 
 integration-tests-s1:
   stage: test
   only:
-  - schedules
+    - schedules
   before_script:
-  - pip install .[tests] .[notebook]
+    - pip install .[tests] .[notebook]
   needs:
-  - unit-tests
+    - unit-tests
   dependencies:
-  - unit-tests
+    - unit-tests
   script:
-  - >-
-    python tests/data_retrieval.py S1
-  - >-
-    python -m pytest
-    --cov=${SOURCES}
-    --cov-report=term-missing
-    --cov-append
-    --s3
-    --ci
-    -v tests/store/test_safe_store_mappings.py
-    -m integration
-    -k "S1_ and not S2_ and not S3_" -v
-    --error-for-skips
+    - >-
+      python tests/data_retrieval.py S1
+    - >-
+      python -m pytest
+      --cov=${SOURCES}
+      --cov-report=term-missing
+      --cov-append
+      --s3
+      --ci
+      -v tests/store/test_safe_store_mappings.py
+      -m integration
+      -k "S1_ and not S2_ and not S3_" -v
+      --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
 integration-tests-s2:
   stage: test
   only:
-  - schedules
+    - schedules
   before_script:
-  - pip install .[tests] .[notebook]
+    - pip install .[tests] .[notebook]
   needs:
-  - unit-tests
+    - unit-tests
   dependencies:
-  - unit-tests
+    - unit-tests
   script:
-  - >-
-    python tests/data_retrieval.py S2
-  - >-
-    python -m pytest
-    --cov=${SOURCES}
-    --cov-report=term-missing
-    --cov-append
-    --s3
-    --ci
-    -v tests/store/test_safe_store_mappings.py
-    -m integration
-    -k "S2_ and not S1_ and not S3_" -v
-    --error-for-skips
+    - >-
+      python tests/data_retrieval.py S2
+    - >-
+      python -m pytest
+      --cov=${SOURCES}
+      --cov-report=term-missing
+      --cov-append
+      --s3
+      --ci
+      -v tests/store/test_safe_store_mappings.py
+      -m integration
+      -k "S2_ and not S1_ and not S3_" -v
+      --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
 integration-tests-s3:
   stage: test
   only:
-  - schedules
+    - schedules
   before_script:
-  - pip install .[tests] .[notebook]
+    - pip install .[tests] .[notebook]
   needs:
-  - unit-tests
+    - unit-tests
   dependencies:
-  - unit-tests
+    - unit-tests
   script:
-  - >-
-    python tests/data_retrieval.py S3
-  - >-
-    python -m pytest
-    --cov=${SOURCES}
-    --cov-report=term-missing
-    --cov-append
-    --s3
-    --ci
-    -v tests/store/test_safe_store_mappings.py
-    -m integration
-    -k "S3_ and not S1_ and not S2_" -v
-    --error-for-skips
+    - >-
+      python tests/data_retrieval.py S3
+    - >-
+      python -m pytest
+      --cov=${SOURCES}
+      --cov-report=term-missing
+      --cov-append
+      --s3
+      --ci
+      -v tests/store/test_safe_store_mappings.py
+      -m integration
+      -k "S3_ and not S1_ and not S2_" -v
+      --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
 
 security:
@@ -258,8 +258,8 @@ deps-sec-trivy:
   stage: test
   image:
     name: aquasec/trivy:0.36.0
-    entrypoint: [""]
-  needs: [security]
+    entrypoint: [ "" ]
+  needs: [ security ]
   dependencies:
     - security
   script:
@@ -270,20 +270,20 @@ deps-sec-trivy:
 docs-cov:
   stage: test
   before_script:
-  - pip install .[doc-cov]
+    - pip install .[doc-cov]
   script:
-  - docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
+    - docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
   artifacts:
     paths:
-    - docstrcov.svg
+      - docstrcov.svg
   allow_failure: true
 
 complexity:
   stage: test
   before_script:
-  - pip install .[complexity]
+    - pip install .[complexity]
   script:
-  - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
+    - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
   allow_failure: true
 
 # This job checks the documentation for spelling warnings.
@@ -333,7 +333,7 @@ spell-check:
 # parallel.
 build-package:
   stage: build
-  needs: ["deps-sec-safety"]
+  needs: [ "deps-sec-safety" ]
   script:
     - pip wheel --wheel-dir dist --no-deps .
   artifacts:
@@ -345,7 +345,7 @@ build-package:
 # parallel.
 build-doc:
   stage: build
-  needs: ["spell-check"]
+  needs: [ "spell-check" ]
   script:
     # Make sure to install the up-to-date dependencies
     - pip install .[doc]
@@ -370,15 +370,29 @@ build-doc:
 #############################################
 deploy-package:
   stage: deploy
-  needs: [build-package]
+  needs: [ build-package ]
   dependencies:
-  - build-package
+    - build-package
   script:
     - pip install twine
     - >-
       TWINE_PASSWORD=${CI_REGISTRY_PASSWORD}
       TWINE_USERNAME=${CI_REGISTRY_USER}
       python -m twine upload --repository-url ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi dist/*
+  rules:
+    - if: $CI_COMMIT_TAG
+
+deploy-package-pypi:
+  stage: deploy
+  needs: [ build-package ]
+  dependencies:
+    - build-package
+  script:
+    - pip install twine
+    - >-
+      TWINE_PASSWORD=${PYPI_TOKEN}
+      TWINE_USERNAME=__token__
+      python -m twine upload --repository-url ${PYPI_URL} dist/*
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -389,7 +403,7 @@ deliver-image:
   image:
     # Use debug version of kaniko image to have a shell in the image
     name: gcr.io/kaniko-project/executor:debug
-    entrypoint: [""]
+    entrypoint: [ "" ]
   script:
     # The "latest" tag is used for the "main" branch.
     # If not, a tag matching the Git tag is used.
@@ -518,13 +532,13 @@ sonar-job:
   stage: sonarqube-runner
   image: sonarsource/sonar-scanner-cli
   needs:
-  - unit-tests
-  - linter
-  - security
+    - unit-tests
+    - linter
+    - security
   dependencies:
-  - unit-tests
-  - linter
-  - security
+    - unit-tests
+    - linter
+    - security
   variables:
     SONAR_PROJECT_BASE_DIR: "${CI_PROJECT_DIR}"
     GIT_DEPTH: 0
@@ -550,7 +564,7 @@ sonar-job:
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"
       -Dsonar.python.coverage.reportPaths="${REPORTS}/coverage.xml"
   rules:
-  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
   allow_failure: true
 
 # Triggers

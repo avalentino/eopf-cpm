@@ -201,8 +201,11 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         """
         self.check_is_opened()
 
-    def close(self) -> None:
-        """Close the store"""
+    def close(self, cancel_flush: bool = False) -> None:
+        """
+        Close the store
+        cancel_flush: cancel any ongoing operations, used on case of crash on dak for example to cancel the futures
+        """
         if hasattr(self, "_status"):
             # errors might araise before the initialisation
             # thus we need to check for the _status existence
@@ -210,7 +213,7 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
 
     @property
     def is_erasable(self) -> bool:
-        """bool: this store can be erase or not"""
+        """bool: this store can be erased or not"""
         return True
 
     @property

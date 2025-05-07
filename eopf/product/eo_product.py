@@ -43,6 +43,7 @@ from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingMa
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
+    from eopf.product.eo_product_validation import AllowedValidationMode
 
 
 class EOProduct(EOGroup):
@@ -67,6 +68,7 @@ class EOProduct(EOGroup):
     """
 
     MANDATORY_FIELD = ("measurements",)
+
     _TYPE_ATTR_STR = "product_type"
 
     @classmethod
@@ -260,7 +262,7 @@ class EOProduct(EOGroup):
             mission_specific = self.mission_specific
         return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
 
-    def is_valid(self) -> bool:
+    def is_valid(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> bool:
         """Check if the product is a valid eopf product
 
         Returns
@@ -270,7 +272,25 @@ class EOProduct(EOGroup):
         See Also
         --------
         EOProduct.validate"""
-        return all(key in self for key in self.MANDATORY_FIELD)
+        from eopf.product import eo_product_validation
+
+        flag, anomalies = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
+        return flag
+
+    def validate(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> None:
+        """check if the product is a valid eopf product, raise an error if is not a valid one
+
+        Raises
+        ------
+        InvalidProductError
+            If the product not follow the harmonized common data model
+
+        See Also
+        --------
+        EOProduct.is_valid
+        """
+        if not self.is_valid(validation_mode=validation_mode):
+            raise InvalidProductError(f"Invalid product {self}")
 
     # docstr-coverage: inherited
     @property
@@ -458,25 +478,6 @@ class EOProduct(EOGroup):
         self.__short_names = short_names
         self.dump_short_names_to_variables()
 
-    def validate(self) -> None:
-        """check if the product is a valid eopf product, raise an error if is not a valid one
-
-        Raises
-        ------
-        InvalidProductError
-            If the product not follow the harmonized common data model
-
-        See Also
-        --------
-        EOProduct.is_valid
-        """
-        if not self.is_valid():
-            groups = [gr for gr in self.groups]
-            raise InvalidProductError(
-                f"Invalid product {self}, missing mandatory groups. "
-                f"Available {groups} while mandatory : {self.MANDATORY_FIELD}",
-            )
-
     def _declare_as_product(self) -> None:
         self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
 
@@ -610,7 +611,7 @@ class EOProduct(EOGroup):
             if eo_var is None:
                 eo_var = self.get(key.strip("/"))
             if eo_var is not None:
-                eo_var.attrs[SHORT_NAME] = key
+                eo_var.attrs[SHORT_NAME] = self.short_names[key]
 
     def get_short_names_from_variables(self, group: EOGroup | None = None) -> None:
         cur_group = self if group is None else group

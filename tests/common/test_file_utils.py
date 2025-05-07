@@ -103,7 +103,7 @@ def test_any_path_get_s3(url, result):
     [
         ("", "triggering/trigger.yaml", True, True, False, 0, False, "local"),
         ("", "trigger_not.json", False, False, False, 0, False, "local"),
-        ("", "triggering", True, False, True, 2, False, "local"),
+        ("", "triggering", True, False, True, 4, False, "local"),
         ("", "triggggggggering", False, False, False, 0, False, "local"),
         ("", "OLCI_COG_light", True, False, True, 3, False, "local"),
         ("", "OLCI_COG_light.zip", True, False, True, 3, True, "zip"),

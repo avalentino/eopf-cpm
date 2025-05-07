@@ -1,0 +1,171 @@
+from datetime import datetime
+from logging import Logger
+from typing import Any, Tuple
+
+import numpy as np
+from xarray import DataTree
+
+from eopf import EOLogging
+from eopf.common.date_utils import get_datetime_from_utc
+
+
+def general_treatment(key: str, values_key: list[Any]) -> Any | None:
+    """
+    Get merged output from a list a values
+    - if all values arer the same, return this
+    - if values are numbers: mean of the values
+    - if values are dates: mean of the date
+    - if other: no merge
+
+    @param key: name of the parameters
+    @param values_key: list of all key values from inputs zarr to merge
+    @return merged value | None
+    """
+    logger = EOLogging().get_logger("eopf.computing.merge_attribute")
+    output_value = None
+
+    # if only one value
+    if len(values_key) == 1:
+        output_value = values_key[0]
+
+    # if list of list, check if they are the same, should not happen
+    elif isinstance(values_key[0], list):
+        all_identical = all(subvalue == values_key[0] for subvalue in values_key)
+        if all_identical:
+            output_value = values_key[0]
+        else:
+            logger.debug(f" {key} can't be merged (list with differences case)")
+
+    else:
+        # if all values are the same, we can use set() as we know they are not list
+        if len(list(set(values_key))) == 1:
+            output_value = values_key[0]
+
+        # if all values are numbers
+        elif isinstance(values_key[0], (int, float, complex)):
+            output_value = type(values_key[0])(np.mean(np.array(values_key)))
+
+        # if values are string, try date cast
+        elif isinstance(values_key[0], str):
+            try:
+                values_key = [get_datetime_from_utc(value).timestamp() for value in values_key]
+                output_value = datetime.fromtimestamp(float(np.mean(np.array(values_key))), tz=None).isoformat()
+                output_value = output_value + "Z"
+            except ValueError as e:
+                logger.debug(f"{key} can't be merged (str case) : {values_key} : {e}")
+        else:
+            logger.debug(f"   {key} with no merging solution")
+    return output_value
+
+
+def merge_created(key: str, values_key: list[Any], logger: Logger) -> Any:
+    if isinstance(values_key[0], str):
+        output_value = datetime.now().isoformat() + "Z"
+
+    return output_value
+
+
+def merge_proj_transform(key: str, values_key: list[Any], logger: Logger) -> Any:
+    if isinstance(values_key[0], list):
+        output_value = values_key[0]
+        output_value[2] = min([values[2] for values in values_key])
+        output_value[5] = max([values[5] for values in values_key])
+        return output_value
+    else:
+        logger.debug("proj:transform value is not a list")
+        return None
+
+
+def merge_coordinates(key: str, values_key: list[Any], logger: Logger) -> Any:
+    if isinstance(values_key[0][0][0], list):
+        output_value: Any | None = [values for values in values_key]
+    else:
+        output_value = general_treatment(key, values_key)
+    return output_value
+
+
+def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
+    if isinstance(values_key[0][0], (int, float, complex)):
+        values_np = np.array(values_key)
+        x = values_np[:, [0, 2]].flatten()
+        y = values_np[:, [1, 3]].flatten()
+        # compute upper left and bottom right of all bbox
+        return [min(x), min(y), max(x), max(y)]
+    else:
+        logger.debug("bbox values are not (int, float, complex)")
+        return None
+
+
+def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:
+    """
+    Ignore merge and only return None
+    Parameters
+    ----------
+    key
+    values_key
+    logger
+
+    Returns
+    -------
+
+    """
+    logger.debug(f"   {key} computation is not taken into account")
+    return None
+
+
+def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -> None:
+    if heavy_compute:
+        # angles azimuth/zenith
+        zenith_angle, azimuth_angle = compute_sun_angles(dt)
+        dt.attrs["other_metadata"]["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] = azimuth_angle
+        dt.attrs["other_metadata"]["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] = zenith_angle
+        # cloud and snow cover
+        cloud_percentage, snow_percentage = compute_clouds_snow_cover(dt)
+        dt.attrs["stac_discovery"]["properties"]["eo:cloud_cover"] = cloud_percentage
+        dt.attrs["stac_discovery"]["properties"]["eo:snow_cover"] = snow_percentage
+
+
+def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
+    """
+    Compute cloud and snow cover from l1c_classification mask
+
+    @param dt: input datatree
+    @return cloud cover (opaque + cirrus) (%), snow cover (%)
+    """
+    array = dt["/conditions/mask/l1c_classification/r60m"].data_vars["b00"]
+    image_length = array.shape[0] * array.shape[1]
+
+    unique, counts = np.unique(array, return_counts=True)
+    count_flag = dict(zip(unique, counts))
+
+    flags = array.attrs["flag_masks"]
+    flag_meanings = array.attrs["flag_meanings"]
+
+    FLAG_OPAQUE = flags[flag_meanings.index("OPAQUE")]
+    FLAG_CIRRUS = flags[flag_meanings.index("CIRRUS")]
+    FLAG_SNOW_ICE = flags[flag_meanings.index("SNOW_ICE")]
+
+    count_opaque = count_flag[FLAG_OPAQUE] if FLAG_OPAQUE in count_flag else 0
+    count_cirrus = count_flag[FLAG_CIRRUS] if FLAG_CIRRUS in count_flag else 0
+    count_snow = count_flag[FLAG_SNOW_ICE] if FLAG_SNOW_ICE in count_flag else 0
+
+    cloud_percentage = (count_opaque + count_cirrus) / image_length * 100
+    snow_percentage = count_snow / image_length * 100
+
+    return cloud_percentage, snow_percentage
+
+
+def compute_sun_angles(dt: DataTree) -> Tuple[float, float]:
+    """
+    Compute azimuth and zenith angles mean
+
+    @param dt: input datatree
+    @return zenith and azimuth angles (degrees)
+    """
+    sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
+    type_angles = sun_angles_data.angle
+    dict_angles = {}
+
+    for a, angle in enumerate(type_angles):
+        dict_angles[angle.values.tolist()] = np.mean(sun_angles_data[a].values)
+    return dict_angles["zenith"], dict_angles["azimuth"]

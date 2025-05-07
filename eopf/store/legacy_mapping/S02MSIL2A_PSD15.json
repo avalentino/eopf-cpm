@@ -15,7 +15,7 @@
     "data_mapping": [
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
-            "target_path": "coords:y_10m",
+            "target_path": "coords:r10m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -33,7 +33,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
-            "target_path": "coords:x_10m",
+            "target_path": "coords:r10m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -51,7 +51,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
-            "target_path": "coords:y_20m",
+            "target_path": "coords:r20m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -69,7 +69,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
-            "target_path": "coords:x_20m",
+            "target_path": "coords:r20m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -87,7 +87,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
-            "target_path": "coords:y_60m",
+            "target_path": "coords:r60m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -101,11 +101,12 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "coordinates/y"
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
-            "target_path": "coords:x_60m",
+            "target_path": "coords:r60m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -294,6 +295,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -324,6 +326,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -354,6 +357,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -384,6 +388,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -414,6 +419,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -444,6 +450,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -474,6 +481,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -504,6 +512,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -534,6 +543,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -564,6 +574,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -594,6 +605,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -623,6 +635,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -653,6 +666,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -682,6 +696,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -712,6 +727,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -742,6 +758,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -772,6 +789,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -802,6 +820,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -832,6 +851,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -862,6 +882,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -892,6 +913,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -922,6 +944,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -952,6 +975,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -982,6 +1006,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1012,6 +1037,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1041,6 +1067,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1071,6 +1098,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1100,6 +1128,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1129,6 +1158,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1159,6 +1189,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1189,6 +1220,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1219,6 +1251,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1249,6 +1282,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1277,6 +1311,7 @@
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1305,6 +1340,7 @@
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1333,6 +1369,7 @@
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1361,6 +1398,7 @@
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1387,6 +1425,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1420,6 +1459,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1453,6 +1493,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1486,6 +1527,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1519,6 +1561,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1552,6 +1595,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1585,6 +1629,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1618,6 +1663,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1651,6 +1697,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1684,6 +1731,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1717,6 +1765,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1750,6 +1799,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1783,6 +1833,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1816,6 +1867,7 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -1853,6 +1905,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -1890,6 +1943,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1927,6 +1981,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -1964,6 +2019,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -2001,6 +2057,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2038,6 +2095,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2075,6 +2133,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2112,6 +2171,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
@@ -2149,6 +2209,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2186,6 +2247,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -2223,6 +2285,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -2260,6 +2323,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2297,6 +2361,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
@@ -2304,7 +2369,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/sun_angles",
             "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
@@ -2313,11 +2377,10 @@
                 "attributes": {
                     "long_name": "solar angles",
                     "dtype": "<f4",
-                    "dimensions": "angle y_a x_a",
+                    "dimensions": "y_a x_a",
                     "units": "degrees"
                 },
                 "dimensions": [
-                    "angle",
                     "y_a",
                     "x_a"
                 ],
@@ -2329,7 +2392,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/viewing_incidence_angles",
             "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
@@ -2338,14 +2400,13 @@
                 "dimensions": [
                     "band",
                     "detector",
-                    "angle",
                     "y_a",
                     "x_a"
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
                     "dtype": "<f4",
-                    "dimensions": "band detector angle y_a x_a",
+                    "dimensions": "band detector y_a x_a",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2356,20 +2417,18 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_viewing_incidence_angles",
             "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
             "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "dimensions": [
-                    "band",
-                    "angle"
+                    "band"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence angles",
                     "dtype": "<f4",
-                    "dimensions": "band angle",
+                    "dimensions": "band",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2380,8 +2439,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_sun_angles",
             "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",            
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },

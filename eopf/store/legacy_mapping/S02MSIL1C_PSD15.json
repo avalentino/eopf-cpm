@@ -698,7 +698,7 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "value"
-        },        
+        },
         {
             "short_name": "b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B01.jp2'}#@",
@@ -1642,7 +1642,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/sun_angles",
             "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
@@ -1667,7 +1666,6 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/viewing_incidence_angles",
             "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
             "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
@@ -1694,8 +1692,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_viewing_incidence_angles",
             "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",            
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
@@ -1718,8 +1715,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_sun_angles",
             "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",            
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },

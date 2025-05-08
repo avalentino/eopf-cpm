@@ -14,6 +14,70 @@
     },
     "data_mapping": [
         {
+            "target_path": "coords:angle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+            "accessor_id": "xml_angle_names",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "angle"
+                ],
+                "attributes": {
+                    "long_name": "zenith and azimuth angles",
+                    "dimensions": "angle"
+                }
+            }
+        },
+        {
+            "short_name": "sun_angles",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "/conditions/geometry/sun_angles",
+            "accessor_id": "xmlangles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "attributes": {
+                    "long_name": "solar angles",
+                    "dtype": "<f4",
+                    "dimensions": "angle y_a x_a",
+                    "units": "degrees"
+                },
+                "dimensions": [
+                    "angle",
+                    "y_a",
+                    "x_a"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "short_name": "mean_sun_angles",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "/conditions/geometry/mean_sun_angles",
+            "accessor_id": "xml_mean_sun_angles_s02",
+            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle)",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "angle"
+                ],
+                "attributes": {
+                    "long_name": "mean solar angles (all detectors, all bands)",
+                    "dtype": "<f4",
+                    "dimensions": "angle",
+                    "units": "degrees"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
             "target_path": "coords:r10m:y",
             "accessor_id": "jp2",
@@ -2365,29 +2429,6 @@
             "local_path": "value"
         },
         {
-            "short_name": "sun_angles",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/sun_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "solar angles",
-                    "dtype": "<f4",
-                    "dimensions": "y_a x_a",
-                    "units": "degrees"
-                },
-                "dimensions": [
-                    "y_a",
-                    "x_a"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
             "short_name": "viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/viewing_incidence_angles",
@@ -2429,28 +2470,6 @@
                     "long_name": "mean viewing incidence angles",
                     "dtype": "<f4",
                     "dimensions": "band",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
-            "short_name": "mean_sun_angles",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/mean_sun_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/ZENITH_ANGLE)",
-            "accessor_config": {
-                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
-            },
-            "transform": {
-                "dimensions": [
-                    "angle"
-                ],
-                "attributes": {
-                    "long_name": "mean solar angles (all detectors, all bands)",
-                    "dtype": "<f4",
-                    "dimensions": "angle",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

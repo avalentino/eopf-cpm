@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import datetime
 from re import search
 from typing import Any, List
 
@@ -22,6 +23,27 @@ from eopf.exceptions import FormattingError
 from eopf.logging import EOLogging
 
 from .abstract import EOAbstractXMLFormatter
+
+
+class ToDatetimeS02(EOAbstractXMLFormatter):
+    """Formatter for the datetime attribute compliant with the stac standard"""
+
+    # docstr-coverage: inherited
+    name = "to_datetime_s02"
+
+    def _format(self, input: List[lxml.etree._Element]) -> Any:
+        """
+        The datetime retrived from the product from XML search, the datetime STAC attribute
+        should contain the middle time between the start_datetime and the end_datetime
+        """
+        tag_start, tag_stop = "PRODUCT_START_TIME", "PRODUCT_STOP_TIME"
+        children = {elt.tag: elt.text for elt in input[0].iterchildren([tag_start, tag_stop])}
+        # will raise ValueError if str(None), of KeyError if not set
+        d1 = datetime.datetime.fromisoformat(str(children[tag_start]))
+        d2 = datetime.datetime.fromisoformat(str(children[tag_stop]))
+        delta = d2 - d1
+        middle = d1 + 0.5 * delta
+        return datetime.datetime.isoformat(middle)
 
 
 class ToBands(EOAbstractXMLFormatter):

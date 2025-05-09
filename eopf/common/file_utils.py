@@ -26,7 +26,7 @@ import yaml
 from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 from zarr._storage.store import Store
-from zarr.storage import FSStore, LRUStoreCache
+from zarr.storage import FSStore
 
 from eopf.exceptions import JSONParsingError
 
@@ -275,6 +275,13 @@ class AnyPath:
         Return the path basename
         """
         return Path(self.path).name
+
+    @property
+    def absolute(self) -> str:
+        """
+        Return the path basename
+        """
+        return str(Path(self.path).resolve())
 
     def dirname(self) -> Self:
         """
@@ -551,7 +558,7 @@ class AnyPath:
         """
         Convert this path object to a zarr.storage.FSStore encapsulated in LRU store to optimize S3 access
         """
-        return LRUStoreCache(FSStore(self._path, fs=self._fs), max_size=2**28)
+        return FSStore(self._path, fs=self._fs)
 
     @classmethod
     def cast(cls, url: Any, **kwargs: dict[str, Any]) -> Self:

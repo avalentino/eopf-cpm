@@ -54,6 +54,7 @@ from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatt
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
+    ToDatetimeS02,
     ToProcessingHistory,
     ToProcessingSoftware,
     ToProductTimeliness,
@@ -1112,7 +1113,7 @@ class XMLManifestAccessor(EOAccessor):
 
         return ret_dict
 
-    def stac_mapper(self, path: str) -> Any:
+    def stac_mapper(self, path: str) -> Any:  # xenon: noqa
         """Used to handle xpath's that request a conversion
 
         Parameters
@@ -1142,6 +1143,10 @@ class XMLManifestAccessor(EOAccessor):
                         self.url.path,
                     ),
                 )
+            if formatter_name in [ToDatetimeS02.name]:
+                xml_result = self._get_xml_raw_data(xpath)
+                if len(xml_result) == 1 and isinstance(xml_result[0], lxml.etree._Element):
+                    return formatter.format(xml_result)
             elif formatter_name == Text.name:
                 return formatter.format(xpath)
             elif formatter_name in [ToProcessingSoftware.name]:
@@ -1154,21 +1159,7 @@ class XMLManifestAccessor(EOAccessor):
                 return data
             elif formatter_name in [ToProductTimeliness.name]:
                 # read https://github.com/stac-extensions/product/blob/main/README.md
-                timeliness_category = self._get_single_xml_data(xpath)
-                to_timeliness_map = {
-                    "NR": "PT3H",
-                    "NRT": "PT3H",
-                    "NRT-10m": "PT10M",
-                    "NRT-3h": "PT3H",
-                    "ST": "PT36H",
-                    "24H": "PT24H",
-                    "STC": "PT36H",
-                    "Fast-24h": "PT24H",
-                    "AL": "Null",
-                    "NT": "P1M",
-                    "NTC": "P1M",
-                }
-                return to_timeliness_map.get(timeliness_category, "Null")
+                return formatter.format(self._get_single_xml_data(xpath))
             elif formatter_name in [ToSatOrbitState.name]:
                 try:
                     data = self._get_xml_data(xpath)

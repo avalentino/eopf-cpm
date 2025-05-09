@@ -145,7 +145,8 @@ class DaskContext:
             """
             Starts a local cluster. Options from dask documentation
             https://distributed.dask.org/en/latest/api.html#distributed.LocalCluster:
-            name=None, n_workers=None, threads_per_worker=None, processes=None, loop=None, start=None, host=None,
+            name=None, n_workers=None, memory_limit: str, float, int, or None, default “auto”,
+            threads_per_worker=None, processes=None, loop=None, start=None, host=None,
             ip=None, scheduler_port=0, silence_logs=30, dashboard_address=':8787', worker_dashboard_address=None,
             diagnostics_port=None, services=None, worker_services=None, service_kwargs=None, asynchronous=False,
             security=None, protocol=None, blocked_handlers=None, interface=None, worker_class=None,
@@ -288,7 +289,7 @@ class DaskContext:
         self._performance_report = None
 
     def __enter__(self) -> "DaskContext":
-        self._logger.debug(f"Starting dask client and cluster {self}")
+        self._logger.debug("Starting dask client and cluster")
 
         if self._cluster is not None:
             self._cluster.__enter__()
@@ -331,26 +332,16 @@ class DaskContext:
         self._dask_config_set = None
 
     @property
-    def cluster(self) -> Optional[Any]:
+    def cluster(self) -> Any:
+        if self._cluster is None:
+            raise ValueError("No dask cluster !!!")
         return self._cluster
 
     @property
-    def client(self) -> Optional[Client]:
+    def client(self) -> Client:
+        if self._client is None:
+            raise ValueError("No dask client !!!")
         return self._client
-
-    def get_failures(self) -> list[Any]:
-        """
-        Get the list of failed tasks from the scheduler
-
-        warning : if someone else is using the same scheduler you'll also have their errorss
-
-        """
-        if self._client is not None:
-            failed_task = self._client.run_on_scheduler(
-                lambda dask_scheduler: dask_scheduler.plugins["failure-monitor"].failed_tasks,
-            )
-            return failed_task
-        return []
 
     def __str__(self) -> str:
         return f"cluster : {self.cluster}, client : {self.client}"

@@ -36,6 +36,7 @@ from eopf.computing.abstract import (
     MappingDataType,
 )
 from eopf.daskconfig import DaskContext
+from eopf.daskconfig.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskComputingError,
@@ -419,6 +420,11 @@ class EOProcessorWorkFlow:
         except KeyError:
             raise TriggerInvalidWorkflow(f"Error policy {EOConfiguration().triggering__error_policy} is not valid")
 
+        if EOConfiguration().triggering__dask_monitor:
+            dask_monitor = DaskClusterMonitor()
+        else:
+            dask_monitor = None
+
         store_instances: dict[str, List[OutputStoreStatus]] = {}
         prod: dict[str, DataType | Iterable[DataType]] = {}
         available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
@@ -435,11 +441,15 @@ class EOProcessorWorkFlow:
 
             try:
                 # check cluster health
-                if isinstance(dask_context, DaskContext):
-                    failures = dask_context.get_failures()
-                    if len(failures) != 0:
-                        self._logger.error(f"Found error in tasks : {failures}")
-                        raise DaskComputingError(f"Found error in tasks : {failures}")
+                if dask_monitor is not None:
+                    cluster_state = dask_monitor.check()
+                    if (
+                        EOConfiguration().triggering__allow_dask_cancel
+                        and ClusterState.PAUSED in cluster_state
+                        and ClusterState.STUCK_SPILL in cluster_state
+                    ):
+                        self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                        raise DaskComputingError(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
 
                 self._logger.info(f"Available product {available_products.keys()}")
                 unit_outputs: MappingDataType = self.run_processing_unit(

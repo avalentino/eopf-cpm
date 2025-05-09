@@ -17,7 +17,7 @@
             "target_path": "coords:angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
-            "accessor_id": "xml_angle_names",
+            "accessor_id": "xml_angle_names_s02",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
@@ -35,7 +35,7 @@
             "short_name": "sun_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/sun_angles",
-            "accessor_id": "xmlangles_s02",
+            "accessor_id": "xml_angles_s02",
             "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
@@ -60,7 +60,7 @@
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_sun_angles",
             "accessor_id": "xml_mean_sun_angles_s02",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle)",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },

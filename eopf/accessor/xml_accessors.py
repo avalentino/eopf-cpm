@@ -69,9 +69,9 @@ from eopf.logging.log import EOLogging
 
 
 @EOAccessorFactory.register_accessor("xml_mean_sun_angles_s02")
-class XMLMeanSunAnglesAccessor(EOReadOnlyAccessor):
+class XMLMeanSunAnglesAccessorS02(EOReadOnlyAccessor):
     """
-    Accessor use to extract arrays from an xml file to an EOVariable.
+    Accessor use to extract mean sun angles arrays from S02 MTD_TL.xml
     """
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -139,7 +139,11 @@ class XMLMeanSunAnglesAccessor(EOReadOnlyAccessor):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
         data = np.array([elem.text for elem in xpath_result[0].getchildren()])
-        return EOVariable(data=data)
+
+        if formatter_name is not None and formatter is not None:
+            return EOVariable(data=formatter.format(data))
+        else:
+            return EOVariable(data=data)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -158,28 +162,12 @@ class XMLMeanSunAnglesAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if xpath.endswith("Values_List"):
-            return False
-        nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
-        )
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
         return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if not xpath.endswith("Values_List"):
-            return False
-        nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
-        )
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
-        return False
+        return True
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -190,10 +178,10 @@ class XMLMeanSunAnglesAccessor(EOReadOnlyAccessor):
         raise NotImplementedError()
 
 
-@EOAccessorFactory.register_accessor("xml_angle_names")
-class XMLAngleNamesAccessor(EOReadOnlyAccessor):
+@EOAccessorFactory.register_accessor("xml_angle_names_s02")
+class XMLAngleNamesAccessorS02(EOReadOnlyAccessor):
     """
-    Accessor use to extract arrays from an xml file to an EOVariable.
+    Accessor use to extract angles's names arrays from S02 MTD_TL.xml
     """
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -232,7 +220,7 @@ class XMLAngleNamesAccessor(EOReadOnlyAccessor):
             except Exception as e:
                 raise XmlParsingError(f"Exception while parsing xml: {e}")
         if "namespace" not in kwargs:
-            raise TypeError("Missing configuration parameter: 'namespace'")
+            raise XmlParsingError("Missing configuration parameter: 'namespace'")
         self._namespaces = kwargs["namespace"]
 
         return self
@@ -261,7 +249,10 @@ class XMLAngleNamesAccessor(EOReadOnlyAccessor):
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
         data = np.array([elem.tag for elem in xpath_result[0].getchildren()])
-        return EOVariable(data=data)
+        if formatter_name is not None and formatter is not None:
+            return EOVariable(data=formatter.format(data))
+        else:
+            return EOVariable(data=data)
 
     def __iter__(self) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -280,28 +271,12 @@ class XMLAngleNamesAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if xpath.endswith("Values_List"):
-            return False
-        nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
-        )
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
         return False
 
     # docstr-coverage: inherited
     def is_variable(self, path: str) -> bool:
         self.check_is_opened()
-        _, _, xpath = EOFormatterFactory().get_formatter(path)
-        if not xpath.endswith("Values_List"):
-            return False
-        nodes_matched = xml_utils.filter_pos_list(
-            xml_utils.get_xpath_results(self._root, xpath, namespaces=self._namespaces),
-        )
-        if nodes_matched is not None:
-            return len(nodes_matched) == 1
-        return False
+        return True
 
     def iter(self, path: str) -> Iterator[str]:
         """Has no functionality within this store"""
@@ -312,13 +287,10 @@ class XMLAngleNamesAccessor(EOReadOnlyAccessor):
         raise NotImplementedError()
 
 
-@EOAccessorFactory.register_accessor("xmlangles_s02")
-class XMLAnglesAccessor_s02(EOReadOnlyAccessor):
+@EOAccessorFactory.register_accessor("xml_angles_s02")
+class XMLAnglesAccessorS02(EOReadOnlyAccessor):
     """
-    Accessor use to extract arrays from an xml file to an EOVariable.
-
-
-
+    Accessor use to extract sun angles arrays from S02 MTD_TL.xml
     """
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
@@ -394,14 +366,20 @@ class XMLAnglesAccessor_s02(EOReadOnlyAccessor):
             elem_data = self._xml_values_list_to_numpy_list(xml_values_list)
             data.append(elem_data)
 
-        return EOVariable(data=np.array(data))
+        if formatter_name is not None and formatter is not None:
+            return EOVariable(data=formatter.format(np.array(data)))
+        else:
+            return EOVariable(data=np.array(data))
 
-    def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.array:  # type: ignore
+    def _xml_values_list_to_numpy_list(self, values_elem: lxml.etree._Element) -> np.ndarray[Any, Any]:
 
         array = []
-        for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
-            row_str = xml_row_of_values.text.split(" ")  # type: ignore
-            array.append(row_str)
+        try:
+            for xml_row_of_values in values_elem.xpath("VALUES"):  # type: ignore
+                row_str = xml_row_of_values.text.split(" ")  # type: ignore
+                array.append(row_str)
+        except Exception as err:
+            raise XmlParsingError(f"Values XML list not according to specifications: {err}")
 
         return np.array(array)
 

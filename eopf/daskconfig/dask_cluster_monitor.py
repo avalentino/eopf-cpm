@@ -1,6 +1,6 @@
 import time
 from enum import Flag, auto
-from typing import Any, List, Mapping
+from typing import Any, Dict, List, Mapping
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
@@ -21,7 +21,8 @@ class DaskClusterMonitor:
 
     def __init__(
         self,
-        memory_threshold: int = 95,
+        grace_period: int = 30,
+        memory_threshold: int = 90,
         max_cpu_threshold: int = 95,
         idle_threshold: int = 5,
     ) -> None:
@@ -30,26 +31,28 @@ class DaskClusterMonitor:
         if dask_client is None:
             self._logger.info("No distributed client found, nothing to monitor")
         self._dask_client = dask_client
+        self._grace_period = grace_period
         self._memory_threshold = memory_threshold
         self._max_cpu_threshold = max_cpu_threshold
         self._idle_threshold = idle_threshold
+        self._cluster_state_log: Dict[ClusterState, float] = {}
 
     def check(self) -> ClusterState:
 
-        # if client is none, we are not in a dask env, exit
+        # if client is none, we are not in a dask env
         if self._dask_client is None:
-            return ClusterState.OFFLINE
+            return self._update_cluster_state(ClusterState.OFFLINE, 0)
 
-        # if client is dead
+        # if client is not in a running state
         if self._dask_client.status != "running":
             self._logger.warning("Dask client is not in a running state !!!!")
-            return ClusterState.OFFLINE
+            return self._update_cluster_state(ClusterState.OFFLINE, 0)
 
         snapshot = self._get_worker_snapshot()
 
         if len(snapshot) == 0:
             self._logger.warning("No workers found !!!!")
-            return ClusterState.NO_WORKERS
+            return self._update_cluster_state(ClusterState.NO_WORKERS, 0)
 
         status = ClusterState.RUNNING
         # Check failures on scheduler
@@ -73,10 +76,25 @@ class DaskClusterMonitor:
             self._logger.warning("All workers are in high memory usage !!!!")
             status |= ClusterState.STUCK_PROCESSING
 
-        # If anything overrides the normal run, you can unset RUNNING
-        if status != ClusterState.RUNNING:
-            status &= ~ClusterState.RUNNING
-        return status
+        return self._update_cluster_state(status, self._grace_period)
+
+    def _update_cluster_state(self, new_state: ClusterState, grace_period: int) -> ClusterState:
+
+        # Add new states with current time
+        for state in ClusterState:
+            if state in new_state and state not in self._cluster_state_log:
+                self._cluster_state_log[state] = time.time()
+            elif state not in new_state and state in self._cluster_state_log:
+                del self._cluster_state_log[state]  # State cleared
+        # Cluster state is the combination of those that have been up more than grace period
+        final_state = ClusterState.RUNNING
+        for state, timestamp in self._cluster_state_log.items():
+            if time.time() - timestamp >= grace_period:
+                final_state |= state
+                # If anything overrides the normal run, you can unset RUNNING
+        if final_state != ClusterState.RUNNING:
+            final_state &= ~ClusterState.RUNNING
+        return final_state
 
     def _get_failures(self) -> list[Any]:
         """
@@ -103,8 +121,10 @@ class DaskClusterMonitor:
                 snapshot[addr] = {
                     "spilled_memory_bytes": spilled.get("memory", 0),
                     "spilled_disk_bytes": spilled.get("disk", 0),
-                    "cpu": metrics.get("cpu", 0.0) * 100.0,
-                    "task_counts": stats.get("task_counts", {}),
+                    "cpu": metrics.get("cpu", 0.0) / stats.get("nthreads", 1.0),
+                    "task_counts": metrics.get("task_counts", {}),
+                    "memory": metrics.get("memory", 1.0),
+                    "memory_limit": stats.get("memory_limit", 1.0),
                     "memory_ratio": metrics.get("memory", 1.0) * 100.0 / stats.get("memory_limit", 1.0),
                     "timestamp": time.time(),
                     "status": stats.get("status"),
@@ -118,7 +138,11 @@ class DaskClusterMonitor:
 
         for addr, stats in snapshot.items():
             spilled = stats["spilled_disk_bytes"]
-            if spilled > 0 and stats["task_counts"].get("executing", 0) == 0 and stats["cpu"] < self._idle_threshold:
+            if (
+                spilled > 0
+                and stats["task_counts"].get("executing", 0) == 0
+                and (stats["cpu"] < self._idle_threshold or stats["status"] == "paused")
+            ):
                 self._logger.warning(f"Possible stuck spill: {addr} (spilled {format_bytes(spilled)})")
                 stucks.append(addr)
         return stucks
@@ -128,7 +152,7 @@ class DaskClusterMonitor:
 
         for addr, stats in snapshot.items():
             cpu = stats["cpu"]
-            if cpu > self._max_cpu_threshold and stats["task_counts"].get("executing", 0) == 0:
+            if cpu > self._max_cpu_threshold and stats["task_counts"].get("executing", 0) != 0:
                 self._logger.warning(f"Possible high cpu usage: {addr} (cpu {cpu})")
                 stucks.append(addr)
         return stucks

@@ -114,7 +114,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime_s02(n1:General_Info/Product_Info)",
             "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",

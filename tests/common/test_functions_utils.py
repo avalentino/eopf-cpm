@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+from enum import Flag, auto
 
 import pytest
 
@@ -21,6 +22,7 @@ from eopf.common.functions_utils import (
     is_last,
     nested_apply,
     not_none,
+    parse_flag_expr,
     resolve_path_in_dict,
     safe_eval,
 )
@@ -90,3 +92,26 @@ def test_safe_eval(formula, variables, modules, should_raise, result):
             safe_eval(formula, variables, modules)
     else:
         assert safe_eval(formula, variables, modules) == result
+
+
+class TestFlags(Flag):
+    RUNNING = auto()
+    PAUSED = auto()
+    STUCK_SPILL = auto()
+    STUCK_PROCESSING = auto()
+    FAILURES = auto()
+    NO_WORKERS = auto()
+    OFFLINE = auto()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "data, expected",
+    [
+        ("RUNNING", TestFlags.RUNNING),
+        ("PAUSED | STUCK_SPILL", TestFlags.PAUSED | TestFlags.STUCK_SPILL),
+    ],
+)
+def test_parse_flag_expr(data, expected):
+
+    assert parse_flag_expr(data, TestFlags) == expected

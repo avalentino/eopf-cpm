@@ -128,3 +128,15 @@ class Singleton(type):
 
     def clear(cls) -> None:
         cls._instances.pop(cls, None)
+
+
+def format_bytes(nbytes: int) -> str:
+    """Human-readable bytes formatter"""
+    if nbytes < 1024:
+        return f"{nbytes} B"
+    elif nbytes < 1024**2:
+        return f"{nbytes/1024:.1f} KB"
+    elif nbytes < 1024**3:
+        return f"{nbytes/1024**2:.1f} MB"
+    else:
+        return f"{nbytes/1024**3:.1f} GB"

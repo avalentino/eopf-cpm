@@ -1,8 +1,10 @@
-from typing import Any, Tuple
+from typing import TYPE_CHECKING, Any, Tuple
 
 from dask.typing import Key
 from distributed import SchedulerPlugin
-from distributed.scheduler import TaskStateState as SchedulerTaskStateState
+
+if TYPE_CHECKING:
+    from distributed.scheduler import TaskStateState as SchedulerTaskStateState
 
 
 class FailureMonitorPlugin(SchedulerPlugin):

@@ -110,11 +110,15 @@ class DaskProfilerError(ExceptionWithExitCode):
     """When the dask_profiler raises any error"""
 
 
-class DaskClusterNotFound(ExceptionWithExitCode):
+class DaskClusterNotFound(CriticalException):
     """When the dask gateway cluster requested is not available"""
 
 
 class DaskComputingError(ExceptionWithExitCode):
+    """When a dask computation has gone wrong"""
+
+
+class DaskMonitorCriticalError(CriticalException):
     """When a dask computation has gone wrong"""
 
 

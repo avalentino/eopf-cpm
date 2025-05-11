@@ -15,6 +15,7 @@
 import ast
 import os.path
 import re
+from enum import Flag
 from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, TypeVar
 
 T = TypeVar("T")
@@ -282,3 +283,13 @@ def safe_eval(
         raise TypeError(
             f"Error while evaluting {expression} with var: {variables} " f"and globals : {allowed_globals}",
         ) from e
+
+
+def parse_flag_expr(expr: str, enum_cls: type[Flag]) -> Flag:
+    # Create a controlled globals dict for eval
+    allowed = {name: val for name, val in enum_cls.__members__.items()}
+    try:
+        # nosec : we remove all the builtins and only allow the one we want thus can't do injections
+        return eval(expr, {"__builtins__": None}, allowed)  # nosec
+    except Exception as e:
+        raise ValueError(f"Invalid flag expression: {expr}") from e

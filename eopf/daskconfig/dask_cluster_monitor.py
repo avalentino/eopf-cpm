@@ -12,6 +12,7 @@ class ClusterState(Flag):
     PAUSED = auto()
     STUCK_SPILL = auto()
     STUCK_PROCESSING = auto()
+    STUCK_MEMORY = auto()
     FAILURES = auto()
     NO_WORKERS = auto()
     OFFLINE = auto()
@@ -179,5 +180,5 @@ class DaskClusterMonitor:
                 high_mem_workers.append(addr)
         if len(high_mem_workers) == len(snapshot):
             self._logger.warning("All workers are in high memory usage !!!!")
-            return prev_status | ClusterState.STUCK_PROCESSING
+            return prev_status | ClusterState.STUCK_MEMORY
         return prev_status

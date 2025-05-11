@@ -27,6 +27,7 @@ from eopf import EOConfiguration, EOContainer, EOProduct, EOZarrStore, OpeningMo
 from eopf.common import dtree_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.file_utils import AnyPath
+from eopf.common.functions_utils import parse_flag_expr
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import (
@@ -39,7 +40,7 @@ from eopf.daskconfig import DaskContext
 from eopf.daskconfig.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
-    DaskComputingError,
+    DaskMonitorCriticalError,
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
     StoreLoadFailure,
@@ -420,7 +421,7 @@ class EOProcessorWorkFlow:
         except KeyError:
             raise TriggerInvalidWorkflow(f"Error policy {EOConfiguration().triggering__error_policy} is not valid")
 
-        if EOConfiguration().triggering__dask_monitor:
+        if EOConfiguration().triggering__dask_monitor__enabled:
             dask_monitor = DaskClusterMonitor()
         else:
             dask_monitor = None
@@ -444,12 +445,12 @@ class EOProcessorWorkFlow:
                 if dask_monitor is not None:
                     cluster_state = dask_monitor.check()
                     if (
-                        EOConfiguration().triggering__allow_dask_cancel
-                        and ClusterState.PAUSED in cluster_state
-                        and ClusterState.STUCK_SPILL in cluster_state
+                        EOConfiguration().triggering__dask_monitor__cancel
+                        and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
+                        == cluster_state
                     ):
                         self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
-                        raise DaskComputingError(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                        raise DaskMonitorCriticalError(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
 
                 self._logger.info(f"Available product {available_products.keys()}")
                 unit_outputs: MappingDataType = self.run_processing_unit(

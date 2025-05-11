@@ -56,7 +56,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
       triggering__validate_run: true
       # Validation mode on product if validate_run is True
       triggering__validate_mode: STAC
-      # Triggering error policy
+      # Triggering error policy, FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORTS
       triggering__error_policy: FAIL_FAST
       # Temporary folder parameters, optional, folder default to gettempdir()
       temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
@@ -64,6 +64,12 @@ The payload data is a yaml file that follows the below pattern, the following ya
       temporary__folder_s3_secret: test_data
       # Create the temporary_folder if it does not exist, optional, default to true
       temporary__folder_create_folder: true
+      # Activate the dask monitor
+      triggering__dask_monitor__enabled: true
+      # Allows the dask monitor to cancel the processing
+      triggering__dask_monitor__cancel: true
+      # The ClusterState needed to cancel the processing
+      triggering__dask_monitor__cancel_state: PAUSED | STUCK_SPILL
     # External modules allow to import needed modules in the global scope
     external_modules: # Optional
     - name : math # Name of the module
@@ -277,10 +283,14 @@ general_configuration:
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
-    * **"triggering__error_policy"** : FAIL_FAST by default
+    * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
     * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
+    * **"triggering__dask_monitor__enabled"** : Enable the dask monitor, see :ref:`dask_monitor`, default true
+    * **"triggering__dask_monitor__cancel"** : Allows to cancel remaining computation, default false
+    * **"triggering__dask_monitor__state"** : State in which the computation is cancelled
+
 
 external_modules:
     (``optional``) Add optional external module to the imports, this can be useful for new stores or accessors to be registered

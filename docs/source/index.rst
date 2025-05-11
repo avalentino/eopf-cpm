@@ -28,7 +28,7 @@ Table of contents
    EOProduct User Guide <eoproduct-user-guide/index>
    Developer Guide <developer-guide/index>
    Processor orchestration guide <processor-orchestration-guide/index>
-   How to use Dask in eopf-cpm ? <dask>
+   Dask in eopf-cpm <dask/index>
    Quality Control Processor <qualitycontrol/index>
    Available Configuration Parameters <conf-params>
    API Reference <api/eopf>

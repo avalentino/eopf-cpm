@@ -1,6 +1,6 @@
 import time
 from enum import Flag, auto
-from typing import Any, Dict, List, Mapping
+from typing import Any, Dict, Mapping
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
@@ -46,35 +46,32 @@ class DaskClusterMonitor:
         # if client is not in a running state
         if self._dask_client.status != "running":
             self._logger.warning("Dask client is not in a running state !!!!")
-            return self._update_cluster_state(ClusterState.OFFLINE, 0)
 
+        # Check failures on scheduler
+        failures = self._get_failures()
+        if len(failures) != 0:
+            self._logger.warning(f"Found error in tasks : {failures}")
+            return self._update_cluster_state(ClusterState.FAILURES, 0)
+
+        # Starting per worker analysis
+        status = ClusterState.RUNNING
         snapshot = self._get_worker_snapshot()
 
         if len(snapshot) == 0:
             self._logger.warning("No workers found !!!!")
             return self._update_cluster_state(ClusterState.NO_WORKERS, 0)
 
-        status = ClusterState.RUNNING
-        # Check failures on scheduler
-        failures = self._get_failures()
-        if len(failures) != 0:
-            self._logger.warning(f"Found error in tasks : {failures}")
-            status |= ClusterState.FAILURES
         # Check paused workers
-        paused = self._check_paused_workers(snapshot)
-        if len(paused) == len(snapshot):
-            self._logger.warning("All workers are paused !!!!")
-            status |= ClusterState.PAUSED
+        status = self._check_paused_workers(snapshot, status)
+
         # Check stuck spilling
-        stucks = self._check_stuck_spilling_workers(snapshot)
-        if len(stucks) == len(snapshot):
-            self._logger.warning("All workers are stucks !!!!")
-            status |= ClusterState.STUCK_SPILL
+        status = self._check_stuck_spilling_workers(snapshot, status)
+
         # Check high memory workers
-        high_mem_workers = self._check_high_memory_usage(snapshot)
-        if len(high_mem_workers) == len(snapshot):
-            self._logger.warning("All workers are in high memory usage !!!!")
-            status |= ClusterState.STUCK_PROCESSING
+        status = self._check_high_memory_usage(snapshot, status)
+
+        # Check high processing workers
+        status = self._check_high_cpu_workers(snapshot, status)
 
         return self._update_cluster_state(status, self._grace_period)
 
@@ -133,7 +130,7 @@ class DaskClusterMonitor:
                 }
         return snapshot
 
-    def _check_stuck_spilling_workers(self, snapshot: Mapping[str, Any]) -> List[str]:
+    def _check_stuck_spilling_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
         stucks = []
 
         for addr, stats in snapshot.items():
@@ -145,30 +142,42 @@ class DaskClusterMonitor:
             ):
                 self._logger.warning(f"Possible stuck spill: {addr} (spilled {format_bytes(spilled)})")
                 stucks.append(addr)
-        return stucks
+        if len(stucks) == len(snapshot):
+            self._logger.warning("All workers are stucks !!!!")
+            return prev_status | ClusterState.STUCK_SPILL
+        return prev_status
 
-    def _check_stuck_high_cpu_workers(self, snapshot: Mapping[str, Any]) -> List[str]:
-        stucks = []
+    def _check_high_cpu_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        highs = []
 
         for addr, stats in snapshot.items():
             cpu = stats["cpu"]
             if cpu > self._max_cpu_threshold and stats["task_counts"].get("executing", 0) != 0:
                 self._logger.warning(f"Possible high cpu usage: {addr} (cpu {cpu})")
-                stucks.append(addr)
-        return stucks
+                highs.append(addr)
+        if len(highs) == len(snapshot):
+            self._logger.warning("All workers are in high processing !!!!")
+            return prev_status | ClusterState.STUCK_PROCESSING
+        return prev_status
 
-    def _check_paused_workers(self, snapshot: Mapping[str, Any]) -> List[str]:
+    def _check_paused_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
         paused = []
         for addr, stats in snapshot.items():
             if stats["status"] == "paused":
                 paused.append(addr)
-        return paused
+        if len(paused) == len(snapshot):
+            self._logger.warning("All workers are paused !!!!")
+            return prev_status | ClusterState.PAUSED
+        return prev_status
 
-    def _check_high_memory_usage(self, snapshot: Mapping[str, Any]) -> List[str]:
-        highs = []
+    def _check_high_memory_usage(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        high_mem_workers = []
         for addr, stats in snapshot.items():
             mem_pct = stats.get("memory_ratio", 0)
             if mem_pct > self._memory_threshold:
                 self._logger.warning(f"High memory usage: {addr} ({mem_pct:.1f}%)")
-                highs.append(addr)
-        return highs
+                high_mem_workers.append(addr)
+        if len(high_mem_workers) == len(snapshot):
+            self._logger.warning("All workers are in high memory usage !!!!")
+            return prev_status | ClusterState.STUCK_PROCESSING
+        return prev_status

@@ -21,7 +21,32 @@ from warnings import warn
 
 import numpy as np
 from distributed import Future
-from numcodecs import Blosc
+
+try:
+    from imagecodecs import BLOSC, numcodecs
+
+except ImportError:
+    from numcodecs import Blosc
+
+    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+    DEFAULT_COMPRESSION_LEVEL = 3
+    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
+    DEFAULT_COMPRESSOR = Blosc(
+        cname=DEFAULT_COMPRESSION_ALGORITHM,
+        clevel=DEFAULT_COMPRESSION_LEVEL,
+        shuffle=DEFAULT_SHUFFLE,
+    )
+else:
+    numcodecs.register_codecs()
+    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
+    DEFAULT_COMPRESSION_LEVEL = 3
+    DEFAULT_SHUFFLE = BLOSC.SHUFFLE.BITSHUFFLE
+    DEFAULT_COMPRESSOR = numcodecs.Blosc(
+        compressor=DEFAULT_COMPRESSION_ALGORITHM,
+        level=DEFAULT_COMPRESSION_LEVEL,
+        shuffle=DEFAULT_SHUFFLE,
+    )
+
 from numpy import isnan
 from xarray import Dataset, decode_cf, open_zarr
 from xarray.core.types import ZarrWriteModes
@@ -69,14 +94,7 @@ ZARR_PRODUCT_FORMAT = "zarr"
 # Warning : do not remove this is the factory registry mecanism
 @EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
-    DEFAULT_COMPRESSION_ALGORITHM = "zstd"
-    DEFAULT_COMPRESSION_LEVEL = 3
-    DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
-    DEFAULT_COMPRESSOR = Blosc(
-        cname=DEFAULT_COMPRESSION_ALGORITHM,
-        clevel=DEFAULT_COMPRESSION_LEVEL,
-        shuffle=DEFAULT_SHUFFLE,
-    )
+
     EXTENSION = ".zarr"
 
     def __init__(

@@ -318,11 +318,6 @@
                 "dimensions": [
                     "detector"
                 ],
-                "mask_and_scale": {
-                    "valid_min": 1,
-                    "fill_value": 0,
-                    "valid_max": 12
-                },
                 "attributes": {
                     "long_name": "detector module number",
                     "dimensions": "detector",

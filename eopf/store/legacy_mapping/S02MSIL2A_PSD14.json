@@ -14,7 +14,7 @@
     },
     "data_mapping": [
         {
-            "target_path": "coords:angle",
+            "target_path": "coords:geometry:angle",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
             "accessor_id": "xml_angle_names_s02",
@@ -43,7 +43,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "solar angles",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle y_a x_a",
                     "units": "degrees"
                 },
@@ -53,7 +53,8 @@
                     "x_a"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "mean_sun_angles",
@@ -70,12 +71,13 @@
                 ],
                 "attributes": {
                     "long_name": "mean solar angles (all detectors, all bands)",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
@@ -188,7 +190,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "coords:y_a",
+            "target_path": "coords:geometry:y",
             "accessor_id": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
             "accessor_config": {
@@ -211,7 +213,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "coords:x_a",
+            "target_path": "coords:geometry:x",
             "accessor_id": "xmltp",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
             "accessor_config": {
@@ -228,6 +230,42 @@
                     "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
                     "dimensions": "x_a",
                     "dtype": "<f4"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:band",
+            "accessor_id": "xmlangles",
+            "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "band"
+                ],
+                "attributes": {
+                    "long_name": "spectral band number",
+                    "dimensions": "band",
+                    "dtype": "<u1",
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -264,6 +302,31 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:detector",
+            "accessor_id": "xmlangles",
+            "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "detector"
+                ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 12
+                },
+                "attributes": {
+                    "long_name": "detector module number",
+                    "dimensions": "detector",
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -668,6 +731,93 @@
             "local_path": "value"
         },
         {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*TCI_10m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r10m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_10m",
+                    "x_10m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r10m"
+        },
+        {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*TCI_20m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r20m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_20m",
+                    "x_20m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r20m"
+        },
+        {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*TCI_60m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r60m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_60m",
+                    "x_60m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r60m"
+        },
+        {
             "short_name": "aot",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*AOT_60m.jp2'}#@",
             "target_path": "/quality/atmosphere/r60m/aot",
@@ -700,7 +850,7 @@
         {
             "short_name": "wvc",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*WVP_60m.jp2'}#@",
-            "target_path": "/quality/atmosphere/r60m/wvc",
+            "target_path": "/quality/atmosphere/r60m/wvp",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -1132,7 +1282,7 @@
         {
             "short_name": "wvc",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*WVP_20m.jp2'}#@",
-            "target_path": "/quality/atmosphere/r20m/wvc",
+            "target_path": "/quality/atmosphere/r20m/wvp",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -1223,7 +1373,7 @@
         {
             "short_name": "wvc",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*WVP_10m.jp2'}#@",
-            "target_path": "/quality/atmosphere/r10m/wvc",
+            "target_path": "/quality/atmosphere/r10m/wvp",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -1374,35 +1524,6 @@
             "local_path": "value"
         },
         {
-            "short_name": "snw",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_SNWPRB_60m.jp2'}#@",
-            "target_path": "/quality/probability/r60m/snw",
-            "accessor_id": "jp2",
-            "transform": {
-                "sub_array": {
-                    "dim_0": 0
-                },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 101,
-                    "valid_max": 100
-                },
-                "attributes": {
-                    "long_name": "snow probability mask at 60m",
-                    "dtype": "<f4",
-                    "dimensions": "y_60m x_60m",
-                    "units": "percentage"
-                },
-                "dimensions": [
-                    "y_60m",
-                    "x_60m"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "r60m",
-            "local_path": "value"
-        },
-        {
             "short_name": "cld",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_20m.jp2'}#@",
             "target_path": "/quality/probability/r20m/cld",
@@ -1429,35 +1550,6 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "r20m",
-            "local_path": "value"
-        },
-        {
-            "short_name": "cld",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_60m.jp2'}#@",
-            "target_path": "/quality/probability/r60m/cld",
-            "accessor_id": "jp2",
-            "transform": {
-                "sub_array": {
-                    "dim_0": 0
-                },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 0,
-                    "valid_max": 100
-                },
-                "attributes": {
-                    "long_name": "cloud probability mask at 60m",
-                    "dtype": "<f4",
-                    "dimensions": "y_60m x_60m",
-                    "units": "percentage"
-                },
-                "dimensions": [
-                    "y_60m",
-                    "x_60m"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -2427,8 +2519,8 @@
             "short_name": "viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/viewing_incidence_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
+            "accessor_id": "xml_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
@@ -2436,39 +2528,45 @@
                 "dimensions": [
                     "band",
                     "detector",
+                    "angle",
                     "y_a",
                     "x_a"
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
-                    "dtype": "<f4",
-                    "dimensions": "band detector y_a x_a",
+                    "dtype": "<f8",
+                    "dimensions": "band detector angle y_a x_a",
                     "units": "degrees"
                 },
+                "coords_namespace": "geometry",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "mean_viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_viewing_incidence_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
+            "accessor_id": "xml_mean_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "dimensions": [
-                    "band"
+                    "band",
+                    "angle"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence angles",
-                    "dtype": "<f4",
-                    "dimensions": "band",
+                    "dtype": "<f8",
+                    "dimensions": "band angle",
                     "units": "degrees"
                 },
+                "coords_namespace": "geometry",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "tcwv",
@@ -2491,9 +2589,9 @@
             "local_path": "tcwv"
         },
         {
-            "short_name": "mslp",
+            "short_name": "msl",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/mslp",
+            "target_path": "/conditions/meteorology/ecmwf/msl",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -2571,9 +2669,9 @@
             "local_path": "v10"
         },
         {
-            "short_name": "rh",
+            "short_name": "r",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/rh",
+            "target_path": "/conditions/meteorology/ecmwf/r",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -2591,9 +2689,9 @@
             "local_path": "r"
         },
         {
-            "short_name": "geopotential",
+            "short_name": "z",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/geopotential",
+            "target_path": "/conditions/meteorology/cams/z",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -2685,6 +2783,25 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "aod865"
+        },
+        {
+            "short_name": "bcaod550",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
+            "target_path": "/conditions/meteorology/cams/bcaod550",
+            "accessor_id": "grib",
+            "transform": {
+                "attributes": {
+                    "long_name": "black carbon aerosol optical thickness at 550nm",
+                    "dtype": "<f4",
+                    "dimensions": "latitude longitude"
+                },
+                "dimensions": [
+                    "latitude",
+                    "longitude"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "bcaod550"
         },
         {
             "short_name": "aod1240",
@@ -2943,7 +3060,7 @@
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-2 processor",
             "processing:level": "Text(L2A)",
-            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+            "eo:cloud_cover": "to_float(n1:quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
             "eo:bands": [
                 {

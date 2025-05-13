@@ -43,7 +43,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "solar angles",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle y_a x_a",
                     "units": "degrees"
                 },
@@ -71,7 +71,7 @@
                 ],
                 "attributes": {
                     "long_name": "mean solar angles (all detectors, all bands)",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle",
                     "units": "degrees"
                 },
@@ -734,6 +734,93 @@
             },
             "coords_namespace": "r60m",
             "local_path": "value"
+        },
+        {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*TCI_10m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r10m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_10m",
+                    "x_10m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r10m"
+        },
+        {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*TCI_20m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r20m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_20m",
+                    "x_20m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r20m"
+        },
+        {
+            "short_name": "tci",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*TCI_60m.jp2'}#@",
+            "target_path": "/quality/l2a_quicklook/r60m/tci",
+            "accessor_id": "jp2",
+            "transform": {
+                "attributes": {
+                    "long_name": "true color image",
+                    "dtype": "<u1",
+                    "dimensions": "y x",
+                    "units": "digital_counts"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.1,
+                    "fill_value": 0,
+                    "scale_factor": 0.0001,
+                    "valid_min": 1,
+                    "valid_max": 65535
+                },
+                "dimensions": [
+                    "band",
+                    "y_60m",
+                    "x_60m"
+                ],
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            },
+            "local_path": "value",
+            "coords_namespace": "r60m"
         },
         {
             "short_name": "aot",
@@ -1442,35 +1529,6 @@
             "local_path": "value"
         },
         {
-            "short_name": "snw",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_SNWPRB_60m.jp2'}#@",
-            "target_path": "/quality/probability/r60m/snw",
-            "accessor_id": "jp2",
-            "transform": {
-                "sub_array": {
-                    "dim_0": 0
-                },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 101,
-                    "valid_max": 100
-                },
-                "attributes": {
-                    "long_name": "snow probability mask at 60m",
-                    "dtype": "<f4",
-                    "dimensions": "y_60m x_60m",
-                    "units": "percentage"
-                },
-                "dimensions": [
-                    "y_60m",
-                    "x_60m"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "r60m",
-            "local_path": "value"
-        },
-        {
             "short_name": "cld",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_20m.jp2'}#@",
             "target_path": "/quality/probability/r20m/cld",
@@ -1497,35 +1555,6 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "coords_namespace": "r20m",
-            "local_path": "value"
-        },
-        {
-            "short_name": "cld",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLDPRB_60m.jp2'}#@",
-            "target_path": "/quality/probability/r60m/cld",
-            "accessor_id": "jp2",
-            "transform": {
-                "sub_array": {
-                    "dim_0": 0
-                },
-                "mask_and_scale": {
-                    "valid_min": 0,
-                    "fill_value": 0,
-                    "valid_max": 100
-                },
-                "attributes": {
-                    "long_name": "cloud probability mask at 60m",
-                    "dtype": "<f4",
-                    "dimensions": "y_60m x_60m",
-                    "units": "percentage"
-                },
-                "dimensions": [
-                    "y_60m",
-                    "x_60m"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
@@ -2495,8 +2524,8 @@
             "short_name": "viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/viewing_incidence_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
+            "accessor_id": "xml_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
@@ -2504,13 +2533,14 @@
                 "dimensions": [
                     "band",
                     "detector",
+                    "angle",
                     "y_a",
                     "x_a"
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
-                    "dtype": "<f4",
-                    "dimensions": "band detector y_a x_a",
+                    "dtype": "<f8",
+                    "dimensions": "band detector angle y_a x_a",
                     "units": "degrees"
                 },
                 "coords_namespace": "geometry",
@@ -2522,19 +2552,20 @@
             "short_name": "mean_viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
             "target_path": "/conditions/geometry/mean_viewing_incidence_angles",
-            "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
+            "accessor_id": "xml_mean_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "dimensions": [
-                    "band"
+                    "band",
+                    "angle"
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence angles",
-                    "dtype": "<f4",
-                    "dimensions": "band",
+                    "dtype": "<f8",
+                    "dimensions": "band angle",
                     "units": "degrees"
                 },
                 "coords_namespace": "geometry",
@@ -2563,9 +2594,9 @@
             "local_path": "tcwv"
         },
         {
-            "short_name": "mslp",
+            "short_name": "msl",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/mslp",
+            "target_path": "/conditions/meteorology/ecmwf/msl",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -2643,9 +2674,9 @@
             "local_path": "v10"
         },
         {
-            "short_name": "rh",
+            "short_name": "r",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/rh",
+            "target_path": "/conditions/meteorology/ecmwf/r",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -2681,103 +2712,6 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "z"
-        },
-        {
-            "short_name": "number",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/number",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "ensemble member numerical id TBC",
-                    "standard_name": "realization",
-                    "dtype": "<i8",
-                    "units": "m2/s2"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "number"
-        },
-        {
-            "short_name": "time",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/time",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "initial time of forecast TBC",
-                    "standard_name": "forecast_reference_time",
-                    "dtype": "<M8[us]",
-                    "units": "microseconds since 2000"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "time"
-        },
-        {
-            "short_name": "valid_time",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/valid_time",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "time",
-                    "standard_name": "time",
-                    "dtype": "<M8[us]",
-                    "units": "microseconds since 2000"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "valid_time"
-        },
-        {
-            "short_name": "step",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/step",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "time since forecast_reference_time TBC",
-                    "standard_name": "forecast_period",
-                    "dtype": "<m8[us]",
-                    "units": "microseconds since 2000"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "step"
-        },
-        {
-            "short_name": "surface",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/surface",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "original GRIB coordinate for key: level(surface) TBC",
-                    "standard_name": "TBD",
-                    "dtype": "<f8",
-                    "units": "TBD"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "surface"
-        },
-        {
-            "short_name": "isobaricInhPa",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMS..'}#@",
-            "target_path": "/conditions/meteorology/cams/isobaricInhPa",
-            "accessor_id": "grib",
-            "transform": {
-                "attributes": {
-                    "long_name": "pressure TBC",
-                    "standard_name": "air_pressure",
-                    "positive": "down",
-                    "dtype": "<f8",
-                    "units": "hPa"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "local_path": "isobaricInhPa"
         },
         {
             "short_name": "aod469",
@@ -3131,7 +3065,7 @@
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-2 processor",
             "processing:level": "Text(L2A)",
-            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+            "eo:cloud_cover": "to_float(n1:quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
             "eo:bands": [
                 {

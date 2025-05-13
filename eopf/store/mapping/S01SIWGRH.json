@@ -1667,33 +1667,12 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[us]",
-                        "dimensions": "swath slant_range_time"
+                        "dtype": "<i4",
+                        "dimensions": "swath azimuth_time"
                     },
                     "dimensions": [
                         "swath",
-                        "slant_range_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#pixel",
-                "target_path": "coords:noise_azimuth:pixel",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "pixel",
-                        "dtype": "<M8[us]",
-                        "dimensions": "slant_range_time"
-                    },
-                    "dimensions": [
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
                 }
             }

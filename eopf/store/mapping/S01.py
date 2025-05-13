@@ -35,7 +35,9 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def build_gcp_variables(gcp: EOGroup, azimuth_time: Any, range_coord: Any, range_coord_name: str = "slant_range_time") -> Iterable[Tuple[str, EOVariable]]:
+def build_gcp_variables(
+    gcp: EOGroup, azimuth_time: Any, range_coord: Any, range_coord_name: str = "slant_range_time"
+) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
     from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
@@ -175,7 +177,9 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             )
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, ground_range, "ground_range"):
+            for var_name, eovar in build_gcp_variables(
+                product.conditions.gcp, azimuth_time, ground_range, "ground_range"
+            ):
                 product.conditions.gcp[var_name] = eovar
 
 

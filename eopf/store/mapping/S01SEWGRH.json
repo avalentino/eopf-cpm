@@ -1659,6 +1659,181 @@
             }
         },
         {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#line",
+                "target_path": "coords:noise_azimuth:line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "line",
+                        "dtype": "<M8[us]",
+                        "dimensions": "swath slant_range_time"
+                    },
+                    "dimensions": [
+                        "swath",
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#pixel",
+                "target_path": "coords:noise_azimuth:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "pixel",
+                        "dtype": "<M8[us]",
+                        "dimensions": "slant_range_time"
+                    },
+                    "dimensions": [
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#swath",
+                "target_path": "coords:noise_azimuth:swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time at which noise vector applies",
+                        "dtype": "S3",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
+                "target_path": "{{product_name}}/quality/noise_azimuth/noise_azimuth_lut",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth",
+                "transform": {
+                    "attributes": {
+                        "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "dtype": "<f4",
+                        "dimensions": "swath azimth_time"
+                    },
+                    "dimensions": [
+                        "swath",
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
             "source_path": "annotation/calibration/calibration-s1*001.xml:calibrationVectorList/calibrationVector#azimuthTime",
             "target_path": "coords:calibration:azimuth_time",
             "accessor_id": "xmlsinglefile",

@@ -14,8 +14,133 @@
     },
     "data_mapping": [
         {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:detector",
+            "accessor_id": "xmlangles",
+            "local_path": "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "detector"
+                ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 12
+                },
+                "attributes": {
+                    "long_name": "detector module number",
+                    "dimensions": "detector",
+                    "dtype": "<u1"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "target_path": "coords:geometry:angle",
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
+            "accessor_id": "xml_angle_names_s02",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "angle"
+                ],
+                "attributes": {
+                    "long_name": "zenith and azimuth angles",
+                    "dimensions": "angle"
+                }
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:y",
+            "accessor_id": "xmltp",
+            "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_y_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "y_a"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "y coordinates of angles grid, in steps of 5km from up-left pixel",
+                    "dimensions": "y_a",
+                    "dtype": "<f4"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:x",
+            "accessor_id": "xmltp",
+            "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@",
+                "step_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/step_x_angle]>'}#@",
+                "values_path": "@#copy{'map':'<SELF[xml_mapping/xmltp_angles/angle_values]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "x_a"
+                ],
+                "attributes": {
+                    "units": "m",
+                    "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
+                    "dimensions": "x_a",
+                    "dtype": "<f4"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
+            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
+            "target_path": "coords:geometry:band",
+            "accessor_id": "xmlangles",
+            "local_path": "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "band"
+                ],
+                "attributes": {
+                    "long_name": "spectral band number",
+                    "dimensions": "band",
+                    "dtype": "<u1",
+                    "flag_values": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                    ],
+                    "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
-            "target_path": "coords:y_10m",
+            "target_path": "coords:r10m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -23,7 +148,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 10m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 10m in meters from up-left pixel",
                     "dimensions": "y_10m",
                     "dtype": "<f4"
                 },
@@ -33,7 +158,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
-            "target_path": "coords:x_10m",
+            "target_path": "coords:r10m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -41,7 +166,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 10m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 10m in meters from up-left pixel",
                     "dimensions": "x_10m",
                     "dtype": "<f4"
                 },
@@ -51,7 +176,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
-            "target_path": "coords:y_20m",
+            "target_path": "coords:r20m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -59,17 +184,18 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 20m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 20m in meters from up-left pixel",
                     "dimensions": "y_20m",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "coordinates/y"
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
-            "target_path": "coords:x_20m",
+            "target_path": "coords:r20m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -77,17 +203,18 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 20m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 20m in meters from up-left pixel",
                     "dimensions": "x_20m",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "coordinates/x"
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
-            "target_path": "coords:y_60m",
+            "target_path": "coords:r60m:y",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -95,7 +222,7 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "y coordinates of tile image at 60m in meters from up-left pixel",
+                    "long_name": "y coordinates of image at 60m in meters from up-left pixel",
                     "dimensions": "y_60m",
                     "dtype": "<f4"
                 },
@@ -105,7 +232,7 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
-            "target_path": "coords:x_60m",
+            "target_path": "coords:r60m:x",
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
@@ -113,12 +240,13 @@
                 ],
                 "attributes": {
                     "units": "m",
-                    "long_name": "x coordinates of tile image at 60m in meters from up-left pixel",
+                    "long_name": "x coordinates of image at 60m in meters from up-left pixel",
                     "dimensions": "x_60m",
                     "dtype": "<f4"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "coordinates/x"
         },
         {
@@ -229,19 +357,36 @@
             }
         },
         {
+            "target_path": "coords:angle",
+            "accessor_config": {
+                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
+            },
+            "transform": {
+                "dimensions": [
+                    "angle"
+                ],
+                "attributes": {
+                    "long_name": "zenith and azimuth angles",
+                    "dimensions": "angle",
+                    "dtype": "<u1"
+                },
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+            }
+        },
+        {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "coords:latitude_meteo",
+            "target_path": "coords:latitude",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "standard_name": "latitude",
                     "long_name": "latitudes of ECMWF grid",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo",
+                    "dimensions": "latitude",
                     "units": "degrees_north"
                 },
                 "dimensions": [
-                    "latitude_meteo"
+                    "latitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -249,27 +394,27 @@
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "coords:longitude_meteo",
+            "target_path": "coords:longitude",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "standard_name": "longitude",
                     "long_name": "longitudes of ECMWF grid",
                     "dtype": "<f4",
-                    "dimensions": "longitude_meteo",
+                    "dimensions": "longitude",
                     "units": "degrees_east"
                 },
                 "dimensions": [
-                    "longitude_meteo"
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "coordinates/longitude"
         },
         {
-            "short_name": "b01_60m",
+            "short_name": "b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B01.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b01_60m",
+            "target_path": "/measurements/reflectance/r60m/b01",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -294,12 +439,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "b02_10m",
+            "short_name": "b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B02.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b02_10m",
+            "target_path": "/measurements/reflectance/r10m/b02",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -324,12 +470,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "b03_10m",
+            "short_name": "b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B03.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b03_10m",
+            "target_path": "/measurements/reflectance/r10m/b03",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -354,12 +501,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "b04_10m",
+            "short_name": "b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B04.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b04_10m",
+            "target_path": "/measurements/reflectance/r10m/b04",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -384,12 +532,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "b05_20m",
+            "short_name": "b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B05.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b05_20m",
+            "target_path": "/measurements/reflectance/r20m/b05",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -414,12 +563,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b06_20m",
+            "short_name": "b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B06.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b06_20m",
+            "target_path": "/measurements/reflectance/r20m/b06",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -444,12 +594,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b07_20m",
+            "short_name": "b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B07.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b07_20m",
+            "target_path": "/measurements/reflectance/r20m/b07",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -474,12 +625,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b08_10m",
+            "short_name": "b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B08.jp2'}#@",
-            "target_path": "/measurements/reflectances_10m/b08_10m",
+            "target_path": "/measurements/reflectance/r10m/b08",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -504,12 +656,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "b8a_20m",
+            "short_name": "b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B8A.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b8a_20m",
+            "target_path": "/measurements/reflectance/r20m/b8a",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -534,12 +687,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b09_60m",
+            "short_name": "b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b09_60m",
+            "target_path": "/measurements/reflectance/r60m/b09",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -564,12 +718,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "b10_60m",
+            "short_name": "b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B10.jp2'}#@",
-            "target_path": "/measurements/reflectances_60m/b10_60m",
+            "target_path": "/measurements/reflectance/r60m/b10",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -594,12 +749,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "b11_20m",
+            "short_name": "b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B11.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b11_20m",
+            "target_path": "/measurements/reflectance/r20m/b11",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -624,12 +780,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b12_20m",
+            "short_name": "b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B12.jp2'}#@",
-            "target_path": "/measurements/reflectances_20m/b12_20m",
+            "target_path": "/measurements/reflectance/r20m/b12",
             "accessor_id": "jp2",
             "transform": {
                 "sub_array": {
@@ -654,12 +811,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_classif",
+            "short_name": "b00",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLASSI_B00.jp2'}#@",
-            "target_path": "/conditions/msk_classif",
+            "target_path": "/conditions/mask/l1c_classification/r60m/b00",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -669,7 +827,7 @@
                         4
                     ],
                     "flag_meanings": "opaque cirrus snow_ice",
-                    "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
+                    "long_name": "cloud classification bitmask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
                     "dimensions": "y_60m x_60m"
                 },
@@ -680,12 +838,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b01",
+            "short_name": "b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B01.jp2'}#@",
-            "target_path": "/quality/msk_quality_b01",
+            "target_path": "/quality/mask/r60m/b01",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -713,12 +872,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b02",
+            "short_name": "b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B02.jp2'}#@",
-            "target_path": "/quality/msk_quality_b02",
+            "target_path": "/quality/mask/r10m/b02",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -746,12 +906,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b03",
+            "short_name": "b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B03.jp2'}#@",
-            "target_path": "/quality/msk_quality_b03",
+            "target_path": "/quality/mask/r10m/b03",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -779,12 +940,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b04",
+            "short_name": "b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B04.jp2'}#@",
-            "target_path": "/quality/msk_quality_b04",
+            "target_path": "/quality/mask/r10m/b04",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -812,12 +974,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b05",
+            "short_name": "b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B05.jp2'}#@",
-            "target_path": "/quality/msk_quality_b05",
+            "target_path": "/quality/mask/r20m/b05",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -845,12 +1008,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
             "short_name": "msk_quality_b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B06.jp2'}#@",
-            "target_path": "/quality/msk_quality_b06",
+            "target_path": "/quality/mask/r20m/b06",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -878,12 +1042,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b07",
+            "short_name": "b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B07.jp2'}#@",
-            "target_path": "/quality/msk_quality_b07",
+            "target_path": "/quality/mask/r20m/b07",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -911,12 +1076,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b08",
+            "short_name": "b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B08.jp2'}#@",
-            "target_path": "/quality/msk_quality_b08",
+            "target_path": "/quality/mask/r10m/b08",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -944,12 +1110,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
             "short_name": "msk_quality_b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B8A.jp2'}#@",
-            "target_path": "/quality/msk_quality_b8a",
+            "target_path": "/quality/mask/r20m/b8a",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -977,12 +1144,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b09",
+            "short_name": "b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B09.jp2'}#@",
-            "target_path": "/quality/msk_quality_b09",
+            "target_path": "/quality/mask/r60m/b09",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1010,12 +1178,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b10",
+            "short_name": "b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B10.jp2'}#@",
-            "target_path": "/quality/msk_quality_b10",
+            "target_path": "/quality/mask/r60m/b10",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1043,12 +1212,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b11",
+            "short_name": "b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B11.jp2'}#@",
-            "target_path": "/quality/msk_quality_b11",
+            "target_path": "/quality/mask/r20m/b11",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1076,12 +1246,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_quality_b12",
+            "short_name": "b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B12.jp2'}#@",
-            "target_path": "/quality/msk_quality_b12",
+            "target_path": "/quality/mask/r20m/b12",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1109,12 +1280,13 @@
                 "pack_bits": 0,
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b01",
+            "short_name": "b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B01.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b01",
+            "target_path": "/conditions/mask/detector_footprint/r60m/b01",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1146,12 +1318,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b02",
+            "short_name": "b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B02.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b02",
+            "target_path": "/conditions/mask/detector_footprint/r10m/b02",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1183,12 +1356,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b03",
+            "short_name": "b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B03.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b03",
+            "target_path": "/conditions/mask/detector_footprint/r10m/b03",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1220,12 +1394,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b04",
+            "short_name": "b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B04.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b04",
+            "target_path": "/conditions/mask/detector_footprint/r10m/b04",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1257,12 +1432,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b05",
+            "short_name": "b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B05.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b05",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b05",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1294,12 +1470,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b06",
+            "short_name": "b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B06.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b06",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b06",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1331,12 +1508,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b07",
+            "short_name": "b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B07.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b07",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b07",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1368,12 +1546,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b08",
+            "short_name": "b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B08.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b08",
+            "target_path": "/conditions/mask/detector_footprint/r10m/b08",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1405,12 +1584,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r10m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b8a",
+            "short_name": "b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B8A.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b8a",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b8a",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1442,12 +1622,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b09",
+            "short_name": "b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B09.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b09",
+            "target_path": "/conditions/mask/detector_footprint/r60m/b09",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1479,12 +1660,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b10",
+            "short_name": "b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B10.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b10",
+            "target_path": "/conditions/mask/detector_footprint/r60m/b10",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1516,12 +1698,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r60m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b11",
+            "short_name": "b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B11.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b11",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b11",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1553,12 +1736,13 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "msk_detfoo_b12",
+            "short_name": "b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B12.jp2'}#@",
-            "target_path": "/conditions/msk_detfoo_b12",
+            "target_path": "/conditions/mask/detector_footprint/r20m/b12",
             "accessor_id": "jp2",
             "transform": {
                 "attributes": {
@@ -1590,60 +1774,40 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
+            "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "saa",
+            "short_name": "sun_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/saa",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Azimuth/Values_List",
+            "target_path": "/conditions/geometry/sun_angles",
+            "accessor_id": "xml_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "attributes": {
-                    "long_name": "sun azimuth angle",
-                    "dtype": "<f4",
-                    "dimensions": "y_a x_a",
+                    "long_name": "solar angles",
+                    "dtype": "<f8",
+                    "dimensions": "angle y_a x_a",
                     "units": "degrees"
                 },
                 "dimensions": [
+                    "angle",
                     "y_a",
                     "x_a"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
-            "short_name": "sza",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/sza",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Sun_Angles_Grid/Zenith/Values_List",
-            "accessor_config": {
-                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "transform": {
-                "attributes": {
-                    "long_name": "sun zenith angle",
-                    "dtype": "<f4",
-                    "dimensions": "y_a x_a",
-                    "units": "degrees"
-                },
-                "dimensions": [
-                    "y_a",
-                    "x_a"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            "coords_namespace": "geometry"
         },
         {
-            "short_name": "vaa",
+            "short_name": "viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/vaa",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Azimuth/Values_List",
+            "target_path": "/conditions/geometry/viewing_incidence_angles",
+            "accessor_id": "xml_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
@@ -1651,102 +1815,83 @@
                 "dimensions": [
                     "band",
                     "detector",
+                    "angle",
                     "y_a",
                     "x_a"
                 ],
                 "attributes": {
-                    "long_name": "incidence azimuth angle",
-                    "dtype": "<f4",
-                    "dimensions": "band detector y_a x_a",
+                    "long_name": "viewing incidence angles",
+                    "dtype": "<f8",
+                    "dimensions": "band detector angle y_a x_a",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
-            "short_name": "vza",
+            "short_name": "mean_viewing_incidence_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/vza",
-            "accessor_id": "xmlangles",
-            "local_path": "n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids/Zenith/Values_List",
+            "target_path": "/conditions/geometry/mean_viewing_incidence_angles",
+            "accessor_id": "xml_mean_incidence_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "dimensions": [
                     "band",
-                    "detector",
-                    "y_a",
-                    "x_a"
+                    "angle"
                 ],
                 "attributes": {
-                    "long_name": "incidence zenith angle",
-                    "dtype": "<f4",
-                    "dimensions": "band detector y_a x_a",
+                    "long_name": "mean viewing incidence angles",
+                    "dtype": "<f8",
+                    "dimensions": "band angle",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            },
+            "coords_namespace": "geometry"
         },
         {
-            "short_name": "mean_vaa",
+            "short_name": "mean_sun_angles",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/mean_vaa",
-            "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/AZIMUTH_ANGLE)",
+            "target_path": "/conditions/geometry/mean_sun_angles",
+            "accessor_id": "xml_mean_sun_angles_s02",
+            "local_path": "n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle",
             "accessor_config": {
                 "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
             "transform": {
                 "dimensions": [
-                    "band"
+                    "angle"
                 ],
                 "attributes": {
-                    "long_name": "mean viewing incidence azimuth angle",
-                    "dtype": "<f4",
-                    "dimensions": "band",
+                    "long_name": "mean solar angles (all detectors, all bands)",
+                    "dtype": "<f8",
+                    "dimensions": "angle",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
-        },
-        {
-            "short_name": "mean_vza",
-            "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "/conditions/geometry/mean_vza",
-            "accessor_id": "xmlangles",
-            "local_path": "to_list(n1:Geometric_Info/Tile_Angles/Mean_Viewing_Incidence_Angle_List/Mean_Viewing_Incidence_Angle/ZENITH_ANGLE)",
-            "accessor_config": {
-                "namespace": "@#copy{'map':'<SELF[xml_mapping/namespace]>'}#@"
             },
-            "transform": {
-                "dimensions": [
-                    "band"
-                ],
-                "attributes": {
-                    "long_name": "mean viewing incidence zenith angle",
-                    "dtype": "<f4",
-                    "dimensions": "band",
-                    "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            }
+            "coords_namespace": "geometry"
         },
         {
             "short_name": "tcwv",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/tcwv",
+            "target_path": "/conditions/meteorology/ecmwf/tcwv",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
-                    "long_name": "total column water vapour TCWV",
+                    "long_name": "total column vertically-integrated water vapour",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
+                    "standard_name": "lwe_thickness_of_atmosphere_mass_content_of_water_vapor",
                     "units": "kg/m2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1755,18 +1900,19 @@
         {
             "short_name": "mslp",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/mslp",
+            "target_path": "/conditions/meteorology/ecmwf/mslp",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
-                    "long_name": "mean sea level pressure MSLP",
+                    "long_name": "mean sea level pressure",
+                    "standard_name": "air_pressure_at_mean_sea_level",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "hPa"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1775,18 +1921,19 @@
         {
             "short_name": "tco3",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/tco3",
+            "target_path": "/conditions/meteorology/ecmwf/tco3",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
-                    "long_name": "total column ozone TCO3",
+                    "long_name": "total column ozone",
+                    "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "kg/m2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1795,18 +1942,18 @@
         {
             "short_name": "u10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/u10",
+            "target_path": "/conditions/meteorology/ecmwf/u10",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "units": "m/s",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "long_name": "10m eastward wind component"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1815,59 +1962,58 @@
         {
             "short_name": "v10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/v10",
+            "target_path": "/conditions/meteorology/ecmwf/v10",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "10m northward wind component",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "m/s"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "v10"
         },
         {
-            "short_name": "rh",
+            "short_name": "r",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteo/rh",
+            "target_path": "/conditions/meteorology/ecmwf/r",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "relative humidity at surface pressure",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "%"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
             "local_path": "r"
         },
         {
-            "short_name": "geopotential",
+            "short_name": "z",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/geopotential",
+            "target_path": "/conditions/meteorology/cams/z",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "geopotential surface z",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo",
+                    "dimensions": "latitude longitude",
                     "units": "m2/s2"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1876,18 +2022,17 @@
         {
             "short_name": "aod469",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/aod469",
+            "target_path": "/conditions/meteorology/cams/aod469",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 469nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1896,18 +2041,17 @@
         {
             "short_name": "aod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/aod550",
+            "target_path": "/conditions/meteorology/cams/aod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1916,18 +2060,17 @@
         {
             "short_name": "aod670",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/aod670",
+            "target_path": "/conditions/meteorology/cams/aod670",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 670nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1936,18 +2079,17 @@
         {
             "short_name": "aod865",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/aod865",
+            "target_path": "/conditions/meteorology/cams/aod865",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 865nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1956,18 +2098,17 @@
         {
             "short_name": "aod1240",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/aod1240",
+            "target_path": "/conditions/meteorology/cams/aod1240",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "total aerosol optical thickness at 1240nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1976,18 +2117,17 @@
         {
             "short_name": "bcaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/bcaod550",
+            "target_path": "/conditions/meteorology/cams/bcaod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "black carbon aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1996,18 +2136,17 @@
         {
             "short_name": "duaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/duaod550",
+            "target_path": "/conditions/meteorology/cams/duaod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "dust aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2016,18 +2155,17 @@
         {
             "short_name": "omaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/omaod550",
+            "target_path": "/conditions/meteorology/cams/omaod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "organic matter aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2036,18 +2174,17 @@
         {
             "short_name": "ssaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/ssaod550",
+            "target_path": "/conditions/meteorology/cams/ssaod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "sea salt aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2056,18 +2193,17 @@
         {
             "short_name": "suaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
-            "is_optional": true,
-            "target_path": "/conditions/meteo/suaod550",
+            "target_path": "/conditions/meteorology/cams/suaod550",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
                     "long_name": "sulphate aerosol optical thickness at 550nm",
                     "dtype": "<f4",
-                    "dimensions": "latitude_meteo longitude_meteo"
+                    "dimensions": "latitude longitude"
                 },
                 "dimensions": [
-                    "latitude_meteo",
-                    "longitude_meteo"
+                    "latitude",
+                    "longitude"
                 ],
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -2144,7 +2280,7 @@
             }
         },
         {
-            "target_path": "attrs:/:other_metadata4",
+            "target_path": "attrs:/:other_metadata",
             "source_path": "MTD_MSIL1C.xml",
             "accessor_id": "xmlmetadata",
             "accessor_config": {
@@ -2156,11 +2292,11 @@
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
+        "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
@@ -2177,9 +2313,10 @@
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
             "instrument": "Text(msi)",
             "constellation": "Text(sentinel-2)",
+            "gsd": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
             "providers": [
                 {
-                    "name": "Text(L1C Processor)",
+                    "name": "Text(L1C processor)",
                     "roles": [
                         "Text(processor)"
                     ]
@@ -2195,7 +2332,8 @@
             "product:timeliness": "Text(PT3H)",
             "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
             "product:type": "Text(S02MSIL1C)",
-            "eopf:data_take_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
+            "processing:version": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
+            "eopf:datatake_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
             "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
@@ -2204,10 +2342,98 @@
             "processing:expression": "Text(systematic)",
             "processing:lineage": "Text(IPF L1C processor)",
             "processing:facility": "Text(ESA)",
-            "processing:software": {
-                "Sentinel-2 IPF": "Text( )"
-            },
-            "processing:level": "Text(L1C)"
+            "processing:software": "sentinel-2 level-1 processor",
+            "processing:level": "Text(L1C)",
+            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
+            "eo:bands": [
+                {
+                    "name": "Text(01)",
+                    "common_name": "Text(coastal)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.020)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])"
+                },
+                {
+                    "name": "Text(02)",
+                    "common_name": "Text(blue)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.065)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])"
+                },
+                {
+                    "name": "Text(03)",
+                    "common_name": "Text(green)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.035)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])"
+                },
+                {
+                    "name": "Text(04)",
+                    "common_name": "Text(red)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.030)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])"
+                },
+                {
+                    "name": "Text(05)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.015)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])"
+                },
+                {
+                    "name": "Text(06)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.015)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])"
+                },
+                {
+                    "name": "Text(07)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.020)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])"
+                },
+                {
+                    "name": "Text(08)",
+                    "common_name": "Text(nir)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.105)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])"
+                },
+                {
+                    "name": "Text(8A)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.020)",
+                    "solar_illumination": "tp_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])"
+                },
+                {
+                    "name": "Text(09)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.020)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])"
+                },
+                {
+                    "name": "Text(10)",
+                    "common_name": "Text(cirrus)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.030)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])"
+                },
+                {
+                    "name": "Text(11)",
+                    "common_name": "Text(swir16)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.090)",
+                    "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])"
+                },
+                {
+                    "name": "Text(12)",
+                    "common_name": "Text(swir22)",
+                    "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
+                    "full_width_half_max": "to_float(0.180)",
+                    "solar_illumination": "to_flooat(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])"
+                }
+            ]
         },
         "links": [
             {
@@ -2216,106 +2442,11 @@
                 "type": "Text(application/json)"
             }
         ],
-        "assets": {
-            "analytic": {
-                "href": "Text(null)",
-                "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
-                "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
-                "eo:bands": [
-                    {
-                        "name": "Text(01)",
-                        "common_name": "Text(coastal)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='0']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.020)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='0'])"
-                    },
-                    {
-                        "name": "Text(02)",
-                        "common_name": "Text(blue)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.065)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='1'])"
-                    },
-                    {
-                        "name": "Text(03)",
-                        "common_name": "Text(green)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='2']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.035)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='2'])"
-                    },
-                    {
-                        "name": "Text(04)",
-                        "common_name": "Text(red)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='3']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.030)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='3'])"
-                    },
-                    {
-                        "name": "Text(05)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='4']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.015)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='4'])"
-                    },
-                    {
-                        "name": "Text(06)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='5']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.015)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='5'])"
-                    },
-                    {
-                        "name": "Text(07)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='6']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.020)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='6'])"
-                    },
-                    {
-                        "name": "Text(08)",
-                        "common_name": "Text(nir)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='7']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.105)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='7'])"
-                    },
-                    {
-                        "name": "Text(8A)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='8']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.020)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='8'])"
-                    },
-                    {
-                        "name": "Text(09)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='9']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.020)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='9'])"
-                    },
-                    {
-                        "name": "Text(10)",
-                        "common_name": "Text(cirrus)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='10']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.030)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='10'])"
-                    },
-                    {
-                        "name": "Text(11)",
-                        "common_name": "Text(swir16)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='11']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.090)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='11'])"
-                    },
-                    {
-                        "name": "Text(12)",
-                        "common_name": "Text(swir22)",
-                        "center_wavelength": "to_microm_from_nanom(n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='12']/Wavelength/CENTRAL)",
-                        "full_width_half_max": "to_float(0.180)",
-                        "solar_illumination": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/Solar_Irradiance_List/SOLAR_IRRADIANCE[@bandId='12'])"
-                    }
-                ]
-            }
-        }
+        "assets": {}
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
         "UTM_zone_identification": "n1:General_Info/TILE_ID",
-        "mean_sensing_time": "n1:General_Info/SENSING_TIME",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizontal_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",

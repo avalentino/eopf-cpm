@@ -1789,7 +1789,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "solar angles",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle y_a x_a",
                     "units": "degrees"
                 },
@@ -1821,7 +1821,7 @@
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "band detector angle y_a x_a",
                     "units": "degrees"
                 },
@@ -1845,7 +1845,7 @@
                 ],
                 "attributes": {
                     "long_name": "mean viewing incidence angles",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "band angle",
                     "units": "degrees"
                 },
@@ -1868,7 +1868,7 @@
                 ],
                 "attributes": {
                     "long_name": "mean solar angles (all detectors, all bands)",
-                    "dtype": "<f4",
+                    "dtype": "<f8",
                     "dimensions": "angle",
                     "units": "degrees"
                 },

@@ -2,6 +2,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
+import xarray as xr
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
@@ -36,7 +37,10 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def build_gcp_variables(
-    gcp: EOGroup, azimuth_time: Any, range_coord: Any, range_coord_name: str = "slant_range_time"
+    gcp: EOGroup,
+    azimuth_time: Any,
+    range_coord: Any,
+    range_coord_name: str = "slant_range_time",
 ) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
@@ -163,6 +167,41 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.grd.attrs,
             )
 
+            # quality/noise_azimuth
+            if "noise_azimuth" in product.quality:
+                noise_azimuth = product.quality.noise_azimuth.data.compute()
+                swath_groups = noise_azimuth.groupby("swath")
+                updated_subgroups = []
+                for _, swath_group in swath_groups:
+                    subgroups_no = swath_group.swath.size
+                    subgroups = [swath_group.isel(swath=i) for i in range(subgroups_no)]
+                    subgroups = [g.where(g.line != -1, drop=True) for g in subgroups]
+                    subgroups = [g.swap_dims(azimuth_time="line") for g in subgroups]
+                    swath_az_noise = xr.merge(subgroups)
+                    swath_az_noise = swath_az_noise.noise_azimuth_lut.expand_dims("swath").assign_coords(
+                        first_azimuth_time=xr.DataArray([np.min(swath_az_noise.first_azimuth_line)], dims="swath"),
+                        last_azimuth_time=xr.DataArray([np.max(swath_az_noise.last_azimuth_line)], dims="swath"),
+                        first_range_sample=xr.DataArray([np.min(swath_az_noise.first_range_sample)], dims="swath"),
+                        last_range_sample=xr.DataArray([np.max(swath_az_noise.last_range_sample)], dims="swath"),
+                        swath=xr.DataArray(np.atleast_1d(swath_az_noise.swath.values), dims="swath"),
+                    )
+                    swath_az_noise = swath_az_noise.assign_coords(line=swath_az_noise.line.expand_dims("swath"))
+                    updated_subgroups.append(swath_az_noise)
+                max_length = max(g.line.size for g in updated_subgroups)
+                updated_subgroups = [
+                    g.pad(line=(0, max_length - g.line.size), constant_values=0) for g in updated_subgroups
+                ]
+                noise_azimuth = xr.concat(updated_subgroups, dim="swath", join="outer")
+                product.quality["noise_azimuth"] = EOGroup(
+                    variables=dict(
+                        noise_azimuth_lut=EOVariable(
+                            data=noise_azimuth,
+                            attrs=product.quality.noise_azimuth.noise_azimuth_lut.attrs,
+                        ),
+                    ),
+                    attrs=product.quality.noise_azimuth.attrs,
+                )
+
             # quality/noise_range
             idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
             noise_range_slant_range_time = np.where(idx_mask >= 0, slant_range_time[idx_mask], -1)
@@ -178,7 +217,10 @@ class S01GRHSafeFinalize(EOSafeFinalize):
 
             # gcp
             for var_name, eovar in build_gcp_variables(
-                product.conditions.gcp, azimuth_time, ground_range, "ground_range"
+                product.conditions.gcp,
+                azimuth_time,
+                ground_range,
+                "ground_range",
             ):
                 product.conditions.gcp[var_name] = eovar
 

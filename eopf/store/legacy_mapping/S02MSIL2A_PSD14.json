@@ -249,7 +249,7 @@
                 "attributes": {
                     "long_name": "spectral band number",
                     "dimensions": "band",
-                    "dtype": "<u1",
+                    "dtype": "<U3",
                     "flag_values": [
                         0,
                         1,
@@ -285,7 +285,7 @@
                 "attributes": {
                     "long_name": "spectral band number",
                     "dimensions": "band",
-                    "dtype": "<u1",
+                    "dtype": "<U3",
                     "flag_values": [
                         0,
                         1,

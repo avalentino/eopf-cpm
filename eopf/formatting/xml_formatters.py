@@ -49,22 +49,29 @@ class ToDatetimeS02(EOAbstractXMLFormatter):
 class ToBands(EOAbstractXMLFormatter):
     name = "to_bands"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         bands_set = set()
         for element in xpath_input:
-            band_id = int(element.attrib["bandId"])
-            bands_set.add(band_id)
+            band_id = str(element.attrib["bandId"])
+            if len(band_id) == 1:
+                bands_set.add(f"b0{band_id}")
+            else:
+                bands_set.add(f"b{band_id}")
+
         return sorted(bands_set)
 
 
 class ToDetectors(EOAbstractXMLFormatter):
     name = "to_detectors"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         detectors_set = set()
         for element in xpath_input:
-            detector_id = int(element.attrib["detectorId"])
-            detectors_set.add(detector_id)
+            detector_id = str(element.attrib["detectorId"])
+            if len(detector_id) == 1:
+                detectors_set.add(f"d0{detector_id}")
+            else:
+                detectors_set.add(f"d{detector_id}")
 
         return sorted(detectors_set)
 

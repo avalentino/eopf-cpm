@@ -364,7 +364,7 @@ class XMLAngleNamesAccessorS02(EOReadOnlyAccessor):
 
         formatter_name, formatter, xpath = EOFormatterFactory().get_formatter(key)
         xpath_result = xml_utils.get_xpath_results(self._root, xpath, self._namespaces)
-        data = np.array([elem.tag.lower() for elem in xpath_result[0].getchildren()])
+        data = np.array([elem.tag.lower().removesuffix("_angle") for elem in xpath_result[0].getchildren()])
         if formatter_name is not None and formatter is not None:
             return EOVariable(data=formatter.format(data))
         else:

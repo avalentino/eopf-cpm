@@ -62,7 +62,7 @@ repos:
     - --max-average=C
     - --max-modules=C
     - --max-absolute=F
-    - --exclude=eopf/product/eo_variable.py
+    - --exclude=eopf/accessors/xml_accessors.py
     id: xenon
   repo: https://github.com/yunojuno/pre-commit-xenon
   rev: cc59b0431a5d072786b59430e9b342b2881064f6

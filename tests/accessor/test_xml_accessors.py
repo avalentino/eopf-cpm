@@ -77,7 +77,7 @@ xml angles accesor tests
         ),
         (
             (2,),
-            numpy.array([0, 1]),
+            numpy.array(["b00", "b01"]),
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             False,
             False,
@@ -142,6 +142,8 @@ def test_xml_angles_accessor(
         if isinstance(result.data, da.Array):
             assert numpy.all(xml_accessor[xpath].data.compute() == expected_data)
         else:
+            if numpy.all(xml_accessor[xpath].data == expected_data) is False:
+                breakpoint()
             assert numpy.all(xml_accessor[xpath].data == expected_data)
 
 
@@ -167,7 +169,7 @@ def test_xml_angles_accessor(
         ),
         (
             (2,),
-            numpy.array([0, 1]),
+            numpy.array(["b00", "b01"]),
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
             False,
             False,

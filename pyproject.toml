@@ -40,7 +40,7 @@ dependencies = [
     "xarray ==2024.11.0",
     "netcdf4 ==1.7.2",
     "numpy ==2.2.4",
-    "zarr ==2.18.1",
+    "zarr ==2.18.4",
     "fsspec ==2024.5.0",
     "lxml ==4.9.4",
     "eccodes ==1.7.1",

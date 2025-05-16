@@ -49,22 +49,29 @@ class ToDatetimeS02(EOAbstractXMLFormatter):
 class ToBands(EOAbstractXMLFormatter):
     name = "to_bands"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         bands_set = set()
         for element in xpath_input:
-            band_id = int(element.attrib["bandId"])
-            bands_set.add(band_id)
+            band_id = str(element.attrib["bandId"])
+            if len(band_id) == 1:
+                bands_set.add(f"b0{band_id}")
+            else:
+                bands_set.add(f"b{band_id}")
+
         return sorted(bands_set)
 
 
 class ToDetectors(EOAbstractXMLFormatter):
     name = "to_detectors"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         detectors_set = set()
         for element in xpath_input:
-            detector_id = int(element.attrib["detectorId"])
-            detectors_set.add(detector_id)
+            detector_id = str(element.attrib["detectorId"])
+            if len(detector_id) == 1:
+                detectors_set.add(f"d0{detector_id}")
+            else:
+                detectors_set.add(f"d{detector_id}")
 
         return sorted(detectors_set)
 
@@ -291,9 +298,6 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
     _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
     def _format(self, xpath_input: Any) -> str:
-
-        # read https://github.com/stac-extensions/product/blob/main/README.md
-        # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
         timeliness_category = xpath_input
         to_timeliness_map = {
             "NR": "PT3H",
@@ -307,7 +311,10 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
             "NT": "P1M",
             "NTC": "P1M",
         }
-        return to_timeliness_map[timeliness_category]
+        if timeliness_category in to_timeliness_map:
+            return to_timeliness_map[timeliness_category]
+        else:
+            return "Null"
 
 
 class ToSatOrbitState(EOAbstractXMLFormatter):
@@ -338,7 +345,7 @@ class ToProviders(EOAbstractXMLFormatter):
 
     def _format(self, xpath_input: Any) -> str:
         """The name and organization have to be mentioned as attributes even though there is no info"""
-        return xpath_input if xpath_input else "No data about provider"
+        return xpath_input if xpath_input else None
 
 
 class ToPlatform(EOAbstractXMLFormatter):

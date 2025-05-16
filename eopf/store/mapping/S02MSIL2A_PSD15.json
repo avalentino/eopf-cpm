@@ -319,6 +319,11 @@
                 "dimensions": [
                     "detector"
                 ],
+                "mask_and_scale": {
+                    "valid_min": 1,
+                    "fill_value": 0,
+                    "valid_max": 12
+                },
                 "attributes": {
                     "long_name": "detector module number",
                     "dimensions": "detector",
@@ -342,7 +347,7 @@
                 "attributes": {
                     "long_name": "detector module number",
                     "dimensions": "detector",
-                    "dtype": "<U3"
+                    "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -386,7 +391,7 @@
             "local_path": "coordinates/longitude"
         },
         {
-            "short_name": "b01",
+            "short_name": "b01_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B01_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b01",
             "accessor_id": "jp2",
@@ -417,7 +422,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b02",
+            "short_name": "b02_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B02_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b02",
             "accessor_id": "jp2",
@@ -448,7 +453,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b03",
+            "short_name": "b03_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B03_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b03",
             "accessor_id": "jp2",
@@ -479,7 +484,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b04",
+            "short_name": "b04_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B04_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b04",
             "accessor_id": "jp2",
@@ -510,7 +515,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b05",
+            "short_name": "b05_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B05_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b05",
             "accessor_id": "jp2",
@@ -541,7 +546,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b06",
+            "short_name": "b06_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B06_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b06",
             "accessor_id": "jp2",
@@ -572,7 +577,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b07",
+            "short_name": "b07_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B07_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b07",
             "accessor_id": "jp2",
@@ -603,7 +608,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b8a",
+            "short_name": "b8a_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B8A_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b8a",
             "accessor_id": "jp2",
@@ -634,7 +639,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b09",
+            "short_name": "b09_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B09_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b09",
             "accessor_id": "jp2",
@@ -665,7 +670,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b11",
+            "short_name": "b11_60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B11_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b11",
             "accessor_id": "jp2",
@@ -696,7 +701,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b12",
+            "short_name": "b12_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*B12_60m.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b12",
             "accessor_id": "jp2",
@@ -727,7 +732,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "aot",
+            "short_name": "aot_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*AOT_60m.jp2'}#@",
             "target_path": "/quality/atmosphere/r60m/aot",
             "accessor_id": "jp2",
@@ -757,7 +762,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvp",
+            "short_name": "wvp_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*WVP_60m.jp2'}#@",
             "target_path": "/quality/atmosphere/r60m/wvp",
             "accessor_id": "jp2",
@@ -788,7 +793,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "scl",
+            "short_name": "scl_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*SCL_60m.jp2'}#@",
             "target_path": "/conditions/mask/l2a_classification/r60m/scl",
             "accessor_id": "jp2",
@@ -818,7 +823,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b01",
+            "short_name": "b01_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B01_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b01",
             "accessor_id": "jp2",
@@ -849,7 +854,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b02",
+            "short_name": "b02_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B02_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b02",
             "accessor_id": "jp2",
@@ -880,7 +885,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b03",
+            "short_name": "b03_r10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B03_10m.jp2'}#@",
             "target_path": "/measurements/reflectance/r10m/b03",
             "accessor_id": "jp2",
@@ -911,7 +916,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b03",
+            "short_name": "b03_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B03_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b03",
             "accessor_id": "jp2",
@@ -942,7 +947,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b04",
+            "short_name": "b04_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B04_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b04",
             "accessor_id": "jp2",
@@ -973,7 +978,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b05",
+            "short_name": "b05_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B05_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b05",
             "accessor_id": "jp2",
@@ -1004,7 +1009,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b06",
+            "short_name": "b06_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B06_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b06",
             "accessor_id": "jp2",
@@ -1035,7 +1040,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b07",
+            "short_name": "b07_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B07_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b07",
             "accessor_id": "jp2",
@@ -1066,7 +1071,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b8a",
+            "short_name": "b8a_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B8A_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b8a",
             "accessor_id": "jp2",
@@ -1097,7 +1102,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b11",
+            "short_name": "b11_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B11_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b11",
             "accessor_id": "jp2",
@@ -1128,7 +1133,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b12",
+            "short_name": "b12_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*B12_20m.jp2'}#@",
             "target_path": "/measurements/reflectance/r20m/b12",
             "accessor_id": "jp2",
@@ -1159,7 +1164,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "aot",
+            "short_name": "aot_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*AOT_20m.jp2'}#@",
             "target_path": "/quality/atmosphere/r20m/aot",
             "accessor_id": "jp2",
@@ -1189,7 +1194,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvp",
+            "short_name": "wvp_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*WVP_20m.jp2'}#@",
             "target_path": "/quality/atmosphere/r20m/wvp",
             "accessor_id": "jp2",
@@ -1220,7 +1225,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "scl",
+            "short_name": "scl_r20m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*SCL_20m.jp2'}#@",
             "target_path": "/conditions/mask/l2a_classification/r20m/scl",
             "accessor_id": "jp2",
@@ -1280,7 +1285,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvp",
+            "short_name": "wvc",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*WVP_10m.jp2'}#@",
             "target_path": "/quality/atmosphere/r10m/wvp",
             "accessor_id": "jp2",
@@ -1311,7 +1316,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b08",
+            "short_name": "b08_r10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B08_10m.jp2'}#@",
             "target_path": "/measurements/reflectance/r10m/b08",
             "accessor_id": "jp2",
@@ -1342,7 +1347,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b04",
+            "short_name": "b04_r10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B04_10m.jp2'}#@",
             "target_path": "/measurements/reflectance/r10m/b04",
             "accessor_id": "jp2",
@@ -1373,7 +1378,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b02",
+            "short_name": "b02_10m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*B02_10m.jp2'}#@",
             "target_path": "/measurements/reflectance/r10m/b02",
             "accessor_id": "jp2",
@@ -1462,7 +1467,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b00",
+            "short_name": "msk_cls_b00",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_CLASSI_B00.jp2'}#@",
             "target_path": "/conditions/mask/l1c_classification/r60m/b00",
             "accessor_id": "jp2",
@@ -1489,7 +1494,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b01",
+            "short_name": "msk_quality_b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B01.jp2'}#@",
             "target_path": "/quality/mask/r60m/b01",
             "accessor_id": "jp2",
@@ -1523,7 +1528,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b02",
+            "short_name": "msk_quality_b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B02.jp2'}#@",
             "target_path": "/quality/mask/r10m/b02",
             "accessor_id": "jp2",
@@ -1557,7 +1562,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b03",
+            "short_name": "msk_quality_b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B03.jp2'}#@",
             "target_path": "/quality/mask/r10m/b03",
             "accessor_id": "jp2",
@@ -1591,7 +1596,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b04",
+            "short_name": "msk_quality_b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B04.jp2'}#@",
             "target_path": "/quality/mask/r10m/b04",
             "accessor_id": "jp2",
@@ -1625,7 +1630,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b05",
+            "short_name": "msk_quality_b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B05.jp2'}#@",
             "target_path": "/quality/mask/r20m/b05",
             "accessor_id": "jp2",
@@ -1659,7 +1664,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b06",
+            "short_name": "msk_quality_b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B06.jp2'}#@",
             "target_path": "/quality/mask/r20m/b06",
             "accessor_id": "jp2",
@@ -1693,7 +1698,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b07",
+            "short_name": "msk_quality_b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B07.jp2'}#@",
             "target_path": "/quality/mask/r20m/b07",
             "accessor_id": "jp2",
@@ -1727,7 +1732,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b08",
+            "short_name": "msk_quality_b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B08.jp2'}#@",
             "target_path": "/quality/mask/r10m/b08",
             "accessor_id": "jp2",
@@ -1761,7 +1766,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b8a",
+            "short_name": "msk_quality_b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B8A.jp2'}#@",
             "target_path": "/quality/mask/r20m/b8a",
             "accessor_id": "jp2",
@@ -1795,7 +1800,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b09",
+            "short_name": "msk_quality_b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B09.jp2'}#@",
             "target_path": "/quality/mask/r60m/b09",
             "accessor_id": "jp2",
@@ -1829,7 +1834,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b10",
+            "short_name": "msk_quality_b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B10.jp2'}#@",
             "target_path": "/quality/mask/r60m/b10",
             "accessor_id": "jp2",
@@ -1863,7 +1868,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b11",
+            "short_name": "msk_quality_b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B11.jp2'}#@",
             "target_path": "/quality/mask/r20m/b11",
             "accessor_id": "jp2",
@@ -1897,7 +1902,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b12",
+            "short_name": "msk_quality_b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_QUALIT_B12.jp2'}#@",
             "target_path": "/quality/mask/r20m/b12",
             "accessor_id": "jp2",
@@ -1931,7 +1936,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b01",
+            "short_name": "msk_detfoo_b01",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B01.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r60m/b01",
             "accessor_id": "jp2",
@@ -1969,7 +1974,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b02",
+            "short_name": "msk_detfoo_b02",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B02.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r10m/b02",
             "accessor_id": "jp2",
@@ -2007,7 +2012,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b03",
+            "short_name": "msk_detfoo_b03",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B03.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r10m/b03",
             "accessor_id": "jp2",
@@ -2045,7 +2050,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b04",
+            "short_name": "msk_detfoo_b04",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B04.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r10m/b04",
             "accessor_id": "jp2",
@@ -2083,7 +2088,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b05",
+            "short_name": "msk_detfoo_b05",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B05.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b05",
             "accessor_id": "jp2",
@@ -2121,7 +2126,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b06",
+            "short_name": "msk_detfoo_b06",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B06.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b06",
             "accessor_id": "jp2",
@@ -2159,7 +2164,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b07",
+            "short_name": "msk_detfoo_b07",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B07.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b07",
             "accessor_id": "jp2",
@@ -2197,7 +2202,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b08",
+            "short_name": "msk_detfoo_b08",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B08.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r10m/b08",
             "accessor_id": "jp2",
@@ -2235,7 +2240,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b8a",
+            "short_name": "msk_detfoo_b8a",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B8A.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b8a",
             "accessor_id": "jp2",
@@ -2273,7 +2278,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b09",
+            "short_name": "msk_detfoo_b09",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B09.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r60m/b09",
             "accessor_id": "jp2",
@@ -2311,7 +2316,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b10",
+            "short_name": "msk_detfoo_b10",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B10.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r60m/b10",
             "accessor_id": "jp2",
@@ -2349,7 +2354,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b11",
+            "short_name": "msk_detfoo_b11",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B11.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b11",
             "accessor_id": "jp2",
@@ -2387,7 +2392,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "b12",
+            "short_name": "msk_detfoo_b12",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/QI_DATA/MSK_DETFOO_B12.jp2'}#@",
             "target_path": "/conditions/mask/detector_footprint/r20m/b12",
             "accessor_id": "jp2",

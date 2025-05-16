@@ -27,7 +27,8 @@
                 ],
                 "attributes": {
                     "long_name": "zenith and azimuth angles",
-                    "dimensions": "angle"
+                    "dimensions": "angle",
+                    "dtype": "<U7"
                 }
             }
         },
@@ -756,7 +757,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvc",
+            "short_name": "wvp",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R60m/.*WVP_60m.jp2'}#@",
             "target_path": "/quality/atmosphere/r60m/wvp",
             "accessor_id": "jp2",
@@ -1188,7 +1189,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvc",
+            "short_name": "wvp",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R20m/.*WVP_20m.jp2'}#@",
             "target_path": "/quality/atmosphere/r20m/wvp",
             "accessor_id": "jp2",
@@ -1279,7 +1280,7 @@
             "local_path": "value"
         },
         {
-            "short_name": "wvc",
+            "short_name": "wvp",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/R10m/.*WVP_10m.jp2'}#@",
             "target_path": "/quality/atmosphere/r10m/wvp",
             "accessor_id": "jp2",

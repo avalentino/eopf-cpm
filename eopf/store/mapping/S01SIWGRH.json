@@ -50,6 +50,7 @@
                         "number_of_samples": "to_int(imageAnnotation/imageInformation/numberOfSamples)",
                         "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
                         "range_pixel_spacing": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+                        "azimuth_pixel_spacing": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
                         "number_of_lines": "to_int(imageAnnotation/imageInformation/numberOfLines)",
                         "product_first_line_utc_time": "imageAnnotation/imageInformation/productFirstLineUtcTime",
                         "product_last_line_utc_time": "imageAnnotation/imageInformation/productLastLineUtcTime"

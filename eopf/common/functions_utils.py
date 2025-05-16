@@ -16,7 +16,7 @@ import ast
 import os.path
 import re
 from enum import Flag
-from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, TypeVar
+from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, Type, TypeVar
 
 T = TypeVar("T")
 
@@ -89,6 +89,11 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
 
 
 def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
+    """Access a nested dictionary element using a POSIX-style path.
+    Ex "/truc/machin/subff"
+
+    Will throw key error if not found
+    """
     result = resolve_paths_in_dict_with_regex(data, path, separator)
     if len(result) > 1:
         raise KeyError(f"More than one value found for {path} in dict")
@@ -126,6 +131,31 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
             else:
                 result[t] = data[t]
     return result
+
+
+def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
+    """
+    Get all possible posix path in dict
+
+    """
+    result = []
+    for p, val in indict.items():
+        if isinstance(val, dict):
+            result.extend([os.path.join(p, r) for r in get_all_paths_in_dict(val)])
+        else:
+            result.append(p)
+    return result
+
+
+def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
+    root: dict[str, Any] = {}
+    for path in paths:
+        parts = path.split("/")
+        current = root
+        for part in parts[:-1]:
+            current = current.setdefault(part, {})
+        current[parts[-1]] = "TOBEDEFINED"
+    return root
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
@@ -285,7 +315,10 @@ def safe_eval(
         ) from e
 
 
-def parse_flag_expr(expr: str, enum_cls: type[Flag]) -> Flag:
+FlagLike = TypeVar("FlagLike", bound=Flag)
+
+
+def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     # Create a controlled globals dict for eval
     allowed = {name: val for name, val in enum_cls.__members__.items()}
     try:

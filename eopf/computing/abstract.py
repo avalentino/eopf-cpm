@@ -27,7 +27,7 @@ from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
-from eopf.product.eo_product_validation import AllowedValidationMode
+from eopf.product.eo_product_validation import ValidationMode
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
@@ -124,8 +124,11 @@ class EOProcessingUnit(EOProcessingBase):
     eopf.product.EOProduct
     """
 
-    @staticmethod
-    def get_available_modes() -> List[str]:
+    # To be overloaded if needed
+    DEFAULT_MODE = "default"
+
+    @classmethod
+    def get_available_modes(cls) -> List[str]:
         """
         Get the list of available mode for the processor
 
@@ -133,10 +136,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The list of processor's mode
         """
-        return ["default"]
+        return [cls.DEFAULT_MODE]
 
-    @staticmethod
-    def get_default_mode() -> str:
+    @classmethod
+    def get_default_mode(cls) -> str:
         """
         Get the default mode of the processor
 
@@ -144,10 +147,10 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The default processor mode
         """
-        return "default"
+        return cls.DEFAULT_MODE
 
     @classmethod
-    def get_tasktable_description(cls, mode: str = "default", **kwargs: Any) -> Mapping[str, Any]:
+    def get_tasktable_description(cls, mode: Optional[str] = None, **kwargs: Any) -> Mapping[str, Any]:
         """
         Return the tasktable description for the Processing unit
         Parameters
@@ -159,6 +162,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         Dictionary describing the tasktable
         """
+        mode = cls.DEFAULT_MODE if mode is None else mode
         if mode not in cls.get_available_modes():
             modes_str = ", ".join(cls.get_available_modes())
             raise KeyError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
@@ -171,7 +175,7 @@ class EOProcessingUnit(EOProcessingBase):
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
 
-    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(self, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         """
         Get the list of mandatory inputs names to be provided for the run method.
         In some cases, this list might depend on parameters and ADFs.
@@ -180,6 +184,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Parameters
         ----------
+        mode: mode to select
         kwargs : same parameters as for the run method if available
 
         Returns
@@ -188,7 +193,7 @@ class EOProcessingUnit(EOProcessingBase):
         """
         return []
 
-    def get_mandatory_adf_list(self, **kwargs: Any) -> list[str]:
+    def get_mandatory_adf_list(self, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         """
         Get the list of mandatory ADF input names to be provided for the run method.
         In some cases, this list might depend on parameters.
@@ -198,6 +203,7 @@ class EOProcessingUnit(EOProcessingBase):
 
         Parameters
         ----------
+        mode: mode to select
         kwargs : same parameters as for the run method if available
 
         Returns
@@ -211,6 +217,7 @@ class EOProcessingUnit(EOProcessingBase):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -222,6 +229,7 @@ class EOProcessingUnit(EOProcessingBase):
             all the products to process in this processing unit
         adfs: Optional[Mapping[str,AuxiliaryDataFile]]
             all the ADFs needed to process
+        mode: mode to select
 
         **kwargs: any
             any needed kwargs (e.g. parameters)
@@ -235,7 +243,8 @@ class EOProcessingUnit(EOProcessingBase):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
-        validation_mode: AllowedValidationMode = "STRUCTURE",
+        mode: Optional[str] = None,
+        validation_mode: ValidationMode = ValidationMode.STRUCTURE,
         **kwargs: Any,
     ) -> MappingDataType:
         """Transforms input products into a new valid EOProduct/EOContainer/DataTree with new variables.
@@ -246,6 +255,7 @@ class EOProcessingUnit(EOProcessingBase):
             all the products to process in this processing unit
         adfs: Optional[dict[str,AuxiliaryDataFile]]
             all the ADFs needed to process
+        mode: mode to select
         validation_mode: AllowedValidationMode
             Mode to validate see eo_product_validation
 
@@ -267,13 +277,13 @@ class EOProcessingUnit(EOProcessingBase):
                 f"Missing input, provided {inputs.keys()} while requested {self.get_mandatory_input_list(**kwargs)}",
             )
         if adfs is not None:
-            result_product = self.run(inputs, adfs, **kwargs)
+            result_product = self.run(inputs, adfs, mode=mode, **kwargs)
         else:
             result_product = self.run(inputs, **kwargs)
         self.validate_output_products(result_product, validation_mode)
         return result_product
 
-    def validate_output_products(self, products: MappingDataType, validation_mode: AllowedValidationMode) -> None:
+    def validate_output_products(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.

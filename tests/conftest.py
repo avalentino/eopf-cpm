@@ -1199,6 +1199,11 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
         os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
     )
     conf.register_requested_parameter(
+        "model__folder",
+        default_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models"),
+    )
+    conf["model__folder"] = os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models")
+    conf.register_requested_parameter(
         "dask_utils__compute__step",
         9999,
         True,
@@ -1275,7 +1280,7 @@ def fake_quality_product():
     product["measurements/radiance/oa02_radiance"].attrs["long_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].attrs["short_name"] = "truc"
     product["measurements/radiance/oa02_radiance"].attrs["dtype"] = "truc"
-    product["measurements/empty"] = dask.array.random.random((0, 0), (250, 250)) * 2048
+    product["measurements/empty"] = dask.array.random.random((10, 10), (10, 10)) * 2048
     product["measurements/empty"].attrs["long_name"] = "truc"
     product["measurements/empty"].attrs["short_name"] = "truc"
     product["measurements/empty"].attrs["dtype"] = "truc"
@@ -1313,9 +1318,10 @@ def fake_quality_product():
             "start_datetime": "2022-06-14T13:00:43.45Z",
             "end_datetime": "2022-06-14T13:12:40.45Z",
             "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
             "platform": "sentinel-3A",
-            "instrument": "slstr",
-            "mission": "sentinel-3",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
@@ -1325,6 +1331,8 @@ def fake_quality_product():
             "eopf:datatake_id": "350542",
             "product:type": "FAKEONE",
             "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",

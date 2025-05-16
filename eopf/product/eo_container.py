@@ -51,7 +51,7 @@ from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_product_validation import AllowedValidationMode
+    from eopf.product.eo_product_validation import ValidationMode
 
 
 class EOContainer(EOObject):
@@ -382,7 +382,7 @@ class EOContainer(EOObject):
     def values(self) -> ValuesView["EOProduct" | Self]:
         yield from self._prod_dict.values()
 
-    def validate(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> None:
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
         for pro in self._prod_dict.items():
             pro[1].validate(validation_mode=validation_mode)
 

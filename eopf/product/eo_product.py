@@ -43,7 +43,7 @@ from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingMa
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product_validation import AllowedValidationMode
+    from eopf.product.eo_product_validation import ValidationMode
 
 
 class EOProduct(EOGroup):
@@ -262,7 +262,7 @@ class EOProduct(EOGroup):
             mission_specific = self.mission_specific
         return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
 
-    def is_valid(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> bool:
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         """Check if the product is a valid eopf product
 
         Returns
@@ -277,7 +277,7 @@ class EOProduct(EOGroup):
         flag, anomalies = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
         return flag
 
-    def validate(self, validation_mode: "AllowedValidationMode" = "STRUCTURE") -> None:
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
         """check if the product is a valid eopf product, raise an error if is not a valid one
 
         Raises
@@ -290,7 +290,7 @@ class EOProduct(EOGroup):
         EOProduct.is_valid
         """
         if not self.is_valid(validation_mode=validation_mode):
-            raise InvalidProductError(f"Invalid product {self}")
+            raise InvalidProductError(f"Invalid product {self} with mode {str(validation_mode)}")
 
     # docstr-coverage: inherited
     @property

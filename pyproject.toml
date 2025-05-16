@@ -180,7 +180,7 @@ kafka-consumer = "eopf.cli.services.kafka_server:EOKafkaServer"
 qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigger"
 merge = "eopf.cli.cli_merge:EOCLIMerge"
 convert = "eopf.cli.cli_convert:EOCLIConvert"
-
+model = "eopf.cli.cli_model:EOCLIModelCreate"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

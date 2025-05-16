@@ -20,7 +20,7 @@ from eopf.common import date_utils
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.product import EOProduct
-from eopf.product.eo_product_validation import is_valid_product
+from eopf.product.eo_product_validation import ValidationMode, is_valid_product
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
@@ -121,8 +121,10 @@ class EOQCValid(EOQC):
 
     """
 
+    validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL
+
     def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        result_valid, anomalies = is_valid_product(eoproduct, validation_mode="STAC")
+        result_valid, anomalies = is_valid_product(eoproduct, validation_mode=self.validation_mode)
         result_sensing_time = True
         message_sensing = "Sensing times are valid"
         start_datetime = "2022-08-31T02:17:58.477712Z"

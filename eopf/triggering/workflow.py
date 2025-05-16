@@ -47,7 +47,7 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
-from eopf.product.eo_product_validation import AllowedValidationMode
+from eopf.product.eo_product_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store import EOProductStore
 from eopf.triggering.interfaces import (
@@ -365,7 +365,7 @@ class EOProcessorWorkFlow:
             eoqc_processor=_eoqc_processor,
             dask_context=dask_context,
             validate=EOConfiguration().triggering__validate_run,
-            validation_mode=EOConfiguration().triggering__validate_mode,
+            validation_mode=parse_flag_expr(EOConfiguration().triggering__validate_mode, ValidationMode),
         )
 
         # End of computation part
@@ -392,7 +392,7 @@ class EOProcessorWorkFlow:
         output_io_products: Mapping[str, EOOutputProductParserResult],
         eoqc_processor: EOQCProcessor,
         validate: bool,
-        validation_mode: AllowedValidationMode,
+        validation_mode: ValidationMode,
         dask_context: DaskContext | None,
         adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
@@ -598,7 +598,7 @@ class EOProcessorWorkFlow:
         available_store_instances: dict[str, List[OutputStoreStatus]],
         unit_description: WorkFlowUnitDescription,
         validate: bool,
-        validation_mode: AllowedValidationMode,
+        validation_mode: ValidationMode,
     ) -> MappingDataType:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():

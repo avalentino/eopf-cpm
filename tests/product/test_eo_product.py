@@ -39,6 +39,7 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
+from eopf.product.eo_product_validation import ValidationMode
 from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
@@ -532,8 +533,9 @@ def test_product_must_have_mandatory_group():
             "end_datetime": "2022-06-14T13:03:43.459284Z",
             "created": "2022-06-14T13:57:37Z",
             "platform": "sentinel-3A",
-            "instrument": "slstr",
-            "mission": "sentinel-3",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
@@ -543,6 +545,8 @@ def test_product_must_have_mandatory_group():
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
+            "processing:version": "1.01",
+            "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
@@ -551,7 +555,7 @@ def test_product_must_have_mandatory_group():
         "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
         "assets": {},
     }
-    assert product.is_valid(validation_mode="STAC")
+    assert product.is_valid(validation_mode=ValidationMode.STAC | ValidationMode.STRUCTURE)
 
 
 @pytest.mark.unit

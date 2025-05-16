@@ -1888,9 +1888,9 @@
             "local_path": "tcwv"
         },
         {
-            "short_name": "mslp",
+            "short_name": "msl",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/mslp",
+            "target_path": "/conditions/meteorology/ecmwf/msl",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {

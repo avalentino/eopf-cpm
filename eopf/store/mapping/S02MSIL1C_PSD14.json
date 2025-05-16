@@ -1888,9 +1888,9 @@
             "local_path": "tcwv"
         },
         {
-            "short_name": "mslp",
+            "short_name": "msl",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_ECMWFT'}#@",
-            "target_path": "/conditions/meteorology/ecmwf/mslp",
+            "target_path": "/conditions/meteorology/ecmwf/msl",
             "accessor_id": "grib",
             "transform": {
                 "attributes": {
@@ -1992,6 +1992,7 @@
         {
             "short_name": "z",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/z",
             "accessor_id": "grib",
             "transform": {
@@ -2012,6 +2013,7 @@
         {
             "short_name": "aod469",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/aod469",
             "accessor_id": "grib",
             "transform": {
@@ -2031,6 +2033,7 @@
         {
             "short_name": "aod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/aod550",
             "accessor_id": "grib",
             "transform": {
@@ -2050,6 +2053,7 @@
         {
             "short_name": "aod670",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/aod670",
             "accessor_id": "grib",
             "transform": {
@@ -2069,6 +2073,7 @@
         {
             "short_name": "aod865",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/aod865",
             "accessor_id": "grib",
             "transform": {
@@ -2088,6 +2093,7 @@
         {
             "short_name": "aod1240",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/aod1240",
             "accessor_id": "grib",
             "transform": {
@@ -2107,6 +2113,7 @@
         {
             "short_name": "bcaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/bcaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2126,6 +2133,7 @@
         {
             "short_name": "duaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/duaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2145,6 +2153,7 @@
         {
             "short_name": "omaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/omaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2164,6 +2173,7 @@
         {
             "short_name": "ssaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/ssaod550",
             "accessor_id": "grib",
             "transform": {
@@ -2183,6 +2193,7 @@
         {
             "short_name": "suaod550",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/AUX_DATA/AUX_CAMSFO'}#@",
+            "is_optional": true,
             "target_path": "/conditions/meteorology/cams/suaod550",
             "accessor_id": "grib",
             "transform": {

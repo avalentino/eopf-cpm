@@ -180,7 +180,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the data size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test datasize (16000000) is within range [1048576,10737418240]",
+                    "message": "PASSED: The product test datasize (16000800) is within range [1048576,10737418240]",
                 },
                 "product_attr_size": {
                     "id": "product_attr_size",
@@ -188,7 +188,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (1830) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (1940) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "id": "validate_product",

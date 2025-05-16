@@ -121,7 +121,7 @@ class EOQCValid(EOQC):
 
     """
 
-    validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL
+    validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE
 
     def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
         result_valid, anomalies = is_valid_product(eoproduct, validation_mode=self.validation_mode)

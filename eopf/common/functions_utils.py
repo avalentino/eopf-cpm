@@ -117,7 +117,7 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
 
     key = keys[0]
     for t in data.keys():
-        if re.match(key, t):
+        if re.fullmatch(key, t):
             # Not the last part
             if len(keys) > 1:
                 if isinstance(data[t], dict):  # only look in sub dict as the path is not finished

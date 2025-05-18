@@ -1,5 +1,5 @@
 {
-  "product_type": "FAKEONE",
+  "product_type_regex": "FAKEONE",
   "variables": {
     "/measurements/radiance/oa01_radiance": {
       "dtype": "float64",

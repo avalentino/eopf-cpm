@@ -1,4 +1,5 @@
 import os
+import re
 from dataclasses import dataclass
 from enum import Flag, auto
 from logging import Logger
@@ -540,7 +541,7 @@ class EOVariableModel(BaseModel):
 
 
 class EOProductModel(BaseModel):
-    product_type: str
+    product_type_regex: str
     variables: Dict[str, "EOVariableModel"] = Field(default_factory=dict)
     attrs: Dict[str, "AttributeModel"] = Field(default_factory=dict)
     # Will retain a jsonschema
@@ -554,11 +555,18 @@ def validate_product_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    if product.product_type != model.product_type:
+    if product.product_type is None:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
-            f"Wrong product type detected on product {product.product_type} != {model.product_type}",
+            "Input product type is None",
+            logger,
+        )
+    elif not re.fullmatch(model.product_type_regex, product.product_type):
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"Wrong product type detected on product {product.product_type} doesn't match {model.product_type_regex}",
             logger,
         )
     var_list = []
@@ -686,7 +694,7 @@ def check_model_validity(product: EOProduct, out_anomalies: List[AnomalyDescript
 def product_to_model(product: EOProduct) -> EOProductModel:
 
     return EOProductModel(
-        product_type=product.product_type if product.product_type is not None else "TOBEDEFINED",
+        product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
         variables={
             p.path: EOVariableModel(dims=list(p.dims), dtype=(str(p.dtype) if p.dtype is not None else "float64"))
@@ -704,7 +712,7 @@ def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
 def model_to_product(model: EOProductModel) -> EOProduct:
 
     result = EOProduct(
-        product_type=model.product_type,
+        product_type=model.product_type_regex,
         name="TOBEDEFINED",
         attrs=nested_dict_from_paths(list(model.attrs.keys())),
     )

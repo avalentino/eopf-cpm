@@ -104,7 +104,7 @@ def product() -> EOProduct:
 @pytest.fixture
 def product_model() -> EOProductModel:
     return EOProductModel(
-        product_type="S3SLSLST",
+        product_type_regex="S3SLSLST",
         attrs={"other_metadata/truc": AttributeModel()},
         variables={"/measurements/image/b01": EOVariableModel(dtype="int64", dims=["dim_0", "dim_1"])},
     )

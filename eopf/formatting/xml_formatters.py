@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import datetime
 from re import search
 from typing import Any, List
 
@@ -24,25 +25,53 @@ from eopf.logging import EOLogging
 from .abstract import EOAbstractXMLFormatter
 
 
+class ToDatetimeS02(EOAbstractXMLFormatter):
+    """Formatter for the datetime attribute compliant with the stac standard"""
+
+    # docstr-coverage: inherited
+    name = "to_datetime_s02"
+
+    def _format(self, input: List[lxml.etree._Element]) -> Any:
+        """
+        The datetime retrived from the product from XML search, the datetime STAC attribute
+        should contain the middle time between the start_datetime and the end_datetime
+        """
+        tag_start, tag_stop = "PRODUCT_START_TIME", "PRODUCT_STOP_TIME"
+        children = {elt.tag: elt.text for elt in input[0].iterchildren([tag_start, tag_stop])}
+        # will raise ValueError if str(None), of KeyError if not set
+        d1 = datetime.datetime.fromisoformat(str(children[tag_start]))
+        d2 = datetime.datetime.fromisoformat(str(children[tag_stop]))
+        delta = d2 - d1
+        middle = d1 + 0.5 * delta
+        return datetime.datetime.isoformat(middle)
+
+
 class ToBands(EOAbstractXMLFormatter):
     name = "to_bands"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         bands_set = set()
         for element in xpath_input:
-            band_id = int(element.attrib["bandId"])
-            bands_set.add(band_id)
+            band_id = str(element.attrib["bandId"])
+            if len(band_id) == 1:
+                bands_set.add(f"b0{band_id}")
+            else:
+                bands_set.add(f"b{band_id}")
+
         return sorted(bands_set)
 
 
 class ToDetectors(EOAbstractXMLFormatter):
     name = "to_detectors"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[int]:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
         detectors_set = set()
         for element in xpath_input:
-            detector_id = int(element.attrib["detectorId"])
-            detectors_set.add(detector_id)
+            detector_id = str(element.attrib["detectorId"])
+            if len(detector_id) == 1:
+                detectors_set.add(f"d0{detector_id}")
+            else:
+                detectors_set.add(f"d{detector_id}")
 
         return sorted(detectors_set)
 
@@ -269,9 +298,6 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
     _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
     def _format(self, xpath_input: Any) -> str:
-
-        # read https://github.com/stac-extensions/product/blob/main/README.md
-        # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
         timeliness_category = xpath_input
         to_timeliness_map = {
             "NR": "PT3H",
@@ -285,7 +311,10 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
             "NT": "P1M",
             "NTC": "P1M",
         }
-        return to_timeliness_map[timeliness_category]
+        if timeliness_category in to_timeliness_map:
+            return to_timeliness_map[timeliness_category]
+        else:
+            return "Null"
 
 
 class ToSatOrbitState(EOAbstractXMLFormatter):
@@ -316,7 +345,7 @@ class ToProviders(EOAbstractXMLFormatter):
 
     def _format(self, xpath_input: Any) -> str:
         """The name and organization have to be mentioned as attributes even though there is no info"""
-        return xpath_input if xpath_input else "No data about provider"
+        return xpath_input if xpath_input else None
 
 
 class ToPlatform(EOAbstractXMLFormatter):

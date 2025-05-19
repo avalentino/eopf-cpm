@@ -1,4 +1,4 @@
-.. _dask:
+.. _dask_setup:
 
 ######################
 Use Dask with eopf-cpm

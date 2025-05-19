@@ -87,6 +87,21 @@ EOConfiguration().register_requested_parameter(
     description="Wait N seconds at end of processing to analyze dask dashboard",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__enabled",
+    True,
+    description="Activate dask cluster monitoring",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__cancel",
+    True,
+    description="Allows to cancel all dask computation when error detected on monitor",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__dask_monitor__cancel_state",
+    "PAUSED | STUCK_SPILL",
+    description="Allows to cancel all dask computation when error detected on monitor",
+)
+EOConfiguration().register_requested_parameter(
     "triggering__use_datatree",
     False,
     description="Use Datatree as product type in processor unit",

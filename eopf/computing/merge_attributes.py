@@ -9,6 +9,7 @@ from eopf.computing.merge_attributes_utils import (
     merge_coordinates,
     merge_created,
     merge_ignore,
+    merge_proj_bbox,
     merge_proj_transform,
     recompute_s2_l1c_l2a_attributes,
 )
@@ -17,6 +18,7 @@ from eopf.computing.merge_attributes_utils import (
 SPECIFIC_ATTRS_HANDLERS_DICT = {
     "proj:transform": merge_proj_transform,
     "bbox": merge_bbox,
+    "proj:bbox": merge_proj_bbox,
     "created": merge_created,
     "coordinates": merge_coordinates,
     "history": merge_ignore,

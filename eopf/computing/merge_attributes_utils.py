@@ -3,6 +3,7 @@ from logging import Logger
 from typing import Any, Tuple
 
 import numpy as np
+from shapely import Polygon, unary_union
 from xarray import DataTree
 
 from eopf import EOLogging
@@ -76,11 +77,41 @@ def merge_proj_transform(key: str, values_key: list[Any], logger: Logger) -> Any
         return None
 
 
-def merge_coordinates(key: str, values_key: list[Any], logger: Logger) -> Any:
+def merge_coordinates(
+    key: str,
+    values_key: list[str] | list[list[list[Any]]],  # todo ?
+    logger: Logger,
+): # todo
     if isinstance(values_key[0][0][0], list):
-        output_value: Any | None = [values for values in values_key]
+
+        #  gather all the polygons in a single list
+        polygons = []
+        for tile in values_key:
+            for poly in np.array(tile):
+                polygons.append(Polygon(list(zip(poly[:, 0], poly[:, 1]))))
+
+        # compute union of the multiple geometries
+        merged_shape = unary_union(polygons)
+
+        # Type of the results: MultiPolygon/Polygon
+        if merged_shape.geom_type == "MultiPolygon":
+            output_values = []
+            for polygon in merged_shape.geoms:
+                output_values.append(np.array([*list(polygon.exterior.coords)]).tolist())
+        else:
+            output_value = [np.array([*list(merged_shape.exterior.coords)]).tolist()]
+
     else:
         output_value = general_treatment(key, values_key)
+        """
+        # specific output_value for typing problem ?
+        all_identical = all(subvalue == values_key[0] for subvalue in values_key)
+        if all_identical:
+            output_value = values_key[0]
+        else:
+            logger.debug(f" {key} can't be merged (list with differences case)")
+        """
+
     return output_value
 
 
@@ -89,10 +120,22 @@ def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
         values_np = np.array(values_key)
         x = values_np[:, [0, 2]].flatten()
         y = values_np[:, [1, 3]].flatten()
-        # compute upper left and bottom right of all bbox
-        return [min(x), min(y), max(x), max(y)]
+        # compute bottom-right, upper-left
+        return [max(x), min(y), min(x), max(y)]
     else:
         logger.debug("bbox values are not (int, float, complex)")
+        return None
+
+
+def merge_proj_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
+    if isinstance(values_key[0][0], (int, float, complex)):
+        values_np = np.array(values_key)
+        x = values_np[:, [0, 2]].flatten()
+        y = values_np[:, [1, 3]].flatten()
+        # compute bottom-left, upper-right
+        return [min(x), min(y), max(x), max(y)]
+    else:
+        logger.debug("proj:bbox values are not (int, float, complex)")
         return None
 
 
@@ -113,6 +156,49 @@ def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:
     return None
 
 
+def compute_get_image_size_info(dt: DataTree) -> list[Any]:
+    """
+    Compute output image size by resolution
+
+    @param dt: input datatree
+    @return dict with angles values (degrees)
+    """
+    image_size = []
+    b02 = dt["/measurements/reflectance/r10m/b02"]
+    image_size.append(
+        {
+            "columns": len(b02.x),
+            "name": "bands 02, 03, 04, 08",
+            "rows": len(b02.y),
+            "start_offset": int(b02.x.values[0]),
+            "track_offset": int(b02.y.values[0]),
+        },
+    )
+
+    b05 = dt["/measurements/reflectance/r20m/b05"]
+    image_size.append(
+        {
+            "columns": len(b05.x),
+            "name": "bands 05, 06, 07, 8A, 11, 12",
+            "rows": len(b02.y),
+            "start_offset": int(b05.x.values[0]),
+            "track_offset": int(b05.y.values[0]),
+        },
+    )
+
+    b01 = dt["/measurements/reflectance/r60m/b01"]
+    image_size.append(
+        {
+            "columns": len(b01.x),
+            "name": "bands 01, 09, 10",
+            "rows": len(b02.y),
+            "start_offset": int(b01.x.values[0]),
+            "track_offset": int(b01.y.values[0]),
+        },
+    )
+    return image_size
+
+
 def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -> None:
     if heavy_compute:
         # angles azimuth/zenith
@@ -123,6 +209,9 @@ def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -
         cloud_percentage, snow_percentage = compute_clouds_snow_cover(dt)
         dt.attrs["stac_discovery"]["properties"]["eo:cloud_cover"] = cloud_percentage
         dt.attrs["stac_discovery"]["properties"]["eo:snow_cover"] = snow_percentage
+
+        if "eopf:image_size" in dt.attrs["stac_discovery"]["properties"]:
+            dt.attrs["stac_discovery"]["properties"]["eopf:image_size"] = compute_get_image_size_info(dt)
 
 
 def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:

@@ -212,14 +212,15 @@ def input_dir(tmp_path: Path) -> str:
                             "test_list_ko1": ["abc", "def"],
                             "test_list_ko2": ["abc", "def"],
                             "dict_other": {"dict_str": "xyz", "dict_list": [{"dict_list_str": "test1"}]},
-                            "bbox": [399960.0, 6790200.0, 509760.0, 6900000.0],
+                            "bbox": [-3.992785161066348, 62.13068971471457, -4.933827079364661, 62.3653862905382],
+                            "proj:bbox": [399960.0, 6790200.0, 509760.0, 6900000.0],
                             "coordinates": [
                                 [
-                                    [0, 0],
-                                    [x_shift + y_shift, 0],
-                                    [x_shift + y_shift, x_shift + y_shift],
-                                    [0, x_shift + y_shift],
-                                    [0, 0],
+                                    [counter % 2, 0],
+                                    [counter % 2, 2],
+                                    [counter % 2 + 1, 2],
+                                    [counter % 2 + 1, 0],
+                                    [counter % 2, 0],
                                 ],
                             ],
                         },
@@ -247,14 +248,15 @@ def input_dir(tmp_path: Path) -> str:
                             "test_list_ko1": ["abc", "def", "ghi"],
                             "test_list_ko2": ["def", "def"],
                             "dict_other": {"dict_str": "xyz", "dict_list": [{"dict_list_str": "test1"}]},
-                            "bbox": [399960.0, 6890220.0, 509760.0, 7000020.0],
+                            "proj:bbox": [399960.0, 6890220.0, 509760.0, 7000020.0],
+                            "bbox": [-3.992785161066348, 61.2332991784862, -4.923979616288271, 62.22255891578805],
                             "coordinates": [
                                 [
-                                    [0, 0],
-                                    [x_shift + y_shift, 0],
-                                    [x_shift + y_shift, x_shift + y_shift],
-                                    [0, x_shift + y_shift],
-                                    [0, 0],
+                                    [counter % 2, 0],
+                                    [counter % 2, 2],
+                                    [counter % 2 + 1, 2],
+                                    [counter % 2 + 1, 0],
+                                    [counter % 2, 0],
                                 ],
                             ],
                         },
@@ -339,7 +341,12 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 attrs={
                     "stac_discovery": {
                         "id": counter,
-                        "properties": {"product:type": "S02MSIL1C", "eo:cloud_cover": 0.0, "eo:snow_cover": 0.0},
+                        "properties": {
+                            "product:type": "S02MSIL1C",
+                            "eo:cloud_cover": 0.0,
+                            "eo:snow_cover": 0.0,
+                            "eopf:image_size": ["fake"],
+                        },
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 0.0,
@@ -352,7 +359,12 @@ def input_dir_to_update(tmp_path: Path) -> str:
                 attrs={
                     "stac_discovery": {
                         "id": counter,
-                        "properties": {"product:type": "S02MSIL1C", "eo:cloud_cover": 100.0, "eo:snow_cover": 100.0},
+                        "properties": {
+                            "product:type": "S02MSIL1C",
+                            "eo:cloud_cover": 100.0,
+                            "eo:snow_cover": 100.0,
+                            "eopf:image_size": ["fake_"],
+                        },
                     },
                     "other_metadata": {
                         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": 1.0,
@@ -387,6 +399,11 @@ def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     other_metadata = dt_to_update["/"].attrs["other_metadata"]
     assert other_metadata["mean_sun_zenith_angle_in_deg_for_all_bands_all_detectors"] == 1.5
     assert other_metadata["mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors"] == 3.0
+    assert stac_discovery["properties"]["eopf:image_size"] == [
+        {"columns": 226, "name": "bands 02, 03, 04, 08", "rows": 121, "start_offset": 0, "track_offset": 0},
+        {"columns": 114, "name": "bands 05, 06, 07, 8A, 11, 12", "rows": 121, "start_offset": 0, "track_offset": 0},
+        {"columns": 38, "name": "bands 01, 09, 10", "rows": 121, "start_offset": 0, "track_offset": 0},
+    ]
 
 
 @pytest.mark.unit
@@ -474,18 +491,11 @@ def test_merge_attrs(dt: DataTree) -> None:
     assert attrs_to_merge["dict_other"]["dict_str"] == "xyz"
     assert attrs_to_merge["dict_other"]["dict_list"][0]["dict_list_str"] == "test1"
     assert "dict_list_str_ko" not in attrs_to_merge["dict_other"]["dict_list"][0]
-    assert attrs_to_merge["bbox"] == [399960.0, 6790200.0, 509760.0, 7000020.0]
+    assert attrs_to_merge["bbox"] == [-3.992785161066348, 61.2332991784862, -4.933827079364661, 62.3653862905382]
+    assert attrs_to_merge["proj:bbox"] == [399960.0, 6790200.0, 509760.0, 7000020.0]
 
-    coordinates = [
-        [[[0, 0], [1950, 0], [1950, 1950], [0, 1950], [0, 0]]],
-        [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]],
-        [[[0, 0], [1050, 0], [1050, 1050], [0, 1050], [0, 0]]],
-        [[[0, 0], [900, 0], [900, 900], [0, 900], [0, 0]]],
-    ]
-    assert len(coordinates) == len(attrs_to_merge["coordinates"])
-    # coordinates can be in different orders
-    for coord in attrs_to_merge["coordinates"]:
-        assert coord in coordinates
+    coordinates = [[[1.0, 2.0], [2.0, 2.0], [2.0, 0.0], [1.0, 0.0], [0.0, 0.0], [0.0, 2.0], [1.0, 2.0]]]
+    assert attrs_to_merge["coordinates"] == coordinates
 
     assert "no_correspondance_1" not in dt["/"].attrs
     assert "no_correspondance_2" not in dt["/"].attrs

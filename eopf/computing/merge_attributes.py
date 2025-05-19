@@ -30,9 +30,14 @@ def fun_combine_attrs(tiles_attrs: list[Any], context: dict[Any, Any] | None) ->
     """
     Customized fonction to merge attributes
 
-    @param tiles_attrs:
-    @param context:
-    @return merged dict
+    Parameters
+    ----------
+    @param tiles_attrs: dict values
+    @param context: context, first dict values if that case
+
+    Returns
+    -------
+    merged dict
     """
     logger = EOLogging().get_logger("eopf.computing.merge_attribute")
     output = {}
@@ -101,8 +106,14 @@ def recompute_attributes(dt: DataTree, heavy_compute: bool = False) -> DataTree:
     """
     Update attribute with merged data
 
-    @param ds: DataTree
-    @return new DataTree with updated attributes
+    Parameters
+    ----------
+    dt: DataTree
+    heavy_compute: if recompute parameters
+
+    Returns
+    -------
+    new DataTree with updated attributes
     """
 
     # general information not depending on the product type

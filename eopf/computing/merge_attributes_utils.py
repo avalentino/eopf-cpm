@@ -18,9 +18,14 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     - if values are dates: mean of the date
     - if other: no merge
 
-    @param key: name of the parameters
-    @param values_key: list of all key values from inputs zarr to merge
-    @return merged value | None
+    Parameters
+    ----------
+    key: name of the parameter
+    values_key: list of all key values from inputs zarr to merge
+
+    Returns
+    -------
+    merged value
     """
     logger = EOLogging().get_logger("eopf.computing.merge_attribute")
     output_value = None
@@ -77,13 +82,23 @@ def merge_proj_transform(key: str, values_key: list[Any], logger: Logger) -> Any
         return None
 
 
-def merge_coordinates(
-    key: str,
-    values_key: list[str] | list[list[list[Any]]],  # todo ?
-    logger: Logger,
-): # todo
-    if isinstance(values_key[0][0][0], list):
+def merge_coordinates(key: str, values_key: list[Any], logger: Logger) -> list[Any] | None:
+    """
+    Merge coordinates :
+    - multi/polygon case => union merge
+    - list of string => same values : first list ; different values : None
 
+    Parameters
+    ----------
+    key: name of the parameter
+    values_key: parameter values to merge
+    logger: logger
+
+    Returns
+    -------
+    merge list
+    """
+    if isinstance(values_key[0][0][0], list):
         #  gather all the polygons in a single list
         polygons = []
         for tile in values_key:
@@ -94,28 +109,31 @@ def merge_coordinates(
         merged_shape = unary_union(polygons)
 
         # Type of the results: MultiPolygon/Polygon
+        output_value = []
         if merged_shape.geom_type == "MultiPolygon":
-            output_values = []
             for polygon in merged_shape.geoms:
-                output_values.append(np.array([*list(polygon.exterior.coords)]).tolist())
+                output_value.append(np.array([*list(polygon.exterior.coords)]).tolist())
         else:
             output_value = [np.array([*list(merged_shape.exterior.coords)]).tolist()]
-
+        return output_value
     else:
-        output_value = general_treatment(key, values_key)
-        """
-        # specific output_value for typing problem ?
-        all_identical = all(subvalue == values_key[0] for subvalue in values_key)
-        if all_identical:
-            output_value = values_key[0]
-        else:
-            logger.debug(f" {key} can't be merged (list with differences case)")
-        """
-
-    return output_value
+        return general_treatment(key, values_key)
 
 
 def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
+    """
+    Merge "bbox" parameter
+
+    Parameters
+    ----------
+    key: name of the parameter
+    values_key: parameter values to merge
+    logger: logger
+
+    Returns
+    -------
+    bottom-right, upper-left points list
+    """
     if isinstance(values_key[0][0], (int, float, complex)):
         values_np = np.array(values_key)
         x = values_np[:, [0, 2]].flatten()
@@ -128,6 +146,19 @@ def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
 
 
 def merge_proj_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
+    """
+     Merge "proj:bbox" parameter
+
+    Parameters
+    ----------
+    key: name of the parameter
+    values_key: parameter values to merge
+    logger: logger
+
+    Returns
+    -------
+    bottom-left, upper-right points list
+    """
     if isinstance(values_key[0][0], (int, float, complex)):
         values_np = np.array(values_key)
         x = values_np[:, [0, 2]].flatten()
@@ -142,15 +173,15 @@ def merge_proj_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
 def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:
     """
     Ignore merge and only return None
+
     Parameters
     ----------
-    key
-    values_key
-    logger
+    key: name of the parameter
+    values_key: parameter values to merge
+    logger: logger
 
     Returns
     -------
-
     """
     logger.debug(f"   {key} computation is not taken into account")
     return None
@@ -160,8 +191,13 @@ def compute_get_image_size_info(dt: DataTree) -> list[Any]:
     """
     Compute output image size by resolution
 
-    @param dt: input datatree
-    @return dict with angles values (degrees)
+    Parameters
+    ----------
+    dt: input datatree
+
+    Returns
+    -------
+    dict with angles values (degrees)
     """
     image_size = []
     b02 = dt["/measurements/reflectance/r10m/b02"]
@@ -200,6 +236,17 @@ def compute_get_image_size_info(dt: DataTree) -> list[Any]:
 
 
 def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -> None:
+    """
+    Compute cloud and snow cover from l1c_classification mask
+
+    Parameters
+    ----------
+    dt: input datatree
+
+    Returns
+    -------
+    cloud cover (opaque + cirrus) (%), snow cover (%)
+    """
     if heavy_compute:
         # angles azimuth/zenith
         zenith_angle, azimuth_angle = compute_sun_angles(dt)
@@ -218,8 +265,13 @@ def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
     """
     Compute cloud and snow cover from l1c_classification mask
 
-    @param dt: input datatree
-    @return cloud cover (opaque + cirrus) (%), snow cover (%)
+    Parameters
+    ----------
+    dt: input datatree
+
+    Returns
+    -------
+    cloud cover (opaque + cirrus) (%), snow cover (%)
     """
     array = dt["/conditions/mask/l1c_classification/r60m"].data_vars["b00"]
     image_length = array.shape[0] * array.shape[1]
@@ -248,8 +300,13 @@ def compute_sun_angles(dt: DataTree) -> Tuple[float, float]:
     """
     Compute azimuth and zenith angles mean
 
-    @param dt: input datatree
-    @return zenith and azimuth angles (degrees)
+    Parameters
+    ----------
+    dt: input datatree
+
+    Returns
+    -------
+    zenith and azimuth angles (degrees)
     """
     sun_angles_data = dt["/conditions/geometry"].data_vars["sun_angles"]
     type_angles = sun_angles_data.angle

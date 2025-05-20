@@ -196,13 +196,13 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             noise_range_slant_range_time = np.where(idx_mask >= 0, slant_range_time[idx_mask], -1)
             product.quality.noise_range["noise_range_lut"] = EOVariable(
                 data=product.quality.noise_range.noise_range_lut.data.assign_coords(
-                    slant_range_time=(
-                        "slant_range_time",
-                        noise_range_slant_range_time[0, :],
+                    slant_range_time_coord=(
+                        ("azimuth_time", "slant_range_time"),
+                        noise_range_slant_range_time,
                     ),
                     pixel=(
-                        "slant_range_time",  # should be the same for all rows
-                        idx_mask[0, :],
+                        ("azimuth_time", "slant_range_time"),  # should be the same for all rows
+                        idx_mask,
                     ),
                 ),
                 attrs=product.quality.noise_range.noise_range_lut.attrs,

@@ -2335,6 +2335,7 @@
             "product:type": "Text(S02MSIL1C)",
             "processing:version": "n1:General_Info/Processing_Info/PROCESSING_BASELINE",
             "eopf:datatake_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
+            "eopf:datastrip_id": "n1:General_Info/Product_Info/Product_Organisation/Granule_List/Granule/@datastripIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
             "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",

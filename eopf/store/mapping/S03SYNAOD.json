@@ -20,7 +20,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 440 nm",
+                    "long_name": "aerosol optical thickness at 440 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -44,7 +44,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 440 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 440 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -67,7 +67,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 550 nm",
+                    "long_name": "aerosol optical thickness at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -91,7 +91,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 550 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 550 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -114,7 +114,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 670 nm",
+                    "long_name": "aerosol optical thickness at 670 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -138,7 +138,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 670 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 670 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -161,7 +161,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 865 nm",
+                    "long_name": "aerosol optical thickness at 865 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -185,7 +185,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 865 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 865 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -208,7 +208,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 1600 nm",
+                    "long_name": "aerosol optical thickness at 1600 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -232,7 +232,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 1600 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 1600 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -255,7 +255,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol optical thickness at 2250 nm",
+                    "long_name": "aerosol optical thickness at 2250 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -279,7 +279,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Uncertainty of aerosol optical thickness at 2250 nm",
+                    "long_name": "uncertainty of aerosol optical thickness at 2250 nm",
                     "valid_min": 0.0,
                     "valid_max": 6.0,
                     "coordinates": "latitude, longitude",
@@ -302,7 +302,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Fine-mode aerosol optical depth at 550 nm",
+                    "long_name": "fine-mode aerosol optical depth at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -326,7 +326,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol Angstrom exponent between 550 and 865 nm",
+                    "long_name": "aerosol angstrom exponent between 550 and 865 nm",
                     "standard_name": "angstrom_exponent_of_ambient_aerosol_in_air",
                     "valid_min": -6.0,
                     "valid_max": 6.0,
@@ -350,7 +350,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Dust aerosol optical thickness at 550 nm",
+                    "long_name": "dust aerosol optical thickness at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -374,7 +374,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol absorption optical thickness at 550 nm",
+                    "long_name": "aerosol absorption optical thickness at 550 nm",
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "valid_min": 0.0,
                     "valid_max": 4.0001,
@@ -398,7 +398,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 440 nm",
+                    "long_name": "aerosol single scattering albedo at 440 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -421,7 +421,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 440 nm",
+                    "long_name": "surface directional reflectance (BRF) at 440 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -444,7 +444,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 550 nm",
+                    "long_name": "aerosol single scattering albedo at 550 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -467,7 +467,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 550 nm ",
+                    "long_name": "surface directional reflectance (BRF) at 550 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -490,7 +490,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 670 nm",
+                    "long_name": "aerosol single scattering albedo at 670 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -513,7 +513,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 670 nm ",
+                    "long_name": "surface directional reflectance (BRF) at 670 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -536,7 +536,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 865 nm",
+                    "long_name": "aerosol single scattering albedo at 865 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -559,7 +559,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 865 nm ",
+                    "long_name": "surface directional reflectance (BRF) at 865 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -582,7 +582,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 1600 nm",
+                    "long_name": "aerosol single scattering albedo at 1600 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -605,7 +605,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 1600 nm ",
+                    "long_name": "surface directional reflectance (BRF) at 1600 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -628,7 +628,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Aerosol single scattering albedo at 2250 nm",
+                    "long_name": "aerosol single scattering albedo at 2250 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -651,7 +651,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Surface directional reflectance (BRF) at 2250 nm ",
+                    "long_name": "surface directional reflectance (BRF) at 2250 nm",
                     "valid_min": 0.0,
                     "valid_max": 1.0,
                     "coordinates": "latitude, longitude",
@@ -664,8 +664,8 @@
             }
         },
         {
-            "short_name": "time_reference_a",
-            "target_path": "/conditions/time_reference_a",
+            "short_name": "time_reference",
+            "target_path": "/conditions/time_reference",
             "source_path": "NTC_AOD.nc:time_reference_a",
             "accessor_id": "netcdf",
             "transform": {
@@ -673,11 +673,11 @@
                     "rows"
                 ],
                 "attributes": {
-                    "long_name": "Acquisition time of the sub-satellite point included in each line",
-                    "standard_name": "time_reference_a",
+                    "long_name": "acquisition time of the sub-satellite point for each line",
+                    "standard_name": "time_reference",
                     "units": "microseconds since 2000-01-01T00:00:00Z",
                     "fill_value": -9223372036854775808,
-                    "short_name": "time_reference_a",
+                    "short_name": "time_reference",
                     "dimensions": "rows"
                 }
             }
@@ -692,7 +692,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Latitude at pixel centre",
+                    "long_name": "latitude at pixel centre",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": -90.0,
@@ -713,7 +713,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Longitude at pixel centre",
+                    "long_name": "longitude at pixel centre",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": -180.0,
@@ -725,8 +725,8 @@
             }
         },
         {
-            "short_name": "pixel_corner_latitude_corner_1",
-            "target_path": "/measurements/pixel_corner_latitude_corner_1",
+            "short_name": "pixel_corner_1_latitude",
+            "target_path": "/measurements/pixel_corner_1_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_1",
             "accessor_id": "netcdf",
             "transform": {
@@ -735,20 +735,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Latitude at pixel corner Corner_1",
+                    "long_name": "latitude at pixel corner 1 (top-right)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": -90.0,
                     "valid_max": 90.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_latitude_corner_1",
+                    "short_name": "pixel_corner_1_latitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_longitude_corner_1",
-            "target_path": "/conditions/pixel_corner_longitude_corner_1",
+            "short_name": "pixel_corner_1_longitude",
+            "target_path": "/conditions/pixel_corner_1_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_1",
             "accessor_id": "netcdf",
             "transform": {
@@ -757,20 +757,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Longitude at pixel corner Corner_1",
+                    "long_name": "longitude at pixel corner 1 (top-right)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": -180.0,
                     "valid_max": 180.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_longitude_corner_1",
+                    "short_name": "pixel_corner_1_longitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_latitude_corner_2",
-            "target_path": "/conditions/pixel_corner_latitude_corner_2",
+            "short_name": "pixel_corner_2_latitude",
+            "target_path": "/conditions/pixel_corner_2_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_2",
             "accessor_id": "netcdf",
             "transform": {
@@ -779,20 +779,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Latitude at pixel corner Corner_2",
+                    "long_name": "latitude at pixel corner 2 (top-left)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": -90.0,
                     "valid_max": 90.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_latitude_corner_2",
+                    "short_name": "pixel_corner_2_latitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_longitude_corner_2",
-            "target_path": "/conditions/pixel_corner_longitude_corner_2",
+            "short_name": "pixel_corner_2_longitude",
+            "target_path": "/conditions/pixel_corner_2_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_2",
             "accessor_id": "netcdf",
             "transform": {
@@ -801,20 +801,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Longitude at pixel corner Corner_2",
+                    "long_name": "longitude at pixel corner 2 (top-left)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": -180.0,
                     "valid_max": 180.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_longitude_corner_2",
+                    "short_name": "pixel_corner_2_longitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_latitude_corner_3",
-            "target_path": "/conditions/pixel_corner_latitude_corner_3",
+            "short_name": "pixel_corner_3_latitude",
+            "target_path": "/conditions/pixel_corner_3_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_3",
             "accessor_id": "netcdf",
             "transform": {
@@ -823,20 +823,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Latitude at pixel corner Corner_3",
+                    "long_name": "latitude at pixel corner 3 (bottom-left)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": -90.0,
                     "valid_max": 90.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_latitude_corner_3",
+                    "short_name": "pixel_corner_3_latitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_longitude_corner_3",
-            "target_path": "/conditions/pixel_corner_longitude_corner_3",
+            "short_name": "pixel_corner_3_longitude",
+            "target_path": "/conditions/pixel_corner_3_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_3",
             "accessor_id": "netcdf",
             "transform": {
@@ -845,20 +845,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Longitude at pixel corner Corner_3",
+                    "long_name": "longitude at pixel corner 3 (bottom-left)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": -180.0,
                     "valid_max": 180.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_longitude_corner_3",
+                    "short_name": "pixel_corner_3_longitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_latitude_corner_4",
-            "target_path": "/conditions/pixel_corner_latitude_corner_4",
+            "short_name": "pixel_corner_4_latitude",
+            "target_path": "/conditions/pixel_corner_4_latitude",
             "source_path": "NTC_AOD.nc:pixel_corner_latitude_Corner_4",
             "accessor_id": "netcdf",
             "transform": {
@@ -867,20 +867,20 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Latitude at pixel corner Corner_4",
+                    "long_name": "latitude at pixel corner 4 (bottom-right)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
                     "valid_min": -90.0,
                     "valid_max": 90.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_latitude_corner_4",
+                    "short_name": "pixel_corner_4_latitude",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "pixel_corner_longitude_corner_4",
-            "target_path": "/conditions/pixel_corner_longitude_corner_4",
+            "short_name": "pixel_corner_4_longitude",
+            "target_path": "/conditions/pixel_corner_4_longitude",
             "source_path": "NTC_AOD.nc:pixel_corner_longitude_Corner_4",
             "accessor_id": "netcdf",
             "transform": {
@@ -889,13 +889,13 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Longitude at pixel corner Corner_4",
+                    "long_name": "longitude at pixel corner 4 (bottom-right)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
                     "valid_min": -180.0,
                     "valid_max": 180.0,
                     "fill_value": -999.0,
-                    "short_name": "pixel_corner_longitude_corner_4",
+                    "short_name": "pixel_corner_4_longitude",
                     "dimensions": "rows columns"
                 }
             }
@@ -1031,7 +1031,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Global aerosol retrieval quality flags",
+                    "long_name": "global aerosol retrieval quality flags",
                     "flag_masks": [
                         1,
                         2,
@@ -1059,8 +1059,8 @@
             }
         },
         {
-            "short_name": "ol_l1b_quality_flags",
-            "target_path": "/quality/ol_l1b_quality_flags",
+            "short_name": "olci_l1b_quality_flags",
+            "target_path": "/quality/olci_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:OL_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1069,7 +1069,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Original L1b quality flags associated with OLCI Instrument",
+                    "long_name": "original L1b quality flags associated with OLCI instrument",
                     "flag_masks": [
                         1,
                         2,
@@ -1084,14 +1084,14 @@
                     ],
                     "flag_meanings": "OLC_summary_saturated OLC_dubious OLC_sun_glint_risk OLC_cosmetic OLC_invalid OLC_bright OLC_tidal_region OLC_fresh_inland_water OLC_coastline OLC_land ",
                     "coordinates": "latitude, longitude",
-                    "short_name": "ol_l1b_quality_flags",
+                    "short_name": "olci_l1b_quality_flags",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "sln_l1b_quality_flags",
-            "target_path": "/quality/sln_l1b_quality_flags",
+            "short_name": "slstrn_l1b_quality_flags",
+            "target_path": "/quality/slstrn_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:SLN_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1100,7 +1100,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Original L1b quality flags associated with SLSTR Nadir view",
+                    "long_name": "original L1b quality flags associated with SLSTR nadir view",
                     "flag_masks": [
                         1,
                         2,
@@ -1125,14 +1125,14 @@
                     ],
                     "flag_meanings": "SLN_summary_ISP_absent SLN_summary_pixel_absent SLN_summary_not_decompressed SLN_summary_no_signal SLN_summary_saturation SLN_summary_invalid_radiance SLN_summary_no_transform SLN_summary_unfilled_pixel SLN_coastline SLN_ocean SLN_tidal SLN_land SLN_inland_water SLN_cosmetic SLN_day SLN_twilight SLN_sun_glint SLN_snow SLN_summary_cloud SLN_summary_pointing ",
                     "coordinates": "latitude, longitude",
-                    "short_name": "sln_l1b_quality_flags",
+                    "short_name": "slstrn_l1b_quality_flags",
                     "dimensions": "rows columns"
                 }
             }
         },
         {
-            "short_name": "slo_l1b_quality_flags",
-            "target_path": "/quality/slo_l1b_quality_flags",
+            "short_name": "slstro_l1b_quality_flags",
+            "target_path": "/quality/slstro_l1b_quality_flags",
             "source_path": "NTC_AOD.nc:SLO_L1b_quality_flags",
             "accessor_id": "netcdf",
             "transform": {
@@ -1141,7 +1141,7 @@
                     "columns"
                 ],
                 "attributes": {
-                    "long_name": "Original L1b quality flags associated with SLSTR Oblique view",
+                    "long_name": "original L1b quality flags associated with SLSTR oblique view",
                     "flag_masks": [
                         1,
                         2,
@@ -1166,7 +1166,7 @@
                     ],
                     "flag_meanings": "SLO_summary_ISP_absent SLO_summary_pixel_absent SLO_summary_not_decompressed SLO_summary_no_signal SLO_summary_saturation SLO_summary_invalid_radiance SLO_summary_no_transform SLO_summary_unfilled_pixel SLO_coastline SLO_ocean SLO_tidal SLO_land SLO_inland_water SLO_cosmetic SLO_day SLO_twilight SLO_sun_glint SLO_snow SLO_summary_cloud SLO_summary_pointing ",
                     "coordinates": "latitude, longitude",
-                    "short_name": "slo_l1b_quality_flags",
+                    "short_name": "slstro_l1b_quality_flags",
                     "dimensions": "rows columns"
                 }
             }
@@ -1194,7 +1194,7 @@
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
+        "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
@@ -1214,7 +1214,7 @@
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
-            "mission": "Text(Sentinel-3)",
+            "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingtransform/olci:acSpatialSampling)",
             "providers": [
                 {
@@ -1231,45 +1231,41 @@
                 }
             ],
             "product:type": "Text(S03SYNAOD)",
-            "product:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "eopf:processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
+            "product:timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:level": "Text(L2)",
-            "eopf:image_size": [
-                {
-                    "name": "Text(FR)",
-                    "rows": "to_int(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:imageSize/sentinel3:rows)",
-                    "columns": "to_int(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:imageSize/sentinel3:columns)"
-                }
+            "proj:shape": [
+                "to_int(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:imageSize/sentinel3:rows)",
+                "to_int(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:imageSize/sentinel3:columns)"
             ],
-            "eopf:pixel_classification": [
+            "classification:classes": [
                 {
                     "name": "Text(saline_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(coastal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
                 },
                 {
                     "name": "Text(fresh_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(tidal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
                 },
                 {
                     "name": "Text(land)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
                 },
                 {
                     "name": "Text(cloudy)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
                 }
             ],
             "eo:bands": [

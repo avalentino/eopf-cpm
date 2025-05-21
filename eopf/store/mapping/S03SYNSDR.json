@@ -96,7 +96,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "olc_number_tp"
+                    "olci_tp"
                 ]
             }
         },
@@ -118,7 +118,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "olc_number_tp"
+                    "olci_tp"
                 ]
             }
         },
@@ -129,7 +129,7 @@
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_n_tp",
+                    "dimensions": "slstr_nadir_tp",
                     "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -138,7 +138,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "sln_number_tp"
+                    "slstr_nadir_tp"
                 ]
             }
         },
@@ -149,7 +149,7 @@
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_n_tp",
+                    "dimensions": "slstr_nadir_tp",
                     "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -158,7 +158,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "sln_number_tp"
+                    "slstr_nadir_tp"
                 ]
             }
         },
@@ -169,7 +169,7 @@
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_o_tp",
+                    "dimensions": "slstr_oblique_tp",
                     "long_name": "latitude (WGS-84)",
                     "standard_name": "latitude",
                     "units": "degrees_north",
@@ -178,7 +178,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slo_number_tp"
+                    "slstr_oblique_tp"
                 ]
             }
         },
@@ -189,7 +189,7 @@
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_o_tp",
+                    "dimensions": "slstr_oblique_tp",
                     "long_name": "longitude (WGS-84)",
                     "standard_name": "longitude",
                     "units": "degrees_east",
@@ -198,7 +198,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
-                    "slo_number_tp"
+                    "slstr_oblique_tp"
                 ]
             }
         },
@@ -906,7 +906,7 @@
                         8
                     ],
                     "flag_meanings": "CLOUD CLOUD_AMBIGUOUS CLOUD_MARGIN SNOW_ICE",
-                    "long_name": "synergy cloud flags",
+                    "long_name": "synergy cloud flag",
                     "dtype": "<u1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1700,7 +1700,7 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun azimuth angle",
                     "scale_factor": 1e-06,
                     "standard_name": "solar_azimuth_angle",
@@ -1724,7 +1724,7 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "sun zenith angle",
                     "scale_factor": 1e-06,
                     "standard_name": "solar_zenith_angle",
@@ -1748,7 +1748,7 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "olci viewing incidence azimuth angle",
                     "scale_factor": 1e-06,
                     "standard_name": "sensor_azimuth_angle",
@@ -1772,7 +1772,7 @@
                 "attributes": {
                     "fill_value": -2147483648,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "olci viewing incidence zenith angle",
                     "scale_factor": 1e-06,
                     "standard_name": "sensor_zenith_angle",
@@ -1788,15 +1788,15 @@
             }
         },
         {
-            "short_name": "vaa_geometry_slstr_n",
+            "short_name": "vaa",
             "target_path": "/conditions/geometry/slstr_n/vaa",
             "source_path": "tiepoints_slstr_n.nc:SLN_VAA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_n_tp",
-                    "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
+                    "dimensions": "slstr_nadir_tp",
+                    "coordinates": "latitude longitude",
                     "long_name": "slstr nadir viewing incidence azimuth angle",
                     "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
@@ -1811,15 +1811,15 @@
             }
         },
         {
-            "short_name": "vza_geometry_slstr_n",
+            "short_name": "vza",
             "target_path": "/conditions/geometry/slstr_n/vza",
             "source_path": "tiepoints_slstr_n.nc:SLN_VZA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_n_tp",
-                    "coordinates": "slstr_n_tp_latitude slstr_n_tp_longitude",
+                    "dimensions": "slstr_nadir_tp",
+                    "coordinates": "latitude longitude",
                     "long_name": "slstr nadir viewing incidence zenith angle",
                     "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
@@ -1834,15 +1834,15 @@
             }
         },
         {
-            "short_name": "vaa_geometry_slstr_o",
+            "short_name": "vaa",
             "target_path": "/conditions/geometry/slstr_o/vaa",
             "source_path": "tiepoints_slstr_o.nc:SLO_VAA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_o_tp",
-                    "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
+                    "dimensions": "slstr_oblique_tp",
+                    "coordinates": "latitude longitude",
                     "long_name": "slstr oblique viewing incidence azimuth angle",
                     "standard_name": "sensor_azimuth_angle",
                     "units": "degrees",
@@ -1857,15 +1857,15 @@
             }
         },
         {
-            "short_name": "vza_geometry_slstr_o",
+            "short_name": "vza",
             "target_path": "/conditions/geometry/slstr_o/vza",
             "source_path": "tiepoints_slstr_o.nc:SLO_VZA",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": 999,
-                    "dimensions": "slstr_o_tp",
-                    "coordinates": "slstr_o_tp_latitude slstr_o_tp_longitude",
+                    "dimensions": "slstr_oblique_tp",
+                    "coordinates": "latitude longitude",
                     "long_name": "slstr oblique viewing incidence zenith angle",
                     "standard_name": "sensor_zenith_angle",
                     "units": "degrees",
@@ -1881,14 +1881,14 @@
         },
         {
             "short_name": "air_pressure",
-            "target_path": "/conditions/meteo/air_pressure",
+            "target_path": "/conditions/meteorology/air_pressure",
             "source_path": "tiepoints_meteo.nc:air_pressure",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
+                    "coordinates": "latitude longitude",
                     "long_name": "air pressure at mean sea level",
                     "standard_name": "air_pressure_at_sea_level",
                     "units": "hPa",
@@ -1904,15 +1904,15 @@
         },
         {
             "short_name": "ozone",
-            "target_path": "/conditions/meteo/ozone",
+            "target_path": "/conditions/meteorology/ozone",
             "source_path": "tiepoints_meteo.nc:ozone",
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
-                    "long_name": "total atmospheric columnar ozone",
+                    "coordinates": "latitude longitude",
+                    "long_name": "total atmospheric columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "units": "kg.m-2",
                     "dtype": "<f4"
@@ -1932,8 +1932,8 @@
                 "attributes": {
                     "fill_value": -1.0,
                     "dimensions": "olci_tp",
-                    "coordinates": "olci_tp_latitude olci_tp_longitude",
-                    "long_name": "total atmospheric column water vapour",
+                    "coordinates": "latitude longitude",
+                    "long_name": "total atmospheric columnar water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "units": "g.cm-2",
                     "dtype": "<f4"
@@ -1967,14 +1967,15 @@
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
+        "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/processing/v1.1.0/schema.json)"
+            "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList)",
@@ -1986,8 +1987,8 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(synergy)",
-            "mission": "Text(Sentinel-3)",
+            "instruments": ['olci','slstr'],
+            "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingParameters/olci:acSpatialSampling)",
             "providers": [
                 {
@@ -2004,45 +2005,41 @@
                 }
             ],
             "product:type": "Text(S03SYNSDR)",
-            "product:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "eopf:baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
+            "product:timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:level": "Text(L2)",
-            "eopf:image_size": [
-                {
-                    "name": "Text(FR)",
-                    "rows": "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
-                    "columns": "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)"
-                }
+            "proj:shape": [
+                "to_imageSize(Syn_Oa01_reflectance.nc:dim_0)",
+                "to_imageSize(Syn_Oa01_reflectance.nc:dim_1)"
             ],
-            "eopf:pixel_classification": [
+            "classification:classes": [
                 {
                     "name": "Text(saline_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(coastal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
                 },
                 {
                     "name": "Text(fresh_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(tidal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
                 },
                 {
                     "name": "Text(land)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
                 },
                 {
                     "name": "Text(cloudy)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
                 }
             ],
             "eo:bands": [

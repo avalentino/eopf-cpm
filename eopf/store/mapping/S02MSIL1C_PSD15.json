@@ -4,13 +4,17 @@
         "product_type": "S02MSIL1C",
         "processing_version": "05.00"
     },
-    "chunk_sizes": {
-        "y_10m": 1830,
-        "x_10m": 1830,
-        "y_20m": 915,
-        "x_20m": 915,
-        "y_60m": 305,
-        "x_60m": 305
+    "chunk_sizes_10m": {
+        "y": 1830,
+        "x": 1830
+    },
+    "chunk_sizes_20m": {
+        "y": 915,
+        "x": 915
+    },
+    "chunk_sizes_60m": {
+        "y": 305,
+        "x": 305
     },
     "data_mapping": [
         {
@@ -29,8 +33,7 @@
                     "long_name": "detector module number",
                     "dimensions": "detector",
                     "dtype": "<U3"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -63,15 +66,14 @@
             },
             "transform": {
                 "dimensions": [
-                    "y_a"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "y_a",
+                    "dimensions": "y",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -86,15 +88,14 @@
             },
             "transform": {
                 "dimensions": [
-                    "x_a"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "x_a",
+                    "dimensions": "x",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -129,8 +130,7 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -139,15 +139,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_10m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of image at 10m in meters from up-left pixel",
-                    "dimensions": "y_10m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "local_path": "coordinates/y"
         },
@@ -157,15 +157,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_10m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of image at 10m in meters from up-left pixel",
-                    "dimensions": "x_10m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "local_path": "coordinates/x"
         },
@@ -175,15 +175,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_20m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of image at 20m in meters from up-left pixel",
-                    "dimensions": "y_20m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "coordinates/y"
@@ -194,15 +194,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_20m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of image at 20m in meters from up-left pixel",
-                    "dimensions": "x_20m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "coordinates/x"
@@ -213,15 +213,15 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "y_60m"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of image at 60m in meters from up-left pixel",
-                    "dimensions": "y_60m",
+                    "dimensions": "y",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "local_path": "coordinates/y"
         },
@@ -231,22 +231,22 @@
             "accessor_id": "jp2",
             "transform": {
                 "dimensions": [
-                    "x_60m"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of image at 60m in meters from up-left pixel",
-                    "dimensions": "x_60m",
+                    "dimensions": "x",
                     "dtype": "<f4"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "coordinates/x"
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "coords:y_a",
+            "target_path": "coords:y",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULY",
             "accessor_id": "xmltp",
             "accessor_config": {
@@ -256,20 +256,19 @@
             },
             "transform": {
                 "dimensions": [
-                    "y_a"
+                    "y"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "y coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "y_a",
+                    "dimensions": "y",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",
-            "target_path": "coords:x_a",
+            "target_path": "coords:x",
             "local_path": "n1:Geometric_Info/Tile_Geocoding/Geoposition[@resolution='10']/ULX",
             "accessor_id": "xmltp",
             "accessor_config": {
@@ -279,15 +278,14 @@
             },
             "transform": {
                 "dimensions": [
-                    "x_a"
+                    "x"
                 ],
                 "attributes": {
                     "units": "m",
                     "long_name": "x coordinates of angles grid, in steps of 5km from up-left pixel",
-                    "dimensions": "x_a",
+                    "dimensions": "x",
                     "dtype": "<f4"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -322,8 +320,7 @@
                         12
                     ],
                     "flag_meanings": "B01 B02 B03 B04 B05 B06 B07 B08 B8A B09 B10 B11 B12"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -342,8 +339,7 @@
                     "long_name": "detector module number",
                     "dimensions": "detector",
                     "dtype": "<U3"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -359,8 +355,7 @@
                     "long_name": "zenith and azimuth angles",
                     "dimensions": "angle",
                     "dtype": "<u1"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             }
         },
         {
@@ -377,8 +372,7 @@
                 },
                 "dimensions": [
                     "latitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "coordinates/latitude"
         },
@@ -396,8 +390,7 @@
                 },
                 "dimensions": [
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "coordinates/longitude"
         },
@@ -411,8 +404,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -424,10 +417,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 01 443 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -442,8 +435,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -455,10 +448,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 02 490 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -473,8 +466,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -486,10 +479,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 03 560 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -504,8 +497,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -517,10 +510,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 04 665 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -535,8 +528,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -548,10 +541,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 05 705 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -566,8 +559,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -579,10 +572,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 06 740 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -597,8 +590,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -610,10 +603,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 07 783 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -628,8 +621,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -641,10 +634,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 08 842 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_10m x_10m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -659,8 +652,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -672,16 +665,16 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 8A 865 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
         },
         {
-            "short_name": "b09_60m",
+            "short_name": "b09_r60m",
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/IMG_DATA/.*B09.jp2'}#@",
             "target_path": "/measurements/reflectance/r60m/b09",
             "accessor_id": "jp2",
@@ -690,8 +683,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -703,10 +696,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 09 940 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -721,8 +714,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -734,10 +727,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 10 1375 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_60m x_60m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -752,8 +745,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -765,10 +758,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 11 1610 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -783,8 +776,8 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "mask_and_scale": {
                     "add_offset": -0.1,
@@ -796,10 +789,10 @@
                 "attributes": {
                     "long_name": "TOA reflectance from MSI acquisition at spectral band 12 2190 nm",
                     "dtype": "<u2",
-                    "dimensions": "y_20m x_20m",
+                    "dimensions": "y x",
                     "units": "digital_counts"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -819,14 +812,14 @@
                     "flag_meanings": "opaque cirrus snow_ice",
                     "long_name": "cloud classification bitmask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -853,14 +846,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -887,14 +880,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -921,14 +914,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -955,14 +948,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -989,14 +982,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1023,14 +1016,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1057,14 +1050,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1091,14 +1084,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1125,14 +1118,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1159,14 +1152,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1193,14 +1186,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1227,14 +1220,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1261,14 +1254,14 @@
                     "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG DEFECTIVE_PIXEL NODATA_PIXEL PARTIALLY_CORRECTED_PIXEL SATURATED_PIXEL_L1A SATURATED_PIXEL_L1B CLOUD",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "pack_bits": 0,
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1297,16 +1290,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1335,16 +1328,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1373,16 +1366,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1411,16 +1404,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1449,16 +1442,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1487,16 +1480,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1525,16 +1518,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1563,16 +1556,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_10m x_10m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_10m",
-                    "x_10m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_10m]>'}#@"
             },
             "coords_namespace": "r10m",
             "local_path": "value"
@@ -1601,16 +1594,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1639,16 +1632,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1677,16 +1670,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_60m x_60m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_60m",
-                    "x_60m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_60m]>'}#@"
             },
             "coords_namespace": "r60m",
             "local_path": "value"
@@ -1715,16 +1708,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1753,16 +1746,16 @@
                     "flag_meanings": "D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12",
                     "long_name": "detector footprint mask provided in the final reference frame (ground geometry)",
                     "dtype": "<u1",
-                    "dimensions": "y_20m x_20m"
+                    "dimensions": "y x"
                 },
                 "dimensions": [
-                    "y_20m",
-                    "x_20m"
+                    "y",
+                    "x"
                 ],
                 "sub_array": {
                     "dim_0": 0
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes_20m]>'}#@"
             },
             "coords_namespace": "r20m",
             "local_path": "value"
@@ -1780,15 +1773,14 @@
                 "attributes": {
                     "long_name": "solar angles",
                     "dtype": "<f8",
-                    "dimensions": "angle y_a x_a",
+                    "dimensions": "angle y x",
                     "units": "degrees"
                 },
                 "dimensions": [
                     "angle",
-                    "y_a",
-                    "x_a"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                    "y",
+                    "x"
+                ]
             },
             "coords_namespace": "geometry"
         },
@@ -1806,16 +1798,15 @@
                     "band",
                     "detector",
                     "angle",
-                    "y_a",
-                    "x_a"
+                    "y",
+                    "x"
                 ],
                 "attributes": {
                     "long_name": "viewing incidence angles",
                     "dtype": "<f8",
-                    "dimensions": "band detector angle y_a x_a",
+                    "dimensions": "band detector angle y x",
                     "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             },
             "coords_namespace": "geometry"
         },
@@ -1838,8 +1829,7 @@
                     "dtype": "<f8",
                     "dimensions": "band angle",
                     "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             },
             "coords_namespace": "geometry"
         },
@@ -1861,8 +1851,7 @@
                     "dtype": "<f8",
                     "dimensions": "angle",
                     "units": "degrees"
-                },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                }
             },
             "coords_namespace": "geometry"
         },
@@ -1882,8 +1871,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "tcwv"
         },
@@ -1903,8 +1891,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "msl"
         },
@@ -1924,8 +1911,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "tco3"
         },
@@ -1944,8 +1930,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "u10"
         },
@@ -1964,8 +1949,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "v10"
         },
@@ -1984,8 +1968,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "r"
         },
@@ -2004,8 +1987,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "z"
         },
@@ -2023,8 +2005,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "aod469"
         },
@@ -2042,8 +2023,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "aod550"
         },
@@ -2061,8 +2041,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "aod670"
         },
@@ -2080,8 +2059,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "aod865"
         },
@@ -2099,8 +2077,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "aod1240"
         },
@@ -2118,8 +2095,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "bcaod550"
         },
@@ -2137,8 +2113,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "duaod550"
         },
@@ -2156,8 +2131,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "omaod550"
         },
@@ -2175,8 +2149,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "ssaod550"
         },
@@ -2194,8 +2167,7 @@
                 "dimensions": [
                     "latitude",
                     "longitude"
-                ],
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
+                ]
             },
             "local_path": "suaod550"
         },

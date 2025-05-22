@@ -1049,7 +1049,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:generalAnnotation/orbitList/orbit#time",
-                "target_path": "coords:orbit_{{acquisition_mode}}:azimuth_time",
+                "target_path": "coords:orbit_{{product_name}}:time",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
@@ -1058,10 +1058,10 @@
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
+                        "dimensions": "time"
                     },
                     "dimensions": [
-                        "azimuth_time"
+                        "time"
                     ]
                 }
             }
@@ -1074,16 +1074,16 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit_{{acquisition_mode}}",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "position vector",
                         "units": "m",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time axis"
+                        "dimensions": "time axis"
                     },
                     "dimensions": [
-                        "azimuth_time",
+                        "time",
                         "axis"
                     ]
                 }
@@ -1097,16 +1097,16 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit_{{acquisition_mode}}",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "velocity vector",
                         "units": "m/s",
                         "dtype": "<f8",
-                        "dimensions": "azimuth_time axis"
+                        "dimensions": "time axis"
                     },
                     "dimensions": [
-                        "azimuth_time",
+                        "time",
                         "axis"
                     ]
                 }

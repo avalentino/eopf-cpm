@@ -47,7 +47,7 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
-from eopf.product.eo_product_validation import ValidationMode
+from eopf.product.eo_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store import EOProductStore
 from eopf.triggering.interfaces import (
@@ -382,6 +382,11 @@ class EOProcessorWorkFlow:
         eopf.product.EOProduct.validate
         """
         for p in products.items():
+            if isinstance(p[1], Iterable) and not isinstance(p[1], (EOProduct, EOContainer, DataTree)):
+                for pp in p[1]:
+                    # Can't validate a datatree
+                    if isinstance(pp, (EOProduct, EOContainer)):
+                        pp.validate()
             # Can't validate a datatree
             if isinstance(p[1], (EOProduct, EOContainer)):
                 p[1].validate()

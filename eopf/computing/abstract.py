@@ -28,12 +28,15 @@ from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
 from eopf.exceptions.errors import MissingArgumentError
 from eopf.product import EOProduct
+from eopf.product.eo_container_validation import (
+    EOContainerModel,
+    validate_container_against_model,
+)
 from eopf.product.eo_product_validation import (
-    AnomalyDescriptor,
     EOProductModel,
-    ValidationMode,
     validate_product_against_model,
 )
+from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
@@ -265,8 +268,6 @@ class EOProcessingUnit(EOProcessingBase):
     def _validate_mapping_data_type(self, inputs: MappingDataType, mode: str, prefix: str = "in") -> None:
         # TODO : only product validation for now
         for input_name, input in inputs.items():
-            if not isinstance(input, EOProduct):
-                continue
             model_file_path = AnyPath(
                 os.path.join(
                     Path(inspect.getfile(type(self))).parent,
@@ -283,22 +284,48 @@ class EOProcessingUnit(EOProcessingBase):
             )
             if model_file_path.exists():
                 data = load_json_file(model_file_path)
-                loaded = EOProductModel(**data)
                 out_anom: list[AnomalyDescriptor] = []
-                validate_product_against_model(
-                    model=loaded,
-                    product=input,
-                    mode="AT_LEAST",
-                    logger=EOLogging().get_logger("eopf.computing.processing_unit"),
-                    out_anomalies=out_anom,
-                )
-                if len(out_anom) != 0:
-                    raise ValueError(
-                        f"Input product for {input_name} : {input.name} "
-                        f"is not valid against schema {model_file_path.path}",
-                    )
+                # input is a list of products
+                if isinstance(input, Iterable) and not isinstance(input, (EOProduct, EOContainer, DataTree)):
+                    for pp in input:
+                        self._validate_data_type(data, pp, input_name, model_file_path, out_anom)
+                else:
+                    self._validate_data_type(data, input, input_name, model_file_path, out_anom)
             else:
                 raise KeyError(f"No model file found for {mode} in {model_file_path}")
+
+    def _validate_data_type(
+        self,
+        data: dict[str, Any],
+        input: DataType,
+        input_name: str,
+        model_file_path: AnyPath,
+        out_anom: list[AnomalyDescriptor],
+    ) -> None:
+        if isinstance(input, EOProduct):
+            loaded = EOProductModel(**data)
+            validate_product_against_model(
+                model=loaded,
+                product=input,
+                mode="AT_LEAST",
+                logger=EOLogging().get_logger("eopf.computing.processing_unit"),
+                out_anomalies=out_anom,
+            )
+        elif isinstance(input, EOContainer):
+            loadedc = EOContainerModel(**data)
+            validate_container_against_model(
+                model=loadedc,
+                container=input,
+                mode="AT_LEAST",
+                logger=EOLogging().get_logger("eopf.computing.processing_unit"),
+                out_anomalies=out_anom,
+            )
+        else:
+            return
+        if len(out_anom) != 0:
+            raise ValueError(
+                f"Input product for {input_name} : {input.name} " f"is not valid against schema {model_file_path.path}",
+            )
 
     @abstractmethod
     def run(

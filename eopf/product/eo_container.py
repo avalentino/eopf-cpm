@@ -30,10 +30,8 @@ from typing import (
     ValuesView,
 )
 
-import numpy as np
 from deepdiff import DeepDiff
 
-from eopf.common import date_utils
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
     EOCONTAINER_CATEGORY,
@@ -42,8 +40,8 @@ from eopf.common.constants import (
 )
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import is_last
-from eopf.exceptions import EOContainerSetitemError, StoreMissingAttr
-from eopf.product.conveniences import set_product_type
+from eopf.exceptions import EOContainerSetitemError, InvalidProductError
+from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_object import EOObject
 from eopf.product.eo_product import EOProduct
@@ -51,7 +49,7 @@ from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_product_validation import ValidationMode
+    from eopf.product.eo_validation import ValidationMode
 
 
 class EOContainer(EOObject):
@@ -109,7 +107,7 @@ class EOContainer(EOObject):
     ) -> None:
         super().__init__(name, **kwargs)
         self._prod_dict: dict[str, EOProduct | EOContainer] = {}
-        self._attrs: MutableMapping[str, Any] = dict(attrs) if attrs is not None else {}
+        self._attrs: dict[str, Any] = dict(attrs) if attrs is not None else {}
         self._mission_specific: Optional[str] = None
 
         if type is None:
@@ -123,14 +121,15 @@ class EOContainer(EOObject):
         else:
             product_type = type
 
-        set_product_type(self, product_type)
+        self.container_type = product_type
 
         self._declare_as_container()
 
     @property
-    def attrs(self) -> MutableMapping[str, Any]:
-        for prod in self.values():
-            self._add_product_to_links(prod)
+    def attrs(self) -> dict[str, Any]:
+
+        for prod in self.keys():
+            self._add_product_to_assets(prod)
         return self._attrs
 
     @attrs.setter
@@ -206,6 +205,36 @@ class EOContainer(EOObject):
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
+    def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
+        """Check if the product is a valid eopf container
+
+        Returns
+        -------
+        bool
+
+        See Also
+        --------
+        EOProduct.validate"""
+        from eopf.product import eo_container_validation
+
+        flag, anomalies = eo_container_validation.is_valid_container(self, validation_mode=validation_mode)
+        return flag
+
+    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
+        """check if the product is a valid eopf container, raise an error if is not a valid one
+
+        Raises
+        ------
+        InvalidProductError
+            If the product not follow the harmonized common data model
+
+        See Also
+        --------
+        EOProduct.is_valid
+        """
+        if not self.is_valid(validation_mode=validation_mode):
+            raise InvalidProductError(f"Invalid container {self} with mode {str(validation_mode)}")
+
     def __setitem__(self, key: str, value: Union["EOProduct", "EOContainer", "EOGroup", "EOVariable"]) -> None:
         """
         Add "EOProduct", "EOContainer", "EOGroup", "EOVariable" to an EOContainer
@@ -252,7 +281,7 @@ class EOContainer(EOObject):
                     # add product/container to current object
                     self._prod_dict[key] = value
                     value.parent = self
-                    self._add_product_to_links(value)
+                    self._add_product_to_assets(key)
 
             else:
                 # isinstance(value, (EOVariable, EOGroup)):
@@ -283,7 +312,7 @@ class EOContainer(EOObject):
         return self._prod_dict[item]
 
     def __delitem__(self, key: str) -> None:
-        self._remove_product_to_links(self._prod_dict[key])
+        self._remove_product_from_assets(key)
         del self._prod_dict[key]
 
     def __iter__(self) -> Iterator["str"]:
@@ -382,10 +411,6 @@ class EOContainer(EOObject):
     def values(self) -> ValuesView["EOProduct" | Self]:
         yield from self._prod_dict.values()
 
-    def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
-        for pro in self._prod_dict.items():
-            pro[1].validate(validation_mode=validation_mode)
-
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
@@ -404,66 +429,9 @@ class EOContainer(EOObject):
         - Add "_"
         - Add <mission_specific>
         """
-        _req_attr_in_properties = [
-            "start_datetime",
-            "end_datetime",
-            "platform",
-            "sat:relative_orbit",
-            "product:timeliness_category",
-            "product:timeliness",
-        ]
-        filename = ""
-        # get the properties attribute dict
-        attributes_dict: MutableMapping[str, Any] = self.attrs
-        if "stac_discovery" not in attributes_dict:
-            raise StoreMissingAttr("Missing [stac_discovery] in attributes")
-        if "properties" not in attributes_dict["stac_discovery"]:
-            raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
-        attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
-        for attrib in _req_attr_in_properties:
-            if attrib not in attributes_dict_properties:
-                raise StoreMissingAttr(
-                    f"Missing one required property in product to generate default filename : {attrib}",
-                )
-        # get the product type
-        type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-        if type is None:
-            raise StoreMissingAttr("Missing product type and product:type attributes")
-        else:
-            product_type: str = type
-        start_datetime = attributes_dict_properties["start_datetime"]
-        start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
-            date_utils.get_datetime_from_utc(start_datetime),
-        )
-        end_datetime = attributes_dict_properties["end_datetime"]
-        duration_in_second = int(
-            (
-                date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
-            ).total_seconds(),
-        )
-        platform_unit = attributes_dict_properties["platform"][-1]
-        relative_orbit = attributes_dict_properties["sat:relative_orbit"]
-        timeline_tag = "X"
-        if attributes_dict_properties["product:timeliness_category"] in ["NR", "NRT", "NRT-3h"]:
-            timeline_tag = "T"
-        elif attributes_dict_properties["product:timeliness_category"] in ["ST", "24H", "STC", "Fast-24h", "AL"]:
-            timeline_tag = "_"
-        elif attributes_dict_properties["product:timeliness_category"] in ["NTC", "NT"]:
-            timeline_tag = "S"
-        else:
-            raise StoreMissingAttr("Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC")
-        crc = np.random.randint(100, 999, 1)[0]
-        if mission_specific is not None:
-            mission_specific = f"_{mission_specific}"
-        elif self.mission_specific is not None:
-            mission_specific = f"_{self.mission_specific}"
-        else:
-            mission_specific = ""
-        filename = (
-            f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
-            f"{timeline_tag}{crc}{mission_specific}"
-        )
-        return filename
+        if mission_specific is None and self.mission_specific is not None:
+            mission_specific = self.mission_specific
+        return get_default_file_name_no_extension(self.container_type, self.attrs, mission_specific=mission_specific)
 
     def export_dask_graph(self, folder: AnyPath) -> None:
         for v in self:
@@ -483,13 +451,12 @@ class EOContainer(EOObject):
         self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
         self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
 
-    def _add_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
-        link_list = self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        if prod.name not in link_list:
-            link_list.append(prod.name)
+    def _add_product_to_assets(self, prod_name: str) -> None:
+        assets_dict = self._attrs.setdefault("stac_discovery", dict()).setdefault("assets", {})
+        assets_dict[prod_name] = {"href": prod_name}
 
-    def _remove_product_to_links(self, prod: Union["EOProduct", "EOContainer"]) -> None:
-        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", []).remove(prod.name)
+    def _remove_product_from_assets(self, prod_name: str) -> None:
+        self._attrs.setdefault("stac_discovery", {}).setdefault("assets", {}).pop(prod_name)
 
     @staticmethod
     def is_container(objwithattr: Any) -> "bool":

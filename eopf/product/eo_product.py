@@ -43,7 +43,7 @@ from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingMa
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
-    from eopf.product.eo_product_validation import ValidationMode
+    from eopf.product.eo_validation import ValidationMode
 
 
 class EOProduct(EOGroup):

@@ -20,7 +20,8 @@ from eopf.common import date_utils
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.product import EOProduct
-from eopf.product.eo_product_validation import ValidationMode, is_valid_product
+from eopf.product.eo_product_validation import is_valid_product
+from eopf.product.eo_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator

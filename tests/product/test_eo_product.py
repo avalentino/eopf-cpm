@@ -527,7 +527,6 @@ def test_product_must_have_mandatory_group():
         "gsd": "1000",
         "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {
-            "collection": {},
             "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.459284Z",
             "end_datetime": "2022-06-14T13:03:43.459284Z",

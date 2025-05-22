@@ -20,7 +20,6 @@ from eopf import EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.eo_product_validation import (
-    AttributeModel,
     EOProductModel,
     EOVariableModel,
     ValidationMode,
@@ -29,6 +28,7 @@ from eopf.product.eo_product_validation import (
     product_to_model,
     validate_product_against_model,
 )
+from eopf.product.eo_validation import AttributeModel
 
 
 @pytest.fixture
@@ -70,7 +70,6 @@ def product() -> EOProduct:
         "gsd": "1000",
         "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {
-            "collection": {},
             "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.459284Z",
             "end_datetime": "2022-06-14T13:03:43.459284Z",
@@ -111,9 +110,16 @@ def product_model() -> EOProductModel:
 
 
 @pytest.mark.unit
-def test_product_is_valid(product):
-
-    assert is_valid_product(product, validation_mode=(ValidationMode.STAC | ValidationMode.STRUCTURE))
+@pytest.mark.parametrize(
+    "validation_mode",
+    [
+        (ValidationMode.STAC | ValidationMode.STRUCTURE),
+        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+    ],
+)
+def test_product_is_valid(product, validation_mode):
+    flag, anoms = is_valid_product(product, validation_mode=validation_mode)
+    assert flag
 
 
 @pytest.mark.unit

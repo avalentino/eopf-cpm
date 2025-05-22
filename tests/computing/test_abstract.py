@@ -383,7 +383,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
             output_product[group]["image/b01"].attrs["long_name"] = "truc"
             output_product[group]["image/b01"].attrs["short_name"] = "truc"
             output_product[group]["image/b01"].attrs["dtype"] = "uint16"
-        return {"out": EOContainer.create_from_products("test", [output_product])}
+        return {"out": EOContainer.create_from_products("test", [output_product], container_type="FAKEONEC")}
 
     @classmethod
     def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:

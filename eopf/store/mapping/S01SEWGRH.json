@@ -1487,27 +1487,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
-                "target_path": "coords:noise_range:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
                 "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
@@ -1529,16 +1508,16 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
-                "target_path": "coords:noise_range:line",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
+                "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "line",
+                        "long_name": "zero doppler azimuth time at which noise vector applies",
                         "dtype": "<M8[us]",
                         "dimensions": "azimuth_time"
                     },
@@ -1571,8 +1550,8 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
-                "target_path": "coords:noise_range:pixel",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
+                "target_path": "coords:noise_range:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1580,13 +1559,12 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "pixel",
+                        "long_name": "line",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1615,7 +1593,29 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
+                "target_path": "coords:noise_range:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "pixel",
+                        "dtype": "<M8[us]",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
                 "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
@@ -1638,7 +1638,7 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
                 "target_path": "{{product_name}}/quality/noise_range/noise_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
@@ -1693,7 +1693,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "Swath",
-                        "dtype": "S3",
+                        "dtype": "U3",
                         "dimensions": "swath"
                     },
                     "dimensions": [

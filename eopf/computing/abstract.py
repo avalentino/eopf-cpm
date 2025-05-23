@@ -338,7 +338,7 @@ class EOProcessingUnit(EOProcessingBase):
             return
         if len(out_anom) != 0:
             raise ValueError(
-                f"Input product for {input_name} : {input.name} " f"is not valid against schema {model_file_path.path}",
+                f"Input product for '{input_name}' : '{input.name}' is not valid against schema {model_file_path.path}",
             )
 
     @abstractmethod

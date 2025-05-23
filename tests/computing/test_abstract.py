@@ -348,6 +348,7 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
     __test__ = False
     PROCESSOR_NAME = "TestAbstractContainerProcessor"
 
+    @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
         self,
         inputs: dict[str, DataType],

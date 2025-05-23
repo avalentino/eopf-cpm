@@ -12,6 +12,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+
 from typing import Any, cast
 
 import click
@@ -21,11 +23,11 @@ from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.logging import EOLogging
 from eopf.product.eo_product_validation import (
-    AnomalyDescriptor,
     EOProductModel,
     product_to_model_json_file,
     validate_product_against_model,
 )
+from eopf.product.eo_validation import AnomalyDescriptor
 from eopf.store.store_factory import EOStoreFactory
 
 

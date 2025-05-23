@@ -42,13 +42,15 @@
                 "attributes": {
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                     "long_name": "Aerosol optical thickness at 550 nm",
-                    "valid_min": 0,
-                    "valid_max": 254,
-                    "fill_value": 255,
-                    "scale_factor": 0.004000000189989805,
                     "short_name": "ag",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 255,
+                "scale_factor": 0.004000000189989805,
+                "valid_min": 0,
+                "valid_max": 254
             }
         },
         {
@@ -100,13 +102,15 @@
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b0_channel",
                     "long_name": "Surface reflectance for VGT B0 channel",
-                    "valid_min": 0,
-                    "valid_max": 10000,
-                    "fill_value": -10000,
-                    "scale_factor": 9.999999747378752e-05,
                     "short_name": "b0",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "valid_min": 0,
+                "valid_max": 10000
             }
         },
         {
@@ -158,13 +162,15 @@
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b2_channel",
                     "long_name": "Surface reflectance for VGT B2 channel",
-                    "valid_min": 0,
-                    "valid_max": 10000,
-                    "fill_value": -10000,
-                    "scale_factor": 9.999999747378752e-05,
                     "short_name": "b2",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "valid_min": 0,
+                "valid_max": 10000
             }
         },
         {
@@ -180,13 +186,15 @@
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b3_channel",
                     "long_name": "Surface reflectance for VGT B3 channel",
-                    "valid_min": 0,
-                    "valid_max": 10000,
-                    "fill_value": -10000,
-                    "scale_factor": 9.999999747378752e-05,
                     "short_name": "b3",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "valid_min": 0,
+                "valid_max": 10000
             }
         },
         {
@@ -202,13 +210,15 @@
                 "attributes": {
                     "standard_name": "surface_reflectance_for_mir_channel",
                     "long_name": "Surface reflectance for VGT MIR channel",
-                    "valid_min": 0,
-                    "valid_max": 10000,
-                    "fill_value": -10000,
-                    "scale_factor": 9.999999747378752e-05,
                     "short_name": "mir",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -10000,
+                "scale_factor": 9.999999747378752e-05,
+                "valid_min": 0,
+                "valid_max": 10000
             }
         },
         {
@@ -225,13 +235,15 @@
                     "standard_name": "total_column_ozone",
                     "long_name": "Total column ozone",
                     "units": "atm.cm",
-                    "valid_min": 0,
-                    "valid_max": 254,
-                    "fill_value": 255,
-                    "scale_factor": 0.004000000189989805,
                     "short_name": "og",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 255,
+                "scale_factor": 0.004000000189989805,
+                "valid_min": 0,
+                "valid_max": 254
             }
         },
         {
@@ -248,13 +260,15 @@
                     "standard_name": "solar_azimuth_angle",
                     "long_name": "Solar azimuth angle",
                     "units": "degrees",
-                    "valid_min": -120,
-                    "valid_max": 120,
-                    "fill_value": -128,
-                    "scale_factor": 1.5,
                     "short_name": "saa",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -128,
+                "scale_factor": 1.5,
+                "valid_min": -120,
+                "valid_max": 120
             }
         },
         {
@@ -301,10 +315,12 @@
                         0
                     ],
                     "flag_meanings": "ag_saturated TOA_NDVI_saturated NDVI_saturated B0_good B2_good B3_good MIR_good land ice_or_snow cloud uncertain unfilled clear",
-                    "fill_value": 1,
                     "short_name": "sm",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 1
             }
         },
         {
@@ -321,13 +337,15 @@
                     "standard_name": "solar_zenith_angle",
                     "long_name": "Solar zenith angle",
                     "units": "degrees",
-                    "valid_min": 0,
-                    "valid_max": 180,
-                    "fill_value": 255,
-                    "scale_factor": 0.5,
                     "short_name": "sza",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 255,
+                "scale_factor": 0.5,
+                "valid_min": 0,
+                "valid_max": 180
             }
         },
         {
@@ -344,13 +362,15 @@
                     "standard_name": "view_azimuth_angle",
                     "long_name": "View azimuth angle",
                     "units": "degrees",
-                    "valid_min": -120,
-                    "valid_max": 120,
-                    "fill_value": -128,
-                    "scale_factor": 1.5,
                     "short_name": "vaa",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": -128,
+                "scale_factor": 1.5,
+                "valid_min": -120,
+                "valid_max": 120
             }
         },
         {
@@ -367,13 +387,15 @@
                     "standard_name": "view_zenith_angle",
                     "long_name": "view zenith angle",
                     "units": "degrees",
-                    "valid_min": 0,
-                    "valid_max": 180,
-                    "fill_value": 255,
-                    "scale_factor": 0.5,
                     "short_name": "vza",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 255,
+                "scale_factor": 0.5,
+                "valid_min": 0,
+                "valid_max": 180
             }
         },
         {
@@ -390,13 +412,15 @@
                     "standard_name": "total_column_water_vapor",
                     "long_name": "Total Column Water Vapor",
                     "units": "g cm-2",
-                    "valid_min": 0,
-                    "valid_max": 254,
-                    "fill_value": 255,
-                    "scale_factor": 0.03999999910593033,
                     "short_name": "wvg",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "fill_value": 255,
+                "scale_factor": 0.03999999910593033,
+                "valid_min": 0,
+                "valid_max": 254
             }
         },
         {
@@ -412,14 +436,16 @@
                 "attributes": {
                     "standard_name": "normalized_difference_vegetation_index",
                     "long_name": "Normalized difference vegetation index",
-                    "valid_min": 0,
-                    "valid_max": 250,
-                    "fill_value": 255,
-                    "scale_factor": 0.004000000189989805,
-                    "add_offset": -0.07999999821186066,
                     "short_name": "ndvi",
                     "dimensions": "latitude longitude"
                 }
+            },
+            "mask_and_scale": {
+                "add_offset": -0.07999999821186066,
+                "fill_value": 255,
+                "scale_factor": 0.004000000189989805,
+                "valid_min": 0,
+                "valid_max": 250
             }
         },
         {

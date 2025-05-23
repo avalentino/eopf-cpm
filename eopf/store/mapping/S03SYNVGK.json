@@ -61,7 +61,7 @@
                 ],
                 "attributes": {
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
-                    "long_name": "Aerosol optical thickness at 550 nm",
+                    "long_name": "aerosol optical thickness at 550 nm",
                     "valid_min": 0,
                     "valid_max": 254,
                     "fill_value": 255,
@@ -82,8 +82,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b0_channel",
-                    "long_name": "Surface reflectance for VGT B0 channel",
+                    "long_name": "surface reflectance for VGT B0 channel",
                     "valid_min": 0,
                     "valid_max": 10000,
                     "fill_value": -10000,
@@ -104,14 +103,13 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "latitude_cell_boundaries",
                     "long_name": "latitude",
                     "units": "degrees_north",
                     "bounds": "lat_bnds",
                     "valid_min": -56.0,
                     "valid_max": 75.0,
                     "short_name": "lat_bnds",
-                    "dimensions": "latitude verices"
+                    "dimensions": "latitude vertices"
                 }
             }
         },
@@ -126,8 +124,7 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "longitude_cell_boundaries",
-                    "long_name": "longitude cell boundaries",
+                    "long_name": "longitude of cell boundaries",
                     "short_name": "lon_bnds",
                     "dimensions": "longitude vertices"
                 }
@@ -144,8 +141,7 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "latitude_cell_boundaries",
-                    "long_name": "latitude cell boundaries",
+                    "long_name": "latitude of cell boundaries",
                     "short_name": "lat_bnds_geometry",
                     "dimensions": "latitude_tp vertices"
                 }
@@ -162,8 +158,7 @@
                     "vertices"
                 ],
                 "attributes": {
-                    "standard_name": "longitude_cell_boundaries",
-                    "long_name": "longitude cell boundaries",
+                    "long_name": "longitude of cell boundaries",
                     "short_name": "lon_bnds_geometry",
                     "dimensions": "longitude_tp vertices"
                 }
@@ -180,8 +175,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_b2_channel",
-                    "long_name": "Surface reflectance for VGT B2 channel",
+                    "long_name": "surface reflectance for VGT B2 channel",
                     "valid_min": 0,
                     "valid_max": 10000,
                     "fill_value": -10000,
@@ -203,7 +197,7 @@
                 ],
                 "attributes": {
                     "standard_name": "surface_reflectance_for_b3_channel",
-                    "long_name": "Surface reflectance for VGT B3 channel",
+                    "long_name": "surface reflectance for VGT B3 channel",
                     "valid_min": 0,
                     "valid_max": 10000,
                     "fill_value": -10000,
@@ -224,8 +218,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "surface_reflectance_for_mir_channel",
-                    "long_name": "Surface reflectance for VGT MIR channel",
+                    "long_name": "surface reflectance for VGT MIR channel",
                     "valid_min": 0,
                     "valid_max": 10000,
                     "fill_value": -10000,
@@ -246,9 +239,8 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "total_column_ozone",
-                    "long_name": "Total column ozone",
-                    "units": "atm.cm",
+                    "long_name": "total column ozone content",
+                    "units": "cm",
                     "valid_min": 0,
                     "valid_max": 254,
                     "fill_value": 255,
@@ -260,7 +252,7 @@
         },
         {
             "short_name": "saa",
-            "target_path": "/conditions/saa",
+            "target_path": "/conditions/geometry/saa",
             "source_path": "saa.nc:SAA",
             "accessor_id": "netcdf",
             "transform": {
@@ -269,8 +261,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "solar_azimuth_angle",
-                    "long_name": "Solar azimuth angle",
+                    "long_name": "solar azimuth angle",
                     "units": "degrees",
                     "valid_min": -120,
                     "valid_max": 120,
@@ -292,8 +283,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "status_flag",
-                    "long_name": "Status flag",
+                    "long_name": "status flag",
                     "flag_masks": [
                         1024,
                         512,
@@ -333,7 +323,7 @@
         },
         {
             "short_name": "sza",
-            "target_path": "/conditions/sza",
+            "target_path": "/conditions/geometry/sza",
             "source_path": "sza.nc:SZA",
             "accessor_id": "netcdf",
             "transform": {
@@ -342,8 +332,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "solar_zenith_angle",
-                    "long_name": "Solar zenith angle",
+                    "long_name": "solar zenith angle",
                     "units": "degrees",
                     "valid_min": 0,
                     "valid_max": 180,
@@ -356,7 +345,7 @@
         },
         {
             "short_name": "vaa",
-            "target_path": "/conditions/vaa",
+            "target_path": "/conditions/geometry/vaa",
             "source_path": "vaa.nc:VAA",
             "accessor_id": "netcdf",
             "transform": {
@@ -365,8 +354,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "view_azimuth_angle",
-                    "long_name": "View azimuth angle",
+                    "long_name": "viewing azimuth angle",
                     "units": "degrees",
                     "valid_min": -120,
                     "valid_max": 120,
@@ -379,7 +367,7 @@
         },
         {
             "short_name": "vza",
-            "target_path": "/conditions/vza",
+            "target_path": "/conditions/geometry/vza",
             "source_path": "vza.nc:VZA",
             "accessor_id": "netcdf",
             "transform": {
@@ -388,8 +376,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "view_zenith_angle",
-                    "long_name": "view zenith angle",
+                    "long_name": "viewing zenith angle",
                     "units": "degrees",
                     "valid_min": 0,
                     "valid_max": 180,
@@ -411,8 +398,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "total_column_water_vapor",
-                    "long_name": "Total Column Water Vapor",
+                    "long_name": "total column water vapor content",
                     "units": "g cm-2",
                     "valid_min": 0,
                     "valid_max": 254,
@@ -434,8 +420,7 @@
                     "longitude"
                 ],
                 "attributes": {
-                    "standard_name": "normalized_difference_vegetation_index",
-                    "long_name": "Normalized difference vegetation index",
+                    "long_name": "normalized difference vegetation index",
                     "valid_min": 0,
                     "valid_max": 250,
                     "fill_value": 255,
@@ -469,7 +454,7 @@
     ],
     "stac_discovery": {
         "type": "Text(Feature)",
-        "stac_version": "Text(1.0.0)",
+        "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
@@ -489,7 +474,7 @@
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number)",
             "instrument": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:familyName/@abbreviation",
-            "mission": "Text(Sentinel-3)",
+            "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:samplingtransform/olci:acSpatialSampling)",
             "providers": [
                 {
@@ -506,69 +491,69 @@
                 }
             ],
             "product:type": "Text(S03SYNVGK)",
-            "product:timeline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
-            "eopf:processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
+            "product:timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
+            "processing:version": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber/@groundTrackDirection",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:nssdcIdentifier",
             "processing:level": "Text(L2)",
-            "eopf:image_size": [
-                {
-                    "name": "Text(FR)",
-                    "latitude": "to_imageSize(B0.nc:dim_0)",
-                    "longitude": "to_imageSize(B0.nc:dim_1)"
-                }
+            "processing:expression": "Text(systematic)",
+            "processing:software": "Text(synergy level-2 processor)",
+            "processing:datetime": "Text(TDB)",
+            "proj:shape": [
+                "to_int(B0.nc:dim_0)",
+                "to_int(B0.nc:dim_1)"
             ],
-            "eopf:pixel_classification": [
+            "classification:classes": [
                 {
                     "name": "Text(snow_or_ice)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:snowOrIcePixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:snowOrIcePixels/@percentage)"
                 },
                 {
                     "name": "Text(saline_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:salineWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(coastal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:coastalPixels/@percentage)"
                 },
                 {
                     "name": "Text(fresh_water)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:freshInlandWaterPixels/@percentage)"
                 },
                 {
                     "name": "Text(tidal)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:tidalRegionPixels/@percentage)"
                 },
                 {
                     "name": "Text(land)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:landPixels/@percentage)"
                 },
                 {
-                    "name": "Text(cloudy)",
-                    "percent": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
+                    "name": "Text(cloud)",
+                    "percentage": "to_float(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:classificationSummary/sentinel3:cloudyPixels/@percentage)"
                 }
             ],
             "eo:bands": [
                 {
-                    "name": "Text(b0-oa02,oa03)",
+                    "name": "Text(b0(oa02,oa03))",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B0']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B0']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(b2-oa06,oa07,oa08,oa09,oa10)",
+                    "name": "Text(b2(oa06,oa07,oa08,oa09,oa10))",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B2']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B2']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(b3-oa16,oa17,oa18,oa21)",
+                    "name": "Text(b3(oa16,oa17,oa18,oa21))",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B3']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='B3']/sentinel3:bandwidth)"
                 },
                 {
-                    "name": "Text(mir-s5,s6)",
+                    "name": "Text(mir(s5,s6))",
                     "center_wavelength": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='MIR']/sentinel3:centralWavelength)",
                     "full_width_half_max": "to_microm_from_nanom(metadataSection/metadataObject[@ID='synProductInformation']/metadataWrap/xmlData/syn:synProductInformation/syn:bandDescriptions/sentinel3:band[@name='MIR']/sentinel3:bandwidth)"
                 }
@@ -577,7 +562,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+        "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "orbit_reference": {
             "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
             "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
@@ -627,7 +612,7 @@
             "type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType",
             "missing_time": "to_int(metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:ecmwfType/@timeRelevance)"
         },
-        "horizontal_CRS_name": "Text(WGS 84)",
+        "horizontal_CRS_name": "Text(WGS84)",
         "horizontal_CRS_code": "Text(EPSG:4326)"
     },
     "manifest_template_path": {

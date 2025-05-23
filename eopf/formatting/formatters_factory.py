@@ -81,6 +81,7 @@ class EOFormatterFactory(object):
                 ToSarPolarizations,
                 ToSatOrbitState,
                 ToSciDOI,
+                ToUTMZone,
             )
 
             self.register_formatter(ToStr)
@@ -116,6 +117,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProviders)
             self.register_formatter(ToPlatform)
             self.register_formatter(ToSarPolarizations)
+            self.register_formatter(ToUTMZone)
         else:
             # to implement another logic of importing formatters
             pass

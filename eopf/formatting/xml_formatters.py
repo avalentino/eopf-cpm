@@ -317,6 +317,23 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
             return "Null"
 
 
+class ToUTMZone(EOAbstractXMLFormatter):
+    """Formatter for getting the utm zone"""
+
+    # docstr-coverage: inherited
+    name = "to_utm_zone"
+    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
+
+    def _format(self, xpath_input: Any) -> str:
+
+        # read https://github.com/stac-extensions/product/blob/main/README.md
+        # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
+        utm_zone = str(xpath_input[0]).split("/")
+        if len(utm_zone) < 2:
+            raise FormattingError("No L1C UTM zone format found")
+        return utm_zone[1].lstrip()
+
+
 class ToSatOrbitState(EOAbstractXMLFormatter):
     """Formatter for getting the correct orbit state"""
 

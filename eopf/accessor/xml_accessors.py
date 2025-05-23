@@ -2064,7 +2064,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
             return to_ret
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
-        elif self._target_type["name"] == "datetime64[us]":
+        elif self._target_type["name"].startswith("datetime64"):
             return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":

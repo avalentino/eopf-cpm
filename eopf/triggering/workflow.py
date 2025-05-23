@@ -47,7 +47,7 @@ from eopf.exceptions.errors import (
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
-from eopf.product.eo_product_validation import AllowedValidationMode
+from eopf.product.eo_validation import ValidationMode
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 from eopf.store import EOProductStore
 from eopf.triggering.interfaces import (
@@ -365,7 +365,7 @@ class EOProcessorWorkFlow:
             eoqc_processor=_eoqc_processor,
             dask_context=dask_context,
             validate=EOConfiguration().triggering__validate_run,
-            validation_mode=EOConfiguration().triggering__validate_mode,
+            validation_mode=parse_flag_expr(EOConfiguration().triggering__validate_mode, ValidationMode),
         )
 
         # End of computation part
@@ -382,6 +382,11 @@ class EOProcessorWorkFlow:
         eopf.product.EOProduct.validate
         """
         for p in products.items():
+            if isinstance(p[1], Iterable) and not isinstance(p[1], (EOProduct, EOContainer, DataTree)):
+                for pp in p[1]:
+                    # Can't validate a datatree
+                    if isinstance(pp, (EOProduct, EOContainer)):
+                        pp.validate()
             # Can't validate a datatree
             if isinstance(p[1], (EOProduct, EOContainer)):
                 p[1].validate()
@@ -392,7 +397,7 @@ class EOProcessorWorkFlow:
         output_io_products: Mapping[str, EOOutputProductParserResult],
         eoqc_processor: EOQCProcessor,
         validate: bool,
-        validation_mode: AllowedValidationMode,
+        validation_mode: ValidationMode,
         dask_context: DaskContext | None,
         adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
@@ -598,7 +603,7 @@ class EOProcessorWorkFlow:
         available_store_instances: dict[str, List[OutputStoreStatus]],
         unit_description: WorkFlowUnitDescription,
         validate: bool,
-        validation_mode: AllowedValidationMode,
+        validation_mode: ValidationMode,
     ) -> MappingDataType:
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():
@@ -664,9 +669,10 @@ class EOProcessorWorkFlow:
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
         if not validate or not unit_description.validate:
-            unit_outputs = unit_description.processing_unit.run(
+            unit_outputs = unit_description.processing_unit.run_validating(
                 inputs=unit_inputs,
                 adfs=unit_adfs,
+                validation_mode=ValidationMode.STRUCTURE,
                 **unit_description.parameters,
             )
         else:

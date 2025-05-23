@@ -66,6 +66,7 @@ class EOFormatterFactory(object):
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToBoolInt,
+                ToDatetimeS02,
                 ToDetectors,
                 ToList,
                 ToListFloat,
@@ -91,6 +92,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
             self.register_formatter(ToBbox)
+            self.register_formatter(ToDatetimeS02)
             self.register_formatter(ToGeoJson)
             self.register_formatter(ToInt)
             self.register_formatter(Text)

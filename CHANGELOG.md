@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.7 - Due date: 25/04/2025
+## Release 2.5.8 - Due date: 17/05/2025
 
 ### Description
 
@@ -19,143 +19,20 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 724 | closed | define mandatory STAC metadata |
-| 721 | closed | Triggering : handle exit codes + error handling strategy |
-| 720 | closed | Add license header in all files |
-| 717 | closed | retrocompatibility for EOPF version 2.5.1 |
-| 709 | closed | Error of missing RFI annotation data  in S-1 IW GRDH scene |
-| 702 | closed | Move back merging tools to CPM |
-| 700 | closed | Misconceptions Regarding Cloud Optimized GeoTIFF (COG) |
-| 688 | closed | Insert verifications with official STAC schemas in EOQC |
-| 674 | closed | Investigate why flit doesn't find the version from git |
+| 742 | closed | Zarr version is not compatible with asgard |
+| 736 | closed | Missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products |
+| 731 | rejected | Conversion of Sentinel-3 SLSTR L2 FRP fails |
+| 643 | closed | Datetime value of 'null' must be without double quotes |
+| 620 | closed | S1 OCN and S2 L1C conversions error |
+| 739 | closed | Add changelog in pypi page |
+| 734 | closed | Monitor dask cluster health |
+| 732 | closed | Add external path to import in payload external modules |
+| 713 | closed | Add proper testing on the to_datatree and from_datatree feature |
+| 676 | closed | Publish to pytest pypi in CI/CD for tags |
 
 
 
 # Future/unreleased milestones
-
-## Milestone 2.6.0 - Due date: 2025-04-30
-
-### Description
-
-
-Evolutions of 2.6.0
-
-- remove EOProduct and EOGroup add_group methods, they are deprecated
-- remote EOSafeStore, EOZarrStore, EONetCDFStore, EOCogStore load_container methods, they are deprecated
-- remove EOPRoduct set_type, deprecated
-- do real delayed computation in triggering: write a product while continuing the workflow
-- detect dask computation error and exit cleanly
-- add ErrorPolicy handling : FAIL_FAST, FAIL_ON_CRITICAL and BEST_EFFORT
-- add exit code on exception to be able to set the CLI exit code in the triggering : calibration mode, errors
-- add dask_config settings in the triggering to set dask parameters and clean them at the end of execution
-- add STAC validation on products
-- add STAC validation in EOQCValidCheck
-
-API Breaking changes:
- - Dask context gateway "workers" params become "n_workers" to be in accordance with the localCluster n_worker param
- - ProductStore get a cancel parameter on the close call to cancel all ongoing operations (mostly dask stuff but can be any async)
- - Not a real API change but the exit code on the triggering can vary depending on the exception raised. Still 0 in case of no errors.
-
-Deprecated:
-- ProcessingStep : We no longer enforce a specific API for function calls for algorithm as it doesn't add anything but constraints. You are free on your xarray/numpy function signature
-- Conveniences.get_product_type and set_product_type set as deprecated, should directly use the EOProduct/EOcontainer methods to avoid cirular dependencies.
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 676 | opened | Publish to pytest pypi in CI/CD for tags |
-| 675 | opened | mapping: error converting some meteo variables |
-| 672 | opened | Mapping issue when converting old met_tx variable (2019) |
-| 668 | opened | New EOContainer naming convention |
-| 665 | opened | Triggering/ZarrStore : parallel writings of products |
-| 643 | opened | Datetime value of 'null' must be without double quotes |
-| 639 | opened | Unable to open product samples from EOPF website with CPM 2.5.2 |
-| 629 | opened | Remove deprecated add_group and load_container methods |
-| 620 | opened | S1 OCN and S2 L1C conversions error |
-| 606 | opened | Fill STAC asset dictionary when writing EOProduct |
-| 594 | opened | Update/Enhance short_names retrieval mechanism |
-| 710 | closed | duration in EOproduct name can be longer than 9999 s |
-| 707 | closed | Bug in function EOProduct.get_default_file_name_no_extension |
-| 701 | closed | Pass store params from triggering to the store input/output, also on breakpoints |
-| 697 | closed | Outdated eopf on PyPi (2.5.2) |
-| 686 | closed | Update documentation on Converter |
-| 681 | closed | Triggering : Add global s3 secret direclty in the payload + resolve secret VENV |
-| 680 | closed | `DaskContext::_setup_gateway_cluster` should fail if the `reuse_cluster` cluster does not exist |
-| 678 | closed | Update dask context documentation |
-| 677 | closed | Offuscate s3 credentials in logs |
-| 671 | closed | Get back the classic 'r','w','a' possibilities |
-| 664 | closed | product conversion: encoding information lost for products comming from init_function ? |
-| 662 | closed | Triggering: refactor payload parsing to dataclasses/from dict |
-| 657 | closed | Computing: Allows list of products/container in PU input dicts |
-
-
-
-## Milestone 2.5.7 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 724 | closed | define mandatory STAC metadata |
-| 721 | closed | Triggering : handle exit codes + error handling strategy |
-| 720 | closed | Add license header in all files |
-| 717 | closed | retrocompatibility for EOPF version 2.5.1 |
-| 709 | closed | Error of missing RFI annotation data  in S-1 IW GRDH scene |
-| 702 | closed | Move back merging tools to CPM |
-| 700 | closed | Misconceptions Regarding Cloud Optimized GeoTIFF (COG) |
-| 688 | closed | Insert verifications with official STAC schemas in EOQC |
-| 674 | closed | Investigate why flit doesn't find the version from git |
-
-
-
-## Milestone 2.5.2 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 624 | closed | STAC definition in metadata (stac_discovery) |
-| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
-| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
-| 618 | closed | Missing dependencies : BS4 + IPython ... |
-| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
-| 616 | closed | Add Version of CPM in the pyproject file ? |
-| 612 | closed | converting to zarr format bug |
-| 611 | closed | How to decode read data to datetime? |
-| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
-| 604 | closed | Container structure distorted when stored in zarr |
-| 523 | closed | Triggering for EOQC |
-
-
-
-## Milestone 2.5.1 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 599 | closed | Add legacy mappings in version 2.5.1 |
-| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 596 | closed | overrides package missing in pyproject |
-| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
-
-
 
 ## Milestone 3.0.0 - Due date: Unknown
 
@@ -171,119 +48,39 @@ Templates mechanism for mappings
 | 614 | opened | Zarr V3 switch |
 | 553 | opened | Update Mapping for Product templates: S02MSI L0/L0+/L1A/L1B/L1C/L2A |
 | 552 | opened | Update Mapping for Product templates: S03SLS LST/FRP/RBT |
-| 537 | opened | Update Mapping for Product templates: S03SYNVGP, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNVG1 and S03SYNVGK |
-| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR |
+| 537 | opened | Update Mapping for Product templates: S03SYNVGT, S03SYNSDR, S03SYNAOD, S03SYNV10, S03SYNV01 and S03SYNVGK |
+| 533 | opened | Update Mapping for Product templates: S03 L0's and S03 EFR/ERR/LFR/LRR |
 | 490 | opened | Update Mapping for Product templates |
-| 456 | opened | Arbitrary number of input products for the same triggering.yaml file |
 | 439 | opened | Product Data Structure Template |
 | 254 | opened | Product validation |
 | 463 | closed | Specifications on mapping template |
-
-
-
-## Milestone 2.5.0 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
-| 575 | closed | Sentinel-1 L12 Mapping |
-
-
-
-## Milestone 2.4.1 - Due date: Unknown
-
-### Description
-
-
-Corrective updates to 2.4.1
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
-| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
-
-
-
-## Milestone 2.3.2 - Due date: Unknown
-
-### Description
-
-
-Corrective updates to 2.3.1  and DataTree implementation
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 548 | closed | Some metadata are not extracted correctly |
-| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
-| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
-| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
-| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
-| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
-| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
-| 504 | closed | Support: assign coordinates on group dimensions |
-| 387 | closed | Bad exception raised when missing coordinates group in mapping |
-
-
-
-## Milestone 2.3.1 - Due date: Unknown
-
-### Description
-
-
-Fix 2.3.0 issues
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
-| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
-
-
-
-## Milestone 2.0.2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 455 | closed | test.zarr file inside output.zarr directory |
-
-
-
-## Milestone 1.5.3 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
-| 404 | closed | CI gitlab : deps-sec failed |
-
+| 456 | closed | Arbitrary number of input products for the same triggering.yaml file |
 
 
 # Past releases
+
+## Release 2.5.7 - Release date: 28/04/2025
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 717 | opened | retrocompatibility for EOPF version 2.5.1 |
+| 724 | closed | define mandatory STAC metadata |
+| 721 | closed | Triggering : handle exit codes + error handling strategy |
+| 720 | closed | Add license header in all files |
+| 709 | closed | Error of missing RFI annotation data  in S-1 IW GRDH scene |
+| 702 | closed | Move back merging tools to CPM |
+| 700 | closed | Misconceptions Regarding Cloud Optimized GeoTIFF (COG) |
+| 688 | closed | Insert verifications with official STAC schemas in EOQC |
+| 674 | closed | Investigate why flit doesn't find the version from git |
+
+
 
 ## Release 2.5.6 - Release date: 21/03/2025
 

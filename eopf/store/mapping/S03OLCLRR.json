@@ -51,7 +51,7 @@
                     "long_name": "DEM corrected latitude",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -76,7 +76,7 @@
                     "long_name": "DEM corrected longitude",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -115,14 +115,13 @@
                     "rows"
                 ],
                 "mask_and_scale": {
-                    "fill_value": 9999,
-                    "eopf_target_dtype": "<M8[ns]"
+                    "fill_value": -1
                 },
                 "attributes": {
                     "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
                     "standard_name": "time",
-                    "dtype": "<i8",
-                    "data_units": "microseconds"
+                    "dtype": "<M8[ns]",
+                    "units": "microseconds since 2000-01-01 00:00:00"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -168,7 +167,7 @@
                     "long_name": "latitude of tie points",
                     "standard_name": "latitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_north"
+                    "units": "degrees_north"
                 },
                 "coords_namespace": "tie_point",
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -200,7 +199,7 @@
                     "long_name": "longitude of tie points",
                     "standard_name": "longitude",
                     "dtype": "<i4",
-                    "data_units": "degrees_east"
+                    "units": "degrees_east"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -225,7 +224,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "rectified reflectance for the band 10 on the current land pixel",
                     "dtype": "<u2",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -251,7 +250,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "rectified reflectance for the band 17 on the current land pixel",
                     "dtype": "<u2",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -327,7 +326,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "integrated water vapour column above the current pixel",
                     "dtype": "<u1",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -478,7 +477,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on the current land pixel",
                     "dtype": "<u2",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -504,7 +503,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for rectified reflectance for the band 17 on the current land pixel",
                     "dtype": "<u2",
-                    "data_units": "mW.m-2.sr-1.nm-1"
+                    "units": "mW.m-2.sr-1.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -530,7 +529,7 @@
                     "coordinates": "latitude longitude",
                     "long_name": "uncertainty estimate for the integrated water vapour column above the current pixel",
                     "dtype": "<u1",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -563,7 +562,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) azimuth angle",
                     "dtype": "<i4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -596,7 +595,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "observation (viewing) zenith angle",
                     "dtype": "<u4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -629,7 +628,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun azimuth angle",
                     "dtype": "<i4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -662,7 +661,7 @@
                     "coordinates": "tp_latitude tp_longitude",
                     "long_name": "sun zenith angle",
                     "dtype": "<u4",
-                    "data_units": "degrees"
+                    "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -689,7 +688,7 @@
                     "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
                     "standard_name": "altitude",
                     "dtype": "<i2",
-                    "data_units": "m"
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -748,7 +747,7 @@
                     "long_name": "air temperature vertical profile",
                     "standard_name": "air_temperature",
                     "dtype": "<f4",
-                    "data_units": "K"
+                    "units": "K"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -793,7 +792,7 @@
                     "coordinates": "wind_vector tp_latitude tp_longitude",
                     "long_name": "horizontal wind vector at 10m altitude",
                     "dtype": "<f4",
-                    "data_units": "m.s-1"
+                    "units": "m.s-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -825,7 +824,7 @@
                     "long_name": "relative humidity",
                     "standard_name": "relative_humidity",
                     "dtype": "<f4",
-                    "data_units": "%"
+                    "units": "%"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -857,7 +856,7 @@
                     "long_name": "mean sea level pressure",
                     "standard_name": "air_pressure_at_sea_level",
                     "dtype": "<f4",
-                    "data_units": "hPa"
+                    "units": "hPa"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -889,7 +888,7 @@
                     "long_name": "total column water vapour content",
                     "standard_name": "atmosphere_water_vapor_content",
                     "dtype": "<f4",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -921,7 +920,7 @@
                     "long_name": "total columnar ozone content",
                     "standard_name": "atmosphere_mass_content_of_ozone",
                     "dtype": "<f4",
-                    "data_units": "kg.m-2"
+                    "units": "kg.m-2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -975,7 +974,7 @@
                 "attributes": {
                     "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
                     "dtype": "<f4",
-                    "data_units": "nm"
+                    "units": "nm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1023,7 +1022,7 @@
                 "attributes": {
                     "long_name": "OLCI characterised central wavelength",
                     "dtype": "<f4",
-                    "data_units": "nm"
+                    "units": "nm"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },
@@ -1068,7 +1067,7 @@
                 "attributes": {
                     "long_name": "in-band solar irradiance, seasonally corrected",
                     "dtype": "<f4",
-                    "data_units": "mW.m-2.nm-1"
+                    "units": "mW.m-2.nm-1"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             },

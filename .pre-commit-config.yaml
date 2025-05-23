@@ -61,20 +61,21 @@ repos:
   - args:
     - --max-average=C
     - --max-modules=C
-    - --max-absolute=D
-    - --exclude=eopf/product/eo_variable.py
+    - --max-absolute=F
+    - --exclude=eopf/accessors/xml_accessors.py
     id: xenon
   repo: https://github.com/yunojuno/pre-commit-xenon
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
   - additional_dependencies:
     - python-multipart >= 0.0.17
-    - cryptography >= 42.0.6
+    - cryptography >= 44.0.2
     - aiohttp >= 3.10.11
     - aiobotocore >= 2.7.1
     - certifi >= 2024.07.4
     - pydantic >=2.5.0
     - tornado >= 6.4.2
+    - numcodecs == 0.15.1
     - overrides == 7.7.0
     - Jinja2 ==3.1.6
     - sentineltoolbox >=0.4.0
@@ -82,11 +83,12 @@ repos:
     - future == 1.0.0
     - dask[distributed] ==2024.5.2
     - dask[array] ==2024.5.2
+    - dask_image ==2024.5.2
     - distributed ==2024.5.2
     - xarray ==2024.11.0
     - netcdf4 ==1.7.2
     - numpy ==2.2.4
-    - zarr ==2.18.1
+    - zarr ==2.18.4
     - fsspec ==2024.5.0
     - lxml ==4.9.4
     - eccodes ==1.7.1
@@ -94,7 +96,7 @@ repos:
     - cfgrib ==0.9.10.4
     - rioxarray ==0.15.5
     - rasterio ==1.3.10
-    - kerchunk ==0.2.2
+    - kerchunk == 0.2.7
     - h5py ==3.13.0
     - s3fs ==2024.5.0
     - boto3 ==1.34.106

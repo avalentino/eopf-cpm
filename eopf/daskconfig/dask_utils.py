@@ -203,6 +203,20 @@ EOConfiguration().register_requested_parameter(
     description="Number of dask future computed simultaneously in dask_utils",
 )
 
+EOConfiguration().register_requested_parameter(
+    "dask_utils__timeout",
+    300,
+    True,
+    description="Default timeout on a submitted task",
+)
+
+EOConfiguration().register_requested_parameter(
+    "dask_utils__retries",
+    3,
+    True,
+    description="Default number of retries",
+)
+
 
 class FutureLike:
     """Simulates a Dask Future when no distributed client exists."""
@@ -250,7 +264,14 @@ def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
         for idx, d in enumerate(collection):
             priority_used = 10 * idx if priority is None else priority
             logger.debug(f"Sending {d} to the client with priority {priority_used}")
-            fu.append(client.compute(d, priority=priority_used, **kwargs))
+            fu.append(
+                client.compute(
+                    d,
+                    priority=priority_used,
+                    retries=kwargs.pop("retries", EOConfiguration()["dask_utils__retries"]),
+                    **kwargs,
+                ),
+            )
         return fu
 
 
@@ -274,9 +295,10 @@ def wait_and_get_results(
 
     # Process real Dask Futures as they complete
     if len(real_futures) != 0:
+        timeout = kwargs.pop("timeout", EOConfiguration()["dask_utils__timeout"])
         client = get_distributed_client()
         if client is not None:
-            for future in as_completed(real_futures.values()):
+            for future in as_completed(real_futures.values(), timeout=timeout):
                 index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
                 if isinstance(index, int) and int is not None:
                     try:
@@ -290,13 +312,12 @@ def wait_and_get_results(
                         if cancel_at_first_error:
                             client.cancel(real_futures)
                         has_failure = True
+            gc.collect()
         else:
             raise DaskComputingError("Dask future computation requested but no Client available !!!!")
 
-        gc.collect()
-
     if has_failure:
-        raise DaskComputingError(f"Error occured during dask computation on {futures}")
+        raise DaskComputingError(f"Error occurred during dask computation on {futures}")
 
     # Process FakeFutures (already done)
     for index, future in fake_futures.items():
@@ -337,7 +358,8 @@ def scatter(data: Array, **kwargs: Any) -> Future | Array:
 
     if client is not None:
         logger.debug(f"scattering on client client {id(client)} with options : {kwargs}")
-        return client.scatter(data, **kwargs)
+        timeout = kwargs.pop("timeout", EOConfiguration()["dask_utils__timeout"])
+        return client.scatter(data, timeout=timeout, **kwargs)
     else:
         # No client, can't future the data
         logger.debug("No client in scatter : returning data itself ")

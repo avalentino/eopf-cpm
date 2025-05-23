@@ -21,7 +21,7 @@ classifiers = [
 requires-python = ">=3.11"
 dependencies = [
     "python-multipart >= 0.0.17", # deps-sec
-    "cryptography >= 42.0.6", # deps-sec
+    "cryptography >= 44.0.2", # deps-sec
     "aiohttp >= 3.10.11", # deps-sec
     "aiobotocore >= 2.7.1", # deps-sec
     "certifi >= 2024.07.4", # deps-sec
@@ -40,7 +40,7 @@ dependencies = [
     "xarray ==2024.11.0",
     "netcdf4 ==1.7.2",
     "numpy ==2.2.4",
-    "zarr ==2.18.1",
+    "zarr ==2.18.4",
     "fsspec ==2024.5.0",
     "lxml ==4.9.4",
     "eccodes ==1.7.1",
@@ -76,6 +76,7 @@ Homepage = "https://eopf.copernicus.eu/"
 Documentation = "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/index.html"
 Repository = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm.git"
 Issues = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues"
+Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 cluster-plugin = [

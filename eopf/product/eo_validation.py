@@ -116,22 +116,23 @@ def validate_attrs_schema(
 
 def validate_attrs_list(
     eo_object: Union[EOGroup, EOVariable, EOContainer],
-    attrs_constraints: Dict[str, "AttributeModel"],
+    attrs_constraints: Optional[Dict[str, "AttributeModel"]],
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    for attr_name, constraint in attrs_constraints.items():
-        try:
-            resolve_path_in_dict(eo_object.attrs, attr_name)
-        except KeyError:
-            if constraint.required and (mode == "EXACT" or mode == "AT_LEAST"):
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Attribute {attr_name} not available in {eo_object.name}",
-                    logger,
-                )
+    if attrs_constraints is not None:
+        for attr_name, constraint in attrs_constraints.items():
+            try:
+                resolve_path_in_dict(eo_object.attrs, attr_name)
+            except KeyError:
+                if constraint.required and (mode == "EXACT" or mode == "AT_LEAST"):
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Attribute {attr_name} not available in {eo_object.name}",
+                        logger,
+                    )
 
 
 ############################################

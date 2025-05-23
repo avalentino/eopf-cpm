@@ -5,7 +5,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 import dask.array as da
 import numpy as np
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, field_validator
 
 from eopf import EOConfiguration, EOLogging
 from eopf.common.constants import EOPF_CPM_PATH
@@ -268,22 +268,22 @@ def check_variable_validity(variable: EOVariable, out_anomalies: List[AnomalyDes
 
 
 class EOVariableModel(BaseModel):
-    dtype: str
-    dims: List[str]
-    attrs: Dict[str, "AttributeModel"] = Field(default_factory=dict)
+    dtype: Optional[str] = None
+    dims: Optional[List[str]] = None
+    attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema
     attrs_schema: Optional[Dict[str, Any]] = None
     required: bool = True
 
     @field_validator("dtype", mode="before")
-    def normalize_dtype(cls, v: Any) -> str:
-        return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v)
+    def normalize_dtype(cls, v: Any) -> Optional[str]:
+        return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
 
 
 class EOProductModel(BaseModel):
-    product_type_regex: str
-    variables: Dict[str, "EOVariableModel"] = Field(default_factory=dict)
-    attrs: Dict[str, "AttributeModel"] = Field(default_factory=dict)
+    product_type_regex: str = ".*"
+    variables: Optional[Dict[str, "EOVariableModel"]] = None
+    attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema
     attrs_schema: Optional[Dict[str, Any]] = None
     required: bool = True
@@ -315,7 +315,7 @@ def validate_product_against_model(
     for var in product.walk():
         if isinstance(var, EOVariable):
             var_list.append(var.path)
-            if var.path in model.variables:
+            if model.variables is not None and var.path in model.variables:
                 validate_variable(var, model.variables[var.path], mode, out_anomalies, logger)
 
             elif mode == "EXACT":
@@ -326,14 +326,15 @@ def validate_product_against_model(
                     logger,
                 )
     if mode == "EXACT" or mode == "AT_LEAST":
-        for var_path, var_constraint in model.variables.items():
-            if var_path not in var_list and var_constraint.required:
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Variable {var_path} not found in product {product.name}",
-                    logger,
-                )
+        if model.variables is not None:
+            for var_path, var_constraint in model.variables.items():
+                if var_path not in var_list and var_constraint.required:
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Variable {var_path} not found in product {product.name} but defined in model",
+                        logger,
+                    )
     validate_attrs_schema(product, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_list(product, model.attrs, mode, out_anomalies, logger)
 
@@ -345,14 +346,14 @@ def validate_variable(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    if str(variable.dtype) != model.dtype:
+    if model.dtype is not None and str(variable.dtype) != model.dtype:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
             f"Wrong dtype detected on variable {variable.name}: {variable.dtype} != {model.dtype}",
             logger,
         )
-    if list(variable.dims) != model.dims:
+    if model.dims is not None and list(variable.dims) != model.dims:
         append_to_anomalies(
             out_anomalies,
             "MODEL",
@@ -417,25 +418,30 @@ def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
 
 def model_to_product(model: EOProductModel) -> EOProduct:
 
+    attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOProduct(
         product_type=model.product_type_regex,
         name="TOBEDEFINED",
-        attrs=nested_dict_from_paths(list(model.attrs.keys())),
+        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
     )
-    for gr_name, constraint in model.variables.items():
-
-        result[gr_name] = EOVariable(
-            dims=tuple(constraint.dims),
-            data=da.zeros([50] * len(constraint.dims), dtype=constraint.dtype, chunks=[10] * len(constraint.dims)),
-        )
-        var = result[gr_name]
-        var_parent = var.parent
-        if isinstance(var, EOVariable) and isinstance(var_parent, EOGroup):
-            for dim in constraint.dims:
-                var_parent[dim] = EOVariable(
-                    dims=(dim,),
-                    data=da.arange(50, dtype="int16", chunks=(10,)),
-                )
-            var.assign_coords({dim: var_parent[dim] for dim in constraint.dims})
+    if model.variables is not None:
+        for gr_name, constraint in model.variables.items():
+            dims_to_use = tuple(constraint.dims) if constraint.dims is not None else tuple()
+            size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
+            chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
+            dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
+            result[gr_name] = EOVariable(
+                dims=dims_to_use,
+                data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
+            )
+            var = result[gr_name]
+            var_parent = var.parent
+            if isinstance(var, EOVariable) and isinstance(var_parent, EOGroup):
+                for dim in dims_to_use:
+                    var_parent[dim] = EOVariable(
+                        dims=(dim,),
+                        data=da.arange(50, dtype="int16", chunks=(10,)),
+                    )
+                var.assign_coords({dim: var_parent[dim] for dim in dims_to_use})
 
     return result

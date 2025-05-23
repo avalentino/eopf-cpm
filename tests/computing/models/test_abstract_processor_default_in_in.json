@@ -1,5 +1,7 @@
 {
     "product_type_regex": ".*",
     "variables": {},
-    "attrs": {}
+    "attrs": {
+        "machnbidulechouette": {}
+    }
 }

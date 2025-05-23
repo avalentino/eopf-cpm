@@ -669,9 +669,10 @@ class EOProcessorWorkFlow:
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
         )
         if not validate or not unit_description.validate:
-            unit_outputs = unit_description.processing_unit.run(
+            unit_outputs = unit_description.processing_unit.run_validating(
                 inputs=unit_inputs,
                 adfs=unit_adfs,
+                validation_mode=ValidationMode.STRUCTURE,
                 **unit_description.parameters,
             )
         else:

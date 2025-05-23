@@ -19,8 +19,11 @@ homogeneous API implementing advanced parallelism features whatever the executio
 from eopf.computing.abstract import (
     ADF,
     AuxiliaryDataFile,
+    DataType,
     EOProcessingStep,
     EOProcessingUnit,
+    MappingAuxiliary,
+    MappingDataType,
 )
 from eopf.computing.breakpoint import declare_as_breakpoint, eopf_breakpoint_decorator
 from eopf.computing.overlap import map_overlap
@@ -28,7 +31,10 @@ from eopf.computing.overlap import map_overlap
 __all__ = [
     "EOProcessingStep",
     "EOProcessingUnit",
+    "MappingDataType",
+    "DataType",
     "AuxiliaryDataFile",
+    "MappingAuxiliary",
     "ADF",
     "eopf_breakpoint_decorator",
     "declare_as_breakpoint",

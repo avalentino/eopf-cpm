@@ -2,7 +2,7 @@ import re
 from logging import Logger
 from typing import Any, Callable, Dict, List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath, load_json_file
@@ -127,10 +127,10 @@ def check_eocontainer_validity(container: EOContainer, out_anomalies: List[Anoma
 
 
 class EOContainerModel(BaseModel):
-    container_type_regex: str
-    sub_products: Dict[str, "EOProductModel"] = Field(default_factory=dict)
-    sub_containers: Dict[str, "EOContainerModel"] = Field(default_factory=dict)
-    attrs: Dict[str, "AttributeModel"] = Field(default_factory=dict)
+    container_type_regex: str = ".*"
+    sub_products: Optional[Dict[str, "EOProductModel"]] = None
+    sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
+    attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema
     attrs_schema: Optional[Dict[str, Any]] = None
     required: bool = True
@@ -163,11 +163,12 @@ def validate_container_against_model(
     for name, element in container.items():
         if isinstance(element, EOProduct):
             found = False
-            for name_regex, product_model in model.sub_products.items():
-                if re.fullmatch(name_regex, name):
-                    found = True
-                    product_regex_matched.append(name_regex)
-                    validate_product_against_model(element, product_model, mode, out_anomalies, logger)
+            if model.sub_products is not None:
+                for name_regex, product_model in model.sub_products.items():
+                    if re.fullmatch(name_regex, name):
+                        found = True
+                        product_regex_matched.append(name_regex)
+                        validate_product_against_model(element, product_model, mode, out_anomalies, logger)
             if mode == "EXACT" and not found:
                 append_to_anomalies(
                     out_anomalies,
@@ -177,11 +178,12 @@ def validate_container_against_model(
                 )
         if isinstance(element, EOContainer):
             found = False
-            for name_regex, container_model in model.sub_containers.items():
-                if re.fullmatch(name_regex, name):
-                    found = True
-                    container_regex_matched.append(name_regex)
-                    validate_container_against_model(element, container_model, mode, out_anomalies, logger)
+            if model.sub_containers is not None:
+                for name_regex, container_model in model.sub_containers.items():
+                    if re.fullmatch(name_regex, name):
+                        found = True
+                        container_regex_matched.append(name_regex)
+                        validate_container_against_model(element, container_model, mode, out_anomalies, logger)
             if mode == "EXACT" and not found:
                 append_to_anomalies(
                     out_anomalies,
@@ -190,22 +192,25 @@ def validate_container_against_model(
                     logger,
                 )
     if mode == "EXACT" or mode == "AT_LEAST":
-        for name_regex, product_model in model.sub_products.items():
-            if name_regex not in product_regex_matched and product_model.required:
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Sub-product regex '{name_regex}' not found in container '{container.name}' while required",
-                    logger,
-                )
-        for name_regex, container_model in model.sub_containers.items():
-            if name_regex not in container_regex_matched and container_model.required:
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Sub-container regex '{name_regex}' not found in container '{container.name}' while required",
-                    logger,
-                )
+        if model.sub_products is not None:
+            for name_regex, product_model in model.sub_products.items():
+                if name_regex not in product_regex_matched and product_model.required:
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Sub-product regex '{name_regex}' not found in container "
+                        f"'{container.name}' while required",
+                        logger,
+                    )
+        if model.sub_containers is not None:
+            for name_regex, container_model in model.sub_containers.items():
+                if name_regex not in container_regex_matched and container_model.required:
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Sub-container regex '{name_regex}' not found in container '{container.name}' while required",
+                        logger,
+                    )
     validate_attrs_schema(container, model.attrs_schema, mode, out_anomalies, logger)
     validate_attrs_list(container, model.attrs, mode, out_anomalies, logger)
 
@@ -272,15 +277,17 @@ def container_to_model_json_file(container: EOContainer, filepath: AnyPath) -> N
 
 
 def model_to_container(model: EOContainerModel) -> EOContainer:
-
+    attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOContainer(
         name="TOBEDEFINED",
-        attrs=nested_dict_from_paths(list(model.attrs.keys())),
+        attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
         type=model.container_type_regex,
     )
-    for product_name, constraint in model.sub_products.items():
-        result[product_name] = model_to_product(constraint)
-    for container_name, container_constraint in model.sub_containers.items():
-        result[container_name] = model_to_container(container_constraint)
+    if model.sub_products is not None:
+        for product_name, constraint in model.sub_products.items():
+            result[product_name] = model_to_product(constraint)
+    if model.sub_containers is not None:
+        for container_name, container_constraint in model.sub_containers.items():
+            result[container_name] = model_to_container(container_constraint)
 
     return result

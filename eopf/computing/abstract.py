@@ -63,8 +63,6 @@ class EOProcessingBase(ABC):
     Define base functionalities for all processing elements such as identifier and representation
     """
 
-    PROCESSOR_NAME = ""
-
     @property
     def identifier(self) -> Any:
         """Identifier of the processing step"""
@@ -136,7 +134,12 @@ class EOProcessingUnit(EOProcessingBase):
     """
 
     # To be overloaded if needed
+    PROCESSOR_NAME = ""
     DEFAULT_MODE = "default"
+    MODES = [DEFAULT_MODE]
+    MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: []}
+    MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
+    OUTPUT_PRODUCTS: dict[str, list[str]] = {DEFAULT_MODE: []}
 
     @classmethod
     def get_available_modes(cls) -> List[str]:
@@ -147,7 +150,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The list of processor's mode
         """
-        return [cls.DEFAULT_MODE]
+        return cls.MODES
 
     @classmethod
     def get_default_mode(cls) -> str:
@@ -215,7 +218,7 @@ class EOProcessingUnit(EOProcessingBase):
         the list of mandatory products to be provided
         """
         mode = cls._regularize_mode(mode)
-        return []
+        return cls.MANDATORY_INPUTS[mode]
 
     @classmethod
     def get_mandatory_adf_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
@@ -236,7 +239,7 @@ class EOProcessingUnit(EOProcessingBase):
         the list of mandatory ADFs to be provided
         """
         mode = cls._regularize_mode(mode)
-        return []
+        return cls.MANDATORY_ADFS[mode]
 
     @classmethod
     def get_provided_output_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
@@ -254,9 +257,9 @@ class EOProcessingUnit(EOProcessingBase):
 
         """
         mode = cls._regularize_mode(mode)
-        return []
+        return cls.OUTPUT_PRODUCTS[mode]
 
-    def _validate_inputs(self, inputs: MappingDataType, mode: Optional[str] = None, **kwargs: Any) -> None:
+    def _validate_inputs_model(self, inputs: MappingDataType, mode: Optional[str] = None, **kwargs: Any) -> None:
         mode = self._regularize_mode(mode)
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(mode=mode, **kwargs)):
             raise Exception(
@@ -265,8 +268,19 @@ class EOProcessingUnit(EOProcessingBase):
             )
         self._validate_mapping_data_type(inputs, mode, "in")
 
+    def _validate_outputs_model(self, products: MappingDataType, mode: Optional[str] = None) -> None:
+        """Verify that the given products are valid.
+
+        If the product is invalid, raise an exception.
+
+        See Also
+        --------
+        eopf.product.EOProduct.validate
+        """
+        mode = self._regularize_mode(mode)
+        self._validate_mapping_data_type(products, mode, "out")
+
     def _validate_mapping_data_type(self, inputs: MappingDataType, mode: str, prefix: str = "in") -> None:
-        # TODO : only product validation for now
         for input_name, input in inputs.items():
             model_file_path = AnyPath(
                 os.path.join(
@@ -338,6 +352,8 @@ class EOProcessingUnit(EOProcessingBase):
         """
         Abstract method to provide an interface for algorithm implementation
 
+        Warn : Should not be used in production as it doesn't validate anything
+
         Parameters
         ----------
         inputs: Mapping[str,DataType]
@@ -383,7 +399,7 @@ class EOProcessingUnit(EOProcessingBase):
         """
         mode = self._regularize_mode(mode)
         # verify that the input list is complete and valid
-        self._validate_inputs(inputs, mode=mode, **kwargs)
+        self._validate_inputs_model(inputs, mode=mode, **kwargs)
         # verify that the input list is complete
         if adfs is not None and not all(i in adfs.keys() for i in self.get_mandatory_adf_list(mode=mode, **kwargs)):
             raise MissingArgumentError(
@@ -394,11 +410,11 @@ class EOProcessingUnit(EOProcessingBase):
             result_product = self.run(inputs, adfs, mode=mode, **kwargs)
         else:
             result_product = self.run(inputs, mode=mode, **kwargs)
-        self._validate_output_products(result_product, validation_mode)
-        self._validate_mapping_data_type(result_product, mode, "out")
+        self._validate_outputs_model(result_product, mode)
+        self._validate_outputs(result_product, validation_mode)
         return result_product
 
-    def _validate_output_products(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
+    def _validate_outputs(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
         """Verify that the given product is valid.
 
         If the product is invalid, raise an exception.
@@ -408,10 +424,10 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         for p in products.items():
-            # Can't validate a datatree
-            if isinstance(p[1], (EOProduct, EOContainer)):
-                p[1].validate(validation_mode)
-            elif isinstance(p[1], Iterable):
-                for pp in p[1]:
+            # input is a list of products
+            if isinstance(p, Iterable) and not isinstance(p, (EOProduct, EOContainer, DataTree)):
+                for pp in p:
                     if isinstance(pp, (EOProduct, EOContainer)):
                         pp.validate(validation_mode)
+            elif isinstance(p[1], (EOProduct, EOContainer)):
+                p[1].validate(validation_mode)

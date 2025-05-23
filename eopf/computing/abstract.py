@@ -337,6 +337,9 @@ class EOProcessingUnit(EOProcessingBase):
         else:
             return
         if len(out_anom) != 0:
+            logger = EOLogging().get_logger("eopf.computing.processing_unit")
+            for anom in out_anom:
+                logger.error(f"Anom : {anom.category} : {anom.description}")
             raise ValueError(
                 f"Input product for '{input_name}' : '{input.name}' is not valid against schema {model_file_path.path}",
             )

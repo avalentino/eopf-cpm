@@ -296,21 +296,22 @@ def validate_product_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    if product.product_type is None:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            "Input product type is None",
-            logger,
-        )
-    elif not re.fullmatch(model.product_type_regex, product.product_type):
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"Wrong product type detected on product {product.product_type} "
-            f"doesn't match {model.product_type_regex} on product {product.name}",
-            logger,
-        )
+    if model.product_type_regex != ".*":
+        if product.product_type is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                "Input product type is None",
+                logger,
+            )
+        elif not re.fullmatch(model.product_type_regex, product.product_type):
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong product type detected on product {product.product_type} "
+                f"doesn't match {model.product_type_regex} on product {product.name}",
+                logger,
+            )
     var_list = []
     for var in product.walk():
         if isinstance(var, EOVariable):

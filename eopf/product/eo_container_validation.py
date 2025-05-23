@@ -143,21 +143,22 @@ def validate_container_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    if container.container_type is None:
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            "Input container type is None",
-            logger,
-        )
-    elif not re.fullmatch(model.container_type_regex, container.container_type):
-        append_to_anomalies(
-            out_anomalies,
-            "MODEL",
-            f"Wrong container type detected on product '{container.container_type}' "
-            f"doesn't match '{model.container_type_regex}'",
-            logger,
-        )
+    if model.container_type_regex != ".*":
+        if container.container_type is None:
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                "Input container type is None",
+                logger,
+            )
+        elif not re.fullmatch(model.container_type_regex, container.container_type):
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Wrong container type detected on product '{container.container_type}' "
+                f"doesn't match '{model.container_type_regex}'",
+                logger,
+            )
     product_regex_matched = []
     container_regex_matched = []
     for name, element in container.items():

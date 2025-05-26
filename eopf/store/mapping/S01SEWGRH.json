@@ -114,7 +114,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -282,7 +282,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -345,7 +345,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which replica information applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -577,7 +577,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "reference replica azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -681,7 +681,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -832,7 +832,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1066,7 +1066,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1130,7 +1130,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1261,7 +1261,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1302,7 +1302,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero-doppler azimuth time at which parameters apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1435,7 +1435,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1487,7 +1487,7 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseVectoRanger#azimuthTime",
                 "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
@@ -1497,7 +1497,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1518,28 +1518,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#line",
-                "target_path": "coords:noise_range:line",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1560,7 +1539,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1571,8 +1550,8 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
-                "target_path": "coords:noise_range:pixel",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
+                "target_path": "coords:noise_range:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1580,13 +1559,12 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "pixel",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "long_name": "line",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1603,7 +1581,29 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "pixel"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
+                "target_path": "coords:noise_range:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "pixel",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
@@ -1615,7 +1615,7 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
                 "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
@@ -1823,7 +1823,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which calibration vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -2017,7 +2017,7 @@
         },
         "types": {
             "datetime": {
-                "name": "datetime64[us]",
+                "name": "datetime64[ns]",
                 "default_value": 0
             },
             "float": {

@@ -23,6 +23,17 @@
             }
         },
         {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
             "source_path": "manifest.safe",
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",
@@ -1550,7 +1561,7 @@
                     },
                     "dimensions": [
                         "swath",
-                        "azimuth_time"
+                        "line"
                     ]
                 }
             }
@@ -1590,11 +1601,11 @@
                     "attributes": {
                         "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "swath azimuth_time"
+                        "dimensions": "swath line"
                     },
                     "dimensions": [
                         "swath",
-                        "azimuth_time"
+                        "line"
                     ]
                 }
             }
@@ -2199,6 +2210,10 @@
             }
         ],
         "assets": {}
+    },
+    "stac_discovery_annotation": {
+        "detectionPerformed": "imageAnnotation/processingInformation/detectionPerformed",
+        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed"
     },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",

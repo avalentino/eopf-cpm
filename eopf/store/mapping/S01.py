@@ -448,8 +448,11 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
-                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                            container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                            if "azimuth_time" in var.data.coords:
+                                splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
+                                container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                            else:
+                                container_data[product_burst_name]["quality"][group_name][var_name] = var.data
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")

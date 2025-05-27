@@ -1464,177 +1464,126 @@
             }
         },
         {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector#azimuthTime",
-            "target_path": "coords:noise_range:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "dtype": "<M8[us]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
+                "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseVectorList/noiseVector#azimuthTime",
-            "target_path": "coords:noise_range:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "dtype": "<M8[us]",
-                    "dimensions": "azimuth_time"
-                },
-                "dimensions": [
-                    "azimuth_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector[1]#pixel",
-            "target_path": "coords:noise_range:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time at which noise vector applies",
+                        "dtype": "<M8[us]",
+                        "dimensions": "azimuth_time"
+                    },
                     "dimensions": [
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
-                },
-                "scale": {
-                    "basepath": "@#copy{'map':'<URL>'}#@",
-                    "relpath": "@#find{'product_url': '<URL>','pattern':'annotation/s1.*001\\.xml'}#@",
-                    "spacing": "imageInformation/rangePixelSpacing",
-                    "n_lines": "imageInformation/numberOfLines"
-                },
-                "attributes": {
-                    "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                    "dtype": "<f8",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseVectorList/noiseVector[1]#pixel",
-            "target_path": "coords:noise_range:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
-                    "dimensions": [
-                        "slant_range_time"
-                    ]
-                },
-                "scale": {
-                    "basepath": "@#copy{'map':'<URL>'}#@",
-                    "relpath": "@#find{'product_url': '<URL>','pattern':'annotation/s1.*001\\.xml'}#@",
-                    "spacing": "imageInformation/rangePixelSpacing",
-                    "n_lines": "imageInformation/numberOfLines"
-                },
-                "attributes": {
-                    "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                    "dtype": "<f8",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseRangeVectorList/noiseRangeVector[1]#pixel",
-            "target_path": "coords:noise_range:pixel",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
-                    "dimensions": [
-                        "slant_range_time"
-                    ]
-                },
-                "attributes": {
-                    "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                    "dtype": "<u4",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
-            }
-        },
-        {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseVectorList/noiseVector[1]#pixel",
-            "target_path": "coords:noise_range:pixel",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
-                    "dimensions": [
-                        "slant_range_time"
-                    ]
-                },
-                "attributes": {
-                    "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
-                    "dtype": "<u4",
-                    "dimensions": "slant_range_time"
-                },
-                "dimensions": [
-                    "slant_range_time"
-                ]
+                }
             }
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
-                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
+                "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "coords_namespace": "noise_range",
                 "transform": {
                     "attributes": {
-                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                        "dtype": "<f4",
+                        "long_name": "zero doppler azimuth time at which noise vector applies",
+                        "dtype": "<M8[us]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "slant_range_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [
@@ -1653,7 +1602,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "noise_range",
+                "coords_namespace": "noise_range_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
@@ -1668,58 +1617,178 @@
             }
         },
         {
-            "source_path": "annotation/calibration/noise-s1*001.xml:noiseAzimuthVectorList/noiseAzimuthVector#line",
-            "target_path": "coords:noise_azimuth:line",
-            "accessor_id": "xmlsinglefile",
-            "is_optional": true,
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "squeeze": {
-                    "axis": [
-                        0
-                    ],
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "noise_range_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "dtype": "<f4",
+                        "dimensions": "azimuth_time slant_range_time"
+                    },
                     "dimensions": [
-                        "line"
+                        "azimuth_time",
+                        "slant_range_time"
                     ]
-                },
-                "attributes": {
-                    "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
-                    "dtype": "<u4",
-                    "dimensions": "line"
-                },
-                "dimensions": [
-                    "line"
-                ]
+                }
             }
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector[1]#noiseAzimuthLut",
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#line",
+                "target_path": "coords:noise_azimuth_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
+                        "dtype": "<i4",
+                        "dimensions": "swath azimuth_time"
+                    },
+                    "dimensions": [
+                        "swath",
+                        "line"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#swath",
+                "target_path": "coords:noise_azimuth_{{product_name}}:swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "Swath",
+                        "dtype": "U3",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
                 "target_path": "{{product_name}}/quality/noise_azimuth/noise_azimuth_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "noise_azimuth",
+                "coords_namespace": "noise_azimuth_{{product_name}}",
                 "transform": {
-                    "squeeze": {
-                        "axis": [
-                            0
-                        ],
-                        "dimensions": [
-                            "line"
-                        ]
-                    },
                     "attributes": {
                         "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "line"
+                        "dimensions": "swath line"
                     },
                     "dimensions": [
+                        "swath",
                         "line"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
                     ]
                 }
             }

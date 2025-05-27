@@ -12,38 +12,54 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import datetime
 from re import search
-from typing import Any, List
+from typing import Any, List, Optional
 
 import lxml.etree
 import numpy
 
+from eopf.common import date_utils, xml_utils
 from eopf.exceptions import FormattingError
 from eopf.logging import EOLogging
 
 from .abstract import EOAbstractXMLFormatter
 
 
-class ToDatetimeS02(EOAbstractXMLFormatter):
+class ToDatetime(EOAbstractXMLFormatter):
     """Formatter for the datetime attribute compliant with the stac standard"""
 
     # docstr-coverage: inherited
-    name = "to_datetime_s02"
+    name = "to_datetime"
 
-    def _format(self, input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Optional[str]:
         """
         The datetime retrived from the product from XML search, the datetime STAC attribute
-        should contain the middle time between the start_datetime and the end_datetime
+        should contain the middle time between the start_datetime and the end_datetime.
+
+        Return the time formatted according to ISO with the UTC offset attached,
+        giving a full format of 'YYYY-MM-DDTHH:MM:SS.mmmmmm+HH:MM'.
+        The fractional part is omitted if self.microsecond == 0.
         """
-        tag_start, tag_stop = "PRODUCT_START_TIME", "PRODUCT_STOP_TIME"
-        children = {elt.tag: elt.text for elt in input[0].iterchildren([tag_start, tag_stop])}
-        # will raise ValueError if str(None), of KeyError if not set
-        d1 = datetime.datetime.fromisoformat(str(children[tag_start]))
-        d2 = datetime.datetime.fromisoformat(str(children[tag_stop]))
-        delta = d2 - d1
-        middle = d1 + 0.5 * delta
-        return datetime.datetime.isoformat(middle)
+        # map children content (text value) to tag names without namespace URIs
+        children = {xml_utils.xml_local_name(elt): elt.text for elt in xpath_input}
+        candidates = [
+            ["startTime", "stopTime"],  # S01 & S03 tag
+            ["PRODUCT_START_TIME", "PRODUCT_STOP_TIME"],  # S02 tag (Product_Info)
+            ["DATASTRIP_SENSING_START", "DATASTRIP_SENSING_STOP"],  # S02 tag (Datastrip_Time_Info)
+        ]
+        for tag_start, tag_stop in candidates:
+            if tag_start in children and tag_stop in children:
+                start = children[tag_start]
+                stop = children[tag_stop]
+                if start is not None and stop is not None and len(start) > 1 and len(stop) > 1:
+                    return date_utils.stac_iso8601(
+                        date_utils.middle_date(date_utils.force_utc_iso8601(start), date_utils.force_utc_iso8601(stop)),
+                    )
+                else:
+                    self._logger.warning("datetime: empty text, can not compute middle time")
+
+        self._logger.warning("datetime: tag not found, can not compute middle time")
+        return None
 
 
 class ToBands(EOAbstractXMLFormatter):

@@ -319,41 +319,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.slc.attrs,
             )
 
-            # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                noise_azimuth = product.quality.noise_azimuth.data.compute()
-                noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
-                    first_azimuth_time=noise_azimuth.first_azimuth_line,
-                    last_azimuth_time=noise_azimuth.last_azimuth_line,
-                    first_range_sample=noise_azimuth.first_range_sample,
-                    last_range_sample=noise_azimuth.last_range_sample,
-                )
-                product.quality["noise_azimuth"] = EOGroup(
-                    variables=dict(
-                        noise_azimuth_lut=EOVariable(
-                            data=noise_azimuth_lut_with_coords,
-                            attrs=noise_azimuth.noise_azimuth_lut.attrs,
-                        ),
-                    ),
-                    attrs=noise_azimuth.attrs,
-                )
-
-            # quality/noise_range
-            idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
-            noise_range_slant_range_time = np.where(idx_mask >= 0, slant_range_time[idx_mask], -1)
-            product.quality.noise_range["noise_range_lut"] = EOVariable(
-                data=product.quality.noise_range.noise_range_lut.data.assign_coords(
-                    slant_range_time_coord=(
-                        ("azimuth_time", "slant_range_time"),
-                        noise_range_slant_range_time,
-                    ),
-                    pixel=(
-                        ("azimuth_time", "slant_range_time"),  # should be the same for all rows
-                        idx_mask,
-                    ),
-                ),
-                attrs=product.quality.noise_range.noise_range_lut.attrs,
-            )
+            prepare_quality_noise(product, slant_range_time, "slant_range_time")
 
             # gcp
             for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):

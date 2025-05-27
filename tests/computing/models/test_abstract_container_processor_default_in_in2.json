@@ -1,0 +1,11 @@
+{
+    "container_type_regex": ".*",
+    "sub_products": {
+        ".*": {
+            "product_type_regex": ".*",
+            "variables": {},
+            "attrs": {}
+        }
+    },
+    "attrs": {}
+}

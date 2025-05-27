@@ -246,11 +246,11 @@ xml formatters
     [
         (
             "to_bands(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
-            [0, 1],
+            ["b00", "b01"],
         ),
         (
             "to_detectors(n1:Geometric_Info/Tile_Angles/Viewing_Incidence_Angles_Grids)",
-            [1, 2],
+            ["d01", "d02"],
         ),
     ],
 )
@@ -268,6 +268,33 @@ def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
         )
         print(formatter.format(xpath_results))
         assert formatter.format(xpath_results) == result
+
+
+@pytest.mark.unit
+def test_xml_datetime_formatter():
+    root = xml_utils.etree.fromstring(
+        b"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<n1:Level-2A_User_Product
+  xmlns:n1="https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd">
+  <n1:General_Info>
+    <Product_Info>
+      <PRODUCT_START_TIME>2024-08-26T10:25:59.024Z</PRODUCT_START_TIME>
+      <PRODUCT_STOP_TIME>2024-08-26T10:42:42.123Z</PRODUCT_STOP_TIME>
+    </Product_Info>
+  </n1:General_Info>
+</n1:Level-2A_User_Product>""",
+    )
+    name, formatter, subpath = EOFormatterFactory().get_formatter("to_datetime_s02(n1:General_Info/Product_Info)")
+    assert name == "to_datetime_s02"
+    xpath_results = xml_utils.get_xpath_results(
+        root,
+        subpath,
+        namespaces=root.nsmap,
+    )
+    result = formatter.format(xpath_results)
+    assert result == "2024-08-26T10:34:20.573500+00:00"
 
 
 @pytest.mark.unit

@@ -82,7 +82,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "measurement data set for SLC sub-swath",
-                        "dtype": "<c4",
+                        "dtype": "<c8",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [

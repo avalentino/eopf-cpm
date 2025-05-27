@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
+`2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
+eopf-cpm last release: `2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,23 +35,27 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
+Current release should be treated as a beta release, since futher corrections on the mappings are in progress; to be released in 2.5.9 and 2.6.0.
+
 Evolution since previous version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Content of the release:**
 
-- update of Sentinel-1 mappings, including STAC, for all Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
-- update of Sentinel-2 conversion code, including STAC, for all Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
-- update of Sentinel-3 mappings, including STAC, for all OLCI Level-1 and Level-2 products: see MR `844 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/844>`_
-- define mandatory STAC metadata: see issue `724 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/724>`_
-- triggering : handle exit codes + error handling strategy: see issue `721 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/721>`_
-- add license header in all files: see issue `720 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/720>`_
-- provide retro-compatibility for products created with version 2.5.1: see issue `717 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/717>`_
-- error of missing RFI annotation data in S-1 IW GRDH scene: see issue `709 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/709>`_
-- move back merging tools to CPM: `702 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/702>`_
-- correct misconceptions regarding Cloud Optimized GeoTIFF (COG): see issue `700 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/700>`_
-- insert verifications with official STAC schemas in EOQC: see issue `688 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/688>`_
-- investigate why flit doesn't find the version from git: see issue `674 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/674>`
+
+- fix Sentinel-1 L2 OCN conversion: see MR `854 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/854>`_
+- update of Sentinel-3 SLSTR RBT/FRP/LST mappings: see MR `853 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/853>`_
+- update of Sentinel-2 L1C/L2A mappings: see MR `849 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/849>`_
+- Update product types table in PDFS: see MR `847 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/847>`_
+- align Zarr library version with Asgard: see issue `742 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/742>`_
+- add changelog in pypi page: `739 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/739>`_
+- missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products: see issue `736 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/736>`_
+- monitor dask cluster health: see issue `734 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/734>`_
+- add external path to import in payload external modules: see issue `732 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/732>`_
+- add proper testing on the to_datatree and from_datatree feature: see issue `713 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/713>`_
+- datetime value of 'null' must be without double quotes: see issue `643 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/643>`_
+- Publish to pytest pypi in CI/CD for tags: see issue `676 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/676>`_
+- S1 OCN and S2 L1C conversions error: see issue `620 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/620>`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 

@@ -46,6 +46,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -58,6 +59,7 @@ class EOExtractRoiUnit(EOProcessingUnit):
             The products from which we want to extract the region of interest.
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
+        mode: mode to select
         kwargs: Any
 
 
@@ -86,6 +88,7 @@ class EORechunkingUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -99,6 +102,8 @@ class EORechunkingUnit(EOProcessingUnit):
 
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
+
+        mode: mode to select
 
         chunks: Dict
             new chunks to be applied : {'rows':1000,'columns' : -1}
@@ -154,6 +159,7 @@ class EOConstantUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -166,6 +172,8 @@ class EOConstantUnit(EOProcessingUnit):
 
         adfs: Mapping[str,AuxiliaryDataFile]
             all the ADFs needed to process
+
+        mode: mode to select
 
         value: np.float64
             constant value of the new variable to add.
@@ -206,6 +214,7 @@ class EODummyUnit(EOProcessingUnit):
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         """
@@ -215,6 +224,7 @@ class EODummyUnit(EOProcessingUnit):
             The product that is going to be modified.
         adfs: Optional[MappingAuxiliary]
             all the ADFs needed to process
+        mode: mode to select
         kwargs: Any
 
         Returns

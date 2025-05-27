@@ -144,10 +144,19 @@ class EOZarrStore(EOProductStore):
             cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
             if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
                 xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
+                # for some reason decode_cf removes coordinates atrribute
+                # which we need to correctly assign secondary coords
+                if "coordinates" in cur_var.attrs:
+                    xds["time"].attrs["coordinates"] = cur_var.attrs["coordinates"]
                 dataset[var_name] = xds["time"]
 
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
+
+        if XARRAY_FILL_VALUE in dataset[var_name].attrs and np.isnan(dataset[var_name].attrs[XARRAY_FILL_VALUE]):
+            # open_zarr with decode_cf=False will add a default _FillValue=nan
+            # even if there is no fill_value necessary
+            del dataset[var_name].attrs[XARRAY_FILL_VALUE]
 
         # deserialise eov from xarray.dataarray
         eov_attrs = dataset[var_name].attrs.pop(ZARR_EOV_ATTRS, {})

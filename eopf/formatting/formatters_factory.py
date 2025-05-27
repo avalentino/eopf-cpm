@@ -66,6 +66,7 @@ class EOFormatterFactory(object):
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToBoolInt,
+                ToDatetimeS02,
                 ToDetectors,
                 ToList,
                 ToListFloat,
@@ -80,6 +81,7 @@ class EOFormatterFactory(object):
                 ToSarPolarizations,
                 ToSatOrbitState,
                 ToSciDOI,
+                ToUTMZone,
             )
 
             self.register_formatter(ToStr)
@@ -90,6 +92,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
             self.register_formatter(ToBbox)
+            self.register_formatter(ToDatetimeS02)
             self.register_formatter(ToGeoJson)
             self.register_formatter(ToInt)
             self.register_formatter(Text)
@@ -114,6 +117,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToProviders)
             self.register_formatter(ToPlatform)
             self.register_formatter(ToSarPolarizations)
+            self.register_formatter(ToUTMZone)
         else:
             # to implement another logic of importing formatters
             pass

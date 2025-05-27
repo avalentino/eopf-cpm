@@ -21,7 +21,7 @@ classifiers = [
 requires-python = ">=3.11"
 dependencies = [
     "python-multipart >= 0.0.17", # deps-sec
-    "cryptography >= 42.0.6", # deps-sec
+    "cryptography >= 44.0.2", # deps-sec
     "aiohttp >= 3.10.11", # deps-sec
     "aiobotocore >= 2.7.1", # deps-sec
     "certifi >= 2024.07.4", # deps-sec
@@ -40,7 +40,7 @@ dependencies = [
     "xarray ==2024.11.0",
     "netcdf4 ==1.7.2",
     "numpy ==2.2.4",
-    "zarr ==2.18.1",
+    "zarr ==2.18.4",
     "fsspec ==2024.5.0",
     "lxml ==4.9.4",
     "eccodes ==1.7.1",
@@ -180,7 +180,7 @@ kafka-consumer = "eopf.cli.services.kafka_server:EOKafkaServer"
 qualitycontrol = "eopf.cli.cli_qualitycontrol_triggers:EOCLIQualityControlTrigger"
 merge = "eopf.cli.cli_merge:EOCLIMerge"
 convert = "eopf.cli.cli_convert:EOCLIConvert"
-
+model = "eopf.cli.cli_model:EOCLIModel"
 
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"

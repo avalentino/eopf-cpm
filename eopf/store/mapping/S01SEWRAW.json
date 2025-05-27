@@ -55,7 +55,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s1-level0:frameSet/s1-level0:frame/s1-level0:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/s1-level0:frameSet/s1-level0:frame/s1-level0:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/s1-level0:acquisitionPeriod/s1-level0:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/@stop)",

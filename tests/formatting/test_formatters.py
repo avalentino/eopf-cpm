@@ -271,9 +271,40 @@ def test_xml_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result: Any):
 
 
 @pytest.mark.unit
-def test_xml_datetime_formatter():
-    root = xml_utils.etree.fromstring(
-        b"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+@pytest.mark.parametrize(
+    "xml_string, formatter_path, result",
+    [
+        (
+            b"""<?xml version="1.0" encoding="UTF-8"?>
+<xfdu:XFDU version="esa/safe/sentinel-1.0/sentinel-1/sar/level-0/standard/ewdp"
+   xmlns:s1="http://www.esa.int/safe/sentinel-1.0/sentinel-1"
+   xmlns:s1sar="http://www.esa.int/safe/sentinel-1.0/sentinel-1/sar"
+   xmlns:xfdu="urn:ccsds:schema:xfdu:1">
+   <metadataSection>
+      <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+         <metadataWrap mimeType="text/xml" vocabularyName="SAFE" textInfo="Acquisition Period">
+            <xmlData>
+               <acquisitionPeriod xmlns="http://www.esa.int/safe/sentinel-1.0">
+                  <startTime>2022-11-11T11:46:57.159065Z</startTime>
+                  <stopTime>2022-11-11T11:47:58.746544Z</stopTime>
+                  <extension>
+                     <s1:timeANX>
+                        <s1:startTimeANX>1760475.1920</s1:startTimeANX>
+                        <s1:stopTimeANX>1822062.6710</s1:stopTimeANX>
+                     </s1:timeANX>
+                  </extension>
+               </acquisitionPeriod>
+            </xmlData>
+         </metadataWrap>
+      </metadataObject>
+   </metadataSection>
+</xfdu:XFDU>""",
+            "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap"
+            "/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "2022-11-11T11:47:27.952805Z",
+        ),
+        (
+            b"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <n1:Level-2A_User_Product
   xmlns:n1="https://psd-15.sentinel2.eo.esa.int/PSD/User_Product_Level-2A.xsd"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -285,16 +316,42 @@ def test_xml_datetime_formatter():
     </Product_Info>
   </n1:General_Info>
 </n1:Level-2A_User_Product>""",
-    )
-    name, formatter, subpath = EOFormatterFactory().get_formatter("to_datetime_s02(n1:General_Info/Product_Info)")
-    assert name == "to_datetime_s02"
-    xpath_results = xml_utils.get_xpath_results(
-        root,
-        subpath,
-        namespaces=root.nsmap,
-    )
-    result = formatter.format(xpath_results)
-    assert result == "2024-08-26T10:34:20.573500+00:00"
+            "to_datetime(n1:General_Info/Product_Info/*[contains(local-name(), '_TIME')])",
+            "2024-08-26T10:34:20.573500Z",
+        ),
+        (
+            b"""<?xml version="1.0" encoding="UTF-8"?>
+<xfdu:XFDU xmlns:xfdu="urn:ccsds:schema:xfdu:1"
+  xmlns:sentinel-safe="http://www.esa.int/safe/sentinel/1.1" xmlns:gml="http://www.opengis.net/gml"
+  xmlns:sentinel3="http://www.esa.int/safe/sentinel/sentinel-3/1.0"
+  xmlns:s3-level0="http://www.esa.int/safe/sentinel/sentinel-3/level-0/1.0"
+  version="esa/safe/sentinel/sentinel-3/level-0/1.0">
+  <metadataSection>
+    <metadataObject ID="acquisitionPeriod" classification="DESCRIPTION" category="DMD">
+      <metadataWrap mimeType="text/xml" vocabularyName="Sentinel-SAFE" textInfo="Acquisition Period">
+        <xmlData>
+          <sentinel-safe:acquisitionPeriod>
+            <sentinel-safe:startTime>2024-01-10T11:27:33.123456Z</sentinel-safe:startTime>
+            <sentinel-safe:stopTime>2024-01-10T13:07:25.789123Z</sentinel-safe:stopTime>
+          </sentinel-safe:acquisitionPeriod>
+        </xmlData>
+      </metadataWrap>
+    </metadataObject>
+  </metadataSection>
+</xfdu:XFDU>""",
+            "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap"
+            "/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "2024-01-10T12:17:29.456290Z",
+        ),
+    ],
+)
+def test_xml_datetime_formatter(xml_string: bytes, formatter_path: str, result: str):
+    root = xml_utils.etree.fromstring(xml_string)
+    name, formatter, subpath = EOFormatterFactory().get_formatter(formatter_path)
+    assert name == formatter_path[: formatter_path.index("(")]
+    xpath_results = xml_utils.get_xpath_results(root, subpath, namespaces=root.nsmap)
+    formatter_result = formatter.format(xpath_results)
+    assert result == formatter_result
 
 
 @pytest.mark.unit

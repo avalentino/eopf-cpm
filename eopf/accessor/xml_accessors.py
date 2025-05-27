@@ -54,7 +54,7 @@ from eopf.formatting.abstract import EOAbstractXMLFormatter, EOListValuesFormatt
 from eopf.formatting.basic_formatters import IsOptional, ToLowerStr
 from eopf.formatting.misc_formatters import Text, ToImageSize
 from eopf.formatting.xml_formatters import (
-    ToDatetimeS02,
+    ToDatetime,
     ToProcessingHistory,
     ToProcessingSoftware,
     ToProductTimeliness,
@@ -1027,7 +1027,7 @@ class XMLManifestAccessor(EOAccessor):
                     "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap...
                     "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData...
                     "properties": {
-                        "datetime": "Text(null)",
+                        "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name(), '_TIME')])",
                         "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
                         "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
                         "created": "n1:General_Info/Product_Info/GENERATION_TIME",
@@ -1401,11 +1401,7 @@ class XMLManifestAccessor(EOAccessor):
                         self.url.path,
                     ),
                 )
-            if formatter_name in [ToDatetimeS02.name]:
-                xml_result = self._get_xml_raw_data(xpath)
-                if len(xml_result) == 1 and isinstance(xml_result[0], lxml.etree._Element):
-                    return formatter.format(xml_result)
-            elif formatter_name == Text.name:
+            if formatter_name == Text.name:
                 return formatter.format(xpath)
             elif formatter_name in [ToProcessingSoftware.name]:
                 try:
@@ -1461,6 +1457,8 @@ class XMLManifestAccessor(EOAccessor):
                 return data
             elif formatter_name == ToImageSize.name:
                 return formatter.format(self._get_nc_data(xpath))
+            elif formatter_name == ToDatetime.name:
+                return formatter.format(self._get_xml_raw_data(xpath))
             # if formatter is defined, return it
             try:
                 xml_data = self._get_xml_data(xpath)

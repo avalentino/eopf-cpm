@@ -366,7 +366,7 @@
         "geometry": "to_geoJson(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
         "bbox": "to_bbox(n1:Quality_Indicators_Info/Quicklook_Info/Footprint/EXT_POS_LIST)",
         "properties": {
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(n1:General_Info/Datastrip_Time_Info/*[contains(local-name(), 'DATASTRIP_SENSING_ST')])",
             "start_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_START",
             "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
             "created": "n1:General_Info/Processing_Info/UTC_DATE_TIME",

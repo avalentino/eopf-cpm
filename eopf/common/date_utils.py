@@ -172,3 +172,27 @@ def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
         time_delta = (end - start) // pd.Timedelta("1microsecond")
         return time_delta
     raise ValueError(f"{date} cannot be converted to an accepted format!")
+
+
+def stac_iso8601(_datetime: datetime.datetime) -> str:
+    """
+    Force _datetime timezone to UTC, convert it to iso format,
+    then replace '+00:00' by 'Z' according to STAC specification.
+    """
+    # ref. https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/725#note_36524
+    text = _datetime.replace(tzinfo=datetime.timezone.utc).isoformat()
+    if text.endswith("+00:00"):
+        return f"{text[:-6]}Z"
+    raise ValueError("Python datetime.isoformat did not append '+00:00' to UTC date")
+
+
+def middle_date(start: datetime.datetime, end: datetime.datetime) -> datetime.datetime:
+    """Return the middle time between the start_datetime and the end_datetime."""
+    delta = end - start
+    return start + 0.5 * delta
+
+
+def force_utc_iso8601(date_iso8601: str) -> datetime.datetime:
+    """Force UTC time zone, from a string in ISO 8601 format."""
+    # copy behavior from commit 55b555d0 -> !732 (merged) ToCorrectedDateISO8601
+    return datetime.datetime.fromisoformat(date_iso8601).replace(tzinfo=datetime.timezone.utc)

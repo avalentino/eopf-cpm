@@ -81,7 +81,7 @@
             "end_datetime": "n1:General_Info/Datastrip_Time_Info/DATASTRIP_SENSING_STOP",
             "platform": "to_str_lower(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
             "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
-            "datetime": "Text(null)",
+            "datetime": "to_datetime(n1:General_Info/Datastrip_Time_Info/*[contains(local-name(), 'DATASTRIP_SENSING_ST')])",
             "instrument": "Text(msi)",
             "instruments": [
                 "msi"

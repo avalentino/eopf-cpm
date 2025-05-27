@@ -1593,11 +1593,11 @@
                     "attributes": {
                         "long_name": "pixel",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1615,11 +1615,11 @@
                     "attributes": {
                         "long_name": "pixel",
                         "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1638,11 +1638,11 @@
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1661,11 +1661,11 @@
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }

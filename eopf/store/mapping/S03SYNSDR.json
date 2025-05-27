@@ -1813,7 +1813,7 @@
             }
         },
         {
-            "short_name": "vaa",
+            "short_name": "vaa_olci",
             "target_path": "/conditions/geometry/olci/vaa",
             "source_path": "tiepoints_olci.nc:OLC_VAA",
             "accessor_id": "netcdf",
@@ -1838,7 +1838,7 @@
             }
         },
         {
-            "short_name": "vza",
+            "short_name": "vza_olci",
             "target_path": "/conditions/geometry/olci/vza",
             "source_path": "tiepoints_olci.nc:OLC_VZA",
             "accessor_id": "netcdf",
@@ -1863,7 +1863,7 @@
             }
         },
         {
-            "short_name": "vaa",
+            "short_name": "vaa_slstr_n",
             "target_path": "/conditions/geometry/slstr_n/vaa",
             "source_path": "tiepoints_slstr_n.nc:SLN_VAA",
             "accessor_id": "netcdf",
@@ -1887,7 +1887,7 @@
             }
         },
         {
-            "short_name": "vza",
+            "short_name": "vza_slstr_n",
             "target_path": "/conditions/geometry/slstr_n/vza",
             "source_path": "tiepoints_slstr_n.nc:SLN_VZA",
             "accessor_id": "netcdf",
@@ -1911,7 +1911,7 @@
             }
         },
         {
-            "short_name": "vaa",
+            "short_name": "vaa_slstr_o",
             "target_path": "/conditions/geometry/slstr_o/vaa",
             "source_path": "tiepoints_slstr_o.nc:SLO_VAA",
             "accessor_id": "netcdf",
@@ -1935,7 +1935,7 @@
             }
         },
         {
-            "short_name": "vza",
+            "short_name": "vza_slstr_o",
             "target_path": "/conditions/geometry/slstr_o/vza",
             "source_path": "tiepoints_slstr_o.nc:SLO_VZA",
             "accessor_id": "netcdf",

@@ -242,14 +242,14 @@
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
-                    "latitude_tp",
-                    "longitude_tp"
+                    "lat_bnds",
+                    "lon_bnds"
                 ],
                 "attributes": {
                     "standard_name": "atmosphere_optical_thickness_due_to_aerosol",
                     "long_name": "Aerosol optical thickness at 550 nm",
                     "short_name": "ag",
-                    "dimensions": "latitude_tp longitude_tp"
+                    "dimensions": "lat_bnds lon_bnds"
                 }
             },
             "mask_and_scale": {
@@ -302,15 +302,15 @@
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
-                    "latitude_tp",
-                    "longitude_tp"
+                    "lat_bnds",
+                    "lon_bnds"
                 ],
                 "attributes": {
                     "standard_name": "total_column_ozone",
                     "long_name": "Total column ozone",
                     "units": "cm",
                     "short_name": "og",
-                    "dimensions": "latitude_tp longitude_tp"
+                    "dimensions": "lat_bnds lon_bnds"
                 }
             },
             "mask_and_scale": {
@@ -327,15 +327,15 @@
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": [
-                    "latitude_tp",
-                    "longitude_tp"
+                    "lat_bnds",
+                    "lon_bnds"
                 ],
                 "attributes": {
                     "standard_name": "total_column_water_vapor",
                     "long_name": "Total Column Water Vapor",
                     "units": "g cm-2",
                     "short_name": "wvg",
-                    "dimensions": "latitude_tp longitude_tp"
+                    "dimensions": "lat_bnds lon_bnds"
                 }
             },
             "mask_and_scale": {

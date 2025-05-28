@@ -8,6 +8,7 @@ from xarray import DataTree
 
 from eopf import EOLogging
 from eopf.common.date_utils import get_datetime_from_utc
+from eopf.product.conveniences import get_default_file_name_no_extension
 
 
 def general_treatment(key: str, values_key: list[Any]) -> Any | None:
@@ -247,6 +248,10 @@ def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -
     -------
     cloud cover (opaque + cirrus) (%), snow cover (%)
     """
+    dt.attrs["stac_discovery"]["id"] = get_default_file_name_no_extension(
+        dt.attrs["stac_discovery"]["properties"]["product:type"],
+        attributes_dict={str(k): v for k, v in dt.attrs.items()},
+    )
     if heavy_compute:
         # angles azimuth/zenith
         zenith_angle, azimuth_angle = compute_sun_angles(dt)

@@ -25,17 +25,23 @@ OpenDatasetKwargs = TypedDict(
 MergeKwargs = TypedDict(
     "MergeKwargs",
     {
-        "compat": Literal["identical"],
+        "compat": Literal["identical", "override"],
         "fill_value": dict[str, Any] | None,
         "combine_attrs": Callable[[Any, Any], list[Any] | Any | None],
     },
 )
 
-GROUPS_TO_SKIP = [
+GROUPS_TO_SKIP: list[str] = [
+    # "/conditions/meteo",  # L1
+    # "/conditions/meteorology/cams",  # L2
+    # "/conditions/meteorology/ecmwf",  # L2
+]
+NON_SPATIAL_GROUPS = [
     "/conditions/meteo",  # L1
     "/conditions/meteorology/cams",  # L2
     "/conditions/meteorology/ecmwf",  # L2
 ]
+
 OPEN_DATASET_KWARGS: OpenDatasetKwargs = {
     "chunks": {},
     "engine": "zarr",
@@ -132,7 +138,6 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
                         bounds[0] += shift  # inclusive
             slicer[coord[0]] = slice(*bounds)
         slicers[path] = slicer
-
     return slicers
 
 
@@ -185,7 +190,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
     logger = EOLogging().get_logger("eopf.computing.merge")
     logger.info(f"Searching for products in {input_dir}")
     logger.info(f"Allow missing tiles: {allow_missing_tiles}")
-    paths = list(map(str, Path(input_dir).iterdir()))
+    paths = list(map(str, Path(input_dir).absolute().iterdir()))
     logger.debug(f"{len(paths)} products found")
     slicers = _find_slicers(paths)
 
@@ -193,6 +198,35 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
     output_dict = {}
     for group, ds in sample_dict.items():
         if group in GROUPS_TO_SKIP:
+            continue
+
+        if group in NON_SPATIAL_GROUPS:
+            # Preprocess all tiles for this group to apply slicing
+            tiles_groups = [xr.open_dataset(path, group=group, **OPEN_DATASET_KWARGS) for path in paths]
+
+            # Define merge options
+            merge_kwargs_sparse: MergeKwargs = {
+                "compat": "override",
+                "fill_value": (
+                    {
+                        var: np.array(UINT_NAN if da.dtype.kind == "u" else np.nan, da.dtype)
+                        for var, da in ds.data_vars.items()
+                    }
+                    if allow_missing_tiles
+                    else None
+                ),
+                "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, {}),
+            }
+
+            # Merge scalar variables (non-spatial)
+            datasets = [xr.merge(tiles_groups, **merge_kwargs_sparse)]
+            ds = xr.merge(datasets, **merge_kwargs_sparse)
+
+            # Apply chunking for efficient storage
+            chunks = {}
+            for da in ds.data_vars.values():
+                chunks.update(da.encoding["preferred_chunks"])
+            output_dict[group] = ds.chunk(chunks)
             continue
 
         # Preprocess all tiles for this group to apply slicing

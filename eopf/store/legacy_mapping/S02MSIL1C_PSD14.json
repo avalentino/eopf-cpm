@@ -2662,7 +2662,7 @@
                 "organisation": "Text(ESA)",
                 "inputs": {
                     "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List)",
+                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
                     "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                     "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                     "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
@@ -2678,7 +2678,7 @@
                 "organisation": "Text(ESA)",
                 "inputs": {
                     "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List)",
+                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
                     "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                     "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                     "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
@@ -2694,7 +2694,7 @@
                 "organisation": "Text(ESA)",
                 "inputs": {
                     "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List)",
+                    "used GRI file list": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
                     "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                     "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                     "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",

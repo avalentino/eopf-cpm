@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_VG1.*SEN3|S3SYNVG1.*",
-        "product_type": "S03SYNVG1",
+        "filename_pattern": "S3._SY_2_VG1.*SEN3|S03SYNV01.*",
+        "product_type": "S03SYNV01",
         "processing_version": "001"
     },
     "chunk_sizes": {
@@ -556,7 +556,7 @@
                     ]
                 }
             ],
-            "product:type": "Text(S03SYNVG1)",
+            "product:type": "Text(S03SYNV01)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "eopf:processing_baseline": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:processingBaseline",

@@ -24,11 +24,11 @@
                     "bounds": "lon_bnds",
                     "short_name": "longitude",
                     "dimensions": "longitude"
+                },
+                "mask_and_scale": {
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -46,11 +46,11 @@
                     "bounds": "lat_bnds",
                     "short_name": "latitude",
                     "dimensions": "latitude"
+                },
+                "mask_and_scale": {
+                    "valid_min": -56.0,
+                    "valid_max": 75.0
                 }
-            },
-            "mask_and_scale": {
-                "valid_min": -56.0,
-                "valid_max": 75.0
             }
         },
         {
@@ -140,13 +140,13 @@
                     "long_name": "Aerosol optical thickness at 550 nm",
                     "short_name": "ag",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 255,
+                    "scale_factor": 0.004000000189989805,
+                    "valid_min": 0,
+                    "valid_max": 254
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 255,
-                "scale_factor": 0.004000000189989805,
-                "valid_min": 0,
-                "valid_max": 254
             }
         },
         {
@@ -164,13 +164,13 @@
                     "long_name": "Surface reflectance for B0 channel",
                     "short_name": "b0",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -10000,
+                    "scale_factor": 9.999999747378752e-05,
+                    "valid_min": 0,
+                    "valid_max": 10000
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -10000,
-                "scale_factor": 9.999999747378752e-05,
-                "valid_min": 0,
-                "valid_max": 10000
             }
         },
         {
@@ -188,13 +188,13 @@
                     "long_name": "Surface reflectance for B2 channel",
                     "short_name": "b2",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -10000,
+                    "scale_factor": 9.999999747378752e-05,
+                    "valid_min": 0,
+                    "valid_max": 10000
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -10000,
-                "scale_factor": 9.999999747378752e-05,
-                "valid_min": 0,
-                "valid_max": 10000
             }
         },
         {
@@ -212,13 +212,13 @@
                     "long_name": "Surface reflectance for B3 channel",
                     "short_name": "b3",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -10000,
+                    "scale_factor": 9.999999747378752e-05,
+                    "valid_min": 0,
+                    "valid_max": 10000
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -10000,
-                "scale_factor": 9.999999747378752e-05,
-                "valid_min": 0,
-                "valid_max": 10000
             }
         },
         {
@@ -236,13 +236,13 @@
                     "long_name": "Surface reflectance for MIR channel",
                     "short_name": "mir",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -10000,
+                    "scale_factor": 9.999999747378752e-05,
+                    "valid_min": 0,
+                    "valid_max": 10000
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -10000,
-                "scale_factor": 9.999999747378752e-05,
-                "valid_min": 0,
-                "valid_max": 10000
             }
         },
         {
@@ -261,13 +261,13 @@
                     "units": "atm.cm",
                     "short_name": "og",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 255,
+                    "scale_factor": 0.004000000189989805,
+                    "valid_min": 0,
+                    "valid_max": 254
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 255,
-                "scale_factor": 0.004000000189989805,
-                "valid_min": 0,
-                "valid_max": 254
             }
         },
         {
@@ -286,13 +286,13 @@
                     "units": "degrees",
                     "short_name": "saa",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -128,
+                    "scale_factor": 1.5,
+                    "valid_min": -120,
+                    "valid_max": 120
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -128,
-                "scale_factor": 1.5,
-                "valid_min": -120,
-                "valid_max": 120
             }
         },
         {
@@ -341,10 +341,10 @@
                     "flag_meanings": "ag_saturated TOA_NDVI_saturated NDVI_saturated B0_good B2_good B3_good MIR_good land ice_or_snow cloud uncertain unfilled clear",
                     "short_name": "sm",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 1
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 1
             }
         },
         {
@@ -363,13 +363,13 @@
                     "units": "degrees",
                     "short_name": "sza",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 255,
+                    "scale_factor": 0.5,
+                    "valid_min": 0,
+                    "valid_max": 180
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 255,
-                "scale_factor": 0.5,
-                "valid_min": 0,
-                "valid_max": 180
             }
         },
         {
@@ -388,13 +388,13 @@
                     "units": "degrees",
                     "short_name": "vaa",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": -128,
+                    "scale_factor": 1.5,
+                    "valid_min": -120,
+                    "valid_max": 120
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -128,
-                "scale_factor": 1.5,
-                "valid_min": -120,
-                "valid_max": 120
             }
         },
         {
@@ -413,13 +413,13 @@
                     "units": "degrees",
                     "short_name": "vza",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 255,
+                    "scale_factor": 0.5,
+                    "valid_min": 0,
+                    "valid_max": 180
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 255,
-                "scale_factor": 0.5,
-                "valid_min": 0,
-                "valid_max": 180
             }
         },
         {
@@ -438,13 +438,13 @@
                     "units": "g cm-2",
                     "short_name": "wvg",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "fill_value": 255,
+                    "scale_factor": 0.03999999910593033,
+                    "valid_min": 0,
+                    "valid_max": 254
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 255,
-                "scale_factor": 0.03999999910593033,
-                "valid_min": 0,
-                "valid_max": 254
             }
         },
         {
@@ -462,14 +462,14 @@
                     "long_name": "Normalized difference vegetation index, computed from surface reflectances",
                     "short_name": "ndvi",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.07999999821186066,
+                    "fill_value": 255,
+                    "scale_factor": 0.004000000189989805,
+                    "valid_min": 0,
+                    "valid_max": 250
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": -0.07999999821186066,
-                "fill_value": 255,
-                "scale_factor": 0.004000000189989805,
-                "valid_min": 0,
-                "valid_max": 250
             }
         },
         {
@@ -487,14 +487,14 @@
                     "long_name": "Normalized difference vegetation index, computed from TOA reflectances",
                     "short_name": "toa_ndvi",
                     "dimensions": "latitude longitude"
+                },
+                "mask_and_scale": {
+                    "add_offset": -0.07999999821186066,
+                    "fill_value": 255,
+                    "scale_factor": 0.004000000189989805,
+                    "valid_min": 0,
+                    "valid_max": 250
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": -0.07999999821186066,
-                "fill_value": 255,
-                "scale_factor": 0.004000000189989805,
-                "valid_min": 0,
-                "valid_max": 250
             }
         },
         {

@@ -25,13 +25,13 @@
                     "dtype": "<i4",
                     "dimensions": "rows columns"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -90000000,
-                "valid_max": 90000000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                }
             }
         },
         {
@@ -50,13 +50,13 @@
                     "dtype": "<i4",
                     "dimensions": "rows columns"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -180000000,
-                "valid_max": 180000000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                }
             }
         },
         {
@@ -76,12 +76,12 @@
                     "dtype": "<i2",
                     "dimensions": "rows columns"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": -32768,
-                "valid_min": -1000,
-                "valid_max": 9000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": -32768,
+                    "valid_min": -1000,
+                    "valid_max": 9000
+                }
             }
         },
         {
@@ -99,13 +99,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -90000000,
-                "valid_max": 90000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -90000000,
+                    "valid_max": 90000000
+                }
             }
         },
         {
@@ -123,13 +123,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -180000000,
-                "valid_max": 180000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                }
             }
         },
         {
@@ -146,12 +146,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -90.0,
-                "valid_max": 90.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                }
             }
         },
         {
@@ -168,12 +168,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_nadir_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -180.0,
-                "valid_max": 180.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                }
             }
         },
         {
@@ -190,12 +190,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -90.0,
-                "valid_max": 90.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
+                }
             }
         },
         {
@@ -212,12 +212,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_oblique_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -180.0,
-                "valid_max": 180.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                }
             }
         },
         {
@@ -235,12 +235,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "rows"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -1,
-                "valid_min": 0,
-                "valid_max": 4294967295
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1,
+                    "valid_min": 0,
+                    "valid_max": 4294967295
+                }
             }
         },
         {
@@ -258,13 +258,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 01 (400.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -282,13 +282,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 02 (412.5 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -306,13 +306,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 03 (442.5 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -330,13 +330,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 04 (490.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -354,13 +354,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 05 (510.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -378,13 +378,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 06 (560.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -402,13 +402,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 07 (620.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -426,13 +426,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 08 (665.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -450,13 +450,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 09 (673.75 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -474,13 +474,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 10 (681.25 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -498,13 +498,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 11 (708.75 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -522,13 +522,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 12 (753.75 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -546,13 +546,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 16 (778.75 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -570,13 +570,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 17 (865.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -594,13 +594,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 18 (885.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -618,13 +618,13 @@
                     "long_name": "surface directional reflectance associated with OLCI channel 21 (1020.0 nm)",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -642,13 +642,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in nadir view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -666,13 +666,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in nadir view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -690,13 +690,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in nadir view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -714,13 +714,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in nadir view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -738,13 +738,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in nadir view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -762,13 +762,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 01 (555.0 nm) acquired in oblique view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -786,13 +786,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 02 (659.0 nm) acquired in oblique view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -810,13 +810,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 03 (865.0 nm) acquired in oblique view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -834,13 +834,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 05 (1610.0 nm) acquired in oblique view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -858,13 +858,13 @@
                     "long_name": "surface directional reflectance associated with SLSTR channel 06 (2250.0 nm) acquired in oblique view",
                     "dtype": "<u2"
                 },
-                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -882,12 +882,12 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 0,
-                "valid_min": 1,
-                "valid_max": 40
+                ],
+                "mask_and_scale": {
+                    "fill_value": 0,
+                    "valid_min": 1,
+                    "valid_max": 40
+                }
             }
         },
         {
@@ -905,14 +905,14 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "add_offset": -1.0,
-                "fill_value": 0,
-                "scale_factor": 0.015,
-                "valid_min": 1,
-                "valid_max": 255
+                ],
+                "mask_and_scale": {
+                    "add_offset": -1.0,
+                    "fill_value": 0,
+                    "scale_factor": 0.015,
+                    "valid_min": 1,
+                    "valid_max": 255
+                }
             }
         },
         {
@@ -930,13 +930,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 33333,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 32767
+                ],
+                "mask_and_scale": {
+                    "fill_value": 33333,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 32767
+                }
             }
         },
         {
@@ -1129,13 +1129,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1153,13 +1153,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1177,13 +1177,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1201,13 +1201,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1225,13 +1225,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1249,13 +1249,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1273,13 +1273,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1297,13 +1297,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1321,13 +1321,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1345,13 +1345,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1369,13 +1369,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1393,13 +1393,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1417,13 +1417,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1441,13 +1441,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1465,13 +1465,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1489,13 +1489,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1513,13 +1513,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1537,13 +1537,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1561,13 +1561,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1585,13 +1585,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1609,13 +1609,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1633,13 +1633,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1657,13 +1657,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1681,13 +1681,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1705,13 +1705,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1729,13 +1729,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 10001,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 10000
+                ],
+                "mask_and_scale": {
+                    "fill_value": 10001,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 10000
+                }
             }
         },
         {
@@ -1753,13 +1753,13 @@
                 "dimensions": [
                     "rows",
                     "columns"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 33333,
-                "scale_factor": 0.0001,
-                "valid_min": 0,
-                "valid_max": 32767
+                ],
+                "mask_and_scale": {
+                    "fill_value": 33333,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0,
+                    "valid_max": 32767
+                }
             }
         },
         {
@@ -1778,13 +1778,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -180000000,
-                "valid_max": 180000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                }
             }
         },
         {
@@ -1803,13 +1803,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": 0,
-                "valid_max": 90000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": 0,
+                    "valid_max": 90000000
+                }
             }
         },
         {
@@ -1828,13 +1828,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": -180000000,
-                "valid_max": 180000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": -180000000,
+                    "valid_max": 180000000
+                }
             }
         },
         {
@@ -1853,13 +1853,13 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -2147483648,
-                "scale_factor": 1e-06,
-                "valid_min": 0,
-                "valid_max": 90000000
+                ],
+                "mask_and_scale": {
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "valid_min": 0,
+                    "valid_max": 90000000
+                }
             }
         },
         {
@@ -1878,12 +1878,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_n_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -180.0,
-                "valid_max": 180.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                }
             }
         },
         {
@@ -1902,12 +1902,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_n_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": 0.0,
-                "valid_max": 90.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": 0.0,
+                    "valid_max": 90.0
+                }
             }
         },
         {
@@ -1926,12 +1926,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_o_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": -180.0,
-                "valid_max": 180.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
+                }
             }
         },
         {
@@ -1950,12 +1950,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "slstr_o_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": 999,
-                "valid_min": 0.0,
-                "valid_max": 90.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": 999,
+                    "valid_min": 0.0,
+                    "valid_max": 90.0
+                }
             }
         },
         {
@@ -1974,12 +1974,12 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -1.0,
-                "valid_min": 850.0,
-                "valid_max": 1100.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1.0,
+                    "valid_min": 850.0,
+                    "valid_max": 1100.0
+                }
             }
         },
         {
@@ -1998,10 +1998,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -1.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1.0
+                }
             }
         },
         {
@@ -2020,10 +2020,10 @@
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "dimensions": [
                     "olci_tp"
-                ]
-            },
-            "mask_and_scale": {
-                "fill_value": -1.0
+                ],
+                "mask_and_scale": {
+                    "fill_value": -1.0
+                }
             }
         },
         {

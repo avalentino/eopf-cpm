@@ -24,14 +24,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_440",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -48,14 +48,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 440 nm",
                     "short_name": "aod_440_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -73,14 +73,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -97,14 +97,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 550 nm",
                     "short_name": "aod_550_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -122,14 +122,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_670",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -146,14 +146,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 670 nm",
                     "short_name": "aod_670_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -171,14 +171,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_865",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -195,14 +195,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 865 nm",
                     "short_name": "aod_865_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -220,14 +220,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_1600",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -244,14 +244,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 1600 nm",
                     "short_name": "aod_1600_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -269,14 +269,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aod_2250",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -293,14 +293,14 @@
                     "long_name": "uncertainty of aerosol optical thickness at 2250 nm",
                     "short_name": "aod_2250_uncertainty",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -318,14 +318,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "fm_aod550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -343,14 +343,14 @@
                     "standard_name": "angstrom_exponent_of_ambient_aerosol_in_air",
                     "short_name": "ang550_865",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": -32768,
+                    "scale_factor": 0.0002,
+                    "valid_min": -6.0,
+                    "valid_max": 6.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": -32768,
-                "scale_factor": 0.0002,
-                "valid_min": -6.0,
-                "valid_max": 6.0
             }
         },
         {
@@ -368,14 +368,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "d_aod550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -393,14 +393,14 @@
                     "standard_name": "atmosphere_optical_thickness_due_to_ambient_aerosol",
                     "short_name": "aaod550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 4.0001
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 4.0001
             }
         },
         {
@@ -417,14 +417,14 @@
                     "long_name": "aerosol single scattering albedo at 440 nm",
                     "short_name": "ssa_440",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -441,14 +441,14 @@
                     "long_name": "surface directional reflectance (BRF) at 440 nm",
                     "short_name": "surface_reflectance_440",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -465,14 +465,14 @@
                     "long_name": "aerosol single scattering albedo at 550 nm",
                     "short_name": "ssa_550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -489,14 +489,14 @@
                     "long_name": "surface directional reflectance (BRF) at 550 nm",
                     "short_name": "surface_reflectance_550",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -513,14 +513,14 @@
                     "long_name": "aerosol single scattering albedo at 670 nm",
                     "short_name": "ssa_670",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -537,14 +537,14 @@
                     "long_name": "surface directional reflectance (BRF) at 670 nm",
                     "short_name": "surface_reflectance_670",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -561,14 +561,14 @@
                     "long_name": "aerosol single scattering albedo at 865 nm",
                     "short_name": "ssa_865",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -585,14 +585,14 @@
                     "long_name": "surface directional reflectance (BRF) at 865 nm",
                     "short_name": "surface_reflectance_865",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -609,14 +609,14 @@
                     "long_name": "aerosol single scattering albedo at 1600 nm",
                     "short_name": "ssa_1600",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -633,14 +633,14 @@
                     "long_name": "surface directional reflectance (BRF) at 1600 nm",
                     "short_name": "surface_reflectance_1600",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -657,14 +657,14 @@
                     "long_name": "aerosol single scattering albedo at 2250 nm",
                     "short_name": "ssa_2250",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -681,14 +681,14 @@
                     "long_name": "surface directional reflectance (BRF) at 2250 nm",
                     "short_name": "surface_reflectance_2250",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -706,10 +706,10 @@
                     "units": "microseconds since 2000-01-01T00:00:00Z",
                     "short_name": "time_reference",
                     "dimensions": "rows"
+                },
+                "mask_and_scale": {
+                    "fill_value": -9223372036854775808
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -9223372036854775808
             }
         },
         {
@@ -727,12 +727,12 @@
                     "units": "degrees_north",
                     "short_name": "latitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -90.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -750,12 +750,12 @@
                     "units": "degrees_east",
                     "short_name": "longitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -774,12 +774,12 @@
                     "units": "degrees_north",
                     "short_name": "pixel_corner_1_latitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -90.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -798,12 +798,12 @@
                     "units": "degrees_east",
                     "short_name": "pixel_corner_1_longitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -822,12 +822,12 @@
                     "units": "degrees_north",
                     "short_name": "pixel_corner_2_latitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -90.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -846,12 +846,12 @@
                     "units": "degrees_east",
                     "short_name": "pixel_corner_2_longitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -870,12 +870,12 @@
                     "units": "degrees_north",
                     "short_name": "pixel_corner_3_latitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -90.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -894,12 +894,12 @@
                     "units": "degrees_east",
                     "short_name": "pixel_corner_3_longitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -918,12 +918,12 @@
                     "units": "degrees_north",
                     "short_name": "pixel_corner_4_latitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -90.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -90.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -942,12 +942,12 @@
                     "units": "degrees_east",
                     "short_name": "pixel_corner_4_longitude",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": -999.0,
+                    "valid_min": -180.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": -999.0,
-                "valid_min": -180.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -966,14 +966,14 @@
                     "units": "degrees",
                     "short_name": "sun_zenith_nadir",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.003,
+                    "valid_min": 0.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.003,
-                "valid_min": 0.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -992,14 +992,14 @@
                     "units": "degrees",
                     "short_name": "satellite_zenith_nadir",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.003,
+                    "valid_min": 0.0,
+                    "valid_max": 90.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.003,
-                "valid_min": 0.0,
-                "valid_max": 90.0
             }
         },
         {
@@ -1017,14 +1017,14 @@
                     "units": "degrees",
                     "short_name": "relative_azimuth_nadir",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.003,
+                    "valid_min": 0.0,
+                    "valid_max": 180.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.003,
-                "valid_min": 0.0,
-                "valid_max": 180.0
             }
         },
         {
@@ -1041,14 +1041,14 @@
                     "long_name": "fraction of cloudy instrument nadir pixels in super-pixel",
                     "short_name": "cloud_fraction_nadir",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -1065,14 +1065,14 @@
                     "long_name": "fraction of cloudy instrument oblique pixels in super-pixel",
                     "short_name": "cloud_fraction_oblique",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "add_offset": 0.0,
+                    "fill_value": 65535,
+                    "scale_factor": 0.0001,
+                    "valid_min": 0.0,
+                    "valid_max": 1.0
                 }
-            },
-            "mask_and_scale": {
-                "add_offset": 0.0,
-                "fill_value": 65535,
-                "scale_factor": 0.0001,
-                "valid_min": 0.0,
-                "valid_max": 1.0
             }
         },
         {
@@ -1108,10 +1108,10 @@
                     "flag_meanings": "land oblq_missing cloudy_n cloudy_o dual_view glint_n glint_o sdr_neg aod_zero fm_clim unc_failed invalid outlier low_ndvi clean_air_est high_sza",
                     "short_name": "aod_quality_flags",
                     "dimensions": "rows columns"
+                },
+                "mask_and_scale": {
+                    "fill_value": 65535
                 }
-            },
-            "mask_and_scale": {
-                "fill_value": 65535
             }
         },
         {

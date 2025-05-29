@@ -24,10 +24,6 @@
                     "bounds": "lon_bnds",
                     "short_name": "longitude",
                     "dimensions": "longitude"
-                },
-                "mask_and_scale": {
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
                 }
             }
         },
@@ -46,10 +42,6 @@
                     "bounds": "lat_bnds",
                     "short_name": "latitude",
                     "dimensions": "latitude"
-                },
-                "mask_and_scale": {
-                    "valid_min": -56.0,
-                    "valid_max": 75.0
                 }
             }
         },
@@ -68,10 +60,6 @@
                     "bounds": "lon_bnds",
                     "short_name": "longitude",
                     "dimensions": "longitude"
-                },
-                "mask_and_scale": {
-                    "valid_min": -180.0,
-                    "valid_max": 180.0
                 }
             }
         },
@@ -90,10 +78,6 @@
                     "bounds": "lat_bnds",
                     "short_name": "latitude",
                     "dimensions": "latitude"
-                },
-                "mask_and_scale": {
-                    "valid_min": -56.0,
-                    "valid_max": 75.0
                 }
             }
         },

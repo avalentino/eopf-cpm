@@ -409,8 +409,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
-                        splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                        container_data[product_burst_name]["conditions"][group_name][var_name] = splitted_data_var
+                        container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})

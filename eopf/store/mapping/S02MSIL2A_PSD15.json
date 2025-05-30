@@ -13,7 +13,8 @@
         "x": 915
     },
     "chunk_sizes_60m": {
-        "x": 305
+        "x": 305,
+        "y": 305
     },
     "data_mapping": [
         {
@@ -393,7 +394,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -424,7 +425,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -455,7 +456,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -486,7 +487,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -517,7 +518,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -548,7 +549,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -579,7 +580,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -610,7 +611,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -641,7 +642,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -672,7 +673,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -703,7 +704,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -764,7 +765,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -795,7 +796,7 @@
                     "dim_0": 0
                 },
                 "dimensions": [
-                    "x",
+                    "y",
                     "x"
                 ],
                 "mask_and_scale": {
@@ -2911,7 +2912,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/sentinel-safe:frameSet/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:footPrint/gml:coordinates)",
         "properties": {
-            "datetime": "to_datetime_s02(n1:General_Info/Product_Info)",
+            "datetime": "to_datetime(n1:General_Info/Product_Info/*[contains(local-name(), '_TIME')])",
             "start_datetime": "n1:General_Info/Product_Info/PRODUCT_START_TIME",
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
@@ -2937,6 +2938,7 @@
             "eopf:instrument_mode": "n1:General_Info/Product_Info/Datatake/DATATAKE_TYPE",
             "product:type": "Text(S02MSIL2A)",
             "eopf:datatake_id": "n1:General_Info/Product_Info/Datatake/@datatakeIdentifier",
+            "eopf:datastrip_id": "n1:General_Info/Product_Info/Product_Organisation/Granule_List/Granule/@datastripIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber)",
             "sat:relative_orbit": "to_int(n1:General_Info/Product_Info/Datatake/SENSING_ORBIT_NUMBER)",
             "sat:orbit_state": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber/@groundTrackDirection",
@@ -3049,7 +3051,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "UTM_zone_identification": "n1:General_Info/TILE_ID",
+        "UTM_zone_identification": "to_utm_zone(n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME)",
         "horizontal_CRS_name": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_NAME",
         "horizontal_CRS_code": "n1:Geometric_Info/Tile_Geocoding/HORIZONTAL_CS_CODE",
         "mean_sun_azimuth_angle_in_deg_for_all_bands_all_detectors": "to_float(n1:Geometric_Info/Tile_Angles/Mean_Sun_Angle/AZIMUTH_ANGLE)",

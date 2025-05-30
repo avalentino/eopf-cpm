@@ -342,7 +342,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         """
         Shortcut to assign on the underlying xarray
         """
-        self._data.assign_coords(*args, **kwargs)
+        self._data = self._data.assign_coords(*args, **kwargs)
         return self
 
     def astype(self, dtype: DTypeLike, **kwargs: Any) -> "EOVariable":

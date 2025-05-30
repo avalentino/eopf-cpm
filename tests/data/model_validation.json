@@ -1,0 +1,15 @@
+{
+  "product_type_regex": "S3SLSLST",
+  "variables": {
+    "/measurements/image/b01": {
+      "dtype": "int64",
+      "dims": [
+        "dim_0",
+        "dim_1"
+      ]
+    }
+  },
+  "attrs": {
+    "other_metadata/truc": {}
+  }
+}

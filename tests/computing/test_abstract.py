@@ -66,14 +66,16 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
 
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestAbstractProcessor"
 
     @eopf_breakpoint_decorator(identifier="test_abstract_processor")
     def run(
         self,
-        inputs: dict[str, DataType],
+        inputs: MappingDataType,
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
+    ) -> MappingDataType:  # pragma: no cover
         output_product = init_product("")
         output_product.product_type = "FAKEONE"
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -209,17 +211,20 @@ class TestAbstractProcessor(EOProcessingUnit):
                 }
         return {}
 
-    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+    @classmethod
+    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         return []
 
 
 class TestHeavyProcessingProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestHeavyProcessingProcessor"
 
     def run(
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         input = inputs["in"]
@@ -311,17 +316,20 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
 
         return {"out": output}
 
-    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+    @classmethod
+    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         return ["in"]
 
 
 class TestSleepProcessingProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestSleepProcessingProcessor"
 
     def run(
         self,
         inputs: MappingDataType,
         adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
         logger = EOLogging().get_logger("eopf.testsleeppro")
@@ -331,18 +339,21 @@ class TestSleepProcessingProcessor(EOProcessingUnit):
         sleep(12)
         return inputs
 
-    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+    @classmethod
+    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         return ["in"]
 
 
 class TestAbstractContainerProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestAbstractContainerProcessor"
 
     @eopf_breakpoint_decorator(identifier="test_abstract_container_processor")
     def run(
         self,
         inputs: dict[str, DataType],
         adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
         output_product = init_product("product_name")
@@ -373,9 +384,10 @@ class TestAbstractContainerProcessor(EOProcessingUnit):
             output_product[group]["image/b01"].attrs["long_name"] = "truc"
             output_product[group]["image/b01"].attrs["short_name"] = "truc"
             output_product[group]["image/b01"].attrs["dtype"] = "uint16"
-        return {"out": EOContainer.create_from_products("test", [output_product])}
+        return {"out": EOContainer.create_from_products("test", [output_product], container_type="FAKEONEC")}
 
-    def get_mandatory_input_list(self, **kwargs: Any) -> list[str]:
+    @classmethod
+    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
         return []
 
 
@@ -393,25 +405,29 @@ class TestAbstractOverlapProcessingStep(EOProcessingStep):
 
 class TestAbstractErrorProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestAbstractErrorProcessor"
 
     def run(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
+    ) -> MappingDataType:  # pragma: no cover
         raise ExceptionWithExitCode("test", exit_code=kwargs.get("exit_code", 30))
 
 
 class TestAbstractCriticalErrorProcessor(EOProcessingUnit):
     __test__ = False
+    PROCESSOR_NAME = "TestAbstractCriticalErrorProcessor"
 
     def run(
         self,
-        inputs: dict[str, DataType],
-        adfs: Optional[dict[str, AuxiliaryDataFile]] = None,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
         **kwargs: Any,
-    ) -> dict[str, DataType]:  # pragma: no cover
+    ) -> MappingDataType:  # pragma: no cover
         raise CriticalException("test", exit_code=50)
 
 
@@ -640,11 +656,12 @@ def test_abstract_processor(
         ) as mock_run,
     ):
         p = processing_unit.run_validating({"in": product}, **kwargs)
-    mock_run.assert_called_once_with({"in": product}, **kwargs)
+    mock_run.assert_called_once_with({"in": product}, mode="default", **kwargs)
     print(mock_run.call_args.args)
     assert all(
         (isinstance(p, dict) and all((isinstance(i, EOProduct) for i in p.values()))) for p in mock_run.call_args.args
     )
+    kwargs.update({"mode": "default"})
     assert kwargs == mock_run.call_args.kwargs
     all(assert_is_subeocontainer(i, expected_product) for i in p.values())
     all(assert_is_subeocontainer(expected_product, i) for i in p.values())

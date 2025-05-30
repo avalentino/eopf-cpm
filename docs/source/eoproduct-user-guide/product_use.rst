@@ -313,21 +313,23 @@ To have an example of how to write an EOProduct, please consult section ``Write 
 
 .. _product_validation:
 
-Validate an EOProduct
------------------------
+Validate an EOProduct/EOContainer
+-----------------------------------
 
-Multiple levels of product validation are provided:
+Multiple levels of product/container validation are provided:
 
 - STRUCTURE : Only validate that the structure agrees with the EOProduct requirements in terms of mandatory/optional groups, mandatory/optional variable attributes
-- STAC : STRUCTURE + Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
+- STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
   and that a listed extension is used in the properties.
+- MODEL : Validation against a pydantic model.
 
 Here is an exemple of a valid EOProduct :
 
 .. jupyter-execute::
 
     import dask
-
+    from eopf.product.eo_validation import ValidationMode
+    from eopf.product import eo_product_validation
     product = EOProduct("product_name")
 
     for group in product.MANDATORY_FIELD:
@@ -369,7 +371,7 @@ Here is an exemple of a valid EOProduct :
             "end_datetime": "2022-06-14T13:03:43.459284Z",
             "created": "2022-06-14T13:57:37Z",
             "platform": "sentinel-3a",
-            "instrument": "slstr",
+            "instruments": ["slstr"],
             "constellation": "sentinel-3",
             "mission": "copernicus",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
@@ -390,8 +392,8 @@ Here is an exemple of a valid EOProduct :
         "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
         "assets": {},
     }
-    print(product.is_valid(validation_mode="STAC"))
-    assert product.is_valid(validation_mode="STAC")
+    print(product.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE))
+    assert product.is_valid(validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
 
 
 Anomalies are printed to log if any. In order to retrieve them, one can instead use :
@@ -399,13 +401,227 @@ Anomalies are printed to log if any. In order to retrieve them, one can instead 
 
 .. jupyter-execute::
 
-    from eopf.product import eo_product_validation
+
 
     # Purposely injecting anomaly
     product.attrs["stac_discovery"]["stac_extensions"] = [
             "https://cs-si.github.io/eopf-stac-extension/v1.0.0/schema.json"]
-    flag, anomalies = eo_product_validation.is_valid_product(product, validation_mode="STAC")
+    flag, anomalies = eo_product_validation.is_valid_product(product, validation_mode=ValidationMode.STAC|ValidationMode.STRUCTURE)
 
     print(flag)
     for anom in anomalies:
         print(f"category : {anom.category}, descr: {anom.description}")
+
+
+
+.. _pydantic_models:
+
+Pydantic models
+~~~~~~~~~~~~~~~~
+
+Pydantic model validation provides a way to validate constraints on products and containers.
+These models can then be exported/imported to/from json.
+The definition of models are in :py:class:`~eopf.product.eo_product_validation.EOProductModel`
+and :py:class:`~eopf.product.eo_container_validation.EOContainerModel`
+
+Three modes are available for model validation:
+
+ - EXACT : must exactly match the model, no extra variable/products allowed
+ - AT_LEAST: must contains and validate at least the model, extra elements authorized
+ - ANY: Will validate the model constraints on existing elements. Can have more or less elements than the model
+
+Official product type models used in `product.is_valid()` are located by default in ``<eopf_cpm_install_folder>/product/models``.
+The default search method is ``<eopf_cpm_install_folder>/product/models/<product_type>.json``
+This model folder can be overloaded using the EOConfiguration parameter ``model__folder``.
+
+Here is an example of product model :
+
+.. code-block:: json
+
+    {
+    "product_type_regex": "S3SLSLST.*",
+    "variables": {
+        "/measurements/image/b01": {
+            "dtype": "int64",
+            "dims": [
+                "dim_0",
+                "dim_1"
+            ]
+        }
+    },
+    "attrs": {
+        "other_metadata/truc": {},
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/gsd": {},
+        "stac_discovery/bbox": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/mission": {},
+        "stac_discovery/properties/sat:anx_datetime": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/eopf:datatake_id": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/processing:datetime": {},
+        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/links": {}
+    }
+    }
+
+And container model:
+
+
+.. code-block:: json
+
+    {
+    "container_type_regex": "S3SLSLSTC",
+    "sub_products": {
+        "product": {
+            "product_type_regex": "S3SLSLST",
+            "variables": {
+                "/measurements/image/b01": {
+                    "dtype": "int64",
+                    "dims": [
+                        "dim_0",
+                        "dim_1"
+                    ]
+                }
+            },
+            "attrs": {
+                "other_metadata/truc": {},
+                "stac_discovery/type": {},
+                "stac_discovery/stac_version": {},
+                "stac_discovery/stac_extensions": {},
+                "stac_discovery/id": {},
+                "stac_discovery/geometry/coordinates": {},
+                "stac_discovery/geometry/type": {},
+                "stac_discovery/gsd": {},
+                "stac_discovery/bbox": {},
+                "stac_discovery/properties/datetime": {},
+                "stac_discovery/properties/start_datetime": {},
+                "stac_discovery/properties/end_datetime": {},
+                "stac_discovery/properties/created": {},
+                "stac_discovery/properties/platform": {},
+                "stac_discovery/properties/instruments": {},
+                "stac_discovery/properties/constellation": {},
+                "stac_discovery/properties/mission": {},
+                "stac_discovery/properties/sat:anx_datetime": {},
+                "stac_discovery/properties/sat:absolute_orbit": {},
+                "stac_discovery/properties/sat:relative_orbit": {},
+                "stac_discovery/properties/sat:orbit_state": {},
+                "stac_discovery/properties/sat:platform_international_designator": {},
+                "stac_discovery/properties/eopf:instrument_mode": {},
+                "stac_discovery/properties/eopf:datatake_id": {},
+                "stac_discovery/properties/product:type": {},
+                "stac_discovery/properties/product:timeliness": {},
+                "stac_discovery/properties/processing:version": {},
+                "stac_discovery/properties/processing:datetime": {},
+                "stac_discovery/properties/processing:facility": {},
+                "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
+                "stac_discovery/properties/processing:level": {},
+                "stac_discovery/properties/providers": {},
+                "stac_discovery/links": {}
+            }
+        }
+    },
+    "sub_containers": {},
+    "attrs": {
+        "other_metadata/truc": {},
+        "other_metadata/eopf_category": {},
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/gsd": {},
+        "stac_discovery/bbox": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/mission": {},
+        "stac_discovery/properties/sat:anx_datetime": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/eopf:datatake_id": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/processing:datetime": {},
+        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/links": {}
+    }
+}
+
+
+For processor input/output validation lighter models can be provided, the json can also be simply empty `{}`:
+
+.. code-block:: json
+
+    {
+    "product_type_regex": ".*",
+    "variables": {
+        "/measurements/image/b01": {
+            "dtype": "int64",
+            "dims": [
+                "dim_0",
+                "dim_1"
+            ]
+        }
+    },
+    "attrs": {}
+    }
+
+And light container model:
+
+
+.. code-block:: json
+
+    {
+    "container_type_regex": ".*",
+    "sub_products": {
+        ".*": {
+            "product_type_regex": ".*",
+            "variables": {
+                "/measurements/image/b01": {
+                    "dtype": "int64",
+                    "dims": [
+                        "dim_0",
+                        "dim_1"
+                    ]
+                }
+            },
+            "attrs": {}
+        }
+    },
+    "sub_containers": {},
+    "attrs": {}
+}

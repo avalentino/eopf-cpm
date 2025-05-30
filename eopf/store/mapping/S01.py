@@ -335,7 +335,7 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_name = f"{product_name}_{burst_id}"
 
-                product_burst_attrs = product.attrs.copy()  # type: ignore
+                product_burst_attrs = product.attrs.copy()
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
 
                 container_data[product_burst_name] = {

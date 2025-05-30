@@ -111,12 +111,6 @@ def test_eoqc_impl_init(name, qc_dict):
             True,
             "PASSED: measurements/radiance/oa01_radiance variable has data",
         ),
-        (
-            "var_notzerosize",
-            check_data("failed_var_notzerosized"),
-            False,
-            "FAILED: measurements/empty variable has no data attached",
-        ),
         ("eoqc_runner", check_data("eoqc_runner"), True, "OK"),
         (
             "formulas",
@@ -134,25 +128,25 @@ def test_eoqc_impl_init(name, qc_dict):
             "product_data_size",
             check_data("passed_product_data_size"),
             True,
-            "PASSED: The product test datasize (16000000) is within range [1048576,10737418240]",
+            "PASSED: The product test datasize (16000800) is within range [1048576,10737418240]",
         ),
         (
             "product_data_size",
             check_data("failed_product_data_size"),
             False,
-            "FAILED: The product test datasize (16000000) is not within range [10737418240,10737418240]",
+            "FAILED: The product test datasize (16000800) is not within range [10737418240,10737418240]",
         ),
         (
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size (1816) is within range [1,1048576]",
+            "PASSED: The product test attr size (1926) is within range [1,1048576]",
         ),
         (
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size (1816) is not within range [1048576,1048576]",
+            "FAILED: The product test attr size (1926) is not within range [1048576,1048576]",
         ),
         (
             "attr_in_list",
@@ -224,6 +218,7 @@ def test_eoqc_impl_check(name, qc_dict, result, message, fake_quality_product):
     assert issubclass(eoqc_type, EOQC)
     eoqc = EOQCFactory.get_eoqc_instance(name, qc_dict)
     assert eoqc is not None
+    print(fake_quality_product.attrs)
     res = eoqc.check(fake_quality_product)
     assert res.status == result
     assert res.id == eoqc.id

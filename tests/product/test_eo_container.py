@@ -294,6 +294,7 @@ def test_hierarchy_html(container: EOContainer):
                             "sat:relative_orbit": 128,
                             "start_datetime": "2021-01-01T01:01:01",
                         },
+                        "assets": {},
                     },
                     "other_metadata": {"eopf_category": "eoproduct"},
                 },

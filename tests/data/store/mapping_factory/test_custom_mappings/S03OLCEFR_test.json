@@ -3387,7 +3387,7 @@
                 "type": "Text(application/json)"
             }
         ],
-        "assets": []
+        "assets": {}
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",

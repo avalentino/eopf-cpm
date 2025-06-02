@@ -1286,8 +1286,8 @@ def fake_quality_product():
     product["measurements/empty"].attrs["dtype"] = "truc"
 
     product.short_names = {
-        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
-        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
+        "oa01_radiance": "measurements/radiance/oa01_radiance",
+        "oa02_radiance": "measurements/radiance/oa02_radiance",
     }
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,
@@ -1381,8 +1381,8 @@ def fake_template_product():
     product["measurements/empty"].attrs["short_name"] = "truc"
     product["measurements/empty"].attrs["dtype"] = "truc"
     product.short_names = {
-        "measurements/oa01_radiance": "measurements/radiance/oa01_radiance",
-        "measurements/oa02_radiance": "measurements/radiance/oa02_radiance",
+        "oa01_radiance": "measurements/radiance/oa01_radiance",
+        "oa02_radiance": "measurements/radiance/oa02_radiance",
     }
     product.attrs["other_metadata"] = {
         "radiance_coeff": 2.03,

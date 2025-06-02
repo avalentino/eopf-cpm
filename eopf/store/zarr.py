@@ -644,8 +644,7 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                prod.clean_short_names_in_variables()
-                prod.dump_short_names_to_variables()
+                prod.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
             else:
                 # Nested container
@@ -706,8 +705,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(eo_obj, EOProduct):
-                eo_obj.clean_short_names_in_variables()
-                eo_obj.dump_short_names_to_variables()
+                eo_obj.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
             else:
                 self._write_eoc(group_fspath, eo_obj)

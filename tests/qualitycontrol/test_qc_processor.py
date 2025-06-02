@@ -188,7 +188,7 @@ def test_EOQCProcessor_template_check(fake_template_product, OUTPUT_DIR, EMBEDED
                     "thematic": "GENERAL_QUALITY",
                     "description": "Evaluate the attr size in Bytes for anomaly detection",
                     "status": True,
-                    "message": "PASSED: The product test attr size (1940) is within range [128,1048576]",
+                    "message": "PASSED: The product test attr size (2182) is within range [128,1048576]",
                 },
                 "validate_product": {
                     "id": "validate_product",

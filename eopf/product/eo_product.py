@@ -14,7 +14,17 @@
 # limitations under the License.
 import copy
 from pathlib import Path, PurePosixPath
-from typing import TYPE_CHECKING, Any, Dict, Iterable, MutableMapping, Optional, cast
+from types import MappingProxyType
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Dict,
+    Iterable,
+    Mapping,
+    MutableMapping,
+    Optional,
+    cast,
+)
 from warnings import warn
 
 # TODO replace by something in compute or common utils
@@ -90,7 +100,7 @@ class EOProduct(EOGroup):
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         parent: Optional["EOObject"] = None,
         eo_path: Optional["str"] = None,
-        short_names: dict[str, str] = dict(),
+        short_names: Optional[dict[str, str]] = None,
         **kwargs: Any,
     ) -> None:
         """
@@ -107,27 +117,22 @@ class EOProduct(EOGroup):
         kwargs: Any
         """
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
+        # Internal short_names, should not be modified by other function than the dedicated setter function,
+        # that's why it's a mapping proxy
+        self.__short_names: Mapping[str, str] = MappingProxyType(dict())
         self.eo_path: Optional[str] = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
 
         # set user given short_names
-        if len(short_names) == 0:
-            self.__short_names = dict()
-        else:
-            self.__short_names = short_names
+        if short_names is not None:
+            self.short_names = MappingProxyType(short_names)
 
         # incoming attrs doesn't have the product:type tag
         if self.product_type is None and product_type is not None:
             self.product_type = product_type
         if self.processing_version is None and processing_version is not None:
             self.processing_version = processing_version
-        if (self.product_type is not None) and (self.processing_version is not None) and len(self.__short_names) == 0:
-            # shortnames where never set -> generate the shortnames
-            # self.__short_names = self._get_short_names(self.product_type, self.processing_version)
-            # TMP FIX, need to change the manner in which short names are retrieved, TBD 2.5.1
-            # currently retrieve from mapping is not possible with zarr products, as we would need also the legacy url
-            pass
         self._strict = strict
         self._mission_specific: Optional[str] = None
         if "storage" in kwargs or "storage_driver" in kwargs:
@@ -213,8 +218,6 @@ class EOProduct(EOGroup):
         # Support short name to path conversion
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
-        # update shortnames from variables
-        self.get_short_names_from_variables()
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
@@ -283,55 +286,6 @@ class EOProduct(EOGroup):
     def relative_path(self) -> Iterable[str]:
         return []
 
-    def _get_short_names(self, product_type: str, processing_version: str) -> dict[str, str]:
-        """
-        Retrieve short_names from mapping based on product_type
-
-        Parameters
-        ----------
-        product_type: str
-        processing_version: str
-            version of product_type
-
-        Returns
-        -------
-        short names dictionary dict[str, str]
-        """
-
-        eop_short_names: dict[str, str] = dict()
-        if product_type not in ["", " ", "\x00"]:
-
-            mapping_short_names = self._mapping_manager.parse_shortnames(
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-            if mapping_short_names is None:
-                self._logger.warning(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
-                )
-                warn(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
-                )
-                return eop_short_names
-
-            if self.eo_path is None or self.eo_path == "/":
-                for short_name, abs_path in mapping_short_names:
-                    eop_short_names[short_name] = abs_path
-            else:
-                eop_path = PurePosixPath(self.eo_path)
-                for short_name, abs_path in mapping_short_names:
-                    try:
-                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
-                        eop_short_names[short_name] = str(rel_path)
-                    except ValueError:
-                        pass
-
-        return eop_short_names
-
     @property
     def product_type(self) -> Optional[str]:
         """
@@ -398,10 +352,21 @@ class EOProduct(EOGroup):
             "processing:version"
         ] = processing_version
 
-        if len(self.__short_names) == 0:
+        if len(self.short_names) == 0:
             # shortnames where never set -> generate the shortnames
-            self.__short_names = self._get_short_names(product_type=product_type, processing_version=processing_version)
-            self.dump_short_names_to_variables()
+            self.short_names = MappingProxyType(
+                self._get_short_names_from_mappings(product_type=product_type, processing_version=processing_version),
+            )
+
+    @property
+    def attrs(self) -> dict[str, Any]:
+        self.update_short_names()
+        return self._attrs
+
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
+        self.update_short_names()
 
     @property
     def mission_specific(self) -> Optional[str]:
@@ -412,18 +377,21 @@ class EOProduct(EOGroup):
         self._mission_specific = amission_specific
 
     @property
-    def short_names(self) -> dict[str, str]:
+    def short_names(self) -> Mapping[str, str]:
         """
-        Get the shortnames if available for the product type else empty dict
+        Get the shortnames if available for the product type else empty mapping
+
+        MappingProxyType --> To modify this you have to use the setter method and can't modify it inplace
+
         Returns
         -------
 
         """
-
-        return self.__short_names
+        self.update_short_names()
+        return MappingProxyType(self.__short_names)
 
     @short_names.setter
-    def short_names(self, short_names: dict[str, str]) -> None:
+    def short_names(self, short_names: Mapping[str, str]) -> None:
         """
         Set EOProduct short_names and dumps them in variables
 
@@ -435,7 +403,126 @@ class EOProduct(EOGroup):
         -------
         """
         self.__short_names = short_names
-        self.dump_short_names_to_variables()
+        self._dump_short_names_to_variables()
+        self._populate_asset_with_shortnames()
+
+    def update_short_names(self) -> None:
+        # update shortnames from variables
+        updated = dict(self.__short_names)
+        updated.update(EOProduct._get_short_names_from_variables(self))
+        self.__short_names = MappingProxyType(updated)
+        self._populate_asset_with_shortnames()
+
+    def _get_short_names_from_mappings(self, product_type: str, processing_version: str) -> dict[str, str]:
+        """
+        Retrieve short_names from mapping based on product_type
+
+        Parameters
+        ----------
+        product_type: str
+        processing_version: str
+            version of product_type
+
+        Returns
+        -------
+        short names dictionary dict[str, str]
+        """
+
+        eop_short_names: dict[str, str] = dict()
+        if product_type not in ["", " ", "\x00"]:
+
+            mapping_short_names = self._mapping_manager.parse_shortnames(
+                product_type=product_type,
+                processing_version=processing_version,
+            )
+            if mapping_short_names is None:
+                self._logger.warning(
+                    NoMappingFile(
+                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                    ),
+                )
+                warn(
+                    NoMappingFile(
+                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                    ),
+                )
+                return eop_short_names
+
+            if self.eo_path is None or self.eo_path == "/":
+                for short_name, abs_path in mapping_short_names:
+                    eop_short_names[short_name] = abs_path
+            else:
+                eop_path = PurePosixPath(self.eo_path)
+                for short_name, abs_path in mapping_short_names:
+                    try:
+                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
+                        eop_short_names[short_name] = str(rel_path)
+                    except ValueError:
+                        pass
+
+        return eop_short_names
+
+    def _dump_short_names_to_variables(self) -> None:
+        """
+        Dump the shortnames directly to the corresponding variable attributes. Missing variables are
+        simply ignored.
+        """
+
+        for key in self.short_names:
+            eo_var = self.get(key)
+            # TMP FIX: untill the update of short_names
+            if eo_var is None:
+                eo_var = self.get(key.strip("/"))
+            if eo_var is not None:
+                eo_var.attrs[SHORT_NAME] = key
+
+    @staticmethod
+    def _get_short_names_from_variables(group: EOGroup) -> dict[str, str]:
+        short_names = dict()
+        for _, var in group.variables:
+            if SHORT_NAME in var.attrs:
+                short_names[str(var.attrs[SHORT_NAME])] = var.path
+        for _, sub_group in group.groups:
+            short_names.update(EOProduct._get_short_names_from_variables(group=sub_group))
+        return short_names
+
+    def _clean_short_names_in_variables(self, group: EOGroup | None = None) -> None:
+        """
+        Remove any 'short_name' attribute in variables
+
+        :param group: current group to clean, replaced by this EOProduct if None
+        """
+        cur_group = self if group is None else group
+        for _, var in cur_group.variables:
+            var.attrs.pop(SHORT_NAME, None)
+
+        for _, sub_group in cur_group.groups:
+            self._clean_short_names_in_variables(group=sub_group)
+
+    def update_variables_short_names(self) -> None:
+        """
+        Update short names attribute in variables
+        Simplest way is to remove everything and add them back
+        """
+        self._clean_short_names_in_variables()
+        self._dump_short_names_to_variables()
+
+    def _populate_asset_with_shortnames(self) -> None:
+        asset_dic = self._attrs.setdefault("stac_discovery", {}).setdefault("assets", {})
+        if not isinstance(asset_dic, dict):
+            raise ValueError(f"Assets in STAC is a dict not a {type(asset_dic)}")
+        short_names = self.__short_names
+        # Shortname in asset but no longer available in product shortnames
+        # Note that this will remove any external asset !!!
+        # But this should not happen
+        invalid_shortnames = []
+        for asset_key, asset_value in asset_dic.items():
+            if asset_key not in short_names.keys():
+                invalid_shortnames.append(asset_key)
+        for invalid in invalid_shortnames:
+            asset_dic.pop(invalid)
+        for shortname_key, shortname_value in short_names.items():
+            asset_dic[shortname_key] = {"href": shortname_value, "title": shortname_key}
 
     def _declare_as_product(self) -> None:
         self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
@@ -557,38 +644,3 @@ class EOProduct(EOGroup):
                     variable = obj[var_name]
                     eoproduct[obj.path][var_name] = EOVariable(name=var_name, data=variable)  # type: ignore
         return eoproduct
-
-    def dump_short_names_to_variables(self) -> None:
-        """
-        Dump the shortnames directly to the corresponding variable attributes. Missing variables are
-        simply ignored.
-        """
-
-        for key in self.short_names:
-            eo_var = self.get(key)
-            # TMP FIX: untill the update of short_names
-            if eo_var is None:
-                eo_var = self.get(key.strip("/"))
-            if eo_var is not None:
-                eo_var.attrs[SHORT_NAME] = self.short_names[key]
-
-    def get_short_names_from_variables(self, group: EOGroup | None = None) -> None:
-        cur_group = self if group is None else group
-        for _, var in cur_group.variables:
-            if SHORT_NAME in var.attrs:
-                self.short_names[var.path] = var.attrs[SHORT_NAME]
-        for _, sub_group in cur_group.groups:
-            self.get_short_names_from_variables(group=sub_group)
-
-    def clean_short_names_in_variables(self, group: EOGroup | None = None) -> None:
-        """
-        Remove any 'short_name' attribute in variables
-
-        :param group: current group to clean, replaced by this EOProduct if None
-        """
-        cur_group = self if group is None else group
-        for _, var in cur_group.variables:
-            var.attrs.pop(SHORT_NAME, None)
-
-        for _, sub_group in cur_group.groups:
-            self.clean_short_names_in_variables(group=sub_group)

@@ -60,8 +60,8 @@ def check_data(id):
                     {"name": "K", "value": 13368936},
                 ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
                 "variables": [
-                    {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var1", "path": "oa01_radiance"},
+                    {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
                 "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
@@ -76,8 +76,8 @@ def check_data(id):
             "evaluator": {
                 "parameters": [{"name": "K", "value": 0}],
                 "variables": [
-                    {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var1", "path": "oa01_radiance"},
+                    {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
                 "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
@@ -101,8 +101,8 @@ def check_data(id):
                     {"name": "K", "value": 13368936},
                 ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
                 "variables": [
-                    {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var1", "path": "oa01_radiance"},
+                    {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
                 "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
@@ -126,8 +126,8 @@ def check_data(id):
                     {"name": "K", "value": 13368936},
                 ],  # computest 2.03 * valid max of oa01_radiance + valid_max of oa02_radiance
                 "variables": [
-                    {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var1", "path": "oa01_radiance"},
+                    {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
                 "formula": "(var1._data.max() * coeff + var2._data.max() ) < K",
@@ -142,8 +142,8 @@ def check_data(id):
             "evaluator": {
                 "parameters": [{"name": "K", "value": 0}],
                 "variables": [
-                    {"name": "var1", "path": "measurements/oa01_radiance"},
-                    {"name": "var2", "path": "measurements/oa02_radiance"},
+                    {"name": "var1", "path": "oa01_radiance"},
+                    {"name": "var2", "path": "oa02_radiance"},
                 ],
                 "attributes": [{"name": "coeff", "path": "other_metadata/radiance_coeff"}],
                 "formula": "__import__(os)",
@@ -155,7 +155,7 @@ def check_data(id):
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "passed_valid_range check",
             "precondition": {},
-            "variables": ["measurements/oa01_radiance"],
+            "variables": ["oa01_radiance"],
             "min": 0,
             "max": 65534,
             "strict": False,
@@ -166,7 +166,7 @@ def check_data(id):
             "thematic": "RADIOMETRIC_QUALITY",
             "description": "failed_valid_range check",
             "precondition": {},
-            "variables": ["measurements/oa01_radiance"],
+            "variables": ["oa01_radiance"],
             "min": 0,
             "max": 1,
             "strict": False,

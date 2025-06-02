@@ -72,13 +72,13 @@ def test_eoqc_impl_init(name, qc_dict):
             "var_in_range",
             check_data("passed_valid_range"),
             True,
-            "PASSED: Variable measurements/oa01_radiance is within 0.0 and 65534.0",
+            "PASSED: Variable oa01_radiance is within 0.0 and 65534.0",
         ),
         (
             "var_in_range",
             check_data("failed_valid_range"),
             False,
-            "FAILED: Variable measurements/oa01_radiance is not within 0.0 and 1.0",
+            "FAILED: Variable oa01_radiance is not within 0.0 and 1.0",
         ),
         (
             "var_exists",
@@ -140,13 +140,13 @@ def test_eoqc_impl_init(name, qc_dict):
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size (1926) is within range [1,1048576]",
+            "PASSED: The product test attr size (2168) is within range [1,1048576]",
         ),
         (
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size (1926) is not within range [1048576,1048576]",
+            "FAILED: The product test attr size (2168) is not within range [1048576,1048576]",
         ),
         (
             "attr_in_list",

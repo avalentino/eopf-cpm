@@ -400,6 +400,16 @@ class EOProduct(EOGroup):
             )
 
     @property
+    def attrs(self) -> dict[str, Any]:
+        self.update_short_names()
+        return self._attrs
+
+    @attrs.setter
+    def attrs(self, new_attrs: dict[str, Any]) -> None:
+        self._attrs = new_attrs
+        self.update_short_names()
+
+    @property
     def mission_specific(self) -> Optional[str]:
         return self._mission_specific
 
@@ -418,11 +428,7 @@ class EOProduct(EOGroup):
         -------
 
         """
-        # update shortnames from variables
-        updated = dict(self.__short_names)
-        updated.update(EOProduct._get_short_names_from_variables(self))
-        self.__short_names = MappingProxyType(updated)
-        self._populate_asset_with_shortnames()
+        self.update_short_names()
         return MappingProxyType(self.__short_names)
 
     @short_names.setter
@@ -439,6 +445,13 @@ class EOProduct(EOGroup):
         """
         self.__short_names = short_names
         self._dump_short_names_to_variables()
+        self._populate_asset_with_shortnames()
+
+    def update_short_names(self) -> None:
+        # update shortnames from variables
+        updated = dict(self.__short_names)
+        updated.update(EOProduct._get_short_names_from_variables(self))
+        self.__short_names = MappingProxyType(updated)
         self._populate_asset_with_shortnames()
 
     def _get_short_names_from_mappings(self, product_type: str, processing_version: str) -> dict[str, str]:
@@ -529,8 +542,8 @@ class EOProduct(EOGroup):
 
     def update_variables_short_names(self) -> None:
         """
-        Update short names in variable
-        Simplest way is to remove erverything and add them back
+        Update short names attribute in variables
+        Simplest way is to remove everything and add them back
         """
         self._clean_short_names_in_variables()
         self._dump_short_names_to_variables()

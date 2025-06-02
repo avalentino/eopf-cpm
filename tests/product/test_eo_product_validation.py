@@ -156,6 +156,8 @@ def test_product_to_model(product, product_model):
 @pytest.mark.unit
 def test_fakeproduct_to_model(fake_quality_product):
     new_model = product_to_model(fake_quality_product)
+    print(fake_quality_product.short_names)
+    print(new_model.model_dump_json(indent=4))
     out_anoms = []
     validate_product_against_model(
         fake_quality_product,

@@ -291,12 +291,6 @@ def test_invalids_add(product):
 
 
 @pytest.mark.unit
-def test_deprecated_set_type(product):
-    with pytest.warns(DeprecationWarning):
-        product.set_type("S02MSIL1C")
-
-
-@pytest.mark.unit
 def test_coordinates(product):
     # TODO test the correct coordinate on variables
     return
@@ -963,9 +957,6 @@ def test_custom_short_names():
     }
     product.short_names.update(ref_short_names)
 
-    # Set a product type with short names that must be ignored (deprecated way)
-    with pytest.warns(DeprecationWarning):
-        product.set_type("S03OLCEFR", short_names={"foo": "bar"})
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 

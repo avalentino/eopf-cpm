@@ -17,7 +17,6 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
-from warnings import warn
 
 import numpy as np
 from distributed import Future
@@ -379,24 +378,9 @@ class EOZarrStore(EOProductStore):
                 else:
                     return UNKNOWN_CATEGORY
             else:
-                warn(
-                    "EOProducts or EOContainers should contain {EOPF_CATEGORY_ATTR} under other_metadata attributes",
-                    DeprecationWarning,
-                )
                 return EOPRODUCT_CATEGORY
         else:
             return UNKNOWN_CATEGORY
-
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
-        self._logger.warning(
-            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
-            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
-        )
-        warn(
-            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
-            DeprecationWarning,
-        )
-        return EOContainer("empty")
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         try:

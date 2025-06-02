@@ -384,7 +384,7 @@ Create the input/output validation model
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
 Thus the models should be provided. They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<mode>_[in/out]_<name>.json`
 
-See :ref:`pydantic_model` for the documentation on these models.
+See :ref:`pydantic_models` for the documentation on these models.
 
 Here is the model we can establish on our processor:
 

@@ -48,7 +48,7 @@ the product and create an EOProduct with these data. For now, the store has to b
 
 | **External product opening**
 
-.. code-block:: python:
+.. code-block:: python
 
     # Open a product
     input_product = "<somewhere>/S2A_MSIL1C_20220314T092031_N0400_R093_T35VPH_20220314T093837.SAFE"

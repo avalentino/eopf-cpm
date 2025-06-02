@@ -58,7 +58,11 @@ def get_namespaces(dom: Any) -> Dict[str, str]:
     return namespaces
 
 
-def get_xpath_results(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
+# Redefine it here to fix AttributeError: module 'lxml.etree' has no attribute '_ElementOrTree'
+_ElementOrTree = Union[etree._Element, etree._ElementTree]
+
+
+def get_xpath_results(dom: _ElementOrTree, xpath: str, namespaces: dict[str, str]) -> Any:
     """Apply the XPath on the DOM
 
     Parameters

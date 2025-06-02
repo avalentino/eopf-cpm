@@ -6,9 +6,7 @@
     },
     "chunk_sizes": {
         "rows": 1024,
-        "columns": 1024,
-        "tp_rows": 1024,
-        "tp_columns": 1024
+        "columns": 1024
     },
     "data_mapping": [
         {
@@ -148,8 +146,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -180,8 +178,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -543,8 +541,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -576,8 +574,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -609,8 +607,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -642,8 +640,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -716,8 +714,8 @@
                 "dimensions": {
                     "eopf": [
                         "pressure_level",
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -762,8 +760,8 @@
                 "dimensions": {
                     "eopf": [
                         "wind_vector",
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -806,8 +804,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -838,8 +836,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -870,8 +868,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",
@@ -902,8 +900,8 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "tp_rows",
-                        "tp_columns"
+                        "rows",
+                        "columns"
                     ],
                     "safe": [
                         "tie_rows",

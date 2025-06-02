@@ -39,7 +39,6 @@ from eopf.common.constants import (
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
-from eopf.common.file_utils import AnyPath
 from eopf.exceptions import InvalidProductError
 from eopf.exceptions.errors import EOPathError
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
@@ -220,29 +219,6 @@ class EOProduct(EOGroup):
         key = self.short_names.get(key, key)
         super().__setitem__(key, value)
 
-    def add_group(self, name: str, attrs: dict[str, Any] = {}, dims: tuple[str, ...] = tuple()) -> "EOGroup":
-
-        self._logger.warning(
-            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
-            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
-        )
-        warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
-            DeprecationWarning,
-        )
-
-        key = self.short_names.get(name, name)
-        return super().add_group(key, attrs, dims)
-
-    def add_variable(self, name: str, data: Optional[Any] = None, **kwargs: Any) -> "EOVariable":
-        warn(
-            "eoproduct.add_variable(name, ...) is deprecated. Use eoproduct[name] = EOVariable(...) instead",
-            DeprecationWarning,
-        )
-
-        key = self.short_names.get(name, name)
-        return super().add_variable(key, data, **kwargs)
-
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
         get the default filename using the convention :
@@ -359,23 +335,6 @@ class EOProduct(EOGroup):
         inversion: str
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
-
-    def set_type(
-        self,
-        intype: str,
-        url: Optional[AnyPath] = None,
-        short_names: Optional[dict[str, str]] = None,
-    ) -> None:
-        """
-        (Deprecated) Set the product_type
-        """
-        self._logger.warning(
-            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.set_type_and_version instead",
-        )
-        warn(
-            "eoproduct.set_type(intype, ...) is deprecated. Use eoproduct.set_type_and_version instead",
-            DeprecationWarning,
-        )
 
     def set_type_and_version(self, product_type: str, processing_version: str) -> None:
         """

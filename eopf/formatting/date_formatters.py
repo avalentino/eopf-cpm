@@ -21,21 +21,21 @@ from pytz import UTC
 
 from eopf.exceptions import FormattingError
 
-from .abstract import EOAbstractFormatter
+from .abstract import EOAbstractSingleValueFormatter
 
 
-class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
+class ToUNIXTimeSLSTRL1(EOAbstractSingleValueFormatter):
     """Formatter for unix time conversion for SLSTR L1 ANX time and calibration time variables"""
 
     # docstr-coverage: inherited
     name = "to_unix_time"
 
-    def _format(self, input: Any) -> int:
+    def _format(self, xpath_input: Any) -> int:
         """Convert input to unix time
 
         Parameters
         ----------
-        input: Any
+        xpath_input: Any
 
         Returns
         ----------
@@ -50,7 +50,7 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
         try:
             # compute the start and end times
             start = to_datetime(datetime.fromtimestamp(0, tz=UTC))
-            end = to_datetime(input[:], utc=True)
+            end = to_datetime(xpath_input[:], utc=True)
 
             # compute and convert the time difference into microseconds
             time_delta = numpy.int64((end - start) // Timedelta("1microsecond"))
@@ -61,18 +61,18 @@ class ToUNIXTimeSLSTRL1(EOAbstractFormatter):
             raise FormattingError(f"{e}") from e
 
 
-class ToISO8601(EOAbstractFormatter):
+class ToISO8601(EOAbstractSingleValueFormatter):
     """Formatter for ISO8601 (time) conversion"""
 
     # docstr-coverage: inherited
     name = "to_ISO8601"
 
-    def _format(self, input: str) -> str:
+    def _format(self, xpath_input: str) -> str:
         """Convert time to ISO8601 standard, e.g: 20220506T072719 -> 2022-05-06T07:27:19Z
 
         Parameters
         ----------
-        input: str
+        xpath_input: str
             xpath
 
         Returns
@@ -86,8 +86,8 @@ class ToISO8601(EOAbstractFormatter):
             When formatting can not be performed
         """
         try:
-            dt_obj = datetime.strptime(input, "%Y%m%dT%H%M%S")
+            dt_obj = datetime.strptime(xpath_input, "%Y%m%dT%H%M%S")
             date_string = dt_obj.strftime("%Y-%m-%dT%H:%M:%SZ")
             return date_string
         except ValueError:
-            raise FormattingError(f"Input {input} cannot be converted to ISO standard.")
+            raise FormattingError(f"Input {xpath_input} cannot be converted to ISO standard.")

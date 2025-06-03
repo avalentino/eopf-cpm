@@ -14,7 +14,7 @@ In the frame of eopf-cpm, all underneath computations are done using Dask as bac
 for example, Dask can be used in order to parallelize the different sub-units of a processor (EOProcessingunits).
 
 
-.. figure:: _static/dask_eopf_cpm.png
+.. figure:: ../_static/dask_eopf_cpm.png
     :width: 400
     :height: 600
     :align: center

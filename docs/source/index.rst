@@ -33,8 +33,7 @@ Table of contents
    Available Configuration Parameters <conf-params>
    API Reference <api/eopf>
    Product Structure and Format Definition <PSFD/index>
-   Exceptions/Warnings <exceptions>
-   Troubleshooting <troubleshooting>
+   Troubleshooting and Exceptions/Warnings <troubleshooting>
    Design Justification File <djf>
    Software Reuse File <srf>
    Software Release Note <srn>

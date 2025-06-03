@@ -2293,10 +2293,6 @@
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
             "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
             "sar:center_frequency": "to_number(0)",
-            "sar:resolution_range": "to_number(0)",
-            "sar:resolution_azimuth": "to_number(0)",
-            "sar:pixel_spacing_range": "to_number(product/imageAnnotation/imageInformation/rangePixelSpacing)",
-            "sar:pixel_spacing_azimuth": "to_number(product/imageAnnotation/imageInformation/azimuthPixelSpacing)",
             "sar:looks_equivalent_number": "to_number(0)"
         },
         "links": [
@@ -2310,7 +2306,11 @@
     },
     "stac_discovery_annotation": {
         "detectionPerformed": "imageAnnotation/processingInformation/detectionPerformed",
-        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed"
+        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed",
+        "properties": {
+            "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+            "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)"
+        }
     },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",

@@ -2334,7 +2334,11 @@
     },
     "stac_discovery_annotation": {
         "detectionPerformed": "imageAnnotation/processingInformation/detectionPerformed",
-        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed"
+        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed",
+        "properties": {
+            "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+            "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)"
+        }
     },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",

@@ -399,7 +399,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     periods=burst_info["lines_per_burst"],
                     freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
                 )
-                start_date, end_date = azimuth_time_burst.values[0], azimuth_time_burst.values[-1]
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))
@@ -409,21 +408,13 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
-                        if "azimuth_time" in var.data.coords:
-                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                        else:
-                            splitted_data_var = var.data
-                        container_data[product_burst_name]["conditions"][group_name][var_name] = splitted_data_var
+                        container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
-                            if "azimuth_time" in var.data.coords:
-                                splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                                container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
-                            else:
-                                container_data[product_burst_name]["quality"][group_name][var_name] = var.data
+                            container_data[product_burst_name]["quality"][group_name][var_name] = var.data
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")

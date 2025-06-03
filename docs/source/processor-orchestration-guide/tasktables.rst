@@ -228,6 +228,93 @@ Here is a description of the tasktable content:
                         }
                     }
                 ]
+            },
+            {
+                # Mode in which it is requested
+                "mode": "always",
+                # Mandatory to run the processor ? Should reflect processor.get_mandatory_adf_list()
+                "mandatory": true,
+                # Name of the adf in the payload
+                "name": "mpl_orbpre",
+                # These are the list of alternatives request to a STAC CATALOG to retrieve the actual input ADF
+                "alternatives": [
+                    {
+                        # Priority order of the input in the stack or requests 1 -> 2 -> 3 ...
+                        "order": "1",
+                        # The actual CQL2-JSON query
+                        # Any non standard CQL function have to be registered to the engine
+                        "stac_query": {
+                            "filter-lang": "cql2-json",
+                            "filter":
+                            {
+                                "op": "and",
+                                "args": [
+                                    {
+                                        "op": "=",
+                                        "args": [
+                                            {
+                                            "property": "platform"
+                                            },
+                                            "{local_variables.platform}"
+                                        ]
+                                    },
+                                    {
+                                        "op": "=",
+                                        "args": [
+                                            {
+                                                # STAC property to use in the catalog
+                                                "property": "product_type"
+                                            },
+                                            # local_variables values are taken from this query local_variable dict below
+                                            "{local_variables.product_type}"
+                                        ]
+                                    },
+                                    {
+                                        "op": "t_intersects_offset",
+                                        "args": [
+                                            {
+                                                "property": "start_datetime"
+                                            },
+                                            {
+                                                "interval": [
+                                                    # global_variables values have to be provided by the query executor reflecting the context
+                                                    "{global_variables.start_datetime}",
+                                                    "{global_variables.end_datetime}"
+                                                ]
+                                            },
+                                            {
+                                                # local_variables values are taken from this query local_variable dict below
+                                                "start_offset": "{local_variables.dTa}"
+                                            },
+                                            {
+                                                # local_variables values are taken from this query local_variable dict below
+                                                "end_offset": "{local_variables.dTb}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            # Sorting rule
+                            "sortby": [
+                                {
+                                    "field": "start_datetime",
+                                    "direction": "desc"
+                                }
+                            ],
+                            "limit": 3
+                        },
+                        "local_variables": {
+                            "product_type": "ADF_ECMWA_",
+                            "dTa": 0,
+                            "dTb": 0,
+                            "platform": "sentinel-1a"
+                        },
+                        "validation_rules": {
+                            "minimum_products": 1,
+                            "duplication": false
+                        }
+                    }
+                ]
             }
         ],
         # Global variable list to provide to run this tasktable queries, informational for the query engine
@@ -270,6 +357,7 @@ Them after processing the tasktable the orchestrator should generate the corresp
       # Input auxiliary files
       adfs:
         ecmwf: ecmwf_131321321
+        mpl_orbpre:  mpl_orbpre_54541983
       outputs:
         olcefr : output_olcefr_1231315468
 
@@ -297,6 +385,9 @@ l0_4545665734, ecmwf_131321321 and output_olcefr_1231315468 have to be provided 
       adfs: # Optional
       - id: ecmwf_131321321
         path: /shared/exec_context/4546541321/ecmwf_131321321
+        store_params: {}
+      - id: mpl_orbpre_54541983
+        path: /shared/exec_context/4546541321/mpl_orbpre_54541983
         store_params: {}
       # Outputs descriptors
       output_products:

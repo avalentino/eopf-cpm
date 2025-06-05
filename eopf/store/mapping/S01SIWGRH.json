@@ -1079,10 +1079,10 @@
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
                         "dtype": "<M8[us]",
-                        "dimensions": "time"
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "time"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1101,10 +1101,10 @@
                         "long_name": "position vector",
                         "units": "m",
                         "dtype": "<f8",
-                        "dimensions": "time axis"
+                        "dimensions": "azimuth_time axis"
                     },
                     "dimensions": [
-                        "time",
+                        "azimuth_time",
                         "axis"
                     ]
                 }
@@ -1124,10 +1124,10 @@
                         "long_name": "velocity vector",
                         "units": "m/s",
                         "dtype": "<f8",
-                        "dimensions": "time axis"
+                        "dimensions": "tiazimuth_timeme axis"
                     },
                     "dimensions": [
-                        "time",
+                        "azimuth_time",
                         "axis"
                     ]
                 }

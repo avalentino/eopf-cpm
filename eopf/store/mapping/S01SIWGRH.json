@@ -30,27 +30,6 @@
             }
         },
         {
-            "source_path": "manifest.safe",
-            "target_path": "attrs:/:other_metadata",
-            "accessor_id": "xmlmetadata",
-            "accessor_config": {
-                "mapping": "@#copy{'map':'<SELF[other_metadata_manifest]>'}#@",
-                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
-                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:stac_discovery",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
-                }
-            }
-        },
-        {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "manifest.safe",
                 "target_path": "attrs:{{product_name}}:stac_discovery",
@@ -59,6 +38,16 @@
                     "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation_manifest]>'}#@",
                     "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
                 }
+            }
+        },
+        {
+            "source_path": "manifest.safe",
+            "target_path": "attrs:/:other_metadata",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[other_metadata_manifest]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {

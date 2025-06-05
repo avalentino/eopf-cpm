@@ -49,13 +49,6 @@ class EOCogStore(EOProductStore):
         """
         return EOProduct("")
 
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
-        warnings.warn(
-            "eoproduct.add_group(name, ...) is deprecated. Use eoproduct[name] = EOGroup(...) instead",
-            DeprecationWarning,
-        )
-        return EOContainer("empty")
-
     URL_VALIDITY_DESCRIPTION = "Folder with .cog or .cog.zip extension"
     PRODUCT_VALIDITY_DESCRIPTION = "Folder with .cog extension of file with .cog.zip extension"
     EXTENSION = ".cog"

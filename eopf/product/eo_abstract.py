@@ -69,19 +69,3 @@ class EOAbstract(ABC):  # pragma: no cover
     def relative_path(self) -> Iterable[str]:
         """Iterable[str]: Relative path of this object.
         It's the register_requested_parameter of the names of this object parents (Product name as '/')."""
-
-    def update_attrs(self, attrs: dict[str, Any]) -> None:
-        """Deprecated setter of self.attrs"""
-        from warnings import warn
-
-        from eopf.exceptions.warnings import EOPFDeprecated
-
-        warn("Deprecated method, replace by attrs setter; e.g., x.attrs = new_attrs", EOPFDeprecated)
-
-    def replace_attrs(self, attrs: dict[str, Any]) -> None:
-        """Deprecated setter of self.attrs"""
-        from warnings import warn
-
-        from eopf.exceptions.warnings import EOPFDeprecated
-
-        warn("Deprecated method, replace by attrs setter; e.g., x.attrs = new_attrs", EOPFDeprecated)

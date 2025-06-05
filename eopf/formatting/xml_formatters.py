@@ -12,38 +12,57 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import datetime
 from re import search
-from typing import Any, List
+from typing import Any, List, Optional
 
 import lxml.etree
 import numpy
 
+from eopf.common import date_utils, xml_utils
 from eopf.exceptions import FormattingError
-from eopf.logging import EOLogging
 
-from .abstract import EOAbstractXMLFormatter
+from .abstract import (
+    EOAbstractListValuesFormatter,
+    EOAbstractSingleValueFormatter,
+    EOAbstractXMLFormatter,
+)
 
 
-class ToDatetimeS02(EOAbstractXMLFormatter):
+class ToDatetime(EOAbstractXMLFormatter):
     """Formatter for the datetime attribute compliant with the stac standard"""
 
     # docstr-coverage: inherited
-    name = "to_datetime_s02"
+    name = "to_datetime"
 
-    def _format(self, input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Optional[str]:
         """
         The datetime retrived from the product from XML search, the datetime STAC attribute
-        should contain the middle time between the start_datetime and the end_datetime
+        should contain the middle time between the start_datetime and the end_datetime.
+
+        Return the time formatted according to ISO with the UTC offset attached,
+        giving a full format of 'YYYY-MM-DDTHH:MM:SS.mmmmmm+HH:MM'.
+        The fractional part is omitted if self.microsecond == 0.
         """
-        tag_start, tag_stop = "PRODUCT_START_TIME", "PRODUCT_STOP_TIME"
-        children = {elt.tag: elt.text for elt in input[0].iterchildren([tag_start, tag_stop])}
-        # will raise ValueError if str(None), of KeyError if not set
-        d1 = datetime.datetime.fromisoformat(str(children[tag_start]))
-        d2 = datetime.datetime.fromisoformat(str(children[tag_stop]))
-        delta = d2 - d1
-        middle = d1 + 0.5 * delta
-        return datetime.datetime.isoformat(middle)
+        # map children content (text value) to tag names without namespace URIs
+        children = {xml_utils.xml_local_name(elt): elt.text for elt in xpath_input}
+        candidates = [
+            ["startTime", "stopTime"],  # S01 & S03 tag
+            ["PRODUCT_START_TIME", "PRODUCT_STOP_TIME"],  # S02 tag (Product_Info)
+            ["DATASTRIP_SENSING_START", "DATASTRIP_SENSING_STOP"],  # S02 tag (Datastrip_Time_Info)
+        ]
+        for tag_start, tag_stop in candidates:
+            if tag_start in children and tag_stop in children:
+                start = children[tag_start]
+                stop = children[tag_stop]
+                if start is not None and stop is not None and len(start) > 1 and len(stop) > 1:
+                    return date_utils.stac_iso8601(
+                        date_utils.middle_date(date_utils.force_utc_iso8601(start), date_utils.force_utc_iso8601(stop)),
+                    )
+                else:
+                    self._logger.warning("datetime: empty text, can not compute middle time")
+
+        self._logger.warning("datetime: tag not found, can not compute middle time")
+        return None
 
 
 class ToBands(EOAbstractXMLFormatter):
@@ -76,45 +95,44 @@ class ToDetectors(EOAbstractXMLFormatter):
         return sorted(detectors_set)
 
 
-class ToMean(EOAbstractXMLFormatter):
+class ToMean(EOAbstractListValuesFormatter):
     name = "to_mean"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return numpy.mean([float(str(element.text)) for element in xpath_input])
+    def _format(self, xpath_input: List[str]) -> Any:
+        return numpy.mean([float(element) for element in xpath_input])
 
 
-class ToList(EOAbstractXMLFormatter):
+class ToList(EOAbstractListValuesFormatter):
     name = "to_list"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [float(str(element.text)) for element in xpath_input]
+    def _format(self, xpath_input: List[str]) -> Any:
+        return [float(element) for element in xpath_input]
 
 
-class ToListStr(EOAbstractXMLFormatter):
+class ToListStr(EOAbstractListValuesFormatter):
     name = "to_list_str"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [element for element in xpath_input]
+    def _format(self, xpath_input: List[str]) -> Any:
+        return xpath_input
 
 
-class ToListFloat(EOAbstractXMLFormatter):
+class ToListFloat(EOAbstractListValuesFormatter):
     name = "to_list_float"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [float(str(element)) for element in xpath_input]
+    def _format(self, xpath_input: List[str]) -> Any:
+        return [float(element) for element in xpath_input]
 
 
-class ToListInt(EOAbstractXMLFormatter):
+class ToListInt(EOAbstractListValuesFormatter):
     name = "to_list_int"
 
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
-        return [int(str(element)) for element in xpath_input]
+    def _format(self, xpath_input: List[str]) -> Any:
+        return [int(element) for element in xpath_input]
 
 
 class ToProcessingHistory(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
     def get_attr(self, node: Any, path: str) -> Any:
         try:
@@ -237,18 +255,14 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
         return accu
 
 
-class ToBoolInt(EOAbstractXMLFormatter):
+class ToBoolInt(EOAbstractSingleValueFormatter):
     """Formatter for converting a string to an integer representation of bool"""
 
     # docstr-coverage: inherited
     name = "to_bool_int"
 
-    def _format(self, xpath_input: Any) -> int:
-        low_input = xpath_input[0].lower()
-        if low_input in ["true"]:
-            return 1
-        else:
-            return 0
+    def _format(self, xpath_input: str) -> int:
+        return int("true" == xpath_input.lower())
 
 
 class ToProcessingSoftware(EOAbstractXMLFormatter):
@@ -256,48 +270,40 @@ class ToProcessingSoftware(EOAbstractXMLFormatter):
 
     # docstr-coverage: inherited
     name = "to_processing_software"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> dict[str, str]:
-        # retrieve the name and version of the xml node xpath_input
-
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> dict[str, str]:
+        """retrieve the name and version of the xml node xpath_input"""
         try:
-            data = xpath_input.attrib
+            dict_attrib = xpath_input[0].attrib
+            return {str(dict_attrib["name"]): str(dict_attrib["version"])}
         except Exception as e:
-            self._logger.warning(f"Can not retrieve processing:software : {e}")
-            data = {"name": "", "version": ""}
-
-        return data
+            self._logger.debug(f"{self.name}: {e}")
+            return {"": ""}
 
 
-class ToSciDOI(EOAbstractXMLFormatter):
+class ToSciDOI(EOAbstractListValuesFormatter):
     """Formatter for extracting product doi from xml"""
 
     # docstr-coverage: inherited
     name = "to_sci_doi"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> str:
+    def _format(self, xpath_input: List[str]) -> str:
         # retrieve the right part of the DOI url
         try:
-            if xpath_input and len(xpath_input) == 0:
-                data = xpath_input.replace("https://doi.org/", "")
-            elif xpath_input and len(xpath_input) == 1:
-                data = xpath_input[0].replace("https://doi.org/", "")
-        except Exception as e:
-            self._logger.warning(f"Can not retrieve sci:doi : {e}")
-            data = ""
-        return data
+            if xpath_input and len(xpath_input) == 1:
+                return xpath_input[0].replace("https://doi.org/", "")
+        except Exception:
+            self._logger.warning("Can not retrieve sci:doi", exc_info=True)
+        return ""
 
 
-class ToProductTimeliness(EOAbstractXMLFormatter):
+class ToProductTimeliness(EOAbstractSingleValueFormatter):
     """Formatter for getting the timeliness for specific timeliness"""
 
     # docstr-coverage: inherited
     name = "to_product_timeliness"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> str:
+    def _format(self, xpath_input: str) -> str:
         timeliness_category = xpath_input
         to_timeliness_map = {
             "NR": "PT3H",
@@ -317,77 +323,69 @@ class ToProductTimeliness(EOAbstractXMLFormatter):
             return "Null"
 
 
-class ToUTMZone(EOAbstractXMLFormatter):
+class ToUTMZone(EOAbstractSingleValueFormatter):
     """Formatter for getting the utm zone"""
 
     # docstr-coverage: inherited
     name = "to_utm_zone"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> str:
+    def _format(self, xpath_input: str) -> str:
 
         # read https://github.com/stac-extensions/product/blob/main/README.md
         # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
-        utm_zone = str(xpath_input[0]).split("/")
+        utm_zone = xpath_input.split("/")
         if len(utm_zone) < 2:
             raise FormattingError("No L1C UTM zone format found")
         return utm_zone[1].lstrip()
 
 
-class ToSatOrbitState(EOAbstractXMLFormatter):
+class ToSatOrbitState(EOAbstractListValuesFormatter):
     """Formatter for getting the correct orbit state"""
 
     # docstr-coverage: inherited
     name = "to_sat_orbit_state"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> str:
+    def _format(self, xpath_input: List[str]) -> str:
         """There are cases when that xml data is with uppercase or
         it has several xml data attributes about ascending, descending, etc"""
-
-        data = xpath_input
-
         # the data might come in uppercase | has usage for S1 products
-        if data and len(data) == 1:
-            return data[0].lower()
+        if xpath_input and len(xpath_input) == 1:
+            return xpath_input[0].lower()
         return "No data about orbit state"
 
 
-class ToProviders(EOAbstractXMLFormatter):
+class ToProviders(EOAbstractSingleValueFormatter):
     """Formatter for respecting providers stac standard"""
 
     # docstr-coverage: inherited
     name = "to_providers"
-    _logger = EOLogging().get_logger("eopf.store.formatters.xml_formatters")
 
-    def _format(self, xpath_input: Any) -> str:
-        """The name and organization have to be mentioned as attributes even though there is no info"""
-        return xpath_input if xpath_input else None
+    def _format(self, xpath_input: str) -> Any:
+        """Function that returns the input without formatting"""
+        return xpath_input
 
 
-class ToPlatform(EOAbstractXMLFormatter):
+class ToPlatform(EOAbstractSingleValueFormatter):
     """Formatter for the platform attribute compliant with the stac standard"""
 
     # docstr-coverage: inherited
     name = "to_platform"
 
-    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: str) -> Any:
         """The platform's name retrived from the resulted list from XML search"""
-        if isinstance(xpath_input, list) and xpath_input is not None:
-            return str(xpath_input[0]).lower()
-        elif isinstance(xpath_input, str) and xpath_input is not None:
+        if isinstance(xpath_input, str) and xpath_input is not None:
             return str(xpath_input).lower()
         else:
             raise FormattingError("No data about stac_discovery/properties/platform")
 
 
-class ToSarPolarizations(EOAbstractXMLFormatter):
+class ToSarPolarizations(EOAbstractListValuesFormatter):
     """Formatter for sar:polarizations attribute"""
 
     # docstr-coverage: inherited
     name = "to_sar_polarizations"
 
-    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: List[str]) -> Any:
         """The input parameter from this function should be a list with all polarizations"""
         if isinstance(xpath_input, list):
             return xpath_input

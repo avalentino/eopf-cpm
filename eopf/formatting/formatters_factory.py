@@ -66,7 +66,7 @@ class EOFormatterFactory(object):
             from eopf.formatting.xml_formatters import (
                 ToBands,
                 ToBoolInt,
-                ToDatetimeS02,
+                ToDatetime,
                 ToDetectors,
                 ToList,
                 ToListFloat,
@@ -92,7 +92,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToUNIXTimeSLSTRL1)
             self.register_formatter(ToISO8601)
             self.register_formatter(ToBbox)
-            self.register_formatter(ToDatetimeS02)
+            self.register_formatter(ToDatetime)
             self.register_formatter(ToGeoJson)
             self.register_formatter(ToInt)
             self.register_formatter(Text)
@@ -154,7 +154,6 @@ class EOFormatterFactory(object):
             A tuple containing the formatter name, the formatting method and
             a the path (without the formatter name)
         """
-        from eopf.formatting.basic_formatters import IsOptional
 
         # try to get a string representation of the path
         try:
@@ -174,15 +173,13 @@ class EOFormatterFactory(object):
             inner_path = m[3]
             # nested formatting ?
             m_inner = regex.match(inner_path)
-            # IsOptional won't parse nested formatters, for the user to handle it
-            if m_inner and formatter_name != IsOptional.name:
-                nested_name, nested_formatter, nested_path = (
+            if m_inner:
+                _, nested_formatter, nested_path = (
                     EOFormatterFactory().get_formatter(prefix + inner_path)
                     if prefix
                     else EOFormatterFactory().get_formatter(inner_path)
                 )
-                if nested_name is not IsOptional.name:
-                    return formatter_name, self._formatters[formatter_name](nested_formatter), nested_path
+                return formatter_name, self._formatters[formatter_name](nested_formatter), nested_path
 
             return (
                 (formatter_name, self._formatters[formatter_name](), prefix + inner_path)

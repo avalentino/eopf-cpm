@@ -73,17 +73,6 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:stac_discovery",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}",
                 "target_path": "attrs:{{product_name}}:other_metadata",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
@@ -95,7 +84,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/rfi/rfi-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:other_metadata/rfi",
+                "target_path": "attrs:{{product_name}}:other_metadata_rfi",
                 "is_optional": true,
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {

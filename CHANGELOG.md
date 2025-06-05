@@ -8,7 +8,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.8 - Due date: 17/05/2025
+## Release 2.5.9 - Due date: 05/06/2025
 
 ### Description
 

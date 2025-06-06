@@ -1124,7 +1124,7 @@
                         "long_name": "velocity vector",
                         "units": "m/s",
                         "dtype": "<f8",
-                        "dimensions": "tiazimuth_timeme axis"
+                        "dimensions": "azimuth_time axis"
                     },
                     "dimensions": [
                         "azimuth_time",

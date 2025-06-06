@@ -3309,10 +3309,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<u1",
-                    "fill_value": 255
+                    "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
                     "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
@@ -3428,10 +3425,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<u1",
-                    "fill_value": 255
+                    "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
@@ -3813,10 +3807,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<u1",
-                    "fill_value": 255
+                    "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
                     "long_name": "this flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
@@ -3932,10 +3923,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<u1",
-                    "fill_value": 255
+                    "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
@@ -4363,10 +4351,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<u1",
-                    "fill_value": 255
+                    "eopf_target_dtype": "<u1"
                 },
                 "attributes": {
                     "long_name": "boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
@@ -4532,10 +4517,7 @@
                     ]
                 },
                 "mask_and_scale": {
-                    "valid_min": 0,
-                    "valid_max": 1,
-                    "eopf_target_dtype": "<i1",
-                    "fill_value": -128
+                    "eopf_target_dtype": "<i1"
                 },
                 "attributes": {
                     "long_name": "daytime or nighttime fire flag set to 1 in case of daytime(i.e. solar zenith angle .lt. 85 degree)",

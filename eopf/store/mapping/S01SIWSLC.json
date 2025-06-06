@@ -9,8 +9,9 @@
         "class": "S01SXWSLCSafeFinalize"
     },
     "chunk_sizes": {
-        "azimuth_time": -1,
-        "slant_range_time": 5000
+        "azimuth_time": 2048,
+        "degree": -1,
+        "slant_range_time": 4096
     },
     "data_mapping": [
         {

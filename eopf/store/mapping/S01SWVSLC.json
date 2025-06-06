@@ -4,6 +4,11 @@
         "product_type": "S01SWVSLC",
         "processing_version": "004.00"
     },
+    "chunk_sizes": {
+        "azimuth_time": 2048,
+        "degree": -1,
+        "slant_range_time": 4096
+    },
     "finalize_function": {
         "module": "eopf.store.mapping.S01",
         "class": "S01SLCSafeFinalize"
@@ -110,7 +115,8 @@
                     "dimensions": [
                         "azimuth_time",
                         "slant_range_time"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             }
         },

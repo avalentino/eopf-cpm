@@ -143,6 +143,23 @@ def build_gcp_variables(
         )
 
 
+def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]):
+    degree_vars = [
+        "data_dc_polynomial",
+        "geometry_dc_polynomial"
+    ]
+    for var in degree_vars:
+        if var in product.conditions.doppler_centroid:
+            data_var = product.conditions.doppler_centroid[var]
+            product.conditions.doppler_centroid[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    degree=("degree", list(range(data_var.data.degree.size))[::-1]),
+                ),
+                attrs=data_var.attrs,
+            )
+
+
 class S01GRHSafeFinalize(EOSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -209,6 +226,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             )
 
             prepare_quality_noise(product, ground_range, "ground_range")
+            assign_degree_coord_to_doppler_centroid_vars(product)
 
             # gcp
             for var_name, eovar in build_gcp_variables(
@@ -320,6 +338,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             )
 
             prepare_quality_noise(product, slant_range_time, "slant_range_time")
+            assign_degree_coord_to_doppler_centroid_vars(product)
 
             # gcp
             for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):

@@ -5,7 +5,7 @@
         "processing_version": "004.00"
     },
     "chunk_sizes": {
-        "azimuth_time": 2048,
+        "azimuth_time": -1,
         "degree": -1,
         "slant_range_time": 4096
     },

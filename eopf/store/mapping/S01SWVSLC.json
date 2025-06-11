@@ -109,7 +109,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "measurement data set for SLC WV",
-                        "dtype": "<u2",
+                        "dtype": "<c8",
                         "dimensions": "azimuth_time slant_range_time"
                     },
                     "dimensions": [

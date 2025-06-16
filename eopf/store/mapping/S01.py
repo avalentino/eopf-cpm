@@ -144,10 +144,7 @@ def build_gcp_variables(
 
 
 def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]):
-    degree_vars = [
-        "data_dc_polynomial",
-        "geometry_dc_polynomial"
-    ]
+    degree_vars = ["data_dc_polynomial", "geometry_dc_polynomial"]
     for var in degree_vars:
         if var in product.conditions.doppler_centroid:
             data_var = product.conditions.doppler_centroid[var]

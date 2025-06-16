@@ -1725,7 +1725,7 @@
         "type": "start"
     },
     "stac_discovery": {
-        "assets": [],
+        "assets": {},
         "bbox": [
             93.1006,
             70.14,

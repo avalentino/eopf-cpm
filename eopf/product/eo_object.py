@@ -192,7 +192,7 @@ class EOObject(EOAbstract, ABC):
         """
         return self.attrs["stac_discovery"]["eopf:type"]
 
-    def tree(self, return_tree: bool = False) -> Optional[str]:
+    def tree(self, return_tree: bool = False, detailed: bool = False) -> Optional[str]:
         """Display or return the hierarchy of the EOObject.
 
         Parameters
@@ -207,7 +207,7 @@ class EOObject(EOAbstract, ABC):
 
         # Iterate and print EOObject structure
         buffer: List[str] = []
-        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=False)
+        self._print_tree_structure(buffer, self, continues=tuple(), level=0, detailed=detailed)
 
         indent = ""
         tree_str_repr = f"{indent}{linesep}".join(buffer)

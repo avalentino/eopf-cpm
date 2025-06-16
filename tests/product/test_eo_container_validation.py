@@ -1,0 +1,203 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+from copy import deepcopy
+
+import dask
+import pytest
+
+from eopf import EOContainer, EOLogging
+from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.eo_container_validation import (
+    EOContainerModel,
+    container_to_model,
+    is_valid_container,
+    model_to_container,
+    validate_container_against_model,
+)
+from eopf.product.eo_product_validation import EOProductModel, EOVariableModel
+from eopf.product.eo_validation import AttributeModel, ValidationMode
+
+
+@pytest.fixture
+def container() -> EOContainer:
+    product = EOProduct("product_name")
+
+    for group in product.MANDATORY_FIELD:
+        product[group] = EOGroup(group)
+        product[group]["image/b01"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(50, 50),
+            ),
+        )
+        product[group]["image/b01"].attrs["long_name"] = "truc"
+        product[group]["image/b01"].attrs["short_name"] = "truc"
+        product[group]["image/b01"].attrs["dtype"] = "truc"
+    product.attrs["stac_discovery"] = {}
+    product.attrs["other_metadata"] = {"truc": 1.0}
+
+    #    assert product.is_valid()
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": {},
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.459284Z",
+            "end_datetime": "2022-06-14T13:03:43.459284Z",
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3A",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "Earth Observation",
+            "eopf:datatake_id": "350542",
+            "product:type": "S3SLSLST",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.01",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+    container = EOContainer(name="container_name", attrs=deepcopy(product.attrs))
+
+    container.container_type = "S3SLSLSTC"
+    container["product"] = product
+    return container
+
+
+@pytest.fixture
+def container_model() -> EOContainerModel:
+    return EOContainerModel(
+        container_type_regex="S3SLSLSTC",
+        attrs={"other_metadata/truc": AttributeModel()},
+        sub_products={
+            "product.*": EOProductModel(
+                product_type_regex="S3SLSLST",
+                attrs={"other_metadata/truc": AttributeModel()},
+                variables={"/measurements/image/b01": EOVariableModel(dtype="int64", dims=["dim_0", "dim_1"])},
+            ),
+        },
+    )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "validation_mode",
+    [
+        (ValidationMode.STRUCTURE),
+        (ValidationMode.STAC | ValidationMode.STRUCTURE),
+        (ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+    ],
+)
+def test_container_is_valid(container, validation_mode):
+    print(container.attrs)
+    flag, anom = is_valid_container(container, validation_mode=validation_mode)
+    print(anom)
+    assert flag
+
+
+@pytest.mark.unit
+def test_container_against_model(container, container_model):
+    out_anoms = []
+    validate_container_against_model(
+        container,
+        model=container_model,
+        mode="EXACT",
+        out_anomalies=out_anoms,
+        logger=EOLogging().get_logger("eopf.test.validate_model"),
+    )
+    print(container_model.model_dump_json(indent=4, exclude_unset=True))
+    assert len(out_anoms) == 0
+
+    print(container_to_model(container).model_dump_json(indent=4, exclude_unset=True))
+
+
+@pytest.mark.unit
+def test_container_to_model(container):
+    new_model = container_to_model(container)
+    out_anoms = []
+    validate_container_against_model(
+        container,
+        model=new_model,
+        mode="EXACT",
+        out_anomalies=out_anoms,
+        logger=EOLogging().get_logger("eopf.test.validate_model"),
+    )
+    print(new_model.model_dump_json(indent=4, exclude_unset=True))
+    print(container.tree(detailed=True))
+    assert len(out_anoms) == 0
+
+
+@pytest.mark.unit
+def test_model_to_json(container_model, OUTPUT_DIR):
+    json_path = AnyPath(OUTPUT_DIR) / "container_model.json"
+    with open(json_path.path, "w") as f:
+        f.write(container_model.model_dump_json(indent=4, exclude_unset=True))
+    assert json_path.exists()
+    data = load_json_file(json_path)
+    reloaded = EOContainerModel(**data)
+    assert reloaded == container_model
+
+
+@pytest.mark.unit
+def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER):
+    json_path = AnyPath(EMBEDED_TEST_DATA_FOLDER) / "container_model_validation.json"
+    data = load_json_file(json_path)
+    loaded = EOContainerModel(**data)
+    out_anoms = []
+    validate_container_against_model(
+        container,
+        model=loaded,
+        mode="EXACT",
+        out_anomalies=out_anoms,
+        logger=EOLogging().get_logger("eopf.test.validate_model"),
+    )
+    assert len(out_anoms) == 0
+
+
+@pytest.mark.unit
+def test_model_to_container(container_model):
+    container = model_to_container(container_model)
+    print(container.tree(detailed=True))
+    assert container is not None

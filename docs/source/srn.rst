@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
+`2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
 
 
 Software release overview
 -------------------------
 
-eopf-cpm last release: `2.5.7 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.7>`_,
+eopf-cpm last release: `2.5.8 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/2.5.8>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -34,6 +34,8 @@ If you want to access information on previous releases, please visit the
 
 Status of the software
 ----------------------
+
+Current release should be treated as a beta release, since futher corrections on the mappings are in progress; to be released in 2.5.9 and 2.6.0.
 
 Evolution since previous version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

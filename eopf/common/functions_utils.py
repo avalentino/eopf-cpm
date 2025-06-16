@@ -16,7 +16,7 @@ import ast
 import os.path
 import re
 from enum import Flag
-from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, TypeVar
+from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, Type, TypeVar
 
 T = TypeVar("T")
 
@@ -89,6 +89,11 @@ def is_last(iterable: Iterable[Any]) -> Iterator[tuple[Any, bool]]:
 
 
 def resolve_path_in_dict(data: dict[str, Any], path: str, separator: str = "/") -> Any:
+    """Access a nested dictionary element using a POSIX-style path.
+    Ex "/truc/machin/subff"
+
+    Will throw key error if not found
+    """
     result = resolve_paths_in_dict_with_regex(data, path, separator)
     if len(result) > 1:
         raise KeyError(f"More than one value found for {path} in dict")
@@ -112,7 +117,7 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
 
     key = keys[0]
     for t in data.keys():
-        if re.match(key, t):
+        if re.fullmatch(key, t):
             # Not the last part
             if len(keys) > 1:
                 if isinstance(data[t], dict):  # only look in sub dict as the path is not finished
@@ -126,6 +131,31 @@ def resolve_paths_in_dict_with_regex(data: dict[str, Any], path: str, separator:
             else:
                 result[t] = data[t]
     return result
+
+
+def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
+    """
+    Get all possible posix path in dict
+
+    """
+    result = []
+    for p, val in indict.items():
+        if isinstance(val, dict):
+            result.extend([os.path.join(p, r) for r in get_all_paths_in_dict(val)])
+        else:
+            result.append(p)
+    return result
+
+
+def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
+    root: dict[str, Any] = {}
+    for path in paths:
+        parts = path.split("/")
+        current = root
+        for part in parts[:-1]:
+            current = current.setdefault(part, {})
+        current[parts[-1]] = "TOBEDEFINED"
+    return root
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
@@ -285,7 +315,10 @@ def safe_eval(
         ) from e
 
 
-def parse_flag_expr(expr: str, enum_cls: type[Flag]) -> Flag:
+FlagLike = TypeVar("FlagLike", bound=Flag)
+
+
+def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
     # Create a controlled globals dict for eval
     allowed = {name: val for name, val in enum_cls.__members__.items()}
     try:
@@ -293,3 +326,59 @@ def parse_flag_expr(expr: str, enum_cls: type[Flag]) -> Flag:
         return eval(expr, {"__builtins__": None}, allowed)  # nosec
     except Exception as e:
         raise ValueError(f"Invalid flag expression: {expr}") from e
+
+
+"""
+
+https://github.com/nerandell/camelsnake/blob/main/camelsnake.py
+"""
+
+CAMEL_TO_SNAKE_PATTERN = re.compile("(.)([A-Z][a-z]+)")
+CAMEL_TO_SNAKE_DIGIT_PATTERN = re.compile("([a-z0-9])([A-Z])")
+SNAKE_TO_CAMEL_PATTERN = re.compile("_(.)")
+
+
+def camel_to_snake(input_str: str) -> str:
+    """
+    Convert a string from camel case to snake case using regular expressions.
+
+    Args:
+        input_str (str): A string in camel case.
+
+    Returns:
+        str: The same string in snake case.
+
+    Examples:
+        >>> camel_to_snake('helloWorld')
+        'hello_world'
+        >>> camel_to_snake('MyHTTPRequest')
+        'my_http_request'
+    """
+    # Replace any occurrence of a lowercase letter followed by an uppercase letter with
+    # the lowercase letter, an underscore, and the uppercase letter
+    snake_str = CAMEL_TO_SNAKE_PATTERN.sub(r"\1_\2", input_str)
+    # Replace any occurrence of a lowercase letter or digit followed by an uppercase letter with
+    # the lowercase letter or digit, an underscore, and the uppercase letter
+    return CAMEL_TO_SNAKE_DIGIT_PATTERN.sub(r"\1_\2", snake_str).lower()
+
+
+def snake_to_camel(input_str: str) -> str:
+    """
+    Convert a string from snake case to camel case using regular expressions.
+
+    Args:
+        input_str (str): A string in snake case.
+
+    Returns:
+        str: The same string in camel case.
+
+    Examples:
+        >>> snake_to_camel('hello_world')
+        'helloWorld'
+        >>> snake_to_camel('my_http_request')
+        'myHttpRequest'
+    """
+    # Find any underscore character followed by a lowercase letter,
+    # and replace the underscore and lowercase letter with the uppercase letter
+    # using a lambda function
+    return SNAKE_TO_CAMEL_PATTERN.sub(lambda m: m.group(1).upper(), input_str)

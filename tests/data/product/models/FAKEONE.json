@@ -1,0 +1,77 @@
+{
+  "product_type_regex": "FAKEONE",
+  "variables": {
+    "/measurements/radiance/oa01_radiance": {
+      "dtype": "float64",
+      "dims": [
+        "dim_0",
+        "dim_1"
+      ]
+    },
+    "/measurements/radiance/oa02_radiance": {
+      "dtype": "float64",
+      "dims": [
+        "dim_0",
+        "dim_1"
+      ]
+    },
+    "/measurements/empty": {
+      "dtype": "float64",
+      "dims": [
+        "dim_0",
+        "dim_1"
+      ]
+    }
+  },
+  "attrs": {
+    "other_metadata/radiance_coeff": {},
+    "other_metadata/absolute_orbit_number": {},
+    "other_metadata/datatake_type": {},
+    "other_metadata/integration_time/b01": {},
+    "other_metadata/integration_time/b02": {},
+    "other_metadata/integration_time/b03": {},
+    "other_metadata/integration_time/b04": {},
+    "other_metadata/integration_time/b05": {},
+    "other_metadata/integration_time/b06": {},
+    "other_metadata/integration_time/b07": {},
+    "other_metadata/integration_time/b08": {},
+    "other_metadata/integration_time/B8a": {},
+    "other_metadata/integration_time/b09": {},
+    "other_metadata/integration_time/b10": {},
+    "other_metadata/integration_time/b11": {},
+    "other_metadata/integration_time/b12": {},
+    "stac_discovery/type": {},
+    "stac_discovery/stac_version": {},
+    "stac_discovery/stac_extensions": {},
+    "stac_discovery/id": {},
+    "stac_discovery/geometry/coordinates": {},
+    "stac_discovery/geometry/type": {},
+    "stac_discovery/gsd": {},
+    "stac_discovery/bbox": {},
+    "stac_discovery/properties/collection": {},
+    "stac_discovery/properties/datetime": {},
+    "stac_discovery/properties/start_datetime": {},
+    "stac_discovery/properties/end_datetime": {},
+    "stac_discovery/properties/created": {},
+    "stac_discovery/properties/instruments": {},
+    "stac_discovery/properties/constellation": {},
+    "stac_discovery/properties/mission": {},
+    "stac_discovery/properties/platform": {},
+    "stac_discovery/properties/sat:anx_datetime": {},
+    "stac_discovery/properties/sat:absolute_orbit": {},
+    "stac_discovery/properties/sat:relative_orbit": {},
+    "stac_discovery/properties/sat:orbit_state": {},
+    "stac_discovery/properties/sat:platform_international_designator": {},
+    "stac_discovery/properties/eopf:instrument_mode": {},
+    "stac_discovery/properties/eopf:datatake_id": {},
+    "stac_discovery/properties/product:type": {},
+    "stac_discovery/properties/product:timeliness": {},
+    "stac_discovery/properties/processing:version": {},
+    "stac_discovery/properties/processing:datetime": {},
+    "stac_discovery/properties/processing:facility": {},
+    "stac_discovery/properties/processing:software/Sentinel-1 IPF": {},
+    "stac_discovery/properties/processing:level": {},
+    "stac_discovery/properties/providers": {},
+    "stac_discovery/links": {}
+  }
+}

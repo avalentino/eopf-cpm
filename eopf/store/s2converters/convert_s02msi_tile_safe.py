@@ -2498,7 +2498,7 @@ def render_other_metadata(accessor_xml: AccessorXML, *, product_level: str, part
                 "organisation": "ESA",
                 "inputs": {
                     "used DEM file name": findone("n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE"),
-                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List")),
+                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME")),
                     "used IERS file name": findone("n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME"),
                     "used ECMWF file names": findone("n1:Auxiliary_Data_Info/ECMWF_DATA_REF"),
                     "used CAMS file names": findone("n1:Auxiliary_Data_Info/CAMS_DATA_REF"),
@@ -2516,7 +2516,7 @@ def render_other_metadata(accessor_xml: AccessorXML, *, product_level: str, part
                 "organisation": "ESA",
                 "inputs": {
                     "used DEM file name": findone("n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE"),
-                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List")),
+                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME")),
                     "used IERS file name": findone("n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME"),
                     "used ECMWF file names": findone("n1:Auxiliary_Data_Info/ECMWF_DATA_REF"),
                     "used CAMS file names": findone("n1:Auxiliary_Data_Info/CAMS_DATA_REF"),
@@ -2534,7 +2534,7 @@ def render_other_metadata(accessor_xml: AccessorXML, *, product_level: str, part
                 "organisation": "ESA",
                 "inputs": {
                     "used DEM file name": findone("n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE"),
-                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List")),
+                    "used GRI file list": to_list_str(findalltext("n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME")),
                     "used IERS file name": findone("n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME"),
                     "used ECMWF file names": findone("n1:Auxiliary_Data_Info/ECMWF_DATA_REF"),
                     "used CAMS file names": findone("n1:Auxiliary_Data_Info/CAMS_DATA_REF"),

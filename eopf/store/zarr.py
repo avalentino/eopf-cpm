@@ -17,7 +17,6 @@ import os
 from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, Optional
-from warnings import warn
 
 import numpy as np
 from distributed import Future
@@ -379,24 +378,9 @@ class EOZarrStore(EOProductStore):
                 else:
                     return UNKNOWN_CATEGORY
             else:
-                warn(
-                    "EOProducts or EOContainers should contain {EOPF_CATEGORY_ATTR} under other_metadata attributes",
-                    DeprecationWarning,
-                )
                 return EOPRODUCT_CATEGORY
         else:
             return UNKNOWN_CATEGORY
-
-    def load_container(self, name: str = "", **kwargs: Dict[str, Any]) -> EOContainer:
-        self._logger.warning(
-            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
-            f"{DeprecationWarning.__name__}: {DeprecationWarning.__doc__}",
-        )
-        warn(
-            "EOZarrStore.load_container(name, ...) is deprecated. Use EOZarrStore.load(name, ...)",
-            DeprecationWarning,
-        )
-        return EOContainer("empty")
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         try:
@@ -660,8 +644,7 @@ class EOZarrStore(EOProductStore):
             group_fspath: AnyPath = container_fspath / product_name_with_extension
             if isinstance(prod, EOProduct):
                 # EOProduct
-                prod.clean_short_names_in_variables()
-                prod.dump_short_names_to_variables()
+                prod.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), prod)
             else:
                 # Nested container
@@ -722,8 +705,7 @@ class EOZarrStore(EOProductStore):
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()
             if isinstance(eo_obj, EOProduct):
-                eo_obj.clean_short_names_in_variables()
-                eo_obj.dump_short_names_to_variables()
+                eo_obj.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
             else:
                 self._write_eoc(group_fspath, eo_obj)

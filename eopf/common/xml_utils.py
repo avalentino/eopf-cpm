@@ -58,7 +58,11 @@ def get_namespaces(dom: Any) -> Dict[str, str]:
     return namespaces
 
 
-def get_xpath_results(dom: Any, xpath: str, namespaces: dict[str, str]) -> Any:
+# Redefine it here to fix AttributeError: module 'lxml.etree' has no attribute '_ElementOrTree'
+_ElementOrTree = Union[etree._Element, etree._ElementTree]
+
+
+def get_xpath_results(dom: _ElementOrTree, xpath: str, namespaces: dict[str, str]) -> Any:
     """Apply the XPath on the DOM
 
     Parameters
@@ -147,21 +151,29 @@ def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
 
     if not isinstance(xpath_result, list):
         raise TypeError("Only list accepted")
-    if len(xpath_result) >= 1 and isinstance(xpath_result[0], etree._Element):
-        if len(xpath_result) == 1:
-            if xpath_result[0].tag.endswith("posList") and xpath_result[0].text is not None:
-                values = xpath_result[0].text.split(" ")
-                match_list = ", ".join(" ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2))
-                return f"POLYGON(({match_list}))"
-            if xpath_result[0].text is not None:
-                return xpath_result[0].text
+    if len(xpath_result) >= 1:
+        if isinstance(xpath_result[0], etree._Element):
+            if len(xpath_result) == 1:
+                if xpath_result[0].tag.endswith("posList") and xpath_result[0].text is not None:
+                    values = xpath_result[0].text.split(" ")
+                    match_list = ", ".join(
+                        " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
+                    )
+                    return f"POLYGON(({match_list}))"
+                if xpath_result[0].text is not None:
+                    return xpath_result[0].text
+                else:
+                    ret = ""
+                    for val in xpath_result[0].values():
+                        ret = ret + " " + str(val)
+                    return ret[1:]
             else:
-                ret = ""
-                for val in xpath_result[0].values():
-                    ret = ret + " " + str(val)
-                return ret[1:]
-        else:
-            return ",".join([elt.text for elt in xpath_result])
+                return ",".join([elt.text for elt in xpath_result])
+
+        if isinstance(xpath_result[0], etree._ElementUnicodeResult):
+            # When accessing xml attributes (with @), the object returned is a list with the attribute
+            # as an ElementUnicodeResult. We retrieve it and cast it to str.
+            return str(xpath_result[0])
 
     return ""
 
@@ -189,3 +201,8 @@ def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str])
     # Create 2d DataArray
     da = xr.DataArray(array, dims=["y_tiepoints", "x_tiepoints"])
     return da
+
+
+def xml_local_name(element: etree._Element) -> str:
+    """Retrieve localname, the tag name, without the namespace URI."""
+    return etree.QName(element).localname

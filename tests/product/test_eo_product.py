@@ -15,6 +15,7 @@
 import json
 import os
 from copy import copy, deepcopy
+from types import MappingProxyType
 from typing import Optional, cast
 from unittest import TestCase
 from unittest.mock import patch
@@ -39,6 +40,7 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.conveniences import init_product
+from eopf.product.eo_product_validation import ValidationMode
 from eopf.product.utils.eopath_utils import upsplit_eo_path
 from eopf.store.mapping_manager import FindFormatter
 from eopf.store.zarr import EOZarrStore
@@ -129,8 +131,8 @@ def product() -> EOProduct:
             }
 
             product.short_names = {
-                "b01_60m": "measurements/reflectance/r60m/b01",
-                "b02_10m": "measurements/reflectance/r10m/b02",
+                "b01_60m": "/measurements/reflectance/r60m/b01",
+                "b02_10m": "/measurements/reflectance/r10m/b02",
             }
     return product
 
@@ -276,7 +278,7 @@ def test_get_default_file_name_no_extension_error_case(product):
 def test_product_ad_type(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs))
     # remove previous short name to allow automatic detection from mapping
-    new_prod.short_names.clear()
+    new_prod.short_names = MappingProxyType(dict())
     with pytest.warns(NoMappingFile):
         new_prod.set_type_and_version("not_defined", "0.0")
 
@@ -287,12 +289,6 @@ def test_invalids_add(product):
         product[""] = EOVariable("")
     with pytest.raises(KeyError):
         product[""] = EOGroup("")
-
-
-@pytest.mark.unit
-def test_deprecated_set_type(product):
-    with pytest.warns(DeprecationWarning):
-        product.set_type("S02MSIL1C")
 
 
 @pytest.mark.unit
@@ -526,14 +522,14 @@ def test_product_must_have_mandatory_group():
         "gsd": "1000",
         "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
         "properties": {
-            "collection": {},
             "datetime": None,
             "start_datetime": "2022-06-14T13:00:43.459284Z",
             "end_datetime": "2022-06-14T13:03:43.459284Z",
             "created": "2022-06-14T13:57:37Z",
             "platform": "sentinel-3A",
-            "instrument": "slstr",
-            "mission": "sentinel-3",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
             "sat:absolute_orbit": 32936,
             "sat:relative_orbit": 238,
@@ -543,6 +539,8 @@ def test_product_must_have_mandatory_group():
             "eopf:datatake_id": "350542",
             "product:type": "S3SLSLST",
             "product:timeliness": "PT1H30M",
+            "processing:version": "1.01",
+            "processing:datetime": "2022-06-14T13:57:37Z",
             "processing:facility": "ESA S3MPC",
             "processing:software": {"Sentinel-1 IPF": "002.71"},
             "processing:level": "L2",
@@ -551,7 +549,7 @@ def test_product_must_have_mandatory_group():
         "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
         "assets": {},
     }
-    assert product.is_valid(validation_mode="STAC")
+    assert product.is_valid(validation_mode=ValidationMode.STAC | ValidationMode.STRUCTURE)
 
 
 @pytest.mark.unit
@@ -652,6 +650,10 @@ def test_hierarchy_html(product: EOProduct):
                         "sat:relative_orbit": 128,
                         "start_datetime": "2021-01-01T01:01:01",
                     },
+                    "assets": {
+                        "b01_60m": {"href": "/measurements/reflectance/r60m/b01", "title": "b01_60m"},
+                        "b02_10m": {"href": "/measurements/reflectance/r10m/b02", "title": "b02_10m"},
+                    },
                 },
                 "other_metadata": {"eopf_category": "eoproduct"},
             },
@@ -733,7 +735,7 @@ def test_short_name(product, mapping_filename, expected_invalid):
     assert len(product.short_names) <= mapping_short_name_count
 
     # remove previous short_names to allow automatic detection from mapping and type
-    product.short_names.clear()
+    product.short_names = MappingProxyType(dict())
     product.set_type_and_version(type, version)
     for short_name, path in product.short_names.items():
         print(f"Shortname : {short_name} {path}")
@@ -954,15 +956,14 @@ def test_custom_short_names():
 
     # Set custom short names
     ref_short_names = {
-        "var_a": "measurements/group1/variable_a",
-        "var_b": "measurements/group1/group2/variable_b",
-        "var_c": "measurements/group1/group2/variable_c",
+        "var_a": "/measurements/group1/variable_a",
+        "var_b": "/measurements/group1/group2/variable_b",
+        "var_c": "/measurements/group1/group2/variable_c",
     }
-    product.short_names.update(ref_short_names)
+    product_shortnames = dict(product.short_names)
+    product_shortnames.update(ref_short_names)
+    product.short_names = MappingProxyType(product_shortnames)
 
-    # Set a product type with short names that must be ignored (deprecated way)
-    with pytest.warns(DeprecationWarning):
-        product.set_type("S03OLCEFR", short_names={"foo": "bar"})
     for key, target in product.short_names.items():
         assert ref_short_names[key] == target
 
@@ -1011,21 +1012,26 @@ def test_short_names_with_non_standard_eop():
     eop["g1/g3/v3"] = EOVariable("v3")
 
     # add short_names with custom dictionary
-    eop.short_names = {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+    eop.short_names = MappingProxyType({"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"})
 
     # test short_names created by add
-    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+    # When retrieved the sortnames will be updated with the correct path of variable starting with /
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
 
     # check propagation of short_names in variables
-    eop["v1"].attrs["short_name"] = "v1"
-    eop.v2.attrs["short_name"] = "v2"
-    eop.g1.g3.v3.attrs["short_name"] = "v3"
+    assert eop["v1"].attrs["short_name"] == "v1"
+    assert eop.v2.attrs["short_name"] == "v2"
+    assert eop.g1.g3.v3.attrs["short_name"] == "v3"
 
     # check clean of short_names variables
-    eop.clean_short_names_in_variables()
-    assert eop.short_names == {"v1": "g1/v1", "v2": "g2/v2", "v3": "g1/g3/v3"}
+    eop._clean_short_names_in_variables()
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3"}
     with pytest.raises(KeyError):
         eop.g1.g3.v3.attrs["short_name"]
+
+    eop["g1/g3/v4"] = EOVariable("v4")
+    eop["g1/g3/v4"].attrs["short_name"] = "v4"
+    assert dict(eop.short_names) == {"v1": "/g1/v1", "v2": "/g2/v2", "v3": "/g1/g3/v3", "v4": "/g1/g3/v4"}
 
     # When short_names are removed variable should not be able to be accessed with them
     eop.short_names = {}

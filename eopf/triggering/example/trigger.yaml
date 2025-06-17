@@ -198,10 +198,9 @@ config: # Optional
 secret: # Optional
   - "$EOPF_CONFIG/secrets.json"
 eoqc: # Optional
-  config_folder: "$EOPF_ROOT/qualitycontrol/config" # Optional
+  config_folders:
+    - "$EOPF_ROOT/qualitycontrol/config" # Optional
+    - "./config" # Optional
   parameters: { } # Optional
   update_attrs: true # Optional
   report_path: "./reports/" # Optional
-  config_path: "$EOPF_ROOT/qualitycontrol/config/DUMMY_checklist.json" # Optional
-  additional_config_folders:
-    - "./config" # Optional

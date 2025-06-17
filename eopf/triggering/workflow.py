@@ -340,12 +340,10 @@ class EOProcessorWorkFlow:
         if eoqc is not None:
             self._logger.debug("Instanciating EOQCProcessor")
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
-                config_folder=(eoqc.config_folder if eoqc.config_folder is not None else "default"),
+                config_folders=cast("List[AnyPath | str]", eoqc.config_folders),
                 parameters=eoqc.parameters,
                 update_attrs=(eoqc.update_attrs if eoqc.update_attrs is not None else True),
                 report_path=eoqc.report_path,
-                config_path=eoqc.config_path,
-                additional_config_folders=eoqc.additional_config_folders,
             )
         else:
             _eoqc_processor = EOQCProcessor()

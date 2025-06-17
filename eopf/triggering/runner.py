@@ -238,6 +238,7 @@ class EORunner(ABC):
 
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
+        # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
 
         # load the config

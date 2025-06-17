@@ -322,7 +322,7 @@ workflow:
           Can also use an output id from output I/O section if a previous processing unit had used it for output writing.
           In this case, this firstly writes it to disc then reload it for the next processing unit.
         * **"outputs"**: dict of output products with their I/O output to use,
-          output product name supports python regex matching 'l1b_.*' for example.
+          output product name supports python regex matching 'l1b\_.*' for example.
           Special "cache" output type to put the output in temporary cache disc
         * **"adfs"**: dict of adf identifiers to use
         * **"parameters"**: parameters given to the processing unit at execution time

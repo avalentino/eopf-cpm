@@ -579,7 +579,7 @@ And container model:
         "stac_discovery/properties/providers": {},
         "stac_discovery/links": {}
     }
-}
+    }
 
 
 For processor input/output validation lighter models can be provided, the json can also be simply empty `{}`:
@@ -624,4 +624,4 @@ And light container model:
     },
     "sub_containers": {},
     "attrs": {}
-}
+    }

@@ -23,12 +23,10 @@ class EOQualityControlParser(EOTriggeringKeyParser):
 
     KEY = "eoqc"
     OPTIONAL_KEYS = (
-        "config_folder",
+        "config_folders",
         "parameters",
         "update_attrs",
         "report_path",
-        "config_path",
-        "additional_config_folders",
     )
     OPTIONAL = True
     DEFAULT: Optional[EOQCTriggeringConf] = None
@@ -40,12 +38,10 @@ class EOQualityControlParser(EOTriggeringKeyParser):
 
         return (
             EOQCTriggeringConf(
-                config_folder=data_to_parse.get("config_folder", None),
+                config_folders=data_to_parse.get("config_folders", None),
                 parameters=data_to_parse.get("parameters", None),
                 update_attrs=bool(data_to_parse.get("update_attrs", None)),
                 report_path=data_to_parse.get("report_path", None),
-                config_path=data_to_parse.get("config_path", None),
-                additional_config_folders=data_to_parse.get("additional_config_folders", None),
             ),
             errors,
         )

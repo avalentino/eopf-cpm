@@ -1560,7 +1560,7 @@ def build_detector_swath_footprint_(
     granule that belongs to a specific detector and builds the corresponding footprint geojson dictionary.
 
     Parameters:
-    ----------
+    -----------
     grouped_granule_metadata_paths_dict
         An ordered dictionary where keys are the names of detectors and values are lists of file paths pointing to
         metadata files belonging to this detector.
@@ -1574,7 +1574,7 @@ def build_detector_swath_footprint_(
         The level of the product to be processed (L1A or L1B).
 
     Returns:
-    -------
+    ----------
     detector_swath_footprint
         A dictionary containing the detector swath footprint variables.
     """

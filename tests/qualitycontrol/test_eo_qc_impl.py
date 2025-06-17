@@ -26,7 +26,7 @@ from tests.qualitycontrol import check_data
     [
         ("formulas", check_data("passed_formula")),
         ("var_in_range", check_data("passed_valid_range")),
-        ("var_exists", check_data("passed_var_exists")),
+        ("path_exists", check_data("passed_path_exists")),
         ("var_count", check_data("passed_var_counts")),
         ("var_notzerosize", check_data("passed_var_notzerosized")),
         ("eoqc_runner", check_data("eoqc_runner")),
@@ -81,17 +81,17 @@ def test_eoqc_impl_init(name, qc_dict):
             "FAILED: Variable oa01_radiance is not within 0.0 and 1.0",
         ),
         (
-            "var_exists",
-            check_data("passed_var_exists"),
+            "path_exists",
+            check_data("passed_path_exists"),
             True,
             "PASSED : Variable/Group measurements/radiance/oa01_radiance is available in product",
         ),
         (
-            "var_exists",
-            check_data("failed_var_exists"),
+            "path_exists",
+            check_data("failed_path_exists"),
             False,
             "FAILED : Variable/Group measurements/radiance/oa11_radiance is not available in product for check "
-            "EOQCVarAvailable",
+            "EOQCPathAvailable",
         ),
         (
             "var_count",

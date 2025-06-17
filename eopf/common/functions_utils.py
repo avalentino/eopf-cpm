@@ -311,7 +311,7 @@ def safe_eval(
         return eval(expression, allowed_globals, variables)  # nosec
     except TypeError as e:
         raise TypeError(
-            f"Error while evaluting {expression} with var: {variables} " f"and globals : {allowed_globals}",
+            f"Error while evaluating {expression} with var: {variables} " f"and globals : {allowed_globals}",
         ) from e
 
 

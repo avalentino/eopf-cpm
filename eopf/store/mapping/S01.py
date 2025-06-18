@@ -143,7 +143,7 @@ def build_gcp_variables(
         )
 
 
-def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]):
+def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]) -> None:
     for var in ("data_dc_polynomial", "geometry_dc_polynomial"):
         if var in product.conditions.doppler_centroid:
             data_var = product.conditions.doppler_centroid[var]
@@ -156,7 +156,7 @@ def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOCon
             )
 
 
-def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]):
+def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]) -> None:
     for var in ("position", "velocity"):
         if var in product.conditions.orbit:
             data_var = product.conditions.orbit[var]
@@ -169,7 +169,7 @@ def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]):
             )
 
 
-def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContainer]):
+def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContainer]) -> None:
     for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
         if var in product.conditions.antenna_pattern:
             data_var = product.conditions.antenna_pattern[var]

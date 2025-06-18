@@ -1140,41 +1140,68 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
-            "target_path": "coords:antenna_pattern:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                    "dtype": "<M8[us]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
+                "target_path": "coords:antenna_pattern_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time of antenna pattern measurement",
+                        "dtype": "<M8[us]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
-            "target_path": "coords:antenna_pattern:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "two-way slant range time to sample",
-                    "dtype": "<f8",
-                    "units": "s",
-                    "dimensions": "azimuth_time slant_range_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#swath",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time",
-                    "slant_range_time"
-                ]
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "Swath",
+                        "dtype": "U3",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/slant_range_time_ap",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "two-way slant range time to sample",
+                        "dtype": "<f8",
+                        "units": "s",
+                        "dimensions": "azimuth_time range"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "range"
+                    ]
+                }
             }
         },
         {
@@ -1185,17 +1212,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "range"
                     ]
                 }
             }
@@ -1208,17 +1235,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "range"
                     ]
                 }
             }
@@ -1231,7 +1258,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "estimated roll angle for this antenna pattern",
@@ -1253,7 +1280,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "mean terrain height in range for this antenna pattern (in metres above the ellipsoid) for the given zero-doppler azimuth time",

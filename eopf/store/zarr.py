@@ -315,6 +315,7 @@ class EOZarrStore(EOProductStore):
         elif self._mode in [
             OpeningMode.CREATE,
             OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
             OpeningMode.UPDATE,
             OpeningMode.APPEND,
         ]:
@@ -672,6 +673,7 @@ class EOZarrStore(EOProductStore):
         if self._mode not in [
             OpeningMode.CREATE,
             OpeningMode.CREATE_OVERWRITE,
+            OpeningMode.CREATE_NO_OVERWRITE,
             OpeningMode.UPDATE,
             OpeningMode.APPEND,
         ]:
@@ -696,7 +698,7 @@ class EOZarrStore(EOProductStore):
                 else:
                     product_name_with_extension = __key
                 group_fspath = self.url / product_name_with_extension
-            if self._mode == OpeningMode.CREATE:
+            if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_NO_OVERWRITE]:
                 if group_fspath.exists():
                     raise EOStoreProductAlreadyExistsError(
                         f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",

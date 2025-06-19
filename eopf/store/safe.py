@@ -393,7 +393,7 @@ class EOSafeStore(EOProductStore):
                     else:
                         coord_dims = coord_description["transform"]["dimensions"]
                 else:
-                    self._logger.warning(
+                    self._logger.debug(
                         f'{coord_description["source_path"]} is missing dimensions.'
                         f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                     )
@@ -420,7 +420,7 @@ class EOSafeStore(EOProductStore):
             # pytest patches logging for better test output and stricter argument handling
             # -> doesn't accept second parameter as message
             if len(coords_dict) == 0:
-                self._logger.warning(
+                self._logger.debug(
                     f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned."
                     f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                 )
@@ -756,7 +756,7 @@ class EOSafeStore(EOProductStore):
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
                         if len(eo_obj.dims) == 0:
-                            self._logger.warning(
+                            self._logger.debug(
                                 f"EOVariable with description:{eo_obj_description}; is missing dimensions",
                             )
                             return eo_obj
@@ -1025,20 +1025,26 @@ class EOSafeStore(EOProductStore):
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
-        Creates and returns an EOProduct
+        Loads an EOProduct or EOContainer and returns it
 
         Parameters
         ----------
-        name: str
-            Name of the EOProduct
+        name: Optional[str]
+            name of the EOProduct or EOContainer loaded
+            default None, the EOProduct name is determined from disk storage
         kwargs:
             eop_kwargs: EOProduct init kwargs
+            eoc_kwargs: EOContainer init kwargs
             open_kwargs: kwargs for the open function, if open is not called previously
             metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
 
         Raises
         -------
         StoreLoadFailure
+
+        Note
+        -------
+        There is no need to call open function before load, load will do it automatically and pass the open_kwargs
 
         Returns
         -------
@@ -1059,13 +1065,20 @@ class EOSafeStore(EOProductStore):
         # only to be used when You want just the EOProduct attrs and EOContainers
         metadata_only: bool = kwargs.get("metadata_only", False)
 
-        eop_mapping_manager = self._mapping_manager
+        mapping_manager = self._mapping_manager
         eop_kwargs = {}
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
-                eop_mapping_manager = eop_kwargs["mapping_factory"]
+                mapping_manager = eop_kwargs["mapping_factory"]
+
+        eoc_kwargs = {}
+        # get EOProduct kwargs
+        if "eop_kwargs" in kwargs:
+            eoc_kwargs = kwargs.pop("eoc_kwargs")
+            if "mapping_factory" in eoc_kwargs:
+                mapping_manager = eoc_kwargs["mapping_factory"]
 
         processing_version = ""
         product_type = ""
@@ -1092,12 +1105,11 @@ class EOSafeStore(EOProductStore):
                         processing_version=processing_version,
                         attrs=root_obj.attrs,
                         mapping=self._mapping,
-                        mapping_manager=eop_mapping_manager,
+                        mapping_manager=mapping_manager,
                         metadata_only=metadata_only,
-                        **eop_kwargs,
+                        **eoc_kwargs,
                     )
                 elif root_node_type == "eoproduct":
-                    self._logger.info(f"url: {self.url}")
                     self._root = self._eo_init_function.init_product(
                         url=self.url,
                         name=name,
@@ -1105,7 +1117,7 @@ class EOSafeStore(EOProductStore):
                         product_type=product_type,
                         processing_version=processing_version,
                         mapping=self._mapping,
-                        mapping_manager=eop_mapping_manager,
+                        mapping_manager=mapping_manager,
                         metadata_only=metadata_only,
                         parent=None,
                         **eop_kwargs,
@@ -1123,7 +1135,7 @@ class EOSafeStore(EOProductStore):
                         attrs=root_obj.attrs,
                         product_type=product_type,
                         processing_version=processing_version,
-                        mapping_manager=eop_mapping_manager,
+                        mapping_manager=mapping_manager,
                         parent=None,
                         **eop_kwargs,
                     )
@@ -1161,7 +1173,7 @@ class EOSafeStore(EOProductStore):
                         attrs=new_attrs,
                         product_type=product_type,
                         processing_version=processing_version,
-                        mapping_manager=eop_mapping_manager,
+                        mapping_manager=mapping_manager,
                         eo_path=eo_path,
                         **eop_kwargs,
                     )
@@ -1172,14 +1184,12 @@ class EOSafeStore(EOProductStore):
                 # add each variable to the EOProduct
                 for var_path in self.iter(""):
                     if var_path not in self._root:
-                        # self._logger.debug(f"Getting  : {var_path}")
                         eov = self.__getitem__(var_path)
-                        # self._logger.debug(f"Got  : {eov!r}")
                         if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                             self._root[var_path] = eov
 
             # Finalize the root
-            self._finalize_root(eop_kwargs, eop_mapping_manager)
+            self._finalize_root(eop_kwargs, mapping_manager)
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err

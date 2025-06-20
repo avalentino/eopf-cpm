@@ -15,6 +15,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
+from eopf import EOContainer
 from eopf.product import EOProduct
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 
@@ -101,12 +102,12 @@ class EOQC(ABC):
     description: str
     precondition: EOQCFormulaEvaluator
 
-    def check(self, eoproduct: EOProduct) -> EOQCCheckResult:  # pragma: no cover
+    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:  # pragma: no cover
         """Check method for a quality check.
 
         Parameters
         ----------
-        eoproduct: EOProduct
+        eo_object: EOProduct | EOContainer
             The product to check.
 
         Returns
@@ -114,13 +115,13 @@ class EOQC(ABC):
         bool
             Status of the quality check, true if it's ok, false if not.
         """
-        if not bool(self.precondition.evaluate(eoproduct=eoproduct)):
+        if not bool(self.precondition.evaluate(eo_object=eo_object)):
             partial_result = EOQCPartialCheckResult(
                 status=True,
                 message=f"SKIPPED: Precondition evaluate False with formula : {self.precondition.formula}",
             )
         else:
-            partial_result = self._check(eoproduct)
+            partial_result = self._check(eo_object)
 
         # Create and return
         return EOQCCheckResult.from_partial(
@@ -132,12 +133,12 @@ class EOQC(ABC):
         )
 
     @abstractmethod
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:  # pragma: no cover
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:  # pragma: no cover
         """Check method for a quality check.
 
         Parameters
         ----------
-        eoproduct: EOProduct
+         eo_object: EOProduct | EOContainer
             The product to check.
 
         Returns

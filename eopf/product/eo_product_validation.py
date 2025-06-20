@@ -127,6 +127,7 @@ def is_valid_product(
         ValidationMode.STRUCTURE: [check_eoproduct_validity],
         ValidationMode.STAC: [check_stac_validity],
         ValidationMode.MODEL: [check_product_model_validity],
+        ValidationMode.NONE: [],
     }
 
     # try:
@@ -135,8 +136,6 @@ def is_valid_product(
             for check in checks_to_do[m]:
                 check(product, anomalies, logger)
     return len(anomalies) == 0, anomalies
-    # except Exception as e:
-    #    return (False, anomalies)
 
 
 ############################################

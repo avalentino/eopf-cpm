@@ -28,6 +28,7 @@ from typing import (
     Self,
     Union,
     ValuesView,
+    cast,
 )
 
 from deepdiff import DeepDiff
@@ -204,6 +205,14 @@ class EOContainer(EOObject):
         inversion: str
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
+
+    @property
+    def datasize(self) -> int:
+        total_size = 0
+        for p, v in self.items():
+            if isinstance(v, EOProduct):
+                total_size += v.datasize
+        return total_size
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         """Check if the product is a valid eopf container
@@ -403,13 +412,13 @@ class EOContainer(EOObject):
             var._print_tree_structure(buffer, var, continues + (not last,), level, detailed)
 
     def items(self) -> ItemsView[str, "EOProduct" | Self]:
-        yield from self._prod_dict.items()
+        return cast(ItemsView[str, EOProduct | Self], self._prod_dict.items())
 
     def keys(self) -> KeysView[str]:
-        yield from self._prod_dict.keys()
+        return self._prod_dict.keys()
 
     def values(self) -> ValuesView["EOProduct" | Self]:
-        yield from self._prod_dict.values()
+        return cast(ValuesView[EOProduct | Self], self._prod_dict.values())
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """

@@ -115,6 +115,7 @@ def product_model() -> EOProductModel:
     [
         (ValidationMode.STAC | ValidationMode.STRUCTURE),
         (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        ValidationMode.NONE,
     ],
 )
 def test_product_is_valid(product, validation_mode):

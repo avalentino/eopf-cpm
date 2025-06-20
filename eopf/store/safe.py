@@ -17,9 +17,9 @@ import os
 from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from re import match
-from typing import TYPE_CHECKING, Any, Callable, Dict, Iterator, List, Optional, Union
+from typing import Any, Callable, Dict, Iterator, List, Optional, Union
 
-from eopf.accessor import EOAccessorFactory
+from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import (
     EOCONTAINER_CATEGORY,
@@ -65,9 +65,6 @@ from eopf.store.store_factory import EOStoreFactory
 
 from .. import EOLogging, OpeningMode
 from ..product.eo_object import EOObject
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.accessor import EOAccessor
 
 TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
@@ -831,6 +828,8 @@ class EOSafeStore(EOProductStore):
 
                 # Extract internal data structures
                 self._extract_internal_data_structures()
+                # detect external accessor to load
+                self._detect_external_accessors()
                 # Detect init and finalize functions
                 self._detect_init_finalize()
 
@@ -900,6 +899,37 @@ class EOSafeStore(EOProductStore):
             if not issubclass(finalize_class, EOSafeFinalize):
                 raise StoreOpenFailure(f"{finalize_class} is not implementing EOSafeFinalize")
             self._eo_finalize_function = finalize_class()
+
+    def _detect_external_accessors(self) -> None:
+        # detect external eoaccessor
+        if self._mapping is not None and "external_accessors" in self._mapping:
+            external_accessors: list[dict[str, str]] = self._mapping["external_accessors"]
+            for ext_accessor in external_accessors:
+                module_name: str = ext_accessor["module"]
+                # python function to import from the module
+                class_name: str = ext_accessor["class"]
+                try:
+                    module = importlib.import_module(module_name)
+                    try:
+                        accessor_class = getattr(module, class_name)
+                    except AttributeError as exc:
+                        raise StoreOpenFailure(
+                            f"Class {class_name} not found in module {module_name} for external accessors function",
+                        ) from exc
+                except (
+                    ImportError,
+                    ModuleNotFoundError,
+                    SyntaxError,
+                    AttributeError,
+                    PermissionError,
+                    ValueError,
+                    TypeError,
+                    OSError,
+                    NameError,
+                ) as e:
+                    raise StoreOpenFailure(f"Error while importing module {module_name} : {type(e)} {e}") from e
+                if not issubclass(accessor_class, EOAccessor):
+                    raise StoreOpenFailure(f"{accessor_class} is not implementing EOAccessor")
 
     def _extract_internal_data_structures(self) -> None:
         # build internal data structures

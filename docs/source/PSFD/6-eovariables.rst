@@ -315,11 +315,12 @@ An example (from OLCI L1 EFR product type) of a variable with its attributes is:
 6.5     Scaling and Masking
 ###########################
 
-**Packed Data** refers to the data array as it is stored in the ZARR file,
-which may be in a packed representation to save space.
+**Packed Data** refers to the data array as it is stored on disk,
+usually as integers, with the purpose of saving storage size.
 
 **Unpacked Data** refers to the data array after it has been read
-from the ZARR file and decoded into its original form.
+from the disk representation file and decoded into its original form,
+usually as floating point numbers.
 
 1.	**Scaling**: Scaling involves converting packed data values
 to their corresponding unpacked (decoded) values by applying scaling factors.
@@ -336,9 +337,8 @@ These attributes define values that are considered missing or invalid,
 and they are typically applied after scaling to identify
 and handle such values in the unpacked data.
 
-So, the typical order of operations when unpacking data is scaling followed by masking.
-This ensures that the packed data is first converted to its actual values
-using scaling factors before applying any masking to handle missing or invalid values.
+So, the typical order of operations when unpacking data is masking followed by scaling.
+This ensures that invalid values are not scaled.
 
 NB: In ZARR format, the fill_value and dtype in the .zarray file
 of the zarr product are related to data inside the zarr,
@@ -355,15 +355,15 @@ The “scale_factor” or “add_offset” (or both) is mandatory to use the sca
 The scaling operation is automatically applied if scale_factor or add_offset is provided,
 with the formula stored_values * scale_factor + add_offset. If add_offset is missing,
 it is set to uint(0). If scale_factor is missing, it is set to uint(1).
-Note that the “dtype” variable attribute gives the data type of the unpacked variable.
-unpacked_value = packed_value * scale_factor + add_offset
-The type of the stored variable is the type of the packed data type,
-typically byte or integer.
+Note that the “dtype” variable attribute gives the data type of the packed variable.
+The data type of the unpacked variable, unpacked_value = packed_value * scale_factor + add_offset,
+is deducted from the data type of the scale_factor. However, since Python only considers 64-bit-precision
+floating data ,we have introduced the variable attribute “eopf_target_dtype” to be able to enforce
+the data type of the unpacked data to a specific data type.
 
 The type of the scale_factor and add_offset attributes should be
 the type of the unpacked data, typically float or double.
-The dtype attribute helps define the data type of the unpacked data,
-which is crucial for interpreting and working with the data correctly in Python.
+
 
 6.5.2     Masking
 *****************

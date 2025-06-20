@@ -99,8 +99,6 @@ The inspection definition :
     ]
     }
 
-When using a custom checklist there is no validation of the matching of the product_type of the checklist and
-the product itself.
 
 .. jupyter-execute::
 

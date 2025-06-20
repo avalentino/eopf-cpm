@@ -74,6 +74,7 @@ def is_valid_container(
         ValidationMode.STRUCTURE: [check_eocontainer_validity],
         ValidationMode.STAC: [check_stac_validity],
         ValidationMode.MODEL: [check_container_model_validity],
+        ValidationMode.NONE: [],
     }
 
     # try:

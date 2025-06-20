@@ -95,6 +95,7 @@ def test_safe_eval(formula, variables, modules, should_raise, result):
 
 
 class TestFlags(Flag):
+    NONE = 0
     RUNNING = auto()
     PAUSED = auto()
     STUCK_SPILL = auto()
@@ -110,6 +111,7 @@ class TestFlags(Flag):
     [
         ("RUNNING", TestFlags.RUNNING),
         ("PAUSED | STUCK_SPILL", TestFlags.PAUSED | TestFlags.STUCK_SPILL),
+        ("NONE", TestFlags.NONE),
     ],
 )
 def test_parse_flag_expr(data, expected):

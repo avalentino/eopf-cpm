@@ -83,5 +83,5 @@ class EOIOParserResult:
 class EOQCTriggeringConf:
     config_folders: List[str] | None
     parameters: dict[str, Any] | None
-    update_attrs: bool | None
+    update_attrs: bool
     report_path: str | None

@@ -40,7 +40,7 @@ class EOQualityControlParser(EOTriggeringKeyParser):
             EOQCTriggeringConf(
                 config_folders=data_to_parse.get("config_folders", None),
                 parameters=data_to_parse.get("parameters", None),
-                update_attrs=bool(data_to_parse.get("update_attrs", None)),
+                update_attrs=bool(data_to_parse.get("update_attrs", True)),
                 report_path=data_to_parse.get("report_path", None),
             ),
             errors,

@@ -893,6 +893,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
@@ -972,6 +973,7 @@ def FILL_YAML(
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     return data
 
 
@@ -1194,10 +1196,10 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_parameter("logging__level", "DEBUG")
-    conf.register_requested_parameter(
-        "qualitycontrol__folder",
-        os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-    )
+    # conf.register_requested_parameter(
+    #    "qualitycontrol__folder",
+    #    os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    # )
     conf.register_requested_parameter(
         "model__folder",
         default_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models"),

@@ -342,7 +342,7 @@ class EOProcessorWorkFlow:
             _eoqc_processor: EOQCProcessor = EOQCProcessor(
                 config_folders=cast("List[AnyPath | str]", eoqc.config_folders),
                 parameters=eoqc.parameters,
-                update_attrs=(eoqc.update_attrs if eoqc.update_attrs is not None else True),
+                update_attrs=eoqc.update_attrs,
                 report_path=eoqc.report_path,
             )
         else:
@@ -368,26 +368,6 @@ class EOProcessorWorkFlow:
 
         # End of computation part
         self._logger.info("Computation finished and output products written !")
-
-    @staticmethod
-    def validate_output_products(products: MappingDataType) -> None:
-        """Verify that the given product is valid.
-
-        If the product is invalid, raise an exception.
-
-        See Also
-        --------
-        eopf.product.EOProduct.validate
-        """
-        for p in products.items():
-            if isinstance(p[1], Iterable) and not isinstance(p[1], (EOProduct, EOContainer, DataTree)):
-                for pp in p[1]:
-                    # Can't validate a datatree
-                    if isinstance(pp, (EOProduct, EOContainer)):
-                        pp.validate()
-            # Can't validate a datatree
-            if isinstance(p[1], (EOProduct, EOContainer)):
-                p[1].validate()
 
     def _run(
         self,
@@ -430,7 +410,6 @@ class EOProcessorWorkFlow:
             dask_monitor = None
 
         store_instances: dict[str, List[OutputStoreStatus]] = {}
-        prod: dict[str, DataType | Iterable[DataType]] = {}
         available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
         available_store_instances: dict[str, List[OutputStoreStatus]] = {}
         if adfs is not None:
@@ -438,104 +417,117 @@ class EOProcessorWorkFlow:
         else:
             available_adfs = {}
 
-        for unit_description in self._workflow:
-            if not unit_description.active:
-                self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
-                break
+        try:
+            for unit_description in self._workflow:
+                if not unit_description.active:
+                    self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
+                    break
+                try:
+                    # check cluster health
+                    if dask_monitor is not None:
+                        cluster_state = dask_monitor.check()
+                        if (
+                            EOConfiguration().triggering__dask_monitor__cancel
+                            and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
+                            == cluster_state
+                        ):
+                            self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                            raise DaskMonitorCriticalError(
+                                f"Cluster is in error state ! {[s.name for s in cluster_state]}",
+                            )
 
+                    self._logger.info(f"Available product {available_products.keys()}")
+                    unit_outputs: MappingDataType = self.run_processing_unit(
+                        available_adfs,
+                        available_products,
+                        available_store_instances,
+                        unit_description,
+                        validate,
+                        validation_mode,
+                    )
+                    self._handle_unit_outputs(
+                        available_products,
+                        available_store_instances,
+                        eoqc_processor,
+                        output_io_products,
+                        store_instances,
+                        unit_description,
+                        unit_outputs,
+                    )
+                    del unit_outputs
+                    gc.collect()
+                except Exception as e:
+                    error_policy_handler.handle(e)
+        finally:
+            # No longer needed at this point
+            self._logger.info("Exited the loop")
+            available_products.clear()
+            available_store_instances.clear()
             try:
-                # check cluster health
-                if dask_monitor is not None:
-                    cluster_state = dask_monitor.check()
-                    if (
-                        EOConfiguration().triggering__dask_monitor__cancel
-                        and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
-                        == cluster_state
+                # Close the store, cancel if failures detected
+                self._close_store_instances(store_instances, cancel_flush=len(error_policy_handler.errors) != 0)
+            except Exception as e:
+                error_policy_handler.handle(e)
+            error_policy_handler.finalize()
+
+        return None
+
+    def _handle_unit_outputs(
+        self,
+        available_products: dict[str, DataType | Iterable[DataType]],
+        available_store_instances: dict[str, List[OutputStoreStatus]],
+        eoqc_processor: EOQCProcessor,
+        output_io_products: Mapping[str, EOOutputProductParserResult],
+        store_instances: dict[str, List[OutputStoreStatus]],
+        unit_description: WorkFlowUnitDescription,
+        unit_outputs: MappingDataType,
+    ) -> None:
+        for output_payload_regex, output_payload_id in unit_description.outputs.items():
+            matched: bool = False
+            for output_name in unit_outputs.keys():
+                if re.match(output_payload_regex, output_name):
+                    self._logger.info(
+                        f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
+                    )
+                    matched = True
+                    if output_payload_id == EOProcessorWorkFlow.CACHE_OUTPUT:
+                        if EOConfiguration().get("triggering__create_temporary", True):
+                            output_payload_id = f"{unit_description.identifier}.{output_name}"
+                            # special cache mode
+                            output_io_param = EOOutputProductParserResult(
+                                store_class=EOZarrStore,
+                                store_params={},
+                                id=output_payload_id,
+                                type=PathType.Folder,
+                                store_type="zarr",
+                                path=EOTemporaryFolder().get_uuid_subfolder(),
+                                opening_mode=OpeningMode.CREATE,
+                                apply_eoqc=False,
+                            )
+                        else:
+                            self._logger.warning(
+                                "Requested CACHE writing but triggering__create_temporary==False, discarded",
+                            )
+                            break
+                    else:
+                        output_io_param = output_io_products[output_payload_id]
+
+                    available_store_instances[f"outputs.{output_payload_id}"] = available_store_instances.get(
+                        f"outputs.{output_payload_id}",
+                        [],
+                    )
+                    current_output = unit_outputs[output_name]
+                    if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
+                        current_output,
+                        Iterable,
                     ):
-                        self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
-                        raise DaskMonitorCriticalError(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                        self._logger.debug(f"Iterable found in {output_name}")
 
-                self._logger.info(f"Available product {available_products.keys()}")
-                unit_outputs: MappingDataType = self.run_processing_unit(
-                    available_adfs,
-                    available_products,
-                    available_store_instances,
-                    unit_description,
-                    validate,
-                    validation_mode,
-                )
-                for output_payload_regex, output_payload_id in unit_description.outputs.items():
-                    matched: bool = False
-                    for output_name in unit_outputs.keys():
-                        if re.match(output_payload_regex, output_name):
-                            prod[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = unit_outputs[
-                                output_name
-                            ]
-                            self._logger.info(
-                                f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
-                            )
-                            matched = True
-                            if output_payload_id == EOProcessorWorkFlow.CACHE_OUTPUT:
-                                if EOConfiguration().get("triggering__create_temporary", True):
-                                    output_payload_id = f"{unit_description.identifier}.{output_name}"
-                                    # special cache mode
-                                    output_io_param = EOOutputProductParserResult(
-                                        store_class=EOZarrStore,
-                                        store_params={},
-                                        id=output_payload_id,
-                                        type=PathType.Folder,
-                                        store_type="zarr",
-                                        path=EOTemporaryFolder().get_uuid_subfolder(),
-                                        opening_mode=OpeningMode.CREATE,
-                                        apply_eoqc=False,
-                                    )
-                                else:
-                                    self._logger.warning(
-                                        "Requested CACHE writing but triggering__create_temporary==False, discarded",
-                                    )
-                                    break
-                            else:
-                                output_io_param = output_io_products[output_payload_id]
-
-                            available_store_instances[f"outputs.{output_payload_id}"] = available_store_instances.get(
-                                f"outputs.{output_payload_id}",
-                                [],
-                            )
-                            current_output = unit_outputs[output_name]
-                            if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
-                                current_output,
-                                Iterable,
-                            ):
-                                self._logger.debug(f"Iterable found in {output_name}")
-
-                                store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
-                                for eo_data in current_output:
-                                    if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
-                                        store_instance = self._write_single_output(
-                                            eo_data,
-                                            eoqc_processor,
-                                            output_io_param.store_class,
-                                            output_io_param.store_params,
-                                            output_io_param.id,
-                                            output_io_param.type,
-                                            output_io_param.path,
-                                            output_io_param.opening_mode,
-                                            output_io_param.apply_eoqc,
-                                        )
-                                        store_instances[
-                                            f"{unit_description.identifier}.{output_name}.{output_payload_id}"
-                                        ].append(store_instance)
-                                        available_store_instances[f"outputs.{output_payload_id}"].append(
-                                            store_instance,
-                                        )
-                                    else:
-                                        raise TriggerInvalidWorkflow(
-                                            f"Output {output_name} contains invalid data : "
-                                            f"{type(eo_data)} {type(current_output)}",
-                                        )
-                            elif isinstance(current_output, (EOProduct, EOContainer, DataTree)):
+                        store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
+                        for eo_data in current_output:
+                            if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
                                 store_instance = self._write_single_output(
-                                    current_output,
+                                    eo_data,
                                     eoqc_processor,
                                     output_io_param.store_class,
                                     output_io_param.store_params,
@@ -545,37 +537,43 @@ class EOProcessorWorkFlow:
                                     output_io_param.opening_mode,
                                     output_io_param.apply_eoqc,
                                 )
-                                store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
+                                store_instances[
+                                    f"{unit_description.identifier}.{output_name}.{output_payload_id}"
+                                ].append(store_instance)
+                                available_store_instances[f"outputs.{output_payload_id}"].append(
                                     store_instance,
-                                ]
-                                available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
+                                )
                             else:
-                                raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
-                    if not matched:
-                        self._logger.warning(
-                            f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
-                            f"available outputs : {unit_outputs.keys()}",
+                                raise TriggerInvalidWorkflow(
+                                    f"Output {output_name} contains invalid data : "
+                                    f"{type(eo_data)} {type(current_output)}",
+                                )
+                    elif isinstance(current_output, (EOProduct, EOContainer, DataTree)):
+                        store_instance = self._write_single_output(
+                            current_output,
+                            eoqc_processor,
+                            output_io_param.store_class,
+                            output_io_param.store_params,
+                            output_io_param.id,
+                            output_io_param.type,
+                            output_io_param.path,
+                            output_io_param.opening_mode,
+                            output_io_param.apply_eoqc,
                         )
-                if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
-                    for unit_output in unit_outputs.items():
-                        available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
-                del unit_outputs
-                gc.collect()
-            except Exception as e:
-                error_policy_handler.handle(e)
-
-        # No longer needed at this point
-        available_products.clear()
-        available_store_instances.clear()
-        try:
-            # Close the store, cancel if failures detected
-            self._close_store_instances(store_instances, cancel_flush=len(error_policy_handler.errors) != 0)
-        except Exception as e:
-            error_policy_handler.handle(e)
-
-        error_policy_handler.finalize()
-
-        return None
+                        store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
+                            store_instance,
+                        ]
+                        available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
+                    else:
+                        raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+            if not matched:
+                self._logger.warning(
+                    f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
+                    f"available outputs : {unit_outputs.keys()}",
+                )
+        if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
+            for unit_output in unit_outputs.items():
+                available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
 
     def _close_store_instances(
         self,
@@ -583,8 +581,8 @@ class EOProcessorWorkFlow:
         cancel_flush: bool = False,
     ) -> None:
         for output_unit_id, store_results in store_instances.items():
-            self._logger.debug(f"id : {output_unit_id}")
-            self._logger.debug(f"Stores: {store_results}")
+            self._logger.info(f"Closing id : {output_unit_id}")
+            self._logger.debug(f"Closing Stores: {store_results}")
             for store_result in store_results:
                 if store_result.store_instance is not None and store_result.store_instance.is_open():
                     store_result.store_instance.close(cancel_flush=cancel_flush)

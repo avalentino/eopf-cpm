@@ -128,7 +128,7 @@ class EOQCProcessor:
         EOProduct| EOContainer
             The controlled products. If update_attrs then the reports will be in the attrs
         """
-        self._logger.info(f"Checking {eo_object.name}")
+        self._logger.info(f"Checking {id(eo_object)}:{eo_object.name}")
         self._check_eo_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
         if isinstance(eo_object, EOContainer):

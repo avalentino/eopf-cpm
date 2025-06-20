@@ -94,6 +94,7 @@ class EOQCConfigBuilder:
         -------
 
         """
+        self._logger.info(f"Added EOQC config folder : {str(config_folder)}")
         config_anypath = AnyPath.cast(config_folder)
         if not config_anypath.exists() or not config_anypath.isdir():
             raise ValueError(f"No folder found under {config_anypath}")

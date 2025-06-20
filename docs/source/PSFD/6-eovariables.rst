@@ -433,7 +433,7 @@ shall represent the centre of a pixel. (Note that this means that the
 spatial extent of the image exceeds the extreme coordinates by half a
 pixel.)
 
-6.7     Chunking
+6.6     Chunking
 ################
 
 Chunking is a feature of a variable. It denotes how the data array is
@@ -499,15 +499,15 @@ chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
 ·       In addition to a chunk size number the specification shall allow
 to specify that a dimension shall not be chunked.
 
-6.7.1     Dimensions and chunk sizes of Level-0 products
+6.6.1     Dimensions and chunk sizes of Level-0 products
 ********************************************************
-This section will be written by mid 2024.
+This section will be written by mid 2025.
 
-6.7.2     Dimensions and chunk sizes of Sentinel-1 products
+6.6.2     Dimensions and chunk sizes of Sentinel-1 products
 ***********************************************************
-This section will be written by mid 2024.
+This section will be written by mid 2025.
 
-6.7.3     Dimensions and chunk sizes of Sentinel-2 products
+6.6.3     Dimensions and chunk sizes of Sentinel-2 products
 ***********************************************************
 
 The Sentinel-2 products have measurement grids in three different
@@ -517,12 +517,12 @@ shall be chunked into 6x6 chunks. This way, variables of different
 resolutions have spatially matching chunks and can be processed
 block-wise.
 
-Table 6‑7-3 lists dimensions and chunk sizes for S02MSIL1C products. The
+Table 6‑6-3 lists dimensions and chunk sizes for S02MSIL1C products. The
 three main grids are divided into 6x6 chunks. The angles grid and the
 meteorological grid are small enough to fit into memory and are not
 chunked.
 
-Table 6‑7-3: Chunk sizes of Sentinel-2 MSI Level-1C products
+Table 6‑6-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 
 .. list-table:: Chunk sizes of Sentinel-2 MSI Level-1C products
    :widths: 20 20 20
@@ -573,7 +573,7 @@ Table 6‑7-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 Dimensions and chunking sizes for Sentinel-2 Level 2A are identical
 to the L1C ones.
 
-6.7.4     Dimensions and chunk sizes of Sentinel-3 products
+6.6.4     Dimensions and chunk sizes of Sentinel-3 products
 ***********************************************************
 
 The optical Sentinel-3 products have a tie-point grid for angles and
@@ -585,11 +585,11 @@ different chunks for measurements like radiances and for geo-coding and
 quality flags. And they had odd chunk sizes that could not be divided
 evenly.
 
-Table 6‑7-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
+Table 6‑6-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
 is one main grid chunked into 4x5 blocks. The tie-point grid and the
 orphans grid are small enough to fit into memory and are not chunked.
 
-Table 6‑7-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
+Table 6‑6-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
    :widths: 20 20 20
@@ -628,11 +628,11 @@ Table 6‑7-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 \
 
-Table 6‑7-4-b shows the same for S3OLCERR. The reduced resolution product
+Table 6‑6-4-b shows the same for S3OLCERR. The reduced resolution product
 is usually half an orbit long. It has a coarser resolution and has e.g.
 8x3 chunks, depending on the actual length.
 
-Table 6‑7-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
+Table 6‑6-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
    :widths: 20 20 20
@@ -674,12 +674,12 @@ Table 6‑7-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 The dimensions and chunk sizes for the OLCI Level-2 LFR
 product are identical to the OLCI Level-1 EFR product ones.
 
-Table 6‑7-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
+Table 6‑6-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
 Level-1 product. Since the sizes are even numbers, the chunk sizes are
 selected as dividers of them, not as powers of 2. Each grid is divided
 into 2x2 chunks.
 
-Table 6‑7-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
+Table 6‑6-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
    :widths: 20 20 20
@@ -802,12 +802,12 @@ Table 6‑7-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
  
 
-Table 6‑7-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
+Table 6‑6-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
 product. It has just one main grid and a tie-point grid. The number of
 rows is slightly larger than the number of rows of the respective Level-1
 input. The main grid is divided into 2x2 chunks.
 
-Table 6‑7-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
+Table 6‑6-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
    :widths: 20 20 20
@@ -843,11 +843,11 @@ Table 6‑7-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 
 
-Table 6‑7-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
+Table 6‑6-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
 product. As SLSTR has been reprojected to the OLCI grid, there is just
 one main grid divided into 4x5 chunks as for the OLCI Level-1 product.
 
-Table 6‑7-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
+Table 6‑6-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
 
 .. list-table:: Chunk sizes of Sentinel-3 SYN Level-2 products
    :widths: 20 20 20

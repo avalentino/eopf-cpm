@@ -28,7 +28,7 @@ from eopf.exceptions.errors import (
     ProductRetrievalError,
 )
 from eopf.logging import EOLogging
-from eopf.product import EOContainer, EOGroup, EOProduct
+from eopf.product import EOContainer, EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -51,7 +51,7 @@ def convert(
     mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
-) -> EOProduct | EOContainer | EOGroup:
+) -> EOProduct | EOContainer:
     """
     Converts a product from one format to another
 
@@ -78,7 +78,7 @@ def convert(
 
     Returns
     -------
-    None
+    EOProduct | EOContainer
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
     source_store_class: Optional[type[EOProductStore]] = None
@@ -124,7 +124,7 @@ def convert(
     # Check if a dask client is already available, if not create default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
-        LOGGER.info("MultiThread Convert enabled")
+        LOGGER.debug("MultiThread Convert enabled")
         try:
             client = get_client()
             if client is None:
@@ -184,10 +184,10 @@ def convert(
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
-        eop: EOProduct | EOContainer | EOGroup = source_store.load()
+        eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
 
-        LOGGER.info(f"EOProduct {eop} successfully loaded, starting to write")
+        LOGGER.info("EOProduct|EOContainer successfully loaded, starting to write")
 
         # when writing the eop the data should be kept as on disk
         if "mask_and_scale" in target_store_kwargs:

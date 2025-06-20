@@ -1,6 +1,7 @@
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
+import numpy.typing as nptyping
 import pandas as pd
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
@@ -33,6 +34,41 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
         additional_info["number_of_samples"],
     )
     return azimuth_time, pixel, line, ground_range, slant_range_time
+
+
+def prepare_quality_noise(
+    product: Union[EOProduct, EOContainer], range_coord: nptyping.NDArray[Any], range_coord_name: str
+) -> None:
+    # quality/noise_azimuth
+    if "noise_azimuth" in product.quality:
+        noise_azimuth = product.quality.noise_azimuth.data.compute()
+        noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
+            first_azimuth_time=noise_azimuth.first_azimuth_line,
+            last_azimuth_time=noise_azimuth.last_azimuth_line,
+            first_range_sample=noise_azimuth.first_range_sample,
+            last_range_sample=noise_azimuth.last_range_sample,
+        )
+        product.quality["noise_azimuth"] = EOGroup(
+            variables=dict(
+                noise_azimuth_lut=EOVariable(
+                    data=noise_azimuth_lut_with_coords,
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
+            ),
+            attrs=noise_azimuth.attrs,
+        )
+
+    # quality/noise_range
+    idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
+    noise_range_ground_range_time = np.where(idx_mask >= 0, range_coord[idx_mask], -1)
+    coords = {
+        range_coord_name: (("azimuth_time", range_coord_name), noise_range_ground_range_time),
+        "pixel": (("azimuth_time", range_coord_name), idx_mask),
+    }
+    product.quality.noise_range["noise_range_lut"] = EOVariable(
+        data=product.quality.noise_range.noise_range_lut.data.assign_coords(coords=coords),
+        attrs=product.quality.noise_range.noise_range_lut.attrs,
+    )
 
 
 def build_gcp_variables(
@@ -154,7 +190,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             product.attrs = product_attrs
 
             # build coordinates
-            azimuth_time, pixel, line, ground_range, slant_range_time = build_coordinates(additional_info)
+            azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
 
             # measurements/grd
             # There is no straightforward way to assign coordinates to existing variable,
@@ -172,41 +208,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 attrs=product.measurements.grd.attrs,
             )
 
-            # quality/noise_azimuth
-            if "noise_azimuth" in product.quality:
-                noise_azimuth = product.quality.noise_azimuth.data.compute()
-                noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
-                    first_azimuth_time=noise_azimuth.first_azimuth_line,
-                    last_azimuth_time=noise_azimuth.last_azimuth_line,
-                    first_range_sample=noise_azimuth.first_range_sample,
-                    last_range_sample=noise_azimuth.last_range_sample,
-                )
-                product.quality["noise_azimuth"] = EOGroup(
-                    variables=dict(
-                        noise_azimuth_lut=EOVariable(
-                            data=noise_azimuth_lut_with_coords,
-                            attrs=noise_azimuth.noise_azimuth_lut.attrs,
-                        ),
-                    ),
-                    attrs=noise_azimuth.attrs,
-                )
-
-            # quality/noise_range
-            idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
-            noise_range_slant_range_time = np.where(idx_mask >= 0, slant_range_time[idx_mask], -1)
-            product.quality.noise_range["noise_range_lut"] = EOVariable(
-                data=product.quality.noise_range.noise_range_lut.data.assign_coords(
-                    slant_range_time_coord=(
-                        ("azimuth_time", "slant_range_time"),
-                        noise_range_slant_range_time,
-                    ),
-                    pixel=(
-                        ("azimuth_time", "slant_range_time"),  # should be the same for all rows
-                        idx_mask,
-                    ),
-                ),
-                attrs=product.quality.noise_range.noise_range_lut.attrs,
-            )
+            prepare_quality_noise(product, ground_range, "ground_range")
 
             # gcp
             for var_name, eovar in build_gcp_variables(

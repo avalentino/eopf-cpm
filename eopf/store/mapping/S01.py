@@ -37,7 +37,7 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
 
 
 def prepare_quality_noise(
-    product: Union[EOProduct, EOContainer], range_coord: nptyping.NDArray[Any], range_coord_name: str
+    product: Union[EOProduct, EOContainer], range_coord: nptyping.NDArray[Any], range_coord_name: str,
 ) -> None:
     # quality/noise_azimuth
     if "noise_azimuth" in product.quality:

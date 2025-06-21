@@ -23,6 +23,7 @@ from eopf.product.eo_product_validation import (
     EOProductModel,
     EOVariableModel,
     ValidationMode,
+    check_coherent_dimension_product,
     is_valid_product,
     model_to_product,
     product_to_model,
@@ -101,6 +102,82 @@ def product() -> EOProduct:
 
 
 @pytest.fixture
+def invalid_product() -> EOProduct:
+    product = EOProduct("product_name")
+
+    for group in product.MANDATORY_FIELD:
+        product[group] = EOGroup(group)
+        product[group]["image/b01"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(50, 50),
+            ),
+        )
+        product[group]["image/b01"].attrs["short_name"] = "truc"
+        product[group]["image/b01"].attrs["dtype"] = "truc"
+        product[group]["image/b02"] = EOVariable(
+            data=dask.array.random.randint(
+                0,
+                100,
+                size=(10, 10),
+            ),
+        )
+        product[group]["image/b02"].attrs["short_name"] = "truc"
+        product[group]["image/b02"].attrs["dtype"] = "truc"
+
+    product.attrs["stac_discovery"] = {}
+    product.attrs["other_metadata"] = {"truc": 1.0}
+
+    #    assert product.is_valid()
+    product.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.459284Z",
+            "end_datetime": "2022-06-14T13:03:43.459284Z",
+            "created": "2022-06-14T13:57:37Z",
+            "platform": "sentinel-3A",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "Earth Observation",
+            "eopf:datatake_id": "350542",
+            "product:type": "S3SLSLST",
+            "processing:version": "1.01",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+    return product
+
+
+@pytest.fixture
 def product_model() -> EOProductModel:
     return EOProductModel(
         product_type_regex="S3SLSLST",
@@ -121,6 +198,36 @@ def product_model() -> EOProductModel:
 def test_product_is_valid(product, validation_mode):
     flag, anoms = is_valid_product(product, validation_mode=validation_mode)
     assert flag
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "validation_mode",
+    [
+        (ValidationMode.STAC | ValidationMode.STRUCTURE),
+        (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+    ],
+)
+def test_product_is_invalid(invalid_product, validation_mode):
+    flag, anoms = is_valid_product(invalid_product, validation_mode=validation_mode)
+    print(anoms)
+    assert not flag
+
+
+@pytest.mark.unit
+def test_product_dimensions(product):
+    anomalies = []
+
+    check_coherent_dimension_product(out_anomalies=anomalies, product=product, logger=None)
+
+    assert len(anomalies) == 0
+
+
+@pytest.mark.unit
+def test_product_invalid_dimensions(invalid_product):
+    anomalies = []
+    check_coherent_dimension_product(out_anomalies=anomalies, product=invalid_product, logger=None)
+    assert len(anomalies) != 0
 
 
 @pytest.mark.unit

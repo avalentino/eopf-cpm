@@ -134,6 +134,28 @@ Validate inspections validate the accordance of the eoproduct with the EOProduct
             "precondition": {},
     }
 
+Dimension coherence inspection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Validate that the dimensions are coherent between variable.
+This mean that if a variable has a 'time' dimension all the variables with the 'time' dimensions should have the same
+length en values.
+
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCCoherentDimensions
+
+**json sample :**
+
+.. code-block:: json
+
+    {
+            "id": "dimensions_check",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "Validate product dimensions coherency",
+            "type": "dimensions",
+            "precondition": {},
+    }
+
 EOQC runner inspections
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

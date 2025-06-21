@@ -10,6 +10,7 @@ from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
     EOProductModel,
+    check_coherent_dimension_product,
     check_eoproduct_validity,
     check_product_model_validity,
     model_to_product,
@@ -293,3 +294,16 @@ def model_to_container(model: EOContainerModel) -> EOContainer:
             result[container_name] = model_to_container(container_constraint)
 
     return result
+
+
+def check_coherent_dimension_container(
+    eo_container: EOContainer,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+
+    for p in eo_container.values():
+        if isinstance(p, EOProduct):
+            check_coherent_dimension_product(p, out_anomalies, logger)
+        else:
+            check_coherent_dimension_container(p, out_anomalies, logger)

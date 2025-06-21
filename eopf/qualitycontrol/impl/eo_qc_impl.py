@@ -21,9 +21,15 @@ from eopf.common import date_utils
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.product import EOProduct
-from eopf.product.eo_container_validation import is_valid_container
-from eopf.product.eo_product_validation import is_valid_product
-from eopf.product.eo_validation import ValidationMode
+from eopf.product.eo_container_validation import (
+    check_coherent_dimension_container,
+    is_valid_container,
+)
+from eopf.product.eo_product_validation import (
+    check_coherent_dimension_product,
+    is_valid_product,
+)
+from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
@@ -167,6 +173,41 @@ class EOQCValid(EOQC):
                 message_valid += f";category : {anom.category}, descr: {anom.description.splitlines()[0]}"
             message = f"FAILED: The product {eo_object.name} has invalid structure : {message_valid};{message_sensing}"
         return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
+
+
+@dataclass
+@EOQCFactory.register_eoqc("dimensions")
+class EOQCCoherentDimensions(EOQC):
+    """
+    Validate a product dimension coherency
+
+    the same dimension name for different dimensions (in the same EOProduct) is well defined and aligned.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+
+    """
+
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        anomalies: list[AnomalyDescriptor] = []
+        if isinstance(eo_object, EOProduct):
+            check_coherent_dimension_product(eo_object, anomalies, None)
+        else:
+            check_coherent_dimension_container(eo_object, anomalies, None)
+        if len(anomalies) == 0:
+            return EOQCPartialCheckResult(True, "PASSED : No anomaly found in dimensions")
+        else:
+            return EOQCPartialCheckResult(False, "FAILED : " + ";".join([a.description for a in anomalies]))
 
 
 @dataclass

@@ -376,5 +376,12 @@ def check_data(id):
             "max": 15,
             "strict": False,
         },
+        "dimensions": {
+            "id": "dimension_check",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed dimensions",
+            "precondition": {},
+        },
     }
     return switcher.get(id, None)

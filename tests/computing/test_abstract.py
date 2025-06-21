@@ -64,12 +64,6 @@ class TestAbstractProcessingUnit(EOProcessingUnit):
     def run(self, inputs: dict[str, EOProduct | DataTree], **kwargs: Any) -> dict[str, EOProduct | DataTree]: ...
 
 
-EOConfiguration().register_requested_parameter(
-    name="shouldbehere",
-    description="Mandatory parameter for the processor ",
-)
-
-
 class TestAbstractProcessor(EOProcessingUnit):
     __test__ = False
     PROCESSOR_NAME = "TestAbstractProcessor"

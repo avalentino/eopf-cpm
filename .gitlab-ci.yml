@@ -283,7 +283,7 @@ complexity:
   before_script:
     - pip install .[complexity]
   script:
-    - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
+    - python -m xenon --max-average A --max-modules B --max-absolute C ${SOURCES}
   allow_failure: true
 
 # This job checks the documentation for spelling warnings.

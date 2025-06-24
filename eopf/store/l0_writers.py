@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 from jinja2 import Environment, FileSystemLoader
@@ -214,72 +215,43 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
-        packet_data_length = source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"]
-        if not isinstance(packet_data_length, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        packet_sequence_count = source[f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"]
-        if not isinstance(packet_sequence_count, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        coarse_time = source[f"/coordinates/coarse_time_{polarisation}"]
-        if not isinstance(coarse_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        fine_time = source[f"/coordinates/fine_time_{polarisation}"]
-        if not isinstance(fine_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        dataword_index = source[f"/coordinates/dataword_index_{polarisation}"]
-        if not isinstance(dataword_index, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        space_packet_count = source[f"/conditions/{polarisation}/space_packet_count_{polarisation}"]
-        if not isinstance(space_packet_count, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        pri_count = source[f"/conditions/{polarisation}/pri_count_{polarisation}"]
-        if not isinstance(pri_count, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        error_flag = source[f"/quality/error_flag_{polarisation}"]
-        if not isinstance(error_flag, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        baq_mode = source[f"/conditions/{polarisation}/baq_mode"]
-        if not isinstance(baq_mode, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        baq_length = source[f"/conditions/{polarisation}/baq_length"]
-        if not isinstance(baq_length, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        range_decimation = source[f"/conditions/{polarisation}/range_decimation"]
-        if not isinstance(range_decimation, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        rx_gain = source[f"/conditions/{polarisation}/rx_gain"]
-        if not isinstance(rx_gain, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        tx_ramp_rate = source[f"/conditions/{polarisation}/tx_ramp_rate"]
-        if not isinstance(tx_ramp_rate, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        tx_pulse_start_freq = source[f"/conditions/{polarisation}/tx_pulse_start_freq"]
-        if not isinstance(tx_pulse_start_freq, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        tx_pulse_length = source[f"/conditions/{polarisation}/tx_pulse_length"]
-        if not isinstance(tx_pulse_length, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        rank = source[f"/conditions/{polarisation}/rank"]
-        if not isinstance(rank, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        pri = source[f"/conditions/{polarisation}/pri"]
-        if not isinstance(pri, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        swst = source[f"/conditions/{polarisation}/swst"]
-        if not isinstance(swst, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        swl = source[f"/conditions/{polarisation}/swl"]
-        if not isinstance(swl, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        ssb_message = source[f"/conditions/{polarisation}/ssb_message"]
-        if not isinstance(ssb_message, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        number_of_quads = source[f"/conditions/{polarisation}/number_of_quads"]
-        if not isinstance(number_of_quads, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        user_data = source[f"/measurements/user_data_{polarisation}"]
-        if not isinstance(user_data, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
+
+        list_to_extract: dict[str, EOVariable] = {
+            "packet_data_length": cast(
+                EOVariable,
+                source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"],
+            ),
+            "packet_sequence_count": cast(
+                EOVariable,
+                source[f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"],
+            ),
+            "coarse_time": cast(EOVariable, source[f"/coordinates/coarse_time_{polarisation}"]),
+            "fine_time": cast(EOVariable, source[f"/coordinates/fine_time_{polarisation}"]),
+            "dataword_index": cast(EOVariable, source[f"/coordinates/dataword_index_{polarisation}"]),
+            "space_packet_count": cast(
+                EOVariable,
+                source[f"/conditions/{polarisation}/space_packet_count_{polarisation}"],
+            ),
+            "pri_count": cast(EOVariable, source[f"/conditions/{polarisation}/pri_count_{polarisation}"]),
+            "error_flag": cast(EOVariable, source[f"/quality/error_flag_{polarisation}"]),
+            "baq_mode": cast(EOVariable, source[f"/conditions/{polarisation}/baq_mode"]),
+            "baq_length": cast(EOVariable, source[f"/conditions/{polarisation}/baq_length"]),
+            "range_decimation": cast(EOVariable, source[f"/conditions/{polarisation}/range_decimation"]),
+            "rx_gain": cast(EOVariable, source[f"/conditions/{polarisation}/rx_gain"]),
+            "tx_ramp_rate": cast(EOVariable, source[f"/conditions/{polarisation}/tx_ramp_rate"]),
+            "tx_pulse_start_freq": cast(EOVariable, source[f"/conditions/{polarisation}/tx_pulse_start_freq"]),
+            "tx_pulse_length": cast(EOVariable, source[f"/conditions/{polarisation}/tx_pulse_length"]),
+            "rank": cast(EOVariable, source[f"/conditions/{polarisation}/rank"]),
+            "pri": cast(EOVariable, source[f"/conditions/{polarisation}/pri"]),
+            "swst": cast(EOVariable, source[f"/conditions/{polarisation}/swst"]),
+            "swl": cast(EOVariable, source[f"/conditions/{polarisation}/swl"]),
+            "ssb_message": cast(EOVariable, source[f"/conditions/{polarisation}/ssb_message"]),
+            "number_of_quads": cast(EOVariable, source[f"/conditions/{polarisation}/number_of_quads"]),
+            "user_data": cast(EOVariable, source[f"/measurements/user_data_{polarisation}"]),
+        }
+        for s, f in list_to_extract.items():
+            if not isinstance(f, EOVariable):
+                raise EOProductError(f"missing variable {s} for l0 writer")
 
         ispdat = MemMap(
             out_dir / file_name,
@@ -288,7 +260,7 @@ class L0Writers:
             packet_length_start_position_bytes=4,
             packet_length_stop_position_bytes=6,
         )
-        ispdat.build_buffer(np.asarray(packet_data_length.data))
+        ispdat.build_buffer(np.asarray(list_to_extract["packet_data_length"].data))
         ispdat.write_key(0, 3, np.asarray(source.attrs["other_metadata"]["packet_version"]), "s_uint8")
         ispdat.write_key(3, 1, np.asarray(source.attrs["other_metadata"]["packet_type"]), "s_bool")
         ispdat.write_key(
@@ -308,17 +280,17 @@ class L0Writers:
         ispdat.write_key(
             18,
             14,
-            np.asarray(packet_sequence_count.data),
+            np.asarray(list_to_extract["packet_sequence_count"].data),
             "uint16",
         )
         ispdat.write_key(
             32,
             16,
-            np.asarray(packet_data_length.data),
+            np.asarray(list_to_extract["packet_data_length"].data),
             "uint8",
         )
-        ispdat.write_key(48, 32, np.asarray(coarse_time.data), "uint32")
-        ispdat.write_key(80, 16, np.asarray(fine_time.data), "uint16")
+        ispdat.write_key(48, 32, np.asarray(list_to_extract["coarse_time"].data), "uint32")
+        ispdat.write_key(80, 16, np.asarray(list_to_extract["fine_time"].data), "uint16")
         ispdat.write_key(
             96,
             32,
@@ -348,64 +320,64 @@ class L0Writers:
         ispdat.write_key(
             208,
             8,
-            np.asarray(dataword_index.data),
+            np.asarray(list_to_extract["dataword_index"].data),
             "uint8",
         )
         ispdat.write_key(
             232,
             32,
-            np.asarray(space_packet_count.data),
+            np.asarray(list_to_extract["space_packet_count"].data),
             "uint32",
         )
-        ispdat.write_key(264, 32, np.asarray(pri_count.data), "uint32")
-        ispdat.write_key(296, 1, np.asarray(error_flag.data), "bool")
-        ispdat.write_key(299, 5, np.asarray(baq_mode.data), "uint8")
-        ispdat.write_key(304, 8, np.asarray(baq_length.data), "uint8")
+        ispdat.write_key(264, 32, np.asarray(list_to_extract["pri_count"].data), "uint32")
+        ispdat.write_key(296, 1, np.asarray(list_to_extract["error_flag"].data), "bool")
+        ispdat.write_key(299, 5, np.asarray(list_to_extract["baq_mode"].data), "uint8")
+        ispdat.write_key(304, 8, np.asarray(list_to_extract["baq_length"].data), "uint8")
         ispdat.write_key(
             320,
             8,
-            np.asarray(range_decimation.data),
+            np.asarray(list_to_extract["range_decimation"].data),
             "uint8",
         )
-        ispdat.write_key(328, 8, np.asarray(rx_gain.data), "uint8")
+        ispdat.write_key(328, 8, np.asarray(list_to_extract["rx_gain"].data), "uint8")
         ispdat.write_key(
             336,
             16,
-            np.asarray(tx_ramp_rate.data),
+            np.asarray(list_to_extract["tx_ramp_rate"].data),
             "uint16",
         )
         ispdat.write_key(
             352,
             16,
-            np.asarray(tx_pulse_start_freq.data),
+            np.asarray(list_to_extract["tx_pulse_start_freq"].data),
             "uint16",
         )
         ispdat.write_key(
             368,
             24,
-            np.asarray(tx_pulse_length.data),
+            np.asarray(list_to_extract["tx_pulse_length"].data),
             "uint32",
         )
-        ispdat.write_key(395, 5, np.asarray(rank.data), "uint8")
-        ispdat.write_key(400, 24, np.asarray(pri.data), "uint32")
-        ispdat.write_key(424, 24, np.asarray(swst.data), "uint32")
-        ispdat.write_key(448, 24, np.asarray(swl.data), "uint32")
+        ispdat.write_key(395, 5, np.asarray(list_to_extract["rank"].data), "uint8")
+        ispdat.write_key(400, 24, np.asarray(list_to_extract["pri"].data), "uint32")
+        ispdat.write_key(424, 24, np.asarray(list_to_extract["swst"].data), "uint32")
+        ispdat.write_key(448, 24, np.asarray(list_to_extract["swl"].data), "uint32")
         ispdat.write_key(
             472,
             48,
-            np.asarray(ssb_message.data),
+            np.asarray(list_to_extract["ssb_message"].data),
             "bytearray",
         )
         ispdat.write_key(
             520,
             16,
-            np.asarray(number_of_quads.data),
+            np.asarray(list_to_extract["number_of_quads"].data),
             "uint16",
         )
         ispdat.write_key(
             544,
             -1,
-            np.asarray(user_data.data),
+            np.asarray(list_to_extract["user_data"].data),
             "var_bytearray",
         )
         ispdat.save_buffer()

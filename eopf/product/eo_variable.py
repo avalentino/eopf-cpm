@@ -249,7 +249,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
                 # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
                 ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-                exclude_paths=XARRAY_FILL_VALUE,
+                exclude_paths=[XARRAY_FILL_VALUE, DIMENSIONS_NAME],
             ):
                 return False  # True when DeepDiff returns not empty dict
         return True
@@ -1300,7 +1300,14 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     xarry_attr_name = attr_name
                 xarray_attrs[xarry_attr_name] = attrs[attr_name]
 
-        eovar_attrs = dict(attrs) if attrs is not None else {}
+        # CF attributes coming from the xarray attributes are converted to EOVar attributes
+        eovar_attrs = dict()
+        for attr_name in attrs.keys():
+            if attr_name in XARRAY_TO_EOV_NAME_CONVERSION:
+                eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION[attr_name]
+            else:
+                eovar_attr_name = attr_name
+            eovar_attrs[eovar_attr_name] = attrs[attr_name]
 
         return xarray_attrs, eovar_attrs
 

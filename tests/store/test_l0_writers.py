@@ -27,14 +27,34 @@ from eopf.store.l0_writers import L0Writers
 @pytest.mark.unit
 def test_s3_l0_writers(OUTPUT_DIR):
     def create_fake_data(key: str):
-        if key == "/conditions/hh/packet_data_length_hh":
-            return EOVariable(data=numpy.full(1, fill_value=30 - 6 - 1, dtype=uint32))
         if key == "/conditions/packet_data_length":
             return EOVariable(data=numpy.full(1, fill_value=30, dtype=uint32))
-        if key == "/measurements/user_data":
-            return EOVariable(data=numpy.full((1, int((296 - 144) / 8)), fill_value=1, dtype=uint8))
-        if key == "/conditions/fep":
-            return EOVariable(data=numpy.full((1, int(144 / 8)), fill_value=1, dtype=uint8))
+        if key == "/measurements/isp":
+
+            data = numpy.full((10, 20), fill_value=1, dtype=numpy.uint8)
+            isp = EOVariable(
+                data=data,
+                dims=("packet_number", "max_data_length"),
+                attrs={
+                    "long_name": "instrument source packet",
+                    "short_name": "isp",
+                    "coordinates": ("gps_time_days", "gps_time_seconds", "gps_time_microseconds"),
+                    "dimensions": ("packet_number", "max_data_length"),
+                },
+            )
+
+            gps_time_days = numpy.random.randint(0, 5, size=10, dtype=uint8)
+            gps_time_seconds = numpy.random.randint(0, 5, size=10, dtype=uint8)
+            gps_time_microseconds = numpy.random.randint(0, 5, size=10, dtype=uint8)
+            isp.assign_coords(
+                {
+                    "gps_time_days": ("packet_number", gps_time_days),
+                    "gps_time_seconds": ("packet_number", gps_time_seconds),
+                    "gps_time_microseconds": ("packet_number", gps_time_microseconds),
+                },
+            )
+            return isp
+
         return EOVariable(data=numpy.full(1, fill_value=1, dtype=uint8))
 
     with (
@@ -53,22 +73,23 @@ def test_s3_l0_writers(OUTPUT_DIR):
                         "eopf:data_take_id": 255,
                     },
                     "geometry": {"coordinates": "1 1 1 1"},
+                    "id": "product_id",
                 },
                 "other_metadata": {
-                    "hh_receive_channel_id": [1],
-                    "hv_receive_channel_id": [1],
-                    "vv_receive_channel_id": [1],
-                    "packet_version": [1],
-                    "packet_type": [1],
-                    "header_flag": [1],
-                    "application_process_identifer": [1],
-                    "packet_category": [1],
-                    "sequence_flag": [1],
-                    "synchronisation_marker": [1],
-                    "event_control_code": [1],
-                    "test_mode": [1],
-                    "vh_receive_channel_id": [1],
-                    "instrument_configuration_id": [1],
+                    "hh_receive_channel_id": 1,
+                    "hv_receive_channel_id": 1,
+                    "vv_receive_channel_id": 1,
+                    "packet_version": 1,
+                    "packet_type": 1,
+                    "header_flag": 1,
+                    "application_process_identifer": 1,
+                    "packet_category": 1,
+                    "sequence_flag": 1,
+                    "synchronisation_marker": 1,
+                    "event_control_code": 1,
+                    "test_mode": 1,
+                    "vh_receive_channel_id": 1,
+                    "instrument_configuration_id": 1,
                     "PRODUCT": {"properties": {"providers": [{"name": "CS"}, {"name": "CS"}]}},
                     "product_unit": {"type": "L1C"},
                     "absolute_pass_number": 128,

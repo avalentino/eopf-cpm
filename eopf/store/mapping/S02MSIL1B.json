@@ -127,21 +127,7 @@
         "meteo": {
             "source": "Text(ECMWF)",
             "type": "Text(FORECAST)"
-        },
-        "history": [
-            {
-                "type": "Text(Raw Data)",
-                "output": "Text(Downlinked Stream)"
-            },
-            {
-                "type": "Text(Level-0 Product)",
-                "processor": "Text(L0)",
-                "version": "Text(???)",
-                "organisation": "Text(ESA)",
-                "inputs": "Text(Downlinked Stream)",
-                "output": "Text(S2MSIL0__etc)"
-            }
-        ]
+        }
     },
     "xml_mapping": {
         "namespace": {
@@ -181,5 +167,19 @@
     },
     "mtd_namespaces": {
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1B_Datastrip_Metadata.xsd"
-    }
+    },
+    "processing_history": [
+        {
+            "type": "Text(Raw Data)",
+            "output": "Text(Downlinked Stream)"
+        },
+        {
+            "type": "Text(Level-0 Product)",
+            "processor": "Text(L0)",
+            "version": "Text(???)",
+            "organisation": "Text(ESA)",
+            "inputs": "Text(Downlinked Stream)",
+            "output": "Text(S2MSIL0__etc)"
+        }
+    ]
 }

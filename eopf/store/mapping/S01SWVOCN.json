@@ -2590,8 +2590,7 @@
         "assets": {}
     },
     "other_metadata": {
-        "eopf_category": "Text(eocontainer)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+        "eopf_category": "Text(eocontainer)"
     },
     "osw_attributes": {
         "title": "Text('Sentinel-1 OCN OSW Product')",
@@ -2728,5 +2727,6 @@
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S01SWVOCN_manifest.safe"
-    }
+    },
+    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
 }

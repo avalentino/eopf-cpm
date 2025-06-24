@@ -580,7 +580,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "orbit_reference": {
             "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
             "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
@@ -646,5 +645,6 @@
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "slstr": "http://www.esa.int/safe/sentinel/sentinel-3/slstr/1.0",
         "syn": "http://www.esa.int/safe/sentinel/sentinel-3/synergy/1.0"
-    }
+    },
+    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

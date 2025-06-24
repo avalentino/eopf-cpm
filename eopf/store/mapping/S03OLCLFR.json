@@ -1201,7 +1201,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "data_information": {
             "atm_correction_type": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:atmosphericCorrectionType",
             "measurement_accuracy": "metadataSection/metadataObject[@ID='olciProductInformation']/metadataWrap/xmlData/olci:olciProductInformation/olci:measurementAccuracy",
@@ -1276,5 +1275,6 @@
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "olci": "http://www.esa.int/safe/sentinel/sentinel-3/olci/1.0",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-    }
+    },
+    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

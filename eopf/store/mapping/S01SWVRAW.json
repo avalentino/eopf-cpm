@@ -121,7 +121,6 @@
         "echo_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:echoCompressionType",
         "noise_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:noiseCompressionType",
         "cal_compression_type": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sar:standAloneProductInformation/s1sar:calCompressionType",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)",
         "packet_version": "s1.*-??-.*(?<!annot)(?<!index)\\.dat:(0,3):scalar_uint8",
         "packet_type": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(3,4):scalar_bool)",
         "header_flag": "to_bool(s1.*-??-.*(?<!annot)(?<!index)\\.dat:(4,5):scalar_bool)",
@@ -4472,5 +4471,6 @@
                 "types_mapping": "@#copy{'map':'<SELF[l0_mapping/types]>'}#@"
             }
         }
-    ]
+    ],
+    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing)"
 }

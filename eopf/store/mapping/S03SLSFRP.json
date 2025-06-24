@@ -4811,7 +4811,6 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
         "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
         "a_nadir_first_pixel_acquisition": "time_an.nc:NADIR_FIRST_PIXEL_a",
@@ -4928,5 +4927,6 @@
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "slstr": "http://www.esa.int/safe/sentinel/sentinel-3/slstr/1.0"
-    }
+    },
+    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

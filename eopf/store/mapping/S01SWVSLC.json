@@ -1933,7 +1933,7 @@
         },
         "types": {
             "datetime": {
-                "name": "datetime64[us]",
+                "name": "datetime64[ns]",
                 "default_value": 0
             },
             "float": {

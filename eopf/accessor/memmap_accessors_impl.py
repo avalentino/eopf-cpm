@@ -379,107 +379,131 @@ class MultipleFileMemMap:
             raise AccessorInvalidRequestError("Given data is 0 length while it should not")
 
         if output_type == "var_bytearray":
-            if parameter.ndim != 2:
-                raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
-            start_byte = int(offset_in_bits // 8)
-            for k in range(int(self._n_packets)):
-                end_byte = int(self._packet_length_bytes[k])
-                offset_byte = int(self._packet_offset_bytes[k]) + start_byte
-                count_byte = end_byte - start_byte
-                self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._write_var_bytearray(offset_in_bits, parameter)
             return
 
         elif output_type == "bytearray":
-            if parameter.ndim != 2:
-                raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
-            start_byte = offset_in_bits // 8
-            end_byte = length_in_bits // 8 + start_byte
-            count_byte = end_byte - start_byte
-            for k in range(self._n_packets):
-                offset_byte = int(self._packet_offset_bytes[k]) + start_byte
-                self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._write_bytearray(offset_in_bits, length_in_bits, parameter)
             return
 
         else:
-            if parameter.ndim != 1:
-                raise AccessorInvalidRequestError(
-                    f"Data should be of ndim 1 for single element, given {parameter.ndim}",
-                )
-            output_packets = self._n_packets
-            if output_type[:2] == "s_":
-                output_packets = 1
-                output_type = output_type[2:]
-            start_byte = offset_in_bits // 8
-            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
-            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-            count_byte = end_byte - start_byte
-
-            if output_packets == 1:
-                if output_type == "float":
-                    arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")  # type: ignore
-                elif output_type == "double":
-                    arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
-                    if shift:
-                        raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
-                elif output_type == "uint64":
-                    arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
-                    if shift:
-                        raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
-                else:
-                    arr_to_cast = np.array(parameter[0])
-                data_to_cast = arr_to_cast << shift if shift != 0 else arr_to_cast
-                param = np.frombuffer(
-                    int(data_to_cast).to_bytes(
-                        count_byte,
-                        "big",
-                    ),
-                    "uint8",
-                    count_byte,
-                    0,
-                )
-                offset_byte = int(self._packet_offset_bytes[0]) + start_byte
-                self._buffer[offset_byte : offset_byte + count_byte] |= param  # noqa
-            else:
-                for k in range(self._n_packets):
-                    offset_byte = int(self._packet_offset_bytes[k]) + start_byte
-                    if output_type == "float":
-                        self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte,
-                                "big",
-                            ),
-                            "uint8",
-                            count_byte,
-                            0,
-                        )
-                    elif output_type == "double":
-                        self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte,
-                                "big",
-                            ),
-                            "uint8",
-                            count_byte,
-                            0,
-                        )
-                    elif output_type == "uint64":
-                        self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
-                            int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
-                                count_byte,
-                                "big",
-                            ),
-                            "uint8",
-                            count_byte,
-                            0,
-                        )
-                    else:
-                        self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
-                            int(parameter[k] << shift).to_bytes(count_byte, "big"),
-                            "uint8",
-                            count_byte,
-                            0,
-                        )
+            self._write_scalar(offset_in_bits, length_in_bits, parameter, output_type)
             return
+
+    def _write_scalar(
+        self,
+        offset_in_bits: int,
+        length_in_bits: int,
+        parameter: NDArray[Any],
+        output_type: Any,
+    ) -> None:
+        if parameter.ndim != 1:
+            raise AccessorInvalidRequestError(
+                f"Data should be of ndim 1 for single element, given {parameter.ndim}",
+            )
+        output_packets = self._n_packets
+        if output_type[:2] == "s_":
+            output_packets = 1
+            output_type = output_type[2:]
+        start_byte = offset_in_bits // 8
+        end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+        shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+        count_byte = end_byte - start_byte
+        if output_packets == 1:
+            self._write_single_scalar(count_byte, output_type, parameter, shift, start_byte)
+        else:
+            for k in range(self._n_packets):
+                offset_byte = int(self._packet_offset_bytes[k]) + start_byte
+                if output_type == "float":
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                        int(np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift).to_bytes(  # type: ignore # noqa
+                            count_byte,
+                            "big",
+                        ),
+                        "uint8",
+                        count_byte,
+                        0,
+                    )
+                elif output_type == "double":
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                        int(np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
+                            count_byte,
+                            "big",
+                        ),
+                        "uint8",
+                        count_byte,
+                        0,
+                    )
+                elif output_type == "uint64":
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                        int(np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift).to_bytes(  # type: ignore # noqa
+                            count_byte,
+                            "big",
+                        ),
+                        "uint8",
+                        count_byte,
+                        0,
+                    )
+                else:
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                        int(parameter[k] << shift).to_bytes(count_byte, "big"),
+                        "uint8",
+                        count_byte,
+                        0,
+                    )
+
+    def _write_single_scalar(
+        self,
+        count_byte: int,
+        output_type: Any,
+        parameter: NDArray[Any],
+        shift: int,
+        start_byte: int,
+    ) -> None:
+        if output_type == "float":
+            arr_to_cast = np.frombuffer(ctypes.c_float(parameter[0]), "uint32")  # type: ignore
+        elif output_type == "double":
+            arr_to_cast = np.frombuffer(ctypes.c_double(parameter[0]), "uint64")  # type: ignore
+            if shift:
+                raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
+        elif output_type == "uint64":
+            arr_to_cast = np.array(np.frombuffer(ctypes.c_uint64(parameter[0]), "uint64")[0])  # type: ignore
+            if shift:
+                raise AccessorInvalidRequestError("Not possible to have shift on a unint64 type !!!")
+        else:
+            arr_to_cast = np.array(parameter[0])
+        data_to_cast = arr_to_cast << shift if shift != 0 else arr_to_cast
+        param = np.frombuffer(
+            int(data_to_cast).to_bytes(
+                count_byte,
+                "big",
+            ),
+            "uint8",
+            count_byte,
+            0,
+        )
+        offset_byte = int(self._packet_offset_bytes[0]) + start_byte
+        self._buffer[offset_byte : offset_byte + count_byte] |= param  # noqa
+
+    def _write_bytearray(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any]) -> None:
+        if parameter.ndim != 2:
+            raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
+        start_byte = offset_in_bits // 8
+        end_byte = length_in_bits // 8 + start_byte
+        count_byte = end_byte - start_byte
+        for k in range(self._n_packets):
+            offset_byte = int(self._packet_offset_bytes[k]) + start_byte
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+
+    def _write_var_bytearray(self, offset_in_bits: int, parameter: NDArray[Any]) -> None:
+        if parameter.ndim != 2:
+            raise AccessorInvalidRequestError(f"Data should be of ndim 2 for bytearray, given {parameter.ndim}")
+        start_byte = int(offset_in_bits // 8)
+        for k in range(int(self._n_packets)):
+            end_byte = int(self._packet_length_bytes[k])
+            offset_byte = int(self._packet_offset_bytes[k]) + start_byte
+            count_byte = end_byte - start_byte
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
 
 
 class MemMap(MultipleFileMemMap):

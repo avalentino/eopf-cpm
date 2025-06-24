@@ -18,7 +18,7 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Iterable, List, Mapping, Optional, Sequence, Type, cast
+from typing import Any, Iterable, List, Mapping, Optional, Sequence, Tuple, Type, cast
 
 from xarray import DataTree
 from zarr.errors import GroupNotFoundError
@@ -226,35 +226,8 @@ class EOProcessorWorkFlow:
         if len(set(processing_units_names)) != len(processing_units_names):
             raise TriggerInvalidWorkflow("Twice the same unit identifier in the workflow !!!!")
 
-        index = 0
-        self._punits_indices = {}
-        self._indexed_unit_workflow = {}
-        output_of_units_dict: dict[str, list[str]] = {}
-        # Build some infos and validate mandatory inputs of units
-        for workflow_unit in workflow_units:
-            if not workflow_unit.active:
-                break
-            self._punits_indices[workflow_unit.identifier] = index
-            self._indexed_unit_workflow[index] = workflow_unit
-            index += 1
-            mandatory_input_list = workflow_unit.processing_unit.get_mandatory_input_list(
-                **workflow_unit.parameters,
-            )
-            if not all(elem in workflow_unit.inputs.keys() for elem in mandatory_input_list):
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory input for {workflow_unit.identifier} : {mandatory_input_list}",
-                )
-            mandatory_adf_list = workflow_unit.processing_unit.get_mandatory_adf_list(
-                **workflow_unit.parameters,
-            )
-            if not all(elem in workflow_unit.adfs.keys() for elem in mandatory_adf_list):
-                raise TriggerInvalidWorkflow(
-                    f"Missing mandatory adf input for {workflow_unit.identifier} : {mandatory_adf_list}",
-                )
-            for output in workflow_unit.outputs.items():
-                output_of_units_dict.setdefault(output[1], [])
-                output_of_units_dict[output[1]].append(workflow_unit.identifier)
-
+        punits_indices, indexed_unit_workflow, output_of_units_dict = self._preprocess_mandatory(workflow_units)
+        self._punits_indices = punits_indices
         self._processing_units_graph = Graph(len(self._punits_indices))
         self._processing_units_weak_graph = Graph(len(self._punits_indices))
         # create vertices of the processing_units_graph
@@ -310,7 +283,41 @@ class EOProcessorWorkFlow:
             raise TriggerInvalidWorkflow("Workflow has cyclic dependencies, only acyclic allowed")
         order = self._processing_units_graph.topological_sort()
         self._logger.debug(f"Dependency graph : {self._processing_units_graph.graph}")
-        self._workflow = [self._indexed_unit_workflow[o] for o in order]
+        self._workflow = [indexed_unit_workflow[o] for o in order]
+
+    def _preprocess_mandatory(
+        self,
+        workflow_units: Sequence[WorkFlowUnitDescription],
+    ) -> Tuple[dict[Any, int], dict[int, WorkFlowUnitDescription], dict[str, list[str]]]:
+        index = 0
+        punits_indices = {}
+        indexed_unit_workflow = {}
+        output_of_units_dict: dict[str, list[str]] = {}
+        # Build some infos and validate mandatory inputs of units
+        for workflow_unit in workflow_units:
+            if not workflow_unit.active:
+                break
+            punits_indices[workflow_unit.identifier] = index
+            indexed_unit_workflow[index] = workflow_unit
+            index += 1
+            mandatory_input_list = workflow_unit.processing_unit.get_mandatory_input_list(
+                **workflow_unit.parameters,
+            )
+            if not all(elem in workflow_unit.inputs.keys() for elem in mandatory_input_list):
+                raise TriggerInvalidWorkflow(
+                    f"Missing mandatory input for {workflow_unit.identifier} : {mandatory_input_list}",
+                )
+            mandatory_adf_list = workflow_unit.processing_unit.get_mandatory_adf_list(
+                **workflow_unit.parameters,
+            )
+            if not all(elem in workflow_unit.adfs.keys() for elem in mandatory_adf_list):
+                raise TriggerInvalidWorkflow(
+                    f"Missing mandatory adf input for {workflow_unit.identifier} : {mandatory_adf_list}",
+                )
+            for output in workflow_unit.outputs.items():
+                output_of_units_dict.setdefault(output[1], [])
+                output_of_units_dict[output[1]].append(workflow_unit.identifier)
+        return punits_indices, indexed_unit_workflow, output_of_units_dict
 
     def run_workflow(
         self,

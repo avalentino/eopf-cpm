@@ -269,23 +269,31 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
             raise Exception("")
 
         # Resolution
-        if group != GEOMETRY_GROUP:
-            for dim in ds.dims:
-                if not isinstance(dim, str) or dim[0] not in ("x", "y"):
-                    continue
-                (delta,) = set(ds[dim].diff(dim).values)
-                digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
-                if not delta == int(digits):
-                    raise Exception("")
+        _sanity_check_resolution(ds, group)
 
         # Attributes
-        if not ds.attrs == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        _sanity_check_attributes(ds, ds_tile)
+
+
+def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
+    if not ds.attrs == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        raise Exception("")
+    for var, da in ds.variables.items():
+        da_tile = ds_tile[var]
+        if not da.dtype == da_tile.dtype:
             raise Exception("")
-        for var, da in ds.variables.items():
-            da_tile = ds_tile[var]
-            if not da.dtype == da_tile.dtype:
-                raise Exception("")
-            if not da.attrs == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        if not da.attrs == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+            raise Exception("")
+
+
+def _sanity_check_resolution(ds: "DatasetView", group: str) -> None:
+    if group != GEOMETRY_GROUP:
+        for dim in ds.dims:
+            if not isinstance(dim, str) or dim[0] not in ("x", "y"):
+                continue
+            (delta,) = set(ds[dim].diff(dim).values)
+            digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
+            if not delta == int(digits):
                 raise Exception("")
 
 

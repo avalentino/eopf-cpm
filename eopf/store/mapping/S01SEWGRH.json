@@ -1639,7 +1639,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
-                "target_path": "{{product_name}}/quality/noise_range/noise_lut",
+                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {

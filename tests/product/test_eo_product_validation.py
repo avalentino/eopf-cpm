@@ -48,7 +48,7 @@ def product() -> EOProduct:
         product[group]["image/b01"].attrs["long_name"] = "truc"
         product[group]["image/b01"].attrs["short_name"] = "truc"
         product[group]["image/b01"].attrs["dtype"] = "truc"
-        product[group]["image/b02"].attrs["standard_name"] = "truc"
+        product[group]["image/b01"].attrs["standard_name"] = "truc"
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
 

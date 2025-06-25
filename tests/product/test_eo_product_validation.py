@@ -48,6 +48,7 @@ def product() -> EOProduct:
         product[group]["image/b01"].attrs["long_name"] = "truc"
         product[group]["image/b01"].attrs["short_name"] = "truc"
         product[group]["image/b01"].attrs["dtype"] = "truc"
+        product[group]["image/b01"].attrs["standard_name"] = "truc"
     product.attrs["stac_discovery"] = {}
     product.attrs["other_metadata"] = {"truc": 1.0}
 
@@ -124,6 +125,7 @@ def invalid_product() -> EOProduct:
             ),
         )
         product[group]["image/b02"].attrs["short_name"] = "truc"
+        product[group]["image/b02"].attrs["standard_name"] = "unknown"
         product[group]["image/b02"].attrs["dtype"] = "truc"
 
     product.attrs["stac_discovery"] = {}
@@ -212,6 +214,12 @@ def test_product_is_invalid(invalid_product, validation_mode):
     flag, anoms = is_valid_product(invalid_product, validation_mode=validation_mode)
     print(anoms)
     assert not flag
+    found_standard_error = False
+    for anom in anoms:
+        if anom.description.find("standard_name") != -1 and anom.description.find("invalid") != -1:
+            found_standard_error = True
+            print(anom)
+    assert found_standard_error
 
 
 @pytest.mark.unit

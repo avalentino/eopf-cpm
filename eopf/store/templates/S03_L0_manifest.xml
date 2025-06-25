@@ -17,7 +17,7 @@
           <sentinel-safe:processing name="DataProcessing" outputLevel="0" start="Not Available" stop="Not Available">
             <sentinel-safe:facility name="{{ PRODUCT['stac_discovery']['properties']['providers'][0]['name'] }}" organisation="{{ PRODUCT['stac_discovery']['properties']['providers'][1]['name'] }}" site="Cloud Service Provider" country="EU">
               <sentinel-safe:hardware name="OPE"/>
-              <sentinel-safe:software name="IPF-0" version="06.15"/>
+              <sentinel-safe:software name="IPF-0" version="{{ PRODUCT['stac_discovery']['properties']['processing:software']['IPF-0'] }}"/>
             </sentinel-safe:facility>
             <sentinel-safe:resource name="Not Available" role="Time Correlation File"/>
             <sentinel-safe:resource name="Not Available" role="FOS Orbit File (Restituted)">

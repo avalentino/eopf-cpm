@@ -33,7 +33,6 @@ EOConfiguration().register_requested_parameter(
     description="path to the folder where pydantic models are stored",
 )
 
-
 # Definition of mandatory and optional elements
 MANDATORY_GROUPS = ("measurements",)
 OPTIONAL_GROUPS = ("quality", "conditions")
@@ -209,7 +208,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join( list(sub_group.relative_path) + [sub_group.name],)} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
                 logger,
             )
     for elem_name in eoproduct_elem_list:
@@ -267,6 +266,14 @@ def check_variable_validity(
                 f"""{list(OPTIONAL_VARIABLE_ATTRS)}""",
                 logger,
             )
+    # Check if standard_name has unknown value
+    if "standard_name" in attr_list and str(variable.attrs["standard_name"]).lower() == "unknown":
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"{variable.path}/standard_name has invalid 'unknown' value",
+            logger,
+        )
 
 
 def check_coherent_dimension_product(
@@ -274,7 +281,6 @@ def check_coherent_dimension_product(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
-
     dim_info = {}
 
     def check_group(group: EOGroup) -> None:
@@ -486,7 +492,6 @@ def check_product_model_validity(
 
 
 def product_to_model(product: EOProduct) -> EOProductModel:
-
     return EOProductModel(
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
@@ -504,7 +509,6 @@ def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
 
 
 def model_to_product(model: EOProductModel) -> EOProduct:
-
     attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOProduct(
         product_type=model.product_type_regex,

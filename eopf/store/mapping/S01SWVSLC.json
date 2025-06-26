@@ -699,7 +699,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [

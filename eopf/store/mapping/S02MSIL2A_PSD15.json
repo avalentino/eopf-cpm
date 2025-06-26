@@ -2894,6 +2894,16 @@
                 "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
                 "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
             }
+        },
+        {
+            "source_path": "MTD_MSIL2A.xml",
+            "target_path": "attrs:/:processing_history",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[product_namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[MTD_MSIL2A_template_path]>'}#@"
+            }
         }
     ],
     "stac_discovery": {
@@ -3300,72 +3310,72 @@
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S02MSIL2A_MTD_TL.xml"
     },
-    "processing_history": [
-        {
+    "processing_history": {
+        "Raw Data": {
             "type": "Text(Raw Data)",
-            "output": "Text(Downlinked Stream)"
+            "outputs": "Text(Downlinked Stream)"
         },
-        {
+        "Level-0 Product": {
             "type": "Text(Level-0 Product)",
             "processor": "Text(L0)",
-            "organisation": "Text(ESA)",
+            "facility": "Text(ESA)",
             "inputs": "Text(Downlinked Stream)",
-            "output": "Text(S2MSIL0__etc)"
+            "outputs": "Text(S2MSIL0__etc)"
         },
-        {
+        "Level-1A Product": {
             "type": "Text(Level-1A Product)",
             "processor": "Text(Sentinel-2 IPF)",
             "version": "Text(???)",
-            "organisation": "Text(ESA)",
-            "inputs": {
+            "facility": "Text(ESA)",
+            "adfs": {
                 "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
                 "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
                 "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                 "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                 "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                "Level-0 Product": "Text(S2MSIL0__etc)"
+                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME"
             },
-            "output": "Text(S2MSIL1A_etc)"
+            "inputs": "Text(S2MSIL0__etc)",
+            "outputs": "Text(S2MSIL1A_etc)"
         },
-        {
+        "Level-1B Product": {
             "type": "Text(Level-1B Product)",
             "processor": "Text(Sentinel-2 IPF)",
             "version": "Text(???)",
-            "organisation": "Text(ESA)",
-            "inputs": {
+            "facility": "Text(ESA)",
+            "adfs": {
                 "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
                 "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
                 "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                 "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                 "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                "Level-1A Product": "Text(S2MSIL1A_etc)"
+                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME"
             },
-            "output": "Text(S2MSIL1B_etc)"
+            "inputs": "Text(S2MSIL1A_etc)",
+            "outputs": "Text(S2MSIL1B_etc)"
         },
-        {
+        "Level-1C Product": {
             "type": "Text(Level-1C Product)",
             "processor": "Text(Sentinel-2 IPF)",
             "version": "Text(???)",
-            "organisation": "Text(ESA)",
-            "inputs": {
+            "facility": "Text(ESA)",
+            "adfs": {
                 "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
                 "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
                 "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
                 "used ECMWF file names": "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
                 "used CAMS file names": "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME",
-                "Level-1B Product": "Text(S2MSIL1B_etc)"
+                "list of used processing parameters file names": "n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME"
             },
-            "output": "Text(S2MSIL1C_etc)"
+            "inputs": "Text(S2MSIL1B_etc)",
+            "outputs": "Text(S2MSIL1C_etc)"
         },
-        {
+        "Level-2A Product": {
             "type": "Text(Level-2A Product)",
             "processor": "Text(Sentinel-2 IPF)",
             "version": "Text(???)",
-            "organisation": "Text(ESA)",
-            "inputs": {
+            "facility": "Text(ESA)",
+            "adfs": {
                 "used DEM file name": "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
                 "used GRI file name": "n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME",
                 "used IERS file name": "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
@@ -3376,10 +3386,10 @@
                 "used ESA CCI water bodies map file name": "n1:Auxiliary_Data_Info/ESACCI_WaterBodies_Map",
                 "used ESA CCI land cover map file name": "n1:Auxiliary_Data_Info/ESACCI_LandCover_Map",
                 "used ESA CCI snow condition map folder name": "n1:Auxiliary_Data_Info/ESACCI_SnowCondition_Map_Dir",
-                "used LibRadTran Look-Up Tables list": "n1:Auxiliary_Data_Info/LUT_List/LUT_FILENAME",
-                "Level-1C Product": "Text(S2MSIL1C_etc)"
+                "used LibRadTran Look-Up Tables list": "n1:Auxiliary_Data_Info/LUT_List/LUT_FILENAME"
             },
-            "output": "Text(S2MSIL2A_etc)"
+            "inputs": "Text(S2MSIL1C_etc)",
+            "outputs": "Text(S2MSIL2A_etc)"
         }
-    ]
+    }
 }

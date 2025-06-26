@@ -40,6 +40,7 @@ from eopf.exceptions.errors import (
     MappingMissingError,
     StoreInvalidMode,
     StoreLoadFailure,
+    StoreMissingAttr,
     StoreOpenFailure,
     StoreReadFailure,
 )
@@ -1164,6 +1165,8 @@ class EOSafeStore(EOProductStore):
 
             # Finalize the root
             self._finalize_root(eop_kwargs, eop_mapping_manager)
+            # Fill the stac id using the default filename convention
+            self._fill_stac_id(self._root)
 
         except Exception as err:
             raise StoreLoadFailure(f"{err}") from err
@@ -1266,6 +1269,28 @@ class EOSafeStore(EOProductStore):
                     mapping_manager=eop_mapping_manager,
                     **eop_kwargs,
                 )
+
+    def _fill_stac_id(self, eo_object: EOContainer | EOProduct) -> None:
+        """
+        fill the stac if with the default filename
+
+        Parameters
+        ----------
+        eo_object
+
+        Returns
+        -------
+
+        """
+        if isinstance(eo_object, EOContainer):
+            for sub in eo_object.values():
+                self._fill_stac_id(sub)
+        elif isinstance(eo_object, EOProduct):
+            try:
+                stac_id = eo_object.get_default_file_name_no_extension()
+                eo_object.attrs["stac_discovery"]["id"] = stac_id
+            except StoreMissingAttr as e:
+                self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
 
     # docstr-coverage: inherited
     def __len__(self) -> int:

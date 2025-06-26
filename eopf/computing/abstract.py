@@ -22,7 +22,7 @@ from typing import Any, Iterable, List, Mapping, Optional, TypeAlias, Union
 
 from xarray.core.datatree import DataTree
 
-from eopf import EOContainer, EOLogging
+from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
@@ -141,6 +141,11 @@ class EOProcessingUnit(EOProcessingBase):
     MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
     OUTPUT_PRODUCTS: dict[str, list[str]] = {DEFAULT_MODE: []}
 
+    def __init__(self, identifier: Any = "") -> None:
+        super().__init__(identifier)
+        # Load a default configuration is any
+        self._load_default_configuration()
+
     @classmethod
     def get_available_modes(cls) -> List[str]:
         """
@@ -190,15 +195,43 @@ class EOProcessingUnit(EOProcessingBase):
             raise KeyError(f"No tasktable file found for {mode} in {tasktable_file_path}")
 
     @classmethod
+    def _load_default_configuration(cls, mode: Optional[str] = None, **kwargs: Any) -> None:
+        """
+        Get the configuration file installed if any and load it
+        Parameters
+        ----------
+        mode : Optional str to specify the processing mode, if not provided default mode given
+        kwargs : Any deciding parameter accepted by the processor get_tasktable_description ( see processor's doc)
+
+        Returns
+        -------
+        Dictionary describing the tasktable
+        """
+        mode = cls._regularize_mode(mode)
+
+        try:
+            source_file_path = inspect.getfile(cls)
+        except TypeError:
+            return
+        except OSError:
+            return
+        conf_file_path = AnyPath(
+            os.path.join(
+                Path(source_file_path).parent,
+                "config",
+                camel_to_snake(cls.PROCESSOR_NAME) + ("_" if len(cls.PROCESSOR_NAME) != 0 else "") + mode + ".toml",
+            ),
+        )
+        if conf_file_path.exists() and conf_file_path.islocal():
+            EOConfiguration().load_file(conf_file_path.path)
+
+    @classmethod
     def _regularize_mode(cls, mode: Optional[str]) -> str:
         mode = cls.DEFAULT_MODE if mode is None else mode
         if mode not in cls.get_available_modes():
             modes_str = ", ".join(cls.get_available_modes())
             raise KeyError(f"Not accepted mode : {mode} , possibles:  {modes_str}")
         return mode
-
-    def __init__(self, identifier: Any = "") -> None:
-        super().__init__(identifier)
 
     @classmethod
     def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:

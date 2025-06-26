@@ -89,6 +89,7 @@ These :py:class:`~eopf.product.eo_variable.EOVariable` are 2-dimensional Dask ar
       from eopf.product.eo_variable import EOVariable
       from eopf.computing.abstract import ADF, EOProcessingUnit,MappingDataType,MappingAuxiliary
       from eopf.product.eo_validation import ValidationMode
+      from eopf import EOConfiguration
 
       from eopf.logging import EOLogging
 
@@ -168,6 +169,11 @@ corresponding to the sum of two input EOVariables.
 
   .. jupyter-execute::
 
+     # Register a required parameter for the processor
+     EOConfiguration().register_requested_parameter(
+       name="shouldbehere", description="Mandatory parameter for MyNewProcessor "
+     )
+
      # Structure of the processor
      class MyNewProcessor(EOProcessingUnit):
 
@@ -190,6 +196,8 @@ corresponding to the sum of two input EOVariables.
         ) -> MappingDataType:
             # Implement the content of your processor
             self._log.info("Starting your new processor")
+            # Get the configuration value
+            should_be_here = EOConfiguration()["shouldbehere"]
             pass
 
   The ``run`` method is responsible for calling both processing units.
@@ -382,7 +390,8 @@ Create the input/output validation model
 ---------------------------------------------
 
 The validation of the correct input variables attributes and so on are done using a Pydantic model.
-Thus the models should be provided. They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<mode>_[in/out]_<name>.json`
+Thus the models should be provided but they can be only an empty JSON file if no validation is foreseen.
+They are retrieved by default in `<MyNewProcessorPyFileFolder>/models/<camel_to_snake(PROCESSOR_NAME)>_<mode>_[in/out]_<name>.json`
 
 See :ref:`pydantic_models` for the documentation on these models.
 
@@ -412,8 +421,23 @@ Here is the model we can establish on our processor:
     }
 
 
-The structure of the processor is ready: let's now launch it !
 
+
+
+(Optional) Add a default configuration file
+---------------------------------------------
+
+A default processor configuration file can be provided to set EOConfiguration parameters values.
+
+.. warning::
+
+  This parameter files only set values, they should still be declared using EOConfiguration().register_requested_params
+
+The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_to_snake(PROCESSOR_NAME)_><mode>.toml`
+
+
+
+The structure of the processor is ready: let's now launch it !
 
 Launch the new processor
 -------------------------

@@ -12,6 +12,7 @@ from typing import (
     Mapping,
     Optional,
     Self,
+    Tuple,
     Type,
     TypeAlias,
     TypeVar,
@@ -1479,57 +1480,15 @@ def footprint_variables_building(
     # Get classified polygon sides
     polygon_sides = classify_polygon_sides(polygon)
 
-    # Calculate the total length of the side and the distances for each point
-    top_total_length = polygon_sides["top"].length
-    top_distances = [top_total_length * (i / (npts_act - 1)) for i in range(npts_act)]
-    # Interpolate points along the side
-    top_points = [polygon_sides["top"].interpolate(distance) for distance in top_distances]
-    # Extract the coordinates of the points
-    top_coords = [point.coords[0] for point in top_points]
-    # Using list comprehension to extract the longitudes and latitudes of each top side
-    # top_lons = np.asarray(sorted([coord[0] for coord in top_coords]))
-    top_lons = np.asarray([coord[0] for coord in top_coords])
-    # top_lats = np.asarray(sorted([coord[1] for coord in top_coords]))
-    top_lats = np.asarray([coord[1] for coord in top_coords])
+    top_lats, top_lons = _compute_top_lons_lats(npts_act, polygon_sides)
+
+    bottom_lats, bottom_lons = _compute_bottom_lons_lats(npts_act, polygon_sides)
 
     # Calculate the total length of the side and the distances for each point
-    bottom_total_length = polygon_sides["bottom"].length
-    bottom_distances = [bottom_total_length * (i / (npts_act - 1)) for i in range(npts_act)]
-    # Interpolate points along the side
-    bottom_points = [polygon_sides["bottom"].interpolate(distance) for distance in bottom_distances]
-    # Extract the coordinates of the points
-    bottom_coords = [point.coords[0] for point in bottom_points]
-    # Using list comprehension to extract the longitudes and latitudes of each bottom side
-    # bottom_lons = np.asarray(sorted([coord[0] for coord in bottom_coords]))
-    bottom_lons = np.asarray([coord[0] for coord in bottom_coords])
-    # bottom_lats = np.asarray(sorted([coord[1] for coord in bottom_coords]))
-    bottom_lats = np.asarray([coord[1] for coord in bottom_coords])
+    left_lats, left_lons = _compute_left_lons_lats(npts_alt, polygon_sides)
 
     # Calculate the total length of the side and the distances for each point
-    left_total_length = polygon_sides["left"].length
-    left_distances = [left_total_length * (i / (npts_alt - 1)) for i in range(npts_alt)]
-    # Interpolate points along the side
-    left_points = [polygon_sides["left"].interpolate(distance) for distance in left_distances]
-    # Extract the coordinates of the points
-    left_coords = [point.coords[0] for point in left_points]
-    # Using list comprehension to extract the longitudes and latitudes of each left side
-    # left_lons = np.asarray(sorted([coord[0] for coord in left_coords]))
-    left_lons = np.asarray([coord[0] for coord in left_coords])
-    # left_lats = np.asarray(sorted([coord[1] for coord in left_coords]))
-    left_lats = np.asarray([coord[1] for coord in left_coords])
-
-    # Calculate the total length of the side and the distances for each point
-    right_total_length = polygon_sides["right"].length
-    right_distances = [right_total_length * (i / (npts_alt - 1)) for i in range(npts_alt)]
-    # Interpolate points along the side
-    right_points = [polygon_sides["right"].interpolate(distance) for distance in right_distances]
-    # Extract the coordinates of the points
-    right_coords = [point.coords[0] for point in right_points]
-    # Using list comprehension to extract the longitudes and latitudes of each right side
-    # right_lons = np.asarray(sorted([coord[0] for coord in right_coords]))
-    right_lons = np.asarray([coord[0] for coord in right_coords])
-    # right_lats = np.asarray(sorted([coord[1] for coord in right_coords]))
-    right_lats = np.asarray([coord[1] for coord in right_coords])
+    right_lats, right_lons = _compute_right_lons_lats(npts_alt, polygon_sides)
 
     # Integrating the footprint variables information into the output dictionary
     footprint_vars = {
@@ -1546,6 +1505,80 @@ def footprint_variables_building(
     return footprint_vars
 
 
+def _compute_right_lons_lats(
+    npts_alt: int,
+    polygon_sides: dict[str, LineString],
+) -> Tuple[npt.NDArray[Any], npt.NDArray[Any]]:
+    right_total_length = polygon_sides["right"].length
+    right_distances = [right_total_length * (i / (npts_alt - 1)) for i in range(npts_alt)]
+    # Interpolate points along the side
+    right_points = [polygon_sides["right"].interpolate(distance) for distance in right_distances]
+    # Extract the coordinates of the points
+    right_coords = [point.coords[0] for point in right_points]
+    # Using list comprehension to extract the longitudes and latitudes of each right side
+    # right_lons = np.asarray(sorted([coord[0] for coord in right_coords]))
+    right_lons = np.asarray([coord[0] for coord in right_coords])
+    # right_lats = np.asarray(sorted([coord[1] for coord in right_coords]))
+    right_lats = np.asarray([coord[1] for coord in right_coords])
+    return right_lats, right_lons
+
+
+def _compute_left_lons_lats(
+    npts_alt: int,
+    polygon_sides: dict[str, LineString],
+) -> Tuple[npt.NDArray[Any], npt.NDArray[Any]]:
+    left_total_length = polygon_sides["left"].length
+    left_distances = [left_total_length * (i / (npts_alt - 1)) for i in range(npts_alt)]
+    # Interpolate points along the side
+    left_points = [polygon_sides["left"].interpolate(distance) for distance in left_distances]
+    # Extract the coordinates of the points
+    left_coords = [point.coords[0] for point in left_points]
+    # Using list comprehension to extract the longitudes and latitudes of each left side
+    # left_lons = np.asarray(sorted([coord[0] for coord in left_coords]))
+    left_lons = np.asarray([coord[0] for coord in left_coords])
+    # left_lats = np.asarray(sorted([coord[1] for coord in left_coords]))
+    left_lats = np.asarray([coord[1] for coord in left_coords])
+    return left_lats, left_lons
+
+
+def _compute_bottom_lons_lats(
+    npts_act: int,
+    polygon_sides: dict[str, LineString],
+) -> Tuple[npt.NDArray[Any], npt.NDArray[Any]]:
+    # Calculate the total length of the side and the distances for each point
+    bottom_total_length = polygon_sides["bottom"].length
+    bottom_distances = [bottom_total_length * (i / (npts_act - 1)) for i in range(npts_act)]
+    # Interpolate points along the side
+    bottom_points = [polygon_sides["bottom"].interpolate(distance) for distance in bottom_distances]
+    # Extract the coordinates of the points
+    bottom_coords = [point.coords[0] for point in bottom_points]
+    # Using list comprehension to extract the longitudes and latitudes of each bottom side
+    # bottom_lons = np.asarray(sorted([coord[0] for coord in bottom_coords]))
+    bottom_lons = np.asarray([coord[0] for coord in bottom_coords])
+    # bottom_lats = np.asarray(sorted([coord[1] for coord in bottom_coords]))
+    bottom_lats = np.asarray([coord[1] for coord in bottom_coords])
+    return bottom_lats, bottom_lons
+
+
+def _compute_top_lons_lats(
+    npts_act: int,
+    polygon_sides: dict[str, LineString],
+) -> Tuple[npt.NDArray[Any], npt.NDArray[Any]]:
+    # Calculate the total length of the side and the distances for each point
+    top_total_length = polygon_sides["top"].length
+    top_distances = [top_total_length * (i / (npts_act - 1)) for i in range(npts_act)]
+    # Interpolate points along the side
+    top_points = [polygon_sides["top"].interpolate(distance) for distance in top_distances]
+    # Extract the coordinates of the points
+    top_coords = [point.coords[0] for point in top_points]
+    # Using list comprehension to extract the longitudes and latitudes of each top side
+    # top_lons = np.asarray(sorted([coord[0] for coord in top_coords]))
+    top_lons = np.asarray([coord[0] for coord in top_coords])
+    # top_lats = np.asarray(sorted([coord[1] for coord in top_coords]))
+    top_lats = np.asarray([coord[1] for coord in top_coords])
+    return top_lats, top_lons
+
+
 def build_detector_swath_footprint_(
     grouped_granule_metadata_paths_dict: dict[str, list[Path]],
     npts_alt: int,
@@ -1560,7 +1593,7 @@ def build_detector_swath_footprint_(
     granule that belongs to a specific detector and builds the corresponding footprint geojson dictionary.
 
     Parameters:
-    ----------
+    -----------
     grouped_granule_metadata_paths_dict
         An ordered dictionary where keys are the names of detectors and values are lists of file paths pointing to
         metadata files belonging to this detector.
@@ -1574,7 +1607,7 @@ def build_detector_swath_footprint_(
         The level of the product to be processed (L1A or L1B).
 
     Returns:
-    -------
+    ----------
     detector_swath_footprint
         A dictionary containing the detector swath footprint variables.
     """

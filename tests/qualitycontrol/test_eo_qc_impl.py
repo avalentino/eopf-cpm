@@ -26,7 +26,7 @@ from tests.qualitycontrol import check_data
     [
         ("formulas", check_data("passed_formula")),
         ("var_in_range", check_data("passed_valid_range")),
-        ("var_exists", check_data("passed_var_exists")),
+        ("path_exists", check_data("passed_path_exists")),
         ("var_count", check_data("passed_var_counts")),
         ("var_notzerosize", check_data("passed_var_notzerosized")),
         ("eoqc_runner", check_data("eoqc_runner")),
@@ -37,6 +37,7 @@ from tests.qualitycontrol import check_data
         ("attr_in_range", check_data("passed_attr_in_range")),
         ("product_data_size", check_data("passed_product_data_size")),
         ("product_attr_size", check_data("passed_product_attr_size")),
+        ("dimensions", check_data("dimensions")),
     ],
 )
 def test_eoqc_impl_init(name, qc_dict):
@@ -81,17 +82,17 @@ def test_eoqc_impl_init(name, qc_dict):
             "FAILED: Variable oa01_radiance is not within 0.0 and 1.0",
         ),
         (
-            "var_exists",
-            check_data("passed_var_exists"),
+            "path_exists",
+            check_data("passed_path_exists"),
             True,
             "PASSED : Variable/Group measurements/radiance/oa01_radiance is available in product",
         ),
         (
-            "var_exists",
-            check_data("failed_var_exists"),
+            "path_exists",
+            check_data("failed_path_exists"),
             False,
             "FAILED : Variable/Group measurements/radiance/oa11_radiance is not available in product for check "
-            "EOQCVarAvailable",
+            "EOQCPathAvailable",
         ),
         (
             "var_count",
@@ -123,6 +124,24 @@ def test_eoqc_impl_init(name, qc_dict):
             check_data("validate"),
             True,
             "PASSED: The product test has valid structure;STAC datetime are valid",
+        ),
+        (
+            "dimensions",
+            check_data("dimensions"),
+            False,
+            "FAILED : Inconsistent length for dimension 'dim_0': expected 10 from /measurements/empty, "
+            "found 1000 at node '/measurements/radiance' variable 'oa01_radiance';Inconsistent coordinates"
+            " for dimension 'dim_0' at node '/measurements/radiance' variable 'oa01_radiance' compared to"
+            " /measurements/empty;Inconsistent length for dimension 'dim_1': expected 10 from /measurements/empty, "
+            "found 1000 at node '/measurements/radiance' variable 'oa01_radiance';Inconsistent coordinates for "
+            "dimension 'dim_1' at node '/measurements/radiance' variable 'oa01_radiance' compared to"
+            " /measurements/empty;Inconsistent length for dimension 'dim_0': expected 10 from /measurements/empty, "
+            "found 1000 at node '/measurements/radiance' variable 'oa02_radiance';Inconsistent coordinates for "
+            "dimension 'dim_0' at node '/measurements/radiance' variable 'oa02_radiance' compared to "
+            "/measurements/empty;Inconsistent length for dimension 'dim_1': expected 10 from /measurements/empty,"
+            " found 1000 at node '/measurements/radiance' variable 'oa02_radiance';Inconsistent coordinates for "
+            "dimension 'dim_1' at node '/measurements/radiance' variable 'oa02_radiance' compared to "
+            "/measurements/empty",
         ),
         (
             "product_data_size",
@@ -220,6 +239,7 @@ def test_eoqc_impl_check(name, qc_dict, result, message, fake_quality_product):
     assert eoqc is not None
     print(fake_quality_product.attrs)
     res = eoqc.check(fake_quality_product)
+    print(res)
     assert res.status == result
     assert res.id == eoqc.id
     assert res.version == eoqc.version

@@ -131,7 +131,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -299,7 +299,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -362,7 +362,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which replica information applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -594,7 +594,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "reference replica azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -698,7 +698,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -849,7 +849,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1084,7 +1084,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1150,7 +1150,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1304,7 +1304,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1345,7 +1345,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero-doppler azimuth time at which parameters apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1478,7 +1478,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1540,7 +1540,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1561,7 +1561,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1582,7 +1582,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1603,7 +1603,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1624,7 +1624,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
@@ -1646,7 +1646,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
@@ -1866,7 +1866,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which calibration vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -2060,7 +2060,7 @@
         },
         "types": {
             "datetime": {
-                "name": "datetime64[us]",
+                "name": "datetime64[ns]",
                 "default_value": 0
             },
             "float": {
@@ -2294,14 +2294,14 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sar/v1.0.0/schema.json)"
+            "Text(https://stac-extensions.github.io/sar/v1.2.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
@@ -2317,7 +2317,10 @@
             "product:type": "Text(S01SWVSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
-            "processing:software": {"name": "Text(Sentinel-1 EOPF)", "version": "Text(2.5.8)"},
+            "processing:software": {
+                "name": "Text(Sentinel-1 EOPF)",
+                "version": "Text(2.5.8)"
+            },
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
@@ -2365,7 +2368,10 @@
             "product:type": "Text(S01SWVSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
-            "processing:software": {"name": "Text(Sentinel-1 EOPF)", "version": "Text(2.5.8)"},
+            "processing:software": {
+                "name": "Text(Sentinel-1 EOPF)",
+                "version": "Text(2.5.8)"
+            },
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
@@ -2373,8 +2379,6 @@
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sar:frequency_band": "Text(C)"
-
-
         }
     },
     "other_metadata_manifest": {

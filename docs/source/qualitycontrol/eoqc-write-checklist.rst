@@ -25,7 +25,7 @@ The checklist :
     ]
     }
 
-The inspection file along with the checklist but with a "*_inspections.json" filename :
+The inspection file along with the checklist but with a ".*_inspections.json" filename :
 
 .. code-block:: json
 

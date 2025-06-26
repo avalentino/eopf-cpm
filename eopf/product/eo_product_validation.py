@@ -33,7 +33,6 @@ EOConfiguration().register_requested_parameter(
     description="path to the folder where pydantic models are stored",
 )
 
-
 # Definition of mandatory and optional elements
 MANDATORY_GROUPS = ("measurements",)
 OPTIONAL_GROUPS = ("quality", "conditions")
@@ -127,6 +126,7 @@ def is_valid_product(
         ValidationMode.STRUCTURE: [check_eoproduct_validity],
         ValidationMode.STAC: [check_stac_validity],
         ValidationMode.MODEL: [check_product_model_validity],
+        ValidationMode.NONE: [],
     }
 
     # try:
@@ -135,8 +135,6 @@ def is_valid_product(
             for check in checks_to_do[m]:
                 check(product, anomalies, logger)
     return len(anomalies) == 0, anomalies
-    # except Exception as e:
-    #    return (False, anomalies)
 
 
 ############################################
@@ -144,7 +142,11 @@ def is_valid_product(
 ############################################
 
 
-def check_eoproduct_validity(product: EOProduct, out_anomalies: List[AnomalyDescriptor], logger: Logger) -> None:
+def check_eoproduct_validity(
+    product: EOProduct,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
     """
     Check if the input product has a valid format.
     A generic EOProduct validation is applied for all products.
@@ -189,7 +191,7 @@ def check_eoproduct_validity(product: EOProduct, out_anomalies: List[AnomalyDesc
         check_group_validity(group, out_anomalies, logger)
 
 
-def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor], logger: Logger) -> None:
+def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor], logger: Optional[Logger]) -> None:
     """
     Check if the input group has a valid format. Only a generic validation is done
     (the structure and the rules are verified).
@@ -206,7 +208,7 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Group {delimiter.join( list(sub_group.relative_path) + [sub_group.name],)} cannot be empty",
+                f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
                 logger,
             )
     for elem_name in eoproduct_elem_list:
@@ -219,7 +221,11 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
             check_variable_validity(group[elem_name], out_anomalies, logger)  # type: ignore
 
 
-def check_variable_validity(variable: EOVariable, out_anomalies: List[AnomalyDescriptor], logger: Logger) -> None:
+def check_variable_validity(
+    variable: EOVariable,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
     """
     Check if the input variable has a format matching the template
 
@@ -260,6 +266,88 @@ def check_variable_validity(variable: EOVariable, out_anomalies: List[AnomalyDes
                 f"""{list(OPTIONAL_VARIABLE_ATTRS)}""",
                 logger,
             )
+    # Check if standard_name has unknown value
+    if "standard_name" in attr_list and str(variable.attrs["standard_name"]).lower() == "unknown":
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"{variable.path}/standard_name has invalid 'unknown' value",
+            logger,
+        )
+
+
+def check_coherent_dimension_product(
+    product: EOProduct,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    dim_info = {}
+
+    def check_group(group: EOGroup) -> None:
+        for variable_name, variable in group.variables:
+
+            # Check repeated dims in a variable (should not happen in xarray)
+            if len(set(variable.dims)) != len(variable.dims):
+                append_to_anomalies(
+                    out_anomalies,
+                    "STRUCTURE",
+                    f"Repeated dimension names in variable '{variable.name}' at node '{group.path}'",
+                    logger,
+                )
+
+            for dim in variable.dims:
+                length = variable.sizes[dim]
+                coords = variable.coords.get(dim, None)
+
+                if dim not in dim_info:
+                    dim_info[dim] = {
+                        "length": length,
+                        "coords": coords,
+                        "coord_attrs": coords.attrs if coords is not None else None,
+                        "group_path": group.path,
+                        "variable": variable_name,
+                    }
+                else:
+                    ref = dim_info[dim]
+
+                    if length != ref["length"]:
+                        append_to_anomalies(
+                            out_anomalies,
+                            "STRUCTURE",
+                            f"Inconsistent length for dimension '{dim}': "
+                            f"expected {ref['length']} from {ref['group_path']}/{ref['variable']}, "
+                            f"found {length} at node '{group.path}' variable '{variable_name}'",
+                            logger,
+                        )
+
+                    # Check presence of coordinates
+                    if (coords is None) != (ref["coords"] is None):
+                        append_to_anomalies(
+                            out_anomalies,
+                            "STRUCTURE",
+                            f"Inconsistent presence of coordinates for dimension '{dim}' "
+                            f"at node '{group.path}' variable '{variable_name}' compared "
+                            f"to {ref['group_path']}/{ref['variable']}",
+                            logger,
+                        )
+
+                    # Check coordinate equality
+                    if coords is not None and ref["coords"] is not None:
+                        if not coords.equals(ref["coords"]):
+                            append_to_anomalies(
+                                out_anomalies,
+                                "STRUCTURE",
+                                f"Inconsistent coordinates for dimension '{dim}' "
+                                f"at node '{group.path}' variable '{variable_name}' compared "
+                                f"to {ref['group_path']}/{ref['variable']}",
+                                logger,
+                            )
+
+        # Recurse into children
+        for group_name, group_value in group.groups:
+            check_group(group_value)
+
+    check_group(product)
 
 
 ############################################
@@ -294,7 +382,7 @@ def validate_product_against_model(
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     if model.product_type_regex != ".*":
         if product.product_type is None:
@@ -345,7 +433,7 @@ def validate_variable(
     model: EOVariableModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     if model.dtype is not None and str(variable.dtype) != model.dtype:
         append_to_anomalies(
@@ -365,7 +453,11 @@ def validate_variable(
     validate_attrs_list(variable, model.attrs, mode, out_anomalies, logger)
 
 
-def check_product_model_validity(product: EOProduct, out_anomalies: List[AnomalyDescriptor], logger: Logger) -> None:
+def check_product_model_validity(
+    product: EOProduct,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
     """
     Check if the input product/container is valid against it's model.
     .
@@ -400,7 +492,6 @@ def check_product_model_validity(product: EOProduct, out_anomalies: List[Anomaly
 
 
 def product_to_model(product: EOProduct) -> EOProductModel:
-
     return EOProductModel(
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
@@ -418,7 +509,6 @@ def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
 
 
 def model_to_product(model: EOProductModel) -> EOProduct:
-
     attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOProduct(
         product_type=model.product_type_regex,

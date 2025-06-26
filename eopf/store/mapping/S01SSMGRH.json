@@ -375,6 +375,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#absolutePgProductValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/absolute_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
@@ -396,6 +397,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPeakLocation",
                 "target_path": "{{product_name}}/conditions/replica/cross_correlation_peak_location",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -418,6 +420,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPslr",
                 "target_path": "{{product_name}}/conditions/replica/cross_correlation_pslr",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -440,6 +443,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#internalTimeDelay",
                 "target_path": "{{product_name}}/conditions/replica/internal_time_delay",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -462,6 +466,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductAmplitude",
                 "target_path": "{{product_name}}/conditions/replica/model_pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -483,6 +488,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductPhase",
                 "target_path": "{{product_name}}/conditions/replica/model_pg_product_phase",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -505,6 +511,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductAmplitude",
                 "target_path": "{{product_name}}/conditions/replica/pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -526,6 +533,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductPhase",
                 "target_path": "{{product_name}}/conditions/replica/pg_product_phase",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -547,6 +555,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#reconstructedReplicaValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/reconstructed_replica_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
@@ -568,6 +577,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#relativePgProductValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/relative_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },

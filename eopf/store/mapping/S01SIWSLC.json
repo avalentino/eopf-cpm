@@ -107,7 +107,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -134,27 +134,6 @@
                         "azimuth_time",
                         "degree"
                     ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "annotation/s1*001.xml:dopplerCentroid/dcEstimateList/dcEstimate[1]#dataDcPolynomial/@count",
-                "target_path": "coords:doppler_centroid:degree",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "Degree of Doppler centroid estimated from data",
-                        "dtype": "<u4",
-                        "dimensions": "degree"
-                    },
-                    "dimensions": [
-                        "degree"
-                    ],
-                    "to_range": {}
                 }
             }
         },
@@ -296,7 +275,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -359,7 +338,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which replica information applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -591,7 +570,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "reference replica azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -645,26 +624,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-                "target_path": "coords:gcp_{{product_name}}:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[us]",
-                        "dimensions": "grid_point"
-                    },
-                    "dimensions": [
-                        "grid_point"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
                 "target_path": "coords:gcp_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
@@ -705,12 +664,34 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
+                "target_path": "{{product_name}}/conditions/gcp/azimuth_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
+                },
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time to which grid point applies",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-                "target_path": "coords:gcp_{{product_name}}:slant_range_time",
+                "target_path": "{{product_name}}/conditions/gcp/slant_range_time_gcp",
                 "accessor_id": "xmlsinglefile",
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time to grid point",
@@ -845,7 +826,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1081,7 +1062,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1147,7 +1128,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1285,7 +1266,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time of terrain height measurement",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1327,7 +1308,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1390,7 +1371,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1411,7 +1392,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1664,7 +1645,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which calibration vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1865,7 +1846,7 @@
         },
         "types": {
             "datetime": {
-                "name": "datetime64[us]",
+                "name": "datetime64[ns]",
                 "default_value": 0
             },
             "float": {

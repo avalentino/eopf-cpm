@@ -137,7 +137,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             {
                 "product:type": "FAKEONE",
                 "processing:version": "04.00",
-                "start_datetime": "2021-01-01T01:01:01",
+                "start_datetime": "2021-01-01T01:01:02",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
                 "sat:relative_orbit": 128,

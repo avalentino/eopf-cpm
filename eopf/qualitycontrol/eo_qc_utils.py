@@ -15,7 +15,7 @@
 from dataclasses import dataclass, field
 from typing import Any
 
-from eopf import EOProduct
+from eopf import EOContainer, EOProduct
 from eopf.common.functions_utils import resolve_path_in_dict, safe_eval
 
 
@@ -54,18 +54,19 @@ class EOQCFormulaEvaluator:
     attributes: list[dict[str, Any]] = field(default_factory=list)
 
     # docstr-coverage: inherited
-    def evaluate(self, eoproduct: EOProduct) -> Any:
+    def evaluate(self, eo_object: EOProduct | EOContainer) -> Any:
         # Getting and defining variables/attributes from eoproduct
         local_var = {}
-        for variable in self.variables:
-            local_var[variable["name"]] = eoproduct[variable["path"]]
+        if isinstance(eo_object, EOProduct):
+            for variable in self.variables:
+                local_var[variable["name"]] = eo_object[variable["path"]]
         for attribute in self.attributes:
-            local_var[attribute["name"]] = resolve_path_in_dict(eoproduct.attrs, attribute["path"])
+            local_var[attribute["name"]] = resolve_path_in_dict(eo_object.attrs, attribute["path"])
         # Getting and defining thresholds
         for param in self.parameters:
             local_var[param["name"]] = param["value"]
         # The eoproduct is available under eoproduct
-        local_var["eoproduct"] = eoproduct
+        local_var["eoproduct"] = eo_object
 
         # Applying the formula
         return safe_eval(f"{self.formula}", variables=local_var)

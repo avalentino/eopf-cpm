@@ -16,7 +16,7 @@ import importlib
 from enum import Enum
 from pathlib import Path
 from time import sleep
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 import cloudpickle
 import dask.config
@@ -140,85 +140,111 @@ class DaskContext:
             self._dask_config_set = dask.config.set(self._dask_config)
             self._dask_config_set.__enter__()
 
+        if address is not None and "address" not in self._client_config:
+            self._client_config["address"] = address
+
+        setup_dict: dict[ClusterType | None, Callable[[], None]] = {
+            ClusterType.LOCAL: self._setup_local_cluster,
+            ClusterType.SSH: self._setup_ssh_cluster,
+            ClusterType.KUBERNETES: self._setup_kubernetes_cluster,
+            ClusterType.PBS: self._setup_pbs_cluster,
+            ClusterType.SGE: self._setup_sge_cluster,
+            ClusterType.LSF: self._setup_lsf_cluster,
+            ClusterType.SLURM: self._setup_slurm_cluster,
+            ClusterType.YARN: self._setup_yarn_cluster,
+            ClusterType.GATEWAY: self._setup_gateway_cluster,
+            ClusterType.ADDRESS: self._setup_adress_cluster,
+            ClusterType.CUSTOM: self._setup_custom_cluster,
+            None: self._setup_none_cluster,
+        }
+
         # setup cluster
-        if self._cluster_type == ClusterType.LOCAL:
-            """
-            Starts a local cluster. Options from dask documentation
-            https://distributed.dask.org/en/latest/api.html#distributed.LocalCluster:
-            name=None, n_workers=None, memory_limit: str, float, int, or None, default “auto”,
-            threads_per_worker=None, processes=None, loop=None, start=None, host=None,
-            ip=None, scheduler_port=0, silence_logs=30, dashboard_address=':8787', worker_dashboard_address=None,
-            diagnostics_port=None, services=None, worker_services=None, service_kwargs=None, asynchronous=False,
-            security=None, protocol=None, blocked_handlers=None, interface=None, worker_class=None,
-            scheduler_kwargs=None, scheduler_sync_interval=1, **worker_kwargs
+        if self._cluster_type not in setup_dict.keys():
+            raise TriggeringConfigurationError("Unhandled dask context cluster type")
+        # Setup the cluster
+        setup_dict[self._cluster_type]()
 
-            """
-            from dask.distributed import LocalCluster
-
-            self._cluster = LocalCluster(**self._cluster_config)
-        elif self._cluster_type == ClusterType.SSH:
-            from dask.distributed import SSHCluster
-
-            self._cluster = SSHCluster(**self._cluster_config)
-        elif self._cluster_type == ClusterType.KUBERNETES:
-            try:
-                from dask_kubernetes import KubeCluster
-
-                self._cluster = KubeCluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_kubernetes should be installed.")
-        elif self._cluster_type == ClusterType.PBS:
-            try:
-                from dask_jobqueue import PBSCluster
-
-                self._cluster = PBSCluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif self._cluster_type == ClusterType.SGE:
-            try:
-                from dask_jobqueue import SGECluster
-
-                self._cluster = SGECluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif self._cluster_type == ClusterType.LSF:
-            try:
-                from dask_jobqueue import LSFCluster
-
-                self._cluster = LSFCluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif self._cluster_type == ClusterType.SLURM:
-            try:
-                from dask_jobqueue import SLURMCluster
-
-                self._cluster = SLURMCluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_jobqueue should be installed.")
-        elif self._cluster_type == ClusterType.YARN:
-            try:
-                from dask_yarn import YarnCluster
-
-                self._cluster = YarnCluster(**self._cluster_config)
-            except ModuleNotFoundError:
-                raise PackageNotFoundError("Package dask_yarn should be installed.")
-        elif self._cluster_type == ClusterType.GATEWAY:
-            self._setup_gateway_cluster()
-        elif self._cluster_type == ClusterType.ADDRESS:
-            if address is None:
-                raise TriggeringConfigurationError("addr parameter is mandatory for STR cluster connexion")
-            if "address" not in self._client_config:
-                self._client_config["address"] = address
-        elif self._cluster_type == ClusterType.CUSTOM:
-            self._setup_custom_cluster()
-        elif self._cluster_type is None:
-            # No cluster type provided but an address is given
-            if address is not None and "address" not in self._client_config:
-                self._client_config["address"] = address
-                self._cluster_type = ClusterType.ADDRESS
-        else:
-            raise TriggeringConfigurationError("Unhandled dask context configuration")
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
+
+    def _setup_none_cluster(self) -> None:
+        # No cluster type provided try address
+        self._cluster_type = ClusterType.ADDRESS
+        self._setup_adress_cluster()
+
+    def _setup_adress_cluster(self) -> None:
+        if "address" not in self._client_config:
+            raise TriggeringConfigurationError(
+                "address parameter or in client config " "is mandatory for STR cluster connexion",
+            )
+
+    def _setup_yarn_cluster(self) -> None:
+        try:
+            from dask_yarn import YarnCluster
+
+            self._cluster = YarnCluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_yarn should be installed.")
+
+    def _setup_slurm_cluster(self) -> None:
+        try:
+            from dask_jobqueue import SLURMCluster
+
+            self._cluster = SLURMCluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+
+    def _setup_lsf_cluster(self) -> None:
+        try:
+            from dask_jobqueue import LSFCluster
+
+            self._cluster = LSFCluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+
+    def _setup_sge_cluster(self) -> None:
+        try:
+            from dask_jobqueue import SGECluster
+
+            self._cluster = SGECluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+
+    def _setup_pbs_cluster(self) -> None:
+        try:
+            from dask_jobqueue import PBSCluster
+
+            self._cluster = PBSCluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+
+    def _setup_kubernetes_cluster(self) -> None:
+        try:
+            from dask_kubernetes import KubeCluster
+
+            self._cluster = KubeCluster(**self._cluster_config)
+        except ModuleNotFoundError:
+            raise PackageNotFoundError("Package dask_kubernetes should be installed.")
+
+    def _setup_ssh_cluster(self) -> None:
+        from dask.distributed import SSHCluster
+
+        self._cluster = SSHCluster(**self._cluster_config)
+
+    def _setup_local_cluster(self) -> None:
+        """
+        Starts a local cluster. Options from dask documentation
+        https://distributed.dask.org/en/latest/api.html#distributed.LocalCluster:
+        name=None, n_workers=None, memory_limit: str, float, int, or None, default “auto”,
+        threads_per_worker=None, processes=None, loop=None, start=None, host=None,
+        ip=None, scheduler_port=0, silence_logs=30, dashboard_address=':8787', worker_dashboard_address=None,
+        diagnostics_port=None, services=None, worker_services=None, service_kwargs=None, asynchronous=False,
+        security=None, protocol=None, blocked_handlers=None, interface=None, worker_class=None,
+        scheduler_kwargs=None, scheduler_sync_interval=1, **worker_kwargs
+
+        """
+        from dask.distributed import LocalCluster
+
+        self._cluster = LocalCluster(**self._cluster_config)
 
     def _setup_custom_cluster(self) -> None:
         module_name: str = "NotFound"

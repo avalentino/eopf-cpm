@@ -21,7 +21,7 @@ import pytest
 import yaml
 from hypothesis import HealthCheck, settings
 
-from eopf import EOConfiguration, EOLogging
+from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
 from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
@@ -893,6 +893,7 @@ def TRIGGER_YAML_HEAVY_FILE_FILLED(
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     output_name = os.path.join(OUTPUT_DIR, trigger_filename)
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)
@@ -972,6 +973,7 @@ def FILL_YAML(
     }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
+    data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
     return data
 
 
@@ -1194,10 +1196,10 @@ def setup_log_and_conf(request, FOLDER_WITH_CONFIGS, FOLDER_WITH_LOGGING_CONFIGS
     conf.load_file(os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml"))
     conf.register_requested_parameter("logging__folder", FOLDER_WITH_LOGGING_CONFIGS)
     conf.register_requested_parameter("logging__level", "DEBUG")
-    conf.register_requested_parameter(
-        "qualitycontrol__folder",
-        os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
-    )
+    # conf.register_requested_parameter(
+    #    "qualitycontrol__folder",
+    #    os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol"),
+    # )
     conf.register_requested_parameter(
         "model__folder",
         default_value=os.path.join(EMBEDED_TEST_DATA_FOLDER, "product", "models"),
@@ -1361,6 +1363,121 @@ def fake_quality_product():
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
 
     return product
+
+
+@pytest.fixture
+def fake_quality_repla_product(fake_quality_product):
+    product = init_product("test")
+    product.attrs = fake_quality_product.attrs.copy()
+    product.product_type = "FAKEONEREPLA"
+    return product
+
+
+@pytest.fixture
+def fake_quality_container(fake_quality_product):
+    container = EOContainer("testcont")
+    container["subproduct"] = fake_quality_product
+    container.attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKECONT",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    container.container_type = "FAKECONT"
+
+    container["subcont"] = EOContainer("subconty")
+    container["subcont"].container_type = "FAKECTONY"
+    container["subcont"].attrs["stac_discovery"] = {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://cs-si.github.io/eopf-stac-extension/v1.2.0/schema.json",
+            "https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+            "https://stac-extensions.github.io/product/v0.1.0/schema.json",
+            "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+        ],
+        "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
+        "geometry": {
+            "coordinates": [
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+            ],
+            "type": "Polygon",
+        },
+        "gsd": "1000",
+        "bbox": [50.69191, -13.843143, 47.965759, -11.565237],
+        "properties": {
+            "collection": "004.06.00",
+            "datetime": None,
+            "start_datetime": "2022-06-14T13:00:43.45Z",
+            "end_datetime": "2022-06-14T13:12:40.45Z",
+            "created": "2022-06-14T13:57:37Z",
+            "instruments": ["slstr"],
+            "constellation": "sentinel-3",
+            "mission": "copernicus",
+            "platform": "sentinel-3A",
+            "sat:anx_datetime": "2022-06-14T12:40:20.457854",
+            "sat:absolute_orbit": 32936,
+            "sat:relative_orbit": 238,
+            "sat:orbit_state": "ascending",
+            "sat:platform_international_designator": "2016-011A",
+            "eopf:instrument_mode": "INS-NOBS",
+            "eopf:datatake_id": "350542",
+            "product:type": "FAKECONTY",
+            "product:timeliness": "PT1H30M",
+            "processing:version": "1.1",
+            "processing:datetime": "2022-06-14T13:57:37Z",
+            "processing:facility": "ESA S3MPC",
+            "processing:software": {"Sentinel-1 IPF": "002.71"},
+            "processing:level": "L2",
+            "providers": [{"name": "S3MPC", "roles": ["processor"]}, {"name": "ACRI-ST", "roles": ["producer"]}],
+        },
+        "links": [{"rel": "self", "href": "./.zattrs.json", "type": "application/json"}],
+        "assets": {},
+    }
+
+    return container
 
 
 @pytest.fixture

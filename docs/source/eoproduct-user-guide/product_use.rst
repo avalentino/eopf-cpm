@@ -322,6 +322,7 @@ Multiple levels of product/container validation are provided:
 - STAC : Validation against the mandatory core extensions and additional extensions used. This also checks that an extension used in properties is listed in the extensions element
   and that a listed extension is used in the properties.
 - MODEL : Validation against a pydantic model.
+- NONE : Placeholder to deactivate validation. Only when developing
 
 Here is an exemple of a valid EOProduct :
 
@@ -579,7 +580,7 @@ And container model:
         "stac_discovery/properties/providers": {},
         "stac_discovery/links": {}
     }
-}
+    }
 
 
 For processor input/output validation lighter models can be provided, the json can also be simply empty `{}`:
@@ -624,4 +625,4 @@ And light container model:
     },
     "sub_containers": {},
     "attrs": {}
-}
+    }

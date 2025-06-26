@@ -58,13 +58,13 @@ from eopf.triggering.workflow import EOProcessorWorkFlow
 
 EOConfiguration().register_requested_parameter(
     "triggering__validate_run",
-    True,
+    False,
     description="validate outputs of units",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__validate_mode",
     "STRUCTURE",
-    description="Validation mode : STRUCTURE/STAC",
+    description="Validation mode : STRUCTURE/STAC/NONE",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__use_default_filename",
@@ -238,6 +238,7 @@ class EORunner(ABC):
 
         # resolve all env_vars in the payload
         payload = resolve_env_vars(payload)
+        # Clear loaded configuration not to pollute the env
         EOConfiguration().clear_loaded_configurations()
 
         # load the config

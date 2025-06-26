@@ -14,7 +14,7 @@
 # limitations under the License.
 import enum
 from dataclasses import dataclass
-from typing import Any, Optional, Type, Union
+from typing import Any, List, Optional, Type
 
 from eopf import OpeningMode
 from eopf.common.file_utils import AnyPath
@@ -81,9 +81,7 @@ class EOIOParserResult:
 
 @dataclass
 class EOQCTriggeringConf:
-    config_folder: str | None
+    config_folders: List[str] | None
     parameters: dict[str, Any] | None
-    update_attrs: bool | None
+    update_attrs: bool
     report_path: str | None
-    config_path: str | None
-    additional_config_folders: Optional[list[Union[AnyPath, str]]]

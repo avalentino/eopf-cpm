@@ -134,6 +134,28 @@ Validate inspections validate the accordance of the eoproduct with the EOProduct
             "precondition": {},
     }
 
+Dimension coherence inspection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Validate that the dimensions are coherent between variable.
+This mean that if a variable has a 'time' dimension all the variables with the 'time' dimensions should have the same
+length en values.
+
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCCoherentDimensions
+
+**json sample :**
+
+.. code-block:: json
+
+    {
+            "id": "dimensions_check",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "Validate product dimensions coherency",
+            "type": "dimensions",
+            "precondition": {},
+    }
+
 EOQC runner inspections
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -242,7 +264,7 @@ Attribute exists
 
 This inspection allows to verify that the attribute exists
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCPathAvailable
 
 **json sample :**
 
@@ -253,7 +275,7 @@ This inspection allows to verify that the attribute exists
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Integration time exists for all bands",
-            "type": "attr_exists",
+            "type": "path_exists",
             "precondition": {},
             "attributes": ["other_metadata/integration_time/b01",
                            "other_metadata/integration_time/b02",

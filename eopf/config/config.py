@@ -128,7 +128,9 @@ class EOConfiguration(metaclass=Singleton):
             for k in keys:
                 result = result[k]
         except KeyError as e:
-            raise MissingConfigurationParameterError(f"No {item} in {self.param_list_available}") from e
+            raise MissingConfigurationParameterError(
+                f"No {item} in EOConfiguration : {self.param_list_available}",
+            ) from e
         return result
 
     def __delitem__(self, key: str) -> None:

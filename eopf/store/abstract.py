@@ -18,12 +18,20 @@ from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Dict, Iterator, Optional, Type, Union
 
+from eopf import EOConfiguration
 from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions import StoreNotOpenError
 from eopf.exceptions.errors import EOStoreInvalidPathError
 from eopf.exceptions.warnings import AlreadyOpen
 from eopf.logging import EOLogging
+
+EOConfiguration().register_requested_parameter(
+    "product__mask_and_scale",
+    True,
+    description="Activate default mask and scale on product read/write",
+)
+
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_container import EOContainer
@@ -84,13 +92,13 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
         )
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
-        self.url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
+        self._url: AnyPath = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = StorageStatus.CLOSE
         self._mode: Optional[OpeningMode] = None
         self._logger = EOLogging().get_logger("eopf.store.safe")
-        if not self.is_valid_url(self.url):
+        if not self.is_valid_url(self._url):
             raise EOStoreInvalidPathError(
-                f"{str(self.url)} is no a valid filename for store {self.__class__.__name__}"
+                f"{str(self._url)} is no a valid filename for store {self.__class__.__name__}"
                 f", check filename and extension, requested : {self.URL_VALIDITY_DESCRIPTION}",
             )
 
@@ -192,6 +200,10 @@ class EOProductStore(MutableMapping[str, "EOObject"]):
     def is_erasable(self) -> bool:
         """bool: this store can be erased or not"""
         return True
+
+    @property
+    def url(self) -> AnyPath:
+        return self._url
 
     @property
     def mode(self) -> Optional[OpeningMode]:

@@ -71,6 +71,7 @@ def test_s3_l0_writers(OUTPUT_DIR):
                         "platform": "S2B",
                         "created": "20241021",
                         "eopf:data_take_id": 255,
+                        "processing:software": {"IPF-0": "6.14"},
                     },
                     "geometry": {"coordinates": "1 1 1 1"},
                     "id": "product_id",

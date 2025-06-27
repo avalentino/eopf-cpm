@@ -15,9 +15,8 @@
 import warnings
 from typing import TYPE_CHECKING, Any, Optional, Union
 
-import numpy as np
-
 from eopf.common import date_utils
+from eopf.common.functions_utils import compute_crc
 from eopf.exceptions import StoreMissingAttr
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -174,7 +173,7 @@ def get_default_file_name_no_extension(
         raise StoreMissingAttr(
             "Unrecognized product:timeliness_category / eopf:timeline attribute, should be NRT/24H/STC/NTC",
         )
-    crc = np.random.randint(100, 999, 1)[0]
+    crc = compute_crc(attributes_dict, digits=3)
     if mission_specific is not None:
         mission_specific = f"_{mission_specific}"
     else:

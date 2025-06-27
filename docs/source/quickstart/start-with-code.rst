@@ -212,7 +212,7 @@ Update an existing zarr product
                                                     )
 
 Append to an existing zarr product
---------------------------------
+----------------------------------
 
 - Let's now open the ``zarr`` product you have just written in append mode.
   Specify the right url (path to your product) and the right store to use (here EOZarrStore).

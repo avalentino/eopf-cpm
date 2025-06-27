@@ -171,16 +171,16 @@ def check_data(id):
             "max": 1,
             "strict": False,
         },
-        "passed_var_exists": {
-            "id": "var_exists",
+        "passed_path_exists": {
+            "id": "path_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "passed var exist",
             "precondition": {},
             "variables": ["measurements/radiance/oa01_radiance"],
         },
-        "failed_var_exists": {
-            "id": "var_exists",
+        "failed_path_exists": {
+            "id": "path_exists",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "failed var exists",
@@ -375,6 +375,13 @@ def check_data(id):
             "min": 10,
             "max": 15,
             "strict": False,
+        },
+        "dimensions": {
+            "id": "dimension_check",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "passed dimensions",
+            "precondition": {},
         },
     }
     return switcher.get(id, None)

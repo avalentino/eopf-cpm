@@ -12,12 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from typing import Any
+from typing import Any, List, Optional
 
 import click
 
 from eopf import EOContainer, EOZarrStore, OpeningMode
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
+from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
 from eopf.qualitycontrol.eo_qc_processor import EOQCProcessor
 
@@ -81,11 +82,18 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
         if output_product is None and output_report is None:
             logger.error("Need at least one of output_product or output_report")
             return 1
-        config_folder = "default" if config_folder is None else config_folder
+        if config_folder is None and add_config_folder is None:
+            config_folders: Optional[List[str | AnyPath]] = None
+        else:
+            config_folders = []
+            if config_folder is not None:
+                config_folders.append(config_folder)
+            if add_config_folder is not None:
+                config_folders.append(add_config_folder)
+
         eoqc_processor = EOQCProcessor(
-            config_folder=config_folder,
+            config_folders=config_folders,
             update_attrs=(output_product is not None),
-            additional_config_folders=[add_config_folder] if add_config_folder is not None else None,
             report_path=output_report,
         )
         inproduct = EOZarrStore(url=product_path).load()

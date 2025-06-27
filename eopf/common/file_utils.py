@@ -17,7 +17,7 @@ import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
 from tempfile import TemporaryDirectory
-from typing import Any, MutableMapping, Self, Union, cast
+from typing import Any, MutableMapping, Self, Tuple, Union, cast
 from warnings import warn
 
 import fsspec
@@ -70,7 +70,34 @@ class AnyPath:
         self._trim_archive_component = trim_archive_component
         self._tmp_dir: TemporaryDirectory[str] | None = None
 
-        # start by detecting protocol and remove it (default is 'local')
+        # start by detecting protocol (default is 'local')
+        prefix_size, protocol, protocol_length, protocol_list = AnyPath._resolve_protocols(path)
+
+        # resolve parent protocols first
+        if len(protocol_list) > 1:
+            self._parent = type(self)(
+                path[prefix_size:],
+                parent=None,
+                trim_archive_component=self._trim_archive_component,
+                auto_open_archives=False,
+                **kwargs,
+            )
+        elif isinstance(parent, type(self)):
+            self._parent = parent
+
+        # clean path from protocol marks
+        if protocol != "https" and protocol != "http":
+            path = path[protocol_length:]
+
+        # resolve current protocol
+        self._init_fs_and_path(path, protocol, **kwargs)
+
+        # detect if any sub filesystem has to be done, for example zips
+        self._detect_sub_filesystems()
+
+    @staticmethod
+    def _resolve_protocols(path: str) -> Tuple[int, str, int, list[str]]:
+        # start by detecting protocol (default is 'local')
         protocol = "local"
         prefix_size = 0
         protocol_length = 0
@@ -95,24 +122,14 @@ class AnyPath:
         elif path.startswith("zip::"):
             protocol_length = 5
             protocol = "zip"
+        return prefix_size, protocol, protocol_length, protocol_list
 
-        # resolve parent protocols first
-        if len(protocol_list) > 1:
-            self._parent = type(self)(
-                path[prefix_size:],
-                parent=None,
-                trim_archive_component=self._trim_archive_component,
-                auto_open_archives=False,
-                **kwargs,
-            )
-        elif isinstance(parent, type(self)):
-            self._parent = parent
-
-        # clean path from protocol marks
-        if protocol != "https" and protocol != "http":
-            path = path[protocol_length:]
-
-        # resolve current protocol
+    def _init_fs_and_path(
+        self,
+        path: str,
+        protocol: str,
+        **kwargs: dict[str, Any],
+    ) -> None:
         if protocol == "s3":
             self._fs = s3fs.S3FileSystem(**kwargs)
 
@@ -166,8 +183,6 @@ class AnyPath:
 
         # remove trailing / etc
         self._path: str = self._clean_path(path)
-        # detect if any sub filesystem has to be done, for example zips
-        self._detect_sub_filesystems()
 
     def _clean_path(self, path: str) -> str:
         """

@@ -25,7 +25,7 @@
                         "path": "other_metadata/absolute_orbit_number"
                     }
                 ],
-                "formula": "v_min < absolute_orbit < val_max"
+                "formula": "v_min < absolute_orbit < v_max"
             }
         },
         {

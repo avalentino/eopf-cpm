@@ -46,15 +46,20 @@ def recursive_update(
     - d1: The destination dictionary to update.
     - d2: The source dictionary to update from.
     - mode_for_dict: The update mode for dictionaries (default: "replace"):
-        - "replace": Overwrite existing keys.
-        - "add": Add only new keys.
-        - "merge": Recursively merge keys.
+
+        * "replace": Overwrite existing keys.
+        * "add": Add only new keys.
+        * "merge": Recursively merge keys.
+
     - mode_for_list: The update mode for lists (default: "replace"):
-        - "replace": Overwrite existing lists.
-        - "merge": Concatenate lists.
+
+        * "replace": Overwrite existing lists.
+        * "merge": Concatenate lists.
+
     - mode_for_set: The update mode for sets (default: "replace"):
-        - "replace": Overwrite existing sets.
-        - "merge": Union of sets.
+
+        * "replace": Overwrite existing sets.
+        * "merge": Union of sets.
 
     Returns:
     - The updated dictionary `d1`.

@@ -128,6 +128,7 @@ def container_model() -> EOContainerModel:
         (ValidationMode.STAC | ValidationMode.STRUCTURE),
         (ValidationMode.STRUCTURE | ValidationMode.MODEL),
         (ValidationMode.STAC | ValidationMode.STRUCTURE | ValidationMode.MODEL),
+        ValidationMode.NONE,
     ],
 )
 def test_container_is_valid(container, validation_mode):

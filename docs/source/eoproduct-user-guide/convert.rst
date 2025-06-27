@@ -26,8 +26,8 @@ If no dask configuration is provided it will use the default : local cluster usi
 
 
 
-Converting a local legacy product (safe format) into new Zarr format
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Converting a local legacy product (safe format) into new Zarr format (EOSafeStore)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Conversion of a product stored locally:**
 
@@ -82,7 +82,11 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     # List product, should have the default filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
     AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].path
 
+.. note::
 
+   The attributes "stac_discovery/id" will be computed using the default\_filename\_convention of PDFS. In case it
+   case some requested attributes to build it are missing a warning will be logged and the 'id' will be the one
+   from the mapping metadata section.
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 

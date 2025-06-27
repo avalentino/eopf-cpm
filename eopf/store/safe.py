@@ -19,6 +19,7 @@ from collections.abc import MutableMapping
 from re import match
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple, Union
 
+from eopf import EOLogging, OpeningMode
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import (
@@ -46,6 +47,7 @@ from eopf.exceptions.errors import (
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
+from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
     transformation_astype,
@@ -63,9 +65,6 @@ from eopf.product.utils.transformers_utils import (
 from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-
-from .. import EOLogging, OpeningMode
-from ..product.eo_object import EOObject
 
 TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
@@ -1098,20 +1097,20 @@ class EOSafeStore(EOProductStore):
         # only to be used when You want just the EOProduct attrs and EOContainers
         metadata_only: bool = kwargs.get("metadata_only", False)
 
-        mapping_manager = self._mapping_manager
+        eop_mapping_manager = self._mapping_manager
         eop_kwargs = {}
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
-                mapping_manager = eop_kwargs["mapping_factory"]
+                eop_mapping_manager = eop_kwargs["mapping_factory"]
 
         eoc_kwargs = {}
         # get EOProduct kwargs
         if "eop_kwargs" in kwargs:
             eoc_kwargs = kwargs.pop("eoc_kwargs")
             if "mapping_factory" in eoc_kwargs:
-                mapping_manager = eoc_kwargs["mapping_factory"]
+                eop_mapping_manager = eoc_kwargs["mapping_factory"]
 
         processing_version, product_type = self._resolve_type_version()
         self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
@@ -1159,7 +1158,7 @@ class EOSafeStore(EOProductStore):
                         attrs=new_attrs,
                         product_type=product_type,
                         processing_version=processing_version,
-                        mapping_manager=mapping_manager,
+                        mapping_manager=eop_mapping_manager,
                         eo_path=eo_path,
                         **eop_kwargs,
                     )

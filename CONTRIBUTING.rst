@@ -31,7 +31,7 @@ or::
     $ pre-commit run --all-files
 
 
- CI/CD
+CI/CD
 -------
 The CI/CD will execute a list of tools to ensure that the code is clean. If the CI computation fails the branch won't be able to be merged.
 

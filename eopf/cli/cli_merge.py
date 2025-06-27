@@ -79,9 +79,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
         logger = EOLogging().get_logger("eopf.cli.merge")
         logger.info(f"Merging products in {products_path} to {output_product}")
 
-        if sanity_check is not None and sanity_check:
-            logger.info("Sanity check activated")
-        if allow_missing_tiles is not None and allow_missing_tiles:
+        if allow_missing_tiles:
             logger.info("Missing tiles authorized")
 
         try:
@@ -89,23 +87,20 @@ class EOCLIMerge(EOPFPluginCommandCLI):
                 input_dir=products_path,
                 allow_missing_tiles=allow_missing_tiles if allow_missing_tiles is not None else False,
             )
+            dt.to_zarr(output_product, mode="w" if overwrite else "w-")
+        except ContainsGroupError as e:
+            logger.error(
+                f"Products most likely already exists in {output_product}, either use --overwrite or delete it",
+            )
+            logger.error(e)
+            return 1
         except ValueError as e:
             logger.error("Error while merging tiles; try with --allow-missing-tiles option")
             logger.error(e)
             return 1
 
-        if overwrite is not None and overwrite:
-            dt.to_zarr(output_product, "w")
-        else:
-            try:
-                dt.to_zarr(output_product)
-            except ContainsGroupError as e:
-                logger.error(
-                    f"Products most likely already exists in {output_product}, either use --overwrite or delete it",
-                )
-                logger.error(e)
-                return 1
-        if sanity_check is not None and sanity_check:
+        if sanity_check:
+            logger.info("Sanity check activated")
             eopf.computing.merge.sanity_check(products_path, dt)
 
         logger.info(f"Product successfully written in {output_product}")

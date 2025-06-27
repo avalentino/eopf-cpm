@@ -158,6 +158,81 @@ Let's try to understand the purpose of each of these attributes:
 
 Other attributes that can be defined in the JSON mapping files are:
 
+- **init_function:** Initializing class to initialise your eoproduct or eocontainer before mapping execution.
+  This function shall implement the EOSafeInit class functions. It will receive the attributes dict and other infos
+  usefull to initialize the structure.
+
+  .. code-block:: json
+
+    {
+       "init_function": {
+          "module" : "tests.store.fake_init_function",
+          "class" : "DefaultInitClass"
+       }
+    }
+
+- **finalize_function:** Finalizing class to finalize your eoproduct or eocontainer.
+  This function shall implement the EOSafeFinalize class functions. It will receive the eoproduct/eocontainer
+  after the init_function (if any) and after the mapping execution. Usefull to compute some elements that can not be
+  retrieved using the mappings.
+
+  .. code-block:: json
+
+    {
+      "finalize_function": {
+          "module" : "tests.store.fake_init_function",
+          "class" : "DefaultFinalizeClass"
+      }
+    }
+
+- **external_accessors:** Allow to load external accessor to be used in the mapping. These accessors should implement
+  the EOAccessor functionalities and should register to the EOAccessorFactory with the accessor_id that will be used in
+  the data_mapping section.
+
+  .. code-block:: json
+
+    {
+      "external_accessors": [
+          {
+            "module" : "my_module.accessors.custom_accessor",
+            "class" : "CustomAccessor"
+          }
+      ]
+    }
+
+  .. code-block:: python
+
+      @EOAccessorFactory.register_accessor("custom_accessor")
+      class CustomAccessor(EOAccessor):
+            ...
+
+  Then in the data_mapping section:
+
+  .. code-block:: json
+
+    {
+        "short_name": "oa01_radiance",
+        "target_path": "/measurements/image/oa01_radiance",
+        "source_path": "Oa01_radiance.nc:Oa01_radiance",
+        "accessor_id": "custom_accessor",
+        "transform": {
+            "dimensions": [
+                "rows",
+                "columns"
+            ],
+            "attributes": {
+                "fill_value": 65535,
+                "add_offset": 0.0,
+                "long_name": "TOA radiance for OLCI acquisition band 01",
+                "scale_factor": 0.01394646,
+                "units": "mW.m-2.sr-1.nm-1",
+                "valid_max": 65534,
+                "valid_min": 0
+            }
+        }
+    }
+
+
 - **stac_discovery:** stac format data that might be needed several time by some accessors .
   For example, if you use an accessor that needs a specific xml file, you can specify information to access this file in
   this stac_discovery attribute. This attribute will then be used by the ``accessor_config`` attribute that will provide

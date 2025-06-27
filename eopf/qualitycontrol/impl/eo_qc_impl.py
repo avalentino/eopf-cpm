@@ -16,12 +16,20 @@ import importlib
 from dataclasses import dataclass
 from typing import Any
 
+from eopf import EOContainer
 from eopf.common import date_utils
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.product import EOProduct
-from eopf.product.eo_product_validation import is_valid_product
-from eopf.product.eo_validation import ValidationMode
+from eopf.product.eo_container_validation import (
+    check_coherent_dimension_container,
+    is_valid_container,
+)
+from eopf.product.eo_product_validation import (
+    check_coherent_dimension_product,
+    is_valid_product,
+)
+from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
@@ -90,14 +98,14 @@ class EOQCFormula(EOQC):
     evaluator: EOQCFormulaEvaluator
 
     # docstr-coverage: inherited
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
 
         # Applying the formula
-        result = bool(self.evaluator.evaluate(eoproduct))
+        result = bool(self.evaluator.evaluate(eo_object))
         if result:
-            message = f"PASSED: Formula {self.evaluator.formula} evaluate True on the product {eoproduct.name}"
+            message = f"PASSED: Formula {self.evaluator.formula} evaluate True on the product {eo_object.name}"
         else:
-            message = f"FAILED: Formula {self.evaluator.formula} evaluate False on the product {eoproduct.name}"
+            message = f"FAILED: Formula {self.evaluator.formula} evaluate False on the product {eo_object.name}"
         return EOQCPartialCheckResult(status=result, message=message)
 
 
@@ -124,19 +132,24 @@ class EOQCValid(EOQC):
 
     validation_mode: ValidationMode = ValidationMode.STAC | ValidationMode.STRUCTURE
 
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        result_valid, anomalies = is_valid_product(eoproduct, validation_mode=self.validation_mode)
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        if isinstance(eo_object, EOProduct):
+            result_valid, anomalies = is_valid_product(eo_object, validation_mode=self.validation_mode)
+        elif isinstance(eo_object, EOContainer):
+            result_valid, anomalies = is_valid_container(eo_object, validation_mode=self.validation_mode)
+        else:
+            raise ValueError("Unhandled object type")
         result_sensing_time = True
         message_sensing = "Sensing times are valid"
         start_datetime = "2022-08-31T02:17:58.477712Z"
         end_datetime = "2022-08-31T02:17:58.477712Z"
         try:
-            start_datetime = resolve_path_in_dict(eoproduct.attrs, "stac_discovery/properties/start_datetime")
+            start_datetime = resolve_path_in_dict(eo_object.attrs, "stac_discovery/properties/start_datetime")
         except KeyError:
             result_sensing_time = False
             message_sensing = "Start_datetime is missing"
         try:
-            end_datetime = resolve_path_in_dict(eoproduct.attrs, "stac_discovery/properties/end_datetime")
+            end_datetime = resolve_path_in_dict(eo_object.attrs, "stac_discovery/properties/end_datetime")
         except KeyError:
             result_sensing_time = False
             message_sensing = "End_datetime is missing"
@@ -151,15 +164,50 @@ class EOQCValid(EOQC):
                 message_sensing = "STAC datetime are not valid"
         if result_valid:
             if result_sensing_time:
-                message = f"PASSED: The product {eoproduct.name} has valid structure;{message_sensing}"
+                message = f"PASSED: The product {eo_object.name} has valid structure;{message_sensing}"
             else:
-                message = f"FAILED: The product {eoproduct.name} has valid structure;{message_sensing}"
+                message = f"FAILED: The product {eo_object.name} has valid structure;{message_sensing}"
         else:
             message_valid = ""
             for anom in anomalies:
                 message_valid += f";category : {anom.category}, descr: {anom.description.splitlines()[0]}"
-            message = f"FAILED: The product {eoproduct.name} has invalid structure : {message_valid};{message_sensing}"
+            message = f"FAILED: The product {eo_object.name} has invalid structure : {message_valid};{message_sensing}"
         return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
+
+
+@dataclass
+@EOQCFactory.register_eoqc("dimensions")
+class EOQCCoherentDimensions(EOQC):
+    """
+    Validate a product dimension coherency
+
+    the same dimension name for different dimensions (in the same EOProduct) is well defined and aligned.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+
+    """
+
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        anomalies: list[AnomalyDescriptor] = []
+        if isinstance(eo_object, EOProduct):
+            check_coherent_dimension_product(eo_object, anomalies, None)
+        else:
+            check_coherent_dimension_container(eo_object, anomalies, None)
+        if len(anomalies) == 0:
+            return EOQCPartialCheckResult(True, "PASSED : No anomaly found in dimensions")
+        else:
+            return EOQCPartialCheckResult(False, "FAILED : " + ";".join([a.description for a in anomalies]))
 
 
 @dataclass
@@ -195,7 +243,7 @@ class EOQCRunner(EOQC):
     parameters: dict[str, Any]
 
     # docstr-coverage: inherited
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         module = importlib.import_module(self.module)
         eoqc_class = getattr(module, self.eoqc_class)
 
@@ -212,7 +260,7 @@ class EOQCRunner(EOQC):
 
         eoqc = eoqc_class(**params)
 
-        return eoqc._check(eoproduct)
+        return eoqc._check(eo_object)
 
 
 @dataclass
@@ -243,17 +291,17 @@ class EOQCProductDataSize(EOQC):
     min: int
     max: int
 
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        datasize: int = eoproduct.datasize
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        datasize: int = eo_object.datasize
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eoproduct.name} datasize ({datasize}) "
+                f"PASSED: The product {eo_object.name} datasize ({datasize}) "
                 f"is within range [{self.min},{self.max}]"
             )
         else:
             message = (
-                f"FAILED: The product {eoproduct.name} datasize ({datasize}) "
+                f"FAILED: The product {eo_object.name} datasize ({datasize}) "
                 f"is not within range [{self.min},{self.max}]"
             )
         return EOQCPartialCheckResult(status=result, message=message)
@@ -287,17 +335,17 @@ class EOQCProductAttrSize(EOQC):
     min: int
     max: int
 
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
-        datasize: int = compute_json_size(eoproduct.attrs)
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        datasize: int = compute_json_size(eo_object.attrs)
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eoproduct.name} attr size ({datasize}) "
+                f"PASSED: The product {eo_object.name} attr size ({datasize}) "
                 f"is within range [{self.min},{self.max}]"
             )
         else:
             message = (
-                f"FAILED: The product {eoproduct.name} attr size ({datasize}) "
+                f"FAILED: The product {eo_object.name} attr size ({datasize}) "
                 f"is not within range [{self.min},{self.max}]"
             )
         return EOQCPartialCheckResult(status=result, message=message)

@@ -3,6 +3,7 @@ import pytest
 from eopf.exceptions.error_handling import (
     ERROR_POLICY_MAPPING,
     BestEffortPolicy,
+    ErrorPolicy,
     FailFastPolicy,
     FailOnCriticalPolicy,
 )
@@ -63,6 +64,39 @@ def test_best_efforts():
     assert len(policy.errors) == 2
     with pytest.raises(ExceptionWithExitCode):
         policy.finalize()
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "policy, original_exc, cleanup_exc, result_exc",
+    [
+        (FailFastPolicy(), KeyError, ValueError, KeyError),
+        (FailFastPolicy(), ExceptionWithExitCode, ValueError, ExceptionWithExitCode),
+        (BestEffortPolicy(), KeyError, ValueError, KeyError),
+        (BestEffortPolicy(), ExceptionWithExitCode, ValueError, ValueError),
+        (BestEffortPolicy(), ValueError, ExceptionWithExitCode, ValueError),
+        (BestEffortPolicy(), ExceptionWithExitCode, ExceptionWithExitCode, ExceptionWithExitCode),
+        (BestEffortPolicy(), ExceptionWithExitCode, CriticalException, CriticalException),
+        (FailOnCriticalPolicy(), ExceptionWithExitCode, CriticalException, CriticalException),
+        (FailOnCriticalPolicy(), ExceptionWithExitCode, ExceptionWithExitCode, ExceptionWithExitCode),
+        (FailOnCriticalPolicy(), ValueError, ExceptionWithExitCode, ValueError),
+        (FailOnCriticalPolicy(), ValueError, CriticalException, ValueError),
+        (FailOnCriticalPolicy(), ValueError, CriticalException, ValueError),
+    ],
+)
+def test_combined_error(policy: ErrorPolicy, original_exc, cleanup_exc, result_exc):
+    with pytest.raises(result_exc):
+        try:
+            try:
+                raise original_exc("truc")
+            except Exception as e:
+                policy.handle(e)
+        finally:
+            try:
+                raise cleanup_exc("much")
+            except Exception as ebis:
+                policy.handle(ebis)
+            policy.finalize()
 
 
 @pytest.mark.unit

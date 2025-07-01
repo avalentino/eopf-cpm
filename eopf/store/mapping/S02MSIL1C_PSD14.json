@@ -2673,17 +2673,13 @@
         "template_name": "S02MSIL1C_MTD_TL.xml"
     },
     "processing_history": {
-        "Raw Data": {
-            "type": "Text(Raw Data)",
-            "outputs": "Text(Downlinked Stream)"
-        },
         "Level-0 Product": {
             "type": "Text(Level-0 Product)",
-            "processor": "Text(L0)",
+            "processor": "Text(L0 processor)",
             "version": "Text(???)",
             "facility": "Text(ESA)",
             "inputs": "Text(Downlinked Stream)",
-            "outputs": "Text(S02MSIL0_)"
+            "outputs": "Text(S02MSIL0__etc)"
         },
         "Level-1A Product": {
             "type": "Text(Level-1A Product)",
@@ -2698,8 +2694,8 @@
                 "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
                 "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
             ],
-            "inputs": "Text(S02MSIL0_)",
-            "outputs": "Text(S2MSIL1A_etc)"
+            "inputs": "Text(S02MSIL0__etc)",
+            "outputs": "Text(S02MSIL1A_etc)"
         },
         "Level-1B Product": {
             "type": "Text(Level-1B Product)",
@@ -2714,8 +2710,8 @@
                 "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
                 "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
             ],
-            "inputs": "Text(S2MSIL1A_etc)",
-            "outputs": "Text(S2MSIL1B_etc)"
+            "inputs": "Text(S02MSIL1A_etc)",
+            "outputs": "Text(S02MSIL1B_etc)"
         },
         "Level-1C Product": {
             "type": "Text(Level-1C Product)",
@@ -2730,8 +2726,8 @@
                 "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
                 "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
             ],
-            "inputs": "Text(S2MSIL1B_etc)",
-            "outputs": "Text(S2MSIL1C_etc)"
+            "inputs": "Text(S02MSIL1B_etc)",
+            "outputs": "Text(S02MSIL1C_etc)"
         }
     }
 }

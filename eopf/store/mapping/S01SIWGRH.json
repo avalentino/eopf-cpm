@@ -1195,11 +1195,11 @@
                         "long_name": "two-way slant range time to sample",
                         "dtype": "<f8",
                         "units": "s",
-                        "dimensions": "azimuth_time range"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "range"
+                        "count"
                     ]
                 }
             }
@@ -1218,11 +1218,11 @@
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time range"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "range"
+                        "count"
                     ]
                 }
             }
@@ -1241,11 +1241,11 @@
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time range"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "range"
+                        "count"
                     ]
                 }
             }

@@ -156,7 +156,9 @@ def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOCon
                 ),
                 attrs=data_var.attrs,
             )
-            product.conditions.doppler_centroid[var].coords["azimuth_time"].attrs.update(data_var.data.azimuth_time.attrs)
+            product.conditions.doppler_centroid[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs
+            )
             product.conditions.doppler_centroid[var].coords["degree"].attrs.update(data_var.data.degree.attrs)
 
 
@@ -185,7 +187,9 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
                 ),
                 attrs=data_var.attrs,
             )
-            product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(data_var.data.azimuth_time.attrs)
+            product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs
+            )
             product.conditions.antenna_pattern[var].coords["range"].attrs.update(data_var.data.range.attrs)
 
 

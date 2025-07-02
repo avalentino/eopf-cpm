@@ -91,7 +91,6 @@
             "platform": "to_str_lower(n1:General_Info/Datatake_Info/SPACECRAFT_NAME)",
             "sat:relative_orbit": "to_int(n1:General_Info/Datatake_Info/SENSING_ORBIT_NUMBER)",
             "datetime": "to_datetime(n1:General_Info/Datastrip_Time_Info/*[contains(local-name(), 'DATASTRIP_SENSING_ST')])",
-            "instrument": "Text(msi)",
             "instruments": [
                 "msi"
             ],
@@ -178,17 +177,13 @@
         "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/S2_PDI_Level-1B_Datastrip_Metadata.xsd"
     },
     "processing_history": {
-        "Raw Data": {
-            "type": "Text(Raw Data)",
-            "outputs": "Text(Downlinked Stream)"
-        },
         "Level-0 Product": {
             "type": "Text(Level-0 Product)",
             "processor": "Text(L0)",
             "version": "Text(???)",
             "facility": "Text(ESA)",
             "inputs": "Text(Downlinked Stream)",
-            "output": "Text(S02MSIL0_)"
+            "outputs": "Text(S02MSIL0__etc)"
         },
         "Level-1A Product": {
             "type": "Text(Level-1A Product)",
@@ -203,8 +198,8 @@
                 "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
                 "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
             ],
-            "inputs": "Text(S02MSIL0_)",
-            "outputs": "Text(S2MSIL1A_etc)"
+            "inputs": "Text(S02MSIL0__etc)",
+            "outputs": "Text(S02MSIL1A_etc)"
         },
         "Level-1B Product": {
             "type": "Text(Level-1B Product)",
@@ -219,8 +214,8 @@
                 "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
                 "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
             ],
-            "inputs": "Text(S2MSIL1A_etc)",
-            "outputs": "Text(S2MSIL1B_etc)"
+            "inputs": "Text(S02MSIL1A_etc)",
+            "outputs": "Text(S02MSIL1B_etc)"
         }
     }
 }

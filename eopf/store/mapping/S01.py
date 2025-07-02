@@ -183,14 +183,14 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
             product.conditions.antenna_pattern[var] = EOVariable(
                 data=data_var.data.assign_coords(
                     azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
-                    range=("range", list(range(data_var.data.range.size))),
+                    count=("count", list(range(data_var.data["count"].size))),
                 ),
                 attrs=data_var.attrs,
             )
             product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
                 data_var.data.azimuth_time.attrs
             )
-            product.conditions.antenna_pattern[var].coords["range"].attrs.update(data_var.data.range.attrs)
+            product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
 
 
 class S01GRHSafeFinalize(EOSafeFinalize):

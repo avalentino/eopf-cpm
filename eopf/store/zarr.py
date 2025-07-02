@@ -533,7 +533,7 @@ class EOZarrStore(EOProductStore):
         -------
         StoreWriteFailure
         """
-        self.LOGGER.info(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
+        self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
 
@@ -703,6 +703,7 @@ class EOZarrStore(EOProductStore):
                     raise EOStoreProductAlreadyExistsError(
                         f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                     )
+            # TODO : do not remove in case of update ?
             if group_fspath.exists():
                 group_fspath.rm(recursive=True)
             group_fspath.mkdir()

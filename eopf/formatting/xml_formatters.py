@@ -190,12 +190,12 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             if version:
                 record["version"] = version
             if facility_name and facility_organisation:
-                record["processingCentre"] = facility_name + ", " + facility_organisation
+                record["facility"] = facility_name + ", " + facility_organisation
             if processing_time:
-                record["processingTime"] = processing_time
+                record["time"] = processing_time
             if len(inputs) > 0:
                 record["inputs"] = inputs
-            record["output"] = output
+            record["outputs"] = output
             accu.append(record)
         else:
             pass

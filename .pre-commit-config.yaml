@@ -139,4 +139,9 @@ repos:
     id: check-breakpoint
     language: script
     name: check breakpoint() command
+  - entry: ./pre-commit-hook/check-relative-import.sh
+    files: \.py$
+    id: check-relative-import
+    language: script
+    name: check relative import() command
   repo: local

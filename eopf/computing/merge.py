@@ -324,13 +324,16 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
 
 
 def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
-    if not ds.attrs == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
-        raise Exception("")
+    ds_attrs_attrs_cons = {k: v for k, v in ds.attrs.items() if k not in INCONSISTENT_ATTRS}
+    to_compare = {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
+    if not ds_attrs_attrs_cons == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        raise Exception(f"{ds_attrs_attrs_cons } != {to_compare} ")
     for var, da in ds.variables.items():
         da_tile = ds_tile[var]
         if not da.dtype == da_tile.dtype:
             raise Exception("")
-        if not da.attrs == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        da_attrs_attrs_cons = {k: v for k, v in da.attrs.items() if k not in INCONSISTENT_ATTRS}
+        if not da_attrs_attrs_cons == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
             raise Exception("")
 
 

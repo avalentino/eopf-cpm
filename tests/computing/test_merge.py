@@ -198,6 +198,13 @@ def input_dir(tmp_path: Path) -> str:
                                 "product:type": "S02MSIL1C",
                                 "eo:cloud_cover": 100.0,
                                 "eo:snow_cover": 100.0,
+                                "processing:version": "04.00",
+                                "start_datetime": "2021-01-01T01:01:01",
+                                "end_datetime": "2021-01-01T01:01:01",
+                                "platform": "S2B",
+                                "sat:relative_orbit": 128,
+                                "product:timeliness_category": "NR",
+                                "product:timeliness": "PT3H",
                             },
                         },
                         "test_string_ok": "abc",
@@ -236,6 +243,13 @@ def input_dir(tmp_path: Path) -> str:
                                 "product:type": "S02MSIL1C",
                                 "eo:cloud_cover": 0.0,
                                 "eo:snow_cover": 0.0,
+                                "processing:version": "04.00",
+                                "start_datetime": "2021-01-01T01:01:01",
+                                "end_datetime": "2021-01-01T01:01:01",
+                                "platform": "S2B",
+                                "sat:relative_orbit": 128,
+                                "product:timeliness_category": "NR",
+                                "product:timeliness": "PT3H",
                             },
                         },
                         "test_string_ok": "abc",
@@ -346,6 +360,13 @@ def input_dir_to_update(tmp_path: Path) -> str:
                             "eo:cloud_cover": 0.0,
                             "eo:snow_cover": 0.0,
                             "eopf:image_size": ["fake"],
+                            "processing:version": "04.00",
+                            "start_datetime": "2021-01-01T01:01:01",
+                            "end_datetime": "2021-01-01T01:01:01",
+                            "platform": "S2B",
+                            "sat:relative_orbit": 128,
+                            "product:timeliness_category": "NR",
+                            "product:timeliness": "PT3H",
                         },
                     },
                     "other_metadata": {
@@ -364,6 +385,13 @@ def input_dir_to_update(tmp_path: Path) -> str:
                             "eo:cloud_cover": 100.0,
                             "eo:snow_cover": 100.0,
                             "eopf:image_size": ["fake_"],
+                            "processing:version": "04.00",
+                            "start_datetime": "2021-01-01T01:01:01",
+                            "end_datetime": "2021-01-01T01:01:01",
+                            "platform": "S2B",
+                            "sat:relative_orbit": 128,
+                            "product:timeliness_category": "NR",
+                            "product:timeliness": "PT3H",
                         },
                     },
                     "other_metadata": {
@@ -393,7 +421,7 @@ def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree
 @pytest.mark.unit
 def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     stac_discovery = dt_to_update["/"].attrs["stac_discovery"]
-    assert stac_discovery["id"] == "TODO"
+    assert stac_discovery["id"] == "S02MSIL1C_20210101T010101_0000_B128_T746"
     assert stac_discovery["properties"]["eo:cloud_cover"] == 31.858407079646017
     assert stac_discovery["properties"]["eo:snow_cover"] == 17.699115044247787
     other_metadata = dt_to_update["/"].attrs["other_metadata"]
@@ -503,6 +531,7 @@ def test_merge_attrs(dt: DataTree) -> None:
 
 @pytest.mark.unit
 def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTree) -> None:
+
     with pytest.raises(Exception):
         sanity_check(input_dir, dt)
 

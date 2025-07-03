@@ -338,7 +338,7 @@ xml manifest tests
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "mapping",
-    [(lazy_fixture("S03OLCEFR_MAPPING"))],
+    [lazy_fixture("S03OLCEFR_MAPPING")],
 )
 def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
     manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_*_1_xfdumanifest.xml")

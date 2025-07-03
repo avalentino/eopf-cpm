@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
 
@@ -6,6 +7,7 @@ import xarray as xr
 from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
+from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
 
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
@@ -23,17 +25,23 @@ OpenDatasetKwargs = TypedDict(
 MergeKwargs = TypedDict(
     "MergeKwargs",
     {
-        "compat": Literal["identical"],
+        "compat": Literal["identical", "override"],
         "fill_value": dict[str, Any] | None,
-        "combine_attrs": Literal["drop_conflicts"],
+        "combine_attrs": Callable[[Any, Any], list[Any] | Any | None],
     },
 )
 
-GROUPS_TO_SKIP = [
+GROUPS_TO_SKIP: list[str] = [
     "/conditions/meteo",  # L1
     "/conditions/meteorology/cams",  # L2
     "/conditions/meteorology/ecmwf",  # L2
 ]
+NON_SPATIAL_GROUPS = [
+    "/conditions/meteo",  # L1
+    "/conditions/meteorology/cams",  # L2
+    "/conditions/meteorology/ecmwf",  # L2
+]
+
 OPEN_DATASET_KWARGS: OpenDatasetKwargs = {
     "chunks": {},
     "engine": "zarr",
@@ -49,9 +57,13 @@ GEOMETRY_GROUP = "/conditions/geometry"
 # Attributes to ignore when comparing metadata
 INCONSISTENT_ATTRS = [
     "other_metadata",
+    "other_metadata4",
     "stac_discovery",
+    "coordinates",
     "proj:bbox",
     "proj:transform",
+    "sun_angles",
+    "proj:shape",
 ]
 
 
@@ -111,7 +123,7 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
             bounds = list(ds_tile[f"{coord}_bounds"].values)
             for label in ("upper", "lower"):
                 # Ignored type as it doesn't detect that we have upper and lower literal
-                diff = ds[coord].diff(coord, label=label)  # type: ignore
+                diff = ds[coord].diff(coord, label=label)
                 try:
                     distance = diff.sel({coord: ds_tile[coord]})
                 except KeyError:
@@ -126,7 +138,6 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
                         bounds[0] += shift  # inclusive
             slicer[coord[0]] = slice(*bounds)
         slicers[path] = slicer
-
     return slicers
 
 
@@ -156,16 +167,20 @@ def _preprocess(ds: Dataset, slicers: dict[str, dict[str, slice]]) -> Dataset:
 # ----------------------------------------
 
 
-def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) -> DataTree:
+def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, update_mode: bool = True) -> DataTree:
     """
     Opens and combines multiple spatial tiles into a single hierarchical DataTree.
 
     Parameters
     ----------
+
     input_dir : str
         Path to a directory containing Zarr tiles.
     allow_missing_tiles : bool
         Whether to allow missing data and fill with defaults.
+    update_mode: bool
+        Whether or not recompute the attributes
+
 
     Returns
     -------
@@ -175,7 +190,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
     logger = EOLogging().get_logger("eopf.computing.merge")
     logger.info(f"Searching for products in {input_dir}")
     logger.info(f"Allow missing tiles: {allow_missing_tiles}")
-    paths = list(map(str, Path(input_dir).iterdir()))
+    paths = list(map(str, Path(input_dir).absolute().iterdir()))
     logger.debug(f"{len(paths)} products found")
     slicers = _find_slicers(paths)
 
@@ -183,6 +198,35 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
     output_dict = {}
     for group, ds in sample_dict.items():
         if group in GROUPS_TO_SKIP:
+            continue
+
+        if group in NON_SPATIAL_GROUPS:
+            # Preprocess all tiles for this group to apply slicing
+            tiles_groups = [xr.open_dataset(path, group=group, **OPEN_DATASET_KWARGS) for path in paths]
+
+            # Define merge options
+            merge_kwargs_sparse: MergeKwargs = {
+                "compat": "override",
+                "fill_value": (
+                    {
+                        var: np.array(UINT_NAN if da.dtype.kind == "u" else np.nan, da.dtype)
+                        for var, da in ds.data_vars.items()
+                    }
+                    if allow_missing_tiles
+                    else None
+                ),
+                "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, {}),
+            }
+
+            # Merge scalar variables (non-spatial)
+            datasets = [xr.merge(tiles_groups, **merge_kwargs_sparse)]
+            ds = xr.merge(datasets, **merge_kwargs_sparse)
+
+            # Apply chunking for efficient storage
+            chunks = {}
+            for da in ds.data_vars.values():
+                chunks.update(da.encoding["preferred_chunks"])
+            output_dict[group] = ds.chunk(chunks)
             continue
 
         # Preprocess all tiles for this group to apply slicing
@@ -193,6 +237,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
             )
             for path in paths
         ]
+
         # Define merge options
         merge_kwargs: MergeKwargs = {
             "compat": "identical",
@@ -204,7 +249,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
                 if allow_missing_tiles
                 else None
             ),
-            "combine_attrs": "drop_conflicts",
+            "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, {}),
         }
 
         # Process each resolution separately
@@ -231,7 +276,10 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False) ->
             chunks.update(da.encoding["preferred_chunks"])
         output_dict[group] = ds.chunk(chunks)
 
-    return DataTree.from_dict(output_dict)
+    dt = DataTree.from_dict(output_dict)
+    dt = recompute_attributes(dt, heavy_compute=update_mode)
+
+    return dt
 
 
 # ----------------------------------------
@@ -276,13 +324,16 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
 
 
 def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
-    if not ds.attrs == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
-        raise Exception("")
+    ds_attrs_attrs_cons = {k: v for k, v in ds.attrs.items() if k not in INCONSISTENT_ATTRS}
+    to_compare = {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
+    if not ds_attrs_attrs_cons == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        raise Exception(f"{ds_attrs_attrs_cons } != {to_compare} ")
     for var, da in ds.variables.items():
         da_tile = ds_tile[var]
         if not da.dtype == da_tile.dtype:
             raise Exception("")
-        if not da.attrs == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
+        da_attrs_attrs_cons = {k: v for k, v in da.attrs.items() if k not in INCONSISTENT_ATTRS}
+        if not da_attrs_attrs_cons == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
             raise Exception("")
 
 

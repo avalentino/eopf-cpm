@@ -39,6 +39,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
     cli_params: list[click.Parameter] = [
         click.Argument(["products_path"], type=click.Path()),
         click.Argument(["output_product"], type=click.Path()),
+        click.Option(["--recompute-attrs"], is_flag=True, flag_value=True),
         click.Option(["--sanity-check"], is_flag=True, flag_value=True),
         click.Option(["--allow-missing-tiles"], is_flag=True, flag_value=True),
         click.Option(["--overwrite"], is_flag=True, flag_value=True),
@@ -48,6 +49,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
         "Args:\n\n"
         "  products_path = Directory to the zarrs eoproducts\n\n"
         "  output_product = Product to write the result to\n\n"
+        "  [--recompute-attrs] = Do recompute attrs\n\n"
         "  [--sanity-check] = Do a quality check on the result\n\n"
         "  [--allow-missing-tiles] = Allow for missing tiles, will be filled with 0\n\n"
         "  [--overwrite] = Allows overwriting an existing output product\n\n"
@@ -57,6 +59,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
     def callback_function(
         products_path: str,
         output_product: str,
+        recompute_attrs: None | bool,
         sanity_check: None | bool,
         allow_missing_tiles: None | bool,
         overwrite: None | bool,
@@ -67,6 +70,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
         ----------
         products_path
         output_product
+        recompute_attrs
         sanity_check
         allow_missing_tiles
         overwrite
@@ -86,6 +90,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
             dt = eopf.computing.merge.open_and_combine_tiles(
                 input_dir=products_path,
                 allow_missing_tiles=allow_missing_tiles if allow_missing_tiles is not None else False,
+                update_mode=recompute_attrs if recompute_attrs is not None else False,
             )
             dt.to_zarr(output_product, mode="w" if overwrite else "w-")
         except ContainsGroupError as e:

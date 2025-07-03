@@ -33,9 +33,10 @@ def eoqcConfigFactory():
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("product_type", [("FAKEONE")])
-def test_eoqcConfigFactory_get_qc_configs(eoqcConfigFactory, product_type):
-    eoqcConfigFactory.get_qc_config(product_type)
+@pytest.mark.parametrize("product_type", ["FAKEONE"])
+def test_eoqcConfigFactory_get_qc_configs(product_type, EMBEDED_TEST_DATA_FOLDER):
+    qc_configFactory = EOQCConfigBuilder(config_folders=[os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")])
+    qc_configFactory.get_qc_config(product_type)
 
 
 @pytest.mark.unit

@@ -18,6 +18,7 @@ from enum import Flag, auto
 import pytest
 
 from eopf.common.functions_utils import (
+    compute_crc,
     expand_env_var_in_dict,
     is_last,
     nested_apply,
@@ -95,6 +96,7 @@ def test_safe_eval(formula, variables, modules, should_raise, result):
 
 
 class TestFlags(Flag):
+    NONE = 0
     RUNNING = auto()
     PAUSED = auto()
     STUCK_SPILL = auto()
@@ -110,8 +112,34 @@ class TestFlags(Flag):
     [
         ("RUNNING", TestFlags.RUNNING),
         ("PAUSED | STUCK_SPILL", TestFlags.PAUSED | TestFlags.STUCK_SPILL),
+        ("NONE", TestFlags.NONE),
     ],
 )
 def test_parse_flag_expr(data, expected):
 
     assert parse_flag_expr(data, TestFlags) == expected
+
+
+@pytest.mark.unit
+def test_crc():
+
+    nested_dict = {
+        "properties": {
+            "product:type": "S02MSIL1C",
+            "processing:version": "04.00",
+            "start_datetime": "2021-01-01T01:01:01",
+            "end_datetime": "2021-01-01T01:01:01",
+            "platform": "S2B",
+            "sat:relative_orbit": 128,
+            "product:timeliness_category": "NR",
+            "product:timeliness": "PT3H",
+        },
+    }
+
+    crc_result = compute_crc(nested_dict, digits=8)
+
+    assert crc_result == "29769389"
+
+    crc_result = compute_crc(nested_dict, digits=3)
+
+    assert crc_result == "389"

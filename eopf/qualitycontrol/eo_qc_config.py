@@ -15,7 +15,7 @@
 import os
 import re
 from dataclasses import dataclass
-from typing import Any, Mapping, Optional, Union
+from typing import Any, List, Mapping, Optional, Union
 
 import dacite
 
@@ -57,7 +57,7 @@ class EOQCConfig:
 
 
 class EOQCConfigBuilder:
-    """Quality control configuration factory. It contain one or multiple quality control configuration.
+    """Quality control configuration factory. It contains one or multiple quality control configuration.
 
     Attributes
     ----------
@@ -67,31 +67,20 @@ class EOQCConfigBuilder:
 
     PATTERN_REPLACE = r"@@@(\w+)@@@"
 
-    def __init__(self, config_folder: Optional[Union[AnyPath, str]] = "default") -> None:
+    def __init__(self, config_folders: Optional[List[Union[AnyPath, str]]] = None) -> None:
         # logger
         self._logger = EOLogging().get_logger("eopf.quality_control.config")
         # Cache
         self._configs: dict[str, EOQCConfig] = {}
         self._inspections: dict[str, EOQC] = {}
         # Config
-        self._qc_inspection_files = []
-        self._qc_config_files = []
+        self._qc_inspection_files: List[AnyPath] = []
+        self._qc_config_files: List[AnyPath] = []
         # If set to None then no folder registered
-        if config_folder is None:
-            return
-        # Default one
-        if config_folder == "default":
-            qc_base_folder = AnyPath.cast(EOConfiguration().qualitycontrol__folder)
-        else:
-            qc_base_folder = AnyPath.cast(config_folder)
-        if not qc_base_folder.exists() or not qc_base_folder.isdir():
-            raise ValueError(f"No folder found under {qc_base_folder}")
-        self._qc_config_files.extend(
-            [j for j in qc_base_folder.glob("*json") if not j.path.endswith("_inspections.json")],
-        )
-        self._qc_inspection_files.extend(qc_base_folder.glob("*_inspections.json"))
-        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
-        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
+        if config_folders is None:
+            config_folders = [AnyPath.cast(EOConfiguration().qualitycontrol__folder)]
+        for folder in config_folders:
+            self.add_config_folder(folder)
 
     def add_config_folder(self, config_folder: Union[AnyPath, str]) -> None:
         """
@@ -105,6 +94,7 @@ class EOQCConfigBuilder:
         -------
 
         """
+        self._logger.info(f"Added EOQC config folder : {str(config_folder)}")
         config_anypath = AnyPath.cast(config_folder)
         if not config_anypath.exists() or not config_anypath.isdir():
             raise ValueError(f"No folder found under {config_anypath}")
@@ -112,8 +102,8 @@ class EOQCConfigBuilder:
             [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
-        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
-        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
+        self._logger.info(f"Loaded config files : {self._qc_config_files}")
+        self._logger.info(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def get_qc_config(self, product_type: str, parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """Get all the quality control configuration for a specific product type.
@@ -174,7 +164,7 @@ class EOQCConfigBuilder:
             if config_content["product_type"] == product_type:
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
-                self._logger.debug(f"Found config file {config_file} for {product_type}")
+                self._logger.info(f"Found config file {config_file} for {product_type}")
                 return config_content
         raise EOQCConfigMissing(f"No config was found for product_type : {product_type} in {self._qc_config_files}")
 

@@ -45,7 +45,7 @@ If you are using linux type OS, type the necessary commands on a shell if needed
    $ apt-get -y install pip git
    $ apt-get -y install libnetcdf-c++4-dev
    $ libgdal-dev
-|
+
 
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
 the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
@@ -306,7 +306,7 @@ To update eopf-cpm, type the following:
 
 .. _GDAL: https://www.lfd.uci.edu/~gohlke/pythonlibs/#gdal
 .. _rasterio: https://www.lfd.uci.edu/~gohlke/pythonlibs/#rasterio
-.. _pip: https://pip.pypa.io/en/stable/
+
 
 
 .. |br| raw:: html

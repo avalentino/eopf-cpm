@@ -1,8 +1,8 @@
-.. _psfd:
+.. _psfd_metadata:
 
 
 **********************************************
-7      Metadata Representation in EOPF Product
+7 Metadata Representation in EOPF Product
 **********************************************
 
 This section defines how to implement metadata conventions in EOPF. In
@@ -20,7 +20,7 @@ standard in the future). Both metadata sections are formatted in JSON
 notation. The section further shows how the metadata for an example EO
 product looks like.
 
-7.1     General Principles and Design Justification
+7.1 General Principles and Design Justification
 ###################################################
 
 Metadata storage in EOPF data shall be based on the SpatioTemporal Asset
@@ -51,25 +51,25 @@ The STAC core standard defines four loosely connected components that
 when used together build up to a fully functional geospatial catalogue
 system. These are
 
-·       STAC Item: basic metadata definition for a geospatial data
+· STAC Item: basic metadata definition for a geospatial data
 entity
 
-·       STAC Catalogue: JSON based catalogue structure definition
+·STAC Catalogue: JSON based catalogue structure definition
 
-·       STAC Collection: extension of the STAC Catalogue covering
+·STAC Collection: extension of the STAC Catalogue covering
 additional information
 
-·       STAC API: definition of a RESTful API for data search
+·STAC API: definition of a RESTful API for data search
 
 For product-level metadata, the definition of a STAC Item is of primary
 interest. This definition is very short and defines a small number of
 mandatory elements. The use of a STAC Item as container for the
 product-level metadata serves two purposes
 
-1.     It defines a formalism to store product-level metadata that
+1. It defines a formalism to store product-level metadata that
 formerly have been stored in the XFDU manifest.
 
-2.     It defines a ready-to-use catalogue entry for the dataset in any
+2. It defines a ready-to-use catalogue entry for the dataset in any
 STAC compliant catalogue service without further conversion.
 
 STAC Item elements with the additional EOPF extension elements form the
@@ -81,14 +81,14 @@ purposes follows a similar structure as defined for STAC/EOPF extension
 but is not part of the STAC standard.
 
 
-7.1.1     Discovery Metadata Attributes
+7.1.1 Discovery Metadata Attributes
 ***************************************
 
 The set of discovery metadata fields comprises two types of entities,
 the core STAC specifications for the STAC Item and the set of fields
 listed in the item properties section.
 
-7.1.1.1       STAC Item
+7.1.1.1 STAC Item
 =======================
 
 A STAC Item is derived from a GeoJSON Feature element and therefore is
@@ -96,7 +96,6 @@ always a GeoJSON feature with additional information. The additional
 information comprises the entities required for catalogue-functionality.
 The following table lists the core item attributes:
 
- 
 Table 7‑1-1-1: STAC Item elements
 
 .. list-table:: STAC Item elements
@@ -149,7 +148,6 @@ Table 7‑1-1-1: STAC Item elements
      - Mandatory
 
 
- 
 
 The fields **type** and **stac_version** are required by the STAC standard,
 these are constant value entities. Each STAC item is required to have a
@@ -170,20 +168,19 @@ or converted from the Manifest content “measurementFrameset” converted
 from GML to GeoJSON. Here is an example:
 
 
-.. container::
+.. code-block:: json
 
    "geometry": {
-     "type":" Polygon",
-     "coordinates": [
-         [
-           -65.2022,
-           -13.2254
-         ],
-         …
-     ]
+   "type": "Polygon",
+   "coordinates": [
+    [
+    -65.2022,
+    -13.2254
+    ],
+    ]
    }
 
- 
+
 
 The coordinate values are longitude and latitude or easting and
 northing, in that order. The geometry field can be set to null if the
@@ -196,18 +193,18 @@ GeoJSON definition for a bounding box
 bounding box consists of four values that represent the south-west
 corner (lon/lat) followed by the north-east corner (lon/lat).
 Here is an example:
- 
 
-.. container::
+
+.. code-block:: json
 
    "bbox": [
-     -71.6733,
-     -13.2254,
-     -60.4992,
-     19.1747
+    -71.6733,
+    -13.2254,
+    -60.4992,
+    19.1747
    ]
 
- 
+
 
 Additional properties and all structures and fields related to
 extensions are listed in the **properties** collection of the STAC Item.
@@ -216,7 +213,7 @@ These are explained in the following section.
 The two mandatory fields **links** and **assets** are related to
 catalogue-functionality and can be left empty for EOPF purposes.
 
-7.1.1.2       STAC Item Properties
+7.1.1.2 STAC Item Properties
 ==================================
 
 Strictly following the GeoJSON specification, all additional information
@@ -227,7 +224,7 @@ core STAC Item.
 This section only covers the STAC specification fields of the properties
 object. All tags marked with ER, ES or EO are part of the EOPF extension.
 
- 
+
 Table 7‑1-1-2: STAC properties and EOPF extension
 
 .. list-table:: STAC properties and EOPF extension
@@ -299,7 +296,6 @@ Table 7‑1-1-2: STAC properties and EOPF extension
      - timestamp of the availability of all CADU data on the CADIP/XBIP
      - Optional
 
- 
 
 A **datetime** field is required to be present by STAC specification. As for
 satellite data, a single time stamp is not sufficient to describe the
@@ -317,7 +313,7 @@ The field **gsd** provides the spatial data resolution
 resolutions in the product).
 
 
-7.1.1.3       EOPF STAC Extension
+7.1.1.3 EOPF STAC Extension
 =================================
 
 Following the standard and recommendations of the STAC specification, an
@@ -328,7 +324,7 @@ The name of the structure consists of the extension name and the
 field name, separated by a colon. This matches the STAC specifications.
 
 
-7.1.1.4       Other STAC Extensions
+7.1.1.4 Other STAC Extensions
 ===================================
 
 Other existing STAC extensions are used as much as possible:
@@ -358,7 +354,7 @@ The mandatory elements are:
  - sat:orbit_state
 
 
-7.1.2     Product type-specific and non-discovery metadata
+7.1.2 Product type-specific and non-discovery metadata
 **********************************************************
 
 This chapter lists metadata elements not used for product discovery.
@@ -606,7 +602,7 @@ Table 7-1-2-d: orbit_ephemeris structure
      - ER
 
 
- 
+
 
 **orbit_ephemeris** is a structure with time in different calendar systems
 and position and velocity vectors.
@@ -631,7 +627,7 @@ Table 7-1-2-e: position or velocity structure inside the orbit_ephemeris
      - ER
 
 
- 
+
 This small structure provides the three elements for the three spatial dimensions
 in a cartesian coordinate system.
 
@@ -663,7 +659,7 @@ Table 7-1-2-f: product_unit structure
      - EO
 
 
- 
+
 **product_unit** is a sensor specific structure that specifies parameters
 of the processing frame.
 
@@ -690,15 +686,15 @@ Table 7-1-2-g: meteo structure
      - number of missing time step
      - EO
 
- 
+
 
 The **meteo** structure identifies the type of the meteorological auxiliary
 data contained or used in the data product.
 The **missing_time** is equal to 0 if dynamic meteo files are available nominally
 and it increases like the number of missing files for interpolation.
- 
 
-7.1.3     Processing History
+
+7.1.3 Processing History
 ****************************
 
 Although the **discovery_metadata** already provide the software identification
@@ -721,25 +717,25 @@ The processing steps are represented as a flattened list, ordered by ascending p
 The information provided shall be sufficient to repeat identically the processing chain.
 
 Figure 7‑1-3 defines the json schema of the list of entries in the **processing history**.
- 
+
 .. code-block:: json
 
    { "type": "array",
-     "items": {
-       "type": "object",
-       "properties": {
-         "level": { "type": "string" },
-         "processor": { "type": "string" },
-         "version": { "type": "string" },
-         "facility": { "type": "string" },
-         "time": { "type": "string" },
-         "inputs": { "type": "object" },
-         "adfs": { "type": "object" },
-         "outputs": { "type": "object" },
-         "eopf_cpm_version": { "type": "string" },
-         "execution_parameters": { "type": "object" }
-       }
-     }
+    "items": {
+    "type": "object",
+    "properties": {
+    "level": { "type": "string" },
+    "processor": { "type": "string" },
+    "version": { "type": "string" },
+    "facility": { "type": "string" },
+    "time": { "type": "string" },
+    "inputs": { "type": "object" },
+    "adfs": { "type": "object" },
+    "outputs": { "type": "object" },
+    "eopf_cpm_version": { "type": "string" },
+    "execution_parameters": { "type": "object" }
+    }
+    }
    }
 
 Figure 7‑1-3: JSON schema for the detailed processing history
@@ -750,9 +746,9 @@ Processing parameters are in ADF, while execution parameters are provided here
 and in another external file mentioned in the task table and the job order.
 
 
- 
 
-7.2     Metadata attributes of Sentinel products
+
+7.2 Metadata attributes of Sentinel products
 ################################################
 
 **Level-0**
@@ -774,15 +770,15 @@ variable “add_offset” attribute.
 The used DEM, GRI, IERS, ECMWF and CAMS file names are available in the
 processing history as Auxiliary Data Files, as well as the
 
-·       used snow climatology map file name
+· used snow climatology map file name
 
-·       used ESA CCI water bodies map file name
+· used ESA CCI water bodies map file name
 
-·       used ESA CCI land cover map file name
+· used ESA CCI land cover map file name
 
-·       list of used ESA CCI snow condition map names
+· list of used ESA CCI snow condition map names
 
-·       list of used LibRadTran Look-Up Tables
+· list of used LibRadTran Look-Up Tables
 
 The list of used processing parameters file names is available in the
 processing history as Auxiliary Data Files.

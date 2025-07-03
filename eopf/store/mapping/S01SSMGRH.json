@@ -39,6 +39,7 @@
                         "number_of_samples": "to_int(imageAnnotation/imageInformation/numberOfSamples)",
                         "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
                         "range_pixel_spacing": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+                        "azimuth_pixel_spacing": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
                         "number_of_lines": "to_int(imageAnnotation/imageInformation/numberOfLines)",
                         "product_first_line_utc_time": "imageAnnotation/imageInformation/productFirstLineUtcTime",
                         "product_last_line_utc_time": "imageAnnotation/imageInformation/productLastLineUtcTime"
@@ -113,7 +114,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -281,7 +282,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -344,7 +345,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which replica information applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -576,7 +577,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "reference replica azimuth time",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -629,78 +630,86 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
-            "target_path": "coords:gcp:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time to which grid point applies",
-                    "dtype": "<M8[us]",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
+                "target_path": "coords:gcp_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "reference image measurement data set line to which this geolocation grid point applies",
+                        "dtype": "<u4",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#line",
-            "target_path": "coords:gcp:line",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "reference image measurement data set line to which this geolocation grid point applies",
-                    "dtype": "<u4",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
+                "target_path": "coords:gcp_{{product_name}}:pixel",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
+                        "dtype": "<u4",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#pixel",
-            "target_path": "coords:gcp:pixel",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-            },
-            "coords_namespace": "gcp",
-            "transform": {
-                "attributes": {
-                    "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
-                    "dtype": "<u4",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#azimuthTime",
+                "target_path": "{{product_name}}/conditions/gcp/azimuth_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time to which grid point applies",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
-            "target_path": "coords:gcp:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "coords_namespace": "gcp",
-            "transform": {
-                "attributes": {
-                    "long_name": "two-way slant range time to grid point",
-                    "units": "s",
-                    "dtype": "<f8",
-                    "dimensions": "grid_point"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:geolocationGrid/geolocationGridPointList/geolocationGridPoint#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/gcp/slant_range_time_gcp",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "dimensions": [
-                    "grid_point"
-                ]
+                "coords_namespace": "gcp_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "two-way slant range time to grid point",
+                        "units": "s",
+                        "dtype": "<f8",
+                        "dimensions": "grid_point"
+                    },
+                    "dimensions": [
+                        "grid_point"
+                    ]
+                }
             }
         },
         {
@@ -711,7 +720,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
@@ -733,7 +742,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "height of the grid point above ellipsoid",
@@ -755,7 +764,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
@@ -777,7 +786,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic latitude of grid point",
@@ -799,7 +808,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "gcp",
+                "coords_namespace": "gcp_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic longitude of grid point",
@@ -823,7 +832,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1057,7 +1066,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1121,7 +1130,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1143,11 +1152,11 @@
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1166,11 +1175,11 @@
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1229,7 +1238,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1270,7 +1279,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero-doppler azimuth time at which parameters apply",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1403,7 +1412,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which noise vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1455,27 +1464,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
-                "target_path": "coords:noise_range:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
                 "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
@@ -1486,7 +1474,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1497,17 +1485,17 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
-                "target_path": "coords:noise_range:line",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
+                "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "long_name": "zero doppler azimuth time at which noise vector applies",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1528,7 +1516,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1539,8 +1527,8 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
-                "target_path": "coords:noise_range:pixel",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
+                "target_path": "coords:noise_range:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1548,13 +1536,12 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "pixel",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "long_name": "line",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
                     },
                     "dimensions": [
-                        "azimuth_time",
-                        "slant_range_time"
+                        "azimuth_time"
                     ]
                 }
             }
@@ -1571,35 +1558,34 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[us]",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
-                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
+                "target_path": "coords:noise_range:pixel",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
                 },
-                "coords_namespace": "noise_range",
                 "transform": {
                     "attributes": {
-                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                        "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "long_name": "pixel",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
                     ]
                 }
             }
@@ -1618,11 +1604,34 @@
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "ground_range"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#noiseRangeLut",
+                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "noise_range",
+                "transform": {
+                    "attributes": {
+                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "dtype": "<f4",
+                        "dimensions": "azimuth_time ground_range"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "ground_range"
                     ]
                 }
             }
@@ -1637,7 +1646,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time at which calibration vector applies",
-                    "dtype": "<M8[us]",
+                    "dtype": "<M8[ns]",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -1831,7 +1840,7 @@
         },
         "types": {
             "datetime": {
-                "name": "datetime64[us]",
+                "name": "datetime64[ns]",
                 "default_value": 0
             },
             "float": {
@@ -2065,14 +2074,14 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sar/v1.0.0/schema.json)"
+            "Text(https://stac-extensions.github.io/sar/v1.2.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productClassDescription",
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",

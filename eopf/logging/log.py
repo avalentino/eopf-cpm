@@ -395,7 +395,6 @@ class EOLogging(object):
         LoggingConfigurationFileIsNotValid
             When a given logging configuration file .conf/.yaml cannot be applied
         """
-        from eopf.exceptions.warnings import LoggingLevelIsNoneStandard
 
         # if not init try to init with defaults
         if not self.default_conf_loaded and self.register_default_conf:
@@ -404,18 +403,10 @@ class EOLogging(object):
         # a default config
         logger = getLogger(name)
         # override the logging level from the cfg file
-        if level and level != NOTSET:
-            if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:
-                raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard",
-                )
+        if level:
             logger.setLevel(level=level)
         elif EOConfiguration().has_value("logging__level"):
             level_str: str = str(EOConfiguration().logging__level).upper()
-            if level_str not in ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]:
-                raise LoggingLevelIsNoneStandard(
-                    "The given log level is register_requested_parameter to a value which is none Python standard",
-                )
             logger.setLevel(level_str)
 
         if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):

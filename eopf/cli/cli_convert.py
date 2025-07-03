@@ -16,7 +16,7 @@ from typing import Any
 
 import click
 
-from eopf import convert
+from eopf import EOConfiguration, convert
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -41,6 +41,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         click.Argument(["target_path"], type=click.Path()),
         click.Option(["--target_format"], type=str, default=ZARR_PRODUCT_FORMAT),
         click.Option(["--mask_and_scale"], type=bool),
+        click.Option(["--mapping-folder"], type=click.Path()),
     ]
     help = (
         "Convert a product to an other format\n\n\n"
@@ -49,6 +50,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         "  target_path = Product to write the result to or directory\n\n"
         "  [--target_format] = specify the target format if directory given (ex: zarr)\n\n"
         "  [--mask_and_scale] = specify mask and scale option (true/false)\n\n"
+        "  [--mapping-folder] = specify alternative mapping folder\n\n"
     )
 
     @staticmethod
@@ -57,6 +59,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         target_path: str,
         target_format: str,
         mask_and_scale: None | bool,
+        mapping_folder: None | str,
     ) -> Any:
         """
 
@@ -66,7 +69,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         target_path
         target_format
         mask_and_scale
-
+        mapping_folder
 
         Returns
         -------
@@ -78,6 +81,8 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         logger.info(f"Target format {target_format}")
         if mask_and_scale is not None:
             logger.info(f"Mask and scale {mask_and_scale}")
+        if mapping_folder is not None:
+            EOConfiguration()["mapping__folder"] = mapping_folder
         try:
             convert(
                 source_path=source_path,

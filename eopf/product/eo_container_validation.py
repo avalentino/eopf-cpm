@@ -1,6 +1,6 @@
 import re
 from logging import Logger
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel
 
@@ -10,6 +10,7 @@ from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
     EOProductModel,
+    check_coherent_dimension_product,
     check_eoproduct_validity,
     check_product_model_validity,
     model_to_product,
@@ -74,6 +75,7 @@ def is_valid_container(
         ValidationMode.STRUCTURE: [check_eocontainer_validity],
         ValidationMode.STAC: [check_stac_validity],
         ValidationMode.MODEL: [check_container_model_validity],
+        ValidationMode.NONE: [],
     }
 
     # try:
@@ -143,55 +145,36 @@ def validate_container_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
 ) -> None:
-    if model.container_type_regex != ".*":
-        if container.container_type is None:
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                "Input container type is None",
-                logger,
-            )
-        elif not re.fullmatch(model.container_type_regex, container.container_type):
-            append_to_anomalies(
-                out_anomalies,
-                "MODEL",
-                f"Wrong container type detected on product '{container.container_type}' "
-                f"doesn't match '{model.container_type_regex}'",
-                logger,
-            )
-    product_regex_matched = []
-    container_regex_matched = []
-    for name, element in container.items():
-        if isinstance(element, EOProduct):
-            found = False
-            if model.sub_products is not None:
-                for name_regex, product_model in model.sub_products.items():
-                    if re.fullmatch(name_regex, name):
-                        found = True
-                        product_regex_matched.append(name_regex)
-                        validate_product_against_model(element, product_model, mode, out_anomalies, logger)
-            if mode == "EXACT" and not found:
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Product '{name}' not matched in model but is in {container.name}",
-                    logger,
-                )
-        if isinstance(element, EOContainer):
-            found = False
-            if model.sub_containers is not None:
-                for name_regex, container_model in model.sub_containers.items():
-                    if re.fullmatch(name_regex, name):
-                        found = True
-                        container_regex_matched.append(name_regex)
-                        validate_container_against_model(element, container_model, mode, out_anomalies, logger)
-            if mode == "EXACT" and not found:
-                append_to_anomalies(
-                    out_anomalies,
-                    "MODEL",
-                    f"Sub-container '{name}' not matched in model but is in {container.name}",
-                    logger,
-                )
+    _validate_container_type(container, model, out_anomalies, logger)
+    product_regex_matched, container_regex_matched = _validate_container_elements(
+        container,
+        model,
+        mode,
+        out_anomalies,
+        logger,
+    )
+    _validate_mandatory_container_elements(
+        container,
+        model,
+        mode,
+        out_anomalies,
+        logger,
+        container_regex_matched,
+        product_regex_matched,
+    )
+    validate_attrs_schema(container, model.attrs_schema, mode, out_anomalies, logger)
+    validate_attrs_list(container, model.attrs, mode, out_anomalies, logger)
+
+
+def _validate_mandatory_container_elements(
+    container: EOContainer,
+    model: EOContainerModel,
+    mode: ModelValidationMode,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+    container_regex_matched: list[str],
+    product_regex_matched: list[str],
+) -> None:
     if mode == "EXACT" or mode == "AT_LEAST":
         if model.sub_products is not None:
             for name_regex, product_model in model.sub_products.items():
@@ -212,8 +195,100 @@ def validate_container_against_model(
                         f"Sub-container regex '{name_regex}' not found in container '{container.name}' while required",
                         logger,
                     )
-    validate_attrs_schema(container, model.attrs_schema, mode, out_anomalies, logger)
-    validate_attrs_list(container, model.attrs, mode, out_anomalies, logger)
+
+
+def _validate_container_elements(
+    container: EOContainer,
+    model: EOContainerModel,
+    mode: ModelValidationMode,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+) -> Tuple[list[str], list[str]]:
+    product_regex_matched: list[str] = []
+    container_regex_matched: list[str] = []
+    for name, element in container.items():
+        if isinstance(element, EOProduct):
+            if not _validate_sub_product(element, model, mode, out_anomalies, logger, name, product_regex_matched):
+                if mode == "EXACT":
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Product '{name}' not matched in model but is in {container.name}",
+                        logger,
+                    )
+        else:
+            if not _validate_sub_container(element, model, mode, out_anomalies, logger, name, container_regex_matched):
+                if mode == "EXACT":
+                    append_to_anomalies(
+                        out_anomalies,
+                        "MODEL",
+                        f"Sub-container '{name}' not matched in model but is in {container.name}",
+                        logger,
+                    )
+    return product_regex_matched, container_regex_matched
+
+
+def _validate_sub_container(
+    container: EOContainer,
+    model: EOContainerModel,
+    mode: ModelValidationMode,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+    name: str,
+    container_regex_matched: list[str],
+) -> bool:
+    found = False
+    if model.sub_containers is not None:
+        for name_regex, container_model in model.sub_containers.items():
+            if re.fullmatch(name_regex, name):
+                found = True
+                container_regex_matched.append(name_regex)
+                validate_container_against_model(container, container_model, mode, out_anomalies, logger)
+    return found
+
+
+def _validate_sub_product(
+    product: EOProduct,
+    model: EOContainerModel,
+    mode: ModelValidationMode,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+    name: str,
+    product_regex_matched: list[str],
+) -> bool:
+    found = False
+    if model.sub_products is not None:
+        for name_regex, product_model in model.sub_products.items():
+            if re.fullmatch(name_regex, name):
+                found = True
+                product_regex_matched.append(name_regex)
+                validate_product_against_model(product, product_model, mode, out_anomalies, logger)
+    return found
+
+
+def _validate_container_type(
+    container: EOContainer,
+    model: EOContainerModel,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Logger,
+) -> None:
+    if model.container_type_regex != ".*":
+        return
+    if container.container_type is None:
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            "Input container type is None",
+            logger,
+        )
+    elif not re.fullmatch(model.container_type_regex, container.container_type):
+        append_to_anomalies(
+            out_anomalies,
+            "MODEL",
+            f"Wrong container type detected on product '{container.container_type}' "
+            f"doesn't match '{model.container_type_regex}'",
+            logger,
+        )
 
 
 def check_container_model_validity(
@@ -292,3 +367,16 @@ def model_to_container(model: EOContainerModel) -> EOContainer:
             result[container_name] = model_to_container(container_constraint)
 
     return result
+
+
+def check_coherent_dimension_container(
+    eo_container: EOContainer,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+
+    for p in eo_container.values():
+        if isinstance(p, EOProduct):
+            check_coherent_dimension_product(p, out_anomalies, logger)
+        else:
+            check_coherent_dimension_container(p, out_anomalies, logger)

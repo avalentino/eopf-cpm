@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 
-from eopf import EOProduct
+from eopf import EOContainer, EOProduct
 from eopf.common.functions_utils import resolve_path_in_dict
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
@@ -51,13 +51,13 @@ class EOQCAttrBase(EOQC):
     attributes: list[str]
 
     # docstr-coverage: inherited
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         res = EOQCPartialCheckResult()
         if len(self.attributes) == 0:
             return EOQCPartialCheckResult(status=True, message="SKIPPED: No attribute to check")
         for attrib_path in self.attributes:
             try:
-                attr_value = resolve_path_in_dict(eoproduct.attrs, attrib_path)
+                attr_value = resolve_path_in_dict(eo_object.attrs, attrib_path)
             except KeyError:
                 res = res + EOQCPartialCheckResult(
                     status=False,
@@ -65,13 +65,13 @@ class EOQCAttrBase(EOQC):
                     f"available in product for check {type(self).__name__}",
                 )
                 continue
-            res = res + self._attr_check(attrib_path, attr_value, eoproduct)
+            res = res + self._attr_check(attrib_path, attr_value, eo_object)
         if res is None:
             return EOQCPartialCheckResult(status=False, message="ERROR: This should not happen")
         return res
 
     @abstractmethod
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         pass
 
 
@@ -98,7 +98,7 @@ class EOQCAttrAvailable(EOQCAttrBase):
 
     """
 
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if value is not None:
             return EOQCPartialCheckResult(
                 status=True,
@@ -143,7 +143,7 @@ class EOQCAttrInRange(EOQCAttrBase):
     max: np.float64
     strict: bool = False
 
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
 
         if self.strict:
             if self.min < np.float64(value) < self.max:
@@ -196,7 +196,7 @@ class EOQCAttrInPossibleValues(EOQCAttrBase):
 
     possible_values: list[str]
 
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if value not in self.possible_values:
             return EOQCPartialCheckResult(
                 status=False,
@@ -235,7 +235,7 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
 
     pattern: str
 
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
 
         if re.fullmatch(self.pattern, value) is None:
             return EOQCPartialCheckResult(
@@ -276,7 +276,7 @@ class EOQCCountAttr(EOQCAttrBase):
 
     expected: int
 
-    def _attr_check(self, attrib_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
 
         if not isinstance(value, (dict, list, set, tuple)):
             return EOQCPartialCheckResult(

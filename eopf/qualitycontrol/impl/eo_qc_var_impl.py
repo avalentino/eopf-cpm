@@ -18,7 +18,7 @@ from typing import Any
 
 import numpy as np
 
-from eopf import EOGroup, EOProduct, EOVariable
+from eopf import EOContainer, EOGroup, EOProduct, EOVariable
 from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 
@@ -48,13 +48,15 @@ class EOQCVarBase(EOQC):
     variables: list[str]
 
     # docstr-coverage: inherited
-    def _check(self, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        if not isinstance(eo_object, EOProduct):
+            raise Exception("Target is not an EOProduct")
         res = EOQCPartialCheckResult()
         if len(self.variables) == 0:
             return EOQCPartialCheckResult(status=True, message="SKIPPED: No variable/group to check")
         for var_path in self.variables:
             try:
-                attr_value = eoproduct[var_path]
+                attr_value = eo_object[var_path]
             except KeyError:
                 res = res + EOQCPartialCheckResult(
                     status=False,
@@ -62,19 +64,19 @@ class EOQCVarBase(EOQC):
                     f"in product for check {type(self).__name__}",
                 )
                 continue
-            res = res + self._var_check(var_path, attr_value, eoproduct)
+            res = res + self._var_check(var_path, attr_value, eo_object)
         if res is None:
             return EOQCPartialCheckResult(status=False, message="ERROR: This should not happen")
         return res
 
     @abstractmethod
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         pass
 
 
 @dataclass
-@EOQCFactory.register_eoqc("var_exists")
-class EOQCVarAvailable(EOQCVarBase):
+@EOQCFactory.register_eoqc("path_exists")
+class EOQCPathAvailable(EOQCVarBase):
     """
     This EOQC checks that the variables/groups are available in the product.
 
@@ -95,7 +97,7 @@ class EOQCVarAvailable(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if value is not None:
             return EOQCPartialCheckResult(
                 status=True,
@@ -140,7 +142,7 @@ class EOQCVarInRange(EOQCVarBase):
     max: np.float64
     strict: bool = False
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if not isinstance(value, EOVariable):
             raise Exception("Target is not an EOVariable")
         if self.strict:
@@ -194,7 +196,7 @@ class EOQCCountVar(EOQCVarBase):
 
     expected: int
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
 
         if not isinstance(value, EOGroup):
             raise Exception("Target is not a group, can't count element")
@@ -234,7 +236,7 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
 
     """
 
-    def _var_check(self, var_path: str, value: Any, eoproduct: EOProduct) -> EOQCPartialCheckResult:
+    def _var_check(self, var_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if not isinstance(value, EOVariable):
             raise Exception("Target is not an EOVariable")
 

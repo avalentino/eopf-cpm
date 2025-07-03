@@ -25,6 +25,7 @@ class FailureMonitorPlugin(SchedulerPlugin):
         stimulus_id: str,
         **kwargs: Any,
     ) -> None:
+        """ """
 
         if finish == "erred":
             exception = kwargs.get("exception", None)

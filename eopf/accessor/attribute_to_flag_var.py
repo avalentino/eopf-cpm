@@ -102,7 +102,7 @@ class FromAttributesToVariableAccessor(EOAccessor):
         self.attr_name = attr_name
         self.index = index
         super().open(mode, chunk_sizes, **kwargs)
-        self.store.open(self._mode, **kwargs)  # type: ignore[union-attr]
+        self.store.open(self._mode, **kwargs)
 
         return self
 

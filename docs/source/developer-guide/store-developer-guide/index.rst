@@ -45,7 +45,8 @@ Adding a new legacy/safe product involves the use of the following eopf-cpm comp
   an EOProduct from these data
 
 .. note::
-Here is the workflow between the various components:
+
+    Here is the workflow between the various components:
 
 .. figure:: ../../_static/mapping_store_accessor.png
   :width: 900

@@ -308,7 +308,7 @@ class ToNumber(EOAbstractSingleValueFormatter):
                     continue
             if data is None:
                 data = literal_eval(xpath_input)
-                data + data, data - data, data * data, data**2, data / data  # type: ignore
+                data + data, data - data, data * data, data**2, data / data
         except ZeroDivisionError:
             return data
         except Exception as e:

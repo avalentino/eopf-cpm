@@ -111,7 +111,7 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
             bounds = list(ds_tile[f"{coord}_bounds"].values)
             for label in ("upper", "lower"):
                 # Ignored type as it doesn't detect that we have upper and lower literal
-                diff = ds[coord].diff(coord, label=label)  # type: ignore
+                diff = ds[coord].diff(coord, label=label)
                 try:
                     distance = diff.sel({coord: ds_tile[coord]})
                 except KeyError:

@@ -20,7 +20,7 @@ import re
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union, cast
 
 import numpy as np
 import xarray as xr
@@ -429,7 +429,9 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             The created n-dimensional array.
         """
         # Evaluate each element in the shape list to an integer
-        evaluated_shape = [ast.literal_eval(dim) if isinstance(dim, str) else dim for dim in shape]
+        evaluated_shape = [
+            int(ast.literal_eval(dim)) if isinstance(dim, str) else int(cast(ast.Constant, dim).value) for dim in shape
+        ]
 
         # Convert all elements to integers if they are not already
         shape_tuple = tuple(int(dim) for dim in evaluated_shape)

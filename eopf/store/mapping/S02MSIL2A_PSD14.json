@@ -2958,6 +2958,7 @@
             "processing:lineage": "Text(IPF L2A processor)",
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-2 processor",
+            "processing:version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
             "processing:level": "Text(L2A)",
             "eo:cloud_cover": "to_float(n1:quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
@@ -3315,7 +3316,7 @@
             "type": "Text(Level-0 Product)",
             "processor": "Text(L0 processor)",
             "facility": "Text(ESA)",
-            "inputs": "Text(Downlinked Stream)",
+            "inputs": "Text(Downlinked Data)",
             "outputs": "Text(S02MSIL0__etc)"
         },
         "Level-1A Product": {
@@ -3369,7 +3370,8 @@
         "Level-2A Product": {
             "type": "Text(Level-2A Product)",
             "processor": "Text(Sentinel-2 IPF)",
-            "version": "Text(???)",
+            "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
+            "time": "n1:General_Info/Product_Info/GENERATION_TIME",
             "facility": "Text(ESA)",
             "adfs": [
                 "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",

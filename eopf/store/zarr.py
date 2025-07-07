@@ -703,10 +703,15 @@ class EOZarrStore(EOProductStore):
                     raise EOStoreProductAlreadyExistsError(
                         f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                     )
-            # TODO : do not remove in case of update ?
             if group_fspath.exists():
-                group_fspath.rm(recursive=True)
-            group_fspath.mkdir()
+                if self._mode in [OpeningMode.UPDATE]:
+                    # do nothing
+                    pass
+                else:
+                    group_fspath.rm(recursive=True)
+                    group_fspath.mkdir()
+            else:
+                group_fspath.mkdir()
             if isinstance(eo_obj, EOProduct):
                 eo_obj.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)

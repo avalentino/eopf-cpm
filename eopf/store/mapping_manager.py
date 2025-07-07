@@ -554,21 +554,21 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
     def _parse_group_metadata(self, group_metadata: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
         """
         Parse group metadata, applying any formatters if needed.
-        
+
         Parameters
         ----------
         group_metadata : dict[str, Any]
             Raw group metadata from mapping configuration
         kwargs : Any
             Additional arguments for formatting
-            
+
         Returns
         -------
         dict[str, Any]
             Parsed group metadata
         """
         parsed_group_metadata = {}
-        
+
         for group_path, metadata in group_metadata.items():
             parsed_metadata = {}
             for key, value in metadata.items():
@@ -581,7 +581,8 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                         if formatter is not None:
                             raw_formatter_parameters = literal_eval(match[2])
                             parsed_formatter_parameters = self._parse_formatter_parameters(
-                                raw_formatter_parameters, None
+                                raw_formatter_parameters,
+                                None,
                             )
                             parsed_metadata[key] = formatter().format(**parsed_formatter_parameters)
                         else:
@@ -590,9 +591,9 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                         parsed_metadata[key] = value
                 else:
                     parsed_metadata[key] = value
-            
+
             parsed_group_metadata[group_path] = parsed_metadata
-        
+
         return parsed_group_metadata
 
     def _get_short_names(self, map: dict[str, Any]) -> list[tuple[str, str]]:
@@ -736,7 +737,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         if product_url is not None:
             self._url = AnyPath.cast(product_url, kwargs=kwargs)
         self._type = product_type
-        
+
         # get the unparsed map from the factory
         try:
             unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(

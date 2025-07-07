@@ -22,25 +22,22 @@ from eopf.store.mapping_manager import EOPFMappingManager
 def test_get_group_metadata_s02msil1c():
     """Test that mapping manager can retrieve group metadata for Sentinel-2 L1C."""
     mapping_manager = EOPFMappingManager()
-    
+
     # Test retrieving group metadata for Sentinel-2 L1C
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
     assert isinstance(group_metadata, dict)
-    
+
     # Check that expected groups are present
     expected_groups = [
         "/measurements",
         "/measurements/reflectance",
         "/measurements/reflectance/r10m",
         "/measurements/reflectance/r20m",
-        "/measurements/reflectance/r60m"
+        "/measurements/reflectance/r60m",
     ]
-    
+
     for group_path in expected_groups:
         assert group_path in group_metadata, f"Missing group: {group_path}"
 
@@ -49,26 +46,23 @@ def test_get_group_metadata_s02msil1c():
 def test_group_metadata_content_validation():
     """Test that group metadata contains expected content structure."""
     mapping_manager = EOPFMappingManager()
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
-    
+
     # Test measurements group metadata
     measurements_metadata = group_metadata.get("/measurements", {})
     assert "description" in measurements_metadata
     assert "eopf_group_type" in measurements_metadata
     assert measurements_metadata["eopf_group_type"] == "measurement_container"
-    
+
     # Test reflectance group metadata
     reflectance_metadata = group_metadata.get("/measurements/reflectance", {})
     assert "description" in reflectance_metadata
     assert "measurement_type" in reflectance_metadata
     assert "resolution_groups" in reflectance_metadata
     assert reflectance_metadata["measurement_type"] == "reflectance"
-    
+
     # Test resolution group metadata
     for res_group in ["r10m", "r20m", "r60m"]:
         res_metadata = group_metadata.get(f"/measurements/reflectance/{res_group}", {})
@@ -83,25 +77,22 @@ def test_group_metadata_content_validation():
 def test_group_metadata_expected_bands():
     """Test that resolution groups contain correct expected bands."""
     mapping_manager = EOPFMappingManager()
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
-    
+
     # Test r10m expected bands
     r10m_metadata = group_metadata.get("/measurements/reflectance/r10m", {})
     expected_r10m_bands = ["b02", "b03", "b04", "b08"]
     actual_r10m_bands = r10m_metadata.get("expected_bands", [])
     assert set(expected_r10m_bands) == set(actual_r10m_bands)
-    
+
     # Test r20m expected bands
     r20m_metadata = group_metadata.get("/measurements/reflectance/r20m", {})
     expected_r20m_bands = ["b05", "b06", "b07", "b8a", "b11", "b12"]
     actual_r20m_bands = r20m_metadata.get("expected_bands", [])
     assert set(expected_r20m_bands) == set(actual_r20m_bands)
-    
+
     # Test r60m expected bands
     r60m_metadata = group_metadata.get("/measurements/reflectance/r60m", {})
     expected_r60m_bands = ["b01", "b09", "b10"]
@@ -113,22 +104,19 @@ def test_group_metadata_expected_bands():
 def test_group_metadata_band_descriptions():
     """Test that resolution groups contain band descriptions."""
     mapping_manager = EOPFMappingManager()
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
-    
+
     # Test r10m band descriptions
     r10m_metadata = group_metadata.get("/measurements/reflectance/r10m", {})
     band_descriptions = r10m_metadata.get("band_descriptions", {})
-    
+
     assert "b02" in band_descriptions
     assert "b03" in band_descriptions
     assert "b04" in band_descriptions
     assert "b08" in band_descriptions
-    
+
     # Check that descriptions contain wavelength information
     assert "490 nm" in band_descriptions["b02"]  # Blue
     assert "560 nm" in band_descriptions["b03"]  # Green
@@ -140,13 +128,10 @@ def test_group_metadata_band_descriptions():
 def test_get_group_metadata_unknown_product_type():
     """Test that get_group_metadata returns None for unknown product types."""
     mapping_manager = EOPFMappingManager()
-    
+
     # Test with non-existent product type
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="UNKNOWN_PRODUCT_TYPE",
-        processing_version="01.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="UNKNOWN_PRODUCT_TYPE", processing_version="01.00")
+
     assert group_metadata is None
 
 
@@ -154,14 +139,14 @@ def test_get_group_metadata_unknown_product_type():
 def test_get_group_metadata_no_group_metadata_section():
     """Test behavior when mapping has no group_metadata section."""
     mapping_manager = EOPFMappingManager()
-    
+
     # Test with a product type that might not have group metadata
     # This should return None gracefully
     group_metadata = mapping_manager.get_group_metadata(
-        product_type="S01GRDH",  # Assuming this doesn't have group metadata yet
-        processing_version="01.00"
+        product_type="S01GRDH",
+        processing_version="01.00",  # Assuming this doesn't have group metadata yet
     )
-    
+
     # Should return None or empty dict, not crash
     assert group_metadata is None or group_metadata == {}
 
@@ -170,17 +155,12 @@ def test_get_group_metadata_no_group_metadata_section():
 def test_parse_group_metadata_method():
     """Test the _parse_group_metadata method directly."""
     mapping_manager = EOPFMappingManager()
-    
+
     # Test with sample group metadata
-    sample_group_metadata = {
-        "/test_group": {
-            "description": "Test group",
-            "test_field": "test_value"
-        }
-    }
-    
+    sample_group_metadata = {"/test_group": {"description": "Test group", "test_field": "test_value"}}
+
     parsed_metadata = mapping_manager._parse_group_metadata(sample_group_metadata)
-    
+
     assert parsed_metadata is not None
     assert "/test_group" in parsed_metadata
     assert parsed_metadata["/test_group"]["description"] == "Test group"
@@ -191,23 +171,20 @@ def test_parse_group_metadata_method():
 def test_group_metadata_conditions_groups():
     """Test that conditions groups have proper metadata."""
     mapping_manager = EOPFMappingManager()
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
-    
+
     # Test conditions group metadata
     conditions_metadata = group_metadata.get("/conditions", {})
     assert "description" in conditions_metadata
     assert "eopf_group_type" in conditions_metadata
-    
+
     # Test geometry group metadata
     geometry_metadata = group_metadata.get("/conditions/geometry", {})
     assert "description" in geometry_metadata
     assert "eopf_group_type" in geometry_metadata
-    
+
     # Test meteorology groups
     ecmwf_metadata = group_metadata.get("/conditions/meteorology/ecmwf", {})
     assert "description" in ecmwf_metadata
@@ -219,18 +196,15 @@ def test_group_metadata_conditions_groups():
 def test_group_metadata_quality_groups():
     """Test that quality groups have proper metadata."""
     mapping_manager = EOPFMappingManager()
-    group_metadata = mapping_manager.get_group_metadata(
-        product_type="S02MSIL1C",
-        processing_version="05.00"
-    )
-    
+    group_metadata = mapping_manager.get_group_metadata(product_type="S02MSIL1C", processing_version="05.00")
+
     assert group_metadata is not None
-    
+
     # Test quality group metadata
     quality_metadata = group_metadata.get("/quality", {})
     assert "description" in quality_metadata
     assert "eopf_group_type" in quality_metadata
-    
+
     # Test quality mask resolution groups
     for res_group in ["r10m", "r20m", "r60m"]:
         quality_res_metadata = group_metadata.get(f"/quality/mask/{res_group}", {})

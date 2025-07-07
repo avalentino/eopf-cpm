@@ -19,14 +19,20 @@
     "group_metadata": {
         "/measurements": {
             "description": "Measurement data groups",
-            "measurement_types": ["reflectance"],
+            "measurement_types": [
+                "reflectance"
+            ],
             "eopf_group_type": "measurement_container",
             "long_name": "Earth observation measurement data container"
         },
         "/measurements/reflectance": {
             "description": "Top-of-Atmosphere reflectance measurements",
             "measurement_type": "reflectance",
-            "resolution_groups": ["r10m", "r20m", "r60m"],
+            "resolution_groups": [
+                "r10m",
+                "r20m",
+                "r60m"
+            ],
             "eopf_group_type": "measurement_group",
             "long_name": "Sentinel-2 MSI Top-of-Atmosphere reflectance measurements",
             "processing_level": "L1C",
@@ -36,7 +42,12 @@
             "description": "10m resolution bands (Blue, Green, Red, NIR)",
             "resolution": "10m",
             "resolution_meters": 10,
-            "expected_bands": ["b02", "b03", "b04", "b08"],
+            "expected_bands": [
+                "b02",
+                "b03",
+                "b04",
+                "b08"
+            ],
             "band_descriptions": {
                 "b02": "Blue (490 nm)",
                 "b03": "Green (560 nm)",
@@ -51,7 +62,14 @@
             "description": "20m resolution bands (Red Edge, SWIR)",
             "resolution": "20m",
             "resolution_meters": 20,
-            "expected_bands": ["b05", "b06", "b07", "b8a", "b11", "b12"],
+            "expected_bands": [
+                "b05",
+                "b06",
+                "b07",
+                "b8a",
+                "b11",
+                "b12"
+            ],
             "band_descriptions": {
                 "b05": "Red Edge 1 (705 nm)",
                 "b06": "Red Edge 2 (740 nm)",
@@ -68,7 +86,11 @@
             "description": "60m resolution bands (Coastal, Water Vapour, Cirrus)",
             "resolution": "60m",
             "resolution_meters": 60,
-            "expected_bands": ["b01", "b09", "b10"],
+            "expected_bands": [
+                "b01",
+                "b09",
+                "b10"
+            ],
             "band_descriptions": {
                 "b01": "Coastal Aerosol (443 nm)",
                 "b09": "Water Vapour (940 nm)",

@@ -46,6 +46,8 @@ def test_local_temp_dir_error_cases(OUTPUT_DIR):
         EOTemporaryFolder()
     EOConfiguration()["temporary__folder"] = "s3://truc/test_s3_temp_dir"
     with pytest.raises(Exception):
+        # this should be NoCredetialsError from botocore
+        # however we want to avoid adding botocore as a direct depency
         EOTemporaryFolder()
 
 

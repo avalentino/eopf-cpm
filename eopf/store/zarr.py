@@ -120,6 +120,7 @@ class EOZarrStore(EOProductStore):
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
         self._delayed_consolidate: bool = False
+        self._consolidate_subgroups: bool = True
         self._compressor: Any = None
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
@@ -257,6 +258,7 @@ class EOZarrStore(EOProductStore):
         mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
         delayed_consolidate: bool = False,
+        consolidate_subgroups: bool = True,
         chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
@@ -323,6 +325,7 @@ class EOZarrStore(EOProductStore):
             self._delayed_writing = delayed_writing
             # Can only be activated if delayed_writing is also on
             self._delayed_consolidate = delayed_consolidate and delayed_writing
+            self._consolidate_subgroups = consolidate_subgroups
             self._compressor = compressor
 
             # get xarray to_zarr kwargs

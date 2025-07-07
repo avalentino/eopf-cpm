@@ -71,7 +71,7 @@ def append_to_anomalies(
     out_anomalies: list[AnomalyDescriptor],
     category: ValidationAnomalyCategories,
     reason: str,
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     out_anomalies.append(
         AnomalyDescriptor(
@@ -79,7 +79,8 @@ def append_to_anomalies(
             reason,
         ),
     )
-    logger.debug(reason)
+    if logger is not None:
+        logger.debug(reason)
 
 
 ############################################
@@ -105,7 +106,7 @@ def validate_attrs_schema(
     attrs_jsonschema: Optional[Dict[str, Any]],
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     if attrs_jsonschema:
         try:
@@ -119,7 +120,7 @@ def validate_attrs_list(
     attrs_constraints: Optional[Dict[str, "AttributeModel"]],
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     if attrs_constraints is not None:
         for attr_name, constraint in attrs_constraints.items():
@@ -143,7 +144,7 @@ def validate_attrs_list(
 def check_stac_validity(
     product: EOProduct | EOContainer,
     out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     """
     Check if the input product has a valid STAC.
@@ -189,7 +190,10 @@ def check_stac_validity(
     check_stac_schemas_validity(stac_discovery_data, extensions, stac_utils_folder, out_anomalies, logger)
 
 
-def extract_stac_extensions(product_stac_dict: Dict[str, Any], logger: Logger) -> Dict[str, Tuple[str, str, str]]:
+def extract_stac_extensions(
+    product_stac_dict: Dict[str, Any],
+    logger: Optional[Logger],
+) -> Dict[str, Tuple[str, str, str]]:
     """
     Check if all mandatory STAC extensions are listed in the stac_extension list
 
@@ -216,7 +220,7 @@ def extract_stac_extensions(product_stac_dict: Dict[str, Any], logger: Logger) -
 def check_stac_mandatory_list(
     product_stac_dict: dict[str, Any],
     out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     for p in MANDATORY_STAC_ATTR:
         try:
@@ -234,7 +238,7 @@ def check_stac_extensions_list(
     product_stac_dict: dict[str, Any],
     extensions: Dict[str, Tuple[str, str, str]],
     out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     for ext in MANDATORY_STAC_EXTENSIONS:
         if ext not in extensions:
@@ -284,7 +288,7 @@ def check_stac_schemas_validity(
     extensions: Dict[str, Tuple[str, str, str]],
     path_to_stac_data: str,
     out_anomalies: List[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     """Check that all elements from the STAC data follow the STAC standards (and STAC extensions)
     Check if STAC metadata of the input product have a valid format
@@ -310,7 +314,7 @@ def validate_against_jsonschema_file(
     extension_file_to_validate: AnyPath,
     attrs_dict: dict[str, Any],
     out_anomalies: list[AnomalyDescriptor],
-    logger: Logger,
+    logger: Optional[Logger],
 ) -> None:
     """
     validate stac dict

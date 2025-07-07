@@ -30,7 +30,7 @@ from pytest_lazyfixture import lazy_fixture
 from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
-from eopf import EOContainer, EOGroup, EOLogging
+from eopf import EOConfiguration, EOContainer, EOGroup, EOLogging
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
     AuxiliaryDataFile,
@@ -76,6 +76,9 @@ class TestAbstractProcessor(EOProcessingUnit):
         mode: Optional[str] = None,
         **kwargs: Any,
     ) -> MappingDataType:  # pragma: no cover
+        shouldbehere = EOConfiguration()["shouldbehere"]
+        if not shouldbehere:
+            raise KeyError("Conf shouldbehere is not here")
         output_product = init_product("")
         output_product.product_type = "FAKEONE"
         output_product.attrs["stac_discovery"]["datatake_type"] = "INS-NOBS"
@@ -134,7 +137,7 @@ class TestAbstractProcessor(EOProcessingUnit):
             {
                 "product:type": "FAKEONE",
                 "processing:version": "04.00",
-                "start_datetime": "2021-01-01T01:01:01",
+                "start_datetime": "2021-01-01T01:01:02",
                 "end_datetime": "2021-01-01T01:01:01",
                 "platform": "S2B",
                 "sat:relative_orbit": 128,

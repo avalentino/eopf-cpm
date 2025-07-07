@@ -48,11 +48,11 @@ repos:
   - exclude: "(?x)^(\n  eopf/store/safe2\\.py\n)$\n"
     id: flake8
   repo: https://github.com/PyCQA/flake8
-  rev: 7.1.0
+  rev: 7.3.0
 - hooks:
   - id: isort
   repo: https://github.com/PyCQA/isort
-  rev: 5.13.2
+  rev: 6.0.1
 - hooks:
   - id: add-trailing-comma
   repo: https://github.com/asottile/add-trailing-comma
@@ -68,26 +68,21 @@ repos:
   rev: cc59b0431a5d072786b59430e9b342b2881064f6
 - hooks:
   - additional_dependencies:
-    - python-multipart >= 0.0.17
-    - cryptography >= 44.0.2
-    - aiohttp >= 3.10.11
-    - aiobotocore >= 2.7.1
-    - certifi >= 2024.07.4
     - pydantic >=2.5.0
-    - tornado >= 6.4.2
     - numcodecs == 0.15.1
     - overrides == 7.7.0
     - Jinja2 ==3.1.6
     - sentineltoolbox >=0.4.0
     - beautifulsoup4 == 4.12.3
     - future == 1.0.0
+    - dacite == 1.9.2
     - dask[distributed] ==2024.5.2
     - dask[array] ==2024.5.2
     - dask_image ==2024.5.2
     - distributed ==2024.5.2
     - xarray ==2024.11.0
     - netcdf4 ==1.7.2
-    - numpy ==2.2.4
+    - numpy >= 2.1.0
     - zarr ==2.18.4
     - fsspec ==2024.5.0
     - lxml ==4.9.4
@@ -125,7 +120,7 @@ repos:
     exclude: "(?x)^(\n  tests/.*|docs/.*|scripts/.*\n)$\n"
     id: mypy
   repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v1.10.0
+  rev: v1.16.1
 - hooks:
   - entry: ./pre-commit-hook/check-print.sh
     exclude: "(?x)^(\n  eopf/product/eo_object.py\n)$\n"

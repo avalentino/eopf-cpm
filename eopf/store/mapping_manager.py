@@ -397,6 +397,15 @@ class EOPFAbstractMappingManager(ABC):
         **kwargs: Any,
     ) -> Optional[list[tuple[str, str]]]: ...
 
+    @abstractmethod
+    def get_group_metadata(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[dict[str, dict[str, Any]]]: ...
+
 
 class EOPFMappingManager(EOPFAbstractMappingManager):
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
@@ -536,7 +545,55 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         parsed_data_mapping = self._parse_data_mapping(data_mapping, **kwargs)
         parsed_map["data_mapping"] = parsed_data_mapping
 
+        # Parse group metadata if present
+        if "group_metadata" in parsed_map:
+            parsed_map["group_metadata"] = self._parse_group_metadata(parsed_map["group_metadata"], **kwargs)
+
         return parsed_map
+
+    def _parse_group_metadata(self, group_metadata: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        """
+        Parse group metadata, applying any formatters if needed.
+        
+        Parameters
+        ----------
+        group_metadata : dict[str, Any]
+            Raw group metadata from mapping configuration
+        kwargs : Any
+            Additional arguments for formatting
+            
+        Returns
+        -------
+        dict[str, Any]
+            Parsed group metadata
+        """
+        parsed_group_metadata = {}
+        
+        for group_path, metadata in group_metadata.items():
+            parsed_metadata = {}
+            for key, value in metadata.items():
+                if isinstance(value, str):
+                    # Apply formatters if needed (similar to _parse_map_values)
+                    match = re.match(self.FORMATTER_PATTERN, value)
+                    if match:
+                        formatter_name: str = match[1]
+                        formatter = self._mapping_formatter_factory.get_formmater(formatter_name)
+                        if formatter is not None:
+                            raw_formatter_parameters = literal_eval(match[2])
+                            parsed_formatter_parameters = self._parse_formatter_parameters(
+                                raw_formatter_parameters, None
+                            )
+                            parsed_metadata[key] = formatter().format(**parsed_formatter_parameters)
+                        else:
+                            parsed_metadata[key] = value
+                    else:
+                        parsed_metadata[key] = value
+                else:
+                    parsed_metadata[key] = value
+            
+            parsed_group_metadata[group_path] = parsed_metadata
+        
+        return parsed_group_metadata
 
     def _get_short_names(self, map: dict[str, Any]) -> list[tuple[str, str]]:
         short_names: list[tuple[str, str]] = list()
@@ -646,5 +703,56 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
             short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
             return short_names
+        else:
+            return None
+
+    def get_group_metadata(
+        self,
+        product_url: Optional[Union[AnyPath, str]] = None,
+        product_type: Optional[str] = None,
+        processing_version: Optional[str] = None,
+        **kwargs: Any,
+    ) -> Optional[dict[str, dict[str, Any]]]:
+        """
+        Retrieve group metadata from the mapping configuration.
+
+        Parameters
+        ----------
+        product_url : Optional[Union[AnyPath, str]]
+            path to the product, needed for the find formatters in the mapping
+        product_type: Optional[str] = None
+            the type of the product
+        processing_version: Optional[str] = None
+            the processing_version of the product_type
+        kwargs:
+            kwargs relevant to AnyPath
+
+        Returns
+        -------
+        Optional[dict[str, dict[str, Any]]]
+            Dictionary mapping group paths to their metadata
+        """
+        # retrieve the product name from the path
+        if product_url is not None:
+            self._url = AnyPath.cast(product_url, kwargs=kwargs)
+        self._type = product_type
+        
+        # get the unparsed map from the factory
+        try:
+            unparsed_map: dict[str, Any] | None = self._mapping_factory.get_mapping(
+                product_path=self._url,
+                product_type=product_type,
+                processing_version=processing_version,
+            )
+        except MappingMissingError:
+            unparsed_map = None
+
+        if unparsed_map is not None and "group_metadata" in unparsed_map:
+            self._map = unparsed_map
+            # Parse only the group metadata section, not the entire map
+            # to avoid issues with formatters that require product URLs
+            group_metadata = unparsed_map["group_metadata"]
+            parsed_group_metadata = self._parse_group_metadata(group_metadata, **kwargs)
+            return parsed_group_metadata
         else:
             return None

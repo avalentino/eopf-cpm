@@ -77,7 +77,7 @@ def convert(
 
     Returns
     -------
-    None
+    EOProduct | EOContainer
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
     source_store_class: Optional[type[EOProductStore]] = None
@@ -101,7 +101,7 @@ def convert(
     # Check if a dask client is already available, if not create default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
-        LOGGER.info("MultiThread Convert enabled")
+        LOGGER.debug("MultiThread Convert enabled")
         try:
             client = get_client()
             if client is None:

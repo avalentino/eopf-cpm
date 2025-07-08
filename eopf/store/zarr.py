@@ -384,6 +384,32 @@ class EOZarrStore(EOProductStore):
             return UNKNOWN_CATEGORY
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
+        """
+        Loads an EOProduct or EOContainer and returns it
+
+        Parameters
+        ----------
+        name: Optional[str]
+            name of the EOProduct or EOContainer loaded
+            default None, the EOProduct name is determined from disk storage
+        kwargs:
+            open_kwargs: kwargs passed to store open function
+            eop_kwargs: EOProduct init kwargs
+            eoc_kwargs: EOContainer init kwargs
+
+        Raises
+        -------
+        NotImplementedError
+        StoreLoadFailure
+
+        Note
+        -------
+        There is no need to call open function before load, load will do it automatically and pass the open_kwargs
+
+        Returns
+        -------
+        EOProduct | EOContainer
+        """
         try:
             open_kwargs = kwargs.get("open_kwargs", {})
             eop_kwargs = kwargs.pop("eop_kwargs", {})
@@ -957,6 +983,6 @@ class EOZarrStore(EOProductStore):
             except Exception as e:
                 # Log a warning with coord_name if provided, or just var_name
                 if coord_name:
-                    self.LOGGER.warning(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
+                    self.LOGGER.debug(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
                 else:
-                    self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
+                    self.LOGGER.debug(f"isnan failed on var: {var_name} due to: {e}")

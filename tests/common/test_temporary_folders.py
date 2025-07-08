@@ -16,7 +16,6 @@ import gc
 import os.path
 import time
 
-import botocore
 import pytest
 
 from eopf import EOConfiguration
@@ -46,7 +45,9 @@ def test_local_temp_dir_error_cases(OUTPUT_DIR):
     with pytest.raises(ValueError):
         EOTemporaryFolder()
     EOConfiguration()["temporary__folder"] = "s3://truc/test_s3_temp_dir"
-    with pytest.raises(botocore.exceptions.NoCredentialsError):
+    with pytest.raises(Exception):
+        # this should be NoCredetialsError from botocore
+        # however we want to avoid adding botocore as a direct depency
         EOTemporaryFolder()
 
 

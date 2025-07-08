@@ -826,7 +826,7 @@ class EOSafeStore(EOProductStore):
                     self._original_url = (
                         self.url
                     )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                    self.url = AnyPath.cast(self.url.get(recursive=True))
+                    self._url = AnyPath.cast(self.url.get(recursive=True))
 
                 # Extract internal data structures
                 self._extract_internal_data_structures()

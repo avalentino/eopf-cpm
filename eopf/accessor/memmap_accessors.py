@@ -177,7 +177,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variables if parameters value match
 
@@ -363,7 +363,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variable with an array containing either one array
         or one value for each packet of each file
@@ -539,7 +539,7 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "EOObject":  # type: ignore
+    def get_data(self, key: str, **kwargs: Any) -> "EOObject":
         """
         This method is used to return eo_variable with an array containing either one array or one value for each packet
 

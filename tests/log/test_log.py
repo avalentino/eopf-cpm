@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import logging
-from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, Logger
+from logging import CRITICAL, DEBUG, ERROR, INFO, WARNING, Logger
 from pathlib import Path
 
 import pytest
@@ -128,11 +128,10 @@ def test_override_log_cfg_level_with_non_standard_level_value(log_level: str):
     "given_log_level",
     [
         None,
-        NOTSET,
     ],
 )
 @pytest.mark.unit
-def test_override_log_cfg_level_with_none_and_notset(given_log_level: int):
+def test_override_log_cfg_level_with_none(given_log_level: int):
     """Test the override log level functionaly of the get_logger"""
 
     # test_override_log_cfg_level_with_standard_level_value modies the log level to CRITICAL

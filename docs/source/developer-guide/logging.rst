@@ -11,10 +11,6 @@ eopf-cpm provides 2 logging configurations *default.json* and *file.json*. Never
 his own configuration. :py:class:`~eopf.logging.log.EOLogging` is available in the
 :py:mod:`eopf.logging` module.
 
-The main logging level parameter is EOConfiguration().logging__level to set the overall eopf logging level.
-For Dask loggers you can use EOConfiguration().logging__dask_level that will set the level to all the distributed/dask
-
-
 Let's see how to configure eopf-cpm logging.
 
 The main steps are:
@@ -59,27 +55,22 @@ eopf-cpm provides a default logging configuration that you can find on path ``<e
 This default configuration is given as an example and can be used for developing purposes (you are free to modify and extend it as you please).
 However, it shall not be used in operational environment (as it just displays the log to *stdout*).
 
-By default, the EOLogging (singleton that you will instantiate in your code to set the logging configuration) will not use them.
-
-- If you want to activate the use of the default configuration file (``<eopf_cpm_install_folder>/logging/conf/default.json``),
-  use this line in your code:
-
-  .. jupyter-execute::
-
-     EOLogging().enable_default_conf()
-
-  or use EOConfiguration().logging__load_default = true
-
-  EOLogging will then call :py:meth:`~eopf.logging.log.EOLogging.get_default_cfg_dir` in order to search for available configurations files with ``.json`` or ``.yaml`` extensions.
+By default, the EOLogging (singleton that you will instantiate in your code to set the logging configuration) will call
+:py:meth:`~eopf.logging.log.EOLogging.get_default_cfg_dir` in order to search for available configurations files with ``.json`` or ``.yaml`` extensions.
 The default folder is ``<eopf_cpm_install_folder>/logging/conf/``.
 
-- To deactivate it use:
+- If you want to deactivate the use of the default configuration file (``<eopf_cpm_install_folder>/logging/conf/default.json``),
+  use this line in your code:
 
   .. jupyter-execute::
 
      EOLogging().disable_default_conf()
 
-  or use EOConfiguration().logging__load_default = false
+- To reactivate it use:
+
+  .. jupyter-execute::
+
+     EOLogging().enable_default_conf()
 
 - If you want to change the default configuration folder, apply **one** of the following:
 

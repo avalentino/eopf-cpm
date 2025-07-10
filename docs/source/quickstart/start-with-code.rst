@@ -8,8 +8,6 @@ Let's now start to use the basic functionalities of eopf-cpm:
 
 The main steps are:
 
-#. Setup your configuration
-
 #. Create your first product (:py:class:`~eopf.product.eo_product.EOProduct`) and fill it with groups
    (:py:class:`~eopf.product.eo_group.EOGroup`) and variables (:py:class:`~eopf.product.eo_variable.EOVariable`)
 
@@ -23,17 +21,6 @@ The main steps are:
 
 #. Use an existing processor with your product
 
-Setup the configuration
--------------------------
-
-Before anything let's setup the various cpm :
-
-.. jupyter-execute::
-
-   from eopf import EOConfiguration
-
-   EOConfiguration().logging__level = "DEBUG"
-   EOConfiguration().logging__dask_level = "DEBUG"
 
 Create your first product
 -------------------------

@@ -84,13 +84,12 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
         try:
-            product, name = convert(
+            convert(
                 source_path=source_path,
                 target_path=target_path,
                 mask_and_scale=mask_and_scale,
                 target_format=target_format,
             )
-            logger.info(f"Converted to {name}")
         except Exception as e:
             logger.error("Error while converting product")
             logger.error(f"{e}")

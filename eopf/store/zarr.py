@@ -39,7 +39,9 @@ from eopf.common.constants import (
     OpeningMode,
 )
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
+from eopf.daskconfig import dask_utils
 from eopf.daskconfig.dask_utils import FutureLike
 from eopf.exceptions.errors import (
     EOGroupReadError,
@@ -52,15 +54,12 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.eo_container import EOContainer
+from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-
-from ..common.type_utils import Chunk
-from ..daskconfig import dask_utils
-from ..product.eo_container import EOContainer
-from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 

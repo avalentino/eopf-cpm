@@ -64,7 +64,7 @@ class ToLowerStr(EOAbstractListValuesFormatter):
     name = "to_str_lower"
 
     # docstr-coverage: inherited
-    def _format(self, xpath_input: List[str]) -> str:
+    def _format(self, xpath_input: List[str]) -> list[str] | str:
         """Convert input to string
 
         Parameters
@@ -82,8 +82,10 @@ class ToLowerStr(EOAbstractListValuesFormatter):
             When formatting can not be carried out
         """
         try:
-            if isinstance(xpath_input, list) and len(xpath_input) == 1:
-                return str(xpath_input[0]).lower()
+            if isinstance(xpath_input, list):
+                if len(xpath_input) == 1:
+                    return str(xpath_input[0]).lower()
+                return [str(x).lower() for x in xpath_input]
             else:
                 return str(xpath_input).lower()
         except Exception as e:

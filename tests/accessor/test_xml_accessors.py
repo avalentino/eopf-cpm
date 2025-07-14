@@ -388,6 +388,8 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
                 "velocity": {"x": 529.833647, "y": 1553.517139, "z": 7366.523391},
             },
         }
+        print(expected_ephemeris)
+        print(conditions_metadata["ephemeris"])
         assert conditions_metadata["ephemeris"] == expected_ephemeris
         assert conditions_metadata
         from datetime import datetime
@@ -476,6 +478,21 @@ def test_write_manifest(EMBEDED_TEST_DATA_FOLDER, OUTPUT_DIR):
             )
             pass
     assert os.path.exists(output_file)
+
+
+@pytest.mark.unit
+def test_to_str_lower_list(EMBEDED_TEST_DATA_FOLDER):
+    manifest_filename = os.path.join(EMBEDED_TEST_DATA_FOLDER, "to_lower_test.xml")
+    manifest_accessor = XMLManifestAccessor(manifest_filename)
+    config = {
+        "namespaces": {},
+        "mapping": {"truc": "data", "machin": "to_str_lower(data)", "much": "to_str_lower(plop)"},
+    }
+    with open_accessor(manifest_accessor, **config):
+        eog = manifest_accessor[""]
+        assert eog.attrs["truc"] == ["A", "B"]
+        assert eog.attrs["machin"] == ["a", "b"]
+        assert eog.attrs["much"] == "c"
 
 
 """

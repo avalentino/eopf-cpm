@@ -5,7 +5,6 @@
         "processing_version": "001"
     },
     "chunk_sizes": {
-        "Time": 4096,
         "time": 4096,
         "echo_sample_ind": 128
     },
@@ -29,7 +28,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -57,7 +56,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -86,7 +85,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -115,7 +114,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -144,7 +143,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -172,7 +171,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -200,7 +199,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -228,7 +227,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -256,7 +255,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -284,7 +283,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -312,7 +311,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -342,7 +341,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -372,7 +371,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -401,7 +400,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -430,7 +429,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -459,7 +458,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -488,7 +487,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -516,7 +515,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -544,7 +543,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -572,7 +571,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -601,7 +600,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time",
+                        "time",
                         "max_multi_stack_ind"
                     ],
                     "safe": [
@@ -631,7 +630,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -659,7 +658,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -687,7 +686,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -714,7 +713,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -741,7 +740,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -769,7 +768,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -799,7 +798,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -829,7 +828,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -859,7 +858,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -889,7 +888,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -917,7 +916,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -945,7 +944,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -972,7 +971,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1001,7 +1000,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1030,7 +1029,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1059,7 +1058,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1122,7 +1121,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1151,7 +1150,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1180,7 +1179,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1209,7 +1208,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1238,7 +1237,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1267,7 +1266,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1295,7 +1294,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1323,7 +1322,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1351,7 +1350,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1379,7 +1378,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1407,7 +1406,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1435,7 +1434,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1467,7 +1466,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1494,7 +1493,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1526,7 +1525,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1553,7 +1552,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1580,7 +1579,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1607,7 +1606,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1634,7 +1633,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1661,7 +1660,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1688,7 +1687,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1717,7 +1716,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1746,7 +1745,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1775,7 +1774,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1803,7 +1802,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1831,7 +1830,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1861,7 +1860,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1893,7 +1892,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -1925,7 +1924,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -1957,7 +1956,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -1989,7 +1988,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2021,7 +2020,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2053,7 +2052,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2081,7 +2080,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2109,7 +2108,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2137,7 +2136,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2153,7 +2152,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2178,7 +2177,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2203,7 +2202,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2228,7 +2227,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2253,7 +2252,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2278,7 +2277,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2303,7 +2302,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2328,7 +2327,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2353,7 +2352,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2378,7 +2377,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2403,7 +2402,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2428,7 +2427,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2468,7 +2467,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2499,7 +2498,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2515,7 +2514,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2540,7 +2539,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2565,7 +2564,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -2590,7 +2589,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2615,7 +2614,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2640,7 +2639,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2665,7 +2664,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2690,7 +2689,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2715,7 +2714,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2740,7 +2739,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2765,7 +2764,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2790,7 +2789,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2827,7 +2826,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -2855,7 +2854,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2884,7 +2883,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2944,7 +2943,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -2972,7 +2971,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3004,7 +3003,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3036,7 +3035,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3064,7 +3063,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3092,7 +3091,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3120,7 +3119,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3148,7 +3147,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3176,7 +3175,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3204,7 +3203,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3232,7 +3231,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3260,7 +3259,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3288,7 +3287,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3316,7 +3315,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3344,7 +3343,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3376,7 +3375,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3408,7 +3407,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3436,7 +3435,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3464,7 +3463,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3493,7 +3492,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3522,7 +3521,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3551,7 +3550,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3580,7 +3579,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3609,7 +3608,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -3636,7 +3635,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3663,7 +3662,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3690,7 +3689,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3717,7 +3716,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3745,7 +3744,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3773,7 +3772,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3801,7 +3800,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3829,7 +3828,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3856,7 +3855,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3885,7 +3884,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3914,7 +3913,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -3943,7 +3942,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -3972,7 +3971,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4001,7 +4000,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4030,7 +4029,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4059,7 +4058,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4088,7 +4087,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4117,7 +4116,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4144,7 +4143,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4171,7 +4170,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4198,7 +4197,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4225,7 +4224,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4252,7 +4251,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4284,7 +4283,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4316,7 +4315,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4349,7 +4348,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4382,7 +4381,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4412,7 +4411,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4438,7 +4437,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4464,7 +4463,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4493,7 +4492,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4522,7 +4521,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4550,7 +4549,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4578,7 +4577,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4607,7 +4606,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4636,7 +4635,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4664,7 +4663,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4692,7 +4691,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4720,7 +4719,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4748,7 +4747,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4776,7 +4775,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4804,7 +4803,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4832,7 +4831,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4861,7 +4860,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4890,7 +4889,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -4918,7 +4917,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -4946,7 +4945,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -4975,7 +4974,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5004,7 +5003,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5031,7 +5030,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5060,7 +5059,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5089,7 +5088,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5118,7 +5117,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5147,7 +5146,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5176,7 +5175,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5208,7 +5207,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5235,7 +5234,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5267,7 +5266,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5295,7 +5294,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5327,7 +5326,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5359,7 +5358,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5391,7 +5390,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5421,7 +5420,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5451,7 +5450,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5479,7 +5478,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5507,7 +5506,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5535,7 +5534,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5563,7 +5562,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5591,7 +5590,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5620,7 +5619,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5649,7 +5648,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5678,7 +5677,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5708,7 +5707,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5738,7 +5737,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5768,7 +5767,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5795,7 +5794,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5822,7 +5821,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5849,7 +5848,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5877,7 +5876,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5905,7 +5904,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -5933,7 +5932,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -5962,7 +5961,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -5991,7 +5990,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6020,7 +6019,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6047,7 +6046,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time",
+                        "time",
                         "max_multi_stack_ind"
                     ],
                     "safe": [
@@ -6078,7 +6077,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6107,7 +6106,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6136,7 +6135,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6165,7 +6164,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6197,7 +6196,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6229,7 +6228,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6261,7 +6260,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6288,7 +6287,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6315,7 +6314,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6343,7 +6342,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6371,7 +6370,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6399,7 +6398,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6429,7 +6428,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6459,7 +6458,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6489,7 +6488,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6520,7 +6519,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6551,7 +6550,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6582,7 +6581,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6613,7 +6612,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6644,7 +6643,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6675,7 +6674,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6702,7 +6701,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6729,7 +6728,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6756,7 +6755,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6784,7 +6783,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6812,7 +6811,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6840,7 +6839,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6868,7 +6867,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6896,7 +6895,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -6924,7 +6923,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -6953,7 +6952,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -6982,7 +6981,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7011,7 +7010,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7040,7 +7039,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7069,7 +7068,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7098,7 +7097,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7126,7 +7125,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7153,7 +7152,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7182,7 +7181,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7214,7 +7213,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7242,7 +7241,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7270,7 +7269,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7298,7 +7297,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7326,7 +7325,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7353,7 +7352,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7380,7 +7379,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7408,7 +7407,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7439,7 +7438,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7470,7 +7469,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7501,7 +7500,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7528,7 +7527,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7555,7 +7554,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7582,7 +7581,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7610,7 +7609,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7638,7 +7637,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -7666,7 +7665,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7695,7 +7694,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7724,7 +7723,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7753,7 +7752,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7784,7 +7783,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7811,7 +7810,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7839,7 +7838,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7870,7 +7869,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7897,7 +7896,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7925,7 +7924,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -7954,7 +7953,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -7983,7 +7982,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8012,7 +8011,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8022,13 +8021,13 @@
             "coords_namespace": "conditions_20_plrm_ku"
         },
         {
-            "target_path": "coords:conditions_01:Time",
+            "target_path": "coords:conditions_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8043,13 +8042,13 @@
             }
         },
         {
-            "target_path": "coords:measurements_01:Time",
+            "target_path": "coords:measurements_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8064,13 +8063,13 @@
             }
         },
         {
-            "target_path": "coords:quality_01:Time",
+            "target_path": "coords:quality_01:time",
             "source_path": "enhanced_measurement.nc:time_01",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8085,13 +8084,13 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_c:Time",
+            "target_path": "coords:conditions_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8107,13 +8106,13 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_plrm_ku:Time",
+            "target_path": "coords:conditions_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8129,13 +8128,13 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_c:Time",
+            "target_path": "coords:measurements_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8151,13 +8150,13 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_plrm_ku:Time",
+            "target_path": "coords:measurements_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8173,13 +8172,13 @@
             }
         },
         {
-            "target_path": "coords:quality_20_c:Time",
+            "target_path": "coords:quality_20_c:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8195,13 +8194,13 @@
             }
         },
         {
-            "target_path": "coords:quality_20_plrm_ku:Time",
+            "target_path": "coords:quality_20_plrm_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_c",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8217,13 +8216,13 @@
             }
         },
         {
-            "target_path": "coords:conditions_20_ku:Time",
+            "target_path": "coords:conditions_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8239,13 +8238,13 @@
             }
         },
         {
-            "target_path": "coords:measurements_20_ku:Time",
+            "target_path": "coords:measurements_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8261,13 +8260,13 @@
             }
         },
         {
-            "target_path": "coords:quality_20_ku:Time",
+            "target_path": "coords:quality_20_ku:time",
             "source_path": "enhanced_measurement.nc:time_20_ku",
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8302,7 +8301,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8331,7 +8330,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8360,7 +8359,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8389,7 +8388,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8418,7 +8417,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8434,7 +8433,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8454,7 +8453,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8474,7 +8473,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8494,7 +8493,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8514,7 +8513,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8534,7 +8533,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8554,7 +8553,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8574,7 +8573,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8594,7 +8593,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8614,7 +8613,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8634,7 +8633,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8654,7 +8653,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8674,7 +8673,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8695,7 +8694,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8716,7 +8715,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -8737,7 +8736,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8758,7 +8757,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8779,7 +8778,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8800,7 +8799,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8821,7 +8820,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8842,7 +8841,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8863,7 +8862,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8884,7 +8883,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8905,7 +8904,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -8926,7 +8925,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8946,7 +8945,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8966,7 +8965,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -8986,7 +8985,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -9006,7 +9005,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -9026,7 +9025,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -9046,7 +9045,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -9066,7 +9065,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -9086,7 +9085,7 @@
             "transform": {
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -9117,7 +9116,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9144,7 +9143,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9173,7 +9172,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time",
+                        "time",
                         "echo_sample_ind"
                     ],
                     "safe": [
@@ -9204,7 +9203,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time",
+                        "time",
                         "wf_sample_ind"
                     ],
                     "safe": [
@@ -9235,7 +9234,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time",
+                        "time",
                         "echo_sample_ind"
                     ],
                     "safe": [
@@ -9264,7 +9263,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -9292,7 +9291,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_c"
@@ -9320,7 +9319,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_20_ku"
@@ -9349,7 +9348,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9378,7 +9377,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9425,7 +9424,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9455,7 +9454,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9488,7 +9487,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9521,7 +9520,7 @@
                 },
                 "dimensions": {
                     "eopf": [
-                        "Time"
+                        "time"
                     ],
                     "safe": [
                         "time_01"
@@ -9581,7 +9580,7 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(sral)",
+            "instrument": "Text(slstr)",
             "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [

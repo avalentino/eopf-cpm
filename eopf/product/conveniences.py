@@ -131,11 +131,7 @@ def get_default_file_name_no_extension(
             )
     # get the product type
     if product_type is None or product_type == "":
-        try:
-            product_type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-        except KeyError:
-            # TMP FIX for sentineltoolbox
-            product_type = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
+        product_type = attributes_dict["stac_discovery"]["properties"]["product:type"]
         if product_type is None:
             raise StoreMissingAttr("Missing product type and product:type attributes")
     else:
@@ -158,9 +154,6 @@ def get_default_file_name_no_extension(
     timeline_tag = "X"
     if "product:timeliness_category" in attributes_dict_properties:
         timeliness_category = attributes_dict_properties["product:timeliness_category"]
-    elif "eopf:timeline" in attributes_dict_properties:
-        # TMP FIX for sentineltoolbox
-        timeliness_category = attributes_dict_properties["eopf:timeline"]
     else:
         raise StoreMissingAttr("Missing product:timeliness / eopf:timeline attr")
     if timeliness_category in ["NR", "NRT", "NRT-3h"]:

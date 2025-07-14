@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import contextlib
-from shutil import rmtree
 from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, Optional, Tuple, Union
 
@@ -115,12 +114,6 @@ def convert(
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
 
-        # TMP FIX sentineltoolbox does not support s3 access
-        is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
-
-        # TMP FIX sentineltoolbox does not support zip files
-        is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
-
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" in source_store_kwargs:
             mask_and_scale = source_store_kwargs.pop("mask_and_scale")
@@ -175,12 +168,6 @@ def convert(
         target_store.close()
 
         LOGGER.info("Conversion finished")
-
-        # TMP FIX sentineltoolbox does not support zip files
-        if is_remote:
-            rmtree(tmp_download_dir)
-        if is_zip:
-            rmtree(tmp_unzip_dir)
 
         return eop, product_name
 

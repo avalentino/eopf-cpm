@@ -143,6 +143,8 @@ class EOZarrStore(EOProductStore):
             cur_var = dataset[var_name]
             cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
             if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
+                if "time" in cur_var.dims:
+                    continue
                 xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 # for some reason decode_cf removes coordinates atrribute
                 # which we need to correctly assign secondary coords

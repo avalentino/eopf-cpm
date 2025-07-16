@@ -51,7 +51,7 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
-from eopf.formatting.xml_formatters import ToProcessingHistory
+from eopf.formatting.xml_formatters import ToProcessingHistory, ToProcessingHistoryS03
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -935,6 +935,10 @@ class XMLManifestAccessor(EOAccessor):
         if self._parsed_xml is None:
             raise AttributeError("Document should be parsed")
 
+        try:
+            attributes_dict.items()
+        except:
+            breakpoint()
         for key, value in attributes_dict.items():
             if key == "id":
                 try:
@@ -1180,6 +1184,15 @@ class XMLManifestAccessor(EOAccessor):
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
             elif formatter_name == ToProcessingHistory.name:
+                return formatter.format(
+                    (
+                        self._get_single_xml_raw_data(xpath),
+                        self._namespaces,
+                        self._product_name,
+                        self.url.path,
+                    ),
+                )
+            elif formatter_name == ToProcessingHistoryS03.name:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),

@@ -3371,7 +3371,7 @@
             "type": "Text(Level-2A Product)",
             "processor": "Text(Sentinel-2 IPF)",
             "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
-            "time": "n1:General_Info/Product_Info/GENERATION_TIME"
+            "time": "n1:General_Info/Product_Info/GENERATION_TIME",
             "facility": "Text(ESA)",
             "adfs": [
                 "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",

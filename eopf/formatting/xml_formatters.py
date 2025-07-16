@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 from re import search
-from typing import Any, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import lxml.etree
 import numpy
@@ -253,6 +253,111 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             accu,
         )
         return accu
+
+
+class ToProcessingHistoryS03(EOAbstractXMLFormatter):
+    # docstr-coverage: inherited
+    name = "to_processing_history_s03"
+
+    def get_attr(self, node: Any, path: str) -> Any:
+        try:
+            childs = node.xpath(path, namespaces=self.namespaces)
+        except lxml.etree.XPathEvalError:
+            childs = []
+            self._logger.warning("The product history is probaly missing namespaces.")
+        if len(childs) > 0:
+            return str(childs[0])
+        else:
+            return None
+
+    def retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
+
+        node_data: Dict[str, Any] = dict()
+        try:
+            processor = self.get_attr(
+                node,
+                f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@name",
+            )
+            if processor is not None:
+                node_data["processor"] = processor
+            version = self.get_attr(
+                node,
+                f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@version",
+            )
+            if version is not None:
+                node_data["version"] = version
+            facility = self.get_attr(node, f"{self.safe_namespace}:facility/@name")
+            if facility is not None:
+                node_data["facility"] = facility
+            facility = self.get_attr(node, f"{self.safe_namespace}:facility/@organisation")
+            if facility is not None:
+                node_data["facility"] = facility
+            if "stop" in node.keys():
+                node_data["time"] = node.attrib["stop"]
+            adfs = []
+            adfs_roles_to_extract = [
+                "L0PP Granule",
+                "Time Correlation File",
+                "FOS Orbit file (Restitued)",
+                "Reference Orbit Scenario File",
+                "Orbit File",
+            ]
+            for child_node in node.getchildren():  # type: ignore
+                if "role" in child_node.keys() and child_node.attrib["role"] in adfs_roles_to_extract:
+                    adfs.append(child_node.attrib["name"])
+            if len(adfs) > 0:
+                node_data["adfs"] = adfs
+            if "outputLevel" in node.keys():
+                output_level = str(node.attrib["outputLevel"])
+            if "name" in node.keys():
+                node_data["type"] = node.attrib["name"]
+        except Exception as err:
+            self._logger.error(f"Can not extract processing node data due to: {err}")
+
+        return node_data, output_level
+
+    def parse_xml_history(self, node: lxml.etree._Element, output_level: str = "UNDEFINED") -> None:
+        # only nodes which have processing are of interest
+        # we filter by outputLevel not to add the processing for each adf
+        if node.tag.endswith("processing") and "outputLevel" in node.keys():
+            # extract data only from processing nodes
+
+            cur_node_data, output_level = self.retrieve_node_data(node, output_level=output_level)
+            output_level_name = f"Level-{output_level} Product"
+            if output_level_name in self.data.keys():
+                self.data[output_level_name].append(cur_node_data)
+            else:
+                self.data[output_level_name] = [cur_node_data]
+
+        for child_node in node.getchildren():  # type: ignore
+            # parse children
+            self.parse_xml_history(child_node, output_level)
+
+    def _format(self, packed_data) -> Any:  # type: ignore
+        """
+
+        Parameters
+        ----------
+        input: Any
+            input
+
+        Returns
+        ----------
+        Any:
+            Returns the input
+        """
+        xml_node, self.namespaces, product_name, url = packed_data
+
+        # S1 namespaces differs from S2 and S4
+        s1_rex = r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*"
+        if search(s1_rex, url):
+            self.safe_namespace = "safe"
+        else:
+            self.safe_namespace = "sentinel-safe"
+
+        self.data: Dict[str, Any] = dict()
+        self.parse_xml_history(xml_node)
+        return self.data
 
 
 class ToBoolInt(EOAbstractSingleValueFormatter):

@@ -190,7 +190,7 @@
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "constellation": "Text(sentinel-3)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(slstr)",
+            "instruments": "Text(slstr)",
             "providers": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:resource[@role='L0 Product']/sentinel-safe:processing/sentinel-safe:facility/@name)",

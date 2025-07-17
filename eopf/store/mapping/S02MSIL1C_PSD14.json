@@ -2283,7 +2283,7 @@
             "end_datetime": "n1:General_Info/Product_Info/PRODUCT_STOP_TIME",
             "created": "n1:General_Info/Product_Info/GENERATION_TIME",
             "platform": "to_platform(n1:General_Info/Product_Info/Datatake/SPACECRAFT_NAME)",
-            "instrument": "Text(msi)",
+            "instruments": "Text(msi)",
             "constellation": "Text(sentinel-2)",
             "gsd": "n1:General_Info/Product_Image_Characteristics/Spectral_Information_List/Spectral_Information[@bandId='1']/RESOLUTION",
             "providers": [

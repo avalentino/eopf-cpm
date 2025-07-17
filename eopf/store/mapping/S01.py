@@ -253,7 +253,9 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 pixel=("ground_range", pixel),
                 ground_range=("ground_range", ground_range),
             )
-            chunk_sizes = {dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords}
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["grd"] = EOVariable(
                 data=data.chunk(chunk_sizes),
                 attrs=product.measurements.grd.attrs,
@@ -369,7 +371,9 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 pixel=("slant_range_time", pixel),
                 slant_range_time=("slant_range_time", slant_range_time),
             )
-            chunk_sizes = {dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords}
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["slc"] = EOVariable(
                 data=data.chunk(chunk_sizes),
                 attrs=product.measurements.slc.attrs,

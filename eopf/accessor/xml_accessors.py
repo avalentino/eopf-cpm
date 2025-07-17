@@ -935,74 +935,76 @@ class XMLManifestAccessor(EOAccessor):
         if self._parsed_xml is None:
             raise AttributeError("Document should be parsed")
 
-        try:
-            attributes_dict.items()
-        except:
-            breakpoint()
-        for key, value in attributes_dict.items():
-            if key == "id":
-                try:
-                    filtered = xml_utils.filter_pos_list(
-                        xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
-                    )
-                    if filtered is None:
-                        raise XmlXpathError()
-                    self._product_name = filtered
-                except XmlXpathError:
-                    # the xpath is not valid, a warning may be raised
-                    # however, to allow reading fields from various xmls, as in the case of S2
-                    # we do not raise any warning or error
-                    self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
+        if isinstance(attributes_dict, str):
+            # introduced for ToProcessingHistoryS03
+            internal_dict = self.stac_mapper(attributes_dict)
+        elif isinstance(attributes_dict, dict):
+            for key, value in attributes_dict.items():
+                if key == "id":
+                    try:
+                        filtered = xml_utils.filter_pos_list(
+                            xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
+                        )
+                        if filtered is None:
+                            raise XmlXpathError()
+                        self._product_name = filtered
+                    except XmlXpathError:
+                        # the xpath is not valid, a warning may be raised
+                        # however, to allow reading fields from various xmls, as in the case of S2
+                        # we do not raise any warning or error
+                        self.LOGGER.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
-            # Recursive call for nested dictionaries
-            if isinstance(value, dict):
-                internal_dict[key] = self._translate_attributes(value)
-                continue
+                # Recursive call for nested dictionaries
+                if isinstance(value, dict):
+                    internal_dict[key] = self._translate_attributes(value)
+                    continue
 
-            # Skip non-string formatted elements (list)
-            if isinstance(value, list):
-                internal_dict[key] = self._translate_list_attributes(value, key)
-                continue
+                # Skip non-string formatted elements (list)
+                if isinstance(value, list):
+                    internal_dict[key] = self._translate_list_attributes(value, key)
+                    continue
 
-            if isinstance(value, str) and ".nc:" in value:
-                # these attrs are treated by NcToAttr accessor, see netcdf accessors
-                continue
+                if isinstance(value, str) and ".nc:" in value:
+                    # these attrs are treated by NcToAttr accessor, see netcdf accessors
+                    continue
 
-            if isinstance(value, str) and ".dat:" in value:
-                # these attrs are treated by DatToAttr accessor, see memmap accessors
-                continue
+                if isinstance(value, str) and ".dat:" in value:
+                    # these attrs are treated by DatToAttr accessor, see memmap accessors
+                    continue
 
-            import re
+                import re
 
-            rex = r".*\((.*)\)"
-            match = re.match(rex, value)
-            if match:
-                # the xpath is iside a formatter function
-                stac_conversion = self.stac_mapper(value)
-                if stac_conversion is not None:
-                    internal_dict[key] = stac_conversion
-                else:
-                    # the xpath is not valid, a warning may be raised
-                    # however, to allow reading fields from various xmls, as in the case of S2
-                    # we do not raise any warning or error
-                    self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
-            else:
-                try:
-                    xpath_result = xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
-                    if xpath_result is None:
-                        raise XmlXpathError(f"No result for {value} in {self.url}")
-                    if isinstance(xpath_result, list) and len(xpath_result) == 0:
-                        raise XmlXpathError(f"No result for {value} in {self.url}")
-                    if isinstance(xpath_result, list):
-                        internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                rex = r".*\((.*)\)"
+                match = re.match(rex, value)
+                if match:
+                    # the xpath is iside a formatter function
+                    stac_conversion = self.stac_mapper(value)
+                    if stac_conversion is not None:
+                        internal_dict[key] = stac_conversion
                     else:
-                        internal_dict[key] = None
-                except XmlXpathError:
-                    # the xpath is not valid, a warning may be raised
-                    # however, to allow reading fields from various xmls, as in the case of S2
-                    # we do not raise any warning or error
-                    # might need some refactor at some points
-                    self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                        # the xpath is not valid, a warning may be raised
+                        # however, to allow reading fields from various xmls, as in the case of S2
+                        # we do not raise any warning or error
+                        self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+                else:
+                    try:
+                        xpath_result = xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces)
+                        if xpath_result is None:
+                            raise XmlXpathError(f"No result for {value} in {self.url}")
+                        if isinstance(xpath_result, list) and len(xpath_result) == 0:
+                            raise XmlXpathError(f"No result for {value} in {self.url}")
+                        if isinstance(xpath_result, list):
+                            internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                        else:
+                            internal_dict[key] = None
+                    except XmlXpathError:
+                        # the xpath is not valid, a warning may be raised
+                        # however, to allow reading fields from various xmls, as in the case of S2
+                        # we do not raise any warning or error
+                        # might need some refactor at some points
+                        self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
+        else:
+            return dict()
         return internal_dict
 
     def _translate_list_attributes(

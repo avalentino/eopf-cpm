@@ -247,14 +247,15 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-
+            data = product.measurements.grd.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("ground_range", pixel),
+                ground_range=("ground_range", ground_range),
+            )
+            chunk_sizes = {dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords}
             product.measurements["grd"] = EOVariable(
-                data=product.measurements.grd.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("ground_range", pixel),
-                    ground_range=("ground_range", ground_range),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.grd.attrs,
             )
 
@@ -362,13 +363,15 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
+            data = product.measurements.slc.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("slant_range_time", pixel),
+                slant_range_time=("slant_range_time", slant_range_time),
+            )
+            chunk_sizes = {dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords}
             product.measurements["slc"] = EOVariable(
-                data=product.measurements.slc.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("slant_range_time", pixel),
-                    slant_range_time=("slant_range_time", slant_range_time),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.slc.attrs,
             )
 

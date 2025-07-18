@@ -3326,5 +3326,5 @@
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
         "slstr": "http://www.esa.int/safe/sentinel/sentinel-3/slstr/1.0"
     },
-    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
 }

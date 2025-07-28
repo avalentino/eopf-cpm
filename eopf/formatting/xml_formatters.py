@@ -343,6 +343,9 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
             # parse children
             self.parse_xml_history(child_node, output_level)
 
+    def _sort_level_entries(self, list_of_entries: List[Dict[str, str]]) -> List[Dict[str, str]]:
+        return sorted(list_of_entries, key=lambda x: x["time"])
+
     def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str], AnyPath]) -> Any:  # type: ignore
         """
 
@@ -365,6 +368,9 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
         self.data: Dict[str, Any] = dict()
 
         self.parse_xml_history(xml_node)
+        # sort the entries for each level according to the time of processing (ascending)
+        for level, level_entries in self.data.items():
+            self.data[level] = self._sort_level_entries(level_entries)
         return self.data
 
 

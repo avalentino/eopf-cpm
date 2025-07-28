@@ -19,6 +19,7 @@ import lxml.etree
 import numpy
 
 from eopf.common import date_utils, xml_utils
+from eopf.common.file_utils import AnyPath
 from eopf.exceptions import FormattingError
 
 from .abstract import (
@@ -259,16 +260,15 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history_s03"
 
-    def get_attr(self, node: Any, path: str) -> Any:
+    def get_attr(self, node: lxml.etree._Element, path: str) -> Any:
         try:
-            childs = node.xpath(path, namespaces=self.namespaces)
-        except lxml.etree.XPathEvalError:
-            childs = []
-            self._logger.warning("The product history is probaly missing namespaces.")
-        if len(childs) > 0:
-            return str(childs[0])
-        else:
-            return None
+            children = node.xpath(path, namespaces=self._namespaces)
+            if isinstance(children, list) and len(children) > 0:
+                return str(children[0])
+            else:
+                return None
+        except Exception as err:
+            self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
     def retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
 
@@ -276,43 +276,53 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
         try:
             processor = self.get_attr(
                 node,
-                f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@name",
+                f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@name",
             )
             if processor is not None:
                 node_data["processor"] = processor
             version = self.get_attr(
                 node,
-                f"{self.safe_namespace}:facility/{self.safe_namespace}:software/@version",
+                f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@version",
             )
             if version is not None:
                 node_data["version"] = version
-            facility = self.get_attr(node, f"{self.safe_namespace}:facility/@name")
+            facility = self.get_attr(node, f"{self._safe_namespace}:facility/@name")
             if facility is not None:
                 node_data["facility"] = facility
-            facility = self.get_attr(node, f"{self.safe_namespace}:facility/@organisation")
+            facility = self.get_attr(node, f"{self._safe_namespace}:facility/@organisation")
             if facility is not None:
                 node_data["facility"] = facility
             if "stop" in node.keys():
                 node_data["time"] = node.attrib["stop"]
-            adfs = []
-            adfs_roles_to_extract = [
-                "L0PP Granule",
-                "Time Correlation File",
-                "FOS Orbit file (Restitued)",
-                "Reference Orbit Scenario File",
-                "Orbit File",
-            ]
-            for child_node in node.getchildren():  # type: ignore
-                if "role" in child_node.keys() and child_node.attrib["role"] in adfs_roles_to_extract:
-                    adfs.append(child_node.attrib["name"])
-            if len(adfs) > 0:
-                node_data["adfs"] = adfs
             if "outputLevel" in node.keys():
                 output_level = str(node.attrib["outputLevel"])
-            if "name" in node.keys():
-                node_data["type"] = node.attrib["name"]
+
+            # extract adfs and inputs
+            adfs = []
+            inputs = []
+            for child_node in node.getchildren():  # type: ignore
+                if "role" in child_node.keys():
+                    if "AX" in child_node.attrib["name"]:
+                        # all adf should have an AX marker in the name
+                        adfs.append(child_node.attrib["name"])
+                    else:
+                        inputs.append(child_node.attrib["name"])
+            if len(adfs) > 0:
+                node_data["adfs"] = adfs
+            if len(inputs) > 0:
+                node_data["inputs"] = inputs
+
+            # extract outputs
+            parent_node = node.getparent()
+            if parent_node is not None:
+                if "name" in parent_node.keys():
+                    node_data["outputs"] = [parent_node.attrib["name"]]
+                else:
+                    # the top level element in history refers to the product converted
+                    # and does not have a name attribute to it
+                    node_data["outputs"] = [self._cur_product_name]
         except Exception as err:
-            self._logger.error(f"Can not extract processing node data due to: {err}")
+            self._logger.error(f"Can not extract processing history node data due to: {err}")
 
         return node_data, output_level
 
@@ -333,7 +343,7 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
             # parse children
             self.parse_xml_history(child_node, output_level)
 
-    def _format(self, packed_data) -> Any:  # type: ignore
+    def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str], AnyPath]) -> Any:  # type: ignore
         """
 
         Parameters
@@ -346,16 +356,14 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
         Any:
             Returns the input
         """
-        xml_node, self.namespaces, product_name, url = packed_data
-
-        # S1 namespaces differs from S2 and S4
-        s1_rex = r"S1[ABCD]_.{2}_.{4}_(\d).{3}_.*"
-        if search(s1_rex, url):
-            self.safe_namespace = "safe"
-        else:
-            self.safe_namespace = "sentinel-safe"
-
+        xml_node, self._namespaces, xml_url_path = packed_data
+        self._safe_namespace = "sentinel-safe"
+        # TBD this is an workaround since AnyPath parent does not seem to work
+        # in S03 there is only one metadata file xfdumanifest.xml
+        # the file is hosted directly under the root directory of the product
+        self._cur_product_name = xml_url_path.path.split(xml_url_path.sep)[-2]
         self.data: Dict[str, Any] = dict()
+
         self.parse_xml_history(xml_node)
         return self.data
 

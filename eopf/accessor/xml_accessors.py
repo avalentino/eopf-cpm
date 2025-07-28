@@ -1199,8 +1199,7 @@ class XMLManifestAccessor(EOAccessor):
                     (
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
-                        self._product_name,
-                        self.url.path,
+                        self.url,
                     ),
                 )
             elif formatter_name == ToImageSize.name:

@@ -4759,6 +4759,7 @@
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)",
+            "Text(https://stac-extensions.github.io/projection/v2.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)"
         ],
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
@@ -4771,7 +4772,7 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(slstr)",
+            "instruments": "Text(slstr)",
             "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [
@@ -4801,7 +4802,7 @@
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing/sentinel-safe:facility/sentinel-safe:software)",
             "proj:shape": [
                 {
-                    "name": "Text(nadir)",
+                    "name": "Text(1km nadir)",
                     "start_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:startOffset)",
                     "track_offset": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:trackOffset)",
                     "rows": "to_int(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:nadirImageSize/sentinel3:rows)",
@@ -4820,7 +4821,7 @@
     },
     "other_metadata": {
         "eopf_category": "Text(eoproduct)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
+        "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "L0_offset_between_scan_index_and_ISP_scan_count_fn": "to_int(indices_fn.nc:l0_scan_offset_fn)",
         "L0_offset_between_scan_index_and_ISP_scan_count_in": "to_int(indices_in.nc:l0_scan_offset_in)",
         "a_nadir_first_pixel_acquisition": "time_an.nc:NADIR_FIRST_PIXEL_a",

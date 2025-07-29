@@ -17,12 +17,13 @@ import os
 import pytest
 
 from eopf.common.file_utils import AnyPath
-from eopf.daskconfig import ClusterType, DaskContext
+from eopf.daskconfig import ClusterType, DaskContext, dask_utils
 from eopf.daskconfig.dask_utils import (
     get_distributed_client,
     is_distributed,
     is_worker_reachable,
 )
+from eopf.exceptions.errors import DaskClusterTimeout
 from tests.data_retrieval import (
     S3_OUTPUT_CONFIG_REAL,
     S3_OUTPUT_TEST_DATA_PATH,
@@ -128,3 +129,21 @@ def test_is_not_worker_reachable_s3(EMBEDED_TEST_DATA_FOLDER):
         },
     ) as ctx:  # noqa
         assert not is_worker_reachable(path_obj)
+
+
+@pytest.mark.unit
+def test_not_enough_workers():
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 4,
+            "threads_per_worker": 1,
+            "processes": True,
+        },
+        client_config={"timeout": "320s"},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        with pytest.raises(DaskClusterTimeout):
+            dask_utils.wait_for_workers(10, 4)
+        dask_utils.wait_for_workers(1, 4)

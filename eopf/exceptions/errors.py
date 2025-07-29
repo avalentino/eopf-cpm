@@ -114,6 +114,10 @@ class DaskClusterNotFound(CriticalException):
     """When the dask gateway cluster requested is not available"""
 
 
+class DaskClusterTimeout(CriticalException):
+    """When the dask gateway cluster request has a timeout : scaling, connect ..."""
+
+
 class DaskComputingError(ExceptionWithExitCode):
     """When a dask computation has gone wrong"""
 

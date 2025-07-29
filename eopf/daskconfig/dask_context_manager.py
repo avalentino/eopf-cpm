@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import importlib
-from enum import Enum
 from pathlib import Path
 from time import sleep
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
@@ -21,14 +20,17 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 import cloudpickle
 import dask.config
 from dask.distributed import Client
+from dask_gateway import GatewayCluster
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.daskconfig import auto_gc_plugin, failure_monitor_plugin
 from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
+from eopf.daskconfig.dask_cluster_type import ClusterType
+from eopf.daskconfig.dask_utils import wait_for_workers
 from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound
+from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
@@ -38,27 +40,6 @@ if TYPE_CHECKING:
 
 cloudpickle.register_pickle_by_value(auto_gc_plugin)
 cloudpickle.register_pickle_by_value(failure_monitor_plugin)
-
-
-class ClusterType(Enum):
-    LOCAL = "local"
-    SSH = "ssh"
-    KUBERNETES = "kubernetes"
-    PBS = "pbs"
-    SGE = "sge"
-    LSF = "lsf"
-    SLURM = "slurm"
-    YARN = "yarn"
-    GATEWAY = "gateway"
-    ADDRESS = "address"
-    CUSTOM = "custom"
-
-
-def get_enum_from_value(value: str) -> ClusterType:
-    for member in ClusterType:
-        if member.value == value:
-            return member
-    raise ValueError("Value not found in the enum")
 
 
 class DaskContext:
@@ -120,6 +101,7 @@ class DaskContext:
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
         self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._dask_config_set: Optional[dask.config.set] = None
+        self._minimum_workers: int = 0
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {self._client_config} "
             f",cluster config {self._cluster_config} and dask config {self._dask_config}",
@@ -130,7 +112,9 @@ class DaskContext:
             client = get_client()
             # if a client exist log its infos
             if client is not None:
-                self._logger.warning(f"A Dask client is already active: {id(client)} : {client}")
+                self._logger.warning(
+                    f"A Dask client is already active: {id(client)} : {client}" f", can't create a new one here",
+                )
         except Exception:
             self._logger.debug("No Dask client active, proceeding")
 
@@ -244,6 +228,7 @@ class DaskContext:
         """
         from dask.distributed import LocalCluster
 
+        self._minimum_workers = self._cluster_config.get("n_workers", 0)
         self._cluster = LocalCluster(**self._cluster_config)
 
     def _setup_custom_cluster(self) -> None:
@@ -266,7 +251,7 @@ class DaskContext:
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
             auth_kwargs = self._cluster_config.pop("auth", {})
-            n_workers = self._cluster_config.pop("n_workers", None)
+            n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
             auth_type = auth_kwargs.pop("type")
             dask.config.set(gateway__auth__kwargs=auth_kwargs)
             auth = get_auth(auth_type)
@@ -274,7 +259,7 @@ class DaskContext:
             gateway_url = self._cluster_config.pop("address")
             gateway = Gateway(address=gateway_url, auth=auth)
             # reuse existing cluster ?
-            previous_cluster_name = self._cluster_config.pop("reuse_cluster", None)
+            previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             if previous_cluster_name is not None:
                 available_clusters = gateway.list_clusters()
                 if any(previous_cluster_name == cluster.name for cluster in available_clusters):
@@ -284,23 +269,35 @@ class DaskContext:
                     )
                     cluster = gateway.connect(previous_cluster_name)
                 else:
-                    raise DaskClusterNotFound(f"Previous cluster not found on the gateway : {previous_cluster_name}")
+                    raise DaskClusterNotFound(
+                        f"Previous cluster not found on the gateway : {previous_cluster_name}, "
+                        f"available : {available_clusters}",
+                    )
             else:
                 self._logger.info(f"Creating new cluster with config {self._cluster_config}")
                 cluster = gateway.new_cluster(**self._cluster_config)
             # scale the cluster
             if n_workers is not None:
-                if isinstance(n_workers, int):
-                    cluster.scale(n_workers)
-                elif isinstance(n_workers, dict):
-                    cluster.adapt(
-                        minimum=n_workers["minimum"],
-                        maximum=n_workers["maximum"],
-                        active=n_workers.get("active", True),
-                    )
+                self._scale_gateway_cluster(cluster, n_workers)
             self._cluster = cluster
         except ModuleNotFoundError:
             raise PackageNotFoundError("Package dask_gateway should be installed.")
+
+    def _scale_gateway_cluster(
+        self,
+        cluster: GatewayCluster,
+        n_workers: int | dict[str, Any],
+    ) -> None:
+        if isinstance(n_workers, int):
+            cluster.scale(n_workers)
+            self._minimum_workers = n_workers
+        elif isinstance(n_workers, dict):
+            cluster.adapt(
+                minimum=n_workers["minimum"],
+                maximum=n_workers["maximum"],
+                active=n_workers.get("active", True),
+            )
+            self._minimum_workers = n_workers["minimum"]
 
     def __del__(self) -> None:
         if self._client is not None:
@@ -324,6 +321,18 @@ class DaskContext:
         else:
             self._logger.debug(f"No cluster created at init(), using Client({self._client_config})")
             self._client = Client(**self._client_config)
+        # Wait for the minimum workers to be available:
+        wait_workers: bool = self._cluster_config.pop("wait_for_workers", True)
+        wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
+        wait_raises: bool = self._cluster_config.pop("wait_raises", True)
+        if wait_workers:
+            try:
+                wait_for_workers(self._minimum_workers, timeout=wait_timeout)
+            except DaskClusterTimeout:
+                self._logger.warning("Minimum number of worker not reached !")
+                if wait_raises:
+                    raise
+
         self._logger.info(f"Dask Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")

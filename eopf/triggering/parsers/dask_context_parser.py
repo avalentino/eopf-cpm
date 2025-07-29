@@ -16,7 +16,7 @@ from contextlib import nullcontext
 from typing import Any
 
 from eopf.daskconfig import DaskContext
-from eopf.daskconfig.dask_context_manager import get_enum_from_value
+from eopf.daskconfig.dask_cluster_type import get_enum_from_value
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 

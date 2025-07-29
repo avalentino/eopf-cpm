@@ -354,7 +354,7 @@ def test_extended_xml_manifest_accessor(EMBEDED_TEST_DATA_FOLDER, mapping):
         expected_instrument = "olci"
         expected_links = [{"rel": "collection", "href": "./.zattrs.json", "type": "application/json"}]
         assert stac_discovery["type"] == expected_type
-        assert stac_discovery["properties"]["instrument"] == expected_instrument
+        assert stac_discovery["properties"]["instruments"] == expected_instrument
         # assert isinstance(stac_discovery["properties"]["eopf:resolutions"]["FR"], int)
         # assert stac_discovery["properties"]["eopf:resolutions"]["FR"] == expected_FR_res
         # assert isinstance(

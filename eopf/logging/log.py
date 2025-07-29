@@ -46,14 +46,26 @@ EOConfiguration().register_requested_parameter(
 EOConfiguration().register_requested_parameter(
     "logging__level",
     param_is_optional=True,
-    default_value="INFO",
+    default_value="WARNING",
     description="Default logging level",
+)
+EOConfiguration().register_requested_parameter(
+    "logging__dask_level",
+    param_is_optional=True,
+    description="Default logging level for dask loggers",
 )
 EOConfiguration().register_requested_parameter(
     "logging__obfuscate",
     param_is_optional=True,
     default_value=True,
     description="Obfuscate or not the sensitive elements : password;usernam etc",
+)
+
+EOConfiguration().register_requested_parameter(
+    "logging__load_default",
+    param_is_optional=True,
+    default_value=False,
+    description="Load the default logging config",
 )
 
 
@@ -108,14 +120,16 @@ class EOLogging(object):
         LoggingConfigurationDirDoesNotExist
             When the preset or given logging directory does not exist
         """
+
         if not EOLogging._initialized:
             self.default_cfg_dir: Optional[Path] = None
             """path to the directory containing logger configurations"""
             self._cfgs: dict[str, Path] = {}
             """dictionary of logger configurations"""
             EOLogging._initialized = True
-            self.register_default_conf = False
+            self.register_default_conf = EOConfiguration().logging__load_default
             self.default_conf_loaded = False
+            EOLogging._set_dask_loggers_level()
 
     def __new__(cls) -> "EOLogging":
         """Ensures there is only one object of EOLogFactory (singleton)"""
@@ -403,7 +417,7 @@ class EOLogging(object):
         # a default config
         logger = getLogger(name)
         # override the logging level from the cfg file
-        if level:
+        if level is not None:
             logger.setLevel(level=level)
         elif EOConfiguration().has_value("logging__level"):
             level_str: str = str(EOConfiguration().logging__level).upper()
@@ -411,5 +425,14 @@ class EOLogging(object):
 
         if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
             logger.addFilter(PasswordFilter())
-        logging.debug(f"Logger {name} initialised with level {logger.getEffectiveLevel()}")
         return logger
+
+    @staticmethod
+    def _set_dask_loggers_level() -> None:
+        if EOConfiguration().has_value("logging__dask_level"):
+            dask_logging_level = EOConfiguration().logging__dask_level
+            dask_logger_prefixes = ["distributed", "dask"]
+            logger_dict = logging.root.manager.loggerDict
+            for name, logger in logger_dict.items():
+                if isinstance(logger, logging.Logger) and any(name.startswith(p) for p in dask_logger_prefixes):
+                    logger.setLevel(dask_logging_level)

@@ -42,9 +42,9 @@ Testing
 ========
 
 Test are written using `pytest`_ and provided in the ``tests`` folder.
-To run all the tests, be sure to have the needed data or filter them by marks (described below).
+To run all the tests, be sure to have the needed data or filter them by marks.
 
-Also, we use marking to categorise tests, thus we are able to run unit tests and integration tests.
+We use marking to categorise tests, thus we are able to run unit tests and integration tests.
 
 - to mark unit tests, please mark them with ``@pytest.mark.unit``
 - to mark integration tests, please mark them with ``@pytest.mark.integration``
@@ -104,7 +104,7 @@ The coverage is checked using `pytest-cov`_, a pytest plugin for `coverage`_.
 Linting and formatting
 ======================
 
-To ensure that our code follows the coding guide lines, we use:
+To ensure that our code follows the coding guidelines, we use:
 
 * `flake8`_ as linter, to ensure code conventions are respected, with the ``.flake8`` configuration file
 * `black`_ as formatter, to ensure PEP8 code compliance, with configuration in the ``pyproject.toml`` (section ``[tool.black]``)

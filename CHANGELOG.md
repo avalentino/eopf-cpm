@@ -8,28 +8,16 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 2.5.8 - Due date: 17/05/2025
+## Release 2.5.9 - Release date: 25/05/2025
 
 ### Description
-
-
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 742 | closed | Zarr version is not compatible with asgard |
-| 736 | closed | Missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products |
-| 731 | rejected | Conversion of Sentinel-3 SLSTR L2 FRP fails |
-| 643 | closed | Datetime value of 'null' must be without double quotes |
-| 620 | closed | S1 OCN and S2 L1C conversions error |
-| 739 | closed | Add changelog in pypi page |
-| 734 | closed | Monitor dask cluster health |
-| 732 | closed | Add external path to import in payload external modules |
-| 713 | closed | Add proper testing on the to_datatree and from_datatree feature |
-| 676 | closed | Publish to pytest pypi in CI/CD for tags |
-
+| 752 | closed | Incompatibility between CPM > 2.5.5 and TensorFlow due to strict NumPy pinning |
 
 
 # Future/unreleased milestones
@@ -39,7 +27,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 ### Description
 
 
-Templates mechanism for mappings
 ### Issues
 
 
@@ -59,10 +46,31 @@ Templates mechanism for mappings
 
 # Past releases
 
-## Release 2.5.7 - Release date: 28/04/2025
+## Release 2.5.8 - Release date: 17/05/2025
 
 ### Description
 
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
+| 742 | closed | Zarr version is not compatible with asgard |
+| 736 | closed | Missing `add_offset` `scale_factor` `fill_value` and `units` for AOT and WVP in S2 L2A products |
+| 731 | rejected | Conversion of Sentinel-3 SLSTR L2 FRP fails |
+| 643 | closed | Datetime value of 'null' must be without double quotes |
+| 620 | closed | S1 OCN and S2 L1C conversions error |
+| 739 | closed | Add changelog in pypi page |
+| 734 | closed | Monitor dask cluster health |
+| 732 | closed | Add external path to import in payload external modules |
+| 713 | closed | Add proper testing on the to_datatree and from_datatree feature |
+| 676 | closed | Publish to pytest pypi in CI/CD for tags |
+
+
+
+## Release 2.5.7 - Release date: 28/04/2025
+
+### Description
 
 
 ### Issues
@@ -93,6 +101,7 @@ Templates mechanism for mappings
 - Triggering: setup a temporary working folder; see issue [659](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/659)
 - Triggering: input folder with a regex selector; see issue [656](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/656)
 - write some specifications on intermediate product naming convention in PDFS; see issue [613](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/613)
+
 ### Issues
 
 
@@ -119,6 +128,7 @@ Templates mechanism for mappings
 - EOObject tree method was refactored: see MR !811
 - temporary fix for Sentinel 1 OCN product: see MR !809
 - allow additional attributes under Xarray attributes: see MR !808
+
 ### Issues
 
 
@@ -193,6 +203,7 @@ Templates mechanism for mappings
 - add a temporary fix to support DataTree.to_zarr(), when the DataTree is obtained from an EOProduct; see issue #608
 - add support for automatic decoding of datetime EOVariables for the EOZarrStore; see issue #611
 - upgrade dependencies to avoid security issues, i.e. python-multipart and aiohttp; see MR !769
+
 ### Issues
 
 
@@ -229,6 +240,7 @@ Fixes:
 - removed several `eopf:` metadata, no longer part of the eopf stac extension !752
 - corrected the EOVariable assignment of dimensions !750
 - fixed altering of EOVariable by some fill_value !745
+
 ### Issues
 
 
@@ -257,6 +269,7 @@ Fixes:
 
 Regression:
 - Access to EOVariables via short names is currently not working; to be corrected with future releases.
+
 ### Issues
 
 

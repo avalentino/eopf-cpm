@@ -39,7 +39,9 @@ from eopf.common.constants import (
     OpeningMode,
 )
 from eopf.common.file_utils import AnyPath
+from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
+from eopf.daskconfig import dask_utils
 from eopf.daskconfig.dask_utils import FutureLike
 from eopf.exceptions.errors import (
     EOGroupReadError,
@@ -52,15 +54,12 @@ from eopf.exceptions.errors import (
 from eopf.exceptions.warnings import EOZarrStoreWarning
 from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
+from eopf.product.eo_container import EOContainer
+from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
-
-from ..common.type_utils import Chunk
-from ..daskconfig import dask_utils
-from ..product.eo_container import EOContainer
-from ..product.eo_object import EOObject
 
 ZARR_PRODUCT_FORMAT = "zarr"
 
@@ -142,12 +141,12 @@ class EOZarrStore(EOProductStore):
             cur_var = dataset[var_name]
             cur_var_dtype = dataset[var_name].attrs.get("dtype", None)
             if np.issubdtype(cur_var_dtype, np.datetime64) or "calendar" in cur_var.attrs:
-                xds = decode_cf(Dataset({"time": (cur_var.dims, cur_var.data, cur_var.attrs)}))
+                xds = decode_cf(Dataset({"aux": (cur_var.dims, cur_var.data, cur_var.attrs)}))
                 # for some reason decode_cf removes coordinates atrribute
                 # which we need to correctly assign secondary coords
                 if "coordinates" in cur_var.attrs:
                     xds["time"].attrs["coordinates"] = cur_var.attrs["coordinates"]
-                dataset[var_name] = xds["time"]
+                dataset[var_name] = xds["aux"]
 
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:
         """Build and EOVariable from a dataarray"""
@@ -384,6 +383,32 @@ class EOZarrStore(EOProductStore):
             return UNKNOWN_CATEGORY
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
+        """
+        Loads an EOProduct or EOContainer and returns it
+
+        Parameters
+        ----------
+        name: Optional[str]
+            name of the EOProduct or EOContainer loaded
+            default None, the EOProduct name is determined from disk storage
+        kwargs:
+            open_kwargs: kwargs passed to store open function
+            eop_kwargs: EOProduct init kwargs
+            eoc_kwargs: EOContainer init kwargs
+
+        Raises
+        -------
+        NotImplementedError
+        StoreLoadFailure
+
+        Note
+        -------
+        There is no need to call open function before load, load will do it automatically and pass the open_kwargs
+
+        Returns
+        -------
+        EOProduct | EOContainer
+        """
         try:
             open_kwargs = kwargs.get("open_kwargs", {})
             eop_kwargs = kwargs.pop("eop_kwargs", {})
@@ -533,7 +558,7 @@ class EOZarrStore(EOProductStore):
         -------
         StoreWriteFailure
         """
-        self.LOGGER.info(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
+        self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
         data_vars: dict[str, Any] = dict()
         coords_vars: dict[str, Any] = dict()
 
@@ -704,8 +729,14 @@ class EOZarrStore(EOProductStore):
                         f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
                     )
             if group_fspath.exists():
-                group_fspath.rm(recursive=True)
-            group_fspath.mkdir()
+                if self._mode in [OpeningMode.UPDATE]:
+                    # do nothing
+                    pass
+                else:
+                    group_fspath.rm(recursive=True)
+                    group_fspath.mkdir()
+            else:
+                group_fspath.mkdir()
             if isinstance(eo_obj, EOProduct):
                 eo_obj.update_variables_short_names()
                 self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
@@ -951,6 +982,6 @@ class EOZarrStore(EOProductStore):
             except Exception as e:
                 # Log a warning with coord_name if provided, or just var_name
                 if coord_name:
-                    self.LOGGER.warning(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
+                    self.LOGGER.debug(f"isnan failed on var: {var_name}, coordinate: {coord_name} due to: {e}")
                 else:
-                    self.LOGGER.warning(f"isnan failed on var: {var_name} due to: {e}")
+                    self.LOGGER.debug(f"isnan failed on var: {var_name} due to: {e}")

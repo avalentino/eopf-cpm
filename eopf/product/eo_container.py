@@ -113,7 +113,7 @@ class EOContainer(EOObject):
 
         if type is None:
             if attrs is None:
-                product_type = None
+                product_type: Optional[str] = None
             else:
                 try:
                     product_type = attrs["stac_discovery"]["properties"]["product:type"]
@@ -122,7 +122,7 @@ class EOContainer(EOObject):
         else:
             product_type = type
 
-        self.container_type = product_type
+        self.container_type: Optional[str] = product_type
 
         self._declare_as_container()
 
@@ -171,7 +171,7 @@ class EOContainer(EOObject):
             return None
 
     @container_type.setter
-    def container_type(self, intype: str) -> None:
+    def container_type(self, intype: Optional[str]) -> None:
         """
         Set product_type
 
@@ -179,7 +179,8 @@ class EOContainer(EOObject):
         ----------
         inversion: str
         """
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
+        if intype is not None:
+            self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
     @property
     def processing_version(self) -> Optional[str]:

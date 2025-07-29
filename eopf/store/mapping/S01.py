@@ -180,22 +180,14 @@ def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContai
     for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
         if var in product.conditions.antenna_pattern:
             data_var = product.conditions.antenna_pattern[var]
-            if "count" in product.conditions.antenna_pattern[var].coords:
-                product.conditions.antenna_pattern[var] = EOVariable(
-                    data=data_var.data.assign_coords(
-                        azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
-                        count=("count", list(range(data_var.data["count"].size))),
-                    ),
-                    attrs=data_var.attrs,
-                )
-                product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
-            else:
-                product.conditions.antenna_pattern[var] = EOVariable(
-                    data=data_var.data.assign_coords(
-                        azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
-                    ),
-                    attrs=data_var.attrs,
-                )
+            product.conditions.antenna_pattern[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    count=("count", list(range(data_var.data["count"].size))),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
             product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
                 data_var.data.azimuth_time.attrs,
             )

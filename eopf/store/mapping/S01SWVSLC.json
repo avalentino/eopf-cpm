@@ -2417,7 +2417,7 @@
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
         "platform_heading": "generalAnnotation/productInformation/platformHeading",
         "projection": "generalAnnotation/productInformation/projection",
-        "pulse_repetition_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+        "pulse_repetition_frequency": "to_float(generalAnnotation/downlinkInformationList/downlinkInformation/prf)",
         "range_sampling_rate": "to_float(generalAnnotation/productInformation/rangeSamplingRate)",
         "azimuth_steering_rate": "to_float(generalAnnotation/productInformation/azimuthSteeringRate)",
         "product_quality": {

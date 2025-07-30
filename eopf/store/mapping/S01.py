@@ -436,8 +436,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
-            burst_ids = burst_info["burst_id"].split(",")
-            burst_azimuth_times = burst_info["burst_azimuth_time"].split(",")
+            burst_ids = burst_info["burst_id"]
+            burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
 

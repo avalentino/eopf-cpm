@@ -2405,6 +2405,7 @@
         "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
     },
     "other_metadata_annotations": {
+        "polarisations": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
         "platform_heading": "generalAnnotation/productInformation/platformHeading",

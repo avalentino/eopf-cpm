@@ -2287,6 +2287,7 @@
             "burst_id": "swathTiming/burstList/burst/burstId",
             "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime"
         },
+        "polarisations": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
         "platform_heading": "generalAnnotation/productInformation/platformHeading",

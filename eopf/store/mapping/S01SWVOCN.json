@@ -2457,7 +2457,7 @@
                     },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },

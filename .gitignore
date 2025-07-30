@@ -142,3 +142,6 @@ dmypy.json
 
 #pycharm project
 .idea
+
+#MacOS support
+**/.DS_Store

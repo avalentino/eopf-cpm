@@ -4,6 +4,11 @@
         "product_type": "S01SSMGRH",
         "processing_version": "004.00"
     },
+    "chunk_sizes": {
+        "azimuth_time": 2048,
+        "degree": -1,
+        "ground_range": 4096
+    },
     "finalize_function": {
         "module": "eopf.store.mapping.S01",
         "class": "S01GRHSafeFinalize"
@@ -16,6 +21,28 @@
             "accessor_config": {
                 "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
                 "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation_manifest]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
             }
         },
         {
@@ -51,17 +78,6 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:stac_discovery",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}",
                 "target_path": "attrs:{{product_name}}:other_metadata",
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
@@ -73,7 +89,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/rfi/rfi-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:other_metadata/rfi",
+                "target_path": "attrs:{{product_name}}:other_metadata_rfi",
                 "is_optional": true,
                 "accessor_id": "xmlmetadata",
                 "accessor_config": {
@@ -100,7 +116,8 @@
                     "dimensions": [
                         "azimuth_time",
                         "ground_range"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             }
         },
@@ -358,6 +375,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#absolutePgProductValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/absolute_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
@@ -379,6 +397,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPeakLocation",
                 "target_path": "{{product_name}}/conditions/replica/cross_correlation_peak_location",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -401,6 +420,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#crossCorrelationPslr",
                 "target_path": "{{product_name}}/conditions/replica/cross_correlation_pslr",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -423,6 +443,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#internalTimeDelay",
                 "target_path": "{{product_name}}/conditions/replica/internal_time_delay",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -445,6 +466,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductAmplitude",
                 "target_path": "{{product_name}}/conditions/replica/model_pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -466,6 +488,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#modelPgProductPhase",
                 "target_path": "{{product_name}}/conditions/replica/model_pg_product_phase",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -488,6 +511,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductAmplitude",
                 "target_path": "{{product_name}}/conditions/replica/pg_product_amplitude",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -509,6 +533,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#pgProductPhase",
                 "target_path": "{{product_name}}/conditions/replica/pg_product_phase",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
@@ -530,6 +555,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#reconstructedReplicaValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/reconstructed_replica_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
@@ -551,6 +577,7 @@
                 "source_path": "{{product_path}}:generalAnnotation/replicaInformationList/replicaInformation/replicaList/replica#relativePgProductValidFlag",
                 "target_path": "{{product_name}}/conditions/replica/relative_pg_product_valid_flag",
                 "accessor_id": "xmlsinglefile",
+                "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/bool]>'}#@"
                 },
@@ -1057,21 +1084,23 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:generalAnnotation/orbitList/orbit#time",
-            "target_path": "coords:orbit:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[ns]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:generalAnnotation/orbitList/orbit#time",
+                "target_path": "coords:orbit_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "time stamp at which orbit state vectors apply",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
             }
         },
         {
@@ -1082,7 +1111,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "position vector",
@@ -1105,7 +1134,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "velocity vector",
@@ -1121,21 +1150,68 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
-            "target_path": "coords:antenna_pattern:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                    "dtype": "<M8[ns]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
+                "target_path": "coords:antenna_pattern_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time of antenna pattern measurement",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#swath",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
+                },
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "Swath",
+                        "dtype": "U3",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/slant_range_time_ap",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "two-way slant range time to sample",
+                        "dtype": "<f8",
+                        "units": "s",
+                        "dimensions": "azimuth_time count"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "count"
+                    ]
+                }
             }
         },
         {
@@ -1146,17 +1222,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "count"
                     ]
                 }
             }
@@ -1169,17 +1245,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time ground_range"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "ground_range"
+                        "count"
                     ]
                 }
             }
@@ -1192,7 +1268,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "estimated roll angle for this antenna pattern",
@@ -1214,7 +1290,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "mean terrain height in range for this antenna pattern (in metres above the ellipsoid) for the given zero-doppler azimuth time",
@@ -1465,7 +1541,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
-                "target_path": "coords:noise_range:azimuth_time",
+                "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1486,7 +1562,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
-                "target_path": "coords:noise_range:azimuth_time",
+                "target_path": "coords:noise_range_{{product_name}}:azimuth_time",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1507,7 +1583,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseVectorList/noiseVector#line",
-                "target_path": "coords:noise_range:line",
+                "target_path": "coords:noise_range_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1516,7 +1592,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[ns]",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1528,7 +1604,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#line",
-                "target_path": "coords:noise_range:line",
+                "target_path": "coords:noise_range_{{product_name}}:line",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1537,7 +1613,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
-                        "dtype": "<M8[ns]",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1549,7 +1625,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
-                "target_path": "coords:noise_range:pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1558,7 +1634,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "pixel",
-                        "dtype": "<M8[ns]",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
@@ -1571,7 +1647,7 @@
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
-                "target_path": "coords:noise_range:pixel",
+                "target_path": "coords:noise_range_{{product_name}}:pixel",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
@@ -1579,8 +1655,8 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "pixel",
-                        "dtype": "<M8[ns]",
+                        "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "dtype": "<i4",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [
@@ -1592,14 +1668,14 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseRangeLut",
+                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
                 "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
                 "accessor_id": "xmlsinglefile",
                 "is_optional": true,
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "noise_range",
+                "coords_namespace": "noise_range_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
@@ -1622,7 +1698,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "noise_range",
+                "coords_namespace": "noise_range_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
@@ -1632,6 +1708,160 @@
                     "dimensions": [
                         "azimuth_time",
                         "ground_range"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#line",
+                "target_path": "coords:noise_azimuth_{{product_name}}:line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "image line at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every line in an image pixel, however in general the vector is subsampled)",
+                        "dtype": "<i4",
+                        "dimensions": "swath azimuth_time"
+                    },
+                    "dimensions": [
+                        "swath",
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#swath",
+                "target_path": "coords:noise_azimuth_{{product_name}}:swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
+                },
+                "transform": {
+                    "attributes": {
+                        "long_name": "Swath",
+                        "dtype": "U3",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#noiseAzimuthLut",
+                "target_path": "{{product_name}}/quality/noise_azimuth/noise_azimuth_lut",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "dtype": "<f4",
+                        "dimensions": "swath azimuth_time"
+                    },
+                    "dimensions": [
+                        "swath",
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastAzimuthLine",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_azimuth_line",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last azimuth line azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#firstRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/first_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "first range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:noiseAzimuthVectorList/noiseAzimuthVector#lastRangeSample",
+                "target_path": "{{product_name}}/quality/noise_azimuth/last_range_sample",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
+                },
+                "coords_namespace": "noise_azimuth_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "last range sample azimuth thermal noise correction",
+                        "dtype": "<i4",
+                        "dimensions": "swath"
+                    },
+                    "dimensions": [
+                        "swath"
                     ]
                 }
             }
@@ -2108,30 +2338,28 @@
                 }
             ],
             "constellation": "Text(sentinel-1)",
-            "product:type": "Text(S01SSMGRH)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(MISSING)",
-            "processing:expression": "Text(systematic)",
-            "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
+            "product:type": "Text(S01SSMGRD)",
+            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:software": {
+                "name": "Text(Sentinel-1 EOPF)",
+                "version": "Text(2.5.8)"
+            },
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
-            "view:off_nadir": "to_number(0)",
-            "view:incidence_angle": "to_number(0)",
+            "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
-            "view:azimuth": "to_number(0)",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-            "sar:frequency_band": "Text(MISSING)",
+            "sar:frequency_band": "Text(C)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
             "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-            "sar:center_frequency": "to_number(0)",
-            "sar:resolution_range": "to_number(0)",
-            "sar:resolution_azimuth": "to_number(0)",
-            "sar:pixel_spacing_range": "to_number(product/imageAnnotation/imageInformation/rangePixelSpacing)",
-            "sar:pixel_spacing_azimuth": "to_number(product/imageAnnotation/imageInformation/azimuthPixelSpacing)",
-            "sar:looks_equivalent_number": "to_number(0)"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+            "sar:observation_direction": "",
+            "sar:bean_ids": ""
         },
         "links": [
             {
@@ -2141,6 +2369,41 @@
             }
         ],
         "assets": {}
+    },
+    "stac_discovery_annotation": {
+        "detectionPerformed": "imageAnnotation/processingInformation/detectionPerformed",
+        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed",
+        "properties": {
+            "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+            "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
+            "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
+        }
+    },
+    "stac_discovery_annotation_manifest": {
+        "properties": {
+            "datetime": "Text(None)",
+            "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
+            "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
+            "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
+            "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
+            "instrument": "Text(sar)",
+            "constellation": "Text(sentinel-1)",
+            "product:type": "Text(S01SSMGRD)",
+            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:software": {
+                "name": "Text(Sentinel-1 EOPF)",
+                "version": "Text(2.5.8)"
+            },
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+            "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
+            "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+            "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
+            "sar:frequency_band": "Text(C)"
+        }
     },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",
@@ -2386,6 +2649,6 @@
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
-        "template_name": "S01_SLC_manifest.safe"
+        "template_name": "S01_GRD_manifest.safe"
     }
 }

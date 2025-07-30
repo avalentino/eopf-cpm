@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import concurrent
 import importlib
 from pathlib import Path
 from time import sleep
@@ -260,6 +261,7 @@ class DaskContext:
             gateway = Gateway(address=gateway_url, auth=auth)
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
+            wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
             if previous_cluster_name is not None:
                 available_clusters = gateway.list_clusters()
                 if any(previous_cluster_name == cluster.name for cluster in available_clusters):
@@ -267,7 +269,15 @@ class DaskContext:
                     self._logger.debug(
                         f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
                     )
-                    cluster = gateway.connect(previous_cluster_name)
+                    with concurrent.futures.ThreadPoolExecutor() as executor:
+                        future = executor.submit(gateway.connect(previous_cluster_name))
+                        try:
+                            cluster = future.result(timeout=wait_timeout)
+                        except concurrent.futures.TimeoutError:
+                            raise DaskClusterTimeout(
+                                f"Connecting to Dask Gateway cluster {previous_cluster_name} "
+                                f"timed out after {wait_timeout} seconds.",
+                            )
                 else:
                     raise DaskClusterNotFound(
                         f"Previous cluster not found on the gateway : {previous_cluster_name}, "
@@ -275,7 +285,15 @@ class DaskContext:
                     )
             else:
                 self._logger.info(f"Creating new cluster with config {self._cluster_config}")
-                cluster = gateway.new_cluster(**self._cluster_config)
+                with concurrent.futures.ThreadPoolExecutor() as executor:
+                    future = executor.submit(gateway.new_cluster(**self._cluster_config))
+                    try:
+                        cluster = future.result(timeout=wait_timeout)
+                    except concurrent.futures.TimeoutError:
+                        raise DaskClusterTimeout(
+                            f"Connecting to Dask Gateway cluster {previous_cluster_name}"
+                            f" timed out after {wait_timeout} seconds.",
+                        )
             # scale the cluster
             if n_workers is not None:
                 self._scale_gateway_cluster(cluster, n_workers)

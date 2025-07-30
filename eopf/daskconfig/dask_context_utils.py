@@ -6,11 +6,13 @@ from eopf.daskconfig import ClusterType, DaskContext
 
 EOConfiguration().register_requested_parameter(
     "dask_context__cluster_type",
+    param_is_optional=True,
     description="Dask cluster type to use in init_from_eo_configuration",
 )
 
 EOConfiguration().register_requested_parameter(
     "dask_context__performance_report_file",
+    param_is_optional=True,
     description="Dask performance file to use in init_from_eo_configuration",
 )
 

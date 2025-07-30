@@ -2462,7 +2462,7 @@
             }
         },
         "downlink_information": {
-            "swath": "to_int(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
+            "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
             "azimuth_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/azimuthTime)",
             "first_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/firstLineSensingTime)",
             "last_line_sensing_time": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/lastLineSensingTime)",

@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import re
 from datetime import datetime
 from typing import (
     TYPE_CHECKING,
@@ -626,7 +627,7 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
         if xpath.endswith("Values_List"):
             return False
 
-        nodes_matched = xml_utils.filter_pos_list(self.xpath(xpath))
+        nodes_matched = xml_utils.flatten_str_list(self.xpath(xpath))
         if nodes_matched is not None:
             return len(nodes_matched) == 1
         return False
@@ -638,7 +639,7 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
         if not xpath.endswith("Values_List"):
             return False
 
-        nodes_matched = xml_utils.filter_pos_list(self.xpath(xpath))
+        nodes_matched = xml_utils.flatten_str_list(self.xpath(xpath))
         if nodes_matched is not None:
             return len(nodes_matched) == 1
         return False
@@ -749,8 +750,8 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         """
         from eopf.product import EOVariable
 
-        filtered: Optional[str] = xml_utils.filter_pos_list(self.xpath(key))
-        if filtered is None or not len(filtered):
+        xpath_results: List[lxml.etree._Element] = self.xpath(key)
+        if xpath_results is None or not len(xpath_results):
             raise KeyError(f"Incorrect xpath {key}")
 
         return EOVariable(name=key, data=self._get_tie_points_data(key))
@@ -776,7 +777,10 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         return False
 
     def is_variable(self, path: str) -> bool:
-        filtered: Optional[str] = xml_utils.filter_pos_list(self.xpath(path))
+        """
+        I guess if the len of the flatten values is 1 then it means it is a variable ('X','Y') etc
+        """
+        filtered: Optional[str] = xml_utils.flatten_str_list(self.xpath(path))
         if filtered is not None:
             return len(filtered) == 1
         return False
@@ -936,18 +940,30 @@ class XMLManifestAccessor(EOAccessor):
             raise AttributeError("Document should be parsed")
 
         if isinstance(attributes_dict, str):
-            # introduced for ToProcessingHistoryS03
+            # introduced for ToProcessingHistoryS03 and ToProcessingHistoryS01
             internal_dict = self.stac_mapper(attributes_dict)
         elif isinstance(attributes_dict, dict):
             for key, value in attributes_dict.items():
                 if key == "id":
                     try:
-                        filtered = xml_utils.filter_pos_list(
-                            xml_utils.get_xpath_results(self._parsed_xml, value, self._namespaces),
+                        xpath_result: List[lxml.etree._Element] = xml_utils.get_xpath_results(
+                            self._parsed_xml,
+                            value,
+                            self._namespaces,
                         )
-                        if filtered is None:
+
+                        if xpath_result is None:
                             raise XmlXpathError()
-                        self._product_name = filtered
+                        if (
+                            isinstance(xpath_result, list)
+                            and len(xpath_result) == 1
+                            and xpath_result[0] is not None
+                            and xpath_result[0].text is not None
+                        ):
+                            self._product_name = xpath_result[0].text
+                        else:
+                            raise XmlXpathError("id element should be a single value")
+
                     except XmlXpathError:
                         # the xpath is not valid, a warning may be raised
                         # however, to allow reading fields from various xmls, as in the case of S2
@@ -972,8 +988,6 @@ class XMLManifestAccessor(EOAccessor):
                     # these attrs are treated by DatToAttr accessor, see memmap accessors
                     continue
 
-                import re
-
                 rex = r".*\((.*)\)"
                 match = re.match(rex, value)
                 if match:
@@ -994,7 +1008,9 @@ class XMLManifestAccessor(EOAccessor):
                         if isinstance(xpath_result, list) and len(xpath_result) == 0:
                             raise XmlXpathError(f"No result for {value} in {self.url}")
                         if isinstance(xpath_result, list):
-                            internal_dict[key] = xml_utils.filter_pos_list(xpath_result)
+                            str_list = xml_utils.element_to_str_list(xpath_result)
+                            # if a single element return it directly
+                            internal_dict[key] = str_list[0] if len(str_list) == 1 else str_list
                         else:
                             internal_dict[key] = None
                     except XmlXpathError:
@@ -1003,8 +1019,7 @@ class XMLManifestAccessor(EOAccessor):
                         # we do not raise any warning or error
                         # might need some refactor at some points
                         self.LOGGER.debug(f"Invalid xpath/command : {value} on file {self.url}")
-        else:
-            return dict()
+
         return internal_dict
 
     def _translate_list_attributes(
@@ -1791,7 +1806,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
             return to_ret
             # return lambda x, dic=self._target_type["enumeration"]: dic[x.text] #mypy did not like this
 
-        elif self._target_type["name"] == "datetime64[us]":
+        elif self._target_type["name"].startswith("datetime64"):
             return lambda x: np.datetime64(datetime.fromisoformat(x.text))  # type: ignore
 
         elif self._target_type["name"] == "float32":

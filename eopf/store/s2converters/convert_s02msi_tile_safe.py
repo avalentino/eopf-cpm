@@ -897,137 +897,9 @@ def read_product_raster_data(
     empty_resolutions = {f"r{k}m": DataTree() for k in list(BandNameToResolutionMapping.values())}
     xdt = DataTree.from_dict(empty_resolutions)
     if product_level == "L1C":
-        # Image Data
-        for band_file_path in sorted(safe_path.glob("GRANULE/*/IMG_DATA/*.jp2")):
-            band_name = extract_band_name_from_band_file_path(band_file_path)
-            if band_name in BAND_NAMES:
-                raster = open_raster(band_file_path, remove_encoding=False, default_chunks=default_chunks)
-                raster = raster.isel(band=0, drop=True)
-                long_name = (
-                    "TOA reflectance from MSI acquisition at spectral band "
-                    f"{band_name} {band_name_to_wavelength[band_name]} nm"
-                )
-                raster.attrs.update(create_attrs_dict_for_reflectance(long_name))
-                var_path = f"r{get_band_name_to_resolution_mapping(band_name)}m"
-                xdt[var_path][band_name] = raster
-            elif band_name == "tci":
-                long_name = "TCI: True Color Image"
-                raster = open_raster(
-                    band_file_path,
-                    remove_encoding=True,
-                    band_name=band_name,
-                    default_chunks=default_chunks,
-                ).astype(np.uint8)
-                raster.attrs.update(dict(long_name=long_name))
-                root_xdt[
-                    str(S02MSITileZarrPathRenderer(resolution=get_band_name_to_resolution_mapping(band_name)).tci_l1c)
-                ] = raster
-            else:
-                message = f"Band name not supported ({band_name}) ({product_level=})"
-                raise NotImplementedError(message)
-
-        root_xdt[str(S02MSITileZarrPathRenderer().reflectance)] = xdt  # For L1C
+        _read_product_raster_data_l1c(band_name_to_wavelength, default_chunks, product_level, root_xdt, safe_path, xdt)
     elif product_level == "L2A":
-        # Image Data
-        for band_file_path in sorted(safe_path.glob("GRANULE/*/IMG_DATA/*/*.jp2")):
-            parts = band_file_path.stem.split("_")
-            resolution = int(parts[-1][:-1])
-            band_name = extract_band_name_from_band_file_path(band_file_path)
-
-            if band_name in BAND_NAMES:
-                raster = open_raster(
-                    band_file_path,
-                    remove_encoding=False,
-                    band_name=band_name,
-                    resolution=resolution,
-                    default_chunks=default_chunks,
-                )
-                raster = raster.isel(band=0, drop=True)
-                long_name = (
-                    "BOA reflectance from MSI acquisition at spectral band "
-                    f"{band_name} {band_name_to_wavelength[band_name]} nm"
-                )
-                raster.attrs.update(create_attrs_dict_for_reflectance(long_name))
-                xdt[f"r{resolution}m"][band_name] = raster
-            else:
-                pr = S02MSITileZarrPathRenderer(resolution=resolution)
-                if band_name == "aot":
-                    raster = open_raster(
-                        band_file_path,
-                        remove_encoding=True,
-                        band_name=band_name,
-                        resolution=resolution,
-                        default_chunks=default_chunks,
-                    ).isel(band=0, drop=True)
-                    root_xdt[str(pr.atmosphere / band_name)] = raster
-                elif band_name == "wvp":
-                    raster = open_raster(
-                        band_file_path,
-                        remove_encoding=True,
-                        band_name=band_name,
-                        resolution=resolution,
-                        default_chunks=default_chunks,
-                    ).isel(band=0, drop=True)
-                    root_xdt[str(pr.atmosphere / band_name)] = raster
-                elif band_name == "scl":
-                    raster = open_raster(
-                        band_file_path,
-                        remove_encoding=True,
-                        band_name=band_name,
-                        resolution=resolution,
-                        default_chunks=default_chunks,
-                    ).isel(band=0, drop=True)
-                    root_xdt[str(pr.l2a_classification / band_name)] = raster
-                elif band_name == "tci":
-                    raster = open_raster(
-                        band_file_path,
-                        remove_encoding=True,
-                        band_name=band_name,
-                        resolution=resolution,
-                        default_chunks=default_chunks,
-                    ).astype(np.uint8)
-                    root_xdt[str(pr.tci_l2a)] = raster
-                elif band_name == "vim":
-                    long_name = "VIM: Visibility array computed from CAMS auxiliary data."
-                    raster = open_raster(
-                        band_file_path,
-                        remove_encoding=True,
-                        band_name=band_name,
-                        resolution=resolution,
-                        default_chunks=default_chunks,
-                    ).isel(band=0, drop=True)
-                    raster.attrs.update(dict(long_name=long_name))
-                    root_xdt[str(pr.vim)] = raster
-                elif band_name in ("lcm", "wbi", "snc"):
-                    code_to_long_name = {
-                        "lcm": "LCM: ESA CCI Map: Land Cover Classification",
-                        "wbi": "WBI: ESA CCI Map: Water Bodies",
-                        "snc": "SNC: ESA CCI Map: Snow Climatology",
-                    }
-                    code_to_path = {
-                        "lcm": str(pr.lcm),
-                        "wbi": str(pr.wbi),
-                        "snc": str(pr.snc),
-                    }
-                    long_name = code_to_long_name[band_name]
-                    raster = (
-                        open_raster(
-                            band_file_path,
-                            remove_encoding=True,
-                            band_name=band_name,
-                            resolution=resolution,
-                            default_chunks=default_chunks,
-                        )
-                        .isel(band=0, drop=True)
-                        .astype(np.uint8)
-                    )
-                    raster.attrs.update(dict(long_name=long_name))
-                    root_xdt[code_to_path[band_name]] = raster
-                else:
-                    message = f"Band name not supported ({band_name}) ({product_level=})"
-                    raise NotImplementedError(message)
-
-        root_xdt["measurements/reflectance"] = xdt  # For L2A
+        _read_product_raster_data_l2a(band_name_to_wavelength, default_chunks, product_level, root_xdt, safe_path, xdt)
 
     # QI_DATA/MSK_CLASSI
     available_masks: tuple[str, ...]
@@ -1144,6 +1016,154 @@ def read_product_raster_data(
         root_xdt[f"/quality/probability/r{resolution}m/{band_name}"] = raster
 
     return root_xdt
+
+
+def _read_product_raster_data_l2a(
+    band_name_to_wavelength: dict[str, Any],
+    default_chunks: Any,
+    product_level: str,
+    root_xdt: DataTree,
+    safe_path: Path,
+    xdt: DataTree,
+) -> None:
+    # Image Data
+    for band_file_path in sorted(safe_path.glob("GRANULE/*/IMG_DATA/*/*.jp2")):
+        parts = band_file_path.stem.split("_")
+        resolution = int(parts[-1][:-1])
+        band_name = extract_band_name_from_band_file_path(band_file_path)
+
+        if band_name in BAND_NAMES:
+            raster = open_raster(
+                band_file_path,
+                remove_encoding=False,
+                band_name=band_name,
+                resolution=resolution,
+                default_chunks=default_chunks,
+            )
+            raster = raster.isel(band=0, drop=True)
+            long_name = (
+                "BOA reflectance from MSI acquisition at spectral band "
+                f"{band_name} {band_name_to_wavelength[band_name]} nm"
+            )
+            raster.attrs.update(create_attrs_dict_for_reflectance(long_name))
+            xdt[f"r{resolution}m"][band_name] = raster
+        else:
+            pr = S02MSITileZarrPathRenderer(resolution=resolution)
+            if band_name == "aot":
+                raster = open_raster(
+                    band_file_path,
+                    remove_encoding=True,
+                    band_name=band_name,
+                    resolution=resolution,
+                    default_chunks=default_chunks,
+                ).isel(band=0, drop=True)
+                root_xdt[str(pr.atmosphere / band_name)] = raster
+            elif band_name == "wvp":
+                raster = open_raster(
+                    band_file_path,
+                    remove_encoding=True,
+                    band_name=band_name,
+                    resolution=resolution,
+                    default_chunks=default_chunks,
+                ).isel(band=0, drop=True)
+                root_xdt[str(pr.atmosphere / band_name)] = raster
+            elif band_name == "scl":
+                raster = open_raster(
+                    band_file_path,
+                    remove_encoding=True,
+                    band_name=band_name,
+                    resolution=resolution,
+                    default_chunks=default_chunks,
+                ).isel(band=0, drop=True)
+                root_xdt[str(pr.l2a_classification / band_name)] = raster
+            elif band_name == "tci":
+                raster = open_raster(
+                    band_file_path,
+                    remove_encoding=True,
+                    band_name=band_name,
+                    resolution=resolution,
+                    default_chunks=default_chunks,
+                ).astype(np.uint8)
+                root_xdt[str(pr.tci_l2a)] = raster
+            elif band_name == "vim":
+                long_name = "VIM: Visibility array computed from CAMS auxiliary data."
+                raster = open_raster(
+                    band_file_path,
+                    remove_encoding=True,
+                    band_name=band_name,
+                    resolution=resolution,
+                    default_chunks=default_chunks,
+                ).isel(band=0, drop=True)
+                raster.attrs.update(dict(long_name=long_name))
+                root_xdt[str(pr.vim)] = raster
+            elif band_name in ("lcm", "wbi", "snc"):
+                code_to_long_name = {
+                    "lcm": "LCM: ESA CCI Map: Land Cover Classification",
+                    "wbi": "WBI: ESA CCI Map: Water Bodies",
+                    "snc": "SNC: ESA CCI Map: Snow Climatology",
+                }
+                code_to_path = {
+                    "lcm": str(pr.lcm),
+                    "wbi": str(pr.wbi),
+                    "snc": str(pr.snc),
+                }
+                long_name = code_to_long_name[band_name]
+                raster = (
+                    open_raster(
+                        band_file_path,
+                        remove_encoding=True,
+                        band_name=band_name,
+                        resolution=resolution,
+                        default_chunks=default_chunks,
+                    )
+                    .isel(band=0, drop=True)
+                    .astype(np.uint8)
+                )
+                raster.attrs.update(dict(long_name=long_name))
+                root_xdt[code_to_path[band_name]] = raster
+            else:
+                message = f"Band name not supported ({band_name}) ({product_level=})"
+                raise NotImplementedError(message)
+    root_xdt["measurements/reflectance"] = xdt  # For L2A
+
+
+def _read_product_raster_data_l1c(
+    band_name_to_wavelength: dict[str, Any],
+    default_chunks: Any,
+    product_level: str,
+    root_xdt: DataTree,
+    safe_path: Path,
+    xdt: DataTree,
+) -> None:
+    # Image Data
+    for band_file_path in sorted(safe_path.glob("GRANULE/*/IMG_DATA/*.jp2")):
+        band_name = extract_band_name_from_band_file_path(band_file_path)
+        if band_name in BAND_NAMES:
+            raster = open_raster(band_file_path, remove_encoding=False, default_chunks=default_chunks)
+            raster = raster.isel(band=0, drop=True)
+            long_name = (
+                "TOA reflectance from MSI acquisition at spectral band "
+                f"{band_name} {band_name_to_wavelength[band_name]} nm"
+            )
+            raster.attrs.update(create_attrs_dict_for_reflectance(long_name))
+            var_path = f"r{get_band_name_to_resolution_mapping(band_name)}m"
+            xdt[var_path][band_name] = raster
+        elif band_name == "tci":
+            long_name = "TCI: True Color Image"
+            raster = open_raster(
+                band_file_path,
+                remove_encoding=True,
+                band_name=band_name,
+                default_chunks=default_chunks,
+            ).astype(np.uint8)
+            raster.attrs.update(dict(long_name=long_name))
+            root_xdt[
+                str(S02MSITileZarrPathRenderer(resolution=get_band_name_to_resolution_mapping(band_name)).tci_l1c)
+            ] = raster
+        else:
+            message = f"Band name not supported ({band_name}) ({product_level=})"
+            raise NotImplementedError(message)
+    root_xdt[str(S02MSITileZarrPathRenderer().reflectance)] = xdt  # For L1C
 
 
 def create_attrs_dict_for_reflectance(long_name: str) -> dict[str, Any]:

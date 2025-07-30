@@ -137,29 +137,22 @@ def get_text(xml_data: Any) -> Optional[Union[List[str], str]]:
         return None
 
 
-def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
+def flatten_str_list(xpath_result: list[etree._Element]) -> Optional[str]:
     """
-    Use to filter the posList element to provide a specific formatting for them
+    Use to flatten all elements into a single str using , join
+
     Parameters
     ----------
     xpath_result
 
     Returns
-    -------
 
     """
-
     if not isinstance(xpath_result, list):
         raise TypeError("Only list accepted")
     if len(xpath_result) >= 1:
         if isinstance(xpath_result[0], etree._Element):
             if len(xpath_result) == 1:
-                if xpath_result[0].tag.endswith("posList") and xpath_result[0].text is not None:
-                    values = xpath_result[0].text.split(" ")
-                    match_list = ", ".join(
-                        " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
-                    )
-                    return f"POLYGON(({match_list}))"
                 if xpath_result[0].text is not None:
                     return xpath_result[0].text
                 else:
@@ -173,9 +166,35 @@ def filter_pos_list(xpath_result: list[etree._Element]) -> Optional[str]:
         if isinstance(xpath_result[0], etree._ElementUnicodeResult):
             # When accessing xml attributes (with @), the object returned is a list with the attribute
             # as an ElementUnicodeResult. We retrieve it and cast it to str.
-            return str(xpath_result[0])
+            return ",".join([str(elt) for elt in xpath_result])
 
     return ""
+
+
+def element_to_str_list(xpath_result: list[etree._Element]) -> list[str]:
+    """
+    Transform a list of etree element to list of str
+    Parameters
+    ----------
+    xpath_result
+
+    Returns
+    -------
+    list[str]
+    """
+
+    if not isinstance(xpath_result, list):
+        raise TypeError("Only list accepted")
+
+    if isinstance(xpath_result[0], etree._Element):
+        return [elt.text for elt in xpath_result]
+
+    if isinstance(xpath_result[0], etree._ElementUnicodeResult):
+        # When accessing xml attributes (with @), the object returned is a list with the attribute
+        # as an ElementUnicodeResult. We retrieve it and cast it to str.
+        return [str(elt) for elt in xpath_result]
+
+    return []
 
 
 def get_values_as_xr_dataarray(dom: Any, xpath: str, namespaces: dict[str, str]) -> xr.DataArray:

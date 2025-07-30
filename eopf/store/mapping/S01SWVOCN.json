@@ -2457,7 +2457,7 @@
                     },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
@@ -2550,10 +2550,10 @@
         "type": "Text(Feature)",
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
-            "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/eopf/v1.2.0/schema.json)",
             "Text(https://stac-extensions.github.io/product/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
-            "Text(https://stac-extensions.github.io/sat/v1.0.0/schema.json)",
+            "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/processing/v1.2.0/schema.json)"

@@ -1,6 +1,7 @@
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 
 import numpy as np
+import numpy.typing as nptyping
 import pandas as pd
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
@@ -35,10 +36,52 @@ def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, A
     return azimuth_time, pixel, line, ground_range, slant_range_time
 
 
-def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
+def prepare_quality_noise(
+    product: Union[EOProduct, EOContainer],
+    range_coord: nptyping.NDArray[Any],
+    range_coord_name: str,
+) -> None:
+    # quality/noise_azimuth
+    if "noise_azimuth" in product.quality:
+        noise_azimuth = product.quality.noise_azimuth.data.compute()
+        noise_azimuth_lut_with_coords = noise_azimuth.noise_azimuth_lut.assign_coords(
+            first_azimuth_time=noise_azimuth.first_azimuth_line,
+            last_azimuth_time=noise_azimuth.last_azimuth_line,
+            first_range_sample=noise_azimuth.first_range_sample,
+            last_range_sample=noise_azimuth.last_range_sample,
+        )
+        product.quality["noise_azimuth"] = EOGroup(
+            variables=dict(
+                noise_azimuth_lut=EOVariable(
+                    data=noise_azimuth_lut_with_coords,
+                    attrs=noise_azimuth.noise_azimuth_lut.attrs,
+                ),
+            ),
+            attrs=noise_azimuth.attrs,
+        )
+
+    # quality/noise_range
+    idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
+    noise_range_ground_range_time = np.where(idx_mask >= 0, range_coord[idx_mask], -1)
+    coords = {
+        range_coord_name: (("azimuth_time", range_coord_name), noise_range_ground_range_time),
+        "pixel": (("azimuth_time", range_coord_name), idx_mask),
+    }
+    product.quality.noise_range["noise_range_lut"] = EOVariable(
+        data=product.quality.noise_range.noise_range_lut.data.assign_coords(coords=coords),
+        attrs=product.quality.noise_range.noise_range_lut.attrs,
+    )
+
+
+def build_gcp_variables(
+    gcp: EOGroup,
+    azimuth_time: Any,
+    range_coord: Any,
+    range_coord_name: str = "slant_range_time",
+) -> Iterable[Tuple[str, EOVariable]]:
     """
     Unstack dimensions in gcp group, in order to convert variables
-    from 1D (grid_point) to 2D (azimuth_time, slant_range_time).
+    from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
     """
 
     # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
@@ -50,26 +93,28 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
         for idx, v in enumerate(var_values.values):
             geolocation_grid_points[idx].update({var_name: v})
 
-    azimuth_time = []
-    slant_range_time = []
+    azimuth_time_sel = []
+    range_coord_sel = []
     line_set = set()
     pixel_set = set()
     for ggp in geolocation_grid_points:
         if ggp["line"] not in line_set:
-            azimuth_time.append(np.datetime64(ggp["azimuth_time"], "ns"))
+            azimuth_time_sel.append(np.datetime64(azimuth_time[ggp["line"]], "ns"))
             line_set.add(ggp["line"])
         if ggp["pixel"] not in pixel_set:
-            slant_range_time.append(ggp["slant_range_time"])
+            range_coord_sel.append(range_coord[ggp["pixel"]])
             pixel_set.add(ggp["pixel"])
 
-    shape = (len(azimuth_time), len(slant_range_time))
-    dims = ("azimuth_time", "slant_range_time")
+    shape = (len(azimuth_time_sel), len(range_coord_sel))
+    dims = ("azimuth_time", range_coord_name)
     data_vars = {
         "latitude": (dims, np.full(shape, np.nan), gcp.attrs),
         "longitude": (dims, np.full(shape, np.nan), gcp.attrs),
         "height": (dims, np.full(shape, np.nan), gcp.attrs),
         "incidence_angle": (dims, np.full(shape, np.nan), gcp.attrs),
         "elevation_angle": (dims, np.full(shape, np.nan), gcp.attrs),
+        "azimuth_time_gcp": (dims, np.full(shape, np.nan), gcp.attrs),
+        "slant_range_time_gcp": (dims, np.full(shape, np.nan), gcp.attrs),
     }
     line = sorted(line_set)
     pixel = sorted(pixel_set)
@@ -78,26 +123,74 @@ def build_gcp_variables(gcp: EOGroup) -> Iterable[Tuple[str, EOVariable]]:
             j = line.index(ggp["line"])
             i = pixel.index(ggp["pixel"])
             var[1][j, i] = ggp[var_name]
-
     for var_name, var in data_vars.items():  # cannot assign directly a Dataset to an EOGroup
+        var1 = var[1].astype(ggp[var_name].dtype)
         eovar = EOVariable(
-            data=var[1],
-            dims=("azimuth_time", "slant_range_time"),
+            data=var1,
+            dims=dims,
         )
         yield (
             var_name,
             EOVariable(
                 data=eovar.data.assign_coords(
                     {
-                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time],
-                        "slant_range_time": slant_range_time,
+                        "azimuth_time": [dt.astype("<M8[ns]") for dt in azimuth_time_sel],
+                        range_coord_name: range_coord_sel,
                         "line": ("azimuth_time", line),
-                        "pixel": ("slant_range_time", pixel),
+                        "pixel": (range_coord_name, pixel),
                     },
                 ),
                 attrs=gcp.attrs,
             ),
         )
+
+
+def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("data_dc_polynomial", "geometry_dc_polynomial"):
+        if var in product.conditions.doppler_centroid:
+            data_var = product.conditions.doppler_centroid[var]
+            product.conditions.doppler_centroid[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    degree=("degree", list(range(data_var.data.degree.size))[::-1]),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.doppler_centroid[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs,
+            )
+            product.conditions.doppler_centroid[var].coords["degree"].attrs.update(data_var.data.degree.attrs)
+
+
+def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("position", "velocity"):
+        if var in product.conditions.orbit:
+            data_var = product.conditions.orbit[var]
+            product.conditions.orbit[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    axis=("axis", ["x", "y", "z"]),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.orbit[var].coords["azimuth_time"].attrs.update(data_var.data.azimuth_time.attrs)
+
+
+def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
+        if var in product.conditions.antenna_pattern:
+            data_var = product.conditions.antenna_pattern[var]
+            product.conditions.antenna_pattern[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    count=("count", list(range(data_var.data["count"].size))),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
+            product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs,
+            )
 
 
 class S01GRHSafeFinalize(EOSafeFinalize):
@@ -138,42 +231,48 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
             }
+            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
+                "range_pixel_spacing"
+            ]
+            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_azimuth"] = additional_info[
+                "azimuth_pixel_spacing"
+            ]
             product.attrs = product_attrs
 
             # build coordinates
-            azimuth_time, pixel, line, ground_range, slant_range_time = build_coordinates(additional_info)
+            azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
 
             # measurements/grd
             # There is no straightforward way to assign coordinates to existing variable,
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-
+            data = product.measurements.grd.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("ground_range", pixel),
+                ground_range=("ground_range", ground_range),
+            )
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["grd"] = EOVariable(
-                data=product.measurements.grd.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("ground_range", pixel),
-                    ground_range=("ground_range", ground_range),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.grd.attrs,
             )
 
-            # quality/noise_range
-            idx_mask = product.quality.noise_range.noise_range_lut.data.coords["pixel"].values
-            noise_range_slant_range_time = np.where(idx_mask >= 0, slant_range_time[idx_mask], -1)
-            product.quality.noise_range["noise_range_lut"] = EOVariable(
-                data=product.quality.noise_range.noise_range_lut.data.assign_coords(
-                    slant_range_time_coord=(  # 2D coords can't have the same name of dimension
-                        ["azimuth_time", "slant_range_time"],
-                        noise_range_slant_range_time,
-                    ),
-                ),
-                attrs=product.quality.noise_range.noise_range_lut.attrs,
-            )
+            prepare_quality_noise(product, ground_range, "ground_range")
+            assign_degree_coord_to_doppler_centroid_vars(product)
+            assign_axis_coord_to_orbit_vars(product)
+            assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp):
+            for var_name, eovar in build_gcp_variables(
+                product.conditions.gcp,
+                azimuth_time,
+                ground_range,
+                "ground_range",
+            ):
                 product.conditions.gcp[var_name] = eovar
 
 
@@ -266,18 +365,27 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
+            data = product.measurements.slc.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("slant_range_time", pixel),
+                slant_range_time=("slant_range_time", slant_range_time),
+            )
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["slc"] = EOVariable(
-                data=product.measurements.slc.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("slant_range_time", pixel),
-                    slant_range_time=("slant_range_time", slant_range_time),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.slc.attrs,
             )
 
+            prepare_quality_noise(product, slant_range_time, "slant_range_time")
+            assign_degree_coord_to_doppler_centroid_vars(product)
+            assign_axis_coord_to_orbit_vars(product)
+            assign_range_coord_to_antena_pattern_vars(product)
+
             # gcp
-            for var_name, eovar in build_gcp_variables(product.conditions.gcp):
+            for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):
                 product.conditions.gcp[var_name] = eovar
 
 
@@ -328,8 +436,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
-            burst_ids = burst_info["burst_id"].split(",")
-            burst_azimuth_times = burst_info["burst_azimuth_time"].split(",")
+            burst_ids = burst_info["burst_id"]
+            burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
 
@@ -354,24 +462,22 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     periods=burst_info["lines_per_burst"],
                     freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
                 )
-                start_date, end_date = azimuth_time_burst.values[0], azimuth_time_burst.values[-1]
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))
-                    container_data[product_burst_name]["measurements"][var_name] = splitted_data_var
+                    splitted_data_var_retimed = splitted_data_var.assign_coords({"azimuth_time": azimuth_time_burst})
+                    container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
-                        splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                        container_data[product_burst_name]["conditions"][group_name][var_name] = splitted_data_var
+                        container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
-                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                            container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                            container_data[product_burst_name]["quality"][group_name][var_name] = var.data
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")

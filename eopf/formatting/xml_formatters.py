@@ -81,6 +81,52 @@ class ToBands(EOAbstractXMLFormatter):
         return sorted(bands_set)
 
 
+class ToPosList(EOAbstractXMLFormatter):
+    """Formatter for the pos list to a single str"""
+
+    # docstr-coverage: inherited
+    name = "to_pos_list"
+
+    def _format(self, xpath_input: List[lxml.etree._Element]) -> Optional[str]:
+        """
+        Use to filter the posList element to provide a specific formatting for them
+
+        Parameters
+        ----------
+        xpath_input
+
+        Returns
+
+        """
+        if not isinstance(xpath_input, list):
+            raise TypeError("Only list accepted")
+        if len(xpath_input) >= 1:
+            if isinstance(xpath_input[0], lxml.etree._Element):
+                if len(xpath_input) == 1:
+                    if xpath_input[0].tag.endswith("posList") and xpath_input[0].text is not None:
+                        values = xpath_input[0].text.split(" ")
+                        match_list = ", ".join(
+                            " ".join([values[idx + 1], values[idx]]) for idx in range(0, len(values) - 1, 2)
+                        )
+                        return f"POLYGON(({match_list}))"
+                    if xpath_input[0].text is not None:
+                        return xpath_input[0].text
+                    else:
+                        ret = ""
+                        for val in xpath_input[0].values():
+                            ret = ret + " " + str(val)
+                        return ret[1:]
+                else:
+                    return ",".join([elt.text for elt in xpath_input])
+
+            if isinstance(xpath_input[0], lxml.etree._ElementUnicodeResult):
+                # When accessing xml attributes (with @), the object returned is a list with the attribute
+                # as an ElementUnicodeResult. We retrieve it and cast it to str.
+                return str(xpath_input[0])
+
+        return None
+
+
 class ToDetectors(EOAbstractXMLFormatter):
     name = "to_detectors"
 

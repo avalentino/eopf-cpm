@@ -74,6 +74,7 @@ class EOFormatterFactory(object):
                 ToListStr,
                 ToMean,
                 ToPlatform,
+                ToPosList,
                 ToProcessingHistory,
                 ToProcessingHistoryS03,
                 ToProcessingSoftware,
@@ -120,6 +121,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToPlatform)
             self.register_formatter(ToSarPolarizations)
             self.register_formatter(ToUTMZone)
+            self.register_formatter(ToPosList)
         else:
             # to implement another logic of importing formatters
             pass

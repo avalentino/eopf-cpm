@@ -7,7 +7,7 @@ secret_detection:
 
 default:
   interruptible: true
-  image: registry.eopf.copernicus.eu/sde/python-build-environment:2-2-1
+  image: registry.eopf.copernicus.eu/sde/python-build-environment:latest
 
 stages:
   - test
@@ -257,7 +257,7 @@ deps-sec-safety:
 deps-sec-trivy:
   stage: test
   image:
-    name: aquasec/trivy:0.36.0
+    name: aquasec/trivy:0.64.0
     entrypoint: [ "" ]
   needs: [ security ]
   dependencies:
@@ -283,7 +283,7 @@ complexity:
   before_script:
     - pip install .[complexity]
   script:
-    - python -m xenon --max-average B --max-modules C --max-absolute D ${SOURCES}
+    - python -m xenon --max-average A --max-modules B --max-absolute C ${SOURCES}
   allow_failure: true
 
 # This job checks the documentation for spelling warnings.

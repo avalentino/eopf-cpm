@@ -15,8 +15,19 @@
 import ast
 import os.path
 import re
+import zlib
 from enum import Flag
-from typing import Any, Callable, Iterable, Iterator, Mapping, Optional, Type, TypeVar
+from typing import (
+    Any,
+    Callable,
+    Generator,
+    Iterable,
+    Iterator,
+    Mapping,
+    Optional,
+    Type,
+    TypeVar,
+)
 
 T = TypeVar("T")
 
@@ -156,6 +167,25 @@ def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
             current = current.setdefault(part, {})
         current[parts[-1]] = "TOBEDEFINED"
     return root
+
+
+def flatten_values(data: Any) -> Generator[str, None, None]:
+    """Recursively extract all values from a nested dictionary or list."""
+    if isinstance(data, dict):
+        for value in data.values():
+            yield from flatten_values(value)
+    elif isinstance(data, list):
+        for item in data:
+            yield from flatten_values(item)
+    else:
+        yield str(data)
+
+
+def compute_crc(data: Any, digits: int = 8) -> str:
+    """Compute a fixed-length CRC string from all values in a nested dictionary."""
+    all_values = "".join(flatten_values(data))
+    crc_value = zlib.crc32(all_values.encode())
+    return f"{crc_value % (10**digits):0{digits}d}"
 
 
 class SafeAstEvaluator(ast.NodeVisitor):

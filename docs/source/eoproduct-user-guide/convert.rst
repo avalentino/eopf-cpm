@@ -26,8 +26,8 @@ If no dask configuration is provided it will use the default : local cluster usi
 
 
 
-Converting a local legacy product (safe format) into new Zarr format
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Converting a local legacy product (safe format) into new Zarr format (EOSafeStore)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Conversion of a product stored locally:**
 
@@ -52,8 +52,13 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
     # Apply conversion
     convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
 
-Additionally you can provide a folder without the zarr extension to use the default EOPF filename convention:
+.. note::
 
+   If the target_path path, path_to_zarr in the above example, does not contain an extension of the new EO formats (.zarr, .nc, .cog),
+   conversion will consider that the target_path is an output directory, and the converted product shall be placed under this directory.
+   The name of the converted product will be automatically compiled, following EOPF naming schema (see example below). Otherwise said, if one wants to name
+   the converted product to a custom name it will have to provide a target_path with supported extensions; Otherwise, the conversion will
+   name the output product and place it under the target_path.
 
 .. jupyter-execute::
 
@@ -77,7 +82,11 @@ Additionally you can provide a folder without the zarr extension to use the defa
     # List product, should have the default filenaming convention : S03OLCLFR_20230724T155518_0019_B097_SXXX.zarr
     AnyPath.cast(folder_to_write).glob("S03OLCLFR*")[0].path
 
+.. note::
 
+   The attributes "stac_discovery/id" will be computed using the default\_filename\_convention of PDFS. In case it
+   case some requested attributes to build it are missing a warning will be logged and the 'id' will be the one
+   from the mapping metadata section.
 
 **Converting a legacy product stored in a s3 bucket (safe format) into new Zarr format:**
 
@@ -97,7 +106,8 @@ If both source / target interact with S3 bucket, both parameters must be filled 
 
 .. note::
 
-   If your source file is a zip file, you have to add the ``zip::`` prefix before your path, for example:
+   If your source file is a zip file, you can add the ``zip::`` prefix before your path. However, the detection of zip format
+   is now done automatically, based on the ``.zip` extension.
 
    - For a local path, use: ``zip::/path/to/your/local/file.zip``
    - For a path on an s3 bucket, here is an example: ``zip::s3://eopf-public/S1SEWRAW_20230103T225516_0038_A003_T950.zarr.zip``

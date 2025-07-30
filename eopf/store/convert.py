@@ -15,7 +15,7 @@
 import contextlib
 from shutil import rmtree
 from tempfile import mkdtemp
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import TYPE_CHECKING, Any, Optional, Tuple, Union
 
 from distributed import get_client
 
@@ -27,7 +27,7 @@ from eopf.exceptions.errors import (
     ProductRetrievalError,
 )
 from eopf.logging import EOLogging
-from eopf.product import EOContainer, EOGroup, EOProduct
+from eopf.product import EOContainer, EOProduct
 from eopf.store import EOProductStore
 from eopf.store.store_factory import EOStoreFactory
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -50,7 +50,7 @@ def convert(
     mask_and_scale: Optional[bool] = None,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
-) -> EOProduct | EOContainer | EOGroup:
+) -> Tuple[EOProduct | EOContainer, str]:
     """
     Converts a product from one format to another
 
@@ -77,7 +77,7 @@ def convert(
 
     Returns
     -------
-    None
+    EOProduct | EOContainer
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
     source_store_class: Optional[type[EOProductStore]] = None
@@ -98,32 +98,10 @@ def convert(
     # determine the source store
     source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
 
-    # determine the target store
-    try:
-        # when the user specifies the name of the product
-        target_store_class = EOStoreFactory.get_product_store_by_file(target_fspath)
-        output_dir = target_fspath.dirname()
-        product_name = target_fspath.basename
-
-    except EOStoreFactoryNoRegisteredStoreError as err:
-        # when the user gives the directory where the product should be written
-        # and the name is automatically computed as per EOProduct rules
-        output_dir = target_fspath
-        product_name = ""
-        if output_dir.isdir():
-            for format, store_class in EOStoreFactory.product_formats.items():
-                # iterate over each registered store and check if the target_format matches
-                if target_format == format:
-                    target_store_class = store_class
-
-        # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
-        if target_store_class is None:
-            raise err
-
     # Check if a dask client is already available, if not create default
     dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
     if eopf_config.store__convert__use_multithreading:
-        LOGGER.info("MultiThread Convert enabled")
+        LOGGER.debug("MultiThread Convert enabled")
         try:
             client = get_client()
             if client is None:
@@ -138,43 +116,10 @@ def convert(
         LOGGER.debug(f"Using dask context {dask_context_manager}")
 
         # TMP FIX sentineltoolbox does not support s3 access
-        is_remote: bool = False
-        if source_fspath.islocal() is False:
-            is_remote = True
-            try:
-                # make a safe temporary directory
-                tmp_download_dir = mkdtemp(prefix="eopf-download-")
-                if "zip" in source_fspath.protocol_list():
-                    tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.basename
-                    tmp_download_product.mkdir()
-                else:
-                    tmp_download_product = AnyPath.cast(tmp_download_dir)
-                # download the product in the tmp dir
-                source_fspath._fs.get(source_fspath._path, tmp_download_product.path, recursive=True)
-            except Exception as err:
-                raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}")
-            finally:
-                # source_fspath is replaced by the downloaded product
-                source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]
+        is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
 
         # TMP FIX sentineltoolbox does not support zip files
-        is_zip: bool = False
-        if "zip" in source_fspath.protocol_list():
-            is_zip = True
-            # check zip
-            zip_ok = source_fspath._fs.zip.testzip()
-            if zip_ok is not None:
-                raise ProductRetrievalError(f"Corrupt zip file: {zip_ok}")
-            try:
-                # make a safe temporary directory
-                tmp_unzip_dir = mkdtemp(prefix="eopf-unzip-")
-                # extract the zip inside the temporary directory
-                source_fspath._fs.zip.extractall(tmp_unzip_dir)
-            except Exception as err:
-                raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}")
-            finally:
-                # source_fspath is replaced by the extracted product
-                source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
+        is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
 
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" in source_store_kwargs:
@@ -183,10 +128,38 @@ def convert(
         # load the EOProduct from source_path
         source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
-        eop: EOProduct | EOContainer | EOGroup = source_store.load()
+        eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
 
-        LOGGER.info(f"EOProduct {eop} successfully loaded, starting to write")
+        # determine the target store
+        try:
+            # when the user specifies the name of the product
+            target_store_class = EOStoreFactory.get_product_store_by_file(target_fspath)
+            output_dir = target_fspath.dirname()
+            product_name = target_fspath.basename
+
+        except EOStoreFactoryNoRegisteredStoreError as err:
+            # when the user gives the directory where the product should be written
+            # and the name is automatically computed as per EOProduct rules
+            output_dir = target_fspath
+            if not output_dir.exists():
+                output_dir.mkdir()
+
+            if output_dir.isdir():
+                for format, store_class in EOStoreFactory.product_formats.items():
+                    # iterate over each registered store and check if the target_format matches
+                    if target_format == format:
+                        target_store_class = store_class
+
+            # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
+            if target_store_class is None:
+                raise err
+            product_name = eop.get_default_file_name_no_extension()
+
+        LOGGER.info(
+            f"EOProduct {eop.name} successfully loaded, starting to write to "
+            f"{output_dir}/{product_name}{target_store_class.EXTENSION}",
+        )
 
         # when writing the eop the data should be kept as on disk
         if "mask_and_scale" in target_store_kwargs:
@@ -204,9 +177,54 @@ def convert(
         LOGGER.info("Conversion finished")
 
         # TMP FIX sentineltoolbox does not support zip files
-        if is_remote is True:
+        if is_remote:
             rmtree(tmp_download_dir)
-        if is_zip is True:
+        if is_zip:
             rmtree(tmp_unzip_dir)
 
-        return eop
+        return eop, product_name
+
+
+def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
+    is_zip: bool = False
+    tmp_unzip_dir = ""
+    if "zip" in source_fspath.protocol_list():
+        is_zip = True
+        # check zip
+        zip_ok = source_fspath._fs.zip.testzip()
+        if zip_ok is not None:
+            raise ProductRetrievalError(f"Corrupt zip file: {zip_ok}")
+        try:
+            # make a safe temporary directory
+            tmp_unzip_dir = mkdtemp(prefix="eopf-unzip-")
+            # extract the zip inside the temporary directory
+            source_fspath._fs.zip.extractall(tmp_unzip_dir)
+        except Exception as err:
+            raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}")
+        finally:
+            # source_fspath is replaced by the extracted product
+            source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
+    return is_zip, source_fspath, tmp_unzip_dir
+
+
+def _convert_remote_handling(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
+    is_remote: bool = False
+    tmp_download_dir: str = ""
+    if not source_fspath.islocal():
+        is_remote = True
+        try:
+            # make a safe temporary directory
+            tmp_download_dir = mkdtemp(prefix="eopf-download-")
+            if "zip" in source_fspath.protocol_list():
+                tmp_download_product = AnyPath.cast(tmp_download_dir) / source_fspath.basename
+                tmp_download_product.mkdir()
+            else:
+                tmp_download_product = AnyPath.cast(tmp_download_dir)
+            # download the product in the tmp dir
+            source_fspath._fs.get(source_fspath._path, tmp_download_product.path, recursive=True)
+        except Exception as err:
+            raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}")
+        finally:
+            # source_fspath is replaced by the downloaded product
+            source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]
+    return is_remote, source_fspath, tmp_download_dir

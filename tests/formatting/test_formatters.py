@@ -22,6 +22,7 @@ from eopf.common import xml_utils
 from eopf.exceptions import FormattingError
 from eopf.formatting.decorators import formatable_func, formatable_method
 from eopf.formatting.formatters_factory import EOFormatterFactory
+from eopf.formatting.xml_formatters import ToPosList
 
 
 @pytest.mark.unit
@@ -417,3 +418,30 @@ def test_xml_to_history_formatters(EMBEDED_TEST_DATA_FOLDER, string: str, result
             )
             != 0
         )
+
+
+@pytest.mark.unit
+def test_to_pos_list(EMBEDED_TEST_DATA_FOLDER):
+    root = xml_utils.parse_xml(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml"))
+    formatter = ToPosList()
+    array = formatter.format(
+        xml_utils.get_xpath_results(
+            root,
+            "metadataSection/metadataObject[@ID='measurementFrameSet']"
+            "/metadataWrap/xmlData/sentinel-safe:frameSet/sentinel-safe:footPrint/gml:posList",
+            namespaces=xml_utils.get_namespaces(os.path.join(EMBEDED_TEST_DATA_FOLDER, "S3_OL_1_xfdumanifest.xml")),
+        ),
+    )
+    print(array)
+    assert len(array) != 0
+    assert (
+        array == "POLYGON((-10.6835 20.9433, -10.0248 20.8354, -9.37138 20.7263, -8.71718 20.6145, -8.06782 20.5009,"
+        " -7.41715 20.3845, -6.76811 20.2659, -6.1183 20.1445, -5.47326 20.0212, -4.82477 19.8947, -4.17966 "
+        "19.7713, -3.53473 19.6403, -2.89205 19.51, -2.24937 19.3718, -1.60894 19.2346, -0.968598 19.0923,"
+        " -0.329523 18.9517, 0.307983 18.808, 0.94649 18.6615, 1.58295 18.513, 2.2777 21.1536, 2.99949 23.7956,"
+        " 3.75074 26.4344, 4.53553 29.0688, 3.84923 29.2284, 3.15794 29.385, 2.46989 29.5367, 1.7763 29.6846,"
+        " 1.08054 29.8328, 0.38391 29.9743, -0.3129 30.1149, -1.01316 30.2467, -1.71348 30.3771, -2.42105 30.4997, "
+        "-3.12531 30.6225, -3.83364 30.7419, -4.54105 30.8566, -5.24906 30.9674, -5.95232 31.0734, -6.66744 31.1771,"
+        " -7.37524 31.2756, -8.11174 31.3738, -8.8395 31.4669, -9.28791 28.8363, -9.74467 26.2042, -10.21 23.5717,"
+        " -10.6835 20.9433))"
+    )

@@ -212,7 +212,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             if self.data.coords[coord_key].shape != other.data.coords[coord_key].shape:
                 return False  # not the same array dimensions
             if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
-                return False  # not the same block lengths for this dataarray's data, in order of dimensions
+                # if one of the chunksizes (usually the legacy) is not defined then we should not do the comparison
+                # as the developper of the product has not defined it
+                if self.data.coords[coord_key].chunks is not None and other.data.coords[coord_key] is not None:
+                    return False
 
             if hasattr(self.data.coords[coord_key].data, "_meta") and isinstance(
                 self.data.coords[coord_key].data._meta,
@@ -249,7 +252,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 ignore_order=True,  # order of elements inside the list/tuple doesn’t matter
                 # exclude_types=[tuple, list],  # lists and tuples equivalent if they contain the same elements
                 ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-                exclude_paths=XARRAY_FILL_VALUE,
+                exclude_paths=[XARRAY_FILL_VALUE, DIMENSIONS_NAME],
             ):
                 return False  # True when DeepDiff returns not empty dict
         return True
@@ -262,9 +265,14 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if self._data.shape != other._data.shape:
             return False  # not the same array dimensions
         if self._data.chunksizes != other._data.chunksizes:
-            return False  # not the same chunksizes
+            if len(self._data.chunksizes) > 0 and len(other._data.chunksizes) > 0:
+                # if one of the chunksizes is not defined, we should not make the comparison
+                # the developper of the product did not define chunking
+                return False  # not the same chunksizes
         if self._data.chunks != other._data.chunks:
-            return False  # not the same block lengths for this dataarray's data, in order of dimensions
+            if self._data.chunks is not None and other._data.chunks is not None:
+                # product developper did not define chunking
+                return False  # not the same block lengths for this dataarray's data, in order of dimensions
         if self._data.sizes != other._data.sizes:
             return False  # not the same sizes
 
@@ -566,28 +574,17 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         """
         from eopf.product.utils.scale_mask_utils import mask_array
 
+        eopf_config = EOConfiguration()
         if mask_apply is None:
-            eopf_config = EOConfiguration()
             mask_apply = eopf_config.get("product__mask_and_scale")
-
         if create_mask is None:
-            eopf_config = EOConfiguration()
             create_mask = eopf_config.get("product__create_mask")
-
         if not mask_apply:
             self._logger.debug(f"{self.path}. Masking not applied: mask_apply is False")
             return self
 
         # numpy default fill values are considered if not fill value is given
-        if fill_value is None:
-            if FILL_VALUE in self._attrs:
-                # when the data has been already masked and scaled
-                fill_value = self._attrs[FILL_VALUE]
-            elif XARRAY_FILL_VALUE in self._data.attrs:
-                # when the data was not masked and scaled
-                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
-            else:
-                pass
+        fill_value = self._resolve_fill_value(fill_value)
 
         # retrieve valid min and max from EOVar._attrs if not provided via paramters
         if valid_min is None and VALID_MIN in self._attrs:
@@ -629,6 +626,27 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 self.data.attrs.pop(VALID_MAX, None)
 
         # mask the coordinates: all except index coordinates
+        mask_applied = self._mask_coords(mask_applied)
+
+        if mask_applied is True:
+            self._attrs[EOV_IS_MASKED] = True
+
+        return self
+
+    def _resolve_fill_value(self, fill_value: Optional[np.number[Any]]) -> Optional[np.number[Any]]:
+        if fill_value is None:
+            if FILL_VALUE in self._attrs:
+                # when the data has been already masked and scaled
+                fill_value = self._attrs[FILL_VALUE]
+            elif XARRAY_FILL_VALUE in self._data.attrs:
+                # when the data was not masked and scaled
+                fill_value = self._data.attrs[XARRAY_FILL_VALUE]
+        return fill_value
+
+    def _mask_coords(self, mask_applied: bool) -> bool:
+        # mask the coordinates: all except index coordinates
+        from eopf.product.utils.scale_mask_utils import mask_array
+
         for coord_name in self._data.coords:
             if coord_name not in self._data.coords.indexes.dims:
                 coord = self._data.coords[coord_name]
@@ -648,11 +666,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     coord.attrs[FILL_VALUE] = coord_fill_value
                     coord.attrs[XARRAY_FILL_VALUE] = coord_fill_value
                     coord.attrs[EOV_IS_MASKED] = True
-
-        if mask_applied is True:
-            self._attrs[EOV_IS_MASKED] = True
-
-        return self
+        return mask_applied
 
     @property
     def is_scaled(self) -> bool:
@@ -712,31 +726,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             self._logger.debug(f"{self.path}. EOVariable is already scaled")
             return self
 
-        # if scale_factor, add_offset and target_dtype are not provided via parameters
-        # retrieve them from the EOV attrs
-        if scale_factor is None:
-            if SCALE_FACTOR in self._data.attrs:
-                scale_factor = self._data.attrs.get(SCALE_FACTOR)
-            elif SCALE_FACTOR in self._attrs:
-                scale_factor = self._attrs.get(SCALE_FACTOR)
-            else:
-                pass
-
-        if add_offset is None:
-            if ADD_OFFSET in self._data.attrs:
-                add_offset = self._data.attrs.get(ADD_OFFSET)
-            elif ADD_OFFSET in self._attrs:
-                add_offset = self._attrs.get(ADD_OFFSET)
-            else:
-                pass
-
-        if target_dtype is None:
-            if TARGET_DTYPE in self._attrs:
-                target_dtype = np.dtype(self._attrs[TARGET_DTYPE])
-            elif scale_factor is not None:
-                target_dtype = np.dtype(type(scale_factor))
-            else:
-                pass
+        add_offset, scale_factor, target_dtype = self._resolve_scale_params(add_offset, scale_factor, target_dtype)
 
         # this is done to avoid scalling values equal to fill_value (masked)
         if self.is_masked is True:
@@ -776,6 +766,42 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         self._data.attrs.pop(ADD_OFFSET, None)
 
         # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
+        scale_applied = self._scale_coordinates(scale_applied)
+
+        if scale_applied is True:
+            self._attrs[EOV_IS_SCALED] = True
+
+        return self
+
+    def _resolve_scale_params(
+        self,
+        add_offset: Optional[np.number[Any]],
+        scale_factor: Optional[np.number[Any]],
+        target_dtype: Optional[np.dtype[Any]],
+    ) -> Tuple[Optional[np.number[Any]], Optional[np.number[Any]], Optional[np.dtype[Any]]]:
+        # if scale_factor, add_offset and target_dtype are not provided via parameters
+        # retrieve them from the EOV attrs
+        if scale_factor is None:
+            if SCALE_FACTOR in self._data.attrs:
+                scale_factor = self._data.attrs.get(SCALE_FACTOR)
+            elif SCALE_FACTOR in self._attrs:
+                scale_factor = self._attrs.get(SCALE_FACTOR)
+        if add_offset is None:
+            if ADD_OFFSET in self._data.attrs:
+                add_offset = self._data.attrs.get(ADD_OFFSET)
+            elif ADD_OFFSET in self._attrs:
+                add_offset = self._attrs.get(ADD_OFFSET)
+        if target_dtype is None:
+            if TARGET_DTYPE in self._attrs:
+                target_dtype = np.dtype(self._attrs[TARGET_DTYPE])
+            elif scale_factor is not None:
+                target_dtype = np.dtype(type(scale_factor))
+        return add_offset, scale_factor, target_dtype
+
+    def _scale_coordinates(self, scale_applied: bool) -> bool:
+        from eopf.product.utils.scale_mask_utils import scale_dask_array
+
+        # Dask scaling for coordinates: only on coordinates that have ADD_OFFSET or SCALE_FACTOR
         for coord_name in self._data.coords:
             if coord_name not in self._data.coords.indexes.dims:
                 coord = self._data.coords[coord_name]
@@ -799,11 +825,7 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                 if scale_applied_on_coord is True:
                     scale_applied = True
                     coord.attrs[EOV_IS_SCALED] = True
-
-        if scale_applied is True:
-            self._attrs[EOV_IS_SCALED] = True
-
-        return self
+        return scale_applied
 
     def unscale(
         self,
@@ -1300,7 +1322,14 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
                     xarry_attr_name = attr_name
                 xarray_attrs[xarry_attr_name] = attrs[attr_name]
 
-        eovar_attrs = dict(attrs) if attrs is not None else {}
+        # CF attributes coming from the xarray attributes are converted to EOVar attributes
+        eovar_attrs = dict()
+        for attr_name in attrs.keys():
+            if attr_name in XARRAY_TO_EOV_NAME_CONVERSION:
+                eovar_attr_name = XARRAY_TO_EOV_NAME_CONVERSION[attr_name]
+            else:
+                eovar_attr_name = attr_name
+            eovar_attrs[eovar_attr_name] = attrs[attr_name]
 
         return xarray_attrs, eovar_attrs
 

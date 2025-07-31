@@ -2289,7 +2289,7 @@
             "first_valid_sample": "swathTiming/burstList/burst/firstValidSample",
             "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
         },
-        "polarisations": "to_str(adsHeader/polarisation)",
+        "polarisation": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",
         "platform_heading": "generalAnnotation/productInformation/platformHeading",

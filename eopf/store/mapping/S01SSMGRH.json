@@ -2590,8 +2590,9 @@
             }
         },
         "image_information": {
-            "slice_sensing_start_time": "to_str(imageAnnotation/imageInformation/sliceList/slice#sensingStartTime)",
-            "slice_sensing_stop_time": "to_str(imageAnnotation/imageInformation/sliceList/slice#sensingStopTime)"
+            "slice_number": "imageAnnotation/imageInformation/sliceList/slice/sliceNumber",
+            "slice_sensing_start_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStartTime",
+            "slice_sensing_stop_time": "imageAnnotation/imageInformation/sliceList/slice/sensingStopTime"
         },
         "swath_merging": {
             "swath_id": "to_int(swathMerging/swathMergeList/swathMerge/swath)",

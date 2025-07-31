@@ -2503,9 +2503,6 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": "-1"
-                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
                         "dtype": "S1",

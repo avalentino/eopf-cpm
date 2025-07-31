@@ -22,9 +22,7 @@ requires-python = ">=3.11"
 dependencies = [
     "pydantic >=2.5.0",
     "numcodecs == 0.15.1", # asgard
-    "overrides == 7.7.0", # sentineltoolbox
     "Jinja2 ==3.1.6",
-    "sentineltoolbox >=0.4.0", # sentineltoolbox
     "beautifulsoup4 == 4.12.3",
     "future == 1.0.0",
     "dacite == 1.9.2",

@@ -8,10 +8,6 @@
         "latitude": 10080,
         "longitude": 10080
     },
-    "init_function": {
-        "module": "eopf.store.sentineltoolbox_bindings",
-        "class": "SentinelToolBoxSafeInit"
-    },
     "data_mapping": [
         {
             "source_path": "xfdumanifest.xml",

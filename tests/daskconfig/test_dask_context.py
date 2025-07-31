@@ -49,6 +49,7 @@ def test_gateway():
             "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
             "worker_memory": 4,
             "n_workers": 8,
+            "connect_timeout": 60,
         },
         client_config={"timeout": "320s"},
     ) as ctx:

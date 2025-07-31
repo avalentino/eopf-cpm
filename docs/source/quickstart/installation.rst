@@ -106,7 +106,7 @@ Let's now create a virtual environment using venv.
 
       .. parsed-literal::
 
-         $ python |python_supported_version| -m venv cpm_env
+         $ python3.11 -m venv cpm_env
 
    #. Once created, activate your environment:
 

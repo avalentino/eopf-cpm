@@ -473,6 +473,20 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
+                first_valid_sample = EOVariable(
+                    data=np.array(burst_info["first_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                last_valid_sample = EOVariable(
+                    data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
+                    dims=("azimuth_time",),
+                )
+                first_valid_sample = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                last_valid_sample = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
+                    variables=dict(first_valid_sample=first_valid_sample, last_valid_sample=last_valid_sample),
+                )
+
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():

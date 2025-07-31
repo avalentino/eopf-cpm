@@ -2243,7 +2243,9 @@
             "lines_per_burst": "to_int(swathTiming/linesPerBurst)",
             "azimuth_time_interval": "to_float(imageAnnotation/imageInformation/azimuthTimeInterval)",
             "burst_id": "swathTiming/burstList/burst/burstId",
-            "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime"
+            "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime",
+            "first_valid_sample": "swathTiming/burstList/burst/firstValidSample",
+            "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
         },
         "polarisations": "to_str(adsHeader/polarisation)",
         "eopf_category": "Text(eoproduct)",

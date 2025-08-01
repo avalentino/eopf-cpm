@@ -88,6 +88,8 @@ def open_datatree(produt_anypath: AnyPath, product_id: str, **kwargs: Any) -> Da
         Path to directory in file system or name of zip file (as an AnyPath object)
     product_id: str
         Id of the product as passed in the payload
+    kwargs:
+        any parameters passed to xarray dtree
 
     Returns
     -------

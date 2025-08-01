@@ -816,7 +816,7 @@ class EOProcessorWorkFlow:
         self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
         if bool(EOConfiguration().triggering__use_datatree):
             if store_class == EOZarrStore:
-                product: DataType = open_datatree(product_anypath, product_id)
+                product: DataType = open_datatree(product_anypath, product_id, chunks="auto")
             else:
                 tmp_product: EOProduct | EOContainer = (
                     store_class(url=product_anypath)

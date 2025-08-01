@@ -221,7 +221,7 @@ def is_distributed() -> bool:
         return True
     else:
         # No client, can't future the data
-        logger.debug("No distributed client detected")
+        logger.debug("No distributed running client detected")
         return False
 
 

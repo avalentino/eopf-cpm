@@ -62,6 +62,10 @@ class RecoverableException(ExceptionWithExitCode):
         return self.policy.recover(self.context)
 
 
+class TimeOutError(ExceptionWithExitCode):
+    """Raised when a function call exceed the timeout"""
+
+
 class MissingArgumentError(ExceptionWithExitCode):
     """Raised when missing an argument on a function call"""
 

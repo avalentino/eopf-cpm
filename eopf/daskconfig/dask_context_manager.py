@@ -12,7 +12,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import concurrent
 import importlib
 from pathlib import Path
 from time import sleep
@@ -22,16 +21,18 @@ import cloudpickle
 import dask.config
 from dask.distributed import Client
 from dask_gateway import GatewayCluster
+from dask_gateway.client import ClusterStatus
 from distributed import get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
+from eopf.common import functions_utils
 from eopf.daskconfig import auto_gc_plugin, failure_monitor_plugin
 from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
 from eopf.daskconfig.dask_cluster_type import ClusterType
 from eopf.daskconfig.dask_utils import wait_for_workers
 from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout
+from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
@@ -251,11 +252,15 @@ class DaskContext:
 
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
-            auth_kwargs = self._cluster_config.pop("auth", {})
+            if "auth" in self._cluster_config:
+                auth_kwargs = self._cluster_config.pop("auth")
+                dask.config.set(gateway__auth__kwargs=auth_kwargs)
+                auth_type = auth_kwargs.pop("type", None)
+                auth = get_auth(auth_type)
+            else:
+                auth = None
+            # Number of workers
             n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
-            auth_type = auth_kwargs.pop("type")
-            dask.config.set(gateway__auth__kwargs=auth_kwargs)
-            auth = get_auth(auth_type)
             # setup gateway
             gateway_url = self._cluster_config.pop("address")
             gateway = Gateway(address=gateway_url, auth=auth)
@@ -263,21 +268,26 @@ class DaskContext:
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
             wait_timeout: int = self._cluster_config.pop("connect_timeout", 999)
             if previous_cluster_name is not None:
-                available_clusters = gateway.list_clusters()
-                if any(previous_cluster_name == cluster.name for cluster in available_clusters):
+                available_clusters = [
+                    cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING
+                ]
+                if previous_cluster_name in available_clusters:
                     self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
                     self._logger.debug(
                         f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
                     )
-                    with concurrent.futures.ThreadPoolExecutor() as executor:
-                        future = executor.submit(gateway.connect(previous_cluster_name))
-                        try:
-                            cluster = future.result(timeout=wait_timeout)
-                        except concurrent.futures.TimeoutError:
-                            raise DaskClusterTimeout(
-                                f"Connecting to Dask Gateway cluster {previous_cluster_name} "
-                                f"timed out after {wait_timeout} seconds.",
-                            )
+                    try:
+                        cluster = functions_utils.run_with_timeout(
+                            gateway.connect,
+                            timeout=wait_timeout,
+                            cluster_name=previous_cluster_name,
+                            **self._cluster_config,
+                        )
+                    except TimeOutError:
+                        raise DaskClusterTimeout(
+                            f"Connecting to Dask Gateway cluster {previous_cluster_name} "
+                            f"timed out after {wait_timeout} seconds.",
+                        )
                 else:
                     raise DaskClusterNotFound(
                         f"Previous cluster not found on the gateway : {previous_cluster_name}, "
@@ -285,15 +295,14 @@ class DaskContext:
                     )
             else:
                 self._logger.info(f"Creating new cluster with config {self._cluster_config}")
-                with concurrent.futures.ThreadPoolExecutor() as executor:
-                    future = executor.submit(gateway.new_cluster(**self._cluster_config))
-                    try:
-                        cluster = future.result(timeout=wait_timeout)
-                    except concurrent.futures.TimeoutError:
-                        raise DaskClusterTimeout(
-                            f"Connecting to Dask Gateway cluster {previous_cluster_name}"
-                            f" timed out after {wait_timeout} seconds.",
-                        )
+                try:
+                    cluster = functions_utils.run_with_timeout(
+                        gateway.new_cluster,
+                        **self._cluster_config,
+                        timeout=wait_timeout,
+                    )
+                except TimeOutError:
+                    raise DaskClusterTimeout(f"Creating a new cluster " f"timed out after {wait_timeout} seconds.")
             # scale the cluster
             if n_workers is not None:
                 self._scale_gateway_cluster(cluster, n_workers)
@@ -339,11 +348,19 @@ class DaskContext:
         else:
             self._logger.debug(f"No cluster created at init(), using Client({self._client_config})")
             self._client = Client(**self._client_config)
+        # Initiate client
+        self._logger.info(f"Dask Client : {str(self._client)}")
+        self._logger.debug(f"Starting dask client : {id(self._client)}")
+        self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
+        self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
+        self._client.__enter__()
+        self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         # Wait for the minimum workers to be available:
         wait_workers: bool = self._cluster_config.pop("wait_for_workers", True)
         wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
         wait_raises: bool = self._cluster_config.pop("wait_raises", True)
         if wait_workers:
+            self._logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
             try:
                 wait_for_workers(self._minimum_workers, timeout=wait_timeout)
             except DaskClusterTimeout:
@@ -351,12 +368,6 @@ class DaskContext:
                 if wait_raises:
                     raise
 
-        self._logger.info(f"Dask Client : {str(self._client)}")
-        self._logger.debug(f"Starting dask client : {id(self._client)}")
-        self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
-        self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
-        self._client.__enter__()
-        self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
         if self._performance_report:
             self._performance_report.__enter__()
         return self

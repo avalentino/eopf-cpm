@@ -1,14 +1,14 @@
 version: 1
 formatters:
-    stdout:
+    file:
         format: '%(asctime)s : %(levelname)s : %(module)s : %(funcName)s : %(lineno)d : (Process Details : (%(process)d, %(processName)s), Thread Details : (%(thread)d, %(threadName)s))\nLog : %(message)s'
         datefmt: '%Y-%m-%d %H:%M:%S'
 handlers:
-    stdout:
+    file:
       class: logging.StreamHandler
       level: INFO
-      formatter: stdout
+      formatter: file
 loggers:
     distributed:
       level: DEBUG
-      handlers: [stdout]
+      handlers: [file]

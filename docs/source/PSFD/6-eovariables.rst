@@ -312,93 +312,8 @@ An example (from OLCI L1 EFR product type) of a variable with its attributes is:
 
 \
 
-6.5     Scaling and Masking
-###########################
 
-**Packed Data** refers to the data array as it is stored on disk,
-usually as integers, with the purpose of saving storage size.
-
-**Unpacked Data** refers to the data array after it has been read
-from the disk representation file and decoded into its original form,
-usually as floating point numbers.
-
-1.	**Scaling**: Scaling involves converting packed data values
-to their corresponding unpacked (decoded) values by applying scaling factors.
-Scaling factors are used to convert the packed integer or floating-point values
-stored in the file to their actual physical units or meaningful values.
-For example, if the data is stored as packed integers with a scale factor of 0.1,
-unpacking would involve multiplying the packed integer values by 0.1
-to obtain the actual values.
-
-2.	**Masking**: Masking involves applying a mask to the packed data
-to identify and handle missing or invalid values. Masks are often specified
-using variable attributes such as fill_value, valid_min, and valid_max.
-These attributes define values that are considered missing or invalid,
-and they are typically applied before scaling to identify
-and handle such values in the unpacked data.
-
-So, the typical order of operations when unpacking data is masking followed by scaling.
-This ensures that invalid values are not scaled.
-
-NB: In ZARR format, the fill_value and dtype in the .zarray file
-of the zarr product are related to data inside the zarr,
-they are not applicable to the unpacked data.
-https://zarr.readthedocs.io/en/stable/api/creation.html
-On the contrary, fill_value and dtype in the variable attributes
-(in the .zattrs) apply to the unpacked data.
-
-6.5.1     Scaling
-*****************
-
-The scaling function uses the “scale_factor” and “add_offset” variable attributes.
-The “scale_factor” or “add_offset” (or both) is mandatory to use the scaling function.
-The scaling operation is automatically applied if scale_factor or add_offset is provided,
-with the formula stored_values * scale_factor + add_offset.
-Note that the “dtype” variable attribute gives the data type of the packed variable.
-The data type of the unpacked variable, unpacked_value = packed_value * scale_factor + add_offset,
-is deducted from the data type of the scale_factor. However, since Python only considers 64-bit-precision
-floating data ,we have introduced the variable attribute “eopf_target_dtype” to be able to enforce
-the data type of the unpacked data to a specific data type.
-
-The type of the scale_factor and add_offset attributes should be
-the type of the unpacked data, typically float or double.
-
-
-6.5.2     Masking
-*****************
-
-The valid_max and valid_min variable attributes apply to the packed data to remove invalid data.
-These attributes are used to define the valid range of values for the variable
-in question after it has been unpacked from the packed representation.
-When one reads the data in Python, the CPM automatically handles unpacking the data
-according to the packing information stored in the map (if any).
-After unpacking, the data is represented as EOPF variables
-and the valid_max and valid_min attributes define
-the valid range for these unpacked values.
-The valid_max and valid_min attributes help define the valid range
-of values for the unpacked data. These attributes are typically used
-for quality control purposes to identify potentially erroneous
-or out-of-range values in the data.
-
-The masking function uses the following variable attributes:
-valid_min, valid_max, fill_value
-
-The mask is automatically determined from the variable dtype and these attributes.
-The mask is applicable only if at least one of the three attributes is provided.
-If the fill_value is provided, it is used; if not,
-the python numpy.ma default fill_value is used.
-The masking operation is automatically applied if at least
-one of the three attributes is provided.
-The valid_min and valid_max are used only to select the unpacked valid/unvalid data,
-so their dtype is identical to the dtype of the unpacked variable,
-provided in the variable attributes.
-The unpacked array values equal to fill_value are automatically masked by default.
-By default the EOPF replaces invalid data with NaN (as per Xarray) in memory,
-and with the fill_value on disk. Note, in EOPF one can obtain a numpy type masked array,
-with data and mask, by setting the create_mask flag of EOConfiguration to true.
-
-
-6.6     Dimensions and Coordinates
+6.5     Dimensions and Coordinates
 ##################################
 
 Variables represent gridded data. The n-dimensional grid is defined
@@ -431,7 +346,7 @@ shall represent the centre of a pixel. (Note that this means that the
 spatial extent of the image exceeds the extreme coordinates by half a
 pixel.)
 
-6.7     Chunking
+6.6     Chunking
 ################
 
 Chunking is a feature of a variable. It denotes how the data array is
@@ -497,15 +412,15 @@ chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
 ·       In addition to a chunk size number the specification shall allow
 to specify that a dimension shall not be chunked.
 
-6.7.1     Dimensions and chunk sizes of Level-0 products
+6.6.1     Dimensions and chunk sizes of Level-0 products
 ********************************************************
-This section will be written by mid 2024.
+This section will be written by mid 2025.
 
-6.7.2     Dimensions and chunk sizes of Sentinel-1 products
+6.6.2     Dimensions and chunk sizes of Sentinel-1 products
 ***********************************************************
-This section will be written by mid 2024.
+This section will be written by mid 2025.
 
-6.7.3     Dimensions and chunk sizes of Sentinel-2 products
+6.6.3     Dimensions and chunk sizes of Sentinel-2 products
 ***********************************************************
 
 The Sentinel-2 products have measurement grids in three different
@@ -515,12 +430,12 @@ shall be chunked into 6x6 chunks. This way, variables of different
 resolutions have spatially matching chunks and can be processed
 block-wise.
 
-Table 6‑7-3 lists dimensions and chunk sizes for S02MSIL1C products. The
+Table 6‑6-3 lists dimensions and chunk sizes for S02MSIL1C products. The
 three main grids are divided into 6x6 chunks. The angles grid and the
 meteorological grid are small enough to fit into memory and are not
 chunked.
 
-Table 6‑7-3: Chunk sizes of Sentinel-2 MSI Level-1C products
+Table 6‑6-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 
 .. list-table:: Chunk sizes of Sentinel-2 MSI Level-1C products
    :widths: 20 20 20
@@ -571,7 +486,7 @@ Table 6‑7-3: Chunk sizes of Sentinel-2 MSI Level-1C products
 Dimensions and chunking sizes for Sentinel-2 Level 2A are identical
 to the L1C ones.
 
-6.7.4     Dimensions and chunk sizes of Sentinel-3 products
+6.6.4     Dimensions and chunk sizes of Sentinel-3 products
 ***********************************************************
 
 The optical Sentinel-3 products have a tie-point grid for angles and
@@ -583,11 +498,11 @@ different chunks for measurements like radiances and for geo-coding and
 quality flags. And they had odd chunk sizes that could not be divided
 evenly.
 
-Table 6‑7-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
+Table 6‑6-4-a lists dimensions and chunk sizes for S3OLCEFR products. There
 is one main grid chunked into 4x5 blocks. The tie-point grid and the
 orphans grid are small enough to fit into memory and are not chunked.
 
-Table 6‑7-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
+Table 6‑6-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
    :widths: 20 20 20
@@ -626,11 +541,11 @@ Table 6‑7-4-a: Chunk sizes of Sentinel-3 OLCI Level-1 EFR products
 
 \
 
-Table 6‑7-4-b shows the same for S3OLCERR. The reduced resolution product
+Table 6‑6-4-b shows the same for S3OLCERR. The reduced resolution product
 is usually half an orbit long. It has a coarser resolution and has e.g.
 8x3 chunks, depending on the actual length.
 
-Table 6‑7-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
+Table 6‑6-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 
 .. list-table:: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
    :widths: 20 20 20
@@ -672,12 +587,12 @@ Table 6‑7-4-b: Chunk sizes of Sentinel-3 OLCI Level-1 ERR products
 The dimensions and chunk sizes for the OLCI Level-2 LFR
 product are identical to the OLCI Level-1 EFR product ones.
 
-Table 6‑7-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
+Table 6‑6-4-c lists dimensions and chunk sizes for the 8 grids of the SLSTR
 Level-1 product. Since the sizes are even numbers, the chunk sizes are
 selected as dividers of them, not as powers of 2. Each grid is divided
 into 2x2 chunks.
 
-Table 6‑7-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
+Table 6‑6-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
    :widths: 20 20 20
@@ -800,12 +715,12 @@ Table 6‑7-4-c: Chunk sizes of Sentinel-3 SLSTR Level-1 RBT products
 
  
 
-Table 6‑7-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
+Table 6‑6-4-d lists dimensions and chunk sizes of the SLSTR Level-2 LST
 product. It has just one main grid and a tie-point grid. The number of
 rows is slightly larger than the number of rows of the respective Level-1
 input. The main grid is divided into 2x2 chunks.
 
-Table 6‑7-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
+Table 6‑6-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 .. list-table:: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
    :widths: 20 20 20
@@ -841,11 +756,11 @@ Table 6‑7-4-d: Chunk sizes of Sentinel-3 SLSTR Level-2 LST products
 
 
 
-Table 6‑7-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
+Table 6‑6-4-e lists dimensions and chunk sizes of the SYNERGY Level-2
 product. As SLSTR has been reprojected to the OLCI grid, there is just
 one main grid divided into 4x5 chunks as for the OLCI Level-1 product.
 
-Table 6‑7-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
+Table 6‑6-4-e: Chunk sizes of Sentinel-3 SYN Level 2 products
 
 .. list-table:: Chunk sizes of Sentinel-3 SYN Level-2 products
    :widths: 20 20 20

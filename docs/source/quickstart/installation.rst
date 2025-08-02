@@ -34,7 +34,7 @@ Starting with version 2.2 we also support Windows based installations; Windows 1
 Necessary OS packages
 ---------------------
 
-You will first need to install os packages (e.g. `libnetcdf-c++4-dev <https://packages.debian.org/bullseye/libnetcdf-c++4-dev>`_ ) to be able to install
+You will first need to install os packages (e.g. `libnetcdf-c++4-dev <https://packages.debian.org/sid/libnetcdf-c++4-dev>`_ ) to be able to install
 eopf-cpm.
 
 If you are using linux type OS, type the necessary commands on a shell if needed:
@@ -43,7 +43,8 @@ If you are using linux type OS, type the necessary commands on a shell if needed
 
    $ apt-get update
    $ apt-get -y install pip git
-   $ apt-get -y install libnetcdf-c++4-dev libgdal-dev
+   $ apt-get -y install libnetcdf-c++4-dev
+   $ libgdal-dev
 
 
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
@@ -54,7 +55,7 @@ Get Docker image
 ----------------
 
 eopf-cpm also provides docker images with the eopf-cpm library already installed. You can download the the eopf-cpm image from the
-`Docker registry  <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/container_registry/28?sort=desc>`_
+`Docker registry  <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/container_registry/28>`_
 
 with the following steps:
 

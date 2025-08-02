@@ -7,7 +7,6 @@ description = "An example configuration file with complex structures."
 
 [logging]
 level = "INFO"
-dask_level = "WARNING"
 
 [accessors.memmap]
 packet_cache_size = 30000
@@ -28,7 +27,6 @@ cluster_type = "local"
 # Default to use only multi-process dask local cluster
 #threads_per_worker = 1
 n_workers = 1
-
 
 
 

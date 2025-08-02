@@ -14,9 +14,6 @@
 # limitations under the License.
 """Earth Observation Platform Core Python Modules"""
 
-__version__ = "2.5.9"
-
-
 from .common import OpeningMode
 from .config import EOConfiguration
 from .logging import EOLogging
@@ -45,3 +42,4 @@ __all__ = [
     "EOLogging",
     "OpeningMode",
 ]
+__version__ = "2.5.8"

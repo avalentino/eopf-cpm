@@ -35,10 +35,12 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version focuses on releasing mature conversion to Zarr for the following products:
+This version focuses on releasing more mature mappings for conversion:
 - S01 L1 (GRD/SLC) and L2 products (OCN)
 - S02 L1C and L2A products
-- S03 all products with the exception of Altimetry L1 and L2.
+- S03 majority of products.
+
+For a more detailed status see `supported formats <./eoproduct-user-guide/supported_formats.rst>`_
 
 Note, further corrections are still possible. Nevertheless, we expect them to be minor corrections or evolutions related
 to the structure and not to the conversion functionality.

@@ -37,47 +37,91 @@ S01SEWRAW                  R W             R W                                  
 S01SIWRAW                  R W             R W                                          0
 S01SSMRAW                  R W             R W                                          0
 S01SWVRAW                  R W             R W                                          0
-S01SEWSLC                  R W             R W                             R(+) W(+)    0
-S01SIWSLC                  R W             R W                             R(+) W(+)    0
-S01SSMSLC                  R W             R W                             R(+) W(+)    0
-S01SWVSLC                  R W             R W                             R(+) W(+)    0
-S01SEWGRH                  R W             R W                             R(+) W(+)    0
-S01SIWGRH                  R W             R W                             R(+) W(+)    0
-S01SSMGRH                  R W             R W                             R(+) W(+)    0
-S01SWVGRH                  R W             R W                             R(+) W(+)    0
-S01SIWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    0
-S01SEWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    0
+S01SEWSLC                  R W             R W                             R(+) W(+)    1
+S01SIWSLC                  R W             R W                             R(+) W(+)    1
+S01SSMSLC                  R W             R W                             R(+) W(+)    1
+S01SWVSLC                  R W             R W                             R(+) W(+)    1
+S01SEWGRH                  R W             R W                             R(+) W(+)    1
+S01SIWGRH                  R W             R W                             R(+) W(+)    1
+S01SSMGRH                  R W             R W                             R(+) W(+)    1
+S01SWVOCN                  R W             R W                             R(+) W(+)    1
+S01SIWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    1
+S01SEWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    1
 S02MSIL0\_                 R               R W                                          1
 S02MSIL0+                  R W             R W                                          0
 S02MSIL1A                  R W             R W                                          0
 S02MSIL1B                  R W             R W                                          0
-S02MSIL1C                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S02MSIL2A                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03AHRL1B                  R W             R W                                          1
+S02MSIL1C                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S02MSIL2A                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03AHRL1B                  R W             R W                                          0
 S03AHRL2H                  R W             R W                                          1
-S03ALTL0\_                 R W             R W                                          1
-S03DORDOP                  R W             R W                                          1
-S03DORNAV                  R W             R W                                          1
-S03GNSL0\_                 R W             R W                                          1
-S03HKM2L0                  R W             R W                                          1
-S03HKML0\_                 R W             R W                                          1
-S03MWRL0\_                 R W             R W                                          1
-S03NATL0\_                 R W             R W                                          1
-S03OLCCR0                  R W             R W                                          1
-S03OLCCR1                  R W             R W                                          1
-S03OLCEFR                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03OLCERR                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SLSRBT                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SLSFRP                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03OLCLFR                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SLSLST                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNAOD                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNSDR                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNV10                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNVG1                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNVGK                  R W             R W            R(+) W(+)        R(+) W(+)    1
-S03SYNVGP                  R W             R W            R(+) W(+)        R(+) W(+)    1
+S03ALTL0\_                 R W             R W                                          2
+S03DORDOP                  R W             R W                                          2
+S03DORNAV                  R W             R W                                          2
+S03GNSL0\_                 R W             R W                                          2
+S03HKM2L0                  R W             R W                                          2
+S03HKML0\_                 R W             R W                                          2
+S03MWRL0\_                 R W             R W                                          2
+S03NATL0\_                 R W             R W                                          2
+S03OLCCR0                  R W             R W                                          2
+S03OLCCR1                  R W             R W                                          2
+S03OLCEFR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03OLCERR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SLSRBT                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SLSFRP                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03OLCLFR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SLSLST                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNAOD                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNSDR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNV10                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNVG1                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNVGK                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SYNVGP                  R W             R W            R(+) W(+)        R(+) W(+)    2
 ========================  =============  =============  ===============  ============  ============
+
+Below you will see a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; based on some of our test products.
+
+==============  ====================================================================================================  =============  ===========  =========================
+Product type    Product name                                                                                          SAFE/SEN3      EOPFZarr     EOPFZarr % of SAFE/SEN3
+==============  ====================================================================================================  =============  ===========  =========================
+S03SLSRBT       S3B_SL_1_RBT____20230315T095847_20230315T100147_20230316T030042_0179_077_150_4320_PS2_O_NT_004        409M	         430M         105.1%
+S03DORDOP       S3A_DO_0_DOP____20240110T112733_20240110T130725_20240110T132417_5992_107_351______PS1_O_NR_004	      860K  	     492K	      57.20%
+S03DORNAV       S3A_DO_0_NAV____20240112T053153_20240112T071333_20240112T072942_6100_107_376______PS1_O_AL_004	      204K  	     232K	      113.7%
+S03GNSL0\_      S3A_GN_0_GNS____20240110T112732_20240110T130725_20240110T132417_5993_107_351______PS1_O_NR_004	      8.2M  	     5.4M	      65.85%
+S03MWRL0\_      S3A_MW_0_MWR____20221101T092440_20221101T110518_20221101T112141_6037_091_307______PS1_O_NR_004        3.4M  	     1.5M   	  44.11%
+S03OLCCR0       S3A_OL_0_CR0____20220511T202328_20220511T202413_20220511T213302_0045_085_142______PS1_O_NR_002        342M	         86M	      25.14%
+S03OLCL0\_      S3A_OL_0_EFR____20210629T044945_20210629T045145_20210629T061945_0119_073_247______LN1_O_NR_002        438M	         372M         84.93%
+S03OLCEFR       S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003        951M	         1.1G         115.6%
+S03SLSL0\_      S3A_SL_0_SLT____20221101T204936_20221101T205436_20221101T212249_0299_091_314______PS1_O_NR_004        159M	         118M         74.21%
+S03SLSFRP       S3A_SL_2_FRP____20231221T213647_20231221T213947_20231223T071844_0180_107_072_0540_PS1_O_NT_004        71M   	     76M	      107.0%
+S03ALTL0\_      S3A_SR_0_CAL____20240402T010212_20240402T010227_20240402T022326_0014_110_373______PS1_O_NR_004        3.8M	         2.6M	      68.42%
+S03OLCCR1       S3B_OL_0_CR1____20180921T064333_20180921T081948_20180921T091503_5775_013_063______LN1_O_NR_002        4.8G           1.4G         29.16%
+S03NATL0\_      S3A_TM_0_NAT____20231220T020306_20231220T034540_20231220T040132_6154_107_046______PS1_O_AL_004        1.4M	         1.2M	      85.71%
+S03HKM2L0       S3A_TM_0_HKM2___20231220T002043_20231220T020305_20231220T021924_6142_107_045______PS1_O_NR_004        1.4M	         736K	      52.57%
+S03SYNVGT       S3A_SY_2_VGP____20191227T124211_20191227T124311_20230403T130523_0059_053_109______PS1_D_NR_002        2.4M	         4M	          166.6%
+S03SYNVGK       S3A_SY_2_VGK____20191227T124211_20191227T124311_20230403T130523_0059_053_109______PS1_D_NR_002        3.4M	         3M	          88.23%
+S03SYNV01       S3A_SY_2_VG1____20231221T000000_20231221T235959_20231223T201855_EUROPE____________PS1_O_NT_002        66M	         170M	      257.5%
+S03SYNV10       S3A_SY_2_V10____20231221T000000_20231231T235959_20240102T232539_EUROPE____________PS1_O_NT_002        172M	         178M	      103.4%
+S03SYNSDR       S3A_SY_2_SYN____20220607T043506_20220607T043806_20220607T155527_0179_086_133_1620_PS1_O_ST_002        313M	         647M	      206.7%
+S03SYNAOD       S3A_SY_2_AOD____20191227T124211_20191227T124311_20230616T170045_0060_053_109______PS1_D_NR_002        1.6M	         2.5M	      156.2%
+S03ALTL0\_      S3A_SR_0_SRA____20240402T000237_20240402T001237_20240402T004211_0599_110_372______PS1_O_NR_004        788M	         489M	      62.05%
+S03OLCERR       S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003        1.6G	         972M	      60.75%
+S03OLCLFR       S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002        12M	         26M	      216.6%
+S03SLSLST       S3B_SL_2_LST____20230822T052122_20230822T052422_20230822T072255_0180_083_119_2700_PS2_O_NR_004	      55M   	     63M	      114.5%
+S02MSIL1C       S2A_MSIL1C_20220306T100031_N0400_R122_T32TQQ_20220306T105713	                                      439M	         466M         106.1%
+S02MSIL2A       S2A_MSIL2A_20220614T081611_N0400_R121_T36RVP_20220614T120009	                                      1.2G           1.2G         100.0%
+S01SIWOCN       S1A_IW_OCN__2SDV_20220412T054447_20220412T054512_042736_051989_2811                                   14M   	     7.3M   	  52.14%
+SO1SEWOCN       S1A_EW_OCN__2SDH_20240926T132021_20240926T132051_055836_06D2D7_95AA                                   18M   	     11M	      61.11%
+SO1SSMOCN       S1A_S3_OCN__2SSH_20220708T000110_20220708T000129_044001_05409A_D34C                                   17M            14M          82.35%
+SO1SWVOCN       S1A_WV_OCN__2SSV_20240926T075723_20240926T080657_055833_06D2B0_2090                                   29M            100M	      344.8%
+S01SIWGRH       S1A_IW_GRDH_1SDV_20240925T070301_20240925T070326_055818_06D216_1DDD                                   1.6G           680M	      42.50%
+S01SEWGRH       S1A_EW_GRDM_1SDV_20240923T071611_20240923T071716_055789_06D0F8_9061                                   442M	         189M         42.76%
+S01SSMGRH       S1A_S5_GRDH_1SSH_20240925T052642_20240925T052706_055817_06D20B_6A95                                   251M	         77M     	  30.67%
+S01SIWSLC       S1A_IW_SLC__1SDV_20240926T060410_20240926T060432_055832_06D2A3_30C8                                   6.3G           3.4G         53.96%
+S01SEWSLC       S1A_EW_SLC__1SDH_20240925T224704_20240925T224737_055827_06D27B_1C50                                   3.4G           2.6G   	  76.47%
+S01SSMSLC       S1A_S6_SLC__1SDV_20240923T195131_20240923T195150_055797_06D144_E690                                   4.1G           1.8G	      43.90%
+S01SWVSLC       S1A_WV_SLC__1SSV_20240926T013055_20240926T013507_055829_06D28D_6129                                   1.7G           1.4G         82.35%
+==============  ====================================================================================================  =============  ===========  =========================
 
 
 

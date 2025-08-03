@@ -14,7 +14,7 @@
 # limitations under the License.
 """Earth Observation Platform Core Python Modules"""
 
-__version__ = "2.5.9"
+__version__ = "2.6.0"
 
 
 from .common import OpeningMode

@@ -1,5 +1,6 @@
 {
     "recognition": {
+        "noise_range_tag": {"new": "noiseRange", "old": "noise"},
         "filename_pattern": "S1._WV_SLC__1.*SAFE",
         "product_type": "S01SWVSLC",
         "processing_version": "004.00"

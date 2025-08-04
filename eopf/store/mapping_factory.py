@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Optional, Type, TypeAlias, Union
 
 from eopf.common.constants import EOPF_CPM_PATH
-from eopf.common.file_utils import AnyPath, load_json_file
+from eopf.common.file_utils import AnyPath, check_noise_tag, load_json_file, replace_text_in_json
 from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import (
     MappingDefinitionError,
@@ -31,6 +31,7 @@ from eopf.logging import EOLogging
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
+NOISE_RECO = "noise_range_tag"
 PRODUCT_TYPE_REGOCNITION = "product_type"
 VERSION_RECOGNITION = "processing_version"
 MAPPING_RECOGNITION_SECTION = "recognition"
@@ -370,6 +371,16 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
         except Exception as err:
             raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}")
 
+    def _sanitize_noise(self, mapping_content: MappingContentType, product_path: AnyPath):
+        """Ensure S01 mapping use the right tag for noise for different product version"""
+        recog = mapping_content["recognition"]
+        if NOISE_RECO in recog and recog.get("product_type", "").startswith("S01"):
+            tag = recog[NOISE_RECO]["new"]
+            old_tag = recog[NOISE_RECO]["old"]
+            if not check_noise_tag(product_path, tag):
+                mapping_content = replace_text_in_json(mapping_content, tag, old_tag)
+        return mapping_content
+
     def get_mapping(
         self,
         product_path: Optional[str | AnyPath] = None,
@@ -402,6 +413,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 mapping_content = load_json_file(mapping_description.path)
                 if self.guess_can_read(mapping_content, product_path):
                     self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
+                    mapping_content = self._sanitize_noise(mapping_content, product_path)
                     return mapping_content
             elif (product_type is not None) and (processing_version is not None):
                 if (product_type == mapping_description.product_type) and (

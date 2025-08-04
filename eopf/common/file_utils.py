@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import glob
 import json
 import os
 import re
@@ -664,6 +665,21 @@ def load_json_file(json_path: Union[str, AnyPath]) -> Any:
             return json_data
         except json.JSONDecodeError as e:
             raise JSONParsingError(f"Error parsing json file {json_path} : {e}")
+
+
+def check_noise_tag(product_path: Union[str, AnyPath], tag: str) -> bool:
+    """Check if tag is present in S01 noise xml"""
+    noise_path = glob.glob(f"{product_path}/annotation/calibration/noise*.xml")[0]
+    with open(noise_path, "r") as f:
+        return tag in f.read()
+
+
+def replace_text_in_json(json_obj: Union[list, dict], text: str, replacement: str) -> Any:
+    """Replace string in json object"""
+    obj_str = json.dumps(json_obj).replace(text, replacement)
+    return json.loads(obj_str)
+
+
 
 
 def compute_json_size(adict: MutableMapping[str, Any]) -> int:

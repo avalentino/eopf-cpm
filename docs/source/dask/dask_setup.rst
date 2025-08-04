@@ -58,6 +58,7 @@ The first two methods are explained below.
 
    In all cases except Gateway mode all the cluster_config parameters will go directly to the cluster constructor while the client_config will go to the client constructor
 
+
 Specific gateway parameters handling
 ---------------------------------------
 
@@ -68,9 +69,21 @@ Here are the several parameters and their means:
 #. "n_workers" :  Number of worker to scale the cluster, can be dict[minimum, maximum, active] to activate dynamic scaling
 #. "address" : gateway url
 #. "reuse_cluster" : To reuse an existing cluster on the gateway, if not available will throw a ClusterNotFoundException
-#. all the remaining cluster_config parameters : passed to the gateway.new_cluster() when not reusing a previous cluster
+#. "connect_timeout" : Timeout on the connect/new_cluster function as dask doesn't provides them, default 60
+#. all the remaining cluster_config parameters : passed to the gateway.new_cluster/connect
 
 
+Other cluster_config parameters added by CPM
+-----------------------------------------------
+
+Some additional cluster parameters to be put in cluster_config are available on top of those provided by dask :
+
+#. "wait_workers" : Wait for workers to be available before resuming, default True
+#. "wait_timeout" : Timeout to wait for the workers to be available before giving up, default 999
+#. "wait_raises" : Raise or not an exception when timeout occurred and the number of minimum workers is not reached. Default True
+
+
+.. _dask_setup_eo_conf:
 
 Instantiate a Dask context Using :py:meth:`~eopf.daskconfig.dask_utils.init_from_eo_configuration` and EOConfiguration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

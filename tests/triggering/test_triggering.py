@@ -166,21 +166,17 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     assert temp_dir.exists()
 
 
-# TODO : to be re-added after the dask image has been update with the dask_image
 # @pytest.mark.unit
 # @pytest.mark.real_s3
 # @pytest.mark.only_ci
 # def test_trigger_temporary_shared_s3_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
 #     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
 #     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#
 #     if dask_gateway_address is None or jupyterhub_api_token is None:
 #         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#
 #     test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
 #     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
 #         json.dump(test_data_secret, f)
-#
 #     with open(TRIGGER_YAML_FILE_FILLED) as f:
 #         data = yaml.safe_load(f)
 #     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
@@ -214,14 +210,11 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
 # def test_trigger_temporary_not_shared_gateway(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
 #     dask_gateway_address = os.getenv("DASK_GATEWAY__ADDRESS")
 #     jupyterhub_api_token = os.getenv("JUPYTERHUB_API_TOKEN")
-#
 #     if dask_gateway_address is None or jupyterhub_api_token is None:
 #         raise Exception("Missing DASK_GATEWAY__ADDRESS or JUPYTERHUB_API_TOKEN")
-#
 #     test_data_secret = {"test_data": S3_OUTPUT_CONFIG_REAL}
 #     with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
 #         json.dump(test_data_secret, f)
-#
 #     with open(TRIGGER_YAML_FILE_FILLED) as f:
 #         data = yaml.safe_load(f)
 #     data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]

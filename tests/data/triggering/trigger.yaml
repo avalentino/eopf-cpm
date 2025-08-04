@@ -97,10 +97,6 @@ I/O:
     - id: DEM
       path: DEM.zar
       store_params: {}
-dask_context:
-  cluster_type: local
-  cluster_config: {}
-  client_config: {}
 logging:
 - "/home/beon/git/eopf-cpm/eopf/logging/conf/default.json"
 config:

@@ -19,6 +19,7 @@ import pandas as pd
 import pytest
 import xarray
 import zarr
+from dask.array import Array
 from xarray.testing import assert_equal
 
 from eopf.common.constants import SHORT_NAME, ZARR_EOV_ATTRS
@@ -107,8 +108,10 @@ def zarr_file(OUTPUT_DIR: str):
 
 @pytest.mark.unit
 def test_open_datatree(zarr_file: str):
-    dtree = open_datatree(produt_anypath=AnyPath.cast(zarr_file), product_id="a_product")
+    dtree = open_datatree(produt_anypath=AnyPath.cast(zarr_file), product_id="a_product", chunks="auto")
     assert dtree is not None
+    print(type(dtree["/coordinates/grid/orphan"].data))
+    assert isinstance(dtree["/coordinates/grid/orphan"].data, Array)
     validate_zarr_product_load_dtree(dtree)
 
 

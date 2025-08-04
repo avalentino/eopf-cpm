@@ -13,10 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
+import time
 from enum import Flag, auto
+from typing import Any
 
 import pytest
 
+from eopf.common import functions_utils
 from eopf.common.functions_utils import (
     compute_crc,
     expand_env_var_in_dict,
@@ -27,6 +30,7 @@ from eopf.common.functions_utils import (
     resolve_path_in_dict,
     safe_eval,
 )
+from eopf.exceptions.errors import TimeOutError
 
 
 @pytest.mark.unit
@@ -143,3 +147,26 @@ def test_crc():
     crc_result = compute_crc(nested_dict, digits=3)
 
     assert crc_result == "0AD"
+
+
+def slow_func(cluster_name: str, **kwargs: Any):
+    if cluster_name is None:
+        raise RuntimeError("cluster name can't be None")
+    time.sleep(10)
+    return "OK"
+
+
+@pytest.mark.unit
+def test_run_with_timeout():
+    cluster_config = {
+        "address": "truc",
+        "auth": {"type": "jupyterhub", "api_token": "the_token"},
+        "image": "registry.eopf.copernicus.eu/cpm/eopf-cpm:latest",
+        "worker_memory": 4,
+        "n_workers": 8,
+        "connect_timeout": 60,
+    }
+    with pytest.raises(TimeOutError):
+        functions_utils.run_with_timeout(slow_func, 3, "doudidou", **cluster_config)
+
+    functions_utils.run_with_timeout(slow_func, 11, "doudidou", **cluster_config)

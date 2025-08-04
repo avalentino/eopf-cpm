@@ -13,10 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import ast
+import multiprocessing
 import os.path
 import re
+import traceback
 import zlib
 from enum import Flag
+from multiprocessing.queues import Queue
 from typing import (
     Any,
     Callable,
@@ -28,6 +31,8 @@ from typing import (
     Type,
     TypeVar,
 )
+
+from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
 
 T = TypeVar("T")
 
@@ -412,3 +417,46 @@ def snake_to_camel(input_str: str) -> str:
     # and replace the underscore and lowercase letter with the uppercase letter
     # using a lambda function
     return SNAKE_TO_CAMEL_PATTERN.sub(lambda m: m.group(1).upper(), input_str)
+
+
+def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwargs: Any) -> Any:
+    """
+    Runs `func(*args, **kwargs)` in a subprocess and enforces timeout.
+
+    Returns:
+        The result of the function if it completes in time.
+
+    Raises:
+        FunctionTimeoutError: If timeout is exceeded.
+        Exception: If the function raises any exception.
+    """
+
+    def wrapper(queue_in: "Queue[Any]", *args_in: Any, **kwargs_in: Any) -> None:
+        try:
+            result = func(*args_in, **kwargs_in)
+            queue_in.put(("result", result))
+        except Exception as e:
+            tb_in = traceback.format_exc()
+            queue_in.put(("exception", (e, tb_in)))
+
+    queue: "Queue[Any]" = multiprocessing.Queue()
+    proc = multiprocessing.Process(target=wrapper, args=(queue, *args), kwargs=kwargs)
+    proc.start()
+    proc.join(timeout)
+
+    if proc.is_alive():
+        proc.terminate()
+        proc.join()
+        raise TimeOutError(f"Function '{func.__name__}' timed out after {timeout} seconds.")
+
+    if queue.empty():
+        raise RuntimeError(f"Function '{func.__name__}' did not return anything.")
+
+    kind, payload = queue.get()
+    if kind == "result":
+        return payload
+    elif kind == "exception":
+        exc, tb = payload
+        raise ExceptionWithExitCode(f"Function raised exception:\n{tb}") from exc
+    else:
+        raise ExceptionWithExitCode("Unexpected behaviour")

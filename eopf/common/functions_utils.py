@@ -187,10 +187,10 @@ def flatten_values(data: Any) -> Generator[str, None, None]:
 
 
 def compute_crc(data: Any, digits: int = 8) -> str:
-    """Compute a fixed-length CRC string from all values in a nested dictionary."""
+    """Compute a fixed-length Hexadecimal CRC string from all values in a nested dictionary."""
     all_values = "".join(flatten_values(data))
-    crc_value = zlib.crc32(all_values.encode())
-    return f"{crc_value % (10**digits):0{digits}d}"
+    crc_value = zlib.crc32(all_values.encode("utf-8"))
+    return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 
 
 class SafeAstEvaluator(ast.NodeVisitor):

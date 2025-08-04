@@ -142,11 +142,11 @@ def test_crc():
 
     crc_result = compute_crc(nested_dict, digits=8)
 
-    assert crc_result == "29769389"
+    assert crc_result == "6D1010AD"
 
     crc_result = compute_crc(nested_dict, digits=3)
 
-    assert crc_result == "389"
+    assert crc_result == "0AD"
 
 
 def slow_func(cluster_name: str, **kwargs: Any):

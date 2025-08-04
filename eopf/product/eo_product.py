@@ -171,6 +171,11 @@ class EOProduct(EOGroup):
             other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            exclude_paths=[
+                "root['stac_discovery']['id']",
+                "root['other_metadata']['history']",
+                "root['other_metadata']['processing_history']",
+            ],
         ):  # True when DeepDiff returns not empty dict
             return False
 

@@ -145,7 +145,7 @@ class EOZarrStore(EOProductStore):
                 # for some reason decode_cf removes coordinates atrribute
                 # which we need to correctly assign secondary coords
                 if "coordinates" in cur_var.attrs:
-                    xds["time"].attrs["coordinates"] = cur_var.attrs["coordinates"]
+                    xds["aux"].attrs["coordinates"] = cur_var.attrs["coordinates"]
                 dataset[var_name] = xds["aux"]
 
     def _get_eov(self, var_name: str, dataset: Dataset) -> EOVariable:

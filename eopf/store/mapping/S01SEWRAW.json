@@ -69,7 +69,7 @@
             "processing:facility": "metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:facility/@name",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/s1-level0:processing/s1-level0:resource[2])",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/s1-level0:platform/s1-level0:number))",
-            "instrument": "Text(sar)",
+            "instruments": "Text(sar)",
             "constellation": "Text(sentinel-1)",
             "product:timeliness_category": "Text(NRT)",
             "product:timeliness": "Text(PT3H)",

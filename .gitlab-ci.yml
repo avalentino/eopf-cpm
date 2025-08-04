@@ -87,7 +87,7 @@ freeze-environment:
     # Install required tools
     - pip install --upgrade pip
     - pip install --upgrade flit-core # Build backend
-    - pip install --upgrade pip-tools
+    - pip install pip-tools==7.4.1
   script:
     # Generate pinned dependency list
     # Generate to plain file to ease the use of the artifact by

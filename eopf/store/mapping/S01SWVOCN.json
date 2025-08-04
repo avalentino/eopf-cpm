@@ -163,9 +163,6 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": -999.0
-                    },
                     "attributes": {
                         "units": "m/m",
                         "long_name": "normalised positive frequencies array of the cartesian cross-spectra in range direction, it is normalized by osw_ground_range_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",
@@ -185,9 +182,6 @@
                 "source_path": "{{product_path}}",
                 "accessor_id": "netcdf",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": -999.0
-                    },
                     "attributes": {
                         "units": "m/m",
                         "long_name": "normalised positive frequencies array of the cartesian cross-spectra in azimuth direction, it is normalized by osw_azimuth_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",
@@ -2452,12 +2446,9 @@
                 "accessor_id": "netcdf",
                 "coords_namespace": "rvl_{{product_name}}",
                 "transform": {
-                    "mask_and_scale": {
-                        "fill_value": "-1"
-                    },
                     "attributes": {
                         "long_name": "zero doppler time at cell center",
-                        "dtype": "<M8[us]",
+                        "dtype": "<M8[ns]",
                         "dimensions": "azimuth range",
                         "coordinates": "latitude longitude"
                     },
@@ -2567,7 +2558,7 @@
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instrument": "Text(sar)",
+            "instruments": "Text(sar)",
             "constellation": "Text(sentinel-1)",
             "product:type": "Text(S01SWVOCN)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:productTimelinessCategory",

@@ -212,7 +212,10 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
             if self.data.coords[coord_key].shape != other.data.coords[coord_key].shape:
                 return False  # not the same array dimensions
             if self.data.coords[coord_key].chunks != other.data.coords[coord_key].chunks:
-                return False  # not the same block lengths for this dataarray's data, in order of dimensions
+                # if one of the chunksizes (usually the legacy) is not defined then we should not do the comparison
+                # as the developper of the product has not defined it
+                if self.data.coords[coord_key].chunks is not None and other.data.coords[coord_key] is not None:
+                    return False
 
             if hasattr(self.data.coords[coord_key].data, "_meta") and isinstance(
                 self.data.coords[coord_key].data._meta,
@@ -262,9 +265,14 @@ class EOVariable(EOObjectWithDims, EOVariableOperatorsMixin["EOVariable"]):
         if self._data.shape != other._data.shape:
             return False  # not the same array dimensions
         if self._data.chunksizes != other._data.chunksizes:
-            return False  # not the same chunksizes
+            if len(self._data.chunksizes) > 0 and len(other._data.chunksizes) > 0:
+                # if one of the chunksizes is not defined, we should not make the comparison
+                # the developper of the product did not define chunking
+                return False  # not the same chunksizes
         if self._data.chunks != other._data.chunks:
-            return False  # not the same block lengths for this dataarray's data, in order of dimensions
+            if self._data.chunks is not None and other._data.chunks is not None:
+                # product developper did not define chunking
+                return False  # not the same block lengths for this dataarray's data, in order of dimensions
         if self._data.sizes != other._data.sizes:
             return False  # not the same sizes
 

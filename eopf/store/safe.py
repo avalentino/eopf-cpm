@@ -19,6 +19,7 @@ from collections.abc import MutableMapping
 from re import match
 from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple, Union
 
+from eopf import EOLogging, OpeningMode
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus
 from eopf.common.constants import (
@@ -46,6 +47,7 @@ from eopf.exceptions.errors import (
 )
 from eopf.exceptions.warnings import EOSafeStoreWarning, MappingMissingDimensionsWarning
 from eopf.product import EOContainer, EOGroup, EOProduct, EOVariable
+from eopf.product.eo_object import EOObject
 from eopf.product.utils.eoobj_utils import NONE_EOObj, is_None_EOObj
 from eopf.product.utils.transformers_utils import (
     transformation_astype,
@@ -64,9 +66,6 @@ from eopf.store.abstract import EOProductStore
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
 
-from .. import EOLogging, OpeningMode
-from ..product.eo_object import EOObject
-
 TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
 COORDS_TAG = f"coords{TARGET_PATH_SEPARATOR}"
@@ -75,7 +74,7 @@ COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+){TARGET_PATH_SEPARATOR}(\w+)
 COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
 DEFAULT_COORDS_NAMESPACE = "global"
 EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
-ATTRS_TARGET_PATH_PATTERN = f"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+/]+)$"
+ATTRS_TARGET_PATH_PATTERN = f"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+\./]+)$"
 DEFAULT_ATTRS_TARGET = "/"
 ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
 DICT_PATH_DELIMITER = "/"
@@ -404,7 +403,7 @@ class EOSafeStore(EOProductStore):
             # pytest patches logging for better test output and stricter argument handling
             # -> doesn't accept second parameter as message
             if len(coords_dict) == 0:
-                self._logger.warning(
+                self._logger.debug(
                     f"EOVariable with attrs:{eov.attrs}; has no coordinate assigned."
                     f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
                 )
@@ -709,7 +708,7 @@ class EOSafeStore(EOProductStore):
                 if eo_obj is not None:
                     if isinstance(eo_obj, EOVariable):
                         if len(eo_obj.dims) == 0:
-                            self._logger.warning(
+                            self._logger.debug(
                                 f"EOVariable with description:{eo_obj_description}; is missing dimensions",
                             )
                             return eo_obj
@@ -827,7 +826,7 @@ class EOSafeStore(EOProductStore):
                     self._original_url = (
                         self.url
                     )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                    self.url = AnyPath.cast(self.url.get(recursive=True))
+                    self._url = AnyPath.cast(self.url.get(recursive=True))
 
                 # Extract internal data structures
                 self._extract_internal_data_structures()
@@ -1058,20 +1057,26 @@ class EOSafeStore(EOProductStore):
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
-        Creates and returns an EOProduct
+        Loads an EOProduct or EOContainer and returns it
 
         Parameters
         ----------
-        name: str
-            Name of the EOProduct
+        name: Optional[str]
+            name of the EOProduct or EOContainer loaded
+            default None, the EOProduct name is determined from disk storage
         kwargs:
             eop_kwargs: EOProduct init kwargs
+            eoc_kwargs: EOContainer init kwargs
             open_kwargs: kwargs for the open function, if open is not called previously
             metadata_only: only create EOProducts/EOContainers with no EOVariables -- in support of ACRI custom converts
 
         Raises
         -------
         StoreLoadFailure
+
+        Note
+        -------
+        There is no need to call open function before load, load will do it automatically and pass the open_kwargs
 
         Returns
         -------
@@ -1099,6 +1104,13 @@ class EOSafeStore(EOProductStore):
             eop_kwargs = kwargs.pop("eop_kwargs")
             if "mapping_factory" in eop_kwargs:
                 eop_mapping_manager = eop_kwargs["mapping_factory"]
+
+        eoc_kwargs = {}
+        # get EOProduct kwargs
+        if "eop_kwargs" in kwargs:
+            eoc_kwargs = kwargs.pop("eoc_kwargs")
+            if "mapping_factory" in eoc_kwargs:
+                eop_mapping_manager = eoc_kwargs["mapping_factory"]
 
         processing_version, product_type = self._resolve_type_version()
         self._logger.info(f"Found product type : {product_type} with processing version: {processing_version}")
@@ -1157,9 +1169,7 @@ class EOSafeStore(EOProductStore):
                 # add each variable to the EOProduct
                 for var_path in self.iter(""):
                     if var_path not in self._root:
-                        # self._logger.debug(f"Getting  : {var_path}")
                         eov = self.__getitem__(var_path)
-                        # self._logger.debug(f"Got  : {eov!r}")
                         if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                             self._root[var_path] = eov
 

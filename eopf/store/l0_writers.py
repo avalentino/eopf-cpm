@@ -42,77 +42,27 @@ class L0Writers:
         packet_data_length = source["/conditions/packet_data_length"]
         if not isinstance(packet_data_length, EOVariable):
             raise EOProductError("missing variable for l0 writer : packet_data_length")
-        pid = source["/conditions/pid"]
-        if not isinstance(pid, EOVariable):
+        isp = source["/measurements/isp"]
+        if not isinstance(isp, EOVariable):
             raise EOProductError("missing variable for l0 writer")
-        pcat = source["/conditions/pcat"]
-        if not isinstance(pcat, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        packet_sequence_count = source["/conditions/packet_sequence_count"]
-        if not isinstance(packet_sequence_count, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        service_packet_type = source["/conditions/service_packet_type"]
-        if not isinstance(service_packet_type, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        service_packet_subtype = source["/conditions/service_packet_subtype"]
-        if not isinstance(service_packet_subtype, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        destination_id = source["/conditions/destination_id"]
-        if not isinstance(destination_id, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        coarse_time = source["/coordinates/coarse_time"]
-        if not isinstance(coarse_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        fine_time = source["/coordinates/fine_time"]
-        if not isinstance(fine_time, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        time_status = source["/conditions/time_status"]
-        if not isinstance(time_status, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        user_data = source["/measurements/user_data"]
-        if not isinstance(user_data, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        fep = source["/conditions/fep"]
-        if not isinstance(fep, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_days = source["/coordinates/gps_time_days"]
-        if not isinstance(gps_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_seconds = source["/coordinates/gps_time_seconds"]
-        if not isinstance(gps_time_seconds, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        gps_time_microseconds = source["/coordinates/gps_time_microseconds"]
-        if not isinstance(gps_time_microseconds, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
+        if "gps_time_days" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
+        if "gps_time_seconds" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
+        if "gps_time_microseconds" not in isp.coords:
+            raise EOProductError("missing coordinate for l0 writer")
 
         ispdat.build_buffer(np.asarray(packet_data_length.data))
 
-        ispdat.write_key(0, 3, np.asarray(source.attrs["other_metadata"]["packet_version"]), "s_uint8")
-        ispdat.write_key(3, 1, np.asarray(source.attrs["other_metadata"]["packet_type"]), "s_uint8")
-        ispdat.write_key(4, 1, np.asarray(source.attrs["other_metadata"]["header_flag"]), "s_bool")
-        ispdat.write_key(5, 7, np.asarray(pid.data), "uint8")
-        ispdat.write_key(12, 4, np.asarray(pcat.data), "uint8")
-        ispdat.write_key(16, 2, np.asarray(source.attrs["other_metadata"]["sequence_flag"]), "s_uint8")
-        ispdat.write_key(
-            18,
-            14,
-            np.asarray(packet_sequence_count.data),
-            "uint16",
-        )
+        ispdat.write_key(0, 3, np.asarray([source.attrs["other_metadata"]["packet_version"]]), "s_uint8")
+        ispdat.write_key(3, 1, np.asarray([source.attrs["other_metadata"]["packet_type"]]), "s_uint8")
+        ispdat.write_key(4, 1, np.asarray([source.attrs["other_metadata"]["header_flag"]]), "s_bool")
+        ispdat.write_key(16, 2, np.asarray([source.attrs["other_metadata"]["sequence_flag"]]), "s_uint8")
+
         ispdat.write_key(32, 16, np.asarray(packet_data_length.data), "uint8")
-        ispdat.write_key(49, 7, np.asarray(source.attrs["other_metadata"]["packet_category"]), "s_uint8")
-        ispdat.write_key(56, 8, np.asarray(service_packet_type.data), "uint8")
-        ispdat.write_key(
-            64,
-            8,
-            np.asarray(service_packet_subtype.data),
-            "uint8",
-        )
-        ispdat.write_key(72, 8, np.asarray(destination_id.data), "uint8")
-        ispdat.write_key(80, 32, np.asarray(coarse_time.data), "uint32")
-        ispdat.write_key(112, 24, np.asarray(fine_time.data), "uint32")
-        ispdat.write_key(136, 1, np.asarray(time_status.data), "bool")
-        ispdat.write_key(144, -1, np.asarray(user_data.data), "var_bytearray")
+        ispdat.write_key(49, 7, np.asarray([source.attrs["other_metadata"]["packet_category"]]), "s_uint8")
+
+        ispdat.write_key(144, -1, np.asarray(isp.data), "var_bytearray")
 
         ispdat.save_buffer()
         ispdat.reset()
@@ -120,18 +70,17 @@ class L0Writers:
         ispann = FixedMemMap(url + "/ISPAnnotation.dat", fixed_packet_length_bytes=30)
         ispann.build_buffer(np.asarray(packet_data_length.data).size)
 
-        ispann.write_key(0, 144, np.asarray(fep.data), "bytearray")
-        ispann.write_key(144, 32, np.asarray(gps_time_days.data), "uint32")
+        ispann.write_key(0, 32, np.asarray(isp.coords["gps_time_days"].data), "uint32")
         ispann.write_key(
-            176,
             32,
-            np.asarray(gps_time_seconds.data),
+            32,
+            np.asarray(isp.coords["gps_time_seconds"].data),
             "uint32",
         )
         ispann.write_key(
-            208,
+            64,
             32,
-            np.asarray(gps_time_microseconds.data),
+            np.asarray(isp.coords["gps_time_microseconds"].data),
             "uint32",
         )
 

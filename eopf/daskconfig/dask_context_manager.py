@@ -266,7 +266,7 @@ class DaskContext:
             gateway = Gateway(address=gateway_url, auth=auth)
             # reuse existing cluster ?
             previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
-            wait_timeout: int = self._cluster_config.pop("connect_timeout", 999)
+            wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)
             if previous_cluster_name is not None:
                 available_clusters = [
                     cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING

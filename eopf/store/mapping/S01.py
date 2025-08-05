@@ -1,9 +1,13 @@
 import copy
+import glob
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+from xml.etree import ElementTree
+import xmlschema
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
+import pydantic
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
@@ -11,6 +15,92 @@ from eopf.store.mapping_manager import EOPFAbstractMappingManager
 from eopf.store.safe import EOSafeFinalize
 
 # mypy: disable-error-code="union-attr"
+
+ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
+DROP_GROUPS = [
+    "conditions/azimuth_fm_rate",
+    "conditions/coordinate_conversion",
+    "conditions/reference_replica",
+    "conditions/replica",
+    "conditions/terrain_height",
+    "quality/noise",
+]
+
+
+def to_snake_recursive(
+    struct: dict[str, Any] | list[Any],
+) -> dict[str, Any] | list[Any]:
+    if isinstance(struct, dict):
+        struct = {pydantic.alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
+    elif isinstance(struct, list):
+        struct = [to_snake_recursive(v) for v in struct]
+    return struct
+
+
+def fix_lists(struct: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    fixed = {}
+    if isinstance(struct, dict):
+        for k, v in struct.items():
+            if k == "@count":
+                continue
+            if k[-5:] == "_list":
+                try:
+                    fixed[k] = fix_lists(struct[k][k[:-5]])
+                except Exception:
+                    fixed[k] = fix_lists(fix_lists(struct[k]))
+            else:
+                fixed[k] = fix_lists(struct[k])
+
+    elif isinstance(struct, list):
+        fixed = [fix_lists(v) for v in struct]  # type: ignore
+    else:
+        fixed = struct
+    return fixed
+
+
+def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[str, Any] | list[Any]:
+    image_information = to_snake_recursive(image_information)
+    image_information = fix_lists(image_information)
+    return image_information
+
+
+def parse_tag(
+    xml_path: str,
+    schema_path: str,
+    query: str,
+    validation: str = "skip",
+) -> dict[str, Any]:
+    schema = xmlschema.XMLSchema(schema_path)
+    if hasattr(xml_path, "seek"):
+        xml_path.seek(0)
+    xml_tree = ElementTree.parse(xml_path)
+    tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
+    assert isinstance(tag_dict, dict), f"{type(tag_dict)} is not dict"
+    return tag_dict
+
+
+def parse_annotations(safe_path):
+    schema = f"{safe_path}/{ANNOTATION_SCHEMA}"
+    annotations = glob.glob(f"{safe_path}/annotation/*.xml")
+    annotations_metadata = {}
+    for annotation in annotations:
+        with open(annotation, "r") as fp:
+            quality_information = parse_tag(fp, schema, ".//qualityInformation")
+            general_annotation = parse_tag(fp, schema, ".//generalAnnotation")
+            image_information = parse_tag(fp, schema, ".//imageAnnotation")
+            swath_merginig = parse_tag(fp, schema, ".//swathMerging")
+            swath_timing = parse_tag(fp, schema, ".//swathTiming")
+
+        annotations_metadata.update({
+            annotation: {
+                "quality_information": filter_metadata_dict(quality_information),
+                "general_annotation": filter_metadata_dict(general_annotation),
+                "image_annotation": filter_metadata_dict(image_information),
+                "swath_timing": filter_metadata_dict(swath_timing),
+                "swath_merging": filter_metadata_dict(swath_merginig),
+            }
+        })
+    return annotations_metadata
 
 
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
@@ -432,6 +522,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         container_data = {}
 
+        annotation_metadata = parse_annotations(url.path)
+
         for product_name, product in container.items():
 
             # split into bursts
@@ -446,6 +538,15 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
+                pol = product_burst_attrs["other_metadata"]["polarisation"]
+                swath = product_burst_attrs["other_metadata"]["downlink_information"]["swath"]
+                for a in annotation_metadata:
+                    if all(attr.lower() in a for attr in (pol, swath)):
+                        #product_burst_attrs["other_metadata"]["quality_information"] = annotation_metadata[a]["quality_information"]
+                        #product_burst_attrs["other_metadata"]["general_annotation"] = annotation_metadata[a]["general_annotation"]
+                        #product_burst_attrs["other_metadata"]["image_annotation"] = annotation_metadata[a]["image_annotation"]
+                        #product_burst_attrs["other_metadata"]["swath_timing"] = annotation_metadata[a]["swath_timing"]
+                        product_burst_attrs["other_metadata"]["swath_merging"] = annotation_metadata[a]["swath_merging"]
 
                 container_data[product_burst_name] = {
                     "attributes": product_burst_attrs,
@@ -470,6 +571,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
                 for group_name, group in product.conditions.items():
+                    if f"conditions/{group_name}" in DROP_GROUPS:
+                        continue
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
@@ -489,6 +592,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 )
 
                 for group_name, group in product.quality.items():
+                    if f"quality/{group_name}" in DROP_GROUPS:
+                        continue
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
@@ -508,10 +613,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             product.attrs = product_burst_data["attributes"]
             for var_name, var in product_burst_data["measurements"].items():
                 product[f"measurements/{var_name}"] = var
-            for group_name, group in product_burst_data["conditions"].items():
-                for var_name, var in group.items():
-                    product[f"conditions/{group_name}/{var_name}"] = var
-            for group_name, group in product_burst_data["quality"].items():
-                for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
+            for section in ("conditions", "quality"):
+                for group_name, group in product_burst_data[section].items():
+                    for var_name, var in group.items():
+                        product[f"{section}/{group_name}/{var_name}"] = var
             container[product_burst_name] = product

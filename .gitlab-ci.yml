@@ -580,7 +580,7 @@ sonar-quality-gate:
   dependencies:
     - sonar-job
   script:
-    - CE_TASK_ID=`$(grep "ceTaskId" .scannerwork/report-task.txt | cut -d= -f2)`
+    - 'CE_TASK_ID=$(grep "ceTaskId" .scannerwork/report-task.txt | cut -d= -f2)'
     - |
       if [ -z "$CE_TASK_ID" ]; then
         echo "❌ CE Task ID not found in report-task.txt"

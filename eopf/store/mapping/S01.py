@@ -221,7 +221,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history")
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
@@ -230,6 +231,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             product_attrs = {
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "processing_history": processing_history,
             }
             product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
                 "range_pixel_spacing"

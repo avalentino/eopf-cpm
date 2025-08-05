@@ -52,7 +52,11 @@ from eopf.exceptions import (
 from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
-from eopf.formatting.xml_formatters import ToProcessingHistory, ToProcessingHistoryS03
+from eopf.formatting.xml_formatters import (
+    ToProcessingHistory,
+    ToProcessingHistoryS01,
+    ToProcessingHistoryS03,
+)
 from eopf.product.eo_variable import EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -1209,7 +1213,7 @@ class XMLManifestAccessor(EOAccessor):
                         self.url.path,
                     ),
                 )
-            elif formatter_name == ToProcessingHistoryS03.name:
+            elif formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),

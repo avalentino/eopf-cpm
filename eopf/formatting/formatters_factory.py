@@ -76,6 +76,7 @@ class EOFormatterFactory(object):
                 ToPlatform,
                 ToPosList,
                 ToProcessingHistory,
+                ToProcessingHistoryS01,
                 ToProcessingHistoryS03,
                 ToProcessingSoftware,
                 ToProductTimeliness,
@@ -106,6 +107,7 @@ class EOFormatterFactory(object):
             self.register_formatter(ToList)
             self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToProcessingHistoryS03)
+            self.register_formatter(ToProcessingHistoryS01)
             self.register_formatter(ToListStr)
             self.register_formatter(ToListInt)
             self.register_formatter(ToListFloat)

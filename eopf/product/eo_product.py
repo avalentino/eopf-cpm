@@ -171,7 +171,11 @@ class EOProduct(EOGroup):
             other.attrs,
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
-            exclude_paths=["root['stac_discovery']['id']"],
+            exclude_paths=[
+                "root['stac_discovery']['id']",
+                "root['other_metadata']['history']",
+                "root['other_metadata']['processing_history']",
+            ],
         ):  # True when DeepDiff returns not empty dict
             return False
 
@@ -229,21 +233,7 @@ class EOProduct(EOGroup):
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
-        get the default filename using the convention :
-        - Take product:type or internal product_type (8 characters, see #97)
-        - Add "_"
-        - Take start_datetime as YYYYMMDDTHHMMSS
-        - Add "_"
-        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-        - Add "_"
-        - Take the last character of "platform"  (A or B)
-        - Take sat:relative_orbit (between 000 and 999)
-        - Add "_"
-        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-        - Generate CRC on 3 characters
-        if mission specific provided :
-        - Add "_"
-        - Add <mission_specific>
+        See eopf.product.conveniences.get_default_file_name_no_extension
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific

@@ -97,7 +97,7 @@ def get_default_file_name_no_extension(
 ) -> str:
     """
     get the default filename using the convention :
-    - Take product:type or internal product_type (8 characters, see #97)
+    - Take product:type or internal product_type (9 characters, see #97)
     - Add "_"
     - Take start_datetime as YYYYMMDDTHHMMSS
     - Add "_"
@@ -106,8 +106,8 @@ def get_default_file_name_no_extension(
     - Take the last character of "platform"  (A or B)
     - Take sat:relative_orbit (between 000 and 999)
     - Add "_"
-    - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-    - Generate CRC on 3 characters
+    - Take product:timeline: if it is NRT add "T";  if it is STC add "_" ; if it is NTC, add "S"
+    - Generate a Hexadecimal CRC on 3 characters
     if mission specific provided :
     - Add "_"
     - Add <mission_specific>

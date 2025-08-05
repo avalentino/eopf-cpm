@@ -594,7 +594,7 @@ sonar-quality-gate:
       # Poll until analysis is complete
       while true; do
         STATUS=$(curl -s -u ${SQ_TOKEN}: \
-          "${SQ_URL}/api/ce/task?id=$CE_TASK_ID" | jq -r '.task.status')
+          "${SQ_URL}api/ce/task?id=$CE_TASK_ID" | jq -r '.task.status')
         echo "Current task status: $STATUS"
         if [ "$STATUS" = "SUCCESS" ]; then
           break
@@ -607,7 +607,7 @@ sonar-quality-gate:
 
       # Get Quality Gate result
       PROJECT_STATUS=$(curl -s -u ${SQ_TOKEN}: \
-        "${SQ_URL}/api/qualitygates/project_status?projectKey=$SONAR_PROJECT_KEY" \
+        "${SQ_URL}api/qualitygates/project_status?projectKey=$SONAR_PROJECT_KEY" \
         | jq -r '.projectStatus.status')
       echo "Quality Gate Status: $PROJECT_STATUS"
       if [ "$PROJECT_STATUS" != "OK" ]; then

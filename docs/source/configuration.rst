@@ -8,7 +8,7 @@ How to configure the eopf-cpm ?
 
 Before using eopf-cpm functionalities, it is important to set up the tool's configuration.
 
-The main steps are:
+The main possibilities are:
 
 #. Create/edit the configuration files
 #. Adapt the eopf-cpm configuration
@@ -170,12 +170,32 @@ chosen configuration parameters. There are several ways to do it:
        EOConfiguration().temporary__folder = "/tmp" is not working as the set_attr is kind of complex to mix with the set_item
 
 
+Registering requested parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When one creates or uses a processor, several input parameters are needed: in order to validate that
+all needed parameters are available in one of the configuration files, one can register, at the beginning of the code at import level, the parameters defined in the configuration file.
+
+For example, with the following lines in Python code, the requested parameter ``band_name`` is defined in the configuration file :
+
+.. jupyter-execute::
+
+   # Set param_is_optional = False if this parameter is mandatory
+   EOConfiguration().register_requested_parameter(
+       name = "radiometric_correction__band_name",
+       default_value = None,
+       param_is_optional = False,
+        description = "Band used for the radiometric correction"
+   )
+
 
 Set the secret file
 ~~~~~~~~~~~~~~~~~~~~
 
 When using a S3 bucket to store data (for instance data products), one can store and load the s3 bucket credentials in a
-specific file. To do this, apply the following steps:
+specific file called a secret file. This file can then be loaded in EOConfiguration to be available throughout the execution.
+
+To do this, apply the following steps:
 
 - Create a secrets.json file and fill it with the credentials. Here is an example of an S3 bucket configuration for the ``common`` s3 alias:
   paste the following in the .json file and edit it with the credentials to the S3 bucket, it supports environment variable substitution:
@@ -195,8 +215,6 @@ specific file. To do this, apply the following steps:
   to chain the different components of a processor.
 
 
-
-
 - Load the secret file in the configuration :
 
   .. jupyter-execute::
@@ -213,10 +231,10 @@ specific file. To do this, apply the following steps:
      EOConfiguration().secrets("common")
 
 
-Use the modified eopf-cpm configuration
+Use the EOConfiguration
 ---------------------------------------
 
-Once the :py:class:`~eopf.config.config.EOConfiguration` singleton is imported and the new configuration file is loaded, it can be used.
+Once the :py:class:`~eopf.config.config.EOConfiguration` singleton is imported and the new configuration file is loaded, it can be used in the code.
 
 Indexing configuration parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -245,25 +263,11 @@ Additionally one can check if a parameter is available in the configuration with
 
    EOConfiguration().has_value("logging__level")
 
-Registering requested parameters
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When one creates or uses a processor, several input parameters are needed: in order to validate that
-all needed parameters are available in one of the configuration files, one can register, at the beginning of the code at import level, the parameters defined in the configuration file.
+Validating that all mandatory parameters have a value
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For example, with the following lines in Python code, the requested parameter ``band_name`` is defined in the configuration file :
-
-.. jupyter-execute::
-
-   # Set param_is_optional = False if this parameter is mandatory
-   EOConfiguration().register_requested_parameter(
-       name = "radiometric_correction__band_name",
-       default_value = None,
-       param_is_optional = False,
-        description = "Band used for the radiometric correction"
-   )
-
-Thus, before executing the critical code (for example the part of the processor that needs this specific parameter), one can verify that
+Before executing the critical code (for example the part of the processor that needs this specific parameter), one can verify that
 all requested parameters have been provided by the configuration files:
 
 .. jupyter-execute::
@@ -273,6 +277,7 @@ all requested parameters have been provided by the configuration files:
 
 This call raises :py:class:`~eopf.exceptions.errors.MissingConfigurationParameterError` in case one mandatory parameter is not
 provided in the configuration.
+
 
 Listing the available/requested parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

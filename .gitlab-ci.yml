@@ -574,13 +574,14 @@ sonar-job:
 
 sonar-quality-gate:
   stage: sonnar-quality-gate
-  image: curlimages/curl:latest
+  image: alpine:latest
   needs:
     - sonar-job
   dependencies:
     - sonar-job
   script:
     - |
+      apk add --no-cache curl jq
       # Extract CE Task ID
       CE_TASK_ID=$(grep "ceTaskId" .scannerwork/report-task.txt | cut -d= -f2)
       if [ -z "$CE_TASK_ID" ]; then

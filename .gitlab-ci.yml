@@ -572,40 +572,40 @@ sonar-quality-gate:
   stage: sonnar-quality-gate
   image: curlimages/curl:latest
   needs:
-    - sonarqube-job
+    - sonar-job
   dependencies:
-    - sonarqube-job
+    - sonar-job
   script:
-    # Read CE task ID from artifact
-    - CE_TASK_ID=$(grep 'ceTaskId' .scannerwork/report-task.txt | cut -d= -f2)
-    - if [ -z "$CE_TASK_ID" ]; then
-        echo "❌ CE Task ID not found in report-task.txt";
-        cat .scannerwork/report-task.txt || echo "report-task.txt missing";
-        exit 1;
+    - CE_TASK_ID=`$(grep "ceTaskId" .scannerwork/report-task.txt | cut -d= -f2)`
+    - |
+      if [ -z "$CE_TASK_ID" ]; then
+        echo "❌ CE Task ID not found in report-task.txt"
+        cat .scannerwork/report-task.txt || echo "report-task.txt missing"
+        exit 1
       fi
-    - echo "SonarQube CE Task ID: $CE_TASK_ID"
-    # Poll until analysis is complete
-    - >
+    - "echo SonarQube CE Task ID: $CE_TASK_ID"
+    - |
       while true; do
-        STATUS=$(curl -s -u ${SQ_TOKEN}: \
-          "${SQ_URL}/api/ce/task?id=$CE_TASK_ID" | jq -r '.task.status');
-        echo "Current task status: $STATUS";
+        STATUS=$(curl -s -u $SONAR_TOKEN: \
+          "$SQ_URL/api/ce/task?id=$CE_TASK_ID" | jq -r '.task.status')
+        echo "Current task status: $STATUS"
         if [ "$STATUS" == "SUCCESS" ]; then
-          break;
+          break
         elif [ "$STATUS" == "FAILED" ]; then
-          echo "❌ SonarQube analysis failed";
-          exit 1;
-        fi;
-        sleep 5;
+          echo "❌ SonarQube analysis failed"
+          exit 1
+        fi
+        sleep 5
       done
-    # Get Quality Gate result
-    - PROJECT_STATUS=$(curl -s -u $SONAR_TOKEN: \
-        "${SQ_URL}/api/qualitygates/project_status?projectKey=${SQ_PROJECTKEY}" \
-        | jq -r '.projectStatus.status')
-    - echo "Quality Gate Status: $PROJECT_STATUS"
-    - if [ "$PROJECT_STATUS" != "OK" ]; then
-        echo "❌ Quality Gate failed";
-        exit 1;
+    - |
+      PROJECT_STATUS=$(curl -s -u $SQ_TOKEN: \
+        "$SQ_URL/api/qualitygates/project_status?projectKey=$SQ_PROJECTKEY" \
+        | jq -r ".projectStatus.status")
+    - "echo Quality Gate Status: $PROJECT_STATUS"
+    - |
+      if [ "$PROJECT_STATUS" != "OK" ]; then
+        echo "❌ Quality Gate failed"
+        exit 1
       fi
 #  rules:
 #    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG

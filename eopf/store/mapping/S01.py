@@ -2,12 +2,12 @@ import copy
 import glob
 from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
 from xml.etree import ElementTree
-import xmlschema
 
 import numpy as np
 import numpy.typing as nptyping
 import pandas as pd
-import pydantic
+import xmlschema
+from pydantic import alias_generators
 
 from eopf import EOContainer, EOGroup, EOLogging, EOProduct, EOVariable
 from eopf.common.file_utils import AnyPath
@@ -31,7 +31,7 @@ def to_snake_recursive(
     struct: dict[str, Any] | list[Any],
 ) -> dict[str, Any] | list[Any]:
     if isinstance(struct, dict):
-        struct = {pydantic.alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
+        struct = {alias_generators.to_snake(k): to_snake_recursive(v) for k, v in struct.items()}
     elif isinstance(struct, list):
         struct = [to_snake_recursive(v) for v in struct]
     return struct
@@ -91,15 +91,17 @@ def parse_annotations(safe_path):
             swath_merginig = parse_tag(fp, schema, ".//swathMerging")
             swath_timing = parse_tag(fp, schema, ".//swathTiming")
 
-        annotations_metadata.update({
-            annotation: {
-                "quality_information": filter_metadata_dict(quality_information),
-                "general_annotation": filter_metadata_dict(general_annotation),
-                "image_annotation": filter_metadata_dict(image_information),
-                "swath_timing": filter_metadata_dict(swath_timing),
-                "swath_merging": filter_metadata_dict(swath_merginig),
+        annotations_metadata.update(
+            {
+                annotation: {
+                    "quality_information": filter_metadata_dict(quality_information),
+                    "general_annotation": filter_metadata_dict(general_annotation),
+                    "image_annotation": filter_metadata_dict(image_information),
+                    "swath_timing": filter_metadata_dict(swath_timing),
+                    "swath_merging": filter_metadata_dict(swath_merginig),
+                }
             }
-        })
+        )
     return annotations_metadata
 
 
@@ -312,6 +314,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotation_metadata = parse_annotations(url.path)
 
         for _, product in container.items():
 
@@ -322,13 +325,14 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
             }
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
-                "range_pixel_spacing"
-            ]
-            product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_azimuth"] = additional_info[
-                "azimuth_pixel_spacing"
-            ]
             product.attrs = product_attrs
+            pol = product.attrs["other_metadata"]["polarisation"]
+            swath = product.attrs["other_metadata"]["downlink_information"]["swath"]
+            for a in annotation_metadata:
+                if all(attr.lower() in a for attr in (pol, swath)):
+                    for meta in annotation_metadata[a]:
+                        product.attrs["other_metadata"][meta] = annotation_metadata[a][meta]
+                    break
 
             # build coordinates
             azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
@@ -436,6 +440,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
+        annotation_metadata = parse_annotations(url.path)
 
         for _, product in container.items():
 
@@ -447,6 +452,13 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
             }
             product.attrs = product_attrs
+            pol = product.attrs["other_metadata"]["polarisation"]
+            swath = product.attrs["other_metadata"]["downlink_information"]["swath"]
+            for a in annotation_metadata:
+                if all(attr.lower() in a for attr in (pol, swath)):
+                    for meta in annotation_metadata[a]:
+                        product.attrs["other_metadata"][meta] = annotation_metadata[a][meta]
+                    break
 
             # build coordinates
             azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)
@@ -522,8 +534,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
         container_data = {}
 
-        annotation_metadata = parse_annotations(url.path)
-
         for product_name, product in container.items():
 
             # split into bursts
@@ -538,15 +548,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 product_burst_attrs = copy.deepcopy(product.attrs)
                 product_burst_attrs["other_metadata"]["burst_id"] = burst_id
-                pol = product_burst_attrs["other_metadata"]["polarisation"]
-                swath = product_burst_attrs["other_metadata"]["downlink_information"]["swath"]
-                for a in annotation_metadata:
-                    if all(attr.lower() in a for attr in (pol, swath)):
-                        #product_burst_attrs["other_metadata"]["quality_information"] = annotation_metadata[a]["quality_information"]
-                        #product_burst_attrs["other_metadata"]["general_annotation"] = annotation_metadata[a]["general_annotation"]
-                        #product_burst_attrs["other_metadata"]["image_annotation"] = annotation_metadata[a]["image_annotation"]
-                        #product_burst_attrs["other_metadata"]["swath_timing"] = annotation_metadata[a]["swath_timing"]
-                        product_burst_attrs["other_metadata"]["swath_merging"] = annotation_metadata[a]["swath_merging"]
 
                 container_data[product_burst_name] = {
                     "attributes": product_burst_attrs,
@@ -585,8 +586,8 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     data=np.array(burst_info["last_valid_sample"][burst_idx].split(" "), dtype=int),
                     dims=("azimuth_time",),
                 )
-                first_valid_sample = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
-                last_valid_sample = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})
+                first_valid_sample = first_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})  # type: ignore
+                last_valid_sample = last_valid_sample.data.assign_coords({"azimuth_time": azimuth_time_burst})  # type: ignore
                 container_data[product_burst_name]["conditions"]["burst_info"] = EOGroup(
                     variables=dict(first_valid_sample=first_valid_sample, last_valid_sample=last_valid_sample),
                 )

@@ -17,14 +17,6 @@ from eopf.store.safe import EOSafeFinalize
 # mypy: disable-error-code="union-attr"
 
 ANNOTATION_SCHEMA = "support/s1-level-1-product.xsd"
-DROP_GROUPS = [
-    "conditions/azimuth_fm_rate",
-    "conditions/coordinate_conversion",
-    "conditions/reference_replica",
-    "conditions/replica",
-    "conditions/terrain_height",
-    "quality/noise",
-]
 
 
 def to_snake_recursive(
@@ -572,8 +564,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
                 for group_name, group in product.conditions.items():
-                    if f"conditions/{group_name}" in DROP_GROUPS:
-                        continue
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
                         container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
@@ -593,8 +583,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 )
 
                 for group_name, group in product.quality.items():
-                    if f"quality/{group_name}" in DROP_GROUPS:
-                        continue
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:

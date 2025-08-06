@@ -31,7 +31,6 @@ from eopf.logging import EOLogging
 
 FILENAME_RECO = "filename_pattern"
 FUNCTION_RECO = "function_uid"
-NOISE_RECO = "noise_range_tag"
 PRODUCT_TYPE_REGOCNITION = "product_type"
 VERSION_RECOGNITION = "processing_version"
 MAPPING_RECOGNITION_SECTION = "recognition"

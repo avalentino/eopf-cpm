@@ -1,6 +1,6 @@
 import copy
 import glob
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple, Union
 from xml.etree import ElementTree
 
 import numpy as np
@@ -57,15 +57,15 @@ def filter_metadata_dict(image_information: dict[str, Any] | list[Any]) -> dict[
 
 
 def parse_tag(
-    xml_path: str,
+    xml_fp: TextIO,
     schema_path: str,
     query: str,
     validation: str = "skip",
 ) -> dict[str, Any]:
     schema = xmlschema.XMLSchema(schema_path)
-    if hasattr(xml_path, "seek"):
-        xml_path.seek(0)
-    xml_tree = ElementTree.parse(xml_path)
+    if hasattr(xml_fp, "seek"):
+        xml_fp.seek(0)
+    xml_tree = ElementTree.parse(xml_fp)
     tag_dict: Any = schema.decode(xml_tree, query, validation=validation)
     assert isinstance(tag_dict, dict), f"{type(tag_dict)} is not dict"
     return tag_dict
@@ -77,11 +77,11 @@ def parse_annotations(safe_path):
     annotations_metadata = {}
     for annotation in annotations:
         with open(annotation, "r") as fp:
-            quality_information = parse_tag(fp, schema, ".//qualityInformation")
-            general_annotation = parse_tag(fp, schema, ".//generalAnnotation")
-            image_information = parse_tag(fp, schema, ".//imageAnnotation")
-            swath_merginig = parse_tag(fp, schema, ".//swathMerging")
-            swath_timing = parse_tag(fp, schema, ".//swathTiming")
+            quality_information = parse_tag(fp, schema, "qualityInformation")
+            general_annotation = parse_tag(fp, schema, "generalAnnotation")
+            image_information = parse_tag(fp, schema, "imageAnnotation")
+            swath_merginig = parse_tag(fp, schema, "swathMerging")
+            swath_timing = parse_tag(fp, schema, "swathTiming")
 
         annotations_metadata.update(
             {

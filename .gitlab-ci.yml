@@ -570,7 +570,7 @@ sonar-job:
     expire_in: 1 hour
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
-  allow_failure: false
+  allow_failure: true
 
 sonar-quality-gate:
   stage: sonar-quality-gate

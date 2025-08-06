@@ -1827,6 +1827,7 @@
             "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
         },
         "polarisation": "to_str(adsHeader/polarisation)",
+        "swath": "to_str(generalAnnotation/downlinkInformationList/downlinkInformation/swath)",
         "eopf_category": "Text(eoproduct)"
     },
     "other_metadata_annotations_rfi": {

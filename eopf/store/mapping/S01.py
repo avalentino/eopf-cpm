@@ -97,6 +97,16 @@ def parse_annotations(safe_path):
     return annotations_metadata
 
 
+def reformat_other_metadata(other_metadata: Dict[str, Any], annotations_metadata: Dict[str, Any]):
+    pol = other_metadata["polarisation"]
+    swath = other_metadata["swath"]
+    for a in annotations_metadata:
+        if all(attr.lower() in a for attr in (pol, swath)):
+            for meta in annotations_metadata[a]:
+                other_metadata[meta] = annotations_metadata[a][meta]
+    return other_metadata
+
+
 def build_coordinates(additional_info: Dict[str, Any]) -> Tuple[Any, Any, Any, Any, Any]:
     """Build coordinates from metadata for Sentinel-1 products."""
 
@@ -306,7 +316,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-        annotation_metadata = parse_annotations(url.path)
+        annotations_metadata = parse_annotations(url.path)
 
         for _, product in container.items():
 
@@ -318,13 +328,9 @@ class S01GRHSafeFinalize(EOSafeFinalize):
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
             }
             product.attrs = product_attrs
-            pol = product.attrs["other_metadata"]["polarisation"]
-            swath = product.attrs["other_metadata"]["downlink_information"]["swath"]
-            for a in annotation_metadata:
-                if all(attr.lower() in a for attr in (pol, swath)):
-                    for meta in annotation_metadata[a]:
-                        product.attrs["other_metadata"][meta] = annotation_metadata[a][meta]
-                    break
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"], annotations_metadata
+            )
 
             # build coordinates
             azimuth_time, pixel, line, ground_range, _ = build_coordinates(additional_info)
@@ -432,7 +438,7 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-        annotation_metadata = parse_annotations(url.path)
+        annotations_metadata = parse_annotations(url.path)
 
         for _, product in container.items():
 
@@ -444,13 +450,9 @@ class S01SLCSafeFinalize(EOSafeFinalize):
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
             }
             product.attrs = product_attrs
-            pol = product.attrs["other_metadata"]["polarisation"]
-            swath = product.attrs["other_metadata"]["downlink_information"]["swath"]
-            for a in annotation_metadata:
-                if all(attr.lower() in a for attr in (pol, swath)):
-                    for meta in annotation_metadata[a]:
-                        product.attrs["other_metadata"][meta] = annotation_metadata[a][meta]
-                    break
+            product.attrs["other_metadata"] = reformat_other_metadata(
+                product_attrs["other_metadata"], annotations_metadata
+            )
 
             # build coordinates
             azimuth_time, pixel, line, _, slant_range_time = build_coordinates(additional_info)

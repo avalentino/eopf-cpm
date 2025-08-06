@@ -600,6 +600,7 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         # sort the entries for each level according to the time of processing (ascending)
         for level, level_entries in self.data.items():
             self.data[level] = self._sort_level_entries(level_entries)
+
         return self.data
 
 

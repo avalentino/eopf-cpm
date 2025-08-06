@@ -307,13 +307,15 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         # duplicate and merge attributes into subproducts
         for _, category in container.items():
             for _, product in category.items():
                 product_attrs = {
                     "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "processing_history": processing_history,
                 }
                 product.attrs = product_attrs
 

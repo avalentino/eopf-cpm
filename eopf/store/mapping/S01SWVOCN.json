@@ -2719,5 +2719,5 @@
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S01SWVOCN_manifest.safe"
     },
-    "processing_history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+    "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
 }

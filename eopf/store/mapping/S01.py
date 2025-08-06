@@ -222,7 +222,7 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         **eop_kwargs: Any,
     ) -> None:
         # procesing history should only be available at the product level
-        processing_history = container.attrs.pop("processing_history")
+        processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")

@@ -12,7 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from re import search
+from re import match, search
 from typing import Any, Dict, List, Optional, Tuple
 
 import lxml.etree
@@ -443,8 +443,17 @@ class ToProcessingHistoryS03(EOAbstractXMLFormatter):
 class ToProcessingHistoryS01(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
     name = "to_processing_history_s01"
+    UNKNOWN_FIELD = "Unknown"
+    PROCESSOR_FIELD = "processor"
+    VERSION_FIELD = "version"
+    FACILITY_FIELD = "facility"
+    TIME_FIELD = "time"
+    ADFS_FIELD = "adfs"
+    INPUTS_FIELD = "inputs"
+    OUTPUTS_FIELD = "outputs"
+    OUTPUT_LEVEL_PATTERN = r"^Level\-\d.*Product$"
 
-    def get_attr(self, node: lxml.etree._Element, path: str) -> Any:
+    def _get_attr(self, node: lxml.etree._Element, path: str) -> Any:
         try:
             children = node.xpath(path, namespaces=self._namespaces)
             if isinstance(children, list) and len(children) > 0:
@@ -454,92 +463,107 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         except Exception as err:
             self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
-    def retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
+    def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
 
-        UNKNOWN = "Unknown"
+        parent_node = node.getparent()
+        if parent_node is not None and "role" in parent_node.keys():
+            role = str(parent_node.attrib["role"])
+            m = match(self.OUTPUT_LEVEL_PATTERN, role)
+            if m is not None:
+                return role
+            elif role == "Raw Data":
+                return "Level-0 Product"
+            else:
+                pass
+
+        s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
+        if len(node_data[self.OUTPUTS_FIELD]) > 0:
+            m = match(s1_product_name_pattern, node_data[self.OUTPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+
+        if len(node_data[self.INPUTS_FIELD]) > 0:
+            m = match(s1_product_name_pattern, node_data[self.INPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+
+        return self.UNKNOWN_FIELD
+
+    def _init_node_data(self) -> Dict[str, Any]:
         node_data: Dict[str, Any] = dict()
+
+        node_data[self.PROCESSOR_FIELD] = self.UNKNOWN_FIELD
+        node_data[self.VERSION_FIELD] = self.UNKNOWN_FIELD
+        node_data[self.FACILITY_FIELD] = self.UNKNOWN_FIELD
+        node_data[self.TIME_FIELD] = self.UNKNOWN_FIELD
+        node_data[self.ADFS_FIELD] = list()
+        node_data[self.INPUTS_FIELD] = list()
+        node_data[self.OUTPUTS_FIELD] = list()
+
+        return node_data
+
+    def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
+
+        node_data: Dict[str, Any] = self._init_node_data()
         try:
             # processor
-            processor = self.get_attr(
+            processor = self._get_attr(
                 node,
                 f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@name",
             )
             if processor is not None:
-                node_data["processor"] = processor
-            else:
-                node_data["processor"] = UNKNOWN
+                node_data[self.PROCESSOR_FIELD] = processor
 
             # version
-            version = self.get_attr(
+            version = self._get_attr(
                 node,
                 f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@version",
             )
             if version is not None:
-                node_data["version"] = version
-            else:
-                node_data["version"] = UNKNOWN
+                node_data[self.VERSION_FIELD] = version
 
             # facility
-            facility = self.get_attr(node, f"{self._safe_namespace}:facility/@name")
-            if facility is not None:
-                node_data["facility"] = facility
-            else:
-                node_data["facility"] = UNKNOWN
-
-            # organisation
-            organisation = self.get_attr(node, f"{self._safe_namespace}:facility/@organisation")
-            if organisation is not None:
-                node_data["organisation"] = organisation
-            else:
-                node_data["organisation"] = UNKNOWN
+            facility = self._get_attr(node, f"{self._safe_namespace}:facility/@name")
+            organisation = self._get_attr(node, f"{self._safe_namespace}:facility/@organisation")
+            if facility is not None and organisation is not None:
+                node_data[self.FACILITY_FIELD] = f"{organisation}-{facility}"
+            elif facility is not None:
+                node_data[self.FACILITY_FIELD] = f"{facility}"
+            elif organisation is not None:
+                node_data[self.FACILITY_FIELD] = f"{organisation}"
 
             # time
             if "stop" in node.keys():
-                node_data["time"] = node.attrib["stop"]
-            else:
-                node_data["time"] = UNKNOWN
-
-            # ouput level
-            parent_node = node.getparent()
-            if parent_node is not None and "role" in parent_node.keys():
-                output_level = str(parent_node.attrib["role"])
+                node_data[self.TIME_FIELD] = node.attrib["stop"]
 
             # extract adfs and inputs
-            adfs = []
-            inputs = []
             for child_node in node.getchildren():  # type: ignore
                 if "role" in child_node.keys():
                     if "AUX" in child_node.attrib["name"]:
                         # all adf should have an AX marker in the name
-                        adfs.append(child_node.attrib["name"])
+                        node_data[self.ADFS_FIELD].append(child_node.attrib["name"])
                     else:
-                        inputs.append(child_node.attrib["name"])
-            if len(adfs) > 0:
-                node_data["adfs"] = adfs
-            if len(inputs) > 0:
-                node_data["inputs"] = inputs
+                        node_data[self.INPUTS_FIELD].append(child_node.attrib["name"])
 
             # extract outputs
             parent_node = node.getparent()
-            if parent_node is not None:
-                if "name" in parent_node.keys():
-                    node_data["outputs"] = [parent_node.attrib["name"]]
-                else:
-                    # the top level element in history refers to the product converted
-                    # and does not have a name attribute to it
-                    node_data["outputs"] = [self._cur_product_name]
+            if parent_node is not None and "name" in parent_node.keys():
+                node_data[self.OUTPUTS_FIELD] = [parent_node.attrib["name"]]
+
+            output_level = self._determine_output_level(node, node_data)
+
         except Exception as err:
             self._logger.error(f"Can not extract processing history node data due to: {err}")
 
         return node_data, output_level
 
-    def parse_xml_history(self, node: lxml.etree._Element, output_level: str = "Unknown") -> None:
+    def _parse_xml_history(self, node: lxml.etree._Element, output_level: str = UNKNOWN_FIELD) -> None:
         # only nodes which have processing are of interest
         # we filter by outputLevel not to add the processing for each adf
         if node.tag.endswith("processing"):
             # extract data only from processing nodes
 
-            cur_node_data, output_level_name = self.retrieve_node_data(node, output_level=output_level)
+            cur_node_data, output_level_name = self._retrieve_node_data(node, output_level=output_level)
             if output_level_name in self.data.keys():
                 self.data[output_level_name].append(cur_node_data)
             else:
@@ -547,10 +571,10 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
 
         for child_node in node.getchildren():  # type: ignore
             # parse children
-            self.parse_xml_history(child_node, output_level)
+            self._parse_xml_history(child_node, output_level)
 
     def _sort_level_entries(self, list_of_entries: List[Dict[str, str]]) -> List[Dict[str, str]]:
-        return sorted(list_of_entries, key=lambda x: x["time"])
+        return sorted(list_of_entries, key=lambda node_data: node_data[self.TIME_FIELD])
 
     def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str], AnyPath]) -> Any:  # type: ignore
         """
@@ -568,12 +592,11 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         xml_node, self._namespaces, xml_url_path = packed_data
         self._safe_namespace = "safe"
         # TBD this is an workaround since AnyPath parent does not seem to work
-        # in S03 there is only one metadata file xfdumanifest.xml
+        # in S01 there is only one metadata file manifest.xml
         # the file is hosted directly under the root directory of the product
-        self._cur_product_name = xml_url_path.path.split(xml_url_path.sep)[-2]
         self.data: Dict[str, Any] = dict()
 
-        self.parse_xml_history(xml_node)
+        self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
         for level, level_entries in self.data.items():
             self.data[level] = self._sort_level_entries(level_entries)

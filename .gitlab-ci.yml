@@ -390,7 +390,7 @@ deploy-package-pypi:
     - build-package
   script:
     - pip install twine
-    - >-
+    - |
       ls dist/*
       export TWINE_PASSWORD=${PYPI_TOKEN}
       export TWINE_USERNAME=__token__

@@ -12,7 +12,7 @@ default:
 stages:
   - test
   - sonarqube-runner
-  - sonnar-quality-gate
+  - sonar-quality-gate
   - build
   - deploy
   - trigger

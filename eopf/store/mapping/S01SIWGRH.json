@@ -1,9 +1,12 @@
 {
     "recognition": {
-        "noise_range_tag": {"new": "noiseRange", "old": "noise"},
         "filename_pattern": "S1._IW_GR(DH|2_)_1.*SAFE|S01SIWGRH.*",
         "product_type": "S01SIWGRH",
         "processing_version": "004.00"
+    },
+    "init_function": {
+        "module": "eopf.store.mapping.S01",
+        "class": "S01NoiseRangeTag"
     },
     "chunk_sizes": {
         "azimuth_time": 2048,
@@ -1531,27 +1534,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#azimuthTime",
-                "target_path": "coords:noise_range:azimuth_time",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[ns]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#azimuthTime",
                 "target_path": "coords:noise_range:azimuth_time",
                 "accessor_id": "xmlsinglefile",
@@ -1562,27 +1544,6 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[ns]",
-                        "dimensions": "azimuth_time"
-                    },
-                    "dimensions": [
-                        "azimuth_time"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#line",
-                "target_path": "coords:noise_range:line",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "line",
                         "dtype": "<M8[ns]",
                         "dimensions": "azimuth_time"
                     },
@@ -1615,28 +1576,6 @@
         },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#pixel",
-                "target_path": "coords:noise_range:pixel",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/int]>'}#@"
-                },
-                "transform": {
-                    "attributes": {
-                        "long_name": "pixel",
-                        "dtype": "<M8[ns]",
-                        "dimensions": "azimuth_time ground_range"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "ground_range"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}:noiseRangeVectorList/noiseRangeVector#pixel",
                 "target_path": "coords:noise_range:pixel",
                 "accessor_id": "xmlsinglefile",
@@ -1648,29 +1587,6 @@
                     "attributes": {
                         "long_name": "pixel",
                         "dtype": "<M8[ns]",
-                        "dimensions": "azimuth_time ground_range"
-                    },
-                    "dimensions": [
-                        "azimuth_time",
-                        "ground_range"
-                    ]
-                }
-            }
-        },
-        {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/calibration/noise-s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}:noiseVectorList/noiseVector#noiseLut",
-                "target_path": "{{product_name}}/quality/noise_range/noise_range_lut",
-                "accessor_id": "xmlsinglefile",
-                "is_optional": true,
-                "accessor_config": {
-                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-                },
-                "coords_namespace": "noise_range",
-                "transform": {
-                    "attributes": {
-                        "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
-                        "dtype": "<f4",
                         "dimensions": "azimuth_time ground_range"
                     },
                     "dimensions": [

@@ -2651,7 +2651,6 @@
     },
     "osw_attributes": {
         "title": "Text('Sentinel-1 OCN OSW Product')",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "oswAlgorithmVersion",
@@ -2678,7 +2677,6 @@
     },
     "owi_attributes": {
         "title": "Text(Sentinel-1 OCN OWI Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "owiAlgorithmVersion",
@@ -2705,7 +2703,6 @@
     },
     "rvl_attributes": {
         "title": "Text(Sentinel-1 OCN RVL Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "rvlAlgorithmVersion",
@@ -2765,8 +2762,7 @@
             "leap_second_sign": "is_optional(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:extension/s1:leapSecondInformation/s1:sign)",
             "slice_product_flag": "to_bool_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceProductFlag)",
             "slice_number": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:sliceNumber))",
-            "total_number_of_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))",
-            "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+            "total_number_of_slices": "is_optional(to_int(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl2:standAloneProductInformation/s1sarl2:totalSlices))"
         }
     },
     "namespaces": {

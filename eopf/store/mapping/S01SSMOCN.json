@@ -2576,7 +2576,6 @@
     },
     "osw_attributes": {
         "title": "Text('Sentinel-1 OCN OSW Product')",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "oswAlgorithmVersion",
@@ -2603,7 +2602,6 @@
     },
     "owi_attributes": {
         "title": "Text(Sentinel-1 OCN OWI Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "owiAlgorithmVersion",
@@ -2630,7 +2628,6 @@
     },
     "rvl_attributes": {
         "title": "Text(Sentinel-1 OCN RVL Product)",
-        "history": "Text(MISSING)",
         "mission_phase": "missionPhase",
         "polarisation": "polarisation",
         "algorithm_version": "rvlAlgorithmVersion",

@@ -573,7 +573,7 @@ sonar-job:
   allow_failure: false
 
 sonar-quality-gate:
-  stage: sonnar-quality-gate
+  stage: sonar-quality-gate
   image: alpine:latest
   needs:
     - sonar-job
@@ -607,7 +607,7 @@ sonar-quality-gate:
 
       # Get Quality Gate result
       PROJECT_STATUS=$(curl -s -u ${SQ_TOKEN}: \
-        "${SQ_URL}api/qualitygates/project_status?projectKey=$SONAR_PROJECT_KEY" \
+        "${SQ_URL}api/qualitygates/project_status?projectKey=$SQ_PROJECTKEY" \
         | jq -r '.projectStatus.status')
       echo "Quality Gate Status: $PROJECT_STATUS"
       if [ "$PROJECT_STATUS" != "OK" ]; then

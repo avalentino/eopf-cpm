@@ -12,6 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+functions_utils.py
+
+Utility functions iteration, dict search etc
+
+"""
+
+
 import ast
 import multiprocessing
 import os.path
@@ -41,13 +50,12 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
     """Apply a function to each element of nested_dict and return resulting dictionary."""
     if isinstance(nested_dict, Mapping):
         return {k: nested_apply(v, func) for k, v in nested_dict.items()}
-    elif isinstance(nested_dict, list):
+    if isinstance(nested_dict, list):
         out_list = []
         for t in nested_dict:
             out_list.append(nested_apply(t, func))
         return out_list
-    else:
-        return func(nested_dict)
+    return func(nested_dict)
 
 
 def not_none(obj: Optional[T]) -> T:
@@ -62,6 +70,17 @@ def not_none(obj: Optional[T]) -> T:
 
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
+    """
+    Recursively go throuth the dict to expand the env vars in it
+    Parameters
+    ----------
+    indict
+
+    Returns
+    -------
+    resolvec env var dict
+
+    """
     out_dict = {}
     for key in indict.keys():
         if isinstance(indict[key], dict):
@@ -164,6 +183,19 @@ def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
 
 
 def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
+    """
+    Create a dictr hierarchy based on a list of posix path
+    leaf value will be set to "TOBEDEFINED"
+
+    Parameters
+    ----------
+    paths : list of posix like path to create
+
+    Returns
+    -------
+    A initialized tree structure
+
+    """
     root: dict[str, Any] = {}
     for path in paths:
         parts = path.split("/")
@@ -194,6 +226,10 @@ def compute_crc(data: Any, digits: int = 8) -> str:
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
+    """
+    Safe evaluator for security reason we can't let an eval() to be freely done
+    """
+
     SAFE_NODES = {
         ast.Expression,
         ast.BinOp,
@@ -342,8 +378,9 @@ def safe_eval(
     allowed_globals = {"__builtins__": None, **modules}
 
     # Use `variables` as the local scope
+    # Safe evak as we control the allowed env
     try:
-        return eval(expression, allowed_globals, variables)  # nosec
+        return eval(expression, allowed_globals, variables)  # nosec # pylint: disable=eval-used
     except TypeError as e:
         raise TypeError(
             f"Error while evaluating {expression} with var: {variables} " f"and globals : {allowed_globals}",
@@ -354,20 +391,31 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
+    """
+    Parse a fladLike expression to the corresponding flagLike
+
+    "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
+
+    Parameters
+    ----------
+    expr : expression to parse
+    enum_cls : Type of enum flaglike wanted
+
+    Returns
+    -------
+    The evaluated flaglike value
+
+    """
     # Create a controlled globals dict for eval
-    allowed = {name: val for name, val in enum_cls.__members__.items()}
+    allowed = dict(enum_cls.__members__.items())
     try:
         # nosec : we remove all the builtins and only allow the one we want thus can't do injections
-        return eval(expr, {"__builtins__": None}, allowed)  # nosec
+        return eval(expr, {"__builtins__": None}, allowed)  # nosec # pylint: disable=eval-used
     except Exception as e:
         raise ValueError(f"Invalid flag expression: {expr}") from e
 
 
-"""
-
-https://github.com/nerandell/camelsnake/blob/main/camelsnake.py
-"""
-
+# Retrieved from https://github.com/nerandell/camelsnake/blob/main/camelsnake.py
 CAMEL_TO_SNAKE_PATTERN = re.compile("(.)([A-Z][a-z]+)")
 CAMEL_TO_SNAKE_DIGIT_PATTERN = re.compile("([a-z0-9])([A-Z])")
 SNAKE_TO_CAMEL_PATTERN = re.compile("_(.)")
@@ -435,7 +483,8 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
         try:
             result = func(*args_in, **kwargs_in)
             queue_in.put(("result", result))
-        except Exception as e:
+        # Catching all exceptions so they can be sent back through the queue.
+        except Exception as e:  # pylint: disable=broad-except
             tb_in = traceback.format_exc()
             queue_in.put(("exception", (e, tb_in)))
 
@@ -455,8 +504,7 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
     kind, payload = queue.get()
     if kind == "result":
         return payload
-    elif kind == "exception":
+    if kind == "exception":
         exc, tb = payload
         raise ExceptionWithExitCode(f"Function raised exception:\n{tb}") from exc
-    else:
-        raise ExceptionWithExitCode("Unexpected behaviour")
+    raise ExceptionWithExitCode("Unexpected behaviour")

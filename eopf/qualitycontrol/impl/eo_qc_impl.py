@@ -12,9 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_impl.py
+
+General EOQC checks implementations
+
+"""
+
+
 import importlib
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Tuple
 
 from eopf import EOContainer
 from eopf.common import date_utils
@@ -30,7 +39,7 @@ from eopf.product.eo_product_validation import (
     is_valid_product,
 )
 from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
-from eopf.qualitycontrol.eo_qc import EOQC, EOQCPartialCheckResult
+from eopf.qualitycontrol.eo_qc import EOQC, EOQCCheckResult, EOQCPartialCheckResult
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
 from eopf.qualitycontrol.eo_qc_utils import EOQCFormulaEvaluator
 
@@ -139,6 +148,33 @@ class EOQCValid(EOQC):
             result_valid, anomalies = is_valid_container(eo_object, validation_mode=self.validation_mode)
         else:
             raise ValueError("Unhandled object type")
+
+        message_sensing, result_sensing_time = self._check_datetime(eo_object)
+        if result_valid:
+            if result_sensing_time:
+                message = f"PASSED: The product {eo_object.name} has valid structure;{message_sensing}"
+            else:
+                message = f"FAILED: The product {eo_object.name} has valid structure;{message_sensing}"
+        else:
+            message_valid = ""
+            for anom in anomalies:
+                message_valid += f";category : {anom.category}, descr: {anom.description.splitlines()[0]}"
+            message = f"FAILED: The product {eo_object.name} has invalid structure : {message_valid};{message_sensing}"
+        return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
+
+    @staticmethod
+    def _check_datetime(eo_object: EOProduct | EOContainer) -> Tuple[str, bool]:
+        """
+        Check the validity of the datetime
+        Parameters
+        ----------
+        eo_object : object to check datettime on
+
+        Returns
+        -------
+        Tuple (check_msg, check_status)
+
+        """
         result_sensing_time = True
         message_sensing = "Sensing times are valid"
         start_datetime = "2022-08-31T02:17:58.477712Z"
@@ -153,7 +189,6 @@ class EOQCValid(EOQC):
         except KeyError:
             result_sensing_time = False
             message_sensing = "End_datetime is missing"
-
         if result_sensing_time:
             result_sensing_time = date_utils.get_datetime_from_utc(start_datetime) < date_utils.get_datetime_from_utc(
                 end_datetime,
@@ -162,17 +197,7 @@ class EOQCValid(EOQC):
                 message_sensing = "STAC datetime are valid"
             else:
                 message_sensing = "STAC datetime are not valid"
-        if result_valid:
-            if result_sensing_time:
-                message = f"PASSED: The product {eo_object.name} has valid structure;{message_sensing}"
-            else:
-                message = f"FAILED: The product {eo_object.name} has valid structure;{message_sensing}"
-        else:
-            message_valid = ""
-            for anom in anomalies:
-                message_valid += f";category : {anom.category}, descr: {anom.description.splitlines()[0]}"
-            message = f"FAILED: The product {eo_object.name} has invalid structure : {message_valid};{message_sensing}"
-        return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
+        return message_sensing, result_sensing_time
 
 
 @dataclass
@@ -206,8 +231,7 @@ class EOQCCoherentDimensions(EOQC):
             check_coherent_dimension_container(eo_object, anomalies, None)
         if len(anomalies) == 0:
             return EOQCPartialCheckResult(True, "PASSED : No anomaly found in dimensions")
-        else:
-            return EOQCPartialCheckResult(False, "FAILED : " + ";".join([a.description for a in anomalies]))
+        return EOQCPartialCheckResult(False, "FAILED : " + ";".join([a.description for a in anomalies]))
 
 
 @dataclass
@@ -218,7 +242,7 @@ class EOQCRunner(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -243,14 +267,14 @@ class EOQCRunner(EOQC):
     parameters: dict[str, Any]
 
     # docstr-coverage: inherited
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:
         module = importlib.import_module(self.module)
         eoqc_class = getattr(module, self.eoqc_class)
 
         if not issubclass(eoqc_class, EOQC):
             raise TypeError(f"{self.module}/{self.eoqc_class} is not a valid EOQC")
         params = {
-            "id": self.id,
+            "identifier": self.identifier,
             "version": self.version,
             "thematic": self.thematic,
             "description": self.description,
@@ -258,9 +282,9 @@ class EOQCRunner(EOQC):
         }
         params.update(self.parameters)
 
-        eoqc = eoqc_class(**params)
+        eoqc: EOQC = eoqc_class(**params)
 
-        return eoqc._check(eo_object)
+        return eoqc.check(eo_object)
 
 
 @dataclass

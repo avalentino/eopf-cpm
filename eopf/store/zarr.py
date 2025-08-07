@@ -647,6 +647,7 @@ class EOZarrStore(EOProductStore):
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """
+        Write an EOContainer to the given AnyPath
 
         Parameters
         ----------
@@ -655,7 +656,7 @@ class EOZarrStore(EOProductStore):
 
         Returns
         -------
-
+        None
         """
         self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
         main_dataset = Dataset(attrs=container.attrs)

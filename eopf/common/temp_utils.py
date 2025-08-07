@@ -12,6 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+
+"""
+temp_utils
+
+Temporary files utilities
+
+"""
+
 import tempfile
 import uuid
 import warnings
@@ -47,8 +56,15 @@ EOConfiguration().register_requested_parameter(
 class S3TemporaryDirectory:
     """Mimics tempfile.TemporaryDirectory but for S3 using fsspec, with automatic cleanup."""
 
-    def __init__(self, dir: AnyPath, prefix: Optional[str] = None) -> None:
-        self._base_dir = dir
+    def __init__(self, directory: AnyPath, prefix: Optional[str] = None) -> None:
+        """
+        constructor
+        Parameters
+        ----------
+        directory : base directory to build temp path from
+        prefix : prefix for the temp folder
+        """
+        self._base_dir = directory
         if not self._base_dir.isdir():
             raise ValueError(f"S3 Temporary base folder {self._base_dir} doesn't point to a folder")
         self._temp_dir = self._base_dir / f"{prefix}{uuid.uuid4()}"
@@ -56,11 +72,12 @@ class S3TemporaryDirectory:
         self._keep_file = self._temp_dir / ".keep"
         self._keep_file.touch()
         # Register finalizer to ensure cleanup
+        # Use of a weak ref allows to garbage collect
         self._finalizer = weakref.finalize(
             self,
             self._cleanup,
             self._temp_dir,
-            warn_message="Implicitly cleaning up {!r}".format(self._temp_dir),
+            warn_message=f"Implicitly cleaning up {self._temp_dir}",
         )
         # provide it to user
         self.name = self._temp_dir
@@ -71,17 +88,53 @@ class S3TemporaryDirectory:
         temp_dir: AnyPath,
         warn_message: str,
     ) -> None:
+        """
+        Cleanup function to automatically cleanup at garbage collect
+
+        Parameters
+        ----------
+        temp_dir
+        warn_message
+
+        Returns
+        -------
+
+        """
         temp_dir.rm(recursive=True)
         warnings.warn(warn_message, ResourceWarning)
 
     def __enter__(self) -> AnyPath:
+        """
+        Context manager enter
+
+        Returns
+        -------
+        self.name
+        """
         return self.name  # Return S3 path of the temp directory
 
     def __exit__(self, exc_type: Any, exc_value: Any, traceback: Any) -> None:
+        """
+        Context manager exit
+        Parameters
+        ----------
+        exc_type
+        exc_value
+        traceback
+
+        Returns
+        -------
+
+        """
         self.cleanup()
 
     def cleanup(self) -> None:
-        """Manually trigger cleanup and unregister the finalizer."""
+        """
+        Manually trigger cleanup and unregister the finalizer.
+        Returns
+        -------
+
+        """
         if self._finalizer.detach() or self._temp_dir.exists():
             self._temp_dir.rm(recursive=True)
 
@@ -89,8 +142,6 @@ class S3TemporaryDirectory:
 class EOTemporaryFolder(metaclass=Singleton):
     """
     This singleton will retain a temporary folder during all the execution if not cleared
-
-
 
     """
 
@@ -110,25 +161,24 @@ class EOTemporaryFolder(metaclass=Singleton):
                     " doesn't point to an existing folder, use EOConfiguration().temporary__folder_create_folder"
                     " if you want to create it automatically ",
                 )
-            else:
-                self._base_anypath.mkdir()
+            self._base_anypath.mkdir()
         if self._base_anypath.islocal():
-            self._logger.info(f"Creating local temporary folder in {self._base_anypath}")
+            self._logger.info("Creating local temporary folder in %s", self._base_anypath)
             self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
                 dir=self._base_anypath.path,
                 prefix="eotmp-",
             )
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
         else:
-            self._logger.info(f"Creating S3 temporary folder in {self._base_anypath}")
-            self._tmp_dir = S3TemporaryDirectory(dir=self._base_anypath, prefix="eotmp-")
+            self._logger.info("Creating S3 temporary folder in %s", self._base_anypath)
+            self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix="eotmp-")
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
-        self._logger.info(f"Temporary folder is {self._user_anypath}")
+        self._logger.info("Temporary folder is %s", self._user_anypath)
         self._finalizer = weakref.finalize(
             self,
             self._cleanup,
             self._tmp_dir,
-            warn_message="Implicitly cleaning up {!r}".format(self),
+            warn_message=f"Implicitly cleaning up {self}",
         )
 
     def get(self) -> AnyPath:

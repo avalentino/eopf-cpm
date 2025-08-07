@@ -59,13 +59,11 @@ and dimensions follows in sub-sections 6.2, 6.3, and 6.5.
 CF shall be used to represent variable metadata in variable attributes.
 The reasons for that are:
 
-·       CF defines suitable pieces of information for variables like
-units or fill values.
-
-·       CF is widely accepted.
-
-·       CF is supported by the Python software stack EOPF is based on,
-mainly xarray and zarr.
+* CF defines suitable pieces of information for variables like
+  units or fill values.
+* CF is widely accepted.
+* CF is supported by the Python software stack EOPF is based on,
+  mainly xarray and zarr.
 
 CF further attempts to provide meaning to values, as in the definition
 of units including time units, valid ranges, flag masks, flag values,
@@ -77,24 +75,21 @@ attributes and on spatial reference follows in sub-sections 6.4 and 6.5.
 One goal of the EOPF model is harmonization. What can be harmonized on
 the level of variables?
 
-·       **variable names** – they shall be lower-case with \_ as word
-segregator. The reason is that variable names can directly be used as
-attributes in the implementation. The convention in Python [PEP-8] is to
-use lower-case names with \_.
-
-·       **spatial reference and coordinates** – There shall be coordinate
-variables to provide spatial and other reference to variables. The
-reason is that this is essential information that must be automatically
-decodable to interpret the measurements. It is part of the
-self-descriptiveness of the data.
-
-·       **flag masks and flag values** – The notion of binary or
-multi-valued masks is common to many EO data products. They shall make
-use of bit patterns to combine binary masks into a packed variable or
-flag values for multi-valued masks. The reason is that this can be
-supported by EOPF software in a common way and is ready-to-use in the
-software together with measurements available as gridded data as well.
-
+* **variable names** – they shall be lower-case with \_ as word
+  segregator. The reason is that variable names can directly be used as
+  attributes in the implementation. The convention in Python [PEP-8] is to
+  use lower-case names with \_.
+* **spatial reference and coordinates** – There shall be coordinate
+  variables to provide spatial and other reference to variables. The
+  reason is that this is essential information that must be automatically
+  decodable to interpret the measurements. It is part of the
+  self-descriptiveness of the data.
+* **flag masks and flag values** – The notion of binary or
+  multi-valued masks is common to many EO data products. They shall make
+  use of bit patterns to combine binary masks into a packed variable or
+  flag values for multi-valued masks. The reason is that this can be
+  supported by EOPF software in a common way and is ready-to-use in the
+  software together with measurements available as gridded data as well.
 
 6.2     Variable Names
 ######################
@@ -118,9 +113,8 @@ The target implementation language is Python. The convention in Python
 
 Variable names shall be selected such that they are composed of
 
-·       either widely accepted acronyms – like sza
-
-·       or self-descriptive names – like total_column_ozone
+* either widely accepted acronyms – like sza
+* or self-descriptive names – like total_column_ozone
 
 Variable names must be unique within their group. Different from CF that
 does not provide any meaning to variable names beyond identification,
@@ -129,9 +123,8 @@ variable names shall be selected such that they indicate their content.
 Each variable shall have a short name. The short name shall be unique
 within the product. Example:
 
-·       variable name longitude in a group coordinates/image_grid_10m
-
-·       short name longitude_10m
+* variable name longitude in a group coordinates/image_grid_10m
+* short name longitude_10m
 
 To make short names of variables with the same name unique, the variable
 name shall be suffixed with underscore and the name of the grid or
@@ -445,31 +438,26 @@ Though chunking is very important for concurrent processing, reading,
 and writing, there is no simple rule how to chunk EO data products. It
 depends on the use. What can be stated:
 
-·       For each EO data product type the selection of chunk sizes for
-each variable is an essential step.
-
-·       Variables that are used together shall be chunked homogeneously,
-with the same chunk size for variables of the same dimensions.
-
-·       Variables with small amounts of data (< 1 MB) shall usually not
-be chunked. Note that dask chunks are rather large compared to tiles
-that may be optimal for display.
-
-·       Specific algorithms may take advantage of having complete (sets
-of) rows in memory. If other algorithms or the storage representation
-preferably use smaller blocks then re-chunking during processing can
-help to merge smaller blocks into full-width blocks. They can be split
-later in the chain into smaller blocks again.
-
-·       The number of chunks usually shall be in the order of the target
-concurrency aimed at for processing the data. The number of chunks may
-be a small multiple of the target concurrency.
-
-·       The other aspect of chunks is that they are the smallest unit
-that must fit into memory uncompressed during processing. Chunks shall
-be selected small enough that they easily fit into memory. As many
-chunks of different variables as required for a single processing step
-need to fit into memory.
+* For each EO data product type the selection of chunk sizes for
+  each variable is an essential step.
+* Variables that are used together shall be chunked homogeneously,
+  with the same chunk size for variables of the same dimensions.
+* Variables with small amounts of data (< 1 MB) shall usually not
+  be chunked. Note that dask chunks are rather large compared to tiles
+  that may be optimal for display.
+* Specific algorithms may take advantage of having complete (sets
+  of) rows in memory. If other algorithms or the storage representation
+  preferably use smaller blocks then re-chunking during processing can
+  help to merge smaller blocks into full-width blocks. They can be split
+  later in the chain into smaller blocks again.
+* The number of chunks usually shall be in the order of the target
+  concurrency aimed at for processing the data. The number of chunks may
+  be a small multiple of the target concurrency.
+* The other aspect of chunks is that they are the smallest unit
+  that must fit into memory uncompressed during processing. Chunks shall
+  be selected small enough that they easily fit into memory. As many
+  chunks of different variables as required for a single processing step
+  need to fit into memory.
 
 As a very draft rule of thumb, large grids shall be split into between
 2*2 to 4*4 chunks.
@@ -484,26 +472,25 @@ For product types in EOPF the default chunking is defined with the
 dimensions. This ensures that variables that share dimensions are
 chunked in the same blocks. Furthermore,
 
-·       Chunking shall be defined in a way that spatially corresponding
-grids in different resolutions are chunked into spatially corresponding
-blocks.
-
-·       Dimensions of axis that are usually used together have a chunk
-size identical to the dimension, i.e. they are not chunked.
-
-·       Dimensions of axis that are usually used one by one shall have a
-chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
-
-·       In addition to a chunk size number the specification shall allow
-to specify that a dimension shall not be chunked.
+* Chunking shall be defined in a way that spatially corresponding
+  grids in different resolutions are chunked into spatially corresponding
+  blocks.
+* Dimensions of axis that are usually used together have a chunk
+  size identical to the dimension, i.e. they are not chunked.
+* Dimensions of axis that are usually used one by one shall have a
+  chunk size 1, splitting the n-D array into separate (n-1)-D arrays.
+* In addition to a chunk size number the specification shall allow
+  to specify that a dimension shall not be chunked.
 
 6.7.1     Dimensions and chunk sizes of Level-0 products
 ********************************************************
-This section will be written by mid 2024.
+
+This section will be written at a later stage.
 
 6.7.2     Dimensions and chunk sizes of Sentinel-1 products
 ***********************************************************
-This section will be written by mid 2024.
+
+This section will be written at a later stage.
 
 6.7.3     Dimensions and chunk sizes of Sentinel-2 products
 ***********************************************************

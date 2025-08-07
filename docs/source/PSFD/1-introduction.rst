@@ -8,7 +8,7 @@
 1.1     Purpose and Scope
 #########################
 
-In the Earth Observation Processing Frame (EOPF),
+In the Earth Observation Processing Framework (EOPF),
 this document defines the EOPF data model for a harmonised
 representation of the Copernicus Space Component missions user level
 data, focusing on Sentinel-1, -2, -3 mission Level-0/1/2 data. The
@@ -80,9 +80,8 @@ Sentinel product types including metadata structures. This version of
 the document provides a detailed description of the EOPF structure for a
 representative subset of Sentinel product types covering all sensors and
 levels as well as the rules to be applied for them. This definition
-together with the rules indicated in the document will be the basis for
-completing the detailed definition of all other Sentinel product types
-in a future version of this document.
+together with the rules indicated in the document are the basis for
+completing the detailed definition of all other Sentinel product types.
 
 The detailed definition of Sentinel products formats, including variable
 attributes and values, is made available through a dedicated online EOPF
@@ -185,7 +184,6 @@ https://science.nasa.gov/earth-science/earth-science-data/data-processing-levels
 
 1.3     Acronyms
 ################
-
 
 CDM Common Data Model
 

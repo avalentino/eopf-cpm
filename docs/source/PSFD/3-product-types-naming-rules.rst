@@ -34,7 +34,7 @@ defined in section 7. Sentinel product names are defined in subsection
 3.1     EOPF Sentinel Product Type Definition
 #############################################
 
-Sentinel product type identifiers are build using a schema
+Sentinel product type identifiers are built using a schema
 
  
 
@@ -42,7 +42,7 @@ MMMSSSCCC  (mission, sensor, code)
 
 with
 
-MMM two characters for the mission, S01, S02, S03, etc
+MMM three characters for the mission, S01, S02, S03, etc
 
 SSS three characters for sensor and – where necessary – sensor mode
 
@@ -60,7 +60,7 @@ SEW sensor S(AR), mode EW
 
 SLC processing code
 
-Legacy Sentinel product type names had a different length and had been
+Legacy Sentinel product type names had a different length and were
 padded by underscores. For the new names, this has been changed in favour
 of shorter type names because in most cases a small part of the legacy
 name is sufficient to identify the type. A shorter name, e.g. SLC, has
@@ -71,7 +71,7 @@ where helpful, and to use a common length for harmonization. This common
 length has consequences for a very few types that get abbreviated (GRM
 for GRD M) to fit into the three characters, in particular for GRD and SRAL
 products. The platform (A, B, …) is not considered part of the type as
-the data structure of different platforms is identical. Platform is part
+the data structure of different platforms is identical. The platform is part
 of the file name defined in subsection 3.2, though.
 
  
@@ -91,22 +91,22 @@ Table 3‑1: EOPF Sentinel Product Types
      - Acquisition mode
      - Processing code
      - Legacy type
-   * - *S01SIWRAW*
+   * - S01SIWRAW
      - SAR
      - IW
      - RAW
      - IW_RAW__0S
-   * - *S01SEWRAW*
+   * - S01SEWRAW
      - SAR
      - EW
      - RAW
      - EW_RAW__0S
-   * - *S01SSMRAW*
+   * - S01SSMRAW
      - SAR
      - SM
      - RAW
      - SM_RAW__0S
-   * - *S01SWVRAW*
+   * - S01SWVRAW
      - SAR
      - WV
      - RAW
@@ -393,7 +393,7 @@ The product type is also available in the STAC discovery metadata product:type.
 3.2     EOPF Sentinel Product Name Definition
 #############################################
 
-Sentinel product (file) names are build using a schema:
+Sentinel product (file) names are built using a schema:
 
 MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[\_Z\*]
 
@@ -417,29 +417,27 @@ X auxiliary data consolidation level, T (forecasT) or S (analysiS),
 (S and T are used instead of A and F to distinguish them from the
 hexadecimal number and from the platform identifier); note that this
 field is based on the product:timeline metadata.
-- product:timeline = NRT  <==>  X = T
-- product:timeline = STC  <==>  X = _
-- product:timeline = NTC  <==>  X = S
 
-For product types where the auxiliary data quality level is not applicable, X is‘\_’.
+* product:timeline = NRT  <==>  X = T
+* product:timeline = STC  <==>  X = _
+* product:timeline = NTC  <==>  X = S
+
+For product types where the auxiliary data quality level is not applicable, X is ‘\_’.
 
 VVV quasi-unique hexadecimal number (0..9,A..F), like a CRC checksum
 (to avoid overwriting files in case of reprocessing action)
 
 Z\* type-specific name extension, e.g. :
 
-·       5 characters ZZZZZ data take hexadecimal identifier for Sentinel-1
-
-·       2 characters ZZ polarization for Sentinel-1, DV (dual
-polarization VV-VH), DH (dual polarization HH-HV), SH (single
-polarization HH), SV (single polarization VV), HH (if HH component is
-extracted), VV (if VV component is extracted), separated by \_ from
-datatake ID
-
-·       5 characters ZZZZZ MGRS granule identifier or 3 characters ZZZ
-UTM zone identifier for Sentinel-2
-
-·       3 digits ZZZ processing baseline for SRAL and MSI products
+* 5 characters ZZZZZ data take hexadecimal identifier for Sentinel-1
+* 2 characters ZZ polarization for Sentinel-1, DV (dual
+  polarization VV-VH), DH (dual polarization HH-HV), SH (single
+  polarization HH), SV (single polarization VV), HH (if HH component is
+  extracted), VV (if VV component is extracted), separated by \_ from
+  datatake ID
+* 5 characters ZZZZZ MGRS granule identifier or 3 characters ZZZ
+  UTM zone identifier for Sentinel-2
+* 3 digits ZZZ processing baseline for SRAL and MSI products
 
 These extensions are rather free and are not yet defined for the nominal production.
 
@@ -470,39 +468,29 @@ applicable) has been dropped. Product generation centre has been
 dropped. A catalogue and STAC metadata inspection can be used to find this
 information.
 
-File names are build from the product name by adding an extension:
+File names are built from the product name by adding an extension:
 
- - <product_name>.zarr : a directory in zarr format
-
- - <product_name>.nc : a single-file NetCDF
-
- - <product_name>.cog : a directory with COG TIFF files
-
- - <product_name>.safe : a directory in SAFE format
-
- - <product_name>.zarr.zip : a ZIP file containing a zarr directory
-
- - <product_name>.cog.zip : a ZIP file containing a COG directory
+- <product_name>.zarr : a directory in zarr format
+- <product_name>.nc : a single-file NetCDF
+- <product_name>.cog : a directory with COG TIFF files
+- <product_name>.safe : a directory in SAFE format
+- <product_name>.zarr.zip : a ZIP file containing a zarr directory
+- <product_name>.cog.zip : a ZIP file containing a COG directory
 
 Details of these formats are defined in section 4.
 
 
 Examples of product names:
 
- - S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV
-
- - S01SEWGRM_20210926T090903_0064_B175_S4A9_5464B_DH
-
- - S02MSIL1C_20190313T123122_0028_A015_T7F0_35VPH
-
- - S03AHRL1A_20230121T070448_3029_B075_T1EC_004
-
- - S03OLCEFR_20220119T092920_0180_B061_S34C
-
- - S03SLSRBT_20220512T023357_0180_A085_S852
+- ``S01SEWOCN_20210926T090903_0064_B175_S28C_5464A_SV``
+- ``S01SEWGRM_20210926T090903_0064_B175_S4A9_5464B_DH``
+- ``S02MSIL1C_20190313T123122_0028_A015_T7F0_35VPH``
+- ``S03AHRL1A_20230121T070448_3029_B075_T1EC_004``
+- ``S03OLCEFR_20220119T092920_0180_B061_S34C``
+- ``S03SLSRBT_20220512T023357_0180_A085_S852``
 
 Examples of EOPF products are available on
-\ https://eopf-public.s3.sbg.perf.cloud.ovh.net/index.html\
+\ https://common.s3.sbg.perf.cloud.ovh.net/index.html\
 
 Intermediate products are products optionally generated during the processing chain, but not officially distributed.
 The naming convention of these products is the same as for the user products.

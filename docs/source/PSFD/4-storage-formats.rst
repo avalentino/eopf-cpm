@@ -27,14 +27,14 @@ first and to dive into the details of structure definitions afterwards.
 A summary of the main features of the four formats supported to store
 EOPF products is provided here with some explanations how these formats
 are used to represent EOPF data products. \ *However, please note that
-the nominal storage format for EOPF products is zarr format.* \
+the nominal storage format for EOPF products is the zarr format.* \
 
 4.1.1     Zarr
 **************
 
 Zarr is a format for the storage of chunked, compressed, n-dimensional
 typed arrays [Zarr v2]. An overview is available on
-\ https://aws.amazon.com/blogs/publicsector/decrease-geospatial-query-latency-minutes-seconds-using-zarr-amazon-s3/ \
+\ https://aws.amazon.com/blogs/publicsector/decrease-geospatial-query-latency-minutes-seconds-using-zarr-amazon-s3/ \.
 The zarr format uses an abstraction of key-value pairs
 to represent a complex data item. Any storage interface that
 allows to store arbitrary binary data items under named keys can serve

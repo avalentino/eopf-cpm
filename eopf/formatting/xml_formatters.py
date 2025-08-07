@@ -452,6 +452,7 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
     INPUTS_FIELD = "inputs"
     OUTPUTS_FIELD = "outputs"
     OUTPUT_LEVEL_PATTERN = r"^Level\-\d.*Product$"
+    _product_level = True
 
     def _get_attr(self, node: lxml.etree._Element, path: str) -> Any:
         try:
@@ -463,7 +464,28 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         except Exception as err:
             self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
+    def _get_product_output_level(self, node: lxml.etree._Element) -> str:
+        product_output_level = self.UNKNOWN_FIELD
+        # go one level up in the xml hierarchy untill we reach the root node
+        while node.getparent() is not None:
+            node = node.getparent()  # type: ignore
+        if "version" in node.keys():
+            version = str(node.attrib["version"])
+            level_pattern = r".*[Ll]evel-(\d).*"
+            m = match(level_pattern, version)
+            if m is not None:
+                product_output_level = f"Level-{str(m[1])} Product"
+
+        return product_output_level
+
     def _determine_output_level(self, node: lxml.etree._Element, node_data: Dict[str, Any]) -> str:
+
+        # the product level is the first entry in the xml history
+        # this entry does not have outputs or much information from where we can deduce the output level
+        # hence we retrive this level from the root node of the manifest
+        if self._product_level is True:
+            self._product_level = False
+            return self._get_product_output_level(node)
 
         parent_node = node.getparent()
         if parent_node is not None and "role" in parent_node.keys():
@@ -477,13 +499,20 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
                 pass
 
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
+        level_pattern = r".*[Ll]evel.?(\d).*"
         if len(node_data[self.OUTPUTS_FIELD]) > 0:
             m = match(s1_product_name_pattern, node_data[self.OUTPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+            m = match(level_pattern, node_data[self.OUTPUTS_FIELD][0])
             if m is not None:
                 return f"Level-{str(m[1])} Product"
 
         if len(node_data[self.INPUTS_FIELD]) > 0:
             m = match(s1_product_name_pattern, node_data[self.INPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+            m = match(level_pattern, node_data[self.INPUTS_FIELD][0])
             if m is not None:
                 return f"Level-{str(m[1])} Product"
 

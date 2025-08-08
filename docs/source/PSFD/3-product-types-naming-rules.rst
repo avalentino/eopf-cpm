@@ -67,16 +67,12 @@ name is sufficient to identify the type. A shorter name, e.g. SLC, has
 been used when talking about a type anyway. This is now reflected in the
 shorter type names, with the decision to start with an S to distinguish
 Sentinel products from products of other missions, to include the mode
-where helpful, and to use a common length for harmonization. This common
-length has consequences for a very few types that get abbreviated (GRM
-for GRD M) to fit into the three characters, in particular for GRD and SRAL
-products. The platform (A, B, …) is not considered part of the type as
-the data structure of different platforms is identical. The platform is part
-of the file name defined in subsection 3.2, though.
+where helpful, and to use a common length for harmonization. The platform 
+(A, B, …) is not considered part of the type as
+the data structure of different platforms is identical. 
+The platform is part of the file name defined in subsection 3.2, though.
 
- 
 
-For now, the supported product types are italic in the following table:
 
  
 
@@ -111,51 +107,41 @@ Table 3‑1: EOPF Sentinel Product Types
      - WV
      - RAW
      - WV_RAW__0S
-   * - S01AIWRAW
-     - Annot.+Calib.+Noise
+   * - S01SIWANC
+     - Annot.+Noise+Calib.
      - IW
-     - RAW
+     - ANC
      - IW_RAW__0A
-   * - S01AEWRAW
-     - Annot.+Calib.+Noise
+   * - S01SEWANC
+     - Annot.+Noise+Calib.
      - EW
-     - RAW
+     - ANC
      - EW_RAW__0C
-   * - S01AWVRAW
-     - Annot.+Calib.+Noise
+   * - S01SWVANC
+     - Annot.+Noise+Calib.
      - WV
-     - RAW
+     - ANC
      - WV_RAW__0N
-   * - S01SEWGRH
+   * - S01SEWGRD
      - SAR
      - EW
-     - GRH
+     - GRD
      - EW_GRDH_1S
-   * - S01SIWGRH
+   * - S01SIWGRD
      - SAR
      - IW
-     - GRH
+     - GRD
      - IW_GRDH_1S
-   * - *S01SIWOCN*
+   * - S01SIWOCN
      - SAR
      - IW
      - OCN
      - IW_OCN__2S
-   * - *S01SSMOCN*
+   * - S01SSMOCN
      - SAR
      - SM
      - OCN
      - SM_OCN__2S
-   * - S01SEWGRM
-     - SAR
-     - EW
-     - GRM
-     - EW_GRDM_1S
-   * - S01SIWGRM
-     - SAR
-     - IW
-     - GRM
-     - IW_GRDM_1S
    * - S01SEWSLC
      - SAR
      - EW
@@ -186,7 +172,7 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - RAW
      -
-   * - *S02MSIL0\_*
+   * - S02MSIL0\_
      - MSI
      -
      - L0
@@ -201,12 +187,12 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - L1B
      - MSI_L1B_DS
-   * - *S02MSIL1C*
+   * - S02MSIL1C
      - MSI
      -
      - L1C
      - MSI_L1C_DS
-   * - *S02MSIL2A*
+   * - S02MSIL2A
      - MSI
      -
      - L2A
@@ -221,39 +207,29 @@ Table 3‑1: EOPF Sentinel Product Types
      - DASC
      - Dark Calibration
      -
-   * - S03ALTL0\_
+   * - S03SRAL0\_
      - SRAL
      -
-     - L0
+     - L0 observation
      - SR_0_SRA___
-   * - S03AHRL1A
+   * - S03SRAL0C
+     - SRAL
+     -
+     - L0 calibration
+     - SR_0_CAL___
+   * - S03ALTL1A
      - SRAL
      - HR
      - L1A
      - SR_1_SRA_A\_
-   * - S03AHRL1B
+   * - S03ALTL1B
      - SRAL
      - HR
      - L1B
      - SR_1_SRA_BS
-   * - S03AHRL2H
+   * - S03ALTL2H
      - SRAL
      - HR
-     - Hydrology
-     - SR_2_LAN_HY
-   * - S03ALRL1A
-     - SRAL
-     - LR
-     - L1A
-     - SR_1_SRA_A\_
-   * - S03ALRL1B
-     - SRAL
-     - LR
-     - L1B
-     - SR_1_SRA_BS
-   * - S03ALRL2H
-     - SRAL
-     - LR
      - Hydrology
      - SR_2_LAN_HY
    * - S03ALTCAL
@@ -276,17 +252,17 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - CAL
      - MW_1_CAL
-   * - *S03OLCL0\_*
+   * - S03OLCL0\_
      - OLCI
      -
      - L0
      - OL_0_EFR
-   * - *S03OLCEFR*
+   * - S03OLCEFR
      - OLCI
      -
      - EFR
      - OL_1_EFR
-   * - *S03OLCERR*
+   * - S03OLCERR
      - OLCI
      -
      - ERR
@@ -301,37 +277,37 @@ Table 3‑1: EOPF Sentinel Product Types
      -
      - SPC
      - OL_1_SPC
-   * - *S03OLCLFR*
+   * - S03OLCLFR
      - OLCI
      -
      - LFR
      - OL_2_LFR
-   * - *S03OLCLRR*
+   * - S03OLCLRR
      - OLCI
      -
      - LRR
      - OL_2_LRR
-   * - *S03SLSL0\_*
+   * - S03SLSL0\_
      - SLSTR
      -
      - L0
      - SL_0_SLT
-   * - *S03SLSRBT*
+   * - S03SLSRBT
      - SLSTR
      -
      - RBT
      - SL_1_RBT
-   * - *S03SLSLST*
+   * - S03SLSLST
      - SLSTR
      -
      - LST
      - SL_2_LST
-   * - *S03SLSFRP*
+   * - S03SLSFRP
      - SLSTR
      -
      - FRP
      - SL_2_FRP
-   * - *S03SYNSDR*
+   * - S03SYNSDR
      - SYNERGY
      -
      - L2

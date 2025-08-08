@@ -53,7 +53,6 @@ from eopf.exceptions.errors import MissingArgumentError, XmlXpathError
 from eopf.formatting import EOFormatterFactory
 from eopf.formatting.misc_formatters import ToImageSize
 from eopf.formatting.xml_formatters import (
-    ToProcessingHistory,
     ToProcessingHistoryS01,
     ToProcessingHistoryS03,
 )
@@ -1204,21 +1203,11 @@ class XMLManifestAccessor(EOAccessor):
             # If formatter is not defined, just read xpath and return data
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
-            elif formatter_name == ToProcessingHistory.name:
-                return formatter.format(
-                    (
-                        self._get_single_xml_raw_data(xpath),
-                        self._namespaces,
-                        self._product_name,
-                        self.url.path,
-                    ),
-                )
             elif formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
-                        self.url,
                     ),
                 )
             elif formatter_name == ToImageSize.name:

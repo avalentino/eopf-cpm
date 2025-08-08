@@ -75,7 +75,6 @@ class EOFormatterFactory(object):
                 ToMean,
                 ToPlatform,
                 ToPosList,
-                ToProcessingHistory,
                 ToProcessingHistoryS01,
                 ToProcessingHistoryS03,
                 ToProcessingSoftware,
@@ -105,7 +104,6 @@ class EOFormatterFactory(object):
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
             self.register_formatter(ToList)
-            self.register_formatter(ToProcessingHistory)
             self.register_formatter(ToProcessingHistoryS03)
             self.register_formatter(ToProcessingHistoryS01)
             self.register_formatter(ToListStr)

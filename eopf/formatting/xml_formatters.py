@@ -592,18 +592,28 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         if node.tag.endswith("processing"):
             # extract data only from processing nodes
 
-            cur_node_data, output_level_name = self._retrieve_node_data(node, output_level=output_level)
-            if output_level_name in self.data.keys():
-                self.data[output_level_name].append(cur_node_data)
+            cur_node_data, level = self._retrieve_node_data(node, output_level=output_level)
+            if level in self._processing_history.keys():
+                self._processing_history[level].append(cur_node_data)
             else:
-                self.data[output_level_name] = [cur_node_data]
+                self._processing_history[level] = [cur_node_data]
 
         for child_node in node.getchildren():  # type: ignore
             # parse children
             self._parse_xml_history(child_node, output_level)
 
-    def _sort_level_entries(self, list_of_entries: List[Dict[str, str]]) -> List[Dict[str, str]]:
-        return sorted(list_of_entries, key=lambda node_data: node_data[self.TIME_FIELD])
+    def _sort_processing_history(self) -> Dict[str, List[Dict[str, str]]]:
+
+        sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
+        # sort the levels
+        for level in sorted(self._processing_history.keys()):
+            # sort the node data in each level according to the TIME_FIELD
+            sorted_processing_history[level] = sorted(
+                self._processing_history[level],
+                key=lambda node_data: node_data[self.TIME_FIELD],
+            )
+
+        return sorted_processing_history
 
     def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str], AnyPath]) -> Any:  # type: ignore
         """
@@ -623,14 +633,11 @@ class ToProcessingHistoryS01(EOAbstractXMLFormatter):
         # TBD this is an workaround since AnyPath parent does not seem to work
         # in S01 there is only one metadata file manifest.xml
         # the file is hosted directly under the root directory of the product
-        self.data: Dict[str, Any] = dict()
+        self._processing_history: Dict[str, Any] = dict()
 
         self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
-        for level, level_entries in self.data.items():
-            self.data[level] = self._sort_level_entries(level_entries)
-
-        return self.data
+        return self._sort_processing_history()
 
 
 class ToBoolInt(EOAbstractSingleValueFormatter):

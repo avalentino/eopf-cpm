@@ -18,7 +18,17 @@ from typing import Any, Dict, List, Optional, Tuple
 import lxml.etree
 import numpy
 
-from eopf.common import date_utils, xml_utils
+from eopf.common import date_utils, history_utils, xml_utils
+from eopf.common.constants import (
+    PROCESSING_HISTORY_ADFS_FIELD,
+    PROCESSING_HISTORY_FACILITY_FIELD,
+    PROCESSING_HISTORY_INPUTS_FIELD,
+    PROCESSING_HISTORY_OUTPUTS_FIELD,
+    PROCESSING_HISTORY_PROCESSOR_FIELD,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_UNKNOWN_MARKER,
+    PROCESSING_HISTORY_VERSION_FIELD,
+)
 from eopf.exceptions import FormattingError
 
 from .abstract import (
@@ -178,14 +188,6 @@ class ToListInt(EOAbstractListValuesFormatter):
 
 class ToProcessingHistory(EOAbstractXMLFormatter):
     # docstr-coverage: inherited
-    UNKNOWN_FIELD = "Unknown"
-    PROCESSOR_FIELD = "processor"
-    VERSION_FIELD = "version"
-    FACILITY_FIELD = "facility"
-    TIME_FIELD = "time"
-    ADFS_FIELD = "adfs"
-    INPUTS_FIELD = "inputs"
-    OUTPUTS_FIELD = "outputs"
     OUTPUT_LEVEL_PATTERN = r"^Level\-\d.*Product$"
     _product_level = True
     _processing_history: Dict[str, List[Dict[str, str]]] = dict()
@@ -204,7 +206,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             self._logger.error(f"Can not extract xml element from path: {path} due to: {err}")
 
     def _get_product_output_level(self, node: lxml.etree._Element) -> str:
-        product_output_level = self.UNKNOWN_FIELD
+        product_output_level = PROCESSING_HISTORY_UNKNOWN_MARKER
         # go one level up in the xml hierarchy untill we reach the root node
         while node.getparent() is not None:
             node = node.getparent()  # type: ignore
@@ -217,20 +219,11 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
         return product_output_level
 
-    def _init_node_data(self) -> Dict[str, Any]:
-        node_data: Dict[str, Any] = dict()
-
-        node_data[self.PROCESSOR_FIELD] = self.UNKNOWN_FIELD
-        node_data[self.VERSION_FIELD] = self.UNKNOWN_FIELD
-        node_data[self.FACILITY_FIELD] = self.UNKNOWN_FIELD
-        node_data[self.TIME_FIELD] = self.UNKNOWN_FIELD
-        node_data[self.ADFS_FIELD] = list()
-        node_data[self.INPUTS_FIELD] = list()
-        node_data[self.OUTPUTS_FIELD] = list()
-
-        return node_data
-
-    def _parse_xml_history(self, node: lxml.etree._Element, output_level: str = UNKNOWN_FIELD) -> None:
+    def _parse_xml_history(
+        self,
+        node: lxml.etree._Element,
+        output_level: str = PROCESSING_HISTORY_UNKNOWN_MARKER,
+    ) -> None:
         # only nodes which have processing are of interest
         # we filter by outputLevel not to add the processing for each adf
         if node.tag.endswith("processing"):
@@ -256,9 +249,9 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
         sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
         # make sure the unknown level is added first
-        if self.UNKNOWN_FIELD in self._processing_history.keys():
-            unknown_level_entries = self._processing_history.pop(self.UNKNOWN_FIELD)
-            sorted_processing_history[self.UNKNOWN_FIELD] = unknown_level_entries
+        if PROCESSING_HISTORY_UNKNOWN_MARKER in self._processing_history.keys():
+            unknown_level_entries = self._processing_history.pop(PROCESSING_HISTORY_UNKNOWN_MARKER)
+            sorted_processing_history[PROCESSING_HISTORY_UNKNOWN_MARKER] = unknown_level_entries
 
         # sort the levels
         for level in sorted(self._processing_history.keys()):
@@ -268,7 +261,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
             # separate nodes with time defined from thos with undefined time
             for node_data in self._processing_history[level]:
-                if node_data[self.TIME_FIELD] != self.UNKNOWN_FIELD:
+                if node_data[PROCESSING_HISTORY_TIME_FIELD] != PROCESSING_HISTORY_UNKNOWN_MARKER:
                     time_defined_entries.append(node_data)
                 else:
                     time_undefined_entries.append(node_data)
@@ -276,7 +269,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
             # sort the entries with defined time
             sorted_time_defined_entries: list[Dict[str, str]] = sorted(
                 time_defined_entries,
-                key=lambda node_data: node_data[self.TIME_FIELD],
+                key=lambda node_data: node_data[PROCESSING_HISTORY_TIME_FIELD],
             )
             # add the sorted entries after the unsorted entries
             time_undefined_entries.extend(sorted_time_defined_entries)
@@ -307,7 +300,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
     def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
 
-        node_data: Dict[str, Any] = self._init_node_data()
+        node_data: Dict[str, Any] = history_utils.init_processing_history_entry()
         try:
             # processor
             processor = self._get_attr(
@@ -315,7 +308,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@name",
             )
             if processor is not None:
-                node_data[self.PROCESSOR_FIELD] = processor
+                node_data[PROCESSING_HISTORY_PROCESSOR_FIELD] = processor
 
             # version
             version = self._get_attr(
@@ -323,35 +316,35 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 f"{self._safe_namespace}:facility/{self._safe_namespace}:software/@version",
             )
             if version is not None:
-                node_data[self.VERSION_FIELD] = version
+                node_data[PROCESSING_HISTORY_VERSION_FIELD] = version
 
             # facility
             facility = self._get_attr(node, f"{self._safe_namespace}:facility/@name")
             organisation = self._get_attr(node, f"{self._safe_namespace}:facility/@organisation")
             if facility is not None and organisation is not None:
-                node_data[self.FACILITY_FIELD] = f"{organisation}-{facility}"
+                node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{organisation}-{facility}"
             elif facility is not None:
-                node_data[self.FACILITY_FIELD] = f"{facility}"
+                node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{facility}"
             elif organisation is not None:
-                node_data[self.FACILITY_FIELD] = f"{organisation}"
+                node_data[PROCESSING_HISTORY_FACILITY_FIELD] = f"{organisation}"
 
             # time
             if "stop" in node.keys():
-                node_data[self.TIME_FIELD] = node.attrib["stop"]
+                node_data[PROCESSING_HISTORY_TIME_FIELD] = node.attrib["stop"]
 
             # extract adfs and inputs
             for child_node in node.getchildren():  # type: ignore
                 if "role" in child_node.keys():
                     if self._auxiliary_data_marker in child_node.attrib["name"]:
                         # all adf should have an AX marker in the name
-                        node_data[self.ADFS_FIELD].append(child_node.attrib["name"])
+                        node_data[PROCESSING_HISTORY_ADFS_FIELD].append(child_node.attrib["name"])
                     else:
-                        node_data[self.INPUTS_FIELD].append(child_node.attrib["name"])
+                        node_data[PROCESSING_HISTORY_INPUTS_FIELD].append(child_node.attrib["name"])
 
             # extract outputs
             parent_node = node.getparent()
             if parent_node is not None and "name" in parent_node.keys():
-                node_data[self.OUTPUTS_FIELD] = [parent_node.attrib["name"]]
+                node_data[PROCESSING_HISTORY_OUTPUTS_FIELD] = [parent_node.attrib["name"]]
 
             output_level = self._determine_output_level(node, node_data)
 
@@ -392,23 +385,23 @@ class ToProcessingHistoryS01(ToProcessingHistory):
 
         s1_product_name_pattern = r".*S1[A-D]_[A-Z0-9]{2}_[A-Z0-9_]{4}_(\d).*"
         level_pattern = r".*[Ll]evel.?(\d).*"
-        if len(node_data[self.OUTPUTS_FIELD]) > 0:
-            m = match(s1_product_name_pattern, node_data[self.OUTPUTS_FIELD][0])
+        if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:
+            m = match(s1_product_name_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
             if m is not None:
                 return f"Level-{str(m[1])} Product"
-            m = match(level_pattern, node_data[self.OUTPUTS_FIELD][0])
-            if m is not None:
-                return f"Level-{str(m[1])} Product"
-
-        if len(node_data[self.INPUTS_FIELD]) > 0:
-            m = match(s1_product_name_pattern, node_data[self.INPUTS_FIELD][0])
-            if m is not None:
-                return f"Level-{str(m[1])} Product"
-            m = match(level_pattern, node_data[self.INPUTS_FIELD][0])
+            m = match(level_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
             if m is not None:
                 return f"Level-{str(m[1])} Product"
 
-        return self.UNKNOWN_FIELD
+        if len(node_data[PROCESSING_HISTORY_INPUTS_FIELD]) > 0:
+            m = match(s1_product_name_pattern, node_data[PROCESSING_HISTORY_INPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+            m = match(level_pattern, node_data[PROCESSING_HISTORY_INPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+
+        return PROCESSING_HISTORY_UNKNOWN_MARKER
 
 
 class ToProcessingHistoryS03(ToProcessingHistory):
@@ -429,7 +422,7 @@ class ToProcessingHistoryS03(ToProcessingHistory):
         if "outputLevel" in node.keys():
             return f"Level-{str(node.attrib['outputLevel'])} Product"
 
-        return self.UNKNOWN_FIELD
+        return PROCESSING_HISTORY_UNKNOWN_MARKER
 
 
 class ToBoolInt(EOAbstractSingleValueFormatter):

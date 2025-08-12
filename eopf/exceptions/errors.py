@@ -471,3 +471,16 @@ class MappingRegistrationError(EOPFMappingFactory):
 
 class MappingMissingError(EOPFMappingFactory):
     """When no mapping is found"""
+
+
+"""
+Processing History Exceptions
+"""
+
+
+class ProcessingHistoryError(ExceptionWithExitCode):
+    """Parent class of Processing History Exceptions"""
+
+
+class UnsortableProcessingHistory(ProcessingHistoryError):
+    """When the provided processing history can not be sorted"""

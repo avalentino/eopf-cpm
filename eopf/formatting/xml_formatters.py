@@ -23,12 +23,15 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
     PROCESSING_HISTORY_INPUTS_FIELD,
+    PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN,
     PROCESSING_HISTORY_OUTPUTS_FIELD,
     PROCESSING_HISTORY_PROCESSOR_FIELD,
     PROCESSING_HISTORY_TIME_FIELD,
     PROCESSING_HISTORY_UNKNOWN_MARKER,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
 )
+from eopf.common.history_utils import sort_processing_history
 from eopf.exceptions import FormattingError
 
 from .abstract import (
@@ -187,8 +190,8 @@ class ToListInt(EOAbstractListValuesFormatter):
 
 
 class ToProcessingHistory(EOAbstractXMLFormatter):
-    # docstr-coverage: inherited
-    OUTPUT_LEVEL_PATTERN = r"^Level\-\d.*Product$"
+    """Extract processing history from legacy S01 and S03 products (generic functionality)"""
+
     _product_level = True
     _processing_history: Dict[str, List[Dict[str, str]]] = dict()
     name = "TBD"
@@ -241,43 +244,6 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 # the adf processing history is not of interest
                 self._parse_xml_history(child_node, output_level)
 
-    def _sort_processing_history(self) -> Dict[str, List[Dict[str, str]]]:
-        """
-        Note: all the operations below are carried to obtain a sorted dictionary for processing history.
-        We achieve this by relying on the preserving order of keys add in a Python dictionary, since version 3.7
-        """
-
-        sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
-        # make sure the unknown level is added first
-        if PROCESSING_HISTORY_UNKNOWN_MARKER in self._processing_history.keys():
-            unknown_level_entries = self._processing_history.pop(PROCESSING_HISTORY_UNKNOWN_MARKER)
-            sorted_processing_history[PROCESSING_HISTORY_UNKNOWN_MARKER] = unknown_level_entries
-
-        # sort the levels
-        for level in sorted(self._processing_history.keys()):
-            # sort the node data in each level according to the TIME_FIELD
-            time_defined_entries: List[Dict[str, str]] = []
-            time_undefined_entries: List[Dict[str, str]] = []
-
-            # separate nodes with time defined from thos with undefined time
-            for node_data in self._processing_history[level]:
-                if node_data[PROCESSING_HISTORY_TIME_FIELD] != PROCESSING_HISTORY_UNKNOWN_MARKER:
-                    time_defined_entries.append(node_data)
-                else:
-                    time_undefined_entries.append(node_data)
-
-            # sort the entries with defined time
-            sorted_time_defined_entries: list[Dict[str, str]] = sorted(
-                time_defined_entries,
-                key=lambda node_data: node_data[PROCESSING_HISTORY_TIME_FIELD],
-            )
-            # add the sorted entries after the unsorted entries
-            time_undefined_entries.extend(sorted_time_defined_entries)
-
-            sorted_processing_history[level] = time_undefined_entries
-
-        return sorted_processing_history
-
     def _format(self, packed_data: Tuple[lxml.etree._Element, Dict[str, str]]) -> Any:  # type: ignore
         """
 
@@ -296,7 +262,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
         self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
-        return self._sort_processing_history()
+        return sort_processing_history(self._processing_history)
 
     def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
 
@@ -330,7 +296,11 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
             # time
             if "stop" in node.keys():
-                node_data[PROCESSING_HISTORY_TIME_FIELD] = node.attrib["stop"]
+                time = node.attrib["stop"]
+                if time == PROCESSING_HISTORY_UNKNOWN_MARKER:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+                else:
+                    node_data[PROCESSING_HISTORY_TIME_FIELD] = time
 
             # extract adfs and inputs
             for child_node in node.getchildren():  # type: ignore
@@ -358,7 +328,8 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
 
 class ToProcessingHistoryS01(ToProcessingHistory):
-    # docstr-coverage: inherited
+    """Extract processing history from legacy S01 products"""
+
     name = "to_processing_history_s01"
     _safe_namespace = "safe"
     _auxiliary_data_marker = "AUX"
@@ -375,7 +346,7 @@ class ToProcessingHistoryS01(ToProcessingHistory):
         parent_node = node.getparent()
         if parent_node is not None and "role" in parent_node.keys():
             role = str(parent_node.attrib["role"])
-            m = match(self.OUTPUT_LEVEL_PATTERN, role)
+            m = match(PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN, role)
             if m is not None:
                 return role
             elif role == "Raw Data":
@@ -405,7 +376,8 @@ class ToProcessingHistoryS01(ToProcessingHistory):
 
 
 class ToProcessingHistoryS03(ToProcessingHistory):
-    # docstr-coverage: inherited
+    """Extract processing history from legacy S03 products"""
+
     name = "to_processing_history_s03"
     _safe_namespace = "sentinel-safe"
     _auxiliary_data_marker = "AX"

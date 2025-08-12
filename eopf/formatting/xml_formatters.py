@@ -266,7 +266,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
     def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
 
-        node_data: Dict[str, Any] = history_utils.init_processing_history_entry()
+        node_data: Dict[str, Any] = history_utils.init_history_entry()
         try:
             # processor
             processor = self._get_attr(
@@ -307,6 +307,9 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 if "role" in child_node.keys():
                     if self._auxiliary_data_marker in child_node.attrib["name"]:
                         # all adf should have an AX marker in the name
+                        if PROCESSING_HISTORY_ADFS_FIELD not in node_data.keys():
+                            # adfs field is not mandatory
+                            node_data[PROCESSING_HISTORY_ADFS_FIELD] = list()
                         node_data[PROCESSING_HISTORY_ADFS_FIELD].append(child_node.attrib["name"])
                     else:
                         node_data[PROCESSING_HISTORY_INPUTS_FIELD].append(child_node.attrib["name"])

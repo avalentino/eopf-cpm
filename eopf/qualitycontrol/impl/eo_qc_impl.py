@@ -16,19 +16,19 @@ import importlib
 from dataclasses import dataclass
 from datetime import datetime
 from re import match
-from typing import Any, Dict
+from typing import Any
 
 from eopf import EOContainer
 from eopf.common import date_utils
 from eopf.common.constants import (
     PROCESSING_HISTORY_ATTR,
-    PROCESSING_HISTORY_MANDATORY_FIELDS,
     PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN,
     PROCESSING_HISTORY_TIME_FIELD,
     PROCESSING_HISTORY_TIME_FORMAT,
 )
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
+from eopf.common.history_utils import check_history_entry
 from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     check_coherent_dimension_container,
@@ -381,37 +381,6 @@ class EOQCProductProcessingHistory(EOQC):
 
     """
 
-    def _check_entry(self, entry: Dict[str, Any], product_name: str) -> EOQCPartialCheckResult:
-        # check the type of values to be str or list
-        for field, value in entry.items():
-            if not isinstance(value, (str, list)):
-                message = (
-                    f"The value type of field: {field} must be either list or str"
-                    f" for product: {product_name} entry: {entry}"
-                )
-                return EOQCPartialCheckResult(status=False, message=message)
-
-        # check the existence of mandatory fields and their values
-        for mandatory_field in PROCESSING_HISTORY_MANDATORY_FIELDS:
-            if mandatory_field not in entry.keys():
-                message = f"Missing mandatory field: {mandatory_field} for product: {product_name} entry: {entry}"
-                return EOQCPartialCheckResult(status=False, message=message)
-            # if len(entry[mandatory_field]) == 0:
-            #     message = f"Empty mandatory field: {mandatory_field} for product: {product_name} entry: {entry}"
-            #     return EOQCPartialCheckResult(status=False, message=message)
-
-        try:
-            datetime.strptime(entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
-        except Exception as err:
-            message = (
-                f"{PROCESSING_HISTORY_TIME_FIELD} does not follow the format: {PROCESSING_HISTORY_TIME_FORMAT}: "
-                f"error {err} for product: {product_name} entry: {entry}"
-            )
-            return EOQCPartialCheckResult(status=False, message=message)
-
-        message = f"OK for product: {product_name} entry: {entry}"
-        return EOQCPartialCheckResult(status=True, message=message)
-
     def _check_product(self, eo_object: EOProduct) -> EOQCPartialCheckResult:
 
         if PROCESSING_HISTORY_ATTR not in eo_object.attrs.keys():
@@ -431,33 +400,39 @@ class EOQCProductProcessingHistory(EOQC):
             history_entries.extend(eo_object.attrs[PROCESSING_HISTORY_ATTR][level])
 
         # check the processing time is ascending
-        for nb_entry in enumerate(history_entries):
-            nb = nb_entry[0]
-            entry = nb_entry[1]
-            res_entry_x = self._check_entry(entry, eo_object.name)
-            if res_entry_x.status is False:
-                return res_entry_x
+        for index_entry in enumerate(history_entries):
+            index = index_entry[0]
+            entry = index_entry[1]
+            is_valid, reason = check_history_entry(entry)
+            if is_valid is False:
+                message = f"{reason} for {entry} under {eo_object.name}"
+                return EOQCPartialCheckResult(status=False, message=message)
 
-            if nb > 0:
+            if index > 0:
                 cur_entry_time = datetime.strptime(entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
                 prev_entry_time = datetime.strptime(
-                    history_entries[nb - 1][PROCESSING_HISTORY_TIME_FIELD],
+                    history_entries[index - 1][PROCESSING_HISTORY_TIME_FIELD],
                     PROCESSING_HISTORY_TIME_FORMAT,
                 )
 
                 if not (prev_entry_time < cur_entry_time):
                     message = (
                         f"Not ascending time between current entry {entry}"
-                        f" and previous entry {history_entries[nb-1]}: {eo_object.name}"
+                        f" and previous entry {history_entries[index-1]}: {eo_object.name}"
                     )
                     return EOQCPartialCheckResult(status=False, message=message)
 
-        message = f"OK for product: {eo_object.name} "
+        message = f"OK for EOProduct: {eo_object.name} "
         return EOQCPartialCheckResult(status=True, message=message)
 
     def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if isinstance(eo_object, EOProduct):
             return self._check_product(eo_object)
-        else:
-            message = f"OK for product: {eo_object.name} "
+        if isinstance(eo_object, EOContainer):
+            for child_eoobj in eo_object:
+                result = self._check(eo_object[child_eoobj])
+                if result.status is False:
+                    return result
+
+            message = f"OK for EOContainer: {eo_object.name} "
             return EOQCPartialCheckResult(status=True, message=message)

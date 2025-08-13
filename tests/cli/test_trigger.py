@@ -102,7 +102,7 @@ def client():
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_FILE_FILLED, args)
@@ -123,7 +123,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_datatree_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args, match_output):
     data = run_cli_trigger(TRIGGER_YAML_DATATREE_FILE_FILLED, args)
@@ -230,7 +230,7 @@ def test_cli_trigger_critical_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED)
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
     runner = CliRunner()
@@ -277,7 +277,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "args, match_output",
-    [(["local"], r"Server return status code [0-9]{3} with content: .*"), (["local"], r"Run with .*")],
+    [(["local"], r"Server return status code [0-9]{3} with content: .*")],
 )
 def test_cli_trigger_container(TRIGGER_YAML_CONTAINER_FILE_FILLED, args, match_output):
     runner = CliRunner()

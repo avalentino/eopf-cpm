@@ -139,10 +139,10 @@ def test_gateway_mock():
     mock_gateway = mock.MagicMock()
 
     def slow_connect(*args, **kwargs):
-        time.sleep(5)
+        time.sleep(3)
 
     def slow_new_cluster(*args, **kwargs):
-        time.sleep(5)
+        time.sleep(3)
         return mock_cluster
 
     mock_gateway.connect.side_effect = slow_connect
@@ -190,7 +190,7 @@ def test_gateway_mock():
                         cluster_type=ClusterType.GATEWAY,
                         cluster_config={
                             "address": "dummy_address",
-                            "connect_timeout": 2,
+                            "connect_timeout": 1,
                         },
                         client_config={"timeout": "320s"},
                     ) as ctx:
@@ -202,7 +202,7 @@ def test_gateway_mock():
                         cluster_config={
                             "address": "dummy_address",
                             "wait_for_workers": True,
-                            "wait_timeout": 2,
+                            "wait_timeout": 1,
                             "n_workers": 400,
                         },
                         client_config={"timeout": "320s"},

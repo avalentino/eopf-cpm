@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+progress.py
+
+progress bar implementation including dask one
+
+"""
 from datetime import datetime
 from typing import Any, Callable, Optional
 
@@ -25,7 +31,7 @@ from eopf.logging import EOLogging
 CARRIAGE_RETURN = "\r"
 
 
-class EOProgress(object):
+class EOProgress:
     """A progress bar ,
 
     Parameters
@@ -74,6 +80,9 @@ class EOProgress(object):
         self._bar_width: int
         self._report_path: str
         self._cfg_set: bool = False
+        self._progress: int = 0
+        self._start_time = datetime.now()
+        self._end_time = datetime.now()
         self.logger = EOLogging().get_logger("eopf.tracing")
 
     def __enter__(self) -> "EOProgress":
@@ -83,9 +92,8 @@ class EOProgress(object):
             raise ProgressConfigurationError(
                 "Do register_requested_parameter the configuration before using the EOProgress",
             )
-        self._progress: int = 0
         self._draw_progress_bar()
-        open(self._report_path, "w").close()
+        open(self._report_path, "w", encoding="utf-8").close()
         self._start_time = datetime.now()
         self._step_start_time = self._start_time
         return self
@@ -159,7 +167,7 @@ class EOProgress(object):
             if msg:
                 progress_msg += f": {msg}"
             progress_msg += "\n"
-            with open(self._report_path, mode="a") as f:
+            with open(self._report_path, mode="a", encoding="utf-8") as f:
                 f.write(progress_msg)
             self._step_start_time = datetime.now()
         else:
@@ -174,8 +182,8 @@ class EOProgress(object):
         else:
             finished_bars = int((self._progress / self._max_progress) * self._bar_width)
         white_spaces = self._bar_width - finished_bars
-        bar = CARRIAGE_RETURN + "[" + "#" * finished_bars + " " * white_spaces + "] " + str(self._progress) + "%"
-        self.logger.info(bar)
+        barr_str = CARRIAGE_RETURN + "[" + "#" * finished_bars + " " * white_spaces + "] " + str(self._progress) + "%"
+        self.logger.info(barr_str)
 
 
 def local_progress(fn: Callable[[Any, Any], Any]) -> Any:

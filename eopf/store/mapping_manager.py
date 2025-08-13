@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+mapping_manager.py
+
+mapping manager implementation
+
+"""
+import copy
 import re
 from abc import ABC, abstractmethod
 from ast import literal_eval
@@ -26,6 +33,7 @@ from eopf.common.constants import NO_PATH_MATCH
 from eopf.common.file_utils import AnyPath
 from eopf.exceptions.errors import (
     MappingConfigurationError,
+    MappingFormatterError,
     MappingMissingError,
     MissingArgumentsMappingFormatterError,
 )
@@ -40,7 +48,11 @@ class AbstractMappingFormatter(ABC):
 
 
 class MappingFormatterFactory:
-    formatters: dict[str, Type[AbstractMappingFormatter]] = dict()
+    """
+    Mapping formatter factory
+    """
+
+    formatters: dict[str, Type[AbstractMappingFormatter]] = {}
 
     def __new__(cls, *args: Any, **kwargs: Any) -> None:
         raise TypeError("MappingFormatterFactory can not be instantiated : static class !!")
@@ -50,6 +62,18 @@ class MappingFormatterFactory:
         cls,
         name: str,
     ) -> Callable[[Type[AbstractMappingFormatter]], Type[AbstractMappingFormatter]]:
+        """
+        Register a formatter
+
+        Parameters
+        ----------
+        name
+
+        Returns
+        -------
+
+        """
+
         def inner_register(wrapped: Type[AbstractMappingFormatter]) -> Type[AbstractMappingFormatter]:
             cls.formatters[name] = wrapped
             return wrapped
@@ -58,6 +82,16 @@ class MappingFormatterFactory:
 
     @classmethod
     def get_formmater(cls, name: str) -> Optional[Type[AbstractMappingFormatter]]:
+        """
+        Get a formatter based on the name
+        Parameters
+        ----------
+        name
+
+        Returns
+        -------
+
+        """
         if name in cls.formatters:
             return cls.formatters[name]
 
@@ -66,12 +100,23 @@ class MappingFormatterFactory:
 
 @MappingFormatterFactory.register_formatter("find")
 class FindFormatter(AbstractMappingFormatter):
-    def format(self, **kwargs: Any) -> str:
-        from eopf.exceptions.errors import (
-            MappingFormatterError,
-            MissingArgumentsMappingFormatterError,
-        )
+    """
+    Find formatter
 
+    Find files using the pattern
+    """
+
+    def format(self, **kwargs: Any) -> str:
+        """
+        Apply the formatter
+        Parameters
+        ----------
+        kwargs
+
+        Returns
+        -------
+
+        """
         if "product_url" not in kwargs:
             raise MissingArgumentsMappingFormatterError("product_url missing")
 
@@ -93,14 +138,26 @@ class FindFormatter(AbstractMappingFormatter):
             file = files[0].relpath(product_url)
             return file
         except Exception as err:
-            raise MappingFormatterError(f"{err}")
+            raise MappingFormatterError(f"{err}") from err
 
 
 @MappingFormatterFactory.register_formatter("copy")
 class CopyFormmater(AbstractMappingFormatter):
-    def format(self, **kwargs: Any) -> dict[str, Any]:
-        from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
+    """
+    Copy a section of the mapping to this place
+    """
 
+    def format(self, **kwargs: Any) -> dict[str, Any]:
+        """
+        Apply the formatter
+        Parameters
+        ----------
+        kwargs
+
+        Returns
+        -------
+
+        """
         if "map" not in kwargs:
             raise MissingArgumentsMappingFormatterError("map missing")
 
@@ -109,12 +166,15 @@ class CopyFormmater(AbstractMappingFormatter):
 
 @MappingFormatterFactory.register_formatter("is_optional")
 class IsOptionalFormmater(AbstractMappingFormatter):
+    """
+    IsOptional allows a node to be optional
+    """
+
     def format(self, **kwargs: Any) -> dict[str, Any]:
         """
         If a key is not present in the eo_obj_description or the value of the key is equal to value,
         the eo_obj_description will not be added in the parsed map
         """
-        from eopf.exceptions.errors import MissingArgumentsMappingFormatterError
 
         if "eo_obj_description" not in kwargs:
             raise MissingArgumentsMappingFormatterError("eo_obj_description missing")
@@ -130,28 +190,37 @@ class IsOptionalFormmater(AbstractMappingFormatter):
 
         if key in eo_obj_description and eo_obj_description[key] != value:
             return eo_obj_description
-        else:
-            return {}
+        return {}
 
 
 @MappingFormatterFactory.register_formatter("unroll")
 class UnrollFormmater(AbstractMappingFormatter):
-    def format(self, **kwargs: Any) -> list[dict[str, Any]]:
-        import copy
+    """
+    Unroll formatter
 
-        from eopf.exceptions.errors import (
-            MappingFormatterError,
-            MissingArgumentsMappingFormatterError,
-        )
+    unroll a mapping by applying unroll parameters
+    """
+
+    def format(self, **kwargs: Any) -> list[dict[str, Any]]:
+        """
+        Apply the formatter
+        Parameters
+        ----------
+        kwargs
+
+        Returns
+        -------
+
+        """
 
         def _recursive_replace(data_in: Any, replace_dict: dict[str, str]) -> Any:
             if isinstance(data_in, list):
-                for i in range(len(data_in)):
-                    if isinstance(data_in[i], str):
+                for idx, val in enumerate(data_in):
+                    if isinstance(val, str):
                         for to_replace, new_value in replace_dict.items():
-                            data_in[i] = data_in[i].replace(to_replace, new_value.lower())
+                            data_in[idx] = val.replace(to_replace, new_value.lower())
                     else:
-                        data_in[i] = _recursive_replace(data_in[i], replace_dict)
+                        data_in[idx] = _recursive_replace(val, replace_dict)
             elif isinstance(data_in, dict):
                 for k, v in data_in.items():
                     if isinstance(v, str):
@@ -182,8 +251,7 @@ class UnrollFormmater(AbstractMappingFormatter):
             # unrolls based on two variables
             var_to_replace = list_vars_to_replace[0]
             for new_val in unroll_vars[var_to_replace]:
-                replace_dict = dict()
-                replace_dict[var_to_replace] = new_val
+                replace_dict = {var_to_replace: new_val}
                 data_in = copy.deepcopy(json_data_in)
                 variable_description = _recursive_replace(data_in, replace_dict)
                 list_eoobj_descriptions.append(variable_description)
@@ -194,7 +262,7 @@ class UnrollFormmater(AbstractMappingFormatter):
             var_to_replace2 = list_vars_to_replace[1]
             for new_val_1 in unroll_vars[var_to_replace1]:
                 for new_val_2 in unroll_vars[var_to_replace2]:
-                    replace_dict = dict()
+                    replace_dict = {}
                     replace_dict[var_to_replace1] = new_val_1
                     replace_dict[var_to_replace2] = new_val_2
                     data_in = copy.deepcopy(json_data_in)
@@ -208,6 +276,17 @@ class UnrollFormmater(AbstractMappingFormatter):
 
 
 def recursive_replace(eo_obj_template: Dict[str, Any], replace_map: Dict[str, str]) -> Dict[str, Any]:
+    """
+    Recursive replace
+    Parameters
+    ----------
+    eo_obj_template
+    replace_map
+
+    Returns
+    -------
+
+    """
     new_eo_obj_template = {}
     for key, value in eo_obj_template.items():
         # replace key
@@ -234,7 +313,17 @@ def recursive_replace(eo_obj_template: Dict[str, Any], replace_map: Dict[str, st
 
 
 def zip_unroll(eo_obj_template: Dict[str, Any], unroll_map: Dict[str, List[str]]) -> List[Dict[str, Any]]:
+    """
 
+    Parameters
+    ----------
+    eo_obj_template
+    unroll_map
+
+    Returns
+    -------
+
+    """
     # initialize output templates
     unrolled_eo_obj_templates = []
 
@@ -257,8 +346,21 @@ SAFE_DATA_RE = r".*(s[1-6].-.*)\.[xml|tiff|nc]"
 
 @MappingFormatterFactory.register_formatter("find_unroll")
 class FindUnrollFormatter(AbstractMappingFormatter):
+    """
+    Find product and unroll
+    """
 
     def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
+        """
+        Apply the formatter
+        Parameters
+        ----------
+        kwargs
+
+        Returns
+        -------
+
+        """
         required_kwargs = {"product_url", "pattern", "json_data_in"}
         if missing_kwargs := required_kwargs.difference(kwargs.keys()):
             raise MissingArgumentsMappingFormatterError(f"{','.join(missing_kwargs)} missing")
@@ -335,9 +437,21 @@ class FindUnrollFormatter(AbstractMappingFormatter):
 
 @MappingFormatterFactory.register_formatter("burst_unroll")
 class BurstFormatter(FindUnrollFormatter):
+    """
+    Unroll for burst version
+    """
 
     def format(self, **kwargs: Any) -> List[Dict[str, Any]]:
+        """
+        Apply the formatter
+        Parameters
+        ----------
+        kwargs
 
+        Returns
+        -------
+
+        """
         product_eo_obj_templates = super().format(**kwargs)  # eo_obj_templates with products unrolled
         product_burst_eo_obj_templates = []  # eo_obj_templates with products and bursts unrolled
 
@@ -378,6 +492,9 @@ class BurstFormatter(FindUnrollFormatter):
 
 
 class EOPFAbstractMappingManager(ABC):
+    """
+    Mapping manager abstract base class
+    """
 
     @abstractmethod
     def parse_mapping(
@@ -386,7 +503,21 @@ class EOPFAbstractMappingManager(ABC):
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         **kwargs: Any,
-    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]: ...
+    ) -> tuple[Optional[dict[str, Any]], Optional[list[tuple[str, str]]]]:
+        """
+        Parse a mapping
+
+        Parameters
+        ----------
+        product_url
+        product_type
+        processing_version
+        kwargs
+
+        Returns
+        -------
+
+        """
 
     @abstractmethod
     def parse_shortnames(
@@ -395,10 +526,27 @@ class EOPFAbstractMappingManager(ABC):
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         **kwargs: Any,
-    ) -> Optional[list[tuple[str, str]]]: ...
+    ) -> Optional[list[tuple[str, str]]]:
+        """
+        Parse shortname
+        Parameters
+        ----------
+        product_url
+        product_type
+        processing_version
+        kwargs
+
+        Returns
+        -------
+
+        """
 
 
 class EOPFMappingManager(EOPFAbstractMappingManager):
+    """
+    Mapping manager implementation
+    """
+
     FORMATTER_PATTERN = r"^@#(.*)({.*})#@$"
     CURRENT_MAPPING_REFERENCE = r"^<SELF\[(.*)\]>$"
     CURRENT_KEY_VALUE_REFERENCE = r"^<VALUE>$"
@@ -417,6 +565,18 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         formatter_parameters: dict[str, Any],
         key_value: Optional[Any],
     ) -> dict[str, Any]:
+        """
+        Parse a formatter parameters
+
+        Parameters
+        ----------
+        formatter_parameters
+        key_value
+
+        Returns
+        -------
+
+        """
         for k, v in formatter_parameters.items():
             # get other information from the initial unparser mapping
             match = re.match(self.CURRENT_MAPPING_REFERENCE, v)
@@ -451,6 +611,17 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
         return formatter_parameters
 
     def _parse_data_mapping(self, data_mapping: list[dict[str, Any]], **kwargs: Any) -> list[dict[str, Any]]:
+        """
+        Parse a mapping
+        Parameters
+        ----------
+        data_mapping
+        kwargs
+
+        Returns
+        -------
+
+        """
         parsed_data_map: list[dict[str, Any]] = []
 
         for var_description in data_mapping:
@@ -494,9 +665,9 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return parsed_data_map
 
-    def _parse_map_values(self, map: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-        if isinstance(map, dict):
-            for k, v in map.items():
+    def _parse_map_values(self, mapping: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        if isinstance(mapping, dict):
+            for k, v in mapping.items():
                 # apply formmater for the values
                 if isinstance(v, str):
                     match = re.match(self.FORMATTER_PATTERN, v)
@@ -508,45 +679,45 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                             )
                         )
                         # In case of short names we skip the find formatter not to need a real product file
-                        if formatter is FindFormatter and "shortnames_mode" in kwargs.keys():
-                            map[k] = match[2]
+                        if formatter is FindFormatter and "shortnames_mode" in kwargs:
+                            mapping[k] = match[2]
                             break
 
                         raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
                         parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
 
                         if formatter is not None:
-                            map[k] = formatter().format(**parsed_formmatter_parameters)
+                            mapping[k] = formatter().format(**parsed_formmatter_parameters)
                 elif isinstance(v, dict):
-                    map[k] = self._parse_map_values(v, **kwargs)
+                    mapping[k] = self._parse_map_values(v, **kwargs)
                 elif isinstance(v, list):
-                    map[k] = self._parse_map_values(v, **kwargs)  # type: ignore
+                    mapping[k] = self._parse_map_values(v, **kwargs)  # type: ignore
                 else:
-                    map[k] = v
+                    mapping[k] = v
 
-        elif isinstance(map, list):
-            for i in range(len(map)):
-                map[i] = self._parse_map_values(map[i], **kwargs)
+        elif isinstance(mapping, list):
+            for idx, val in enumerate(map):
+                mapping[idx] = self._parse_map_values(val, **kwargs)
 
-        return map
+        return mapping
 
-    def _parse_map(self, map: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-        parsed_map = self._parse_map_values(map, **kwargs)
+    def _parse_map(self, mapping: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        parsed_map = self._parse_map_values(mapping, **kwargs)
         data_mapping = parsed_map["data_mapping"]
         parsed_data_mapping = self._parse_data_mapping(data_mapping, **kwargs)
         parsed_map["data_mapping"] = parsed_data_mapping
 
         return parsed_map
 
-    def _get_short_names(self, map: dict[str, Any]) -> list[tuple[str, str]]:
-        short_names: list[tuple[str, str]] = list()
+    def _get_short_names(self, mapping: dict[str, Any]) -> list[tuple[str, str]]:
+        short_names: list[tuple[str, str]] = []
 
-        if "data_mapping" in map:
-            for eo_obj_description in map["data_mapping"]:
+        if "data_mapping" in mapping:
+            for eo_obj_description in mapping["data_mapping"]:
                 if "target_path" in eo_obj_description:
                     if eo_obj_description["target_path"].startswith(("attrs:", "coords:")):
                         continue
-                    elif "short_name" in eo_obj_description:
+                    if "short_name" in eo_obj_description:
                         short_name = eo_obj_description["short_name"]
                         short_names.append((short_name, eo_obj_description["target_path"]))
 
@@ -598,8 +769,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map)
             short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
             return parsed_map, short_names
-        else:
-            return None, None
+        return None, None
 
     def parse_shortnames(
         self,
@@ -646,5 +816,4 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
             parsed_map: dict[str, Any] = self._parse_map(unparsed_map, shortnames_mode=True)
             short_names: list[tuple[str, str]] = self._get_short_names(parsed_map)
             return short_names
-        else:
-            return None
+        return None

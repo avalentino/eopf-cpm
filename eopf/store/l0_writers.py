@@ -606,6 +606,17 @@ class L0Writers:
     # TODO move to EOProduct directly !!!
     @staticmethod
     def exists(product: EOProduct, the_path: str) -> bool:
+        """
+        test if exist in product
+        Parameters
+        ----------
+        product
+        the_path
+
+        Returns
+        -------
+
+        """
         try:
             product[the_path]
             return True

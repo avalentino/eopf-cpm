@@ -20,7 +20,6 @@ General EOQC checks implementations
 
 """
 
-
 import importlib
 from dataclasses import dataclass
 from typing import Any, Tuple
@@ -90,7 +89,7 @@ class EOQCFormula(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -126,7 +125,7 @@ class EOQCValid(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -210,7 +209,7 @@ class EOQCCoherentDimensions(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -286,6 +285,22 @@ class EOQCRunner(EOQC):
 
         return eoqc.check(eo_object)
 
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        """Check method for a quality check.
+
+        Parameters
+        ----------
+         eo_object: EOProduct | EOContainer
+            The product to check.
+
+        Returns
+        -------
+        EOQCPartialCheckResult
+            Status of the quality check, and the result message
+        """
+
+        raise NotImplementedError
+
 
 @dataclass
 @EOQCFactory.register_eoqc("product_data_size")
@@ -295,7 +310,7 @@ class EOQCProductDataSize(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -339,7 +354,7 @@ class EOQCProductAttrSize(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .

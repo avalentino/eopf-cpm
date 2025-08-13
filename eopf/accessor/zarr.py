@@ -12,6 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+
+zarr.py
+
+Zarr accessor
+
+mostly used in kerchunk for netcdf parsing
+
+"""
+
 import pathlib
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, Optional
 
@@ -30,6 +41,7 @@ from eopf.common.type_utils import Chunk, convert_to_native_python_type
 from eopf.daskconfig import dask_utils
 from eopf.daskconfig.dask_utils import FutureLike
 from eopf.exceptions import AccessorNotOpenError
+from eopf.product import EOGroup, EOVariable
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_object import EOObject
@@ -98,6 +110,7 @@ class EOZarrAccessor(EOAccessor):
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
+        *,
         consolidated: bool = True,
         delayed_writing: bool = True,
         zarr_kwargs: Optional[dict[str, Any]] = None,
@@ -147,7 +160,7 @@ class EOZarrAccessor(EOAccessor):
             dask_kwargs.setdefault("compressor", self.DEFAULT_COMPRESSOR)
             dask_kwargs.setdefault("compute", False)
             dask_kwargs.setdefault("overwrite", True)
-            if all(key in kwargs.keys() for key in ["dask_compression", "dask_comp_level", "dask_shuffle"]):
+            if {"dask_compression", "dask_comp_level", "dask_shuffle"} <= kwargs.keys():
                 compressor_alg = kwargs.pop("dask_compression", self.default_alg)
                 compressor_level = kwargs.pop("dask_comp_level", self.default_comp)
                 compressor_shuffle = kwargs.pop("dask_shuffle", self.default_shuffle)
@@ -214,9 +227,9 @@ class EOZarrAccessor(EOAccessor):
         return contains_array(self._zstore, path=path)
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         self.check_is_opened()
-        self._waiting_attrs[group_path] = attrs
+        self._waiting_attrs[group_path] = attrs if attrs is not None else {}
 
     def write(self) -> None:
         """
@@ -252,7 +265,6 @@ class EOZarrAccessor(EOAccessor):
         Group or variable depending on the zarr
 
         """
-        from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
         root: zarr.hierarchy.Group = not_none(self._root)
@@ -280,7 +292,6 @@ class EOZarrAccessor(EOAccessor):
         -------
 
         """
-        from eopf.product import EOGroup, EOVariable
 
         self.check_is_opened()
         root: zarr.hierarchy.Group = not_none(self._root)

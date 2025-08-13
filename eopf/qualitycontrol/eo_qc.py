@@ -138,7 +138,7 @@ class EOQC(ABC):
     description: str
     precondition: EOQCFormulaEvaluator
 
-    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:  # pragma: no cover
+    def check(self, eo_object: EOProduct | EOContainer) -> EOQCCheckResult:
         """Check method for a quality check.
 
         Parameters
@@ -169,7 +169,7 @@ class EOQC(ABC):
         )
 
     @abstractmethod
-    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:  # pragma: no cover
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         """Check method for a quality check.
 
         Parameters

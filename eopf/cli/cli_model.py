@@ -12,7 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_model.py
 
+CLI command to request/validate pydantic models
+
+
+"""
 
 from typing import Any, cast
 
@@ -57,10 +63,7 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
     )
 
     @staticmethod
-    def callback_function(
-        source_path: str,
-        target_path: str,
-    ) -> Any:
+    def callback_function(source_path: str, target_path: str, *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters
@@ -126,10 +129,7 @@ class EOCLIModelValidate(EOPFPluginCommandCLI):
     )
 
     @staticmethod
-    def callback_function(
-        source_path: str,
-        model_path: str,
-    ) -> Any:
+    def callback_function(source_path: str, model_path: str, *args: Any, **kwargs: Any) -> Any:
         """
 
         Parameters

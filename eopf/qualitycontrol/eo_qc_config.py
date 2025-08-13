@@ -58,7 +58,7 @@ class EOQCConfig:
 
     """
 
-    id: str
+    identifier: str
     product_type: str
     version: str
     inspection_dict: Mapping[str, EOQC]
@@ -102,7 +102,7 @@ class EOQCConfigBuilder:
         -------
 
         """
-        self._logger.info("Added EOQC config folder : %s", str(config_folder))
+        self._logger.info(f"Added EOQC config folder : {str(config_folder)}")
         config_anypath = AnyPath.cast(config_folder)
         if not config_anypath.exists() or not config_anypath.isdir():
             raise ValueError(f"No folder found under {config_anypath}")
@@ -110,8 +110,8 @@ class EOQCConfigBuilder:
             [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
-        self._logger.info("Loaded config files : %s", self._qc_config_files)
-        self._logger.info("Loaded inspection files : %s", self._qc_inspection_files)
+        self._logger.info(f"Loaded config files : {self._qc_config_files}")
+        self._logger.info(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def get_qc_config(self, product_type: str, parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """Get all the quality control configuration for a specific product type.
@@ -172,7 +172,7 @@ class EOQCConfigBuilder:
             if config_content["product_type"] == product_type:
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
-                self._logger.info("Found config file %s for %s", config_file, product_type)
+                self._logger.info(f"Found config file {config_file} for {product_type}")
                 return config_content
         raise EOQCConfigMissing(f"No config was found for product_type : {product_type} in {self._qc_config_files}")
 
@@ -223,7 +223,7 @@ class EOQCConfigBuilder:
         return EOQCConfig(
             product_type=config_dict["product_type"],
             version=config_dict["version"],
-            id=config_dict["id"],
+            identifier=config_dict["identifier"],
             inspection_dict=inspection_dict,
         )
 
@@ -233,10 +233,10 @@ class EOQCConfigBuilder:
             if "quality_inspections" not in inspection_content:
                 raise EOQCInspectionMalformed(f"No quality_inspection list in {inspection_file}")
             for inspection in inspection_content["quality_inspections"]:
-                if inspection["id"] == inspection_id:
+                if inspection["identifier"] == inspection_id:
                     return inspection
 
-        raise EOQCInspectionMissing(f"No inspection was found for id : {inspection_id}")
+        raise EOQCInspectionMissing(f"No inspection was found for identifier : {inspection_id}")
 
     @staticmethod
     def _replace_parameters(config_dict: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:

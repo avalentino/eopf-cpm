@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+date_formatters.py
+
+date formatters
+
+"""
 from datetime import datetime
 from typing import Any
 
@@ -89,5 +95,5 @@ class ToISO8601(EOAbstractSingleValueFormatter):
             dt_obj = datetime.strptime(xpath_input, "%Y%m%dT%H%M%S")
             date_string = dt_obj.strftime("%Y-%m-%dT%H:%M:%SZ")
             return date_string
-        except ValueError:
-            raise FormattingError(f"Input {xpath_input} cannot be converted to ISO standard.")
+        except ValueError as exc:
+            raise FormattingError(f"Input {xpath_input} cannot be converted to ISO standard.") from exc

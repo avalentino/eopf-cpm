@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+rasterio.py
+
+EOAccessor implementation for rasterio data access
+
+"""
 import logging
 import os
 import pathlib
@@ -25,6 +31,7 @@ import rasterio
 import rioxarray
 import xarray
 
+from eopf import EOGroup, EOVariable
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
@@ -78,9 +85,6 @@ class EORasterIOAccessor(EOAccessor):
         The EOVariable and EOGroup of the data
 
         """
-        from eopf.product import EOGroup
-        from eopf.product.eo_variable import EOVariable
-
         if self._ref is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
@@ -116,8 +120,6 @@ class EORasterIOAccessor(EOAccessor):
         -------
 
         """
-        from eopf.product.eo_variable import EOVariable
-
         if self._mode == "r":
             raise AccessorInvalidRequestError("This function is only available in writing mode")
         if self._ref is None:
@@ -125,8 +127,6 @@ class EORasterIOAccessor(EOAccessor):
 
         # only rasters should be written
         if isinstance(value, EOVariable) and len(value.dims) == 2:
-            import xarray
-
             # unscale values if they were scaled
             if self._mask_and_scale:
                 value.unscale()
@@ -213,7 +213,11 @@ class EORasterIOAccessor(EOAccessor):
         return self
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:  # pragma: no cover
+    def write_attrs(
+        self,
+        group_path: str,
+        attrs: Optional[MutableMapping[str, Any]] = None,
+    ) -> None:  # pragma: no cover
         raise NotImplementedError
 
     # docstr-coverage: inherited
@@ -307,7 +311,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         try:
             self._source_order = kwargs["source_order"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}") from e
 
         if not self.urls:
             raise FileNotFoundError(self.urls)
@@ -336,8 +340,8 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
                 pad_width = []
                 pad_width.append([0, padded_shape - ndarray_list[0].shape])
                 return dask.array.pad(ndarray_list[0], pad_width, constant_values=np.nan)
-            else:  # has_only_zero_padding
-                return dask.array.concatenate(ndarray_list[0])
+            # has_only_zero_padding
+            return dask.array.concatenate(ndarray_list[0])
 
         pad_width_list = []
         has_only_zero_padding: bool = True
@@ -373,7 +377,6 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         ----------
         EOVariable
         """
-        from eopf.product import EOVariable
 
         ndarray = self._get_ndarray_from_stores()
         return EOVariable(data=ndarray)
@@ -415,7 +418,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             raise KeyError(f"{path} is not iterable")
         yield from ()
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -451,7 +454,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             self._dimension_to_fold = kwargs["dimension_to_fold"]
             self._folded_dimension_size_xpath = kwargs["folded_dimension_size"]
         except KeyError as e:
-            raise MissingArgumentError(f"Missing configuration parameter: {e}")
+            raise MissingArgumentError(f"Missing configuration parameter: {e}") from e
         return self
 
     def _parse_xml_xpath(self, xml_xpath: str) -> str:
@@ -477,7 +480,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
             xpath_list = xml_utils.get_xpath_results(xml_utils.parse_xml(str(xml_file)), xpath, namespaces={})
             elem = xpath_list[0]
         except (StopIteration, IndexError) as e:
-            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}")
+            raise AccessorInvalidRequestError(f"Impossible to get {xml_xpath} in {self.urls[0].dirname()} : {e}") from e
         return elem.text
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -497,8 +500,6 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
         ----------
         EOVariable
         """
-        from eopf.product import EOVariable
-
         if self._folded_dimension_size_xpath is None:
             raise KeyError("Missing configuration parameter: dimension_to_fold")
 

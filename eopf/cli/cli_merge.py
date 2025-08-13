@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_merge.py
+
+Merging CLI command implementation
+
+
+"""
 from typing import Any
 
 import click
@@ -63,6 +70,8 @@ class EOCLIMerge(EOPFPluginCommandCLI):
         sanity_check: None | bool,
         allow_missing_tiles: None | bool,
         overwrite: None | bool,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """
 

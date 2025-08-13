@@ -38,7 +38,7 @@ class EOQCVarBase(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -113,7 +113,7 @@ class EOQCPathAvailable(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -161,7 +161,7 @@ class EOQCVarInRange(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -231,7 +231,7 @@ class EOQCCountVar(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -286,7 +286,7 @@ class EOQCNotZeroSizeVar(EOQCVarBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .

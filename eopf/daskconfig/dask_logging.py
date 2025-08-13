@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dask_logging.py
+
+dask logging utilities
+"""
+
 import logging.config
 from typing import TYPE_CHECKING, Any
 
@@ -31,6 +37,19 @@ DEFAULT_FMT: str = (
 
 
 def configure_dask_logging(cluster_type: Any, logging_config: dict[str, Any], default_fmt: str = DEFAULT_FMT) -> None:
+    """
+    Configure the dask loggers
+
+    Parameters
+    ----------
+    cluster_type
+    logging_config
+    default_fmt
+
+    Returns
+    -------
+
+    """
     if cluster_type is not None:
         distributed_config = {"distributed": {"logging": logging_config}}
         if "version" not in logging_config:
@@ -45,6 +64,16 @@ def configure_dask_logging(cluster_type: Any, logging_config: dict[str, Any], de
 
 
 def print_dask_client_cluster_info(client: "Client") -> None:
+    """
+    Print dask cluster infos
+    Parameters
+    ----------
+    client
+
+    Returns
+    -------
+
+    """
     logger = EOLogging().get_logger("eopf.dask_utils")
     if client is not None:
         # If a client exists, print information about the scheduler and workers
@@ -55,9 +84,9 @@ def print_dask_client_cluster_info(client: "Client") -> None:
         logger.info(scheduler_info["address"])
 
         for worker, worker_info in scheduler_info["workers"].items():
-            logger.info("Worker:", worker)
-            logger.info("  - Address:", worker_info["address"])
-            logger.info("  - Memory:", worker_info["memory"])
-            logger.info("  - CPUs:", worker_info["nthreads"])
-            logger.info("  - Processes:", worker_info["nprocesses"])
-            logger.info("  - GPU Info:", worker_info["gpu"])
+            logger.info("Worker: %s", worker)
+            logger.info("  - Address: %s", worker_info["address"])
+            logger.info("  - Memory: %s", worker_info["memory"])
+            logger.info("  - CPUs: %s", worker_info["nthreads"])
+            logger.info("  - Processes: %s", worker_info["nprocesses"])
+            logger.info("  - GPU Info: %s", worker_info["gpu"])

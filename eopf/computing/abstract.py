@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+abstract.py
+
+Abstract classes definition for the computing module
+
+"""
 import inspect
 import os.path
 import warnings
@@ -26,7 +32,7 @@ from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common import file_utils
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
-from eopf.exceptions.errors import MissingArgumentError
+from eopf.exceptions.errors import EOComputeMissingInputError, MissingArgumentError
 from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     EOContainerModel,
@@ -44,6 +50,13 @@ MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
 
 @dataclass
 class AuxiliaryDataFile:
+    """
+    AuxiliaryDataFile
+
+    dataclass holding an ADF definition
+
+    """
+
     name: str
     path: AnyPath
     store_params: Optional[dict[str, Any]] = None
@@ -51,6 +64,12 @@ class AuxiliaryDataFile:
     data_ptr: Any = None
 
     def __repr__(self) -> str:
+        """
+        string repr
+        Returns
+        -------
+
+        """
         return f"ADF {self.name} : {self.path} : {self.data_ptr}"
 
 
@@ -191,8 +210,7 @@ class EOProcessingUnit(EOProcessingBase):
         )
         if tasktable_file_path.exists():
             return file_utils.load_json_file(tasktable_file_path)
-        else:
-            raise KeyError(f"No tasktable file found for {mode} in {tasktable_file_path}")
+        raise KeyError(f"No tasktable file found for {mode} in {tasktable_file_path}")
 
     @classmethod
     def _load_default_configuration(cls, mode: Optional[str] = None, **kwargs: Any) -> None:
@@ -293,11 +311,24 @@ class EOProcessingUnit(EOProcessingBase):
         return cls.OUTPUT_PRODUCTS[mode]
 
     def _validate_inputs_model(self, inputs: MappingDataType, mode: Optional[str] = None, **kwargs: Any) -> None:
+        """
+        Validate inputs against their installed model in the processor folder
+
+        Parameters
+        ----------
+        inputs
+        mode
+        kwargs
+
+        Returns
+        -------
+
+        """
         mode = self._regularize_mode(mode)
         if not all(i in inputs.keys() for i in self.get_mandatory_input_list(mode=mode, **kwargs)):
-            raise Exception(
+            raise EOComputeMissingInputError(
                 f"Missing mandatory input in input dict, provided : {inputs.keys()}, "
-                f"requested : {self.get_mandatory_input_list(mode,**kwargs)}",
+                f"requested : {self.get_mandatory_input_list(mode, **kwargs)}",
             )
         self._validate_mapping_data_type(inputs, mode, "in")
 
@@ -314,7 +345,19 @@ class EOProcessingUnit(EOProcessingBase):
         self._validate_mapping_data_type(products, mode, "out")
 
     def _validate_mapping_data_type(self, inputs: MappingDataType, mode: str, prefix: str = "in") -> None:
-        for input_name, input in inputs.items():
+        """
+        Detects if the data is a mapping or a list and sub_apply validation
+        Parameters
+        ----------
+        inputs
+        mode
+        prefix
+
+        Returns
+        -------
+
+        """
+        for input_name, input_ptr in inputs.items():
             model_file_path = AnyPath(
                 os.path.join(
                     Path(inspect.getfile(type(self))).parent,
@@ -330,39 +373,66 @@ class EOProcessingUnit(EOProcessingBase):
                 ),
             )
             if model_file_path.exists():
-                data = load_json_file(model_file_path)
+                model_file_data = load_json_file(model_file_path)
                 out_anom: list[AnomalyDescriptor] = []
-                # input is a list of products
-                if isinstance(input, Iterable) and not isinstance(input, (EOProduct, EOContainer, DataTree)):
-                    for pp in input:
-                        self._validate_data_type(data, pp, input_name, model_file_path, out_anom)
+                # input_ptr is a list of products
+                if isinstance(input_ptr, Iterable) and not isinstance(input_ptr, (EOProduct, EOContainer, DataTree)):
+                    for pp in input_ptr:
+                        self._validate_data_type(
+                            model_file_data,
+                            pp,
+                            input_name=input_name,
+                            model_file_path=model_file_path,
+                            out_anom=out_anom,
+                        )
                 else:
-                    self._validate_data_type(data, input, input_name, model_file_path, out_anom)
+                    self._validate_data_type(
+                        model_file_data,
+                        input_ptr,
+                        input_name=input_name,
+                        model_file_path=model_file_path,
+                        out_anom=out_anom,
+                    )
             else:
                 raise KeyError(f"No model file found for {mode} in {model_file_path}")
 
     def _validate_data_type(
         self,
-        data: dict[str, Any],
-        input: DataType,
+        model_file_data: dict[str, Any],
+        product: DataType,
+        *,
         input_name: str,
         model_file_path: AnyPath,
         out_anom: list[AnomalyDescriptor],
     ) -> None:
+        """
+        Validate that the datatype(product, container ...) validate it's model
+        Parameters
+        ----------
+        model_file_data : model to use
+        product :  product datatype to validate
+        input_name : input name for logging
+        model_file_path : model file path
+        out_anom : output list of reported anomalies
+
+        Returns
+        -------
+
+        """
         if isinstance(input, EOProduct):
-            loaded = EOProductModel(**data)
+            loaded = EOProductModel(**model_file_data)
             validate_product_against_model(
                 model=loaded,
-                product=input,
+                product=product,
                 mode="AT_LEAST",
                 logger=EOLogging().get_logger("eopf.computing.processing_unit"),
                 out_anomalies=out_anom,
             )
         elif isinstance(input, EOContainer):
-            loadedc = EOContainerModel(**data)
+            loadedc = EOContainerModel(**model_file_data)
             validate_container_against_model(
                 model=loadedc,
-                container=input,
+                container=product,
                 mode="AT_LEAST",
                 logger=EOLogging().get_logger("eopf.computing.processing_unit"),
                 out_anomalies=out_anom,
@@ -440,7 +510,7 @@ class EOProcessingUnit(EOProcessingBase):
         if adfs is not None and not all(i in adfs.keys() for i in self.get_mandatory_adf_list(mode=mode, **kwargs)):
             raise MissingArgumentError(
                 f"Missing adf , provided {adfs.keys()} "
-                f"while requested {self.get_mandatory_adf_list(mode=mode,**kwargs)}",
+                f"while requested {self.get_mandatory_adf_list(mode=mode, **kwargs)}",
             )
         if adfs is not None:
             result_product = self.run(inputs, adfs, mode=mode, **kwargs)

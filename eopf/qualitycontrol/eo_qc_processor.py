@@ -148,7 +148,7 @@ class EOQCProcessor:
         EOProduct| EOContainer
             The controlled products. If update_attrs then the reports will be in the attrs
         """
-        self._logger.info("Checking %s:%s", id(eo_object), eo_object.name)
+        self._logger.info(f"Checking {eo_object}:{eo_object.name}")
         self._check_eo_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
         if isinstance(eo_object, EOContainer):
@@ -182,17 +182,17 @@ class EOQCProcessor:
         # Run check(s) of the configuration
         for qc_id, qc in qc_config.inspection_dict.items():
             start_time = time.perf_counter()
-            self._logger.debug("Running inspection : %s", qc_id)
+            self._logger.debug(f"Running inspection : {qc_id}")
             try:
                 qc_result: EOQCCheckResult = qc.check(eo_object)
                 qc_results_dict[qc_id] = qc_result
                 qc_global_status = qc_global_status and qc_result.status
             except Exception as e:
-                self._logger.exception("An error occurred in %s : %s", qc_id, e)
-                raise e
+                self._logger.exception(f"An error occurred in {qc_id} : {e}")
+                raise
             elapsed_time = time.perf_counter() - start_time
-            self._logger.debug("Duration for %s: %.2f seconds", qc_id, elapsed_time)
-        self._logger.info("%s has EOQC status : %s", eo_object.name, qc_global_status)
+            self._logger.debug(f"Duration for {qc_id}: {elapsed_time} seconds")
+        self._logger.info(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
         report: Mapping[str, Any] = self._gen_report(eo_object, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.
@@ -278,7 +278,7 @@ class EOQCProcessor:
             "product_name": eo_object.name,
             "product_type": eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type,
             "qc_config_version": qc_config.version,
-            "qc_config_identifier": qc_config.id,
+            "qc_config_identifier": qc_config.identifier,
             "inspection_date": date_utils.get_utc_str_now(),
             "global_status": "PASSED" if qc_global_status else "FAILED",
             "inspections": {},
@@ -294,7 +294,7 @@ class EOQCProcessor:
                 },
             )
         except KeyError as e:
-            self._logger.error("Missing attributes in product : %s", e)
+            self._logger.error(f"Missing attributes in product : {e}")
             raise InvalidProductError(f"Missing attributes in product {e}") from e
 
         for qc_id, qc_result in qc_results_dict.items():

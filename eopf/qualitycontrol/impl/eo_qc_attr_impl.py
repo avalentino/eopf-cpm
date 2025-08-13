@@ -40,7 +40,7 @@ class EOQCAttrBase(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -91,7 +91,7 @@ class EOQCAttrAvailable(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -126,7 +126,7 @@ class EOQCAttrInRange(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -182,7 +182,7 @@ class EOQCAttrInPossibleValues(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -221,7 +221,7 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -241,7 +241,6 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
     pattern: str
 
     def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         if re.fullmatch(self.pattern, value) is None:
             return EOQCPartialCheckResult(
                 status=False,
@@ -261,7 +260,7 @@ class EOQCCountAttr(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .

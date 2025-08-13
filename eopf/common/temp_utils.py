@@ -163,17 +163,17 @@ class EOTemporaryFolder(metaclass=Singleton):
                 )
             self._base_anypath.mkdir()
         if self._base_anypath.islocal():
-            self._logger.info("Creating local temporary folder in %s", self._base_anypath)
+            self._logger.info(f"Creating local temporary folder in {self._base_anypath}")
             self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
                 dir=self._base_anypath.path,
                 prefix="eotmp-",
             )
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
         else:
-            self._logger.info("Creating S3 temporary folder in %s", self._base_anypath)
+            self._logger.info(f"Creating S3 temporary folder in {self._base_anypath}")
             self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix="eotmp-")
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
-        self._logger.info("Temporary folder is %s", self._user_anypath)
+        self._logger.info(f"Temporary folder is {self._user_anypath}")
         self._finalizer = weakref.finalize(
             self,
             self._cleanup,

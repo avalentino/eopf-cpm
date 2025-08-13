@@ -67,9 +67,9 @@ name is sufficient to identify the type. A shorter name, e.g. SLC, has
 been used when talking about a type anyway. This is now reflected in the
 shorter type names, with the decision to start with an S to distinguish
 Sentinel products from products of other missions, to include the mode
-where helpful, and to use a common length for harmonization. The platform 
+where helpful, and to use a common length for harmonization. The platform
 (A, B, …) is not considered part of the type as
-the data structure of different platforms is identical. 
+the data structure of different platforms is identical.
 The platform is part of the file name defined in subsection 3.2, though.
 
 

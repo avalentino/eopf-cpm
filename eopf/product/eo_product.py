@@ -56,10 +56,10 @@ from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
     from eopf.product.eo_validation import ValidationMode
+    from eopf.store.mapping_manager import EOPFAbstractMappingManager
 
 EOConfiguration().register_requested_parameter(
     "product__create_mask",
@@ -125,7 +125,7 @@ class EOProduct(EOGroup):
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         strict: bool = False,
-        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
+        mapping_manager: Optional["EOPFAbstractMappingManager"] = None,
         eo_path: Optional["str"] = None,
         short_names: Optional[dict[str, str]] = None,
         **kwargs: Any,
@@ -148,7 +148,7 @@ class EOProduct(EOGroup):
         # that's why it's a mapping proxy
         self.__short_names: Mapping[str, str] = MappingProxyType({})
         self.eo_path: Optional[str] = eo_path
-        self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
 
         # set user given short_names
@@ -457,35 +457,35 @@ class EOProduct(EOGroup):
 
         eop_short_names: dict[str, str] = {}
         if product_type not in ["", " ", "\x00"]:
-
-            mapping_short_names = self._mapping_manager.parse_shortnames(
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-            if mapping_short_names is None:
-                self._logger.warning(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
+            if self._mapping_manager is not None:
+                mapping_short_names = self._mapping_manager.parse_shortnames(
+                    product_type=product_type,
+                    processing_version=processing_version,
                 )
-                warn(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
-                )
-                return eop_short_names
+                if mapping_short_names is None:
+                    self._logger.warning(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    warn(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    return eop_short_names
 
-            if self.eo_path is None or self.eo_path == "/":
-                for short_name, abs_path in mapping_short_names:
-                    eop_short_names[short_name] = abs_path
-            else:
-                eop_path = PurePosixPath(self.eo_path)
-                for short_name, abs_path in mapping_short_names:
-                    try:
-                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
-                        eop_short_names[short_name] = str(rel_path)
-                    except ValueError:
-                        pass
+                if self.eo_path is None or self.eo_path == "/":
+                    for short_name, abs_path in mapping_short_names:
+                        eop_short_names[short_name] = abs_path
+                else:
+                    eop_path = PurePosixPath(self.eo_path)
+                    for short_name, abs_path in mapping_short_names:
+                        try:
+                            rel_path = PurePosixPath(abs_path).relative_to(eop_path)
+                            eop_short_names[short_name] = str(rel_path)
+                        except ValueError:
+                            pass
 
         return eop_short_names
 

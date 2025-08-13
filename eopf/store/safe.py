@@ -1306,6 +1306,11 @@ class EOSafeStore(EOProductStore):
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
 
     # docstr-coverage: inherited
+    def __len__(self) -> int:
+        self.check_is_opened()
+        return super().__len__()
+
+    # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
         # No functionality
@@ -1324,6 +1329,9 @@ class EOSafeStore(EOProductStore):
     def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
         """No functionality"""
         return super().write_attrs(group_path, attrs)
+
+    def __setitem__(self, key: str, value: EOObject, /) -> None:
+        return super().__setitem__(key, value)
 
     def iter(self, _: str) -> Iterator[str]:
         """

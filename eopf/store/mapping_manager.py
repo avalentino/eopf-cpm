@@ -696,7 +696,7 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
                     mapping[k] = v
 
         elif isinstance(mapping, list):
-            for idx, val in enumerate(map):
+            for idx, val in enumerate(mapping):
                 mapping[idx] = self._parse_map_values(val, **kwargs)
 
         return mapping

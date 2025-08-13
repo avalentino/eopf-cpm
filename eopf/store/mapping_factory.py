@@ -90,12 +90,10 @@ class EOPFAbstractProductRecognitionFactory(ABC):
     Product version recognition abstract factory
     """
 
-    @classmethod
     @abstractmethod
     def get_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         pass
 
-    @classmethod
     @abstractmethod
     def register_recognition_function(cls, *args: Any, **kwargs: Any) -> Any:
         pass
@@ -116,8 +114,7 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     ) -> Callable[[Type[EOProductRecognition]], Type[EOProductRecognition]]:
         def inner_register(wrapped: Type[EOProductRecognition]) -> Type[EOProductRecognition]:
             for mapping in args:
-                if isinstance(args, str):
-                    cls.function_uids[mapping] = wrapped
+                cls.function_uids[mapping] = wrapped
             return wrapped
 
         return inner_register
@@ -125,7 +122,6 @@ class EOPFProductRecognitionFactory(EOPFAbstractProductRecognitionFactory):
     @classmethod
     def get_recognition_function(
         cls,
-        *args: Any,
         function_uid: Optional[str] = None,
         **kwargs: Any,
     ) -> Type[EOProductRecognition]:
@@ -226,9 +222,6 @@ class EOS02MSIL2APSD15Recognition(EOProductRecognition):
     """
     Example of a class with a product recognition function
     """
-
-    def __init__(self) -> None:
-        pass
 
     def guess_can_read(self, product_path: AnyPath) -> bool:
         """
@@ -393,7 +386,6 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
 
     def get_mapping(
         self,
-        *args: Any,
         product_path: Optional[str | AnyPath] = None,
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
@@ -427,7 +419,7 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                 if self.guess_can_read(mapping_content, product_path):
                     self._logger.debug(f"Found {mapping_description.path} for product {product_path}")
                     return mapping_content
-            if (product_type is not None) and (processing_version is not None):
+            elif (product_type is not None) and (processing_version is not None):
                 if (product_type == mapping_description.product_type) and (
                     processing_version == mapping_description.processing_version
                 ):
@@ -437,9 +429,10 @@ class EOPFMappingFactory(EOPFAbstractMappingFactory):
                         f" with processing_version {processing_version}",
                     )
                     return mapping_content
-            raise MissingArgumentError(
-                "One must provider the product_path or the product_type and processing_version",
-            )
+            else:
+                raise MissingArgumentError(
+                    "One must provider the product_path or the product_type and processing_version",
+                )
 
         raise MappingMissingError(f"No mapping was found for product: {product_path}")
 

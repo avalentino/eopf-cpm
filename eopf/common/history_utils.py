@@ -25,7 +25,6 @@ from eopf.exceptions.errors import (
     ProcessingHistoryInvalidEntry,
     ProcessingHistoryInvalidLevel,
     ProcessingHistoryMissingLevels,
-    ProcessingHistoryUnsortable,
 )
 
 EOConfiguration().register_requested_parameter(
@@ -128,8 +127,8 @@ def _extend_eop_history(
 
     new_entry_time = datetime.strptime(new_entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
 
-    if new_entry_time > last_entry_time:
-        eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend].extend(new_entry)
+    if new_entry_time >= last_entry_time:
+        eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend].append(new_entry)
     else:
         raise ProcessingHistoryError(
             f"New entry {new_entry_time} earlier than last entry {last_entry_time} in EOProduct {eop.name}",
@@ -172,6 +171,40 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
     return True, message
 
 
+def _extend_history(
+    root_eoobj: EOProduct | EOContainer,
+    new_entry: Dict[str, Any],
+    new_level: Optional[str] = None,
+) -> None:
+    """
+    Traverse EOObject hierarchy and call EOProduct extend history
+
+    Note
+    This will add the new entry to all EOProducts under the EOContainer
+
+    Parameters
+    ----------
+    root_eoobj: EOProduct | EOContainer
+        root EOObject
+    new_entry: Dict[str, Any]
+        new processing history entry
+    new_level: Optional[str]
+        new level to be added
+
+    Returns
+    -------
+    None
+    """
+    if isinstance(root_eoobj, EOProduct):
+        _extend_eop_history(root_eoobj, new_entry, new_level)
+    elif isinstance(root_eoobj, EOContainer):
+        for child_eoobj in root_eoobj:
+            _extend_history(root_eoobj[child_eoobj], new_entry, new_level)
+    else:
+        # do not explore lower that EOProducts
+        pass
+
+
 def extend_history(
     root_eoobj: EOProduct | EOContainer,
     new_entry: Dict[str, Any],
@@ -179,7 +212,7 @@ def extend_history(
 ) -> None:
     """
     Add processing history entry to EOProduct history (recursively) in the highest processing level
-    and after the latest entry
+    or given new level. The new entry is added after the existing last entry
 
     Note
     This will add the new entry to all EOProducts under the EOContainer
@@ -215,14 +248,7 @@ def extend_history(
                 f"New level: {new_level} does not match the format: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}",
             )
 
-    if isinstance(root_eoobj, EOProduct):
-        _extend_eop_history(root_eoobj, new_entry, new_level)
-    elif isinstance(root_eoobj, EOContainer):
-        for child_eoobj in root_eoobj:
-            extend_history(root_eoobj[child_eoobj], new_entry, new_level)
-    else:
-        # do not explore lower that EOProducts
-        pass
+    _extend_history(root_eoobj, new_entry, new_level)
 
 
 def get_last_entry_from_history(eop: EOProduct) -> Optional[Dict[str, Any]]:
@@ -281,85 +307,3 @@ def add_eopf_cpm_entry_to_history(
     cpm_history_entry[PROCESSING_HISTORY_INPUTS_FIELD] = inputs
     cpm_history_entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = outputs
     extend_history(root_eoobj, cpm_history_entry)
-
-
-def sort_processing_history(processing_history: Dict[str, List[Dict[str, str]]]) -> Dict[str, List[Dict[str, str]]]:
-    """
-    Sort a processing history based on the time of each entry
-    Sort is carried in 2 steps: first we sort the processing history entries in each level
-    second, we sort the levels
-
-
-    Note
-    This will add the new entry to all EOProducts under the EOContainer
-
-    Parameters
-    ----------
-    processing_history: Dict[str, List[Dict[str, str]]]
-
-    Note
-    ----
-    All the operations below are carried to obtain a sorted dictionary for processing history.
-    We achieve this by relying on the preserving order of keys add in a Python dictionary, since version 3.7
-
-    Raises
-    ------
-    ProcessingHistoryError
-
-    Returns
-    -------
-    Dict[str, List[Dict[str, str]]]
-    """
-
-    # sort the entries in each level
-    for level in sorted(processing_history.keys()):
-        sorted_entries: list[Dict[str, str]] = sorted(
-            processing_history[level],
-            key=lambda entry: entry[PROCESSING_HISTORY_TIME_FIELD],
-        )
-        processing_history[level] = sorted_entries
-
-    # sort the levels
-    # buble sort algorithm should be optimum since I expect the levels to be sorted
-    # as there should be not that many levels and the should require few swappings
-    sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
-    levels_sorted = False
-    levels = [level for level in processing_history.keys()]
-    nb_levels = len(levels)
-    max_cycles = 100
-    cycle_index = 0
-    while levels_sorted is False and cycle_index < max_cycles:
-        cur_level_index = 1
-        levels_sorted = True
-        while cur_level_index < nb_levels:
-            prev_level_index = cur_level_index - 1
-            cur_level = levels[cur_level_index]
-            prev_level = levels[prev_level_index]
-            cur_level_start_time = datetime.strptime(
-                processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
-                PROCESSING_HISTORY_TIME_FORMAT,
-            )
-            prev_level_end_time = datetime.strptime(
-                processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
-                PROCESSING_HISTORY_TIME_FORMAT,
-            )
-            # a time frame for a level should not overlap other level time frames
-            if cur_level_start_time < prev_level_end_time:
-                # swap level index
-                levels_sorted = False
-                levels[prev_level_index] = cur_level
-                levels[cur_level_index] = prev_level
-
-            cur_level_index += 1
-
-        cycle_index += 1
-
-    if cycle_index == max_cycles:
-        raise ProcessingHistoryUnsortable(
-            "Can not sort the provied processing history, probably there is a time frame overlap between levels",
-        )
-
-    for level in levels:
-        sorted_processing_history[level] = processing_history[level]
-
-    return sorted_processing_history

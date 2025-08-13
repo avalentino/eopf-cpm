@@ -31,7 +31,6 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
 )
-from eopf.common.history_utils import sort_processing_history
 from eopf.exceptions import FormattingError
 
 from .abstract import (
@@ -262,7 +261,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
         self._parse_xml_history(xml_node)
         # sort the entries for each level according to the time of processing (ascending)
-        return sort_processing_history(self._processing_history)
+        return self._processing_history
 
     def _retrieve_node_data(self, node: lxml.etree._Element, output_level: str) -> Tuple[Dict[str, Any], str]:
 

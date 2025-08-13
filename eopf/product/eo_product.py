@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import copy
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import (
@@ -20,6 +21,7 @@ from typing import (
     Any,
     Dict,
     Iterable,
+    List,
     Mapping,
     MutableMapping,
     Optional,
@@ -37,11 +39,14 @@ from eopf.common.constants import (
     EOPF_CATEGORY_ATTR,
     EOPF_CPM_PATH,
     EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_TIME_FORMAT,
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
 from eopf.exceptions import InvalidProductError
-from eopf.exceptions.errors import EOPathError
+from eopf.exceptions.errors import EOPathError, ProcessingHistoryUnsortable
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_default_file_name_no_extension
@@ -130,6 +135,7 @@ class EOProduct(EOGroup):
         self.eo_path: Optional[str] = eo_path
         self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
+        self._sort_attrs()
 
         # set user given short_names
         if short_names is not None:
@@ -356,14 +362,122 @@ class EOProduct(EOGroup):
                 self._get_short_names_from_mappings(product_type=product_type, processing_version=processing_version),
             )
 
+    def _sort_processing_history(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, str]]]:
+        """
+        Sort a processing history based on the time of each entry
+        Sort is carried in 2 steps: first we sort the processing history entries in each level
+        second, we sort the levels
+
+
+        Note
+        This will add the new entry to all EOProducts under the EOContainer
+
+        Parameters
+        ----------
+        processing_history: Dict[str, List[Dict[str, str]]]
+
+        Note
+        ----
+        All the operations below are carried to obtain a sorted dictionary for processing history.
+        We achieve this by relying on the preserving order of keys add in a Python dictionary, since version 3.7
+
+        Raises
+        ------
+        ProcessingHistoryError
+
+        Returns
+        -------
+        Dict[str, List[Dict[str, str]]]
+        """
+
+        # sort the entries in each level
+        for level in sorted(processing_history.keys()):
+            sorted_entries: list[Dict[str, str]] = sorted(
+                processing_history[level],
+                key=lambda entry: entry[PROCESSING_HISTORY_TIME_FIELD],
+            )
+            processing_history[level] = sorted_entries
+
+        # sort the levels
+        # buble sort algorithm should be optimum since I expect the levels to be sorted
+        # as there should be not that many levels and the should require few swappings
+        sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
+        levels_sorted = False
+        levels = [level for level in processing_history.keys()]
+        nb_levels = len(levels)
+        max_cycles = 100
+        cycle_index = 0
+        while levels_sorted is False and cycle_index < max_cycles:
+            cur_level_index = 1
+            levels_sorted = True
+            while cur_level_index < nb_levels:
+                prev_level_index = cur_level_index - 1
+                cur_level = levels[cur_level_index]
+                prev_level = levels[prev_level_index]
+                cur_level_start_time = datetime.strptime(
+                    processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
+                    PROCESSING_HISTORY_TIME_FORMAT,
+                )
+                prev_level_end_time = datetime.strptime(
+                    processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
+                    PROCESSING_HISTORY_TIME_FORMAT,
+                )
+                # a time frame for a level should not overlap other level time frames
+                if cur_level_start_time < prev_level_end_time:
+                    # swap level index
+                    levels_sorted = False
+                    levels[prev_level_index] = cur_level
+                    levels[cur_level_index] = prev_level
+
+                cur_level_index += 1
+
+            cycle_index += 1
+
+        if cycle_index == max_cycles:
+            raise ProcessingHistoryUnsortable(
+                "Can not sort the provied processing history, probably there is a time frame overlap between levels",
+            )
+
+        for level in levels:
+            sorted_processing_history[level] = processing_history[level]
+
+        return sorted_processing_history
+
+    def _sort_attrs(self) -> None:
+        """
+        Makes sure the attrs of EOProduct are in the order: stac_discovery, other_metadata, processing_history, etc
+        Also it sort the processing history in asceding manner
+
+        Returns
+        -------
+
+        """
+        sorted_attrs: dict[str, Any] = dict()
+        if "stac_discovery" in self._attrs:
+            sorted_attrs["stac_discovery"] = self._attrs.pop("stac_discovery")
+        if "other_metadata" in self._attrs:
+            sorted_attrs["other_metadata"] = self._attrs.pop("other_metadata")
+        if PROCESSING_HISTORY_ATTR in self._attrs:
+            sorted_attrs[PROCESSING_HISTORY_ATTR] = self._sort_processing_history(
+                self._attrs.pop(PROCESSING_HISTORY_ATTR),
+            )
+        for remaining_attr in self._attrs:
+            sorted_attrs[remaining_attr] = self._attrs[remaining_attr]
+        self._attrs = sorted_attrs
+
     @property
     def attrs(self) -> dict[str, Any]:
         self.update_short_names()
+        self._sort_attrs()
         return self._attrs
 
     @attrs.setter
     def attrs(self, new_attrs: dict[str, Any]) -> None:
         self._attrs = new_attrs
+        self._sort_attrs()
         self.update_short_names()
 
     @property

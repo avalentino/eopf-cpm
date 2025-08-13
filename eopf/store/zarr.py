@@ -460,6 +460,7 @@ class EOZarrStore(EOProductStore):
                     decode_cf=False,
                     **self._read_zarr_kwargs,
                 )
+
                 # coordinates which are not index coordinates
                 secondary_coords: list[str] = self.__extract_secondary_coords(ds)
 

@@ -229,8 +229,8 @@ class S01GRHSafeFinalize(EOSafeFinalize):
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
             product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
@@ -313,8 +313,8 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         for _, category in container.items():
             for _, product in category.items():
                 product_attrs = {
-                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "processing_history": processing_history,
                 }
                 product.attrs = product_attrs
@@ -357,8 +357,8 @@ class S01SLCSafeFinalize(EOSafeFinalize):
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "processing_history": processing_history,
             }
             product.attrs = product_attrs

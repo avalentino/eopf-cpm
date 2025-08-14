@@ -2309,7 +2309,7 @@
             "processing:software": "sentinel-2 level-1 processor",
             "processing:level": "Text(L1C)",
             "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
-            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
+            "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_PIXEL_PERCENTAGE)",
             "bands": [
                 {
                     "name": "Text(01)",

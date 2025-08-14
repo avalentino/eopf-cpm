@@ -184,7 +184,7 @@ class EOLogging:
     @staticmethod
     def setup_basic_config(
         level: Optional[int] = None,
-        log_format: Optional[str] = None,
+        format: Optional[str] = None,
         file: Optional[str] = None,
     ) -> None:
         """
@@ -194,7 +194,7 @@ class EOLogging:
         Parameters
         ----------
         level
-        log_format
+        format
         file
 
         Returns
@@ -202,10 +202,10 @@ class EOLogging:
 
         """
 
-        if log_format is None:
+        if format is None:
             format_str = EOLogging.DEFAULT_LOG_FORMAT
         else:
-            format_str = log_format
+            format_str = format
         # override the logging level from the cfg file
         if level and level != NOTSET:
             if level not in [DEBUG, INFO, WARNING, ERROR, CRITICAL]:

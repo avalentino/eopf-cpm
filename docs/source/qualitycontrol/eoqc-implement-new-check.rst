@@ -29,7 +29,7 @@ Then it can be registered to the EOQCFactory with a meaningfully type name in th
 
             Parameters
             ----------
-            id: str
+            identifier: str
                 The identifier of the quality check.
             version: str
                 The version of the quality check in format XX.YY.ZZ .
@@ -59,7 +59,7 @@ It can then be used in an inspection file:
 .. code-block:: json
 
     {
-            "id": "check_stuff",
+            "identifier": "check_stuff",
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Check that ...",

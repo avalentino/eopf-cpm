@@ -179,8 +179,6 @@ class EOProduct(EOGroup):
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             exclude_paths=[
                 "root['stac_discovery']['id']",
-                "root['other_metadata']['history']",
-                "root['other_metadata']['processing_history']",
             ],
         ):  # True when DeepDiff returns not empty dict
             return False
@@ -395,16 +393,19 @@ class EOProduct(EOGroup):
 
         # sort the entries in each level
         for level in sorted(processing_history.keys()):
-            sorted_entries: list[Dict[str, str]] = sorted(
+            sorted_entries: list[Dict[str, Any]] = sorted(
                 processing_history[level],
-                key=lambda entry: entry[PROCESSING_HISTORY_TIME_FIELD],
+                key=lambda entry: datetime.strptime(
+                    entry[PROCESSING_HISTORY_TIME_FIELD],
+                    PROCESSING_HISTORY_TIME_FORMAT,
+                ),
             )
             processing_history[level] = sorted_entries
 
         # sort the levels
         # buble sort algorithm should be optimum since I expect the levels to be sorted
         # as there should be not that many levels and the should require few swappings
-        sorted_processing_history: Dict[str, List[Dict[str, str]]] = dict()
+        sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
         levels_sorted = False
         levels = [level for level in processing_history.keys()]
         nb_levels = len(levels)

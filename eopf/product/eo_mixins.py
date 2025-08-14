@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_mixins.py
+
+mixins for eovariables
+
+"""
+
 import operator
 from typing import Any, Callable, Generic, Optional, TypeVar, Union
 
@@ -19,12 +26,14 @@ import numpy as np
 import xarray as xr
 
 EOV_TYPE = TypeVar("EOV_TYPE", bound="EOVariableOperatorsMixin[Any]")
+
+
 # Type of EOVariable, could be replaced by PEP 673 -- Self Type, starting with Python 3.11
 
 
 class EOVariableOperatorsMixin(Generic[EOV_TYPE]):
     """
-    Provide unary and binary operations on the _data of it's subtype EOV_TYPE.
+    Provide unary and binary operations on the data of it's subtype EOV_TYPE.
     All inheriting class must define the following attributes:
 
     Attributes

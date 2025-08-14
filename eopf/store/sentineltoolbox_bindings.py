@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+
+sentineltoolbox_bindings.py
+
+Allows interaction between the sentineltoolbox pypi package and the mappings
+"""
+
 import copy
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -149,42 +156,40 @@ class SentinelToolBoxSafeInit(EOSafeInit):
     ) -> EOProduct:
         if metadata_only:
             return EOProduct(name, attrs=attrs)
-        else:
-            if product_type in ("S02MSIL1A", "S02MSIL1B", "S02MSIL1C", "S02MSIL2A"):
+        if product_type in ("S02MSIL1A", "S02MSIL1B", "S02MSIL1C", "S02MSIL2A"):
+            if product_type in ("S02MSIL1A", "S02MSIL1B"):
+                convertor_l1ab = S02MSIL1ABProductConversion(
+                    safe_product_path=Path(url.path),
+                    product_level=product_type[-3:],  # type: ignore
+                )  # , output_product_type = "DataTree")
+                # you can pass args:
+                # detector_ids=("d01", ...), band_names=("b01", ...) to limit to some detectors/bands
+                dtree = convertor_l1ab.convert_s2msi_l1_safe_product()
+            elif product_type in ("S02MSIL1C", "S02MSIL2A"):
+                # these converters do not decode data by default because it was used to convert safe to zarr
+                # and in memory datatree was not used. So it was useless to decode then encode data
 
-                if product_type in ("S02MSIL1A", "S02MSIL1B"):
-                    convertor_l1ab = S02MSIL1ABProductConversion(
-                        safe_product_path=Path(url.path),
-                        product_level=product_type[-3:],  # type: ignore
-                    )  # , output_product_type = "DataTree")
-                    # you can pass args:
-                    # detector_ids=("d01", ...), band_names=("b01", ...) to limit to some detectors/bands
-                    dtree = convertor_l1ab.convert_s2msi_l1_safe_product()
-                elif product_type in ("S02MSIL1C", "S02MSIL2A"):
-                    # these converters do not decode data by default because it was used to convert safe to zarr
-                    # and in memory datatree was not used. So it was useless to decode then encode data
+                dtree = open_s2msi_tile_safe_product(Path(url.path), product_level=product_type[-3:])
 
-                    dtree = open_s2msi_tile_safe_product(Path(url.path), product_level=product_type[-3:])
+                # In CPM, EOSafeStore can be used to open safe path and manipulate EOProduct directly after
+                # so we need to support this case by explicitly decoding variables
+                # TODO: call next line only if eopf conf mask_and_scale=True
+                decode_datasets(dtree)
 
-                    # In CPM, EOSafeStore can be used to open safe path and manipulate EOProduct directly after
-                    # so we need to support this case by explicitly decoding variables
-                    # TODO: call next line only if eopf conf mask_and_scale=True
-                    decode_datasets(dtree)
-
-                else:
-                    raise NotImplementedError(product_type)
-
-                # Update dtree attrs (metadata) with values coming from mappings.
-                # that means that every change done in mapping is directly visible in final product
-                # that approach allow to migrate (if necessary) metadata extraction to mapping progressively
-                # and transparently for user
-                recursive_update(dtree.attrs, attrs)
             else:
-                # load sentineltoolbox only if required
-                from sentineltoolbox import eopf_interface
+                raise NotImplementedError(product_type)
 
-                logger = EOLogging().get_logger("eopf.store.sentineltoolbox")
-                logger.info(f"Using sentineltoolbox to load {url}")
-                dtree = eopf_interface.convert_safe_to_datatree(url, product_type=product_type, attrs=attrs, name=name)
+            # Update dtree attrs (metadata) with values coming from mappings.
+            # that means that every change done in mapping is directly visible in final product
+            # that approach allow to migrate (if necessary) metadata extraction to mapping progressively
+            # and transparently for user
+            recursive_update(dtree.attrs, attrs)
+        else:
+            # load sentineltoolbox only if required
+            from sentineltoolbox import eopf_interface
 
-            return EOProduct.from_datatree(dtree)
+            logger = EOLogging().get_logger("eopf.store.sentineltoolbox")
+            logger.info(f"Using sentineltoolbox to load {url}")
+            dtree = eopf_interface.convert_safe_to_datatree(url, product_type=product_type, attrs=attrs, name=name)
+
+        return EOProduct.from_datatree(dtree)

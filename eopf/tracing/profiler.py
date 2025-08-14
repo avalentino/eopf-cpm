@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+profiler.py
+
+profiling tools
+
+"""
 from cProfile import Profile
 from functools import wraps
 from pathlib import Path
@@ -103,10 +109,7 @@ def dask_profiler(
                 return fn(*args, **kwargs)
 
             # determine if a specific dask configuration is given
-            if n_workers and n_workers > 0 and threads_per_worker and threads_per_worker > 0:
-                dask_specific_config = True
-            else:
-                dask_specific_config = False
+            dask_specific_config = n_workers and n_workers > 0 and threads_per_worker and threads_per_worker > 0
 
             try:
                 # start a dask cluster with given specification
@@ -127,18 +130,18 @@ def dask_profiler(
                         result = fn(*args, **kwargs)
 
             except Exception as e:
-                raise DaskProfilerError(f"Exception encountered: {e}")
+                raise DaskProfilerError(f"Exception encountered: {e}") from e
 
             # display the html report if wanted and possible
             if display_report and _in_ipynb():
                 from IPython.display import HTML, display
 
                 try:
-                    with open(report_name, mode="r") as f:
+                    with open(report_name, mode="r", encoding="utf-8") as f:
                         html_page = f.read()
                     display(HTML(html_page))
                 except Exception as e:
-                    raise DaskProfilerHtmlDisplayNotWorking(f"Report display faillure reason: {e}")
+                    raise DaskProfilerHtmlDisplayNotWorking(f"Report display faillure reason: {e}") from e
 
             return result
 
@@ -237,7 +240,7 @@ def single_thread_profiler(
                     return stats
 
             except Exception as e:
-                raise SingleThreadProfilerError(f"Exception encountered: {e}")
+                raise SingleThreadProfilerError(f"Exception encountered: {e}") from e
 
         return wrap_inner
 

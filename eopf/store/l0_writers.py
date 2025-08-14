@@ -12,6 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+
+l0_writers.py
+
+
+Dedicated module to manually write L0 products
+
+
+"""
+import re
 from pathlib import Path
 from typing import cast
 
@@ -26,8 +36,25 @@ from eopf.product.eo_variable import EOVariable
 
 
 class L0Writers:
+    """
+    L0Writers class
+
+    """
+
     @staticmethod
     def S3L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        """
+        Statix S3 L0 writers
+
+        Parameters
+        ----------
+        source
+        url
+
+        Returns
+        -------
+
+        """
         filename = AnyPath.cast(url)
         filename.mkdir(exist_ok=True)
 
@@ -99,12 +126,23 @@ class L0Writers:
 
     @staticmethod
     def S1L0Writer(source: EOProduct, url: str | AnyPath) -> None:
+        """
+        Staticx S1 L0 product writer
+
+        Parameters
+        ----------
+        source
+        url
+
+        Returns
+        -------
+
+        """
+
         out_dir = AnyPath.cast(url)
         out_dir.mkdir(exist_ok=True)
 
         # file name reconstruction based on the name of the output file
-        import re
-
         match = re.search(
             r"(S1[ABCD])_(..)_RAW__0S.._(\d{8}T\d{6})_(\d{8}T\d{6})_(\d{6})_(\w{6})",
             out_dir.path,
@@ -148,6 +186,19 @@ class L0Writers:
 
     @staticmethod
     def s1_handle_pola_writings(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+        """
+        Handle S1 polarisation dependent file (hh hv vv etc)
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
         if L0Writers.exists(source, f"/conditions/{polarisation}/packet_sequence_count_{polarisation}"):
             file_name = file_name_pattern.replace("{polarisation}", polarisation) + ".dat"
 
@@ -164,6 +215,19 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
+        """
+        Handle ISP dat files writing
+        Parameters
+        ----------
+        file_name
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
 
         list_to_extract: dict[str, EOVariable] = {
             "packet_data_length": cast(
@@ -339,6 +403,20 @@ class L0Writers:
         polarisation: str,
         source: EOProduct,
     ) -> None:
+        """
+        Handle ISP annotation file writing
+
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
         packet_data_length = source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"]
         if not isinstance(packet_data_length, EOVariable):
             raise EOProductError("missing variable for l0 writer")
@@ -448,6 +526,19 @@ class L0Writers:
 
     @staticmethod
     def s1_l0_handle_isp_index(file_name_pattern: str, out_dir: AnyPath, polarisation: str, source: EOProduct) -> None:
+        """
+        Handles S1 ISP index idx files
+        Parameters
+        ----------
+        file_name_pattern
+        out_dir
+        polarisation
+        source
+
+        Returns
+        -------
+
+        """
         date_time = source[f"/conditions/index/{polarisation}/date_time"]
         if not isinstance(date_time, EOVariable):
             raise EOProductError("missing variable for l0 writer")
@@ -515,6 +606,17 @@ class L0Writers:
     # TODO move to EOProduct directly !!!
     @staticmethod
     def exists(product: EOProduct, the_path: str) -> bool:
+        """
+        test if exist in product
+        Parameters
+        ----------
+        product
+        the_path
+
+        Returns
+        -------
+
+        """
         try:
             product[the_path]
             return True

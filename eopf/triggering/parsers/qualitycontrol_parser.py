@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+qualitycontrol_parser.py
+
+parser for the eoqc section of triggering file
+
+
+"""
 from typing import Any, Optional
 
 from eopf.triggering.general_utils import EOTriggeringKeyParser

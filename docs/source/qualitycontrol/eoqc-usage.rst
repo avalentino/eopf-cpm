@@ -68,7 +68,7 @@ The checklist :
 .. code-block:: json
 
     {
-    "id": "DUMMY",
+    "identifier": "DUMMY",
     "version": "01.00.00",
     "product_type": "DUMMY_PRODUCT_TYPE",
     "inspection_list": [
@@ -83,7 +83,7 @@ The inspection definition :
     {
     "quality_inspections": [
         {
-            "id": "always_true",
+            "identifier": "always_true",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -105,14 +105,14 @@ The inspection definition :
     import json
     my_checklist_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_checklist.json'))
     with open(my_checklist_file,"w") as f:
-        json.dump({"id": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
+        json.dump({"identifier": "MY_CHECKLIST","version": "01.04.00", "product_type": "MY_PRODUCT_TYPE",
                 "inspection_list": ["check_datatake_type","always_true"]},f)
 
     my_inspection_file = osp.abspath(os.path.join(os.getcwd(), 'docs', 'build','my_inspections.json'))
     with open(my_inspection_file,"w") as f:
         json.dump({"quality_inspections": [
             {
-               "id": "check_datatake_type",
+               "identifier": "check_datatake_type",
                 "version": "0.0.1",
                 "type": "attr_in_list",
                 "thematic": "GENERAL_QUALITY",
@@ -122,7 +122,7 @@ The inspection definition :
                 "possible_values": ["INS-NOBS","INS-DASC"],
             },
             {
-            "id": "always_true",
+            "identifier": "always_true",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",

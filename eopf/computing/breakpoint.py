@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+breakpoint.py
+
+Breakpoin data exporter implementation
+
+"""
 import logging
 import os
 from functools import wraps
@@ -28,11 +34,6 @@ from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.store.zarr import EOZarrStore
-
-"""
- Parameter
-"""
-
 
 EOConfiguration().register_requested_parameter(
     name="breakpoints__activate_all",
@@ -51,9 +52,10 @@ EOConfiguration().register_requested_parameter(
     description="storage options in case of S3",
 )
 
-"""
- Data writing functions
-"""
+
+##########################
+# Data writing functions
+##########################
 
 
 def write_product(
@@ -223,10 +225,9 @@ def write_xarray_datatree(
     da.to_zarr((path / out_name).to_zarr_store(), mode="w")
 
 
-"""
- function writer registry
-
-"""
+############################
+# function writer registry
+############################
 
 
 class TypeFunctionWritersDispatcher:
@@ -306,9 +307,9 @@ class TypeFunctionWritersDispatcher:
             raise TypeError("No handler for this type")
 
 
-"""
- Functions
-"""
+################
+# Functions
+################
 
 
 def declare_as_breakpoint(
@@ -373,9 +374,9 @@ def get_breakpoints_config() -> dict[str, Any]:
     }
 
 
-"""
-Decorators
-"""
+###############
+# Decorators
+###############
 
 
 def eopf_breakpoint_decorator(

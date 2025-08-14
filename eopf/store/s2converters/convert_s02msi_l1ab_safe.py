@@ -1,3 +1,23 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+convert_s02msi_l1ab_safe.py
+
+Sentinel 2 msi l1ab conversion functions
+
+"""
 import json
 import logging
 import re
@@ -334,18 +354,10 @@ class S02MSIL1ABProductConversion:
     output_product_type: ProductTypeType = "DataTree"
     orbit_direction: OrbitDirectionType = "descending"
 
-    def initialize_logger(self, class_name: str) -> None:
-        """Initialize the Logger of the Processing Unit.
-
-        Parameters
-        ----------
-        class_name
-            Class name to identify the logger.
-            The intended value to pass from the implementing class is ``self.__class__.__name__``.
-        """
-
+    def __init__(self) -> None:
+        self.params: Optional[S02MSIL1ABProductConversionParameters] = None
         logger = logging.getLogger("sentineltoolbox")
-        logger.info(f"Starting of the {class_name}")
+        logger.info(f"Starting of the {self.__class__.__name__}")
         self.logger = logger
 
     def initialize_params(self, kwargs: dict[str, Any]) -> None:
@@ -417,9 +429,6 @@ class S02MSIL1ABProductConversion:
                 "b12",
             )
 
-        # Initialize the EOPF logger
-        self.initialize_logger(self.__class__.__name__)
-
         # Initialize the class parameters access
         self.initialize_params(kwargs)
 
@@ -433,89 +442,102 @@ class S02MSIL1ABProductConversion:
         detectors_polygons_dict: dict[DetectorIdType, Polygon] = {}
 
         # Iterate over detectors
-        for detector_id in self.params.detector_ids:
+        if self.params is not None:
+            for detector_id in self.params.detector_ids:
 
-            # Construct the detector swath footprint
-            detector_polygon = self.handle_detector_swath_footprint_construction(output_product, detector_id)
+                # Construct the detector swath footprint
+                detector_polygon = self.handle_detector_swath_footprint_construction(output_product, detector_id)
 
-            # Append to the polygon to the global dictionary
-            detectors_polygons_dict[detector_id] = detector_polygon
+                # Append to the polygon to the global dictionary
+                detectors_polygons_dict[detector_id] = detector_polygon
 
-            # Iterate over bands
-            for band_name in self.params.band_names:
-                self.logger.info(f"Converting {detector_id}/{band_name} SAFE data.")
+                # Iterate over bands
+                for band_name in self.params.band_names:
+                    self.logger.info(f"Converting {detector_id}/{band_name} SAFE data.")
+                    chunk_size: Any = {}
+                    # Check the level of the product
+                    if self.product_level == "L1A":
+                        # Set the chunk size
+                        chunk_size = s2msi_l1a_chunk_size(band_name)
 
-                # Check the level of the product
-                if self.product_level == "L1A":
-                    # Set the chunk size
-                    chunk_size = s2msi_l1a_chunk_size(band_name)
+                    elif self.product_level == "L1B":
+                        # Set the chunk size
+                        chunk_size = s2msi_l1b_chunk_size(band_name)
 
-                elif self.product_level == "L1B":
-                    # Set the chunk size
-                    chunk_size = s2msi_l1b_chunk_size(band_name)
+                    # Extract the image data paths of the band in question
+                    img_data_paths = sorted(
+                        self.safe_product_path.glob(
+                            f"GRANULE/S2*{detector_id.upper()}*/IMG_DATA/*{band_name.upper()}.jp2",
+                        ),
+                    )
+                    # Group the image data of the band in question by scene time
+                    grouped_img_data_paths_dict = group_img_data_names(
+                        img_data_paths,
+                        TIME_FORMAT,
+                        self.orbit_direction,
+                    )
+                    # Identify missing scenes within the image data of the band in question
+                    grouped_img_data_paths_dict = identify_missing_scenes(grouped_img_data_paths_dict, TIME_FORMAT)
+                    # Build the full swath image data of the band in question
+                    full_image_data_arr = concatenate_all_the_imgs_jp2s(
+                        grouped_img_data_paths_dict,
+                        chunk_size,
+                        self.orbit_direction,
+                        default_chunks=kwargs.get("default_chunks", DEFAULT_CHUNKS),
+                    )
 
-                # Extract the image data paths of the band in question
-                img_data_paths = sorted(
-                    self.safe_product_path.glob(f"GRANULE/S2*{detector_id.upper()}*/IMG_DATA/*{band_name.upper()}.jp2"),
-                )
-                # Group the image data of the band in question by scene time
-                grouped_img_data_paths_dict = group_img_data_names(img_data_paths, TIME_FORMAT, self.orbit_direction)
-                # Identify missing scenes within the image data of the band in question
-                grouped_img_data_paths_dict = identify_missing_scenes(grouped_img_data_paths_dict, TIME_FORMAT)
-                # Build the full swath image data of the band in question
-                full_image_data_arr = concatenate_all_the_imgs_jp2s(
-                    grouped_img_data_paths_dict,
-                    chunk_size,
-                    self.orbit_direction,
-                    default_chunks=kwargs.get("default_chunks", DEFAULT_CHUNKS),
-                )
+                    # Extract the quality masks data paths of the band in question
+                    msk_data_paths = sorted(
+                        self.safe_product_path.glob(
+                            f"GRANULE/S2*{detector_id.upper()}*/QI_DATA/*{band_name.upper()}*.jp2",
+                        ),
+                    )
+                    # Group the quality masks data of the band in question by scene time
+                    grouped_msk_data_paths_dict = group_img_data_names(
+                        msk_data_paths,
+                        TIME_FORMAT,
+                        self.orbit_direction,
+                    )
+                    # Identify missing scenes within the quality masks data of the band in question
+                    grouped_msk_data_paths_dict = identify_missing_scenes(grouped_msk_data_paths_dict, TIME_FORMAT)
+                    # Build the full swath quality masks data of the band in question
+                    full_qualit_masks_data_arr = concatenate_all_the_qualit_msks_jp2s(
+                        grouped_msk_data_paths_dict,
+                        chunk_size,
+                        self.orbit_direction,
+                    )
 
-                # Extract the quality masks data paths of the band in question
-                msk_data_paths = sorted(
-                    self.safe_product_path.glob(f"GRANULE/S2*{detector_id.upper()}*/QI_DATA/*{band_name.upper()}*.jp2"),
-                )
-                # Group the quality masks data of the band in question by scene time
-                grouped_msk_data_paths_dict = group_img_data_names(msk_data_paths, TIME_FORMAT, self.orbit_direction)
-                # Identify missing scenes within the quality masks data of the band in question
-                grouped_msk_data_paths_dict = identify_missing_scenes(grouped_msk_data_paths_dict, TIME_FORMAT)
-                # Build the full swath quality masks data of the band in question
-                full_qualit_masks_data_arr = concatenate_all_the_qualit_msks_jp2s(
-                    grouped_msk_data_paths_dict,
-                    chunk_size,
-                    self.orbit_direction,
-                )
+                    # Build measurements along satellite track coordinate of the band in question image data
+                    alt_coords_array = np.arange(0, full_image_data_arr.shape[0], 1)
+                    # Put the coordinates into an xarray DataArray to have label dimensions that match the data
+                    band_alt_coordinates: xr.DataArray = xr.DataArray(data=alt_coords_array, dims=("alt",))
 
-                # Build measurements along satellite track coordinate of the band in question image data
-                alt_coords_array = np.arange(0, full_image_data_arr.shape[0], 1)
-                # Put the coordinates into an xarray DataArray to have label dimensions that match the data
-                band_alt_coordinates: xr.DataArray = xr.DataArray(data=alt_coords_array, dims=("alt",))
+                    # Build measurements across satellite track coordinate of the band in question image data
+                    act_coords_array = np.arange(0, full_image_data_arr.shape[1], 1)
+                    # Put the coordinates into an xarray DataArray to have label dimensions that match the data
+                    band_act_coordinates: xr.DataArray = xr.DataArray(data=act_coords_array, dims=("act",))
 
-                # Build measurements across satellite track coordinate of the band in question image data
-                act_coords_array = np.arange(0, full_image_data_arr.shape[1], 1)
-                # Put the coordinates into an xarray DataArray to have label dimensions that match the data
-                band_act_coordinates: xr.DataArray = xr.DataArray(data=act_coords_array, dims=("act",))
+                    # Put the concatenated data into DataArrays (needed to build the zarr) and ensure desired chunking
+                    larger_chunk_size = {"alt": chunk_size[0] * 4, "act": chunk_size[1]}
+                    band_img_data: xr.DataArray = xr.DataArray(
+                        full_image_data_arr,
+                        dims=("alt", "act"),
+                    ).chunk(larger_chunk_size)
+                    band_quality_msk_data: xr.DataArray = xr.DataArray(
+                        full_qualit_masks_data_arr,
+                        dims=("alt", "act"),
+                    ).chunk(larger_chunk_size)
 
-                # Put the concatenated data into DataArrays (needed to build the zarr) and ensure desired chunking
-                larger_chunk_size = {"alt": chunk_size[0] * 4, "act": chunk_size[1]}
-                band_img_data: xr.DataArray = xr.DataArray(
-                    full_image_data_arr,
-                    dims=("alt", "act"),
-                ).chunk(larger_chunk_size)
-                band_quality_msk_data: xr.DataArray = xr.DataArray(
-                    full_qualit_masks_data_arr,
-                    dims=("alt", "act"),
-                ).chunk(larger_chunk_size)
-
-                # Populate the output product with the band image and quality mask data
-                self.populate_product(
-                    output_product,
-                    detector_id,
-                    band_name,
-                    band_img_data,
-                    band_quality_msk_data,
-                    band_alt_coordinates,
-                    band_act_coordinates,
-                )
+                    # Populate the output product with the band image and quality mask data
+                    self.populate_product(
+                        output_product,
+                        detector_id,
+                        band_name,
+                        band_img_data,
+                        band_quality_msk_data,
+                        band_alt_coordinates,
+                        band_act_coordinates,
+                    )
 
         # Create a GeoDataFrame of the detectors polygons
         detectors_gdf = gpd.GeoDataFrame(geometry=list(detectors_polygons_dict.values()))

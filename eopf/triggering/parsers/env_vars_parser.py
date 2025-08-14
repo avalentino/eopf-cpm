@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+env_vars_parser.py
+
+parser for the env section of triggering file
+
+
+"""
 import os
 from typing import Any
 
@@ -19,6 +26,10 @@ from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EOEnvVarsParser(EOTriggeringKeyParser):
+    """
+    Env vars section parser
+    """
+
     KEY: str = "dotenv"
     OPTIONAL: bool = True
     DEFAULT: list[str] = []

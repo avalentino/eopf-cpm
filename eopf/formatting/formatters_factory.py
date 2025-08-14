@@ -12,14 +12,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from re import compile
+"""
+formatters_factory.py
+
+Yet again an other factory pattern
+
+"""
+# Proper to factory to register plugin
+# pylint: disable=import-outside-toplevel
+
+import re
 from typing import Any, Optional, Union
 
 from eopf.exceptions.warnings import FormatterAlreadyRegistered
 from eopf.formatting.abstract import EOAbstractFormatter
 
 
-class EOFormatterFactory(object):
+class EOFormatterFactory:
     """
     Factory for formatters
 
@@ -46,7 +55,7 @@ class EOFormatterFactory(object):
     """
 
     def __init__(self, default_formatters: bool = True) -> None:
-        self._formatters: dict[str, type[EOAbstractFormatter]] = dict()
+        self._formatters: dict[str, type[EOAbstractFormatter]] = {}
         if default_formatters:
             from eopf.formatting.basic_formatters import (
                 IsOptional,
@@ -134,7 +143,7 @@ class EOFormatterFactory(object):
             a formatter
         """
         formatter_name = str(formatter.name)
-        if formatter_name in self._formatters.keys():
+        if formatter_name in self._formatters:
             raise FormatterAlreadyRegistered(f"{formatter_name} already registered")
         self._formatters[formatter_name] = formatter
 
@@ -160,13 +169,13 @@ class EOFormatterFactory(object):
         # try to get a string representation of the path
         try:
             str_repr = str(path)
-        except:  # noqa
+        except ValueError:  # noqa
             # path can not be searched and is passed to the reader/accessor as is
             return None, None, path
 
         # build regex expression for formatters
         registered_formaters = "|".join(self._formatters.keys())
-        regex = compile("^(.+:/{2,})?(%s)\\((.+)\\)" % registered_formaters)
+        regex = re.compile("^(.+:/{2,})?(%s)\\((.+)\\)" % registered_formaters)
         # check if regex matches
         m = regex.match(str_repr)
         if m:
@@ -188,6 +197,5 @@ class EOFormatterFactory(object):
                 if prefix
                 else (formatter_name, self._formatters[formatter_name](), inner_path)
             )
-        else:
-            # no formatter pattern found
-            return None, None, path
+        # no formatter pattern found
+        return None, None, path

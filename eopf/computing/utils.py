@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+utils.py
+
+Utilities for processor implementation
+
+
+"""
+import ast
 from typing import Any, Dict, List, Optional, Tuple
 
 import dask.array as da
@@ -70,7 +78,6 @@ class EOExtractRoiUnit(EOProcessingUnit):
         """
         region: str = kwargs["region"]
         ref_variable: Optional[str] = kwargs.get("ref_variable", None)
-        import ast
 
         # return the ROI
         ret: dict[str, DataType] = {}
@@ -115,13 +122,24 @@ class EORechunkingUnit(EOProcessingUnit):
             rechunked inputs using the provided dimensions sizes
         """
         chunks: Dict[str, int] = kwargs["chunks"]
-        for key, eoproduct in inputs.items():
+        for eoproduct in inputs.values():
             if not isinstance(eoproduct, EOProduct):
                 raise TypeError("Only EOProduct allowed on this ProcessingUnit")
             self.rechunk_product(eoproduct, chunks)
         return inputs
 
     def rechunk_product(self, prod: DataType, chunks: Dict[str, int]) -> None:
+        """
+        Rechunk a whole procut by iterating through variables
+        Parameters
+        ----------
+        prod : product to rechunk
+        chunks : chunks to apply
+
+        Returns
+        -------
+
+        """
         if isinstance(prod, EOContainer):
             for prod_keys in prod.keys():
                 self.rechunk_product(prod[prod_keys], chunks)
@@ -195,7 +213,7 @@ class EOConstantUnit(EOProcessingUnit):
         value: np.float64 = kwargs["value"]
         variable_path: str = kwargs["variable_path"]
         shape: Tuple[int, ...] = kwargs["shape"]
-        for key, eoproduct in inputs.items():
+        for eoproduct in inputs.values():
             if not isinstance(eoproduct, EOProduct):
                 raise TypeError("Only EOProduct allowed on this ProcessingUnit")
             eoproduct[variable_path] = EOVariable(data=da.full(shape, value, dtype=np.float64))

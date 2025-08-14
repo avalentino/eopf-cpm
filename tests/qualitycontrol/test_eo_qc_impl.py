@@ -241,7 +241,7 @@ def test_eoqc_impl_check(name, qc_dict, result, message, fake_quality_product):
     res = eoqc.check(fake_quality_product)
     print(res)
     assert res.status == result
-    assert res.id == eoqc.id
+    assert res.identifier == eoqc.identifier
     assert res.version == eoqc.version
     assert res.description == eoqc.description
     assert res.message == message

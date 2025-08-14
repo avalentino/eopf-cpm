@@ -12,6 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+
+"""
+
+grib.py
+
+GRIB data accessor implementation
+
+"""
+
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -85,7 +95,7 @@ class EOGribAccessor(EOReadOnlyAccessor):
         if "mask_and_scale" in kwargs:
             kwargs.pop("mask_and_scale")
         local_path = self.url.get()
-        kwargs_args = {key: kwargs[key] for key in kwargs if key != "chunks"}
+        kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
         self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
         # Declare it opened when we know all ressources are allocated
         super().open(mode, chunk_sizes, **kwargs)
@@ -156,5 +166,5 @@ class EOGribAccessor(EOReadOnlyAccessor):
     def guess_can_read(file_path: str) -> bool:
         return AnyPath(file_path).suffix in [".grib"]
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()

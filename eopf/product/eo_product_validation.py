@@ -1,3 +1,23 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+eo_product_validation.py
+
+EOProduct validation implementation
+
+"""
 import os
 import re
 from logging import Logger
@@ -183,7 +203,7 @@ def check_eoproduct_validity(
             logger,
         )
     # Check that top-level groups are not empty
-    for group_name, group in product.groups:
+    for _, group in product.groups:
         if len(list(group)) == 0:
             append_to_anomalies(out_anomalies, "STRUCTURE", f"Group {group.path} cannot be empty", logger)
     # Generic check of the product structure
@@ -281,6 +301,18 @@ def check_coherent_dimension_product(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Check that the dimensions are coherent within product
+    Parameters
+    ----------
+    product
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     dim_info = {}
 
     def check_group(group: EOGroup) -> None:
@@ -344,7 +376,7 @@ def check_coherent_dimension_product(
                             )
 
         # Recurse into children
-        for group_name, group_value in group.groups:
+        for _, group_value in group.groups:
             check_group(group_value)
 
     check_group(product)
@@ -356,6 +388,10 @@ def check_coherent_dimension_product(
 
 
 class EOVariableModel(BaseModel):
+    """
+    Pydantic model for variable validation
+    """
+
     dtype: Optional[str] = None
     dims: Optional[List[str]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
@@ -369,6 +405,10 @@ class EOVariableModel(BaseModel):
 
 
 class EOProductModel(BaseModel):
+    """
+    EOProduct pydantic model for validation
+    """
+
     product_type_regex: str = ".*"
     variables: Optional[Dict[str, "EOVariableModel"]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
@@ -384,6 +424,21 @@ def validate_product_against_model(
     out_anomalies: list[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Validate a product against its pydantic model
+
+    Parameters
+    ----------
+    product
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if model.product_type_regex != ".*":
         if product.product_type is None:
             append_to_anomalies(
@@ -414,7 +469,7 @@ def validate_product_against_model(
                     f"Variable {var.path} not found in model but is in {product.name}",
                     logger,
                 )
-    if mode == "EXACT" or mode == "AT_LEAST":
+    if mode in ("EXACT", "AT_LEAST"):
         if model.variables is not None:
             for var_path, var_constraint in model.variables.items():
                 if var_path not in var_list and var_constraint.required:
@@ -435,6 +490,21 @@ def validate_variable(
     out_anomalies: list[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Validate a variable against its model
+
+    Parameters
+    ----------
+    variable
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if model.dtype is not None and str(variable.dtype) != model.dtype:
         append_to_anomalies(
             out_anomalies,
@@ -492,6 +562,17 @@ def check_product_model_validity(
 
 
 def product_to_model(product: EOProduct) -> EOProductModel:
+    """
+    Generate a model from a product
+    Migh need some manual cleaning
+    Parameters
+    ----------
+    product
+
+    Returns
+    -------
+
+    """
     return EOProductModel(
         product_type_regex=product.product_type if product.product_type is not None else ".*",
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(product.attrs)},
@@ -504,11 +585,34 @@ def product_to_model(product: EOProduct) -> EOProductModel:
 
 
 def product_to_model_json_file(product: EOProduct, filepath: AnyPath) -> None:
+    """
+    Convert a product to a json model
+
+    Parameters
+    ----------
+    product
+    filepath
+
+    Returns
+    -------
+
+    """
     with filepath.open("w") as f:
         f.write(product_to_model(product).model_dump_json(indent=4, exclude_unset=True))
 
 
 def model_to_product(model: EOProductModel) -> EOProduct:
+    """
+    Generate a fake product from model
+
+    Parameters
+    ----------
+    model
+
+    Returns
+    -------
+
+    """
     attrs_to_use = {} if model.attrs is None else model.attrs
     result = EOProduct(
         product_type=model.product_type_regex,

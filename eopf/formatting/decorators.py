@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+decorators.py
+
+formatting decorators
+
+"""
 from functools import wraps
 from typing import Any, Callable, Optional, TypeVar
 
@@ -183,7 +189,7 @@ def formatable_func(fn: Callable[[Any], Any]) -> Any:
     def wrap(*args: Any, **kwargs: Any) -> Any:
         """Any function that received a path, url or key can be formatted"""
 
-        if not len(args) >= 1:
+        if len(args) < 1:
             raise FormattingDecoratorMissingUri("The decorated function does not contain a URI")
 
         # parse the path, which should always be the first argument

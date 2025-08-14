@@ -12,8 +12,17 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+
+abstract.py
+
+abstract classes definition for EOAccessors
+
+"""
+
 import enum
-from abc import abstractmethod
+from abc import ABC, abstractmethod
 from collections.abc import MutableMapping
 from types import TracebackType
 from typing import TYPE_CHECKING, Any, Iterator, Optional, Type
@@ -58,7 +67,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self.url = AnyPath.cast(url, **kwargs.get("storage_options", {}))
         self._status = AccessorStatus.CLOSE
         self._mode: OpeningMode = OpeningMode.OPEN
-        self._config: dict[str, Any] = dict()
+        self._config: dict[str, Any] = {}
         self._mask_and_scale = True
         self._kwargs = kwargs
         self._logger = EOLogging().get_logger("eopf.accessor.abstract")
@@ -78,7 +87,6 @@ class EOAccessor(MutableMapping[str, Any]):
             except AccessorNotOpenError:
                 # Caused by deletion caused by exceptions in the init issues.
                 self._status = AccessorStatus.CLOSE
-                pass
 
     def __delitem__(self, key: str) -> None:  # pragma: no cover
         raise NotImplementedError()
@@ -101,7 +109,6 @@ class EOAccessor(MutableMapping[str, Any]):
             except AccessorNotOpenError:
                 # Caused by deletion caused by exceptions in the init issues.
                 self._status = AccessorStatus.CLOSE
-                pass
 
     @abstractmethod
     def iter(self, path: str) -> Iterator[str]:
@@ -289,7 +296,7 @@ class EOAccessor(MutableMapping[str, Any]):
         self._mask_and_scale = newval
 
     @abstractmethod
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         """Update attrs in the store
 
         Parameters
@@ -342,7 +349,12 @@ class EOAccessor(MutableMapping[str, Any]):
             raise AccessorNotOpenError("Accessor must be opened before using it")
 
 
-class EOReadOnlyAccessor(EOAccessor):
+class EOReadOnlyAccessor(EOAccessor, ABC):
+    """
+    Read only version of accessor
+
+    """
+
     def __setitem__(self, k: str, v: "EOObject") -> None:
         raise NotImplementedError()
 
@@ -363,5 +375,5 @@ class EOReadOnlyAccessor(EOAccessor):
             raise NotImplementedError("Read only accessor, only ")
         return self
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()

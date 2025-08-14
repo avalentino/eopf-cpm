@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_product.py
+
+EOProduct implementation
+
+"""
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
@@ -46,14 +52,14 @@ from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
+from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
     from eopf.product.eo_validation import ValidationMode
+    from eopf.store.mapping_manager import EOPFAbstractMappingManager
 
 EOConfiguration().register_requested_parameter(
     "product__create_mask",
@@ -89,6 +95,19 @@ class EOProduct(EOGroup):
 
     @classmethod
     def init_product(cls, product_name: str, **kwargs: Any) -> "EOProduct":
+        """
+        Initialise a product
+
+        Parameters
+        ----------
+        product_name
+        kwargs
+
+        Returns
+        -------
+        A product
+
+        """
 
         product = EOProduct(product_name, **kwargs)
 
@@ -100,12 +119,13 @@ class EOProduct(EOGroup):
     def __init__(
         self,
         name: str,
+        parent: Optional[EOObject] = None,
+        *,
         attrs: Optional[MutableMapping[str, Any]] = None,
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         strict: bool = False,
-        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
-        parent: Optional["EOObject"] = None,
+        mapping_manager: Optional["EOPFAbstractMappingManager"] = None,
         eo_path: Optional["str"] = None,
         short_names: Optional[dict[str, str]] = None,
         **kwargs: Any,
@@ -126,9 +146,14 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         # Internal short_names, should not be modified by other function than the dedicated setter function,
         # that's why it's a mapping proxy
-        self.__short_names: Mapping[str, str] = MappingProxyType(dict())
+        self.__short_names: Mapping[str, str] = MappingProxyType({})
         self.eo_path: Optional[str] = eo_path
-        self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        if mapping_manager is None:
+            from eopf.store.mapping_manager import EOPFMappingManager
+
+            self._mapping_manager: "EOPFAbstractMappingManager" = EOPFMappingManager()
+        else:
+            self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
 
         # set user given short_names
@@ -180,12 +205,12 @@ class EOProduct(EOGroup):
             return False
 
         # Check if the EOProduct has the same EOGroup structure
-        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+        if list(self.keys()) != list(other.keys()):
             return False
 
         # Compare each EOGroup
-        for group_key in self.keys():
-            if self[group_key] != other[group_key]:
+        for group_key, group_ref in self.items():
+            if group_ref != other[group_key]:
                 return False
 
         return True
@@ -196,11 +221,11 @@ class EOProduct(EOGroup):
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             self.name,
-            copy.deepcopy(self.attrs),
-            self.product_type if self.product_type is not None else "",
-            self.processing_version if self.processing_version is not None else "",
-            self._strict,
-            self._mapping_manager,
+            attrs=copy.deepcopy(self.attrs),
+            product_type=self.product_type if self.product_type is not None else "",
+            processing_version=self.processing_version if self.processing_version is not None else "",
+            strict=self._strict,
+            mapping_manager=self._mapping_manager,
         )
         self.copy_tree(new_instance)
         memo[id(self)] = new_instance
@@ -248,10 +273,14 @@ class EOProduct(EOGroup):
 
         See Also
         --------
-        EOProduct.validate"""
-        from eopf.product import eo_product_validation
+        EOProduct.validate
+        """
+        # Mandatory lazy import for circular
+        from eopf.product import (
+            eo_product_validation,  # pylint: disable=import-outside-toplevel
+        )
 
-        flag, anomalies = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
+        flag, _ = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
         return flag
 
     def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
@@ -305,7 +334,7 @@ class EOProduct(EOGroup):
 
         Parameters
         ----------
-        inversion: str
+        intype : a product type
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
@@ -405,7 +434,12 @@ class EOProduct(EOGroup):
         self._populate_asset_with_shortnames()
 
     def update_short_names(self) -> None:
-        # update shortnames from variables
+        """
+         update shortnames from variables
+        Returns
+        -------
+
+        """
         updated = dict(self.__short_names)
         updated.update(EOProduct._get_short_names_from_variables(self))
         self.__short_names = MappingProxyType(updated)
@@ -426,37 +460,37 @@ class EOProduct(EOGroup):
         short names dictionary dict[str, str]
         """
 
-        eop_short_names: dict[str, str] = dict()
+        eop_short_names: dict[str, str] = {}
         if product_type not in ["", " ", "\x00"]:
-
-            mapping_short_names = self._mapping_manager.parse_shortnames(
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-            if mapping_short_names is None:
-                self._logger.warning(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
+            if self._mapping_manager is not None:
+                mapping_short_names = self._mapping_manager.parse_shortnames(
+                    product_type=product_type,
+                    processing_version=processing_version,
                 )
-                warn(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
-                )
-                return eop_short_names
+                if mapping_short_names is None:
+                    self._logger.warning(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    warn(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    return eop_short_names
 
-            if self.eo_path is None or self.eo_path == "/":
-                for short_name, abs_path in mapping_short_names:
-                    eop_short_names[short_name] = abs_path
-            else:
-                eop_path = PurePosixPath(self.eo_path)
-                for short_name, abs_path in mapping_short_names:
-                    try:
-                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
-                        eop_short_names[short_name] = str(rel_path)
-                    except ValueError:
-                        pass
+                if self.eo_path is None or self.eo_path == "/":
+                    for short_name, abs_path in mapping_short_names:
+                        eop_short_names[short_name] = abs_path
+                else:
+                    eop_path = PurePosixPath(self.eo_path)
+                    for short_name, abs_path in mapping_short_names:
+                        try:
+                            rel_path = PurePosixPath(abs_path).relative_to(eop_path)
+                            eop_short_names[short_name] = str(rel_path)
+                        except ValueError:
+                            pass
 
         return eop_short_names
 
@@ -476,7 +510,7 @@ class EOProduct(EOGroup):
 
     @staticmethod
     def _get_short_names_from_variables(group: EOGroup) -> dict[str, str]:
-        short_names = dict()
+        short_names = {}
         for _, var in group.variables:
             if SHORT_NAME in var.attrs:
                 short_names[str(var.attrs[SHORT_NAME])] = var.path
@@ -514,7 +548,7 @@ class EOProduct(EOGroup):
         # Note that this will remove any external asset !!!
         # But this should not happen
         invalid_shortnames = []
-        for asset_key, asset_value in asset_dic.items():
+        for asset_key in asset_dic:
             if asset_key not in short_names.keys():
                 invalid_shortnames.append(asset_key)
         for invalid in invalid_shortnames:
@@ -523,14 +557,13 @@ class EOProduct(EOGroup):
             asset_dic[shortname_key] = {"href": shortname_value, "title": shortname_key}
 
     def _declare_as_product(self) -> None:
-        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
+        self._attrs.setdefault("other_metadata", {}).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
 
     # docstr-coverage: inherited
     def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")
-        else:
-            return super()._add_local_variable(name, data, **kwargs)
+        return super()._add_local_variable(name, data, **kwargs)
 
     def _init_similar(self) -> "EOProduct":
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
@@ -584,7 +617,7 @@ class EOProduct(EOGroup):
         # Ensuring self.attrs is of type Dict[Hashable, Any]
         if not isinstance(self.attrs, dict):
             raise TypeError("self.attrs must be a dictionary")
-        dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
+        dt.attrs = dict(self.attrs.items())  # Creating a new dictionary of type Dict[Hashable, Any]
 
         for obj in self.walk():
             if isinstance(obj, EOVariable) and obj.data is not None:
@@ -595,7 +628,7 @@ class EOProduct(EOGroup):
             if not isinstance(obj.attrs, dict):
                 raise TypeError("obj.attrs must be a dictionary")
             dt[str(obj.path)].attrs.update(
-                {k: v for k, v in obj.attrs.items()},
+                dict(obj.attrs.items()),
             )  # Ensuring obj.attrs is of type Dict[Hashable, Any]
 
         # temporary fix see issue 608

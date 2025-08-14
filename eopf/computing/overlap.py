@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+overlap.py
+
+Xarray map overlap implementation as it s not yet provided in xarray
+
+"""
 import functools
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any, Hashable, TypeVar
@@ -29,6 +35,17 @@ def _get_dask_depth_or_boundary(
     depth_or_boundary: Any | Mapping[Hashable, Any],
     obj: T_Xarray,
 ) -> Any | Mapping[Hashable, Any]:
+    """
+    Get the dask boundaries corresponding to dims
+    Parameters
+    ----------
+    depth_or_boundary
+    obj
+
+    Returns
+    -------
+
+    """
     if not isinstance(depth_or_boundary, dict):
         return depth_or_boundary
 
@@ -44,6 +61,20 @@ def _apply_dask_array_overlap_func(
     boundary: Any | Mapping[Hashable, Any],
     add_coords: bool = True,
 ) -> T_Xarray:
+    """
+    Apply the dask function with overap
+    Parameters
+    ----------
+    func
+    obj
+    depth
+    boundary
+    add_coords
+
+    Returns
+    -------
+
+    """
     if obj.chunks is None:
         raise ValueError("Object is not chunked.")
 

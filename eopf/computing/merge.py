@@ -1,3 +1,25 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+merge.py
+
+Merging tool to merge multiple xarray zarr datasets
+
+For example S2 L1C tiles
+
+"""
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypedDict
@@ -8,6 +30,7 @@ from xarray import Dataset, DataTree, open_datatree
 
 from eopf import EOLogging
 from eopf.computing.merge_attributes import fun_combine_attrs, recompute_attributes
+from eopf.exceptions.errors import MergingError
 
 if TYPE_CHECKING:
     from xarray.core.datatree import DatasetView
@@ -241,7 +264,7 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
                 coords="minimal",
             )
             if not isinstance(ds_combined, Dataset):
-                raise Exception("")
+                raise MergingError("Combined data is not an Xarray dataset")
             datasets.append(ds_combined)
         ds = xr.merge(datasets, **merge_kwargs)
 
@@ -306,19 +329,19 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
     for group, ds_tile in dt_tile.to_dict().items():
         if group in GROUPS_TO_SKIP:
             if group in dt.groups:
-                raise Exception("")
+                raise MergingError(f"{group} is already in the dataset")
             continue
 
         # Variables
         ds: DatasetView = dt[group].dataset
         if not set(ds.dims) == set(ds_tile.dims):
-            raise Exception("")
+            raise MergingError("Dataset dims doesn't match tile dims")
 
         if not set(ds.coords) == set(ds_tile.coords):
-            raise Exception("")
+            raise MergingError("Dataset coordinates doesn't match tile coordinates")
 
         if not set(ds.data_vars) == set(ds_tile.data_vars) - set(OPEN_DATASET_KWARGS["drop_variables"]):
-            raise Exception("")
+            raise MergingError("Data vars are not aligned")
 
         # Resolution
         _sanity_check_resolution(ds, group)
@@ -331,14 +354,14 @@ def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
     ds_attrs_attrs_cons = {k: v for k, v in ds.attrs.items() if k not in INCONSISTENT_ATTRS}
     to_compare = {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
     if not ds_attrs_attrs_cons == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
-        raise Exception(f"{ds_attrs_attrs_cons } != {to_compare} ")
+        raise MergingError(f"{ds_attrs_attrs_cons} != {to_compare} ")
     for var, da in ds.variables.items():
         da_tile = ds_tile[var]
         if not da.dtype == da_tile.dtype:
-            raise Exception("")
+            raise MergingError("Dtype doesn't match")
         da_attrs_attrs_cons = {k: v for k, v in da.attrs.items() if k not in INCONSISTENT_ATTRS}
         if not da_attrs_attrs_cons == {k: v for k, v in da_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
-            raise Exception("")
+            raise MergingError("Inconsistent attributes")
 
 
 def _sanity_check_resolution(ds: "DatasetView", group: str) -> None:
@@ -349,7 +372,7 @@ def _sanity_check_resolution(ds: "DatasetView", group: str) -> None:
             (delta,) = set(ds[dim].diff(dim).values)
             digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
             if not delta == int(digits):
-                raise Exception("")
+                raise MergingError("Resolution doesn't match")
 
 
 def sanity_check(input_dir: str, dt: DataTree | None = None) -> None:

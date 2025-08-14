@@ -119,6 +119,7 @@ class EOZarrStore(EOProductStore):
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
         self._delayed_consolidate: bool = False
+        self._consolidate_subgroups: bool = True
         self._compressor: Any = None
         self._read_zarr_kwargs: dict[str, Any] = dict()
         self._write_zarr_kwargs: dict[str, Any] = dict()
@@ -127,6 +128,7 @@ class EOZarrStore(EOProductStore):
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
+        self._group_metadata_cache: Optional[dict[str, dict[str, Any]]] = None
         self.LOGGER = EOLogging().get_logger("eopf.store.zarr")
         if mask_and_scale is None:
             eopf_config = EOConfiguration()
@@ -255,6 +257,7 @@ class EOZarrStore(EOProductStore):
         mode: OpeningMode | str = OpeningMode.OPEN,
         delayed_writing: bool = True,
         delayed_consolidate: bool = False,
+        consolidate_subgroups: bool = True,
         chunking: Optional[Chunk] = None,
         compressor: Any = DEFAULT_COMPRESSOR,
         **kwargs: Any,
@@ -321,6 +324,7 @@ class EOZarrStore(EOProductStore):
             self._delayed_writing = delayed_writing
             # Can only be activated if delayed_writing is also on
             self._delayed_consolidate = delayed_consolidate and delayed_writing
+            self._consolidate_subgroups = consolidate_subgroups
             self._compressor = compressor
 
             # get xarray to_zarr kwargs
@@ -368,6 +372,61 @@ class EOZarrStore(EOProductStore):
             dask_utils.cancel_futures(self._futures_list)
             self._futures_list = []
         self._consolidate_list = []
+
+    def _get_group_metadata_for_path(self, group_path: str) -> dict[str, Any]:
+        """
+        Get group metadata for a specific path from the mapping configuration.
+
+        Parameters
+        ----------
+        group_path : str
+            The group path (e.g., "/measurements/reflectance/r10m")
+
+        Returns
+        -------
+        dict[str, Any]
+            Metadata for the group, or empty dict if not found
+        """
+        if self._group_metadata_cache is None:
+            # Try to get group metadata from mapping manager
+            # First try with S02MSIL1C as default for Sentinel-2 like structures
+            try:
+                self._group_metadata_cache = self._mapping_manager.get_group_metadata(
+                    product_type="S02MSIL1C",
+                    processing_version="05.00",
+                )
+                if self._group_metadata_cache is None:
+                    self._group_metadata_cache = {}
+            except Exception as e:
+                self.LOGGER.debug(f"Could not retrieve group metadata: {e}")
+                self._group_metadata_cache = {}
+
+        # Normalize path (ensure it starts with /)
+        if not group_path.startswith("/"):
+            group_path = "/" + group_path
+
+        return self._group_metadata_cache.get(group_path, {})
+
+    def _apply_group_metadata(self, eo_obj: EOGroup | EOProduct, group_path: str) -> None:
+        """
+        Apply group metadata to an EOGroup or EOProduct.
+
+        Parameters
+        ----------
+        eo_obj : EOGroup | EOProduct
+            The object to apply metadata to
+        group_path : str
+            The path of the group in the zarr structure
+        """
+        group_metadata = self._get_group_metadata_for_path(group_path)
+
+        if group_metadata:
+            # Apply metadata to the object's attributes
+            for key, value in group_metadata.items():
+                if key not in eo_obj.attrs:  # Don't overwrite existing attributes
+                    eo_obj.attrs[key] = value
+
+            self.LOGGER.debug(f"Applied group metadata to {group_path}: {list(group_metadata.keys())}")
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
@@ -581,8 +640,17 @@ class EOZarrStore(EOProductStore):
                 if coord_name not in coords_vars:
                     coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
 
+        # Apply group metadata if available
+        current_group_path = ""
+        if sub_group_prefix:
+            current_group_path = "/" + sub_group_prefix.strip("/")
+
+        # Create a copy of the eo_obj to apply metadata without modifying the original
+        eo_obj_with_metadata = copy.deepcopy(eo_obj)
+        self._apply_group_metadata(eo_obj_with_metadata, current_group_path)
+
         # create xarray dataset with data and coords
-        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj_with_metadata.attrs)
 
         # Handle the APPEND mode
         if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():

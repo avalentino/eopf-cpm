@@ -16,6 +16,199 @@
         "y": 305,
         "x": 305
     },
+    "group_metadata": {
+        "/measurements": {
+            "description": "Measurement data groups",
+            "measurement_types": [
+                "reflectance"
+            ],
+            "eopf_group_type": "measurement_container",
+            "long_name": "Earth observation measurement data container"
+        },
+        "/measurements/reflectance": {
+            "description": "Top-of-Atmosphere reflectance measurements",
+            "measurement_type": "reflectance",
+            "resolution_groups": [
+                "r10m",
+                "r20m",
+                "r60m"
+            ],
+            "eopf_group_type": "measurement_group",
+            "long_name": "Sentinel-2 MSI Top-of-Atmosphere reflectance measurements",
+            "processing_level": "L1C",
+            "units": "digital_counts"
+        },
+        "/measurements/reflectance/r10m": {
+            "description": "10m resolution bands (Blue, Green, Red, NIR)",
+            "resolution": "10m",
+            "resolution_meters": 10,
+            "expected_bands": [
+                "b02",
+                "b03",
+                "b04",
+                "b08"
+            ],
+            "band_descriptions": {
+                "b02": "Blue (490 nm)",
+                "b03": "Green (560 nm)",
+                "b04": "Red (665 nm)",
+                "b08": "NIR (842 nm)"
+            },
+            "eopf_group_type": "resolution_group",
+            "long_name": "10-meter resolution spectral bands",
+            "spatial_resolution": "10m"
+        },
+        "/measurements/reflectance/r20m": {
+            "description": "20m resolution bands (Red Edge, SWIR)",
+            "resolution": "20m",
+            "resolution_meters": 20,
+            "expected_bands": [
+                "b05",
+                "b06",
+                "b07",
+                "b8a",
+                "b11",
+                "b12"
+            ],
+            "band_descriptions": {
+                "b05": "Red Edge 1 (705 nm)",
+                "b06": "Red Edge 2 (740 nm)",
+                "b07": "Red Edge 3 (783 nm)",
+                "b8a": "NIR Narrow (865 nm)",
+                "b11": "SWIR 1 (1610 nm)",
+                "b12": "SWIR 2 (2190 nm)"
+            },
+            "eopf_group_type": "resolution_group",
+            "long_name": "20-meter resolution spectral bands",
+            "spatial_resolution": "20m"
+        },
+        "/measurements/reflectance/r60m": {
+            "description": "60m resolution bands (Coastal, Water Vapour, Cirrus)",
+            "resolution": "60m",
+            "resolution_meters": 60,
+            "expected_bands": [
+                "b01",
+                "b09",
+                "b10"
+            ],
+            "band_descriptions": {
+                "b01": "Coastal Aerosol (443 nm)",
+                "b09": "Water Vapour (940 nm)",
+                "b10": "Cirrus (1375 nm)"
+            },
+            "eopf_group_type": "resolution_group",
+            "long_name": "60-meter resolution spectral bands",
+            "spatial_resolution": "60m"
+        },
+        "/conditions": {
+            "description": "Observation and environmental conditions",
+            "eopf_group_type": "conditions_container",
+            "long_name": "Observation and environmental conditions data"
+        },
+        "/conditions/geometry": {
+            "description": "Geometric observation conditions",
+            "eopf_group_type": "geometry_group",
+            "long_name": "Solar and viewing geometry information"
+        },
+        "/conditions/meteorology": {
+            "description": "Meteorological conditions",
+            "eopf_group_type": "meteorology_container",
+            "long_name": "Meteorological and atmospheric conditions"
+        },
+        "/conditions/meteorology/ecmwf": {
+            "description": "ECMWF meteorological data",
+            "eopf_group_type": "meteorology_group",
+            "long_name": "European Centre for Medium-Range Weather Forecasts data",
+            "data_source": "ECMWF"
+        },
+        "/conditions/meteorology/cams": {
+            "description": "CAMS atmospheric composition data",
+            "eopf_group_type": "meteorology_group",
+            "long_name": "Copernicus Atmosphere Monitoring Service data",
+            "data_source": "CAMS"
+        },
+        "/conditions/mask": {
+            "description": "Observation condition masks",
+            "eopf_group_type": "mask_container",
+            "long_name": "Observation condition and classification masks"
+        },
+        "/conditions/mask/l1c_classification": {
+            "description": "L1C cloud classification masks",
+            "eopf_group_type": "mask_group",
+            "long_name": "Level-1C cloud classification masks"
+        },
+        "/conditions/mask/l1c_classification/r60m": {
+            "description": "60m resolution classification masks",
+            "resolution": "60m",
+            "resolution_meters": 60,
+            "eopf_group_type": "resolution_group",
+            "long_name": "60-meter resolution classification masks",
+            "spatial_resolution": "60m"
+        },
+        "/conditions/mask/detector_footprint": {
+            "description": "Detector footprint masks",
+            "eopf_group_type": "mask_group",
+            "long_name": "MSI detector footprint identification masks"
+        },
+        "/conditions/mask/detector_footprint/r10m": {
+            "description": "10m resolution detector footprint masks",
+            "resolution": "10m",
+            "resolution_meters": 10,
+            "eopf_group_type": "resolution_group",
+            "long_name": "10-meter resolution detector footprint masks",
+            "spatial_resolution": "10m"
+        },
+        "/conditions/mask/detector_footprint/r20m": {
+            "description": "20m resolution detector footprint masks",
+            "resolution": "20m",
+            "resolution_meters": 20,
+            "eopf_group_type": "resolution_group",
+            "long_name": "20-meter resolution detector footprint masks",
+            "spatial_resolution": "20m"
+        },
+        "/conditions/mask/detector_footprint/r60m": {
+            "description": "60m resolution detector footprint masks",
+            "resolution": "60m",
+            "resolution_meters": 60,
+            "eopf_group_type": "resolution_group",
+            "long_name": "60-meter resolution detector footprint masks",
+            "spatial_resolution": "60m"
+        },
+        "/quality": {
+            "description": "Data quality information",
+            "eopf_group_type": "quality_container",
+            "long_name": "Data quality assessment information"
+        },
+        "/quality/mask": {
+            "description": "Quality assessment masks",
+            "eopf_group_type": "quality_group",
+            "long_name": "Per-pixel quality assessment masks"
+        },
+        "/quality/mask/r10m": {
+            "description": "10m resolution quality masks",
+            "resolution": "10m",
+            "resolution_meters": 10,
+            "eopf_group_type": "resolution_group",
+            "long_name": "10-meter resolution quality masks",
+            "spatial_resolution": "10m"
+        },
+        "/quality/mask/r20m": {
+            "description": "20m resolution quality masks",
+            "resolution": "20m",
+            "resolution_meters": 20,
+            "eopf_group_type": "resolution_group",
+            "long_name": "20-meter resolution quality masks",
+            "spatial_resolution": "20m"
+        },
+        "/quality/mask/r60m": {
+            "description": "60m resolution quality masks",
+            "resolution": "60m",
+            "resolution_meters": 60,
+            "eopf_group_type": "resolution_group",
+            "long_name": "60-meter resolution quality masks",
+            "spatial_resolution": "60m"
+        }
+    },
     "data_mapping": [
         {
             "source_path": "@#find{'product_url': '<URL>','pattern':'GRANULE/.*/MTD_TL.xml'}#@",

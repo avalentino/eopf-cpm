@@ -148,7 +148,12 @@ class EOProduct(EOGroup):
         # that's why it's a mapping proxy
         self.__short_names: Mapping[str, str] = MappingProxyType({})
         self.eo_path: Optional[str] = eo_path
-        self._mapping_manager = mapping_manager
+        if mapping_manager is None:
+            from eopf.store.mapping_manager import EOPFMappingManager
+
+            self._mapping_manager: "EOPFAbstractMappingManager" = EOPFMappingManager()
+        else:
+            self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
 
         # set user given short_names

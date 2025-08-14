@@ -733,7 +733,7 @@ class EOZarrStore(EOProductStore):
         -------
 
         """
-        raise NotImplementedError()
+        return super().write_attrs(group_path, attrs)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """

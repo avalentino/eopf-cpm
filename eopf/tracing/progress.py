@@ -76,9 +76,9 @@ class EOProgress:
 
     def __init__(self) -> None:
         self._step_start_time: datetime = datetime.now()
-        self._max_progress: int
-        self._bar_width: int
-        self._report_path: str
+        self._max_progress: int = 100
+        self._bar_width: int = 100
+        self._report_path: str = "./eopf/tracing/progress.log"
         self._cfg_set: bool = False
         self._progress: int = 0
         self._start_time = datetime.now()
@@ -92,6 +92,7 @@ class EOProgress:
             raise ProgressConfigurationError(
                 "Do register_requested_parameter the configuration before using the EOProgress",
             )
+        self._progress = 0
         self._draw_progress_bar()
         open(self._report_path, "w", encoding="utf-8").close()
         self._start_time = datetime.now()

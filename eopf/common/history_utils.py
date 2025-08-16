@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
+from warnings import warn
 
 from eopf import EOContainer, EOProduct, __version__
 from eopf.common.constants import (
@@ -26,6 +27,8 @@ from eopf.exceptions.errors import (
     ProcessingHistoryInvalidLevel,
     ProcessingHistoryMissingLevels,
 )
+from eopf.exceptions.warnings import ProcessingHistoryWarning
+from eopf.logging import EOLogging
 
 EOConfiguration().register_requested_parameter(
     "general__facility",
@@ -39,6 +42,8 @@ EOConfiguration().register_requested_parameter(
     False,
     description="Name of the Application",
 )
+
+_logger = EOLogging().get_logger("eopf.common.history_utils")
 
 
 def init_history_entry(
@@ -251,26 +256,6 @@ def extend_history(
     _extend_history(root_eoobj, new_entry, new_level)
 
 
-def get_last_entry_from_history(eop: EOProduct) -> Optional[Dict[str, Any]]:
-    """
-    Retrieve the latest processing history from the highest level
-
-    Parameters
-    ----------
-    eop: EOProduct
-
-    Returns
-    -------
-    Optional[Dict[str, Any]]
-    """
-
-    if PROCESSING_HISTORY_ATTR not in eop.attrs.keys():
-        return None
-    levels = [k for k in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
-    highest_level = levels[-1]
-    return eop.attrs[PROCESSING_HISTORY_ATTR][highest_level][-1]
-
-
 def add_eopf_cpm_entry_to_history(
     root_eoobj: EOProduct | EOContainer,
     inputs: List[str],
@@ -307,3 +292,121 @@ def add_eopf_cpm_entry_to_history(
     cpm_history_entry[PROCESSING_HISTORY_INPUTS_FIELD] = inputs
     cpm_history_entry[PROCESSING_HISTORY_OUTPUTS_FIELD] = outputs
     extend_history(root_eoobj, cpm_history_entry)
+
+
+def _get_eop_history(
+    eop: EOProduct,
+    level_id: Optional[str | int] = None,
+    entry_id: Optional[str | int] = None,
+) -> Optional[Dict[str, List[dict[str, Any]]] | List[dict[str, Any]] | dict[str, Any]]:
+    """
+    Retrieve entire processing history, level or entry from an EOProduct
+
+    Note
+    ----
+    The level id can be an index or the exact name
+    The entry id can be the name of the processor or an index
+    When providing an entry id it is mandatory to provide an level id
+
+    Parameters
+    ----------
+    eop: EOProduct
+    level_id: Optional[str|int]
+    entry_id: Optional[str|int]
+
+    Warnings
+    --------
+    ProcessingHistoryWarning
+
+    Returns
+    -------
+    None
+    """
+
+    if PROCESSING_HISTORY_ATTR not in eop.attrs:
+        msg = f"No processing history under EOProduct: {eop.name}"
+        warn(msg, ProcessingHistoryWarning)
+        _logger.warning(msg)
+        return None
+
+    if level_id is None:
+        return eop.attrs[PROCESSING_HISTORY_ATTR]
+
+    try:
+        level_entries: list[Dict[str, Any]]
+        if isinstance(level_id, int):
+            existing_levels = [level for level in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
+            level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][existing_levels[level_id]]
+        else:
+            level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][level_id]
+    except Exception as err:
+        msg = f"Level: {str(level_id)} not present under EOProduct: {eop.name}, see error: {err}"  # noqa: E501
+
+        warn(msg, ProcessingHistoryWarning)
+        _logger.warning(msg)
+        return None
+
+    if entry_id is None:
+        return level_entries
+
+    try:
+        entry: Dict[str, Any]
+        if isinstance(entry_id, str):
+            for entry in level_entries:
+                # we suppose the processors are unique, thus we retrieve only the first occurence
+                if entry[PROCESSING_HISTORY_PROCESSOR_FIELD] == entry_id:
+                    return entry
+            msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name} processing history level: {level_id}"  # noqa: E501
+            warn(msg, ProcessingHistoryWarning)
+            _logger.warning(msg)
+            return None
+        else:
+            return level_entries[entry_id]
+
+    except Exception as err:
+        msg = f"No processor with id: {str(entry_id)} is present under EOProduct: {eop.name} processing history level: {str(level_id)}, see error: {err}"  # noqa: E501
+        warn(msg, ProcessingHistoryWarning)
+        _logger.warning(msg)
+        return None
+
+    msg = f"Something whent wrong in finding processing history for EOProduct: {eop.name} processing history level: {str(level_id)} entry_id: {str(entry_id)}"  # noqa: E501
+    warn(msg, ProcessingHistoryWarning)
+    _logger.warning(msg)
+    return None
+
+
+def get_history(
+    root_eoobj: EOProduct | EOContainer,
+    level_id: Optional[str | int] = None,
+    entry_id: Optional[str | int] = None,
+    eop_id: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    from copy import deepcopy
+
+    result: Dict[str, Any] = dict()
+    if isinstance(root_eoobj, EOProduct):
+        eop_res = _get_eop_history(root_eoobj, level_id, entry_id)
+        result = {"/": eop_res}
+    else:
+        for child_eoobj_path in root_eoobj:
+            eoc_res = get_history(root_eoobj[child_eoobj_path], level_id, entry_id)
+            if eoc_res is not None:
+                for k, v in eoc_res.items():
+                    abs_path = child_eoobj_path + "/" + root_eoobj.name
+                    result[abs_path] = v
+
+    none_filtered_product: Dict[str, Any] = dict()
+    for k, v in result.items():
+        if v is not None:
+            none_filtered_product[k] = v
+
+    product_filtered_result: Dict[str, Any] = deepcopy(none_filtered_product)
+    if eop_id is not None:
+        for k, v in result.items():
+            if eop_id not in k:
+                product_filtered_result.pop(k)
+
+    if len(product_filtered_result) == 0:
+        return None
+    else:
+        return product_filtered_result

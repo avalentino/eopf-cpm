@@ -89,3 +89,7 @@ class IgnoredAttribute(Warning):
 
 class EOSafeStoreWarning(Warning):
     """Warnings raised by the EOSafeStore"""
+
+
+class ProcessingHistoryWarning(Warning):
+    """Warnings raised when playing with processing history"""

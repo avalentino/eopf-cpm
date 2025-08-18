@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import datetime, timezone
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
@@ -44,6 +45,21 @@ EOConfiguration().register_requested_parameter(
 )
 
 _logger = EOLogging().get_logger("eopf.common.history_utils")
+
+
+def str_to_isoutc(time: str) -> datetime:
+    """
+    Convert string to iso datetime with utc timezone
+
+    Parameters
+    ----------
+    time: str
+
+    Returns
+    -------
+    datetime
+    """
+    return datetime.fromisoformat(time).replace(tzinfo=timezone.utc)
 
 
 def init_history_entry(
@@ -124,13 +140,13 @@ def _extend_eop_history(
 
     if len(existing_levels) == 0:
         # in case this is the first entry in the processing history
-        last_entry_time = datetime.strptime(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER, PROCESSING_HISTORY_TIME_FORMAT)
+        last_entry_time = str_to_isoutc(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
     else:
         existing_last_level = existing_levels[-1]
         last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
-        last_entry_time = datetime.strptime(last_entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
+        last_entry_time = str_to_isoutc(last_entry[PROCESSING_HISTORY_TIME_FIELD])
 
-    new_entry_time = datetime.strptime(new_entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
+    new_entry_time = str_to_isoutc(new_entry[PROCESSING_HISTORY_TIME_FIELD])
 
     if new_entry_time >= last_entry_time:
         eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend].append(new_entry)
@@ -167,7 +183,7 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
             return False, message
 
     try:
-        datetime.strptime(entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
+        str_to_isoutc(entry[PROCESSING_HISTORY_TIME_FIELD])
     except Exception as err:
         message = f"{PROCESSING_HISTORY_TIME_FIELD} can not be converted to datetime due to: {err}"
         return False, message
@@ -320,7 +336,7 @@ def _get_eop_history(
 
     Returns
     -------
-    None
+    Optional[Dict[str, List[dict[str, Any]]] | List[dict[str, Any]] | dict[str, Any]]
     """
 
     if PROCESSING_HISTORY_ATTR not in eop.attrs:
@@ -381,7 +397,28 @@ def get_history(
     entry_id: Optional[str | int] = None,
     eop_id: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
-    from copy import deepcopy
+    """
+    Retrieve entire processing history, level or entry from an EOProduct or EOContainer
+
+    Note
+    ----
+    The level id can be an index or the exact name
+    The entry id can be the name of the processor or an index
+    The eop id can be any part of the path (as str) to the EOProduct inside the EOContainer
+    When providing an entry id it is mandatory to provide an level id
+
+    Parameters
+    ----------
+    eop: EOProduct
+    level_id: Optional[str|int]
+    entry_id: Optional[str|int]
+    eop_id: Optional[str] = None,
+
+
+    Returns
+    -------
+    Optional[Dict[str, Any]]
+    """
 
     result: Dict[str, Any] = dict()
     if isinstance(root_eoobj, EOProduct):
@@ -395,11 +432,13 @@ def get_history(
                     abs_path = child_eoobj_path + "/" + root_eoobj.name
                     result[abs_path] = v
 
+    # remove None results
     none_filtered_product: Dict[str, Any] = dict()
     for k, v in result.items():
         if v is not None:
             none_filtered_product[k] = v
 
+    # remove results according to eop_id
     product_filtered_result: Dict[str, Any] = deepcopy(none_filtered_product)
     if eop_id is not None:
         for k, v in result.items():

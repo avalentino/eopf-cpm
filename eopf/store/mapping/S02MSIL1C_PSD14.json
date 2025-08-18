@@ -2687,62 +2687,73 @@
         "template_name": "S02MSIL1C_MTD_TL.xml"
     },
     "processing_history": {
-        "Level-0 Product": {
-            "type": "Text(Level-0 Product)",
-            "processor": "Text(L0 processor)",
-            "version": "Text(???)",
-            "facility": "Text(ESA)",
-            "inputs": "Text(Downlinked Data)",
-            "outputs": "Text(S02MSIL0__etc)"
-        },
-        "Level-1A Product": {
-            "type": "Text(Level-1A Product)",
-            "processor": "Text(Sentinel-2 IPF)",
-            "version": "Text(???)",
-            "facility": "Text(ESA)",
-            "adfs": [
-                "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
-            ],
-            "inputs": "Text(S02MSIL0__etc)",
-            "outputs": "Text(S02MSIL1A_etc)"
-        },
-        "Level-1B Product": {
-            "type": "Text(Level-1B Product)",
-            "processor": "Text(Sentinel-2 IPF)",
-            "version": "Text(???)",
-            "facility": "Text(ESA)",
-            "adfs": [
-                "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
-            ],
-            "inputs": "Text(S02MSIL1A_etc)",
-            "outputs": "Text(S02MSIL1B_etc)"
-        },
-        "Level-1C Product": {
-            "type": "Text(Level-1C Product)",
-            "processor": "Text(Sentinel-2 IPF)",
-            "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
-            "time": "n1:General_Info/Product_Info/GENERATION_TIME",
-            "facility": "Text(ESA)",
-            "adfs": [
-                "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
-            ],
-            "inputs": "Text(S02MSIL1B_etc)",
-            "outputs": "Text(S02MSIL1C_etc)"
-        }
+        "Level-0 Product": [
+            {
+                "type": "Text(Level-0 Product)",
+                "processor": "Text(L0 processor)",
+                "version": "Text(???)",
+                "facility": "Text(ESA)",
+                "inputs": "Text(Downlinked Data)",
+                "outputs": "Text(S02MSIL0__etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1A Product": [
+            {
+                "type": "Text(Level-1A Product)",
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(???)",
+                "facility": "Text(ESA)",
+                "adfs": [
+                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
+                    "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
+                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
+                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
+                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
+                    "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
+                ],
+                "inputs": "Text(S02MSIL0__etc)",
+                "outputs": "Text(S02MSIL1A_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1B Product": [
+            {
+                "type": "Text(Level-1B Product)",
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "Text(???)",
+                "facility": "Text(ESA)",
+                "adfs": [
+                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
+                    "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
+                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
+                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
+                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
+                    "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
+                ],
+                "inputs": "Text(S02MSIL1A_etc)",
+                "outputs": "Text(S02MSIL1B_etc)",
+                "time": "1970-01-01T00:00:00.000000Z"
+            }
+        ],
+        "Level-1C Product": [
+            {
+                "type": "Text(Level-1C Product)",
+                "processor": "Text(Sentinel-2 IPF)",
+                "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
+                "time": "n1:General_Info/Product_Info/GENERATION_TIME",
+                "facility": "Text(ESA)",
+                "adfs": [
+                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
+                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
+                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
+                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF"
+                ],
+                "adfs2": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
+                "adfs3": "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)",
+                "inputs": "Text(S02MSIL1B_etc)",
+                "outputs": "Text(S02MSIL1C_etc)"
+            }
+        ]
     }
 }

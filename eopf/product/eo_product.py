@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import copy
-from datetime import datetime
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import (
@@ -41,7 +40,7 @@ from eopf.common.constants import (
     EOPRODUCT_CATEGORY,
     PROCESSING_HISTORY_ATTR,
     PROCESSING_HISTORY_TIME_FIELD,
-    PROCESSING_HISTORY_TIME_FORMAT,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
@@ -390,62 +389,69 @@ class EOProduct(EOGroup):
         -------
         Dict[str, List[Dict[str, str]]]
         """
+        try:
+            # sort the entries in each level
+            for level in sorted(processing_history.keys()):
 
-        # sort the entries in each level
-        for level in sorted(processing_history.keys()):
-            sorted_entries: list[Dict[str, Any]] = sorted(
-                processing_history[level],
-                key=lambda entry: datetime.strptime(
-                    entry[PROCESSING_HISTORY_TIME_FIELD],
-                    PROCESSING_HISTORY_TIME_FORMAT,
-                ),
-            )
-            processing_history[level] = sorted_entries
+                # make sure the time fieled is defined
+                # to be able to sort entries
+                for entry in processing_history[level]:
+                    if PROCESSING_HISTORY_TIME_FIELD not in entry:
+                        entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
 
-        # sort the levels
-        # buble sort algorithm should be optimum since I expect the levels to be sorted
-        # as there should be not that many levels and the should require few swappings
-        sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
-        levels_sorted = False
-        levels = [level for level in processing_history.keys()]
-        nb_levels = len(levels)
-        max_cycles = 100
-        cycle_index = 0
-        while levels_sorted is False and cycle_index < max_cycles:
-            cur_level_index = 1
-            levels_sorted = True
-            while cur_level_index < nb_levels:
-                prev_level_index = cur_level_index - 1
-                cur_level = levels[cur_level_index]
-                prev_level = levels[prev_level_index]
-                cur_level_start_time = datetime.strptime(
-                    processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
-                    PROCESSING_HISTORY_TIME_FORMAT,
+                from eopf.common.history_utils import str_to_isoutc
+
+                # sort the entries
+                sorted_entries: list[Dict[str, Any]] = sorted(
+                    processing_history[level],
+                    key=lambda entry: str_to_isoutc(entry[PROCESSING_HISTORY_TIME_FIELD]),
                 )
-                prev_level_end_time = datetime.strptime(
-                    processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
-                    PROCESSING_HISTORY_TIME_FORMAT,
+                processing_history[level] = sorted_entries
+
+            # sort the levels
+            # buble sort algorithm should be optimum since I expect the levels to be sorted
+            # as there should be not that many levels and the should require few swappings
+            sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
+            levels_sorted = False
+            levels = [level for level in processing_history.keys()]
+            nb_levels = len(levels)
+            max_cycles = 100
+            cycle_index = 0
+            while levels_sorted is False and cycle_index < max_cycles:
+                cur_level_index = 1
+                levels_sorted = True
+                while cur_level_index < nb_levels:
+                    prev_level_index = cur_level_index - 1
+                    cur_level = levels[cur_level_index]
+                    prev_level = levels[prev_level_index]
+                    cur_level_start_time = str_to_isoutc(
+                        processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
+                    )
+                    prev_level_end_time = str_to_isoutc(
+                        processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
+                    )
+                    # a time frame for a level should not overlap other level time frames
+                    if cur_level_start_time < prev_level_end_time:
+                        # swap level index
+                        levels_sorted = False
+                        levels[prev_level_index] = cur_level
+                        levels[cur_level_index] = prev_level
+
+                    cur_level_index += 1
+
+                cycle_index += 1
+
+            if cycle_index == max_cycles:
+                raise ProcessingHistoryUnsortable(
+                    "Can not sort the processing history, probably there is a time frame overlap between levels",
                 )
-                # a time frame for a level should not overlap other level time frames
-                if cur_level_start_time < prev_level_end_time:
-                    # swap level index
-                    levels_sorted = False
-                    levels[prev_level_index] = cur_level
-                    levels[cur_level_index] = prev_level
 
-                cur_level_index += 1
+            for level in levels:
+                sorted_processing_history[level] = processing_history[level]
 
-            cycle_index += 1
-
-        if cycle_index == max_cycles:
-            raise ProcessingHistoryUnsortable(
-                "Can not sort the provied processing history, probably there is a time frame overlap between levels",
-            )
-
-        for level in levels:
-            sorted_processing_history[level] = processing_history[level]
-
-        return sorted_processing_history
+            return sorted_processing_history
+        except Exception as err:
+            raise ProcessingHistoryUnsortable(f" Processing History unsortable due to: {err}")
 
     def _sort_attrs(self) -> None:
         """

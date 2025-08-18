@@ -396,6 +396,12 @@ class ToProcessingHistoryS03(ToProcessingHistory):
         if "outputLevel" in node.keys():
             return f"Level-{str(node.attrib['outputLevel'])} Product"
 
+        s3_product_name_pattern = r".*S3[A-D]_[A-Z]{2}_(\d).*"
+        if len(node_data[PROCESSING_HISTORY_OUTPUTS_FIELD]) > 0:
+            m = match(s3_product_name_pattern, node_data[PROCESSING_HISTORY_OUTPUTS_FIELD][0])
+            if m is not None:
+                return f"Level-{str(m[1])} Product"
+
         return PROCESSING_HISTORY_UNKNOWN_MARKER
 
 

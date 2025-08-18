@@ -168,9 +168,10 @@ def convert(
         else:
             mask_and_scale = False
 
-        inputs = [source_fspath.basename]
-        outputs = [f"{product_name}{target_store_class.EXTENSION}"]
-        add_eopf_cpm_entry_to_history(eop, inputs=inputs, outputs=outputs)
+        # add to processing history cpm entry
+        safe_output = source_fspath.basename
+        cpm_output = f"{product_name}{target_store_class.EXTENSION}"
+        add_eopf_cpm_entry_to_history(eop, safe_output=safe_output, cpm_output=cpm_output)
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)

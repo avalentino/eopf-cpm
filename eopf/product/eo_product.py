@@ -46,7 +46,11 @@ from eopf.common.constants import (
 )
 from eopf.exceptions import InvalidProductError
 from eopf.exceptions.errors import EOPathError, ProcessingHistoryUnsortable
-from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.exceptions.warnings import (
+    EOPFDeprecated,
+    NoMappingFile,
+    ProcessingHistoryWarning,
+)
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
@@ -240,7 +244,7 @@ class EOProduct(EOGroup):
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
-        return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
+        return get_default_file_name_no_extension(self.product_type, self._attrs, mission_specific=mission_specific)
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         """Check if the product is a valid eopf product
@@ -297,7 +301,7 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["product:type"]
+            return self._attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             return None
 
@@ -322,7 +326,7 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["processing:version"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["processing:version"]
+            return self._attrs["stac_discovery"]["properties"]["processing:version"]
         except KeyError:
             return None
 
@@ -335,7 +339,7 @@ class EOProduct(EOGroup):
         ----------
         inversion: str
         """
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
     def set_type_and_version(self, product_type: str, processing_version: str) -> None:
         """
@@ -348,8 +352,8 @@ class EOProduct(EOGroup):
 
         """
 
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
             "processing:version"
         ] = processing_version
 
@@ -442,9 +446,9 @@ class EOProduct(EOGroup):
                 cycle_index += 1
 
             if cycle_index == max_cycles:
-                raise ProcessingHistoryUnsortable(
-                    "Can not sort the processing history, probably there is a time frame overlap between levels",
-                )
+                msg = "Can not sort the processing history, probably there is a time frame overlap between levels"
+                warn(msg, ProcessingHistoryWarning)
+                self._logger.warning(msg)
 
             for level in levels:
                 sorted_processing_history[level] = processing_history[level]

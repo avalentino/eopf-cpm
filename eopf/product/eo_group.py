@@ -336,9 +336,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         """
 
         if dims:
-            self.attrs[DIMENSIONS_NAME] = dims
-        elif not dims and DIMENSIONS_NAME in self.attrs:
-            del self.attrs[DIMENSIONS_NAME]
+            self._attrs[DIMENSIONS_NAME] = dims
+        elif not dims and DIMENSIONS_NAME in self._attrs:
+            del self._attrs[DIMENSIONS_NAME]
 
     def __getattr__(self, attr: str) -> Any:
         # this is due to ipython requestion attrs _ipython_canary_method_should_not_exist_

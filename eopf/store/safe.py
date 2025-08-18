@@ -1298,7 +1298,7 @@ class EOSafeStore(EOProductStore):
         elif isinstance(eo_object, EOProduct):
             try:
                 stac_id = eo_object.get_default_file_name_no_extension()
-                eo_object.attrs["stac_discovery"]["id"] = stac_id
+                eo_object._attrs["stac_discovery"]["id"] = stac_id
             except StoreMissingAttr as e:
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
 

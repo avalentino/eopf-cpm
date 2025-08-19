@@ -33,13 +33,13 @@ from eopf.logging import EOLogging
 
 EOConfiguration().register_requested_parameter(
     "general__facility",
-    True,
+    "CS-SopraSteria",
     False,
     description="Organisation/Facility performing the conversion of legacy products",
 )
 EOConfiguration().register_requested_parameter(
     "general__title",
-    True,
+    "EOPF-CPM",
     False,
     description="Name of the Application",
 )

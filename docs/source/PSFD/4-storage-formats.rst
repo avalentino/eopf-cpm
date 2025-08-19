@@ -869,6 +869,10 @@ A later version of the product format may revisit the quicklook question.
 4.9     EOContainer
 ###################
 
+The concept of EOContainer is just a packaging function of multiple EOProducts and generally, there is no type and no mapping model for EOContainer in the CPM library. However, there are a few exceptions. For example, the Sentinel-1 level-2 product type S01SXXOCN defines an EOCOntainer in its mapping model, with 3 EOProducts inside (S01SXXOWI, S01SXXOSW and S01SXXRVL).
+
+When adding or removing an EOProduct in an EOContainer, the assets and the name of the EOContainer can change. This makes the EOContainer difficult to manage because it is highly dependent on the context of usage. Therefore, EOContainers are in the responsibility of the ones creating or modifying them, as they know the context and what they want to put in them and how to name them. The CPM support is only about core functionalities, in this case the ability to stack several EOProducts together; everything else is context dependent and not part of the core functionalities. Hence, whether a EOContainer is STAC compliant or not is for the user to decide, enforce and check.
+
 The EOContainer is a ZARR wrapper of several EOProducts,
 with STAC and specific metadata in JSON at top level.
 
@@ -898,21 +902,22 @@ If the EOProducts in the EOContainer have mixed relative orbits then the orbit i
 If the EOProducts in the EOContainer have mixed timeline tags then the tag is X.
 
 
-The EOContainer contains at least the STAC Item elements:
+The EOContainer contains at least the following STAC Item elements in discovery_metadata:
 
 -	eopf:datastrip_id for Sentinel-2 and eopf:datatake_id for Sentinel-1
 
 -	Links: list of relative paths of all EOProducts inside the EOContainer
 
--	Other metadata should at least provide eopf_category = eocontainer or eoproduct (if missing, it is an EOProduct by default).
+The other_metadata part should at least provide eopf_category = eocontainer or eoproduct (if missing, it is an EOProduct by default).
 
 **Examples of EOContainer:**
 
-- Sentinel-1 EOContainer including different polarisations (of the same product:type)
+- Sentinel-1 Level-1 GRD EOContainer including both polarisations HH and HV (of the same product:type): S01SEWGRD_20240201T164915_0025_A146_S01A_5464A_DH.zarr
 
-- Sentinel-1 Level-0 EOContainer for several burst EOProducts (of the same product:type)
+- Sentinel-1 Level-0 EOContainer for several IW burst EOProducts (of the same product:type): S01SIWRAW_20220406T130116_0032_A056_T4D6_5025C_HH.zarr
 
-- Sentinel-2 Level-1 EOContainer for several UTM zone EOProducts (of the same product:type)
+- Sentinel-2 Level-2A EOContainer for several UTM zone EOProducts (of the same product:type):
+S02MSIL2A_20240503T120923_0185_A122_T90B.zarr
 
 
 

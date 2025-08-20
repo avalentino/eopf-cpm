@@ -17,10 +17,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - acquisition status : 20 Hz C band",
+                    "long_name": "acquisition status in tracking configuration for 20Hz C band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_acquisition acquisition",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_acquisition acquisition"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -45,10 +44,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - acquisition status : 20 Hz Ku band",
+                    "long_name": "acquisition status in tracking configuration for 20Hz Ku band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_acquisition acquisition",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_acquisition acquisition"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -73,9 +71,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected AGC : 20 Hz C band",
-                    "units": "dB",
-                    "comment": "AGC corrected for instrumental errors (agc_cor_20_C). For SAR mode, value the closest in time to the reference measurement"
+                    "long_name": "AGC corrected for instrumental errors (20Hz C band); for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -102,9 +99,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected AGC : 20 Hz Ku band",
-                    "units": "dB",
-                    "comment": "AGC corrected for instrumental errors (agc_cor_20_ku). For SAR mode, value the closest in time to the reference measurement"
+                    "long_name": "AGC corrected for instrumental errors (20Hz Ku band); for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -131,9 +127,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected AGC : 20 Hz Plrm Ku band",
-                    "units": "dB",
-                    "comment": "AGC corrected for instrumental errors (agc_cor_20_plrm_ku). For SAR mode, value the closest in time to the reference measurement"
+                    "long_name": "AGC corrected for instrumental errors (20Hz PLRM Ku band)",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -160,7 +155,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "correction for instrumental errors on AGC : 20 Hz C band",
+                    "long_name": "correction for instrumental errors on AGC for 20Hz C band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -188,7 +183,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "correction for instrumental errors on AGC : 20 Hz Ku band",
+                    "long_name": "correction for instrumental errors on AGC for 20Hz Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -216,7 +211,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "correction for instrumental errors on AGC : 20 Hz Plrm Ku band",
+                    "long_name": "correction for instrumental errors on AGC for 20Hz PLRM Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -244,10 +239,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "quality flag for AGC : 20 Hz C band",
+                    "long_name": "quality flag for AGC for 20Hz C band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
-                    "comment": "Flag indicating the use or not of the 20-Hz estimate of AGC in the computation of 1Hz estimate"
+                    "flag_meanings": "Yes No"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -272,10 +266,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "quality flag for AGC : 20 Hz Ku band",
+                    "long_name": "quality flag for AGC for 20Hz Ku band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
-                    "comment": "Flag indicating the use or not of the 20-Hz estimate of AGC in the computation of 1Hz estimate"
+                    "flag_meanings": "Yes No"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -300,10 +293,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "quality flag for AGC : 20 Hz Plrm Ku band",
+                    "long_name": "quality flag for AGC for 20Hz PLRM Ku band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
-                    "comment": "Flag indicating the use or not of the 20-Hz estimate of AGC in the computation of 1Hz estimate"
+                    "flag_meanings": "Yes No"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

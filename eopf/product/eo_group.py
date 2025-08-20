@@ -95,7 +95,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             return False
 
         # Check if the two EOGroup have the same structure
-        if list(self.keys()) != list(other.keys()):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare the two EOGroup attributes

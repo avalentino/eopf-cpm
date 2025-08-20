@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eobj_utils.py
+
+Utilitie for EOObject manipulation
+
+"""
 import collections
 from typing import Any, Optional
 
@@ -80,14 +86,13 @@ def copy_attrs(source: Any) -> Any:
         a copy of the dict or just a reference to the value.
     """
     if isinstance(source, collections.abc.Mapping):
-        target = dict()
+        target = {}
         for k in source:
             target[k] = copy_attrs(source[k])
         return target
-    elif isinstance(source, list):
+    if isinstance(source, list):
         return [copy_attrs(i) for i in source]
-    else:
-        return source
+    return source
 
 
 # since the __getitem__ of stores can not return None
@@ -97,7 +102,4 @@ NONE_EOObj: EOObject = EOVariable(name="None")
 
 def is_None_EOObj(eov: EOObject) -> bool:
     """EOVariable used as replacement for None"""
-    if eov.name == "None":
-        return True
-    else:
-        return False
+    return eov.name == "None"

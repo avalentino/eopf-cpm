@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+runner.py
+
+Workflow runner
+
+"""
 import importlib
 import os
 import sys
@@ -128,6 +134,10 @@ EOConfiguration().register_requested_parameter(
 
 @dataclass
 class ParsersResults:
+    """
+    Dataclass holding the overall parsers results
+    """
+
     breakpoints: Optional[EOBreakPointParserResult]
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow

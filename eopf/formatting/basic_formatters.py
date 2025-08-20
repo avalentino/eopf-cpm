@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+basic_formatters.py
+
+basic formatter : float etc
+
+"""
 from ast import literal_eval
 from typing import Any, List, Union
 
@@ -54,7 +60,7 @@ class ToStr(EOAbstractSingleValueFormatter):
         try:
             return str(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToLowerStr(EOAbstractListValuesFormatter):
@@ -86,10 +92,9 @@ class ToLowerStr(EOAbstractListValuesFormatter):
                 if len(xpath_input) == 1:
                     return str(xpath_input[0]).lower()
                 return [str(x).lower() for x in xpath_input]
-            else:
-                return str(xpath_input).lower()
+            return str(xpath_input).lower()
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToFloat(EOAbstractSingleValueFormatter):
@@ -118,7 +123,7 @@ class ToFloat(EOAbstractSingleValueFormatter):
         try:
             return float(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToInt(EOAbstractSingleValueFormatter):
@@ -151,7 +156,7 @@ class ToInt(EOAbstractSingleValueFormatter):
             # avoid: ValueError: invalid literal for int() with base 10: '176008.000000'
             return int(float(xpath_input))
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToBool(EOAbstractSingleValueFormatter):
@@ -180,7 +185,7 @@ class ToBool(EOAbstractSingleValueFormatter):
         try:
             return bool(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class IsOptional(EOAbstractFormatter):
@@ -234,7 +239,7 @@ class ToMicromFromNanom(EOAbstractSingleValueFormatter):
         try:
             return float(xpath_input) * float(0.001)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToNumber(EOAbstractSingleValueFormatter):
@@ -314,7 +319,7 @@ class ToNumber(EOAbstractSingleValueFormatter):
         except ZeroDivisionError:
             return data
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
         else:
             return data
 
@@ -345,7 +350,7 @@ class ToAuto(EOAbstractSingleValueFormatter):
         try:
             return literal_eval(xpath_input)
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToCorrectedDateISO8601(EOAbstractSingleValueFormatter):
@@ -373,7 +378,6 @@ class ToCorrectedDateISO8601(EOAbstractSingleValueFormatter):
         try:
             if xpath_input and xpath_input[-1] != "Z":
                 return xpath_input + "Z"
-            else:
-                return xpath_input
+            return xpath_input
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e

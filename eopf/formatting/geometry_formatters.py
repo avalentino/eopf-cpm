@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+geometry_formatters.py
+
+geometry xml data formatter : coordinates/footprint etc
+
+
+"""
+import ast
 from typing import Any, Dict, List, Union
 
 from eopf.exceptions import FormattingError
@@ -45,7 +53,6 @@ class ToBbox(EOAbstractSingleValueFormatter):
         FormattingError
             When formatting can not be performed
         """
-        import ast
 
         # when reconverting back to SAFE, the input can be directly evaluated as a list
         try:
@@ -68,7 +75,7 @@ class ToBbox(EOAbstractSingleValueFormatter):
             min_lat = min(poly_coords, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
             return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e
 
 
 class ToGeoJson(EOAbstractSingleValueFormatter):
@@ -96,11 +103,9 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
         FormattingError
             When formatting can not be performed
         """
-        import ast
-
         # when reconverting back to SAFE, the input can be directly evaluated as a list
         try:
-            return dict(type="Polygon", coordinates=[ast.literal_eval(xpath_input)])
+            return {"type": "Polygon", "coordinates": [ast.literal_eval(xpath_input)]}
         except (ValueError, SyntaxError):
             pass
 
@@ -110,8 +115,8 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
             poly_coords = poly_coords_parsing(poly_coords_str)
             # If polygon coordinates crosses any pole or antemeridian, split the polygon in a multipolygon
             if detect_pole_or_antemeridian(poly_coords):
-                return dict(type="MultiPolygon", coordinates=split_poly(poly_coords))
+                return {"type": "MultiPolygon", "coordinates": split_poly(poly_coords)}
             # Otherwise, just return computed coordinates
-            return dict(type="Polygon", coordinates=[poly_coords])
+            return {"type": "Polygon", "coordinates": [poly_coords]}
         except Exception as e:
-            raise FormattingError(f"{e}")
+            raise FormattingError(f"{e}") from e

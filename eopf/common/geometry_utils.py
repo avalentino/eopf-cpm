@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+geometry_utils.py
+
+geometry utils for bounding box, footprint ...
+
+"""
 from typing import Any
 
 import numpy as np

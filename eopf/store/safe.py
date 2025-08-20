@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+safe.py
+
+EOSafeStore implementation
+
+"""
 import importlib
 import os
 from abc import ABC, abstractmethod
@@ -35,6 +41,9 @@ from eopf.common.file_utils import AnyPath
 # Warning : do not remove this is the factory registry mechanism
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
+    AccessorInitError,
+    AccessorOpenError,
+    AccessorRetrieveError,
     EOStoreInvalidRequestError,
     EOVariableAssignCoordsError,
     MappingDefinitionError,
@@ -70,11 +79,11 @@ TARGET_PATH_SEPARATOR = ":"
 EO_PATH_SEPARATOR = "/"
 COORDS_TAG = f"coords{TARGET_PATH_SEPARATOR}"
 ATTRS_TAG = "attrs:"
-COORDS_WITH_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+){TARGET_PATH_SEPARATOR}(\w+)$"
-COORDS_WITHOUT_NAMESPACE_PATTERN = f"^{COORDS_TAG}(\w+)$"
+COORDS_WITH_NAMESPACE_PATTERN = rf"^{COORDS_TAG}(\w+){TARGET_PATH_SEPARATOR}(\w+)$"
+COORDS_WITHOUT_NAMESPACE_PATTERN = rf"^{COORDS_TAG}(\w+)$"
 DEFAULT_COORDS_NAMESPACE = "global"
 EO_OBJ_DESCRIPTION_COORDS_NAMESPACE = "coords_namespace"
-ATTRS_TARGET_PATH_PATTERN = f"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+\./]+)$"
+ATTRS_TARGET_PATH_PATTERN = rf"^{ATTRS_TAG}([\w/]+){TARGET_PATH_SEPARATOR}([\w+\./]+)$"
 DEFAULT_ATTRS_TARGET = "/"
 ATTRS_DICT_TOP_LEVEL_IDENTIFIER = "/"
 DICT_PATH_DELIMITER = "/"
@@ -244,6 +253,9 @@ class EOSafeFinalize(ABC):
 
 @EOStoreFactory.register_store("safe")
 class EOSafeStore(EOProductStore):
+    """
+    EOSafeStore implementation
+    """
 
     EXTENSION = ".SAFE"
     DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[EOObject, Any], EOObject]]] = [
@@ -276,9 +288,9 @@ class EOSafeStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
+        *args: Any,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
-        *args: Any,
         **kwargs: Any,
     ) -> None:
         """
@@ -392,7 +404,9 @@ class EOSafeStore(EOProductStore):
                         coord_name = coord_without_namespace[1]
                     else:
                         raise MappingDefinitionError(
-                            f"coordinates' target_path: {target_path}; need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                            f"coordinates' target_path: {target_path};"
+                            f" need to match: {COORDS_WITH_NAMESPACE_PATTERN} "
+                            f"or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
                         )
                     coord = self._get_eo_obj(coord_description)
                     if coord is not NONE_EOObj and isinstance(coord, EOVariable):
@@ -409,7 +423,7 @@ class EOSafeStore(EOProductStore):
                 )
                 return eov
 
-            data_with_coord = eov._data.assign_coords(coords_dict)
+            data_with_coord = eov.data.assign_coords(coords_dict)
             # update coordinates attributes when empty - temporary fix for issue #543
             for coord_name, _ in data_with_coord.coords.items():
                 if not data_with_coord[coord_name].attrs:
@@ -420,7 +434,9 @@ class EOSafeStore(EOProductStore):
                             data_with_coord[coord_name].attrs[key] = coords_attrs[coord_name][key]
 
         except Exception as err:
-            raise EOVariableAssignCoordsError(f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}')
+            raise EOVariableAssignCoordsError(
+                f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}',
+            ) from err
 
         ret_eov = eov._init_similar(data_with_coord)
         for coord_name in ret_eov.coords:
@@ -428,12 +444,12 @@ class EOSafeStore(EOProductStore):
                 EOV_IS_SCALED in ret_eov.coords[coord_name].attrs
                 and ret_eov.coords[coord_name].attrs[EOV_IS_SCALED] is True
             ):
-                ret_eov._attrs[EOV_IS_SCALED] = True
+                ret_eov.attrs[EOV_IS_SCALED] = True
             if (
                 EOV_IS_MASKED in ret_eov.coords[coord_name].attrs
                 and ret_eov.coords[coord_name].attrs[EOV_IS_MASKED] is True
             ):
-                ret_eov._attrs[EOV_IS_MASKED] = True
+                ret_eov.attrs[EOV_IS_MASKED] = True
 
         return ret_eov
 
@@ -441,20 +457,18 @@ class EOSafeStore(EOProductStore):
         if "attributes" in coord_description and "dimensions" in coord_description["attributes"]:
             # TBD, harmonization, attributes should be under transform not directly under the eo_obj_description
             return coord_description["attributes"]["dimensions"].split(" ")
-        elif "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
+        if "attributes" in coord_description and "dimensions" in coord_description["transform"]["attributes"]:
             return coord_description["transform"]["attributes"]["dimensions"].split(" ")
-        elif "dimensions" in coord_description["transform"]:
+        if "dimensions" in coord_description["transform"]:
             if "eopf" in coord_description["transform"]["dimensions"]:
                 # when both the eopf and legacy safe dimensions are specified
                 return coord_description["transform"]["dimensions"]["eopf"]
-            else:
-                return coord_description["transform"]["dimensions"]
-        else:
-            self._logger.warning(
-                f'{coord_description["source_path"]} is missing dimensions.'
-                f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
-            )
-            return None
+            return coord_description["transform"]["dimensions"]
+        self._logger.warning(
+            f'{coord_description["source_path"]} is missing dimensions.'
+            f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
+        )
+        return None
 
     def _apply_transformers(self, eo_obj_description: Dict[str, Any], eo_obj: EOObject) -> "EOObject":
         """
@@ -569,12 +583,6 @@ class EOSafeStore(EOProductStore):
         -------
         "EOObject"
         """
-        from eopf.exceptions.errors import (
-            AccessorInitError,
-            AccessorOpenError,
-            AccessorRetrieveError,
-        )
-
         PATH_DELIMITER = ":"
 
         # retrieve file_path and var_path from mapping source_path
@@ -592,8 +600,7 @@ class EOSafeStore(EOProductStore):
             is_optional = eo_obj_description.get("is_optional")
             if is_optional is True:
                 return NONE_EOObj
-            else:
-                raise FileNotFoundError(f"No file was found under {self.url} for eo_obj: {eo_obj_description}")
+            raise FileNotFoundError(f"No file was found under {self.url} for eo_obj: {eo_obj_description}")
 
         product_file_path = self.url / file_path
 
@@ -623,10 +630,10 @@ class EOSafeStore(EOProductStore):
                     # optional eo_obj should not be reported as missing
                     if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                         return NONE_EOObj
-                    raise AccessorOpenError(f"{err}")
+                    raise AccessorOpenError(f"{err}") from err
                 self._accessors_cache[accesor_key] = accessor
             except Exception as err:
-                raise AccessorInitError(f"{err}")
+                raise AccessorInitError(f"{err}") from err
         else:
             accessor = self._accessors_cache[accesor_key]
 
@@ -651,14 +658,12 @@ class EOSafeStore(EOProductStore):
             # optional eo_obj should not be reported as missing
             if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
                 return NONE_EOObj
-            else:
-                raise AccessorRetrieveError(f"{err}")
+            raise AccessorRetrieveError(f"{err}") from err
 
         # apply transformers in necessary or return the object as read by the accessor
         if "transform" in eo_obj_description:
             return self._apply_transformers(eo_obj_description, eo_obj)
-        else:
-            return eo_obj
+        return eo_obj
 
     def __getitem__(self, key: str) -> "EOObject":
         """
@@ -712,10 +717,8 @@ class EOSafeStore(EOProductStore):
                                 f"EOVariable with description:{eo_obj_description}; is missing dimensions",
                             )
                             return eo_obj
-                        else:
-                            return self._eov_assign_coords(eo_obj, coords_namespace)
-                    else:
-                        return eo_obj
+                        return self._eov_assign_coords(eo_obj, coords_namespace)
+                    return eo_obj
             else:
                 self._logger.warning(
                     f"{key} does not exist. {EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
@@ -1150,7 +1153,7 @@ class EOSafeStore(EOProductStore):
                     name = eo_path[:-1].split("/")[-1]
                 else:
                     name = eo_path.split("/")[-1]
-                new_attrs = self.__getitem__(f"attrs:{eo_path}:/").attrs
+                new_attrs = self[f"attrs:{eo_path}:/"].attrs
                 node_type = EOSafeStore.__get_node_type(new_attrs)
                 if node_type == "eocontainer":
                     self._root[eo_path] = EOContainer(name=name, attrs=new_attrs)
@@ -1171,7 +1174,7 @@ class EOSafeStore(EOProductStore):
                 # add each variable to the EOProduct
                 for var_path in self.iter(""):
                     if var_path not in self._root:
-                        eov = self.__getitem__(var_path)
+                        eov = self[var_path]
                         if not is_None_EOObj(eov) and isinstance(eov, EOVariable):
                             self._root[var_path] = eov
 
@@ -1210,7 +1213,7 @@ class EOSafeStore(EOProductStore):
         processing_version: str,
         product_type: str,
     ) -> None:
-        root_obj = self.__getitem__("attrs:/:/")
+        root_obj = self["attrs:/:/"]
         root_node_type = EOSafeStore.__get_node_type(root_obj.attrs)
         if self._eo_init_function is not None:
             self._logger.debug(f"Applying init function from {self._eo_init_function}")
@@ -1306,13 +1309,13 @@ class EOSafeStore(EOProductStore):
 
     # docstr-coverage: inherited
     def __len__(self) -> int:
-        """No functionality"""
+        self.check_is_opened()
         return super().__len__()
 
     # docstr-coverage: inherited
     def is_group(self, path: str) -> bool:
         self.check_is_opened()
-        """No functionality"""
+        # No functionality
         return False
 
     # docstr-coverage: inherited
@@ -1329,10 +1332,8 @@ class EOSafeStore(EOProductStore):
         """No functionality"""
         return super().write_attrs(group_path, attrs)
 
-    # docstr-coverage: inherited
-    def __setitem__(self, __key: str, __value: EOObject) -> None:
-        """No functionality"""
-        return super().__setitem__(__key, __value)
+    def __setitem__(self, key: str, value: EOObject, /) -> None:
+        return super().__setitem__(key, value)
 
     def iter(self, _: str) -> Iterator[str]:
         """
@@ -1343,8 +1344,7 @@ class EOSafeStore(EOProductStore):
         Iterator[str]
         """
         self.check_is_opened()
-        for data_var in self._data_map:
-            yield data_var
+        yield from self._data_map
 
     @staticmethod
     def guess_can_read(file_path: str | AnyPath, **kwargs: Any) -> bool:
@@ -1364,17 +1364,11 @@ class EOSafeStore(EOProductStore):
         url: AnyPath = AnyPath.cast(file_path, **kwargs.get("storage_options", {}))
         if url.path.endswith((".SAFE", ".SAFE.zip", ".SEN3", ".SEN3.zip")):
             return True
-        else:
-            # special case for Sentinel 2 L0
-            s2_l0_pattern = (
-                r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
-            )
-            from re import match
-
-            if match(s2_l0_pattern, url.basename):
-                return True
-            else:
-                return False
+        # special case for Sentinel 2 L0
+        s2_l0_pattern = r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
+        if match(s2_l0_pattern, url.basename):
+            return True
+        return False
 
     def close(self, cancel_flush: bool = False) -> None:
         """

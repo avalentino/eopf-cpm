@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_config.py
+
+EOQC Configuration file handling
+
+"""
+
 import os
 import re
 from dataclasses import dataclass
@@ -50,7 +58,7 @@ class EOQCConfig:
 
     """
 
-    id: str
+    identifier: str
     product_type: str
     version: str
     inspection_dict: Mapping[str, EOQC]
@@ -215,7 +223,7 @@ class EOQCConfigBuilder:
         return EOQCConfig(
             product_type=config_dict["product_type"],
             version=config_dict["version"],
-            id=config_dict["id"],
+            identifier=config_dict["identifier"],
             inspection_dict=inspection_dict,
         )
 
@@ -225,10 +233,10 @@ class EOQCConfigBuilder:
             if "quality_inspections" not in inspection_content:
                 raise EOQCInspectionMalformed(f"No quality_inspection list in {inspection_file}")
             for inspection in inspection_content["quality_inspections"]:
-                if inspection["id"] == inspection_id:
+                if inspection["identifier"] == inspection_id:
                     return inspection
 
-        raise EOQCInspectionMissing(f"No inspection was found for id : {inspection_id}")
+        raise EOQCInspectionMissing(f"No inspection was found for identifier : {inspection_id}")
 
     @staticmethod
     def _replace_parameters(config_dict: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:

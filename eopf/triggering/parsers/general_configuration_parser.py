@@ -12,12 +12,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+general_parser.py
+
+parser for the general_configuration section of triggering file
+
+
+"""
 from typing import Any
 
 from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EOGeneralConfigurationParser(EOTriggeringKeyParser):
+    """
+    General configuration section parser
+    """
+
     KEY: str = "general_configuration"
     OPTIONAL: bool = True
     DEFAULT: dict[str, Any] = {}

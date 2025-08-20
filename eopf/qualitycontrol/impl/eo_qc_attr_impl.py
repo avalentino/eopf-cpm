@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_attr_impl.py
+
+Attributes checks implementation
+
+"""
+
 import re
 from abc import abstractmethod
 from dataclasses import dataclass
@@ -32,7 +40,7 @@ class EOQCAttrBase(EOQC):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -83,7 +91,7 @@ class EOQCAttrAvailable(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -118,7 +126,7 @@ class EOQCAttrInRange(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -151,22 +159,19 @@ class EOQCAttrInRange(EOQCAttrBase):
                     status=True,
                     message=f"PASSED: {attrib_path} is strictly within {self.min} and {self.max}",
                 )
-            else:
-                return EOQCPartialCheckResult(
-                    status=False,
-                    message=f"FAILED: {attrib_path} is not strictly within {self.min} and {self.max}",
-                )
-        else:
-            if self.min <= np.float64(value) <= self.max:
-                return EOQCPartialCheckResult(
-                    status=True,
-                    message=f"PASSED: {attrib_path} is within {self.min} and {self.max}",
-                )
-            else:
-                return EOQCPartialCheckResult(
-                    status=False,
-                    message=f"FAILED: {attrib_path} is not within {self.min} and {self.max}",
-                )
+            return EOQCPartialCheckResult(
+                status=False,
+                message=f"FAILED: {attrib_path} is not strictly within {self.min} and {self.max}",
+            )
+        if self.min <= np.float64(value) <= self.max:
+            return EOQCPartialCheckResult(
+                status=True,
+                message=f"PASSED: {attrib_path} is within {self.min} and {self.max}",
+            )
+        return EOQCPartialCheckResult(
+            status=False,
+            message=f"FAILED: {attrib_path} is not within {self.min} and {self.max}",
+        )
 
 
 @dataclass
@@ -177,7 +182,7 @@ class EOQCAttrInPossibleValues(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -216,7 +221,7 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .
@@ -236,17 +241,15 @@ class EOQCAttrRegexMatch(EOQCAttrBase):
     pattern: str
 
     def _attr_check(self, attrib_path: str, value: Any, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         if re.fullmatch(self.pattern, value) is None:
             return EOQCPartialCheckResult(
                 status=False,
                 message=f"FAILED: {attrib_path} value {value} is not matching the pattern {self.pattern}",
             )
-        else:
-            return EOQCPartialCheckResult(
-                status=True,
-                message=f"PASSED: {attrib_path} value {value} is matching the pattern {self.pattern}",
-            )
+        return EOQCPartialCheckResult(
+            status=True,
+            message=f"PASSED: {attrib_path} value {value} is matching the pattern {self.pattern}",
+        )
 
 
 @dataclass
@@ -257,7 +260,7 @@ class EOQCCountAttr(EOQCAttrBase):
 
     Parameters
     ----------
-    id: str
+    identifier: str
         The identifier of the quality check.
     version: str
         The version of the quality check in format XX.YY.ZZ .

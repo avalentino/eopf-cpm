@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_triggering_trigger.py
+
+Triggering CLI command implementation
+
+
+"""
 import importlib
 import json
 import sys
@@ -48,7 +55,7 @@ def load_yaml_file(file_name: str) -> dict[str, Any]:
     -------
     dict[str, Any]
     """
-    with open(file_name) as f:
+    with open(file_name, encoding="utf-8") as f:
         data = yaml.safe_load(f)
     for key in ["workflow", "breakpoints", "I/O", "dask_context"]:
         if isinstance(data.get(key), str):
@@ -112,12 +119,14 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
 
     @staticmethod
     def callback_function(
+        *args: Any,
         module_name: str,
         pu_name: str,
         output_file: None | str,
         mode: None | str,
         list_mode: None | bool,
         list_params: None | bool,
+        **kwargs: Any,
     ) -> Any:
         """
 
@@ -163,7 +172,7 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
             return 0
         mode = mode if mode else unit_class.get_default_mode()
         if output_file is not None:
-            with open(output_file, "w+") as f:
+            with open(output_file, "w+", encoding="utf-8") as f:
                 json.dump(unit_class.get_tasktable_description(mode), f)
         logging.info(unit_class.get_tasktable_description(mode))
 
@@ -201,7 +210,7 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit locally from the given json data"
 
     @staticmethod
-    def callback_function(yaml_data_file: dict[str, Any]) -> Any:
+    def callback_function(yaml_data_file: dict[str, Any], *args: Any, **kwargs: Any) -> Any:
         """Run the EOTrigger.run with the json data
 
         Parameters
@@ -220,10 +229,10 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
             logger.error(f"Error running {yaml_data_file} : {err}")
             exit_code = err.exit_code
 
-            raise CustomClickException(f"{type(err).__name__}: {str(err)}", exit_code=exit_code)
+            raise CustomClickException(f"{type(err).__name__}: {str(err)}", exit_code=exit_code) from err
         except Exception as err:
             logger.error(f"Error running {yaml_data_file} : {err}")
-            raise err
+            raise
         return exit_code
 
 
@@ -257,7 +266,7 @@ class EORequestCLITrigger(EOPFPluginCommandCLI):
     help = "Trigger a specific EOProcessingUnit on the target web server from the given json data"
 
     @staticmethod
-    def callback_function(yaml_data_file: dict[str, Any], server_info: str) -> None:
+    def callback_function(yaml_data_file: dict[str, Any], server_info: str, *args: Any, **kwargs: Any) -> None:
         """Send the request to the web service to trigger EOTrigger.run*
 
         Parameters
@@ -302,7 +311,13 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
 
     @staticmethod
     @async_cmd
-    async def callback_function(yaml_data_file: dict[str, Any], kafka_server: str, kafka_topic: str) -> None:
+    async def callback_function(
+        yaml_data_file: dict[str, Any],
+        kafka_server: str,
+        kafka_topic: str,
+        *args: Any,
+        **kwargs: Any,
+    ) -> None:
         """Send the request to kafka service to triggers EOTrigger.run
 
         Parameters

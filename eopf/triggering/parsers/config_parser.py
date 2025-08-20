@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+config_parser.py
+
+parser for the config section of triggering file
+
+
+"""
 import os
 from typing import Any
 
@@ -19,6 +26,10 @@ from eopf.triggering.general_utils import EOTriggeringKeyParser
 
 
 class EOConfigConfParser(EOTriggeringKeyParser):
+    """
+    Config section parser
+    """
+
     KEY: str = "config"
     OPTIONAL: bool = True
     DEFAULT: list[str] = []

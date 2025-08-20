@@ -2950,7 +2950,7 @@
             "processing:facility": "Text(ESA)",
             "processing:software": "sentinel-2 level-2 processor",
             "processing:level": "Text(L2A)",
-            "eo:cloud_cover": "to_float(n1:quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
+            "eo:cloud_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/CLOUDY_PIXEL_PERCENTAGE)",
             "eo:snow_cover": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/SNOW_ICE_PERCENTAGE)",
             "bands": [
                 {
@@ -3078,7 +3078,7 @@
         "mean_value_of_total_water_vapour_content": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/GRANULE_MEAN_WV)",
         "ozone_source": "n1:Quality_Indicators_Info/Image_Content_QI/OZONE_SOURCE",
         "ozone_value": "to_float(n1:Quality_Indicators_Info/Image_Content_QI/OZONE_VALUE)",
-        "reflectance_correction_factor_from_the_Sun-Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
+        "reflectance_correction_factor_from_the_Sun_Earth_distance_variation_computed_using_the_acquisition_date": "to_float(n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U)",
         "product_quality_status": "n1:Quality_Indicators_Info/Quality_Control_Checks/Quality_Inspections/quality_check['GENERAL_QUALITY']",
         "NUC_table_ID": "to_int(n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/NUC_TABLE_ID)",
         "onboard_compression_flag": "n1:Image_Data_Info/Sensor_Configuration/Acquisition_Configuration/COMPRESS_MODE",

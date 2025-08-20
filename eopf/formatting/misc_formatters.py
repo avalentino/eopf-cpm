@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+misc_formatters.py
+
+Miscellaneous formatters
+
+"""
 from typing import Any
 
 from eopf.common import xml_utils

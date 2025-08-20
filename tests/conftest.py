@@ -966,11 +966,11 @@ def FILL_YAML(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
-    data["dask_context"] = {
-        "cluster_type": "local",
-        "cluster_config": {"processes": True},
-        "client_config": {},
-    }
+    # data["dask_context"] = {
+    #    "cluster_type": "local",
+    #    "cluster_config": {"processes": True},
+    #    "client_config": {},
+    # }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}

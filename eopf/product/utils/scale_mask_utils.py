@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+scale_mask_utils.py
+
+utilities for mask and scale on eoproducts
+
+"""
 from typing import Any, Optional
 
 import dask.array as da
@@ -33,6 +39,7 @@ def mask_array(
 
     Parameters
     ----------
+    create_mask
     data : da.Array
         dask array to mask
     valid_min : Optional[np.number[Any]]
@@ -74,11 +81,11 @@ def mask_array(
 
         if create_mask is True:
             return da.ma.masked_array(data, mask, fill_value=fill_value), masked_applied
-        else:
-            return da.where(mask, np.nan, data), masked_applied
+
+        return da.where(mask, np.nan, data), masked_applied
 
     except Exception as e:
-        raise MaskingError(f"{e}")
+        raise MaskingError(f"{e}") from e
 
 
 def scale_dask_array(
@@ -126,12 +133,12 @@ def scale_dask_array(
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
             scale_applied = True
-            data = da.multiply(data, scale_factor, where=data_mask == False)  # noqa: E712
+            data = da.multiply(data, scale_factor, where=not data_mask)  # noqa: E712
 
         # apply offset if present
         if add_offset is not None:
             scale_applied = True
-            data = da.add(data, add_offset, where=data_mask == False)  # noqa: E712
+            data = da.add(data, add_offset, where=not data_mask)  # noqa: E712
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:
@@ -140,7 +147,7 @@ def scale_dask_array(
 
         return data, scale_applied
     except Exception as e:
-        raise ScalingError(f"{e}")
+        raise ScalingError(f"{e}") from e
 
 
 def scale_numpy_array(
@@ -189,11 +196,11 @@ def scale_numpy_array(
 
         # apply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
-            data = DataArray(np.multiply(data, scale_factor, where=data_mask == False))  # noqa: E712
+            data = DataArray(np.multiply(data, scale_factor, where=not data_mask))  # noqa: E712
 
         # apply offset if present
         if add_offset is not None:
-            data = DataArray(np.add(data, add_offset, where=data_mask == False))  # noqa: E712
+            data = DataArray(np.add(data, add_offset, where=not data_mask))  # noqa: E712
 
         # make sure the scaled data has the target_dtype if present
         if target_dtype is not None:
@@ -201,7 +208,7 @@ def scale_numpy_array(
 
         return data, scale_applied
     except Exception as e:
-        raise ScalingError(f"{e}")
+        raise ScalingError(f"{e}") from e
 
 
 def scale_val(
@@ -215,6 +222,7 @@ def scale_val(
 
     Parameters
     ----------
+    val
     data : da.Array
         dask array to mask
     scale_factor : Optional[np.number[Any]]
@@ -244,7 +252,7 @@ def scale_val(
 
         return val
     except Exception as e:
-        raise ScalingError(f"{e}")
+        raise ScalingError(f"{e}") from e
 
 
 def unscale_array(
@@ -291,7 +299,7 @@ def unscale_array(
         # unapply offset if present
         if add_offset is not None:
             if mask_available is True:
-                data = da.subtract(data, add_offset, where=data_mask == False)  # noqa: E712
+                data = da.subtract(data, add_offset, where=not data_mask)  # noqa: E712
             else:
                 data = da.subtract(data, add_offset)  # noqa: E712
             unscale_applied = True
@@ -299,7 +307,7 @@ def unscale_array(
         # unapply scale factor if present
         if scale_factor is not None:  # for these 0 is also ignored
             if mask_available is True:
-                data = da.divide(data, scale_factor, where=data_mask == False)  # noqa: E712
+                data = da.divide(data, scale_factor, where=not data_mask)  # noqa: E712
             else:
                 data = da.divide(data, scale_factor)  # noqa: E712
             unscale_applied = True
@@ -319,7 +327,7 @@ def unscale_array(
 
         return data, unscale_applied
     except Exception as e:
-        raise ScalingError(f"{e}")
+        raise ScalingError(f"{e}") from e
 
 
 def unscale_val(
@@ -333,6 +341,7 @@ def unscale_val(
 
     Parameters
     ----------
+    val
     data : da.Array
         dask array to mask
     scale_factor : Optional[np.number[Any]]
@@ -362,4 +371,4 @@ def unscale_val(
 
         return val
     except Exception as e:
-        raise ScalingError(f"{e}")
+        raise ScalingError(f"{e}") from e

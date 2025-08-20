@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+workflow.py
+
+Workflow executor for the triggering
+
+
+"""
 import gc
 import os.path
 import re
@@ -120,6 +127,13 @@ class Graph:
         return stack
 
     def has_cyclic_dependency(self) -> bool:
+        """
+        Detect of a graph has cyclic dependency
+
+        Returns
+        -------
+        True if yes, Flase if not
+        """
         # Colors to mark the status of each vertex during DFS
         WHITE = 0  # Not visited
         GRAY = 1  # Visited but not finished
@@ -195,6 +209,10 @@ class WorkFlowUnitDescription:
 
 @dataclass
 class OutputStoreStatus:
+    """
+    Dataclass holding an output store status
+    """
+
     store_instance: Optional[EOProductStore]
     store_params: dict[str, Any]
     store_class: Type[EOProductStore]
@@ -214,8 +232,8 @@ class EOProcessorWorkFlow:
 
     def __init__(
         self,
-        identifier: Any = "",
-        workflow_units: Sequence[WorkFlowUnitDescription] = [],
+        *,
+        workflow_units: Sequence[WorkFlowUnitDescription],
     ) -> None:
         self._logger = EOLogging().get_logger("eopf.triggering.workflow")
         self._requested_io_outputs: dict[str, list[str]] = {}
@@ -408,8 +426,10 @@ class EOProcessorWorkFlow:
         # Error policy
         try:
             error_policy_handler: ErrorPolicy = ERROR_POLICY_MAPPING[EOConfiguration().triggering__error_policy]()
-        except KeyError:
-            raise TriggerInvalidWorkflow(f"Error policy {EOConfiguration().triggering__error_policy} is not valid")
+        except KeyError as exc:
+            raise TriggerInvalidWorkflow(
+                f"Error policy {EOConfiguration().triggering__error_policy} is not valid",
+            ) from exc
 
         if EOConfiguration().triggering__dask_monitor__enabled:
             dask_monitor = DaskClusterMonitor()
@@ -477,8 +497,6 @@ class EOProcessorWorkFlow:
                 error_policy_handler.handle(e)
             error_policy_handler.finalize()
 
-        return None
-
     def _handle_unit_outputs(
         self,
         available_products: dict[str, DataType | Iterable[DataType]],
@@ -489,6 +507,23 @@ class EOProcessorWorkFlow:
         unit_description: WorkFlowUnitDescription,
         unit_outputs: MappingDataType,
     ) -> None:
+        """
+        Handle unit outputs, to write them or not etc
+
+        Parameters
+        ----------
+        available_products
+        available_store_instances
+        eoqc_processor
+        output_io_products
+        store_instances
+        unit_description
+        unit_outputs
+
+        Returns
+        -------
+
+        """
         for output_payload_regex, output_payload_id in unit_description.outputs.items():
             matched: bool = False
             for output_name in unit_outputs.keys():
@@ -587,6 +622,18 @@ class EOProcessorWorkFlow:
         store_instances: dict[str, list[OutputStoreStatus]],
         cancel_flush: bool = False,
     ) -> None:
+        """
+        Close the store instances properly
+
+        Parameters
+        ----------
+        store_instances
+        cancel_flush
+
+        Returns
+        -------
+
+        """
         for output_unit_id, store_results in store_instances.items():
             self._logger.info(f"Closing id : {output_unit_id}")
             self._logger.debug(f"Closing Stores: {store_results}")
@@ -608,6 +655,22 @@ class EOProcessorWorkFlow:
         validate: bool,
         validation_mode: ValidationMode,
     ) -> MappingDataType:
+        """
+        Run a processing unit
+
+        Parameters
+        ----------
+        available_adfs
+        available_products
+        available_store_instances
+        unit_description
+        validate
+        validation_mode
+
+        Returns
+        -------
+
+        """
         unit_inputs: dict[str, Any] = {}
         for prod_name, prod_id in unit_description.inputs.items():
             self._logger.debug(f"Requesting : {prod_id} in {available_store_instances}")
@@ -657,7 +720,7 @@ class EOProcessorWorkFlow:
                 ):
                     raise TriggerInvalidWorkflow(
                         f"Missing input in pointers list : {e} for ProcessingUnit {unit_description.identifier}",
-                    )
+                    ) from e
         unit_adfs = {}
         for adf_name, adf_id in unit_description.adfs.items():
             try:
@@ -666,7 +729,7 @@ class EOProcessorWorkFlow:
                 if adf_id in unit_description.processing_unit.get_mandatory_adf_list(**unit_description.parameters):
                     raise TriggerInvalidWorkflow(
                         f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
-                    )
+                    ) from e
         self._logger.debug(
             f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
@@ -735,7 +798,7 @@ class EOProcessorWorkFlow:
         for input_product in inputs_io_products.values():
             self._logger.info(f"Opening product : {input_product}")
             input_product_anypath: AnyPath = input_product.path
-            self._logger.debug(f"{input_product_anypath.__repr__()}")
+            self._logger.debug(f"{repr(input_product_anypath)}")
             product_id = input_product.id
             input_type = input_product.type
             store_params = input_product.store_params
@@ -811,12 +874,26 @@ class EOProcessorWorkFlow:
         product_anypath: AnyPath,
         product_id: str,
     ) -> DataType:
+        """
+        Open a product input
+
+        Parameters
+        ----------
+        store_params
+        store_class
+        product_anypath
+        product_id
+
+        Returns
+        -------
+
+        """
         # DataTree prevails in case of zarr store and datatree activated
         self._logger.info(f"Input read : {product_anypath} with params {store_params}")
         self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
         if bool(EOConfiguration().triggering__use_datatree):
             if store_class == EOZarrStore:
-                product: DataType = open_datatree(product_anypath, product_id)
+                product: DataType = open_datatree(product_anypath, product_id, chunks="auto")
             else:
                 tmp_product: EOProduct | EOContainer = (
                     store_class(url=product_anypath)
@@ -896,6 +973,9 @@ class EOProcessorWorkFlow:
         opening_mode: OpeningMode,
         apply_eoqc: bool,
     ) -> OutputStoreStatus:
+        """
+        Write an output product
+        """
 
         self._logger.info(
             f"In single product write {output_id} of type {output_type} in {output_path} "
@@ -934,8 +1014,7 @@ class EOProcessorWorkFlow:
                         dirpath_anypath / product_name,
                         product_name,
                     )
-                else:
-                    eo_product = EOProduct.from_datatree(eo_data)
+                eo_product = EOProduct.from_datatree(eo_data)
             else:
                 self._logger.warning(
                     "Output product is not a DataTree, product will not be written with xarray.",

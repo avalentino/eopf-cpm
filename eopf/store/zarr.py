@@ -12,11 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+zarr.py
+
+EOZarrStore implementation
+
+"""
 import copy
 import os
-from collections.abc import MutableMapping
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, Optional
+from typing import Any, Dict, Iterator, MutableMapping, Optional
 
 import numpy as np
 from distributed import Future
@@ -67,6 +72,10 @@ ZARR_PRODUCT_FORMAT = "zarr"
 # Warning : do not remove this is the factory registry mecanism
 @EOStoreFactory.register_store(ZARR_PRODUCT_FORMAT)
 class EOZarrStore(EOProductStore):
+    """
+    EOZarrStore class
+    """
+
     DEFAULT_COMPRESSION_ALGORITHM = "zstd"
     DEFAULT_COMPRESSION_LEVEL = 3
     DEFAULT_SHUFFLE = Blosc.BITSHUFFLE
@@ -80,10 +89,10 @@ class EOZarrStore(EOProductStore):
     def __init__(
         self,
         url: str | AnyPath,
+        *args: Any,
         mapping_manager: Optional[EOPFAbstractMappingManager] = None,
         mask_and_scale: Optional[bool] = None,
-        short_names_map: dict[str, str] = dict(),
-        *args: Any,
+        short_names_map: Optional[dict[str, str]] = None,
         **kwargs: dict[str, Any],
     ) -> None:
         """
@@ -113,17 +122,17 @@ class EOZarrStore(EOProductStore):
 
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
-        self._futures_list: list[Future | FutureLike] = list()
-        self._consolidate_list: list[FSStore] = list()
-        self._cache: dict[str, EOProduct | EOContainer] = dict()
+        self._futures_list: list[Future | FutureLike] = []
+        self._consolidate_list: list[FSStore] = []
+        self._cache: dict[str, EOProduct | EOContainer] = {}
         self._mapping: Dict[str, Any] = {}
         self._delayed_writing: bool = True
         self._delayed_consolidate: bool = False
         self._compressor: Any = None
-        self._read_zarr_kwargs: dict[str, Any] = dict()
-        self._write_zarr_kwargs: dict[str, Any] = dict()
-        self._eov_kwargs: dict[str, Any] = dict()
-        self._short_names_map: dict[str, str] = short_names_map
+        self._read_zarr_kwargs: dict[str, Any] = {}
+        self._write_zarr_kwargs: dict[str, Any] = {}
+        self._eov_kwargs: dict[str, Any] = {}
+        self._short_names_map: dict[str, str] = short_names_map if short_names_map is not None else {}
         self._mapping_manager: EOPFAbstractMappingManager = (
             mapping_manager if mapping_manager is not None else EOPFMappingManager()
         )
@@ -134,8 +143,19 @@ class EOZarrStore(EOProductStore):
         else:
             self._mask_and_scale = mask_and_scale
 
-    def _decode_xarray_dataset(self, dataset: Dataset) -> None:
-        """Applies decoding on the read xarray dataset"""
+    @staticmethod
+    def _decode_xarray_dataset(dataset: Dataset) -> None:
+        """
+        Applies decoding on the read xarray dataset
+
+        Parameters
+        ----------
+        dataset
+
+        Returns
+        -------
+
+        """
         for var_name in dataset.variables:
             # decode datatime64
             cur_var = dataset[var_name]
@@ -164,7 +184,7 @@ class EOZarrStore(EOProductStore):
         if "coordinates" in dataset[var_name].attrs:
             # retrieve secondary coords and assign them to the data
             coords_list = dataset[var_name].attrs.pop("coordinates", "").split(" ")
-            coords_dict = dict()
+            coords_dict = {}
             for coord_name in coords_list:
                 coords_dict[coord_name] = dataset[coord_name]
             data = dataset[var_name].assign_coords(coords_dict)
@@ -246,7 +266,7 @@ class EOZarrStore(EOProductStore):
 
             ds.close()
         except Exception as err:
-            raise EOVariableReadError(f"{var_name} retrieve error: {err}")
+            raise EOVariableReadError(f"{var_name} retrieve error: {err}") from err
 
         return eo_obj
 
@@ -328,7 +348,7 @@ class EOZarrStore(EOProductStore):
                 self._write_zarr_kwargs = kwargs.pop("to_zarr_kwargs")
 
         else:
-            raise StoreInvalidMode(f"EOZarrStore does not support mode: { self._mode }")
+            raise StoreInvalidMode(f"EOZarrStore does not support mode: {self._mode}")
 
         return self
 
@@ -354,6 +374,13 @@ class EOZarrStore(EOProductStore):
         super().close(cancel_flush=cancel_flush)
 
     def dask_flush(self) -> None:
+        """
+        Compute dask delayed and clear the list
+
+        Returns
+        -------
+        None
+        """
         if len(self._futures_list) != 0:
             dask_utils.wait_and_get_results(self._futures_list)
             self._futures_list = []
@@ -364,6 +391,13 @@ class EOZarrStore(EOProductStore):
         self._consolidate_list = []
 
     def dask_cancel_flush(self) -> None:
+        """
+        Cancel all remaining dask task,
+        call this in case of exit
+        Returns
+        -------
+
+        """
         if len(self._futures_list) != 0:
             dask_utils.cancel_futures(self._futures_list)
             self._futures_list = []
@@ -371,16 +405,23 @@ class EOZarrStore(EOProductStore):
 
     @staticmethod
     def __get_node_type(attrs: dict[str, Any]) -> str:
+        """
+        Get the type of product the zarr is (container, product ...)
+        Parameters
+        ----------
+        attrs
+
+        Returns
+        -------
+
+        """
         if "other_metadata" in attrs:
             if EOPF_CATEGORY_ATTR in attrs["other_metadata"]:
                 if attrs["other_metadata"][EOPF_CATEGORY_ATTR] in (EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY):
                     return attrs["other_metadata"][EOPF_CATEGORY_ATTR]
-                else:
-                    return UNKNOWN_CATEGORY
-            else:
-                return EOPRODUCT_CATEGORY
-        else:
-            return UNKNOWN_CATEGORY
+                return UNKNOWN_CATEGORY
+            return EOPRODUCT_CATEGORY
+        return UNKNOWN_CATEGORY
 
     def load(self, name: Optional[str] = None, **kwargs: Any) -> EOProduct | EOContainer:
         """
@@ -501,7 +542,7 @@ class EOZarrStore(EOProductStore):
                 ds.close()
 
         except Exception as err:
-            raise StoreLoadFailure(f"{self.url} can not be loaded due to: {err}")
+            raise StoreLoadFailure(f"{self.url} can not be loaded due to: {err}") from err
 
         # update cache
         self._cache[self.url.path] = root_eoobj
@@ -551,16 +592,16 @@ class EOZarrStore(EOProductStore):
         ----------
         group_fspath: Path
             group path inside the product
-        eo_obj: EOObject
-            EOObject to be written
+        eo_obj: EOGroup | EOProduct
+            EOGroup | EOProduct to be written
 
         Raises
         -------
         StoreWriteFailure
         """
         self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
-        data_vars: dict[str, Any] = dict()
-        coords_vars: dict[str, Any] = dict()
+        data_vars: dict[str, Any] = {}
+        coords_vars: dict[str, Any] = {}
 
         zmode: ZarrWriteModes | None = None
         if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
@@ -577,7 +618,7 @@ class EOZarrStore(EOProductStore):
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
             # retrieve the coordinates
-            for coord_name in var._data.coords:
+            for coord_name in var.data.coords:
                 if coord_name not in coords_vars:
                     coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
 
@@ -592,7 +633,7 @@ class EOZarrStore(EOProductStore):
                 decode_cf=False,
                 **self._read_zarr_kwargs,
             )
-            if all([name in current_ds for name in data_vars]):
+            if all(name in current_ds for name in data_vars):
                 # find the dimension to append (if any): take the first dimension of the new variables added
                 append_dim = list(ds.sizes)[0]
 
@@ -647,6 +688,7 @@ class EOZarrStore(EOProductStore):
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """
+        Write an EOContainer to the given AnyPath
 
         Parameters
         ----------
@@ -655,7 +697,7 @@ class EOZarrStore(EOProductStore):
 
         Returns
         -------
-
+        None
         """
         self.LOGGER.info(f"Writing container {container_fspath} and zarr kwargs {self._write_zarr_kwargs}")
         main_dataset = Dataset(attrs=container.attrs)
@@ -677,6 +719,21 @@ class EOZarrStore(EOProductStore):
                 self._write_eoc(group_fspath, prod)
 
         consolidate_metadata(container_fspath.to_zarr_store())
+
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
+        """
+        No implementation in zarr, handled in zarr attrs
+
+        Parameters
+        ----------
+        group_path
+        attrs
+
+        Returns
+        -------
+
+        """
+        return super().write_attrs(group_path, attrs)
 
     def __setitem__(self, __key: str, __value: EOObject) -> None:
         """
@@ -893,6 +950,19 @@ class EOZarrStore(EOProductStore):
         return self._is_valid_zarr(path, has_extension)
 
     def is_container(self, path: str, has_extension: bool = True) -> bool:
+        """
+        Detect if the zarr is a container
+
+        Parameters
+        ----------
+        path : str
+            path to check, either with the extension or not
+        has_extension
+
+        Returns
+        -------
+
+        """
         zarr_path = (
             (self.url / path)
             if not has_extension or path.endswith(self.EXTENSION)
@@ -913,14 +983,8 @@ class EOZarrStore(EOProductStore):
             yield os.path.splitext(d.basename)[0]
 
     # docstr-coverage: inherited
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any]) -> None:
-        """No functionality"""
-        return super().write_attrs(group_path, attrs)
-
-    # docstr-coverage: inherited
     def __len__(self) -> int:
         self.check_is_opened()
-        """No functionality"""
         return super().__len__()
 
     @staticmethod

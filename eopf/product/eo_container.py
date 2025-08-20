@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_container.py
+
+EOContainer implementation
+
+"""
 import copy
 import warnings
 from pathlib import PurePosixPath
@@ -91,7 +97,6 @@ class EOContainer(EOObject):
 
         # create container
         container = EOContainer(name, type=container_type)
-        container._declare_as_container()
 
         # iterate over products and add them to the container
         for product in products:
@@ -209,8 +214,15 @@ class EOContainer(EOObject):
 
     @property
     def datasize(self) -> int:
+        """
+        Compute container datasize recursively
+
+        Returns
+        -------
+        the datasize in bytes
+        """
         total_size = 0
-        for p, v in self.items():
+        for _, v in self.items():
             if isinstance(v, EOProduct):
                 total_size += v.datasize
         return total_size
@@ -224,10 +236,14 @@ class EOContainer(EOObject):
 
         See Also
         --------
-        EOProduct.validate"""
-        from eopf.product import eo_container_validation
+        EOProduct.validate
+        """
+        # Mandtory lazy import for circular deps
+        from eopf.product import (
+            eo_container_validation,  # pylint: disable=import-outside-toplevel
+        )
 
-        flag, anomalies = eo_container_validation.is_valid_container(self, validation_mode=validation_mode)
+        flag, _ = eo_container_validation.is_valid_container(self, validation_mode=validation_mode)
         return flag
 
     def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
@@ -316,7 +332,7 @@ class EOContainer(EOObject):
                 sub_obj[eoproduct_path] = value
 
         except Exception as err:
-            raise EOContainerSetitemError(f"EOContainer setitem error: {err}")
+            raise EOContainerSetitemError(f"EOContainer setitem error: {err}") from err
 
     def __getitem__(self, item: str) -> Union["EOProduct", "EOContainer"]:
         return self._prod_dict[item]
@@ -337,7 +353,7 @@ class EOContainer(EOObject):
             return False
 
         # Check if the two EOContainer have the same structure
-        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+        if set(list(self.keys())) != set(list(other.keys())):
             return False
 
         # Compare the two EOContainer attributes
@@ -363,7 +379,7 @@ class EOContainer(EOObject):
         new_instance: EOContainer = EOContainer(
             self.name,
             copy.deepcopy(self.attrs),
-            self.type if self.type is not None else "",
+            self.container_type if self.container_type is not None else "",
         )
         for k, v in self._prod_dict.items():
             new_instance[k] = copy.deepcopy(v)
@@ -399,6 +415,21 @@ class EOContainer(EOObject):
         level: int,
         detailed: bool,
     ) -> None:
+        """
+        print tree structure of the container in he buffer
+
+        Parameters
+        ----------
+        buffer
+        obj
+        continues
+        level
+        detailed
+
+        Returns
+        -------
+
+        """
         if isinstance(obj, tuple):
             cont = obj[1]
         else:
@@ -406,7 +437,7 @@ class EOContainer(EOObject):
         if not isinstance(cont, EOContainer):
             return
 
-        fill, pre = EOObject._compute_tree_indents(continues)
+        _, pre = EOObject._compute_tree_indents(continues)
         buffer.append(f"{pre}Container({cont.name})")
         level += 1
         for var, last in is_last(cont.values()):
@@ -423,21 +454,7 @@ class EOContainer(EOObject):
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
-        get the default filename using the convention :
-        - Take product:type or internal product_type (8 characters, see #97)
-        - Add "_"
-        - Take start_datetime as YYYYMMDDTHHMMSS
-        - Add "_"
-        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-        - Add "_"
-        - Take the last character of "platform"  (A or B)
-        - Take sat:relative_orbit (between 000 and 999)
-        - Add "_"
-        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-        - Generate CRC on 3 characters
-        If mission specific provided :
-        - Add "_"
-        - Add <mission_specific>
+        See eopf.product.conveniences.get_default_file_name_no_extension
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
@@ -458,11 +475,11 @@ class EOContainer(EOObject):
         return self.parent is None
 
     def _declare_as_container(self) -> None:
-        self._attrs.setdefault("stac_discovery", dict()).setdefault("links", [])
-        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
+        self._attrs.setdefault("stac_discovery", {}).setdefault("links", [])
+        self._attrs.setdefault("other_metadata", {}).setdefault(EOPF_CATEGORY_ATTR, EOCONTAINER_CATEGORY)
 
     def _add_product_to_assets(self, prod_name: str) -> None:
-        assets_dict = self._attrs.setdefault("stac_discovery", dict()).setdefault("assets", {})
+        assets_dict = self._attrs.setdefault("stac_discovery", {}).setdefault("assets", {})
         assets_dict[prod_name] = {"href": prod_name}
 
     def _remove_product_from_assets(self, prod_name: str) -> None:

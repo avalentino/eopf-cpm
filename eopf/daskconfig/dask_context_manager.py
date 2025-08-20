@@ -12,8 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dask_context_manager.py
+
+Dask context manager implementation
+
+"""
 import importlib
-from enum import Enum
 from pathlib import Path
 from time import sleep
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
@@ -21,14 +26,19 @@ from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 import cloudpickle
 import dask.config
 from dask.distributed import Client
-from distributed import get_client, performance_report
+from dask_gateway import GatewayCluster
+from dask_gateway.client import ClusterStatus
+from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
+from eopf.common import functions_utils
 from eopf.daskconfig import auto_gc_plugin, failure_monitor_plugin
 from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
+from eopf.daskconfig.dask_cluster_type import ClusterType
+from eopf.daskconfig.dask_utils import wait_for_workers
 from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
-from eopf.exceptions.errors import DaskClusterNotFound
+from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
 from eopf.logging.log import EOLogging
 
 if TYPE_CHECKING:
@@ -40,30 +50,10 @@ cloudpickle.register_pickle_by_value(auto_gc_plugin)
 cloudpickle.register_pickle_by_value(failure_monitor_plugin)
 
 
-class ClusterType(Enum):
-    LOCAL = "local"
-    SSH = "ssh"
-    KUBERNETES = "kubernetes"
-    PBS = "pbs"
-    SGE = "sge"
-    LSF = "lsf"
-    SLURM = "slurm"
-    YARN = "yarn"
-    GATEWAY = "gateway"
-    ADDRESS = "address"
-    CUSTOM = "custom"
-
-
-def get_enum_from_value(value: str) -> ClusterType:
-    for member in ClusterType:
-        if member.value == value:
-            return member
-    raise ValueError("Value not found in the enum")
-
-
 class DaskContext:
-    """Representation of a dask context used to run
-    dask with the correct configuration.
+    """
+    Representation of a dask context used to run
+    dask with the correct configuration in a context manager
 
     Parameters
     ----------
@@ -99,6 +89,7 @@ class DaskContext:
     def __init__(
         self,
         cluster_type: Optional[ClusterType] = None,
+        *,
         address: Optional[str] = None,
         cluster_config: Optional[dict[str, Any]] = None,
         client_config: Optional[dict[str, Any]] = None,
@@ -120,6 +111,7 @@ class DaskContext:
         self._cluster_config: dict[str, Any] = cluster_config if cluster_config else {}
         self._dask_config: dict[str, Any] = dask_config if dask_config else {}
         self._dask_config_set: Optional[dask.config.set] = None
+        self._minimum_workers: int = 0
         self._logger.info(
             f"Initialising an {cluster_type} cluster with client conf : {self._client_config} "
             f",cluster config {self._cluster_config} and dask config {self._dask_config}",
@@ -130,8 +122,10 @@ class DaskContext:
             client = get_client()
             # if a client exist log its infos
             if client is not None:
-                self._logger.warning(f"A Dask client is already active: {id(client)} : {client}")
-        except Exception:
+                self._logger.warning(
+                    f"A Dask client is already active: {id(client)} : {client}" f", can't create a new one here",
+                )
+        except ValueError:
             self._logger.debug("No Dask client active, proceeding")
 
         # need to setup dask config before instance clusters and so on
@@ -159,7 +153,7 @@ class DaskContext:
         }
 
         # setup cluster
-        if self._cluster_type not in setup_dict.keys():
+        if self._cluster_type not in setup_dict:
             raise TriggeringConfigurationError("Unhandled dask context cluster type")
         # Setup the cluster
         setup_dict[self._cluster_type]()
@@ -174,61 +168,76 @@ class DaskContext:
     def _setup_adress_cluster(self) -> None:
         if "address" not in self._client_config:
             raise TriggeringConfigurationError(
-                "address parameter or in client config " "is mandatory for STR cluster connexion",
+                "address parameter or in client config is mandatory for STR cluster connexion",
             )
 
     def _setup_yarn_cluster(self) -> None:
         try:
-            from dask_yarn import YarnCluster
+            from dask_yarn import YarnCluster  # pylint: disable=import-outside-toplevel
 
             self._cluster = YarnCluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_yarn should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_yarn should be installed.") from exc
 
     def _setup_slurm_cluster(self) -> None:
         try:
-            from dask_jobqueue import SLURMCluster
+            from dask_jobqueue import (
+                SLURMCluster,  # pylint: disable=import-outside-toplevel
+            )
 
             self._cluster = SLURMCluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
 
     def _setup_lsf_cluster(self) -> None:
         try:
-            from dask_jobqueue import LSFCluster
+            from dask_jobqueue import (
+                LSFCluster,  # pylint: disable=import-outside-toplevel
+            )
 
             self._cluster = LSFCluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
 
     def _setup_sge_cluster(self) -> None:
         try:
-            from dask_jobqueue import SGECluster
+            from dask_jobqueue import (
+                SGECluster,  # pylint: disable=import-outside-toplevel
+            )
 
             self._cluster = SGECluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
 
     def _setup_pbs_cluster(self) -> None:
         try:
-            from dask_jobqueue import PBSCluster
+            from dask_jobqueue import (
+                PBSCluster,  # pylint: disable=import-outside-toplevel
+            )
 
             self._cluster = PBSCluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_jobqueue should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_jobqueue should be installed.") from exc
 
     def _setup_kubernetes_cluster(self) -> None:
         try:
-            from dask_kubernetes import KubeCluster
+            from dask_kubernetes import (
+                KubeCluster,  # pylint: disable=import-outside-toplevel
+            )
 
             self._cluster = KubeCluster(**self._cluster_config)
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_kubernetes should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_kubernetes should be installed.") from exc
 
     def _setup_ssh_cluster(self) -> None:
-        from dask.distributed import SSHCluster
+        try:
+            from dask.distributed import (
+                SSHCluster,  # pylint: disable=import-outside-toplevel
+            )
 
-        self._cluster = SSHCluster(**self._cluster_config)
+            self._cluster = SSHCluster(**self._cluster_config)
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask distributed ssh should be installed.") from exc
 
     def _setup_local_cluster(self) -> None:
         """
@@ -242,8 +251,8 @@ class DaskContext:
         scheduler_kwargs=None, scheduler_sync_interval=1, **worker_kwargs
 
         """
-        from dask.distributed import LocalCluster
 
+        self._minimum_workers = self._cluster_config.get("n_workers", 0)
         self._cluster = LocalCluster(**self._cluster_config)
 
     def _setup_custom_cluster(self) -> None:
@@ -255,66 +264,135 @@ class DaskContext:
                 **self._cluster_config,
             )
             self._cluster = cluster
-        except ModuleNotFoundError:
-            raise ModuleNotFoundError(f"Module {module_name} not found, corresponding package should be installed")
+        except ModuleNotFoundError as exc:
+            raise ModuleNotFoundError(
+                f"Module {module_name} not found, corresponding package should be installed",
+            ) from exc
 
     def _setup_gateway_cluster(self) -> None:
         try:
-            from dask_gateway import Gateway
-            from dask_gateway.auth import get_auth
+            from dask_gateway import Gateway  # pylint: disable=import-outside-toplevel
+            from dask_gateway.auth import (
+                get_auth,  # pylint: disable=import-outside-toplevel
+            )
 
             # setup gateway Auth
             # one of ("kerberos", "jupŷterhub", "basic") or a python pass to the auth class
-            auth_kwargs = self._cluster_config.pop("auth", {})
-            n_workers = self._cluster_config.pop("n_workers", None)
-            auth_type = auth_kwargs.pop("type")
-            dask.config.set(gateway__auth__kwargs=auth_kwargs)
-            auth = get_auth(auth_type)
+            if "auth" in self._cluster_config:
+                auth_kwargs = self._cluster_config.pop("auth")
+                dask.config.set(gateway__auth__kwargs=auth_kwargs)
+                auth_type = auth_kwargs.pop("type", None)
+                auth = get_auth(auth_type)
+            else:
+                auth = None
+            # Number of workers
+            n_workers: Optional[int | dict[str, Any]] = self._cluster_config.pop("n_workers", None)
             # setup gateway
             gateway_url = self._cluster_config.pop("address")
             gateway = Gateway(address=gateway_url, auth=auth)
             # reuse existing cluster ?
-            previous_cluster_name = self._cluster_config.pop("reuse_cluster", None)
+            previous_cluster_name: Optional[str] = self._cluster_config.pop("reuse_cluster", None)
+            wait_timeout: int = self._cluster_config.pop("connect_timeout", 60)
             if previous_cluster_name is not None:
-                available_clusters = gateway.list_clusters()
-                if any(previous_cluster_name == cluster.name for cluster in available_clusters):
+                available_clusters = [
+                    cluster.name for cluster in gateway.list_clusters() if cluster.status == ClusterStatus.RUNNING
+                ]
+                if previous_cluster_name in available_clusters:
                     self._logger.info(f"Reusing previous cluster {previous_cluster_name}")
                     self._logger.debug(
                         f"Previous cluster status page : {gateway_url}/clusters/{previous_cluster_name}/status",
                     )
-                    cluster = gateway.connect(previous_cluster_name)
+                    try:
+                        cluster = functions_utils.run_with_timeout(
+                            gateway.connect,
+                            timeout=wait_timeout,
+                            cluster_name=previous_cluster_name,
+                            **self._cluster_config,
+                        )
+                    except TimeOutError as exc:
+                        raise DaskClusterTimeout(
+                            f"Connecting to Dask Gateway cluster {previous_cluster_name} "
+                            f"timed out after {wait_timeout} seconds.",
+                        ) from exc
                 else:
-                    raise DaskClusterNotFound(f"Previous cluster not found on the gateway : {previous_cluster_name}")
+                    raise DaskClusterNotFound(
+                        f"Previous cluster not found on the gateway : {previous_cluster_name}, "
+                        f"available : {available_clusters}",
+                    )
             else:
                 self._logger.info(f"Creating new cluster with config {self._cluster_config}")
-                cluster = gateway.new_cluster(**self._cluster_config)
+                try:
+                    cluster = functions_utils.run_with_timeout(
+                        gateway.new_cluster,
+                        **self._cluster_config,
+                        timeout=wait_timeout,
+                    )
+                except TimeOutError as exc:
+                    raise DaskClusterTimeout(
+                        f"Creating a new cluster " f"timed out after {wait_timeout} seconds.",
+                    ) from exc
             # scale the cluster
             if n_workers is not None:
-                if isinstance(n_workers, int):
-                    cluster.scale(n_workers)
-                elif isinstance(n_workers, dict):
-                    cluster.adapt(
-                        minimum=n_workers["minimum"],
-                        maximum=n_workers["maximum"],
-                        active=n_workers.get("active", True),
-                    )
+                self._scale_gateway_cluster(cluster, n_workers)
             self._cluster = cluster
-        except ModuleNotFoundError:
-            raise PackageNotFoundError("Package dask_gateway should be installed.")
+        except ModuleNotFoundError as exc:
+            raise PackageNotFoundError("Package dask_gateway should be installed.") from exc
+
+    def _scale_gateway_cluster(
+        self,
+        cluster: GatewayCluster,
+        n_workers: int | dict[str, Any],
+    ) -> None:
+        """
+        Scale a cluster
+
+        Parameters
+        ----------
+        cluster: cluster to scale
+        n_workers ; int or dict["minimum" : ..., "maximum":...[,"active" : ...]]
+
+        Returns
+        -------
+
+        """
+        if isinstance(n_workers, int):
+            cluster.scale(n_workers)
+            self._minimum_workers = n_workers
+        elif isinstance(n_workers, dict):
+            cluster.adapt(
+                minimum=n_workers["minimum"],
+                maximum=n_workers["maximum"],
+                active=n_workers.get("active", True),
+            )
+            self._minimum_workers = n_workers["minimum"]
 
     def __del__(self) -> None:
+        """
+        Destructor to clean resources
+
+        Returns
+        -------
+
+        """
         if self._client is not None:
             self._client.close()
         if self._cluster is not None:
             self._cluster.close()
         if self._dask_config_set is not None:
-            self._dask_config_set.__enter__()
+            self._dask_config_set.__exit__(None, None, None)
         self._cluster = None
         self._client = None
         self._dask_config_set = None
         self._performance_report = None
 
     def __enter__(self) -> "DaskContext":
+        """
+        Context manager enter
+
+        Returns
+        -------
+
+        """
         self._logger.debug("Starting dask client and cluster")
 
         if self._cluster is not None:
@@ -324,17 +402,43 @@ class DaskContext:
         else:
             self._logger.debug(f"No cluster created at init(), using Client({self._client_config})")
             self._client = Client(**self._client_config)
+        # Initiate client
         self._logger.info(f"Dask Client : {str(self._client)}")
         self._logger.debug(f"Starting dask client : {id(self._client)}")
         self._client.register_plugin(FailureMonitorPlugin(), name="failure-monitor")
         self._client.register_plugin(AutoGCPlugin(), name="auto-gc")
         self._client.__enter__()
         self._logger.info(f"Dask dashboard address: {self._client.dashboard_link}")
+        # Wait for the minimum workers to be available:
+        wait_workers: bool = self._cluster_config.pop("wait_for_workers", True)
+        wait_timeout: int = self._cluster_config.pop("wait_timeout", 999)
+        wait_raises: bool = self._cluster_config.pop("wait_raises", True)
+        if wait_workers:
+            self._logger.info(f"Waiting for {self._minimum_workers} workers to be ready")
+            try:
+                wait_for_workers(self._minimum_workers, timeout=wait_timeout)
+            except DaskClusterTimeout:
+                self._logger.warning("Minimum number of worker not reached !")
+                if wait_raises:
+                    raise
+
         if self._performance_report:
             self._performance_report.__enter__()
         return self
 
     def __exit__(self, *args: Any, **kwargs: Any) -> None:
+        """
+        Context manager exit
+
+        Parameters
+        ----------
+        args
+        kwargs
+
+        Returns
+        -------
+
+        """
         self._logger.debug(f"Stopping dask client and cluster {self}")
         if self._performance_report:
             self._performance_report.__exit__(*args, **kwargs)
@@ -359,12 +463,26 @@ class DaskContext:
 
     @property
     def cluster(self) -> Any:
+        """
+        Get the cluster
+
+        Returns
+        -------
+
+        """
         if self._cluster is None:
             raise ValueError("No dask cluster !!!")
         return self._cluster
 
     @property
     def client(self) -> Client:
+        """
+        Get the client
+
+        Returns
+        -------
+
+        """
         if self._client is None:
             raise ValueError("No dask client !!!")
         return self._client

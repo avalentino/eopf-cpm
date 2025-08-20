@@ -159,9 +159,6 @@
             "accessor_id": "netcdf",
             "is_optional": true,
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised positive frequencies array of the cartesian cross-spectra in range direction, it is normalized by osw_ground_range_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",
@@ -180,9 +177,6 @@
             "accessor_id": "netcdf",
             "is_optional": true,
             "transform": {
-                "mask_and_scale": {
-                    "fill_value": -999.0
-                },
                 "attributes": {
                     "units": "m/m",
                     "long_name": "normalised positive frequencies array of the cartesian cross-spectra in azimuth direction, it is normalized by osw_azimuth_size and has to be divided by this later in order to get the actual spatial frequency vector for the given imagette",

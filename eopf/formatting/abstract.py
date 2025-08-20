@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+abstract.py
+
+Abstract definition for the formatting module
+
+"""
+
 from abc import ABC, abstractmethod
 from typing import Any, List, Optional, Self, Union
 
@@ -38,8 +45,7 @@ class EOAbstractFormatter(ABC):
         """Function that returns the formatted input"""
         if self._inner_formatter is not None:
             return self._format(self._inner_formatter.format(xpath_input))
-        else:
-            return self._format(xpath_input)
+        return self._format(xpath_input)
 
     @abstractmethod
     def _format(self, xpath_input: Any) -> Any:
@@ -72,8 +78,7 @@ class EOAbstractTextFormatter(EOAbstractFormatter):
         """format xpath first result"""
         if isinstance(xpath_results, (str, int, float)):
             return self.format(xpath_results)
-        else:
-            return self.format_text(xml_utils.get_text(xpath_results))
+        return self.format_text(xml_utils.get_text(xpath_results))
 
 
 class EOAbstractSingleValueFormatter(EOAbstractTextFormatter):
@@ -89,10 +94,7 @@ class EOAbstractSingleValueFormatter(EOAbstractTextFormatter):
         if isinstance(text, list):
             if len(text) > 0:
                 return self.format(text[0])
-        else:
-            return self.format(text)
-
-        self._logger.debug("unexpected empty xpath result in EOAbstractSingleValueFormatter")
+        return self.format(text)
 
 
 class EOAbstractListValuesFormatter(EOAbstractTextFormatter):
@@ -107,8 +109,8 @@ class EOAbstractListValuesFormatter(EOAbstractTextFormatter):
         """format xpath results list, not only the first element"""
         if text:
             return self.format(text)
-
         self._logger.debug("unexpected empty xpath result in EOAbstractListValuesFormatter")
+        return None
 
 
 class EOAbstractXMLFormatter(EOAbstractFormatter):
@@ -123,5 +125,5 @@ class EOAbstractXMLFormatter(EOAbstractFormatter):
         """format xpath results list, not only the first element"""
         if xpath_results:
             return self.format(xpath_results)
-
         self._logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
+        return None

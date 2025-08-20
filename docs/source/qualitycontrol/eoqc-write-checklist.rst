@@ -17,7 +17,7 @@ The checklist :
 .. code-block:: json
 
     {
-    "id": "DUMMY",
+    "identifier": "DUMMY",
     "version": "01.00.00",
     "product_type": "DUMMY_PRODUCT_TYPE",
     "inspection_list": [
@@ -32,7 +32,7 @@ The inspection file along with the checklist but with a ".*_inspections.json" fi
     {
     "quality_inspections": [
         {
-            "id": "always_true",
+            "identifier": "always_true",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -57,7 +57,7 @@ or register a new EOQC within the EOQCFactory ( see ... ) :
     {
     "quality_inspections": [
         {
-            "id": "fake_inspection",
+            "identifier": "fake_inspection",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -85,7 +85,7 @@ or register a new EOQC within the EOQCFactory ( see ... ) :
             }
         },
         {
-            "id": "fake_inspection_bis",
+            "identifier": "fake_inspection_bis",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -113,7 +113,7 @@ or register a new EOQC within the EOQCFactory ( see ... ) :
             }
         },
         {
-            "id": "fake_inspection_ter",
+            "identifier": "fake_inspection_ter",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",
@@ -141,7 +141,7 @@ or register a new EOQC within the EOQCFactory ( see ... ) :
             }
         },
         {
-            "id": "fake_inspection_group",
+            "identifier": "fake_inspection_group",
             "version": "0.0.1",
             "type": "group",
             "inspections": ["fake_inspection_bis", "fake_inspection_ter"]

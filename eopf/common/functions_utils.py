@@ -12,11 +12,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+functions_utils.py
+
+Utility functions iteration, dict search etc
+
+"""
+
+
 import ast
+import multiprocessing
 import os.path
 import re
+import traceback
 import zlib
 from enum import Flag
+from multiprocessing.queues import Queue
 from typing import (
     Any,
     Callable,
@@ -29,6 +41,8 @@ from typing import (
     TypeVar,
 )
 
+from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
+
 T = TypeVar("T")
 
 
@@ -36,13 +50,12 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
     """Apply a function to each element of nested_dict and return resulting dictionary."""
     if isinstance(nested_dict, Mapping):
         return {k: nested_apply(v, func) for k, v in nested_dict.items()}
-    elif isinstance(nested_dict, list):
+    if isinstance(nested_dict, list):
         out_list = []
         for t in nested_dict:
             out_list.append(nested_apply(t, func))
         return out_list
-    else:
-        return func(nested_dict)
+    return func(nested_dict)
 
 
 def not_none(obj: Optional[T]) -> T:
@@ -57,6 +70,17 @@ def not_none(obj: Optional[T]) -> T:
 
 
 def expand_env_var_in_dict(indict: dict[Any, Any]) -> dict[Any, Any]:
+    """
+    Recursively go throuth the dict to expand the env vars in it
+    Parameters
+    ----------
+    indict
+
+    Returns
+    -------
+    resolvec env var dict
+
+    """
     out_dict = {}
     for key in indict.keys():
         if isinstance(indict[key], dict):
@@ -159,6 +183,19 @@ def get_all_paths_in_dict(indict: dict[str, Any]) -> list[str]:
 
 
 def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
+    """
+    Create a dictr hierarchy based on a list of posix path
+    leaf value will be set to "TOBEDEFINED"
+
+    Parameters
+    ----------
+    paths : list of posix like path to create
+
+    Returns
+    -------
+    A initialized tree structure
+
+    """
     root: dict[str, Any] = {}
     for path in paths:
         parts = path.split("/")
@@ -182,13 +219,17 @@ def flatten_values(data: Any) -> Generator[str, None, None]:
 
 
 def compute_crc(data: Any, digits: int = 8) -> str:
-    """Compute a fixed-length CRC string from all values in a nested dictionary."""
+    """Compute a fixed-length Hexadecimal CRC string from all values in a nested dictionary."""
     all_values = "".join(flatten_values(data))
-    crc_value = zlib.crc32(all_values.encode())
-    return f"{crc_value % (10**digits):0{digits}d}"
+    crc_value = zlib.crc32(all_values.encode("utf-8"))
+    return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 
 
 class SafeAstEvaluator(ast.NodeVisitor):
+    """
+    Safe evaluator for security reason we can't let an eval() to be freely done
+    """
+
     SAFE_NODES = {
         ast.Expression,
         ast.BinOp,
@@ -337,8 +378,9 @@ def safe_eval(
     allowed_globals = {"__builtins__": None, **modules}
 
     # Use `variables` as the local scope
+    # Safe evak as we control the allowed env
     try:
-        return eval(expression, allowed_globals, variables)  # nosec
+        return eval(expression, allowed_globals, variables)  # nosec # pylint: disable=eval-used
     except TypeError as e:
         raise TypeError(
             f"Error while evaluating {expression} with var: {variables} " f"and globals : {allowed_globals}",
@@ -349,20 +391,31 @@ FlagLike = TypeVar("FlagLike", bound=Flag)
 
 
 def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
+    """
+    Parse a fladLike expression to the corresponding flagLike
+
+    "PAUSED | STUCK_SPILL" -> TestFlags.PAUSED | TestFlags.STUCK_SPILL
+
+    Parameters
+    ----------
+    expr : expression to parse
+    enum_cls : Type of enum flaglike wanted
+
+    Returns
+    -------
+    The evaluated flaglike value
+
+    """
     # Create a controlled globals dict for eval
-    allowed = {name: val for name, val in enum_cls.__members__.items()}
+    allowed = dict(enum_cls.__members__.items())
     try:
         # nosec : we remove all the builtins and only allow the one we want thus can't do injections
-        return eval(expr, {"__builtins__": None}, allowed)  # nosec
+        return eval(expr, {"__builtins__": None}, allowed)  # nosec # pylint: disable=eval-used
     except Exception as e:
         raise ValueError(f"Invalid flag expression: {expr}") from e
 
 
-"""
-
-https://github.com/nerandell/camelsnake/blob/main/camelsnake.py
-"""
-
+# Retrieved from https://github.com/nerandell/camelsnake/blob/main/camelsnake.py
 CAMEL_TO_SNAKE_PATTERN = re.compile("(.)([A-Z][a-z]+)")
 CAMEL_TO_SNAKE_DIGIT_PATTERN = re.compile("([a-z0-9])([A-Z])")
 SNAKE_TO_CAMEL_PATTERN = re.compile("_(.)")
@@ -412,3 +465,46 @@ def snake_to_camel(input_str: str) -> str:
     # and replace the underscore and lowercase letter with the uppercase letter
     # using a lambda function
     return SNAKE_TO_CAMEL_PATTERN.sub(lambda m: m.group(1).upper(), input_str)
+
+
+def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwargs: Any) -> Any:
+    """
+    Runs `func(*args, **kwargs)` in a subprocess and enforces timeout.
+
+    Returns:
+        The result of the function if it completes in time.
+
+    Raises:
+        FunctionTimeoutError: If timeout is exceeded.
+        Exception: If the function raises any exception.
+    """
+
+    def wrapper(queue_in: "Queue[Any]", *args_in: Any, **kwargs_in: Any) -> None:
+        try:
+            result = func(*args_in, **kwargs_in)
+            queue_in.put(("result", result))
+        # Catching all exceptions so they can be sent back through the queue.
+        except Exception as e:  # pylint: disable=broad-except
+            tb_in = traceback.format_exc()
+            queue_in.put(("exception", (e, tb_in)))
+
+    queue: "Queue[Any]" = multiprocessing.Queue()
+    proc = multiprocessing.Process(target=wrapper, args=(queue, *args), kwargs=kwargs)
+    proc.start()
+    proc.join(timeout)
+
+    if proc.is_alive():
+        proc.terminate()
+        proc.join()
+        raise TimeOutError(f"Function '{func.__name__}' timed out after {timeout} seconds.")
+
+    if queue.empty():
+        raise RuntimeError(f"Function '{func.__name__}' did not return anything.")
+
+    kind, payload = queue.get()
+    if kind == "result":
+        return payload
+    if kind == "exception":
+        exc, tb = payload
+        raise ExceptionWithExitCode(f"Function raised exception:\n{tb}") from exc
+    raise ExceptionWithExitCode("Unexpected behaviour")

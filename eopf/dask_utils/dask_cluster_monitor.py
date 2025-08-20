@@ -24,7 +24,7 @@ from typing import Any, Dict, Mapping
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
-from eopf.daskconfig import dask_utils
+from eopf.dask_utils import dask_helpers
 
 
 class ClusterState(Flag):
@@ -63,8 +63,8 @@ class DaskClusterMonitor:
         max_cpu_threshold : max cpu to consider over cpu usage
         idle_threshold : threshold to declare worker idle stuck
         """
-        self._logger = EOLogging().get_logger("eopf.daskconfig.dask_cluster_monitor")
-        dask_client = dask_utils.get_distributed_client()
+        self._logger = EOLogging().get_logger("eopf.dask_utils.dask_cluster_monitor")
+        dask_client = dask_helpers.get_distributed_client()
         if dask_client is None:
             self._logger.info("No distributed client found, nothing to monitor")
         self._dask_client = dask_client

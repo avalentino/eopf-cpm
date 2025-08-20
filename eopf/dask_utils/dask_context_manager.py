@@ -20,7 +20,6 @@ Dask context manager implementation
 """
 import importlib
 from pathlib import Path
-from time import sleep
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 import cloudpickle
@@ -32,11 +31,11 @@ from distributed import LocalCluster, get_client, performance_report
 from importlib_metadata import PackageNotFoundError
 
 from eopf.common import functions_utils
-from eopf.daskconfig import auto_gc_plugin, failure_monitor_plugin
-from eopf.daskconfig.auto_gc_plugin import AutoGCPlugin
-from eopf.daskconfig.dask_cluster_type import ClusterType
-from eopf.daskconfig.dask_utils import wait_for_workers
-from eopf.daskconfig.failure_monitor_plugin import FailureMonitorPlugin
+from eopf.dask_utils import auto_gc_plugin, failure_monitor_plugin
+from eopf.dask_utils.auto_gc_plugin import AutoGCPlugin
+from eopf.dask_utils.dask_cluster_type import ClusterType
+from eopf.dask_utils.dask_helpers import wait_for_workers
+from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout, TimeOutError
 from eopf.logging.log import EOLogging
@@ -98,7 +97,7 @@ class DaskContext:
     ) -> None:
         self._cluster_type: Optional[ClusterType] = cluster_type
         self._cluster: Optional[Any] = None
-        self._logger = EOLogging().get_logger("eopf.daskconfig.dask_context_manager")
+        self._logger = EOLogging().get_logger("eopf.dask_utils.dask_context_manager")
         self._client: Optional[Client] = None
         self._performance_report_file = performance_report_file
         self._performance_report: Optional[performance_report] = None
@@ -123,7 +122,8 @@ class DaskContext:
             # if a client exist log its infos
             if client is not None:
                 self._logger.warning(
-                    f"A Dask client is already active: {id(client)} : {client}" f", can't create a new one here",
+                    f"A Dask client is already active: {id(client)} : {client}"
+                    f", creating a new one can cause unknown behaviour",
                 )
         except ValueError:
             self._logger.debug("No Dask client active, proceeding")
@@ -447,12 +447,10 @@ class DaskContext:
             self._logger.debug(f"Stopping dask client : {id(self._client)}")
             self._logger.debug(f"processing : {self._client.processing()}")
             self._client.__exit__(*args, **kwargs)
-            sleep(5)
 
         if self._cluster is not None:
             self._logger.debug(f"Stopping dask cluster : {id(self._cluster)}")
             self._cluster.__exit__(*args, **kwargs)
-            sleep(5)
 
         if self._dask_config_set is not None:
             self._dask_config_set.__exit__(*args, **kwargs)

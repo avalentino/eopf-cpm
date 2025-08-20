@@ -1,16 +1,19 @@
 import time
+from pathlib import Path
 from typing import Optional, Tuple
 from unittest import mock
 
+import dask
 import pytest
 from dask_gateway.client import ClusterStatus
 
-from eopf.daskconfig import ClusterType, DaskContext, dask_utils
+from eopf.common.file_utils import AnyPath
+from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
 from eopf.exceptions.errors import DaskClusterNotFound, DaskClusterTimeout
 
 
 @pytest.fixture
-def dask_local():
+def dask_local(OUTPUT_DIR):
     with DaskContext(
         cluster_type=ClusterType.LOCAL,
         cluster_config={
@@ -20,6 +23,7 @@ def dask_local():
             "processes": True,
         },
         client_config={"timeout": "320s"},
+        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
     ) as ctx:
         print(f"DASK Context : {ctx}")
         yield ctx
@@ -27,8 +31,30 @@ def dask_local():
 
 @pytest.mark.unit
 def test_nominal(dask_local):
-    assert dask_utils.is_distributed()
-    assert dask_utils.get_distributed_client() is not None
+    assert dask_helpers.is_distributed()
+    assert dask_helpers.get_distributed_client() is not None
+
+
+@pytest.mark.unit
+def test_performance_report(OUTPUT_DIR):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={
+            "memory_limit": "1GiB",
+            "n_workers": 2,
+            "threads_per_worker": 1,
+            "processes": True,
+        },
+        client_config={"timeout": "320s"},
+        performance_report_file=Path(OUTPUT_DIR) / "test-dask-report.html",
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        # some dask computation
+        x = dask.array.arange(10, chunks=10)
+        x.sum().compute()
+
+    assert (Path(OUTPUT_DIR) / "test-dask-report.html").is_file()
+    (AnyPath(OUTPUT_DIR) / "test-dask-report.html").rm()
 
 
 # @pytest.mark.unit
@@ -154,10 +180,10 @@ def test_gateway_mock():
     ]
 
     client = FakeClient()
-    with mock.patch("eopf.daskconfig.dask_context_manager.Client", return_value=client):
+    with mock.patch("eopf.dask_utils.dask_context_manager.Client", return_value=client):
         with mock.patch("dask_gateway.Gateway", return_value=mock_gateway):
             with mock.patch(
-                "eopf.daskconfig.dask_utils.get_distributed_client",
+                "eopf.dask_utils.dask_helpers.get_distributed_client",
                 return_value=client,
             ):
                 with DaskContext(

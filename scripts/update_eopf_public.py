@@ -29,7 +29,7 @@ from time import perf_counter
 import fsspec
 
 from eopf import EOLogging
-from eopf.daskconfig import ClusterType, DaskContext
+from eopf.dask_utils import ClusterType, DaskContext
 from eopf.store.convert import convert
 from eopf.store.safe import EOSafeStore
 from eopf.store.zarr import EOZarrStore

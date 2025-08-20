@@ -46,8 +46,8 @@ from eopf.common.constants import (
 from eopf.common.file_utils import AnyPath
 from eopf.common.type_utils import Chunk
 from eopf.config.config import EOConfiguration
-from eopf.daskconfig import dask_utils
-from eopf.daskconfig.dask_utils import FutureLike
+from eopf.dask_utils import dask_helpers
+from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions.errors import (
     EOGroupReadError,
     EOStoreInvalidPathError,
@@ -382,7 +382,7 @@ class EOZarrStore(EOProductStore):
         None
         """
         if len(self._futures_list) != 0:
-            dask_utils.wait_and_get_results(self._futures_list)
+            dask_helpers.wait_and_get_results(self._futures_list)
             self._futures_list = []
         for fs in self._consolidate_list:
             self._logger.debug(f"Consolidating : {fs}")
@@ -399,7 +399,7 @@ class EOZarrStore(EOProductStore):
 
         """
         if len(self._futures_list) != 0:
-            dask_utils.cancel_futures(self._futures_list)
+            dask_helpers.cancel_futures(self._futures_list)
             self._futures_list = []
         self._consolidate_list = []
 
@@ -656,7 +656,7 @@ class EOZarrStore(EOProductStore):
                 append_dim=append_dim,
                 **self._write_zarr_kwargs,
             )
-            self._futures_list.extend(dask_utils.compute(delayed_zarr, priority=level * 10))
+            self._futures_list.extend(dask_helpers.compute(delayed_zarr, priority=level * 10))
         else:
             ds.to_zarr(
                 store=group_fsstore,

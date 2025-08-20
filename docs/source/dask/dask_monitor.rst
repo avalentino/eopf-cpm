@@ -5,7 +5,7 @@ Dask monitor
 ######################
 
 
-The class DaskClusterMonitor in :py:class:`~eopf.daskconfig.dask_cluster_monitor.DaskClusterMonitor` provides a
+The class DaskClusterMonitor in :py:class:`~eopf.dask_utils.dask_cluster_monitor.DaskClusterMonitor` provides a
 way of analysing programmatically the state of the dask cluster. It relies on API provided by the distributed client
 thus it only works in a dask distributed environment ( local or distributed).
 

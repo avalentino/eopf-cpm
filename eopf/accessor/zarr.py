@@ -38,8 +38,8 @@ from eopf.common.constants import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
 from eopf.common.type_utils import Chunk, convert_to_native_python_type
-from eopf.daskconfig import dask_utils
-from eopf.daskconfig.dask_utils import FutureLike
+from eopf.dask_utils import dask_helpers
+from eopf.dask_utils.dask_helpers import FutureLike
 from eopf.exceptions import AccessorNotOpenError
 from eopf.product import EOGroup, EOVariable
 
@@ -195,7 +195,7 @@ class EOZarrAccessor(EOAccessor):
     def _compute(self) -> None:
         if len(self._futures_list) > 0:
             self._logger.debug("Starting Dask delayed computation")
-            dask_utils.wait_and_get_results(self._futures_list)
+            dask_helpers.wait_and_get_results(self._futures_list)
             self._logger.debug("Dask delayed computation finished")
         if self._root is None and len(self._waiting_attrs) > 0:
             raise AccessorNotOpenError("Store must be open before access to it")
@@ -330,7 +330,7 @@ class EOZarrAccessor(EOAccessor):
                         **self._dask_kwargs,
                     )
                     if delayed_val is not None:
-                        self._futures_list.extend(dask_utils.compute(delayed_val))
+                        self._futures_list.extend(dask_helpers.compute(delayed_val))
             else:
                 root.create(key, shape=dask_array.shape)
                 self.write_attrs(key, value.attrs)

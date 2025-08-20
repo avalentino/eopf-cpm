@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """
-dask_utils.py
+dask_helpers.py
 
 Dask computation tools
 
@@ -87,7 +87,7 @@ def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
     Otherwise, it falls back to dask.compute and provides FutureLike object mimicking the future api
     """
     # Check if a Dask client is already instantiated
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     client = get_distributed_client()
     priority = kwargs.pop("priority", None)
@@ -121,7 +121,7 @@ def wait_and_get_results(
     FutureLike objects are accepted
 
     """
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     indexed_futures = dict(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
@@ -206,7 +206,7 @@ def scatter(data: Array, **kwargs: Any) -> Future | Array:
     -------
 
     """
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     client = get_distributed_client()
 
     if client is not None:
@@ -235,7 +235,7 @@ def is_distributed() -> bool:
     Returns True only if a distributed client is available and un running status
 
     """
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     client = get_distributed_client()
 
     if client is not None and client.status == "running":
@@ -265,7 +265,7 @@ def is_worker_reachable(a_path: AnyPath) -> bool:
 
 
     """
-    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils")
+    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     if is_distributed():
         client = get_distributed_client()
         if client is not None:

@@ -820,13 +820,15 @@ class EOSafeStore(EOProductStore):
                 self._eov_kwargs = kwargs.pop("eov_kwargs", {})
 
             try:
-                # not all accessors are able to read from s3
-                # thus we download the product in a local tmp
-                if not self.url.islocal():
-                    self._original_url = (
-                        self.url
-                    )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                    self._url = AnyPath.cast(self.url.get(recursive=True))
+                s02_pattern = r".*S2[A-D]_MSI.*"
+                if match(s02_pattern, self.url.path):
+                    # not all accessors are able to read from s3 storage, i.e., s02 rasterio
+                    # thus we download the product in a local tmp
+                    if not self.url.islocal():
+                        self._original_url = (
+                            self.url
+                        )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
+                        self._url = AnyPath.cast(self.url.get(recursive=True))
 
                 # Extract internal data structures
                 self._extract_internal_data_structures()

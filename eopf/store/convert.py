@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import contextlib
+from shutil import rmtree
 from tempfile import mkdtemp
 from typing import TYPE_CHECKING, Any, Optional, Tuple, Union
 
@@ -47,6 +48,7 @@ def convert(
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
     mask_and_scale: Optional[bool] = None,
+    direct_read: bool = False,
     source_store_kwargs: dict[str, Any] = {},
     target_store_kwargs: dict[str, Any] = {},
 ) -> Tuple[EOProduct | EOContainer, str]:
@@ -64,6 +66,8 @@ def convert(
         format in which the source product will be converted
     mask_and_scale: Optional[bool]
         mask and scale the output product
+    direct_read: bool
+        read source product directly from s3 and/or zip
     source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = {}
@@ -114,12 +118,20 @@ def convert(
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
 
+        if direct_read is True:
+            LOGGER.warning("Direct read from s3/zip affects conversion performance")
+
+            # direct s3 storage access has a negative impact on conversion performance
+            is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
+
+            # direct zip access has a negative impact on conversion performance
+            is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
+
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" in source_store_kwargs:
             mask_and_scale = source_store_kwargs.pop("mask_and_scale")
-
         # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
+        source_store = source_store_class(source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
         eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
@@ -166,6 +178,13 @@ def convert(
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()
+
+        # remove temporary files if necessary
+        if direct_read is True:
+            if is_remote:
+                rmtree(tmp_download_dir)
+            if is_zip:
+                rmtree(tmp_unzip_dir)
 
         LOGGER.info("Conversion finished")
         return eop, product_name

@@ -148,7 +148,7 @@ class EOQCProcessor:
         EOProduct| EOContainer
             The controlled products. If update_attrs then the reports will be in the attrs
         """
-        self._logger.info(f"Checking {eo_object}:{eo_object.name}")
+        self._logger.debug(f"Checking {eo_object.name}")
         self._check_eo_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
         if isinstance(eo_object, EOContainer):
@@ -192,7 +192,7 @@ class EOQCProcessor:
                 raise
             elapsed_time = time.perf_counter() - start_time
             self._logger.debug(f"Duration for {qc_id}: {elapsed_time} seconds")
-        self._logger.info(f"{eo_object.name} has EOQC status : {qc_global_status}")
+        self._logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
         report: Mapping[str, Any] = self._gen_report(eo_object, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.

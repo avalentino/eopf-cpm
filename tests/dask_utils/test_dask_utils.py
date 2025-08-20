@@ -17,8 +17,8 @@ import os
 import pytest
 
 from eopf.common.file_utils import AnyPath
-from eopf.daskconfig import ClusterType, DaskContext, dask_utils
-from eopf.daskconfig.dask_utils import (
+from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils.dask_helpers import (
     get_distributed_client,
     is_distributed,
     is_worker_reachable,
@@ -145,5 +145,5 @@ def test_not_enough_workers():
     ) as ctx:
         print(f"DASK Context : {ctx}")
         with pytest.raises(DaskClusterTimeout):
-            dask_utils.wait_for_workers(10, 4)
-        dask_utils.wait_for_workers(1, 4)
+            dask_helpers.wait_for_workers(10, 4)
+        dask_helpers.wait_for_workers(1, 4)

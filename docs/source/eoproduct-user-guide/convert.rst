@@ -18,7 +18,7 @@ Dask resources configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If the store__convert__use_multithreading EOConfiguration is set ( default to True) the dask cluster will be initialized
-within :py:class:`~eopf.daskconfig.dask_context_manager.DaskContext` using :py:func:`~eopf.daskconfig.dask_utils.init_from_eo_configuration`.
+within :py:class:`~eopf.dask_utils.dask_context_manager.DaskContext` using :py:func:`~eopf.dask_utils.dask_context_utils.init_from_eo_configuration`.
 
 See :ref:`dask_setup_eo_conf` to get the possibility to configure dask.
 

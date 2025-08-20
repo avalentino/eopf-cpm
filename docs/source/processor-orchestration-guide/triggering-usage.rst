@@ -200,7 +200,7 @@ The payload data is a yaml file that follows the below pattern, the following ya
         type: folder
         store_type: zarr
         store_params: {}
-    # > dask_context : Dask context configuration, see eopf.daskconfig.dask_context_manager
+    # > dask_context : Dask context configuration, see eopf.dask_utils.dask_context_manager
     dask_context: # Optional
       # Cluster type
       cluster_type: local # Optional but if not available "address" is mandatory

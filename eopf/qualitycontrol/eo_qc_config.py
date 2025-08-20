@@ -102,7 +102,7 @@ class EOQCConfigBuilder:
         -------
 
         """
-        self._logger.info(f"Added EOQC config folder : {str(config_folder)}")
+        self._logger.debug(f"Added EOQC config folder : {str(config_folder)}")
         config_anypath = AnyPath.cast(config_folder)
         if not config_anypath.exists() or not config_anypath.isdir():
             raise ValueError(f"No folder found under {config_anypath}")
@@ -110,8 +110,8 @@ class EOQCConfigBuilder:
             [j for j in config_anypath.glob("*json") if not j.path.endswith("_inspections.json")],
         )
         self._qc_inspection_files.extend(config_anypath.glob("*_inspections.json"))
-        self._logger.info(f"Loaded config files : {self._qc_config_files}")
-        self._logger.info(f"Loaded inspection files : {self._qc_inspection_files}")
+        self._logger.debug(f"Loaded config files : {self._qc_config_files}")
+        self._logger.debug(f"Loaded inspection files : {self._qc_inspection_files}")
 
     def get_qc_config(self, product_type: str, parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
         """Get all the quality control configuration for a specific product type.
@@ -172,7 +172,7 @@ class EOQCConfigBuilder:
             if config_content["product_type"] == product_type:
                 if "inspection_list" not in config_content:
                     raise EOQCConfigMalformed(f"No inspection_list found in {config_file}")
-                self._logger.info(f"Found config file {config_file} for {product_type}")
+                self._logger.debug(f"Found config file {config_file} for {product_type}")
                 return config_content
         raise EOQCConfigMissing(f"No config was found for product_type : {product_type} in {self._qc_config_files}")
 

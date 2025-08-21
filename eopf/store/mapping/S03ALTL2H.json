@@ -3718,9 +3718,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Net instrumental correction on the altimeter range : 20 Hz C band",
-                    "units": "m",
-                    "comment": "Sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), L2 Doppler correction update (dop_cor_20_c - dop_cor_l1b_20_c),modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias"
+                    "long_name": "net instrumental correction on the altimeter range for 20Hz C band; this is the sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), L2 doppler correction update (dop_cor_20_c - dop_cor_l1b_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3747,9 +3746,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Net instrumental correction on the altimeter range : 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Sum of distance antenna-COG, USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), L2 Doppler correction update (dop_cor_20_ku - dop_cor_l1b_20_ku),modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias"
+                    "long_name": "net instrumental correction on the altimeter range for 20Hz Ku band; this is the sum of distance antenna-COG, USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), L2 doppler correction update (dop_cor_20_ku - dop_cor_l1b_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3776,9 +3774,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Net instrumental correction on the altimeter range : 20 Hz Plrm Ku band",
-                    "units": "m",
-                    "comment": "Sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm_ku), L2 Doppler correction update (dop_cor_20_plrm_ku - dop_cor_l1b_20_plrm_ku),modeled instrumental errors correction (mod_instr_cor_range_01_plrm_ku) and system bias"
+                    "long_name": "net instrumental correction on the altimeter range for 20Hz PLRM Ku band; this is the sum of distance antenna-COG, USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm_ku), L2 doppler correction update (dop_cor_20_plrm_ku - dop_cor_l1b_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_range_01_plrm_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3805,9 +3802,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the backscatter coefficient: 20 Hz C band",
-                    "units": "dB",
-                    "comment": "Sum of AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c) and system bias."
+                    "long_name": "net instrumental correction on the backscatter coefficient for 20Hz C band; this is the sum of AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c) and system bias",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3834,9 +3830,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the backscatter coefficient: 20 Hz Ku band",
-                    "units": "dB",
-                    "comment": "Sum of AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku) and system bias."
+                    "long_name": "net instrumental correction on the backscatter coefficient for 20Hz Ku band; this is the sum of AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku) and system bias",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3863,9 +3858,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the backscatter coefficient: 20 Hz Plrm Ku band",
-                    "units": "dB",
-                    "comment": "Sum of AGC instrumental errors correction (agc_cor_20_plrm_ku), internal calibration correction (sig0_cal_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm_ku) and system bias."
+                    "long_name": "net instrumental correction on the backscatter coefficient for 20Hz PLRM Ku band; this is the sum of AGC instrumental errors correction (agc_cor_20_plrm_ku), internal calibration correction (sig0_cal_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm_ku) and system bias",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3892,9 +3886,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the significant waveheight: 20 Hz C band",
-                    "units": "m",
-                    "comment": "Sum of modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias"
+                    "long_name": "net instrumental correction on the significant wave height for 20Hz C band; this is the sum of modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3921,9 +3914,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the significant waveheight: 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Sum of modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias"
+                    "long_name": "net instrumental correction on the significant wave height for 20Hz Ku band; this is the sum of modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3950,9 +3942,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Net instrumental correction on the significant waveheight: 20 Hz Plrm Ku band",
-                    "units": "m",
-                    "comment": "Sum of modeled instrumental errors correction (mod_instr_cor_swh_01_plrm_ku) and system bias"
+                    "long_name": "net instrumental correction on the significant wave height for 20Hz PLRM Ku band; this is the sum of modeled instrumental errors correction (mod_instr_cor_swh_01_plrm_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3979,9 +3970,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Number of 20Hz measurements : 01 Hz C band",
-                    "units": "count",
-                    "comment": "Number of 20-Hz measurements associated to the 1-Hz measurement."
+                    "long_name": "number of 20Hz measurements associated to the 1Hz measurement for 1Hz C band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4006,9 +3995,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Number of 20Hz measurements : 01 Hz ku band",
-                    "units": "count",
-                    "comment": "Number of 20-Hz measurements associated to the 1-Hz measurement."
+                    "long_name": "number of 20Hz measurements associated to the 1Hz measurement for 1Hz Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4033,9 +4020,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Number of iterations / 'ocean' retracking : 20 Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "long_name": "number of iterations in retracking process for 20Hz C band; LRM mode : ocean retracker, SAR mode : coastal retracker",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4060,9 +4046,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Number of iterations / 'ocean' retracking : 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "long_name": "number of iterations in retracking process for 20Hz Ku band; LRM mode : ocean retracker, SAR mode : coastal retracker",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4087,9 +4072,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Number of iterations / 'ocean' retracking : 20 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "long_name": "number of iterations in retracking process for 20Hz PLRM Ku band; LRM mode : ocean retracker, SAR mode : coastal retracker",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4114,12 +4098,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Equilibrium long-period ocean tide height : 1 Hz",
+                    "long_name": "equilibrium long-period ocean tide height at 1Hz from Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264; this value has already been added to the two geocentric ocean tide height values (ocean_tide_sol1_01 and ocean_tide_sol2_01); the permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01)",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_equilibrium_water_tide",
-                    "comment": "This value has already been added to the two geocentric ocean tide height values recorded in the product (ocean_tide_sol1_01 and ocean_tide_sol2_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
-                    "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
-                    "institution": "[TBD Equilibrium tide institution]"
+                    "standard_name": "sea_surface_height_amplitude_due_to_equilibrium_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4146,12 +4127,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Non-equilibrium long-period ocean tide height : 1 Hz",
+                    "long_name": "non-equilibrium long-period ocean tide height at 1Hz from FES2014b of LEGOS/CNES; this parameter is computed as a correction to the parameter ocean_tide_eq_01; it contains the long-period ocean tide and the long-period load tide components; this value can be added to ocean_tide_eq_01 (or ocean_tide_sol1_01, ocean_tide_sol2_01) so that the resulting value models the total non-equilibrium ocean tide height",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_non_equilibrium_water_tide",
-                    "comment": "This parameter is computed as a correction to the parameter ocean_tide_eq_01; it contains the long-period ocean tide and the long-period load tide components. This value can be added to ocean_tide_eq_01 (or ocean_tide_sol1_01, ocean_tide_sol2_01) so that the resulting value models the total non equilibrium ocean tide height.",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "standard_name": "sea_surface_height_amplitude_due_to_non_equilibrium_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4178,13 +4156,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Geocentric ocean tide height (solution 1) : 1 Hz",
+                    "long_name": "geocentric ocean tide height (solution 1) at 1Hz from GOT4.10c of GSFC; this includes the corresponding loading tide (load_tide_sol1_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01); the permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01)",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide",
-                    "quality_flag": "interp_flag_water_tide_sol1_01",
-                    "comment": "Solution 1 corresponds to GOT model. Includes the corresponding loading tide (load_tide_sol1_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
-                    "source": "GOT4.10c",
-                    "institution": "GSFC"
+                    "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4211,13 +4185,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Geocentric ocean tide height (solution 2) : 1 Hz",
+                    "long_name": "geocentric ocean tide height (solution 2) at 1Hz from FES2014b of LEGOS/CNES; this includes the corresponding short-period part of the loading tide (load_tide_sol2_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01); the permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01)",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide",
-                    "quality_flag": "interp_flag_water_tide_sol2_01",
-                    "comment": "Solution 2 corresponds to FES model. Includes the corresponding short-period part of the loading tide (load_tide_sol2_01) and equilibrium long-period ocean tide height (ocean_tide_eq_01). The permanent tide (zero frequency) is not included in this parameter because it is included in the geoid and mean sea surface (geoid_01, mean_sea_surf_sol1_01).",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "standard_name": "sea_surface_height_amplitude_due_to_geocentric_water_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4244,10 +4214,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Ocean Depth or Land Elevation (ODLE): 1Hz",
-                    "units": "m",
-                    "source": "ACE2 model from Berry et al. (2010) DOI: 10.1007/978-3-642-10634-7_30",
-                    "institution": "EAPRS Laboratory"
+                    "long_name": "ocean depth or land elevation at 1Hz, from ACE2 model of EAPRS laboratory, Berry et al. (2010) DOI: 10.1007/978-3-642-10634-7_30",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4274,8 +4242,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms: 1 Hz Ku band",
-                    "units": "count"
+                    "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms for 1Hz Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4300,8 +4267,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms: 1 Hz Plrm Ku band",
-                    "units": "count"
+                    "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms for 1Hz PLRM Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

@@ -47,6 +47,7 @@ S01SSMGRH                  R W             R W                             R(+) 
 S01SWVOCN                  R W             R W                             R(+) W(+)    1
 S01SIWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    1
 S01SEWOCN                  R W             R W            R(+) W(+)        R(+) W(+)    1
+S01SSMOCN                  R W             R W                                          1
 S02MSIL0\_                 R               R W                                          1
 S02MSIL0+                  R W             R W                                          0
 S02MSIL1A                  R W             R W                                          0
@@ -67,10 +68,14 @@ S03OLCCR0                  R W             R W                                  
 S03OLCCR1                  R W             R W                                          2
 S03OLCEFR                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S03OLCERR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03OLCLRR                  R W             R W                                          2
 S03SLSRBT                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S03SLSFRP                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S03OLCLFR                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03OLCL0\_                 R W             R W                                          2
+S03SLSL0\_                 R W             R W                                          2
 S03SLSLST                  R W             R W            R(+) W(+)        R(+) W(+)    2
+S03SRCRL0                  R W             R W                                          2
 S03SYNAOD                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S03SYNSDR                  R W             R W            R(+) W(+)        R(+) W(+)    2
 S03SYNV10                  R W             R W            R(+) W(+)        R(+) W(+)    2

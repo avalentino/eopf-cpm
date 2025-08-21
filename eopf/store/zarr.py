@@ -28,7 +28,7 @@ from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
 from numpy import isnan
-from xarray import Dataset, decode_cf, open_zarr
+from xarray import DataArray, Dataset, decode_cf, open_zarr
 from xarray.core.types import ZarrWriteModes
 from zarr import consolidate_metadata
 from zarr._storage.store import Store
@@ -41,6 +41,8 @@ from eopf.common.constants import (
     EOPRODUCT_CATEGORY,
     UNKNOWN_CATEGORY,
     XARRAY_FILL_VALUE,
+    ZARR_CRS_ATTR,
+    ZARR_CRS_VALUE_TEMPLATE,
     ZARR_EOV_ATTRS,
     OpeningMode,
 )
@@ -62,7 +64,7 @@ from eopf.logging import EOLogging
 from eopf.product import EOGroup, EOProduct, EOVariable
 from eopf.product.eo_container import EOContainer
 from eopf.product.eo_object import EOObject
-from eopf.product.utils.eoobj_utils import NONE_EOObj
+from eopf.product.utils.eoobj_utils import NONE_EOObj, extract_epsg_code
 from eopf.store.abstract import EOProductStore, StorageStatus
 from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 from eopf.store.store_factory import EOStoreFactory
@@ -706,6 +708,8 @@ class EOZarrStore(EOProductStore):
             # serialise eov as xarray.dataarray
             data_vars[var_name] = copy.deepcopy(var.data)
             data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
+            # set each array's CRS from root object
+            self._set_crs(eo_obj=eo_obj, da=data_vars[var_name])
             # retrieve the coordinates
             for coord_name in var.data.coords:
                 if coord_name not in coords_vars:
@@ -724,6 +728,11 @@ class EOZarrStore(EOProductStore):
                 # find the dimension to append (if any): take the first dimension of the new variables added
                 append_dim = list(ds.sizes)[0]
         return append_dim, ds
+
+    def _set_crs(self, eo_obj: EOObject, da: DataArray) -> None:
+        crs_epsg = extract_epsg_code(eo_obj)
+        if crs_epsg is not None:
+            da.attrs[ZARR_CRS_ATTR] = {"url": ZARR_CRS_VALUE_TEMPLATE.format(epsg_code=crs_epsg)}
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """

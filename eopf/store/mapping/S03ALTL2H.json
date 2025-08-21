@@ -2839,10 +2839,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Meteorological map availability: 1 Hz",
+                    "long_name": "meteorological map availability at 1Hz",
                     "flag_values": "[0 1 2]",
-                    "flag_meanings": "2_maps_nominal 1_map_extropolated no_map",
-                    "comment": "Possible values are:  0 meaning '2 maps, nominal' (six hours apart), 1 meaning '1 map, extrapolation used', 2 meaning 'no map'. "
+                    "flag_meanings": "2_maps_nominal 1_map_extrapolated no_map"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2867,12 +2866,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "model dry tropospheric correction at measurement altitude: 1 Hz",
+                    "long_name": "dry tropospheric correction from ECMWF model at measurement altitude at 1Hz, computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of two meteorological fields before and after the altimeter time-tag; this correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere",
-                    "comment": "Computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2899,12 +2895,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "model dry tropospheric correction at zero altitude: 1 Hz",
+                    "long_name": "dry tropospheric correction from ECMWF model at zero altitude at 1Hz, computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of two meteorological fields before and after the altimeter time-tag; this correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere",
-                    "comment": "Computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A dry tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for dry tropospheric range delays of the radar pulse",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_dry_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2931,7 +2924,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the square of the off-nadir angle: 1 Hz Ku band",
+                    "long_name": "modeled instrumental correction on the square of the off-nadir angle for 1Hz Ku band",
                     "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2959,7 +2952,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the square of the off-nadir angle: 1 Hz Plrm Ku band",
+                    "long_name": "modeled instrumental correction on the square of the off-nadir angle for 1Hz PLRM Ku band",
                     "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2987,7 +2980,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the altimeter range: 1 Hz C band",
+                    "long_name": "modeled instrumental correction on the altimeter range for 1Hz C band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3015,7 +3008,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the altimeter range: 1 Hz Ku band",
+                    "long_name": "modeled instrumental correction on the altimeter range for 1Hz Ku band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3043,7 +3036,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the altimeter range: 1 Hz Plrm Ku band",
+                    "long_name": "modeled instrumental correction on the altimeter range for 1Hz PLRM Ku band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3071,7 +3064,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the backscatter coefficient: 1 HzC band",
+                    "long_name": "modeled instrumental correction on the backscatter coefficient for 1Hz C band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3099,7 +3092,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the backscatter coefficient: 1 Hz Ku band",
+                    "long_name": "modeled instrumental correction on the backscatter coefficient for 1Hz Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3127,7 +3120,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the backscatter coefficient: 1 Hz Plrm Ku band",
+                    "long_name": "modeled instrumental correction on the backscatter coefficient for 1Hz PLRM Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3155,7 +3148,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the significant waveheight: 1 Hz C band",
+                    "long_name": "modeled instrumental correction on the significant wave height for 1Hz C band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3183,7 +3176,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the significant waveheight: 1 Hz Ku band",
+                    "long_name": "modeled instrumental correction on the significant wave height for 1Hz Ku band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3211,7 +3204,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Modeled instrumental correction on the significant waveheight: 1 Hz Plrm Ku band",
+                    "long_name": "modeled instrumental correction on the significant wave height for 1Hz PLRM Ku band",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3239,12 +3232,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "model wet tropospheric correction at measurement altitude: 1 Hz",
+                    "long_name": "wet tropospheric correction from ECMWF model at measurement altitude at 1Hz, computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of two meteorological fields before and after the altimeter time-tag; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed from 3d meteorological fields at measurement altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3271,12 +3261,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "model wet tropospheric correction at zero altitude: 1 Hz",
+                    "long_name": "wet tropospheric correction from ECMWF model at zero altitude at 1Hz, computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of two meteorological fields before and after the altimeter time-tag; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed from 3d meteorological fields at zero altitude, at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3303,10 +3290,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Mode identifier : 20 Hz C band",
+                    "long_name": "loop mode identifier for 20Hz C band; the open loop fixed gain state is applicable to SAR mode only",
                     "flag_values": "[0 1 2]",
-                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain",
-                    "comment": "open loop fixed gain state applicable to SAR mode only"
+                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3331,10 +3317,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Mode identifier : 20 Hz Ku band",
+                    "long_name": "loop mode identifier for 20Hz Ku band; the open loop fixed gain state is applicable to SAR mode only",
                     "flag_values": "[0 1 2]",
-                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain",
-                    "comment": "open loop fixed gain state applicable to SAR mode only"
+                    "flag_meanings": "closed_loop open_loop open_loop_fixed_gain"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3359,9 +3344,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Mean Quadratic Error (MQE) between waveform andretracking model: 20 Hz C band",
-                    "units": "count",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210"
+                    "long_name": "mean quadratic error between waveform and retracking model for 20 Hz C band; for LRM only, MLE4 Brown retracker from Amarouche et al. (2004) DOI: 10.1080/01490410490465210"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3388,9 +3371,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Mean Quadratic Error (MQE) between waveform and retracking model 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
+                    "long_name": "mean quadratic error between waveform and retracking model for 20Hz Ku band; for SAR mode only, SAMOSA retracker from Dinardo et al. (2015) DOI: 10.1109/IGARSS.2015.7327036"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3446,9 +3427,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Multi-year ice class membership : 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'multi year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "multi-year ice class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3475,9 +3454,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Multi-year ice class membership : 1 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'multi year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "multi-year ice class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3504,9 +3481,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "navigation bulletin coarse time : 20 Hz C band",
-                    "units": "second",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "navigation bulletin coarse time for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "second"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3531,9 +3507,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "navigation bulletin coarse time : 20 Hz Ku band",
-                    "units": "second",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "navigation bulletin coarse time for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "second"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3558,9 +3533,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "navigation bulletin fine time : 20 Hz C band",
-                    "units": "2^-24 second",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "navigation bulletin fine time for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "2^-24 second"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3585,9 +3559,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "navigation bulletin fine time : 20 Hz Ku band",
-                    "units": "2^-24 second",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "navigation bulletin fine time for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "2^-24 second"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3612,10 +3585,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "navigation bulletin source identifier : 20 Hz C band",
+                    "long_name": "navigation bulletin source identifier for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "gps doris",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "gps doris"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3640,10 +3612,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "navigation bulletin source identifier : 20 Hz Ku band",
+                    "long_name": "navigation bulletin source identifier for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "gps doris",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "gps doris"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3668,10 +3639,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "navigation bulletin status : 20 Hz C band",
+                    "long_name": "navigation bulletin status for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "OK KO",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "OK KO"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3696,10 +3666,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "navigation bulletin status : 20 Hz Ku band",
+                    "long_name": "navigation bulletin status for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "OK KO",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "OK KO"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -3724,9 +3693,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u2",
-                    "long_name": "Number of waveforms summed in stack in SAR processing : 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "Number of multilooked beams used to form the SAR mode waveform"
+                    "long_name": "number of waveforms summed in stack in SAR process for 20Hz Ku band; this is the number of multilooked beams used to form the SAR waveform"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9442,7 +9409,7 @@
         "stac_version": "Text(1.1.0)",
         "stac_extensions": [
             "Text(https://stac-extensions.github.io/eopf/v1.0.0/schema.json)",
-            "Text(https://stac-extensions.github.io/eo/v1.1.0/schema.json)",
+            "Text(https://stac-extensions.github.io/altimetry/v0.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/sat/v1.1.0/schema.json)",
             "Text(https://stac-extensions.github.io/view/v1.0.0/schema.json)",
             "Text(https://stac-extensions.github.io/scientific/v1.0.0/schema.json)",

@@ -1494,9 +1494,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "index of the 1Hz measurement for 20Hz C band",
-                    "units": "count",
-                    "comment": "Index of the 1-Hz measurement associated to the 20-Hz measurement, zero index corresponding to the first 1-Hz measurement of the dataset."
+                    "long_name": "index of the 1Hz measurement for 20Hz C band, associated to the 20Hz measurement, zero index corresponding to the first 1Hz measurement of the dataset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1521,9 +1519,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Index of the 1Hz measurement : 20 Hz ku band",
-                    "units": "count",
-                    "comment": "Index of the 1-Hz measurement associated to the 20-Hz measurement, zero index corresponding to the first 1-Hz measurement of the dataset."
+                    "long_name": "index of the 1Hz measurement for 20Hz Ku band, associated to the 20Hz measurement, zero index corresponding to the first 1Hz measurement of the dataset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1548,9 +1544,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Index of the first 20Hz measurement : 01 Hz C band",
-                    "units": "count",
-                    "comment": "Index of the first 20-Hz measurement associated to the 1-Hz measurement, zero index corresponding to the first 20-Hz measurement of the dataset."
+                    "long_name": "index of the first 20Hz measurement for 1Hz C band, associated to the 1Hz measurement, zero index corresponding to the first 20Hz measurement of the dataset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1575,9 +1569,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Index of the first 20Hz measurement : 01 Hz ku band",
-                    "units": "count",
-                    "comment": "Index of the first 20-Hz measurement associated to the 1-Hz measurement, zero index corresponding to the first 20-Hz measurement of the dataset."
+                    "long_name": "index of the first 20Hz measurement for 1Hz Ku band, associated to the 1Hz measurement, zero index corresponding to the first 20Hz measurement of the dataset"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1602,7 +1594,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Instrument operating mode : 20 Hz C band",
+                    "long_name": "instrument operating mode for 20Hz C band",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "LRM SAR LRM_and_SAR"
                 },
@@ -1629,7 +1621,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Instrument operating mode : 20 Hz Ku band",
+                    "long_name": "instrument operating mode for 20Hz Ku band",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "LRM SAR LRM_and_SAR"
                 },
@@ -1656,9 +1648,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "internal path correction on the altimeter range : 20 Hz C band",
-                    "units": "m",
-                    "comment": "Internal calibration correction on the altimeter range"
+                    "long_name": "internal path correction on the altimeter range from calibration for 20Hz C band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1685,9 +1676,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "internal path correction on the altimeter range : 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Internal calibration correction on the altimeter range"
+                    "long_name": "internal path correction on the altimeter range from calibration for 20Hz Ku band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1714,9 +1704,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "internal path correction on the altimeter range : 20 Hz Plrm Ku band",
-                    "units": "m",
-                    "comment": "Internal calibration correction on the altimeter range"
+                    "long_name": "internal path correction on the altimeter range from calibration for 20Hz PLRM Ku band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1743,10 +1732,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Ocean tide solution 1 interpolation flag : 1 Hz",
+                    "long_name": "ocean tide solution-1 interpolation flag at 1Hz; 0 = 4 points over ocean; 1 = less than 4 points",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "good bad",
-                    "comment": "0 = 4 points over ocean; 1 = less than 4 points"
+                    "flag_meanings": "good bad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1771,10 +1759,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Ocean tide solution 2 interpolation flag : 1 Hz",
+                    "long_name": "ocean tide solution-2 interpolation flag at 1Hz; 0 = 4 points over ocean; 1 = less than 4 points",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "good bad",
-                    "comment": "0 = 4 points over ocean; 1 = less than 4 points"
+                    "flag_meanings": "good bad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1799,10 +1786,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "C-band interpolated corrected 'ocean' altimeter range : 20 Hz Ku band",
-                    "units": "m",
-                    "quality_flag": "range_water_qual_20_c",
-                    "comment": "C-band altimeter range value used to compute the Ku-band altimeter ionospheric correction (iono_cor_alt_20_ku) "
+                    "long_name": "C-band interpolated corrected 'ocean' altimeter range for 20Hz Ku band; this is the C-band altimeter range value used to compute the Ku-band altimeter ionospheric correction (iono_cor_alt_20_ku)",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1829,12 +1814,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Inverted barometer height correction : 1 Hz",
+                    "long_name": "inverted barometer height correction at 1Hz, computed at the altimeter time-tag from the interpolation of the two ECMWF data before and after the altimeter time-tag",
                     "units": "m",
-                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_at_low_frequency",
-                    "comment": "Computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag.",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_at_low_frequency"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1861,12 +1843,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "altimeter ionospheric correction: 20 Hz Ku band",
+                    "long_name": "altimeter ionospheric correction for 20Hz Ku band; it must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1893,12 +1872,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "altimeter ionospheric correction: 20 Hz Plrm Ku band",
+                    "long_name": "altimeter ionospheric correction for 20Hz PLRM Ku band; it must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1925,12 +1901,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "altimeter ionospheric range filtered: 1 Hz Ku Band",
+                    "long_name": "altimeter ionospheric range filtered for 1Hz Ku band; it must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1957,12 +1930,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "altimeter ionospheric range filtered: 1 Hz Plrm Ku Band",
+                    "long_name": "altimeter ionospheric range filtered for 1Hz PLRM Ku band; it must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "SRAL",
-                    "institution": "TAS"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1989,12 +1959,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "GIM ionospheric correction: 1 Hz",
+                    "long_name": "NASA-JPL-GIM ionospheric correction at 1Hz; it must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_ionosphere",
-                    "comment": "An ionospheric correction must be added (negative value) to the instrument range to correct this range measurement for ionospheric range delays of the radar pulse.",
-                    "source": "[TBD GIM version]",
-                    "institution": "NASA/JPL"
+                    "standard_name": "altimeter_range_correction_due_to_ionosphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2021,10 +1988,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "ISP time status : 20 Hz C band",
+                    "long_name": "ISP time status for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2049,10 +2015,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "ISP time status : 20 Hz Ku band",
+                    "long_name": "ISP time status for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2077,8 +2042,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "kurtosis of stack : 20 Hz Ku band",
-                    "units": "count"
+                    "long_name": "kurtosis of stack for 20Hz Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2112,12 +2076,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 1 Hz",
+                    "long_name": "latitude at 1Hz",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2137,12 +2100,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 1 Hz",
+                    "long_name": "latitude at 1Hz",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2162,12 +2124,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 1 Hz",
+                    "long_name": "latitude at 1Hz",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2187,12 +2148,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2212,12 +2172,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2237,12 +2196,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2262,12 +2220,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2287,12 +2244,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2312,12 +2268,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz C band",
+                    "long_name": "latitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2337,12 +2292,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\""
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2362,12 +2316,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\""
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2387,12 +2340,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude : 20 Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\""
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2405,11 +2357,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Load tide height for geocentric ocean tide (solution 1): 1 Hz",
-                    "units": "m",
-                    "comment": "This value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol1_01).",
-                    "source": "GOT4.10c",
-                    "institution": "GSFC"
+                    "long_name": "load tide height (GOT4.10c of GSFC) for geocentric ocean tide (solution 1) at 1Hz; this value has already been added to the corresponding ocean tide height value (ocean_tide_sol1_01)",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2436,11 +2385,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Load tide height for geocentric ocean tide (solution 2): 1 Hz",
-                    "units": "m",
-                    "comment": "This value contains the total load tide height (short-period and long-period) for the geocentric ocean tide (solution 2). To get only the pure ocean tide height (solution 2), do: ocean_tide_sol2_01 + ocean_tide_non_eq_01 - load_tide_sol2_01. This value has already been added to the corresponding ocean tide height value recorded in the product (ocean_tide_sol2_01).",
-                    "source": "FES2014b",
-                    "institution": "LEGOS/CNES"
+                    "long_name": "load tide height (FES2014b of LEGOS/CNES) for geocentric ocean tide (solution 2) at 1Hz; this value contains the total load tide height (short-period and long-period) for the geocentric ocean tide (solution 2); to get only the pure ocean tide height (solution 2), do: ocean_tide_sol2_01 + ocean_tide_non_eq_01 - load_tide_sol2_01; this value has already been added to the corresponding ocean tide height value (ocean_tide_sol2_01)",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2474,12 +2420,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 1 Hz",
+                    "long_name": "longitude at 1Hz",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2499,12 +2444,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 1 Hz",
+                    "long_name": "longitude at 1Hz",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2524,12 +2468,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 1 Hz",
+                    "long_name": "longitude at 1Hz",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2549,12 +2492,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2574,12 +2516,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2599,12 +2540,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2624,12 +2564,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2649,12 +2588,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2674,12 +2612,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz C band",
+                    "long_name": "longitude for 20Hz C band and pseudo LRM measurements",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2699,12 +2636,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2724,12 +2660,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2749,12 +2684,11 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude : 20 Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band SAR mode measurements (or LRM measurements during commissioning phase)",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
-                    "scale_factor": 1e-06,
-                    "comment": "Longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian"
+                    "scale_factor": 1e-06
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2767,10 +2701,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "loss of track criterion: 20 Hz C band",
+                    "long_name": "loss of track flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "normal loss_of_track",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "normal loss_of_track"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2795,10 +2728,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "loss of track criterion: 20 Hz Ku band",
+                    "long_name": "loss of track flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "normal loss_of_track",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "normal loss_of_track"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -2823,8 +2755,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Location of the maximum power of stack : 20 Hz Ku band",
-                    "comment": "Doppler beam angle corresponding to the maximum power in the stack",
+                    "long_name": "location of the maximum power of stack for 20Hz Ku band; this is the doppler beam angle corresponding to the power maximum in the stack",
                     "units": "rad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -2854,9 +2785,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack",
-                    "units": "count",
-                    "comment": "Set to be compliant with the CF-1.6 convention"
+                    "long_name": "maximum number of multilook beams per stack"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2871,9 +2800,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack",
-                    "units": "count",
-                    "comment": "Set to be compliant with the CF-1.6 convention"
+                    "long_name": "maximum number of multilook beams per stack"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -2886,7 +2813,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "maximum power of stack : 20 Hz Ku band",
+                    "long_name": "maximum power of stack for 20Hz Ku band",
                     "units": "FFT power unit"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -9532,7 +9459,7 @@
             "end_datetime": "metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/sentinel-safe:acquisitionPeriod/sentinel-safe:stopTime",
             "created": "to_ISO8601(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:creationTime)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:number))",
-            "instrument": "Text(slstr)",
+            "instruments": ["mwr", "sral"],
             "constellation": "Text(sentinel-3)",
             "gsd": "to_number(metadataSection/metadataObject[@ID='slstrProductInformation']/metadataWrap/xmlData/slstr:slstrProductInformation/slstr:resolution/slstr:spatialResolution)",
             "providers": [
@@ -9551,7 +9478,7 @@
             ],
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:timeliness)",
-            "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
+            "altm:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/sentinel-safe:platform/sentinel-safe:instrument/sentinel-safe:mode",
             "product:type": "Text(S03ALTL2H)",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:orbitNumber)",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativeOrbitNumber)",

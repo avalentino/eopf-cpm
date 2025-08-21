@@ -24,7 +24,7 @@ from eopf.common import file_utils
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import AnyPath
 from eopf.common.temp_utils import EOTemporaryFolder
-from eopf.daskconfig import DaskContext
+from eopf.dask_utils import DaskContext
 from eopf.store.store_factory import EOStoreFactory
 from eopf.triggering import EORunner
 from eopf.triggering.general_utils import parse_store_params
@@ -136,7 +136,6 @@ def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
         data = yaml.safe_load(f)
     data["general_configuration"]["triggering__create_temporary"] = "true"
     data = run_runner_data(data)
-    print(EOTemporaryFolder._instances.keys())
     assert EOTemporaryFolder in EOTemporaryFolder._instances
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()
@@ -160,7 +159,6 @@ def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED):
     ] = f"{S3_OUTPUT_TEST_DATA_PROTOCOL}://{S3_OUTPUT_TEST_DATA_PATH}/test_s3_temp_dir"
 
     data = run_runner_data(data)
-    print(EOTemporaryFolder._instances.keys())
     assert EOTemporaryFolder in EOTemporaryFolder._instances
     temp_dir = EOTemporaryFolder().get().copy()
     assert temp_dir.exists()

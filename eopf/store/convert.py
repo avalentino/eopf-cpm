@@ -28,7 +28,7 @@ from distributed import get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
-from eopf.daskconfig import init_from_eo_configuration
+from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreFactoryNoRegisteredStoreError,
     ProductRetrievalError,
@@ -47,7 +47,7 @@ EOConfiguration().register_requested_parameter(
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.daskconfig.dask_context_manager import DaskContext
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
 
 def convert(

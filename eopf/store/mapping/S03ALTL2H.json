@@ -320,10 +320,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "altitude of the satellite : 20 Hz C band",
+                    "long_name": "altitude of the satellite above the reference ellipsoid (WGS84) for 20Hz C band",
                     "units": "m",
-                    "standard_name": "height_above_reference_ellipsoid",
-                    "comment": "Altitude of satellite above the reference ellipsoid (WGS 84)"
+                    "standard_name": "height_above_reference_ellipsoid"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -350,10 +349,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "altitude of the satellite : 20 Hz Ku band",
+                    "long_name": "altitude of the satellite above the reference ellipsoid (WGS84) for 20Hz Ku band",
                     "units": "m",
-                    "standard_name": "height_above_reference_ellipsoid",
-                    "comment": "Altitude of satellite above the reference ellipsoid (WGS 84)"
+                    "standard_name": "height_above_reference_ellipsoid"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -380,9 +378,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Amplitude / ocean retracking (FFT power unit): 20 Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "amplitude from ocean retracking FFT power unit for 20Hz C band (LRM only)",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -409,9 +406,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Amplitude / ocean retracking (FFT power unit): 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "amplitude from ocean retracking FFT power unit for 20Hz Ku band (LRM only)",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -438,7 +434,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Amplitude / ocean retracking (FFT power unit): 20 Hz Plrm Ku band",
+                    "long_name": "amplitude from ocean retracking FFT power unit for 20Hz PLRM Ku band (LRM only)",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : N.A."
                 },
@@ -467,9 +463,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "angle to the coast : 20 Hz Ku band",
-                    "units": "degree",
-                    "comment": "Angle to the coast extracted from the Global Self-consistent, Hierarchical, High-resolution Geography Database (GSHHG v2.3.7). 0 is parallel to the coast with the land on the right. Positive values indicate the satellite is approaching the land. Negative values indicate the satellite is leaving the land"
+                    "long_name": "angle to the coast extracted from the global self-consistent, hierarchical, high-resolution geography database (GSHHG v2.3.7). 0 is parallel to the coast with the land on the right; positive values indicate the satellite is approaching the land; negative values indicate the satellite is leaving the land. 20Hz Ku band",
+                    "units": "degree"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -496,7 +491,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Atmospheric attenuation correction on the backscatter coefficient: 1 Hz C band",
+                    "long_name": "atmospheric attenuation correction on the backscatter coefficient for 1Hz C band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -524,7 +519,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Atmospheric attenuation correction on the backscatter coefficient: 1 Hz Ku band",
+                    "long_name": "atmospheric attenuation correction on the backscatter coefficient for 1Hz Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -552,7 +547,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Atmospheric attenuation correction on the backscatter coefficient: 1 Hz Plrm Ku band",
+                    "long_name": "atmospheric attenuation correction on the backscatter coefficient for 1Hz PLRM Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -580,8 +575,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "look angles in stack: 20 Hz Ku band",
-                    "comment": "Look angles in stack: 20 Hz Ku band. These are looking angles and not beam angles. The useful values of the table are the first n_useful values where n_useful is the number of waveforms summed in stack (nb_stack_20_ku)",
+                    "long_name": "look angles in stack for 20Hz Ku band; these are looking angles and not beam angles; the useful values of the table are the first n_useful values where n_useful is the number of waveforms summed in stack (nb_stack_20_ku)",
+                    "comment": "",
                     "units": "rad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -611,7 +606,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u2",
-                    "long_name": "flag on beam formation quality in stack : 20 Hz Ku band",
+                    "long_name": "quality percentage on beam formation in stack for 20Hz Ku band",
                     "units": "percent"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -639,10 +634,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - closed loop gain : 20 Hz C band",
+                    "long_name": "closed loop gain in tracking configuration for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Nominal_value Nominal_value_with_back_off",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "nominal_value value_with_back_off"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -667,10 +661,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - closed loop gain : 20 Hz Ku band",
+                    "long_name": "closed loop gain in tracking configuration for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Nominal_value Nominal_value_with_back_off",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "nominal_value value_with_back_off"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -695,7 +688,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Flag indicating the use of climatological values for the computation of Sigma atmospheric attenuation: 01 Hz Ku band ",
+                    "long_name": "flag indicating the use of climatological values for the computation of sigma atmospheric attenuation for 1Hz Ku band ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "climato_not_used climato_used"
                 },
@@ -722,7 +715,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Flag indicating the use of climatological values for the computation of Sigma atmospheric attenuation: 01 Hz Plrm Ku band ",
+                    "long_name": "flag indicating the use of climatological values for the computation of sigma atmospheric attenuation for 1Hz PLRM Ku band ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "climato_not_used climato_used"
                 },
@@ -749,7 +742,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Distance antenna-COG correction on altimeter range: 1 Hz",
+                    "long_name": "distance antenna-COG correction on altimeter range at 1Hz",
                     "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -777,10 +770,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "composite wet tropospheric correction: 1 Hz Ku band",
+                    "long_name": "composite wet tropospheric correction for 1Hz Ku band, computed at the altimeter time-tag from both radiometer and model correction over areas where the radiometer wet troposphere correction is missing or supposed as invalid due to the proximity of lands, coastal areas or radiometer gaps in open ocean; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed at the altimeter time-tag from both radiometer and model corrections over areas where the radiometer wet troposphere correction is missing or supposed as invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -807,10 +799,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "composite wet tropospheric correction: 1 Hz Plrm Ku band",
+                    "long_name": "composite wet tropospheric correction for 1Hz PLRM Ku band, computed at the altimeter time-tag from both radiometer and model correction over areas where the radiometer wet troposphere correction is missing or supposed as invalid due to the proximity of lands, coastal areas or radiometer gaps in open ocean; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed at the altimeter time-tag from both radiometer and model corrections over areas where the radiometer wet troposphere correction is missing or supposed as invalid due to the proximity of emerged lands, coastal areas and/or radiometer gaps in open oceans. A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -837,10 +828,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Corrected square of the off nadir angle derived from waveforms: 1 Hz Ku band",
+                    "long_name": "corrected square of the off-nadir angle derived from waveforms for 1Hz Ku band; this parameter is issued from the ocean retracker in LRM and from the coastal retracker in SAR mode; it accounts for modeled instrumental errors correction (mod_instr_cor_off_nadir_angle_01_ku) and system bias",
                     "units": "degrees^2",
-                    "quality_flag": "val_alt_off_nadir_angle_wf_water_01_ku",
-                    "comment": "This parameter is issued from the ocean retracking in LRM mode and from the ocean/coastal retracking in SAR mode. It accounts for modeled instrumental errors correction  (mod_instr_cor_off_nadir_angle_01_ku) and system bias"
+                    "standard_name": "val_alt_off_nadir_angle_wf_water_01_ku"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -867,10 +857,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Corrected square of the off nadir angle derived from waveforms: 1 Hz Plrm Ku band",
+                    "long_name": "corrected square of the off-nadir angle derived from waveforms for 1Hz PLRM Ku band; this parameter is issued from the ocean retracker in LRM and from the coastal retracker in SAR mode; it accounts for modeled instrumental errors correction (mod_instr_cor_off_nadir_angle_01_plrm_ku) and system bias",
                     "units": "degrees^2",
-                    "quality_flag": "val_alt_off_nadir_angle_wf_water_01_plrm_ku",
-                    "comment": "This parameter is issued from the ocean retracking in LRM mode and from the ocean/coastal retracking in SAR mode. It accounts for modeled instrumental errors correction  (mod_instr_cor_off_nadir_angle_01_plrm_ku) and system bias"
+                    "standard_name": "val_alt_off_nadir_angle_wf_water_01_plrm_ku"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -897,10 +886,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - DEM EEPROM read access : 20 Hz C band",
+                    "long_name": "DEM EEPROM read access in tracking configuration for 20Hz C band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "enabled disabled"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -925,10 +913,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "tracking configuration - DEM EEPROM read access : 20 Hz Ku band",
+                    "long_name": "DEM EEPROM read access in tracking configuration for 20Hz Ku band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "enabled disabled"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -953,9 +940,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "distance to the coast : 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Distance to the coast extracted from the Global Self-consistent, Hierarchical, High-resolution Geography Database (GSHHG v2.3.7)"
+                    "long_name": "distance to the coast for 20Hz Ku band, extracted from the global self-consistent, hierarchical, high-resolution geography database (GSHHG v2.3.7)",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -980,9 +966,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "doppler correction on the altimeter range : 20 Hz C band",
-                    "units": "m",
-                    "comment": "Nadir Doppler correction on the altimeter range"
+                    "long_name": "nadir doppler correction on the altimeter range for 20Hz C band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1009,9 +994,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "doppler correction on the altimeter range : 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Nadir Doppler correction on the altimeter range"
+                    "long_name": "nadir doppler correction on the altimeter range for 20Hz Ku band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1038,9 +1022,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "doppler correction on the altimeter range : 20 Hz Plrm Ku band",
-                    "units": "m",
-                    "comment": "Nadir Doppler correction on the altimeter range"
+                    "long_name": "nadir doppler correction on the altimeter range for 20Hz PLRM Ku band",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1070,8 +1053,7 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "number of samples in the waveforms",
-                    "units": "count",
-                    "comment": "Set to be compliant with the CF-1.1 convention"
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1087,8 +1069,7 @@
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "number of samples in the waveforms",
-                    "units": "count",
-                    "comment": "Set to be compliant with the CF-1.1 convention"
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -1101,9 +1082,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter elevation from OCOG/ICE-1 retracker : 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "Surface elevation relative to the reference ellipsoid from OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125)\".   . Instrumental corrections included : USO drift correction (uso_cor_[x1]_[x2]), internal path correction (int_path_cor_[x1]_[x2]),  distance antenna-COG (cog_cor_[x1]_[x2]) and Doppler slope correction (dop_slope_cor_[x1]_[x2]). Geophysical corrections included: GIM-derived ionospheric correction on Ku band (iono_cor_gim_[x1]_ku), model dry tropospheric correction (mod_dry_tropo_cor_meas_altitude_[x1]_[x2]),  model wet tropospheric correction (mod_wet_tropo_cor_meas_altitude_[x1]_[x2]), solid earth tide height (solid_earth_tide_[x1]_[x2]), geocentric ocean tide height solution 2 = FES (ocean_tide_sol2_[x1]_[x2], on ocean/semi-enclosed seas only)  , geocentric pole tide height (pole_tide_[x1]_[x2]) , ocean loading tide solution 2 = FES (load_tide_sol2_[x1]_[x2], on land only) inverted barometer height correction (inv_bar_cor_[x1] on ocean/semi-enclosed seas only) , high frequency fluctuations of the sea surface topography (hf_fluct_cor_[x1] for NTC/STC off line products only, on ocean/semi-enclosed seas only). A height slope correction is applied for measurements acquired over Greenland and Antarctica"
+                    "long_name": "corrected surface elevation from OCOG/ICE-1 retracker for 20Hz Ku band, relative to the reference ellipsoid (Bamber, 1994, DOI: 10.1080/01431169408954125); instrumental corrections included: USO drift correction (uso_cor_[x1]_[x2]), internal path correction (int_path_cor_[x1]_[x2]),  distance antenna-COG (cog_cor_[x1]_[x2]) and doppler slope correction (dop_slope_cor_[x1]_[x2]); geophysical corrections included: GIM-derived ionospheric correction on Ku band (iono_cor_gim_[x1]_ku), model dry tropospheric correction (mod_dry_tropo_cor_meas_altitude_[x1]_[x2]), model wet tropospheric correction (mod_wet_tropo_cor_meas_altitude_[x1]_[x2]), solid earth tide height (solid_earth_tide_[x1]_[x2]), geocentric ocean tide height solution 2 from FES (ocean_tide_sol2_[x1]_[x2], on ocean/seas only), geocentric pole tide height (pole_tide_[x1]_[x2]), ocean loading tide solution 2 from FES (load_tide_sol2_[x1]_[x2], on land only), inverted barometer height correction (inv_bar_cor_[x1] on ocean/seas only), high frequency fluctuations of the sea surface topography (hf_fluct_cor_[x1] for NTC/STC products only, on ocean/seas only); a surface slope correction is applied for measurements over Greenland and Antarctica",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1130,9 +1110,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Epoch / ocean retracking : 20 Hz C band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "epoch from LRM ocean retracker or from SAR coastal retracker, for 20Hz C band",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1159,9 +1138,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Epoch / ocean retracking : 20 Hz Ku band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "epoch from LRM ocean retracker or from SAR coastal retracker, for 20Hz Ku band",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1188,9 +1166,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Epoch / ocean retracking : 20 Hz Plrm Ku band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "epoch from LRM ocean retracker or from SAR coastal retracker, for 20Hz PLRM Ku band",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1217,9 +1194,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "First-year ice class membership : 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'first year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "first-year ice class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1246,9 +1221,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "First-year ice class membership : 1 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'first year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "first-year ice class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1275,10 +1248,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre plane flag : 20 Hz C band ",
+                    "long_name": "manoeuvre plane flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "in_plane out_of_plane",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "in_plane out_of_plane"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1303,10 +1275,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre plane flag : 20 Hz ku band ",
+                    "long_name": "manoeuvre plane flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "in_plane out_of_plane",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "in_plane out_of_plane"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1331,10 +1302,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre presence flag : 20 Hz C band ",
+                    "long_name": "manoeuvre presence flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_manoeuvre ongoing_manoeuvre",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_manoeuvre ongoing_manoeuvre"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1359,10 +1329,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre presence flag : 20 Hz ku band ",
+                    "long_name": "manoeuvre presence flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_manoeuvre ongoing_manoeuvre",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_manoeuvre ongoing_manoeuvre"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1387,10 +1356,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre thrust flag : 20 Hz C band ",
+                    "long_name": "manoeuvre thrust flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_thrust ongoing_thrust",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_thrust ongoing_thrust"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1415,10 +1383,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "manoeuvre thrust flag : 20 Hz ku band ",
+                    "long_name": "manoeuvre thrust flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "no_thrust ongoing_thrust",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "no_thrust ongoing_thrust"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1443,12 +1410,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Geoid height : 1 Hz",
+                    "long_name": "geoid height above reference ellipsoid at 1Hz, computed from the geoid model EGM2008 of GSFC, with a correction to refer the value to the mean tide system i.e. it includes the permanent tide (zero frequency)",
                     "units": "m",
-                    "standard_name": "geoid_height_above_reference_ellipsoid",
-                    "comment": "Computed from the geoid model with a correction to refer the value to the mean tide system i.e. includes the permanent tide (zero frequency)",
-                    "source": "EGM2008",
-                    "institution": "GSFC"
+                    "standard_name": "geoid_height_above_reference_ellipsoid"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1475,9 +1439,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "altitude command H0 computed with nav / DEM : 20 Hz Ku band",
-                    "units": "3.125/64*10^-9s",
-                    "comment": "SAR mode : value the closest in time to the reference measurement"
+                    "long_name": "altitude command h0 computed with navigation DEM for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "3.125/64*10^-9s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1502,12 +1465,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "High frequency fluctuations of the sea surface topography : 1 Hz",
+                    "long_name": "high frequency fluctuations (version 2.1.0 from LEGOS/CLS/CNES) of the sea surface topography at 1Hz, provided as a correction to the inverted barometer correction (inv_bar_cor_01)",
                     "units": "m",
-                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_and_wind_at_high_frequency",
-                    "comment": "Provided as a correction to the inverted barometer correction (inv_bar_cor_01)",
-                    "source": "2.1.0",
-                    "institution": "LEGOS/CLS/CNES"
+                    "standard_name": "sea_surface_height_correction_due_to_air_pressure_and_wind_at_high_frequency"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -1534,7 +1494,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Index of the 1Hz measurement : 20 Hz C band",
+                    "long_name": "index of the 1Hz measurement for 20Hz C band",
                     "units": "count",
                     "comment": "Index of the 1-Hz measurement associated to the 20-Hz measurement, zero index corresponding to the first 1-Hz measurement of the dataset."
                 },

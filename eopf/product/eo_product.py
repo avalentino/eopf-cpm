@@ -176,8 +176,8 @@ class EOProduct(EOGroup):
 
         # Compare EOProduct attributes
         if DeepDiff(
-            self.attrs,
-            other.attrs,
+            self.attrs.copy(),
+            other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             exclude_paths=[

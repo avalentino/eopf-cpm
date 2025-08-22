@@ -200,6 +200,18 @@ class EOProduct(EOGroup):
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
 
+    def __copy__(self) -> "EOProduct":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            copy.copy(self.attrs),
+            self.product_type if self.product_type is not None else "",
+            self.processing_version if self.processing_version is not None else "",
+            self._strict,
+            self._mapping_manager,
+        )
+        new_instance.short_names = self.short_names
+        return new_instance
+
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             self.name,

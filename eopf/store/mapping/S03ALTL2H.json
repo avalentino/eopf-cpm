@@ -16,7 +16,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "acquisition status in tracking configuration for 20Hz C band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_acquisition acquisition"
@@ -43,7 +43,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "acquisition status in tracking configuration for 20Hz Ku band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_acquisition acquisition"
@@ -238,10 +238,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for AGC for 20Hz C band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -265,10 +265,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for AGC for 20Hz Ku band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -292,10 +292,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for AGC for 20Hz PLRM Ku band indicating the use of the 20Hz estimate of AGC in the computation of 1Hz estimate",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -633,7 +633,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "closed loop gain in tracking configuration for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "nominal_value value_with_back_off"
@@ -660,7 +660,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "closed loop gain in tracking configuration for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "nominal_value value_with_back_off"
@@ -687,7 +687,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "flag indicating the use of climatological values for the computation of sigma atmospheric attenuation for 1Hz Ku band ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "climato_not_used climato_used"
@@ -714,7 +714,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "flag indicating the use of climatological values for the computation of sigma atmospheric attenuation for 1Hz PLRM Ku band ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "climato_not_used climato_used"
@@ -885,7 +885,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "DEM EEPROM read access in tracking configuration for 20Hz C band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "enabled disabled"
@@ -912,7 +912,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "DEM EEPROM read access in tracking configuration for 20Hz Ku band; in SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "enabled disabled"
@@ -1051,7 +1051,7 @@
                     "echo_sample_ind"
                 ],
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of samples in the waveforms",
                     "units": "count"
                 },
@@ -1067,7 +1067,7 @@
                     "echo_sample_ind"
                 ],
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of samples in the waveforms",
                     "units": "count"
                 },
@@ -1193,7 +1193,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "first-year ice class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1220,7 +1220,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "first-year ice class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -1247,7 +1247,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre plane flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "in_plane out_of_plane"
@@ -1274,7 +1274,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre plane flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "in_plane out_of_plane"
@@ -1301,7 +1301,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre presence flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_manoeuvre ongoing_manoeuvre"
@@ -1328,7 +1328,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre presence flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_manoeuvre ongoing_manoeuvre"
@@ -1355,7 +1355,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre thrust flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_thrust ongoing_thrust"
@@ -1382,7 +1382,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "manoeuvre thrust flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "no_thrust ongoing_thrust"
@@ -1593,7 +1593,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "instrument operating mode for 20Hz C band",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "LRM SAR LRM_and_SAR"
@@ -1620,7 +1620,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "instrument operating mode for 20Hz Ku band",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "LRM SAR LRM_and_SAR"
@@ -1731,7 +1731,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "ocean tide solution-1 interpolation flag at 1Hz; 0 = 4 points over ocean; 1 = less than 4 points",
                     "flag_values": "[0 1]",
                     "flag_meanings": "good bad"
@@ -1758,7 +1758,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "ocean tide solution-2 interpolation flag at 1Hz; 0 = 4 points over ocean; 1 = less than 4 points",
                     "flag_values": "[0 1]",
                     "flag_meanings": "good bad"
@@ -1987,7 +1987,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "ISP time status for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT"
@@ -2014,7 +2014,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u",
                     "long_name": "ISP time status for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "SRAL_OBT_extrapolated SRAL_OBT_updated_with_SMU_OBT"
@@ -2700,7 +2700,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "loss of track flag for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "normal loss_of_track"
@@ -2727,7 +2727,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u",
                     "long_name": "loss of track flag for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "normal loss_of_track"
@@ -2838,7 +2838,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "meteorological map availability at 1Hz",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "2_maps_nominal 1_map_extrapolated no_map"
@@ -3289,7 +3289,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "loop mode identifier for 20Hz C band; the open loop fixed gain state is applicable to SAR mode only",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "closed_loop open_loop open_loop_fixed_gain"
@@ -3316,7 +3316,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "loop mode identifier for 20Hz Ku band; the open loop fixed gain state is applicable to SAR mode only",
                     "flag_values": "[0 1 2]",
                     "flag_meanings": "closed_loop open_loop open_loop_fixed_gain"
@@ -3426,7 +3426,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "multi-year ice class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3453,7 +3453,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "multi-year ice class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -3584,7 +3584,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "navigation bulletin source identifier for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "gps doris"
@@ -3611,7 +3611,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "navigation bulletin source identifier for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "gps doris"
@@ -3638,7 +3638,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "navigation bulletin status for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "OK KO"
@@ -3665,7 +3665,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "navigation bulletin status for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
                     "flag_meanings": "OK KO"
@@ -4019,7 +4019,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of iterations in retracking process for 20Hz C band; LRM mode : ocean retracker, SAR mode : coastal retracker",
                     "units": "count"
                 },
@@ -4045,7 +4045,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of iterations in retracking process for 20Hz Ku band; LRM mode : ocean retracker, SAR mode : coastal retracker",
                     "units": "count"
                 },
@@ -4071,7 +4071,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of iterations in retracking process for 20Hz PLRM Ku band; LRM mode : ocean retracker, SAR mode : coastal retracker",
                     "units": "count"
                 },
@@ -4241,7 +4241,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms for 1Hz Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -4266,7 +4266,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the off-nadir angle derived from waveforms for 1Hz PLRM Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -4292,9 +4292,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the square of the off-nadir angle derived from waveforms: 1 Hz Ku band",
-                    "units": "degrees^2",
-                    "comment": "compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the square of the off-nadir angle derived from waveforms for 1Hz Ku band; the compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4321,9 +4320,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the square of the off-nadir angle derived from waveforms: 1 Hz Plrm Ku band",
-                    "units": "degrees^2",
-                    "comment": "compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the square of the off-nadir angle derived from waveforms for 1Hz PLRM Ku band; the compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4349,11 +4347,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "flag indicating the use or not of the 20 Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate: 20 Hz Ku band",
+                    "dtype": "|u1",
+                    "long_name": "flag indicating the use of the 20Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate, for 20Hz Ku band; LRM: ocean retracker, SAR: coastal retracker",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
-                    "comment": "LRM mode : ocean retracking , SAR mode : ocean/coastal retracking "
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4377,11 +4374,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "flag indicating the use or not of the 20 Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate: 20 Hz Plrm Ku band",
+                    "dtype": "|u1",
+                    "long_name": "flag indicating the use of the 20Hz estimate of the square of the off-nadir angle in the computation of 1Hz estimate, for 20Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
-                    "comment": "LRM mode : ocean retracking , SAR mode : ocean/coastal retracking "
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4405,10 +4401,9 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "<i2",
-                    "long_name": "Square of the off nadir angle computed from waveforms / 'ocean' retracking : 20 Hz Ku band",
-                    "units": "degrees^2",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "dtype": "<u2",
+                    "long_name": "square of the off-nadir angle computed from waveforms in retracker for 20Hz Ku band; LRM: ocean retracker, SAR: coastal retracker",
+                    "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4434,10 +4429,9 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "<i2",
-                    "long_name": "Square of the off nadir angle computed from waveforms / 'ocean' retracking : 20 Hz Plrm Ku band",
-                    "units": "degrees^2",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "dtype": "<u2",
+                    "long_name": "square of the off-nadir angle computed from waveforms in retracker for 20Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker",
+                    "units": "degrees^2"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4464,7 +4458,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Off nadir pitch angle derived from platform data: 1 Hz",
+                    "long_name": "off-nadir pitch angle derived from platform data at 1Hz",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -4492,7 +4486,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Off nadir roll angle derived from platform data: 1 Hz",
+                    "long_name": "off-nadir roll angle derived from platform data at 1Hz",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -4520,7 +4514,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Off nadir yaw angle derived from platform data: 1 Hz",
+                    "long_name": "off-nadir yaw angle derived from platform data at 1Hz",
                     "units": "degrees"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -4548,10 +4542,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "OLTC target Nadir or Off-Nadir : 20 Hz Ku band",
+                    "long_name": "OLTC target nadir or off-nadir for 20Hz Ku band; this flag indicates if the monitored target is located either at nadir or off-nadir (beyond 1 km in the cross-track direction relative to the reference ground track); the flag is set to fill value, either if the on-board tracker is not finely tuned (this information is available in the \u201coltc_target_type_20_ku\u201d parameter), or the information is not available; https://www.altimetry-hydro.eu",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "0: Nadir target, 1: Off-nadir target, NaN: closed loop or information not available",
-                    "comment": "The binary flag indicates if the monitored target is located either at nadir, or off-nadir (beyond 1 km in the cross-track direction relative to the reference ground track). The flag is set to NaN value, either if the on-board tracker is not finely tuned (this information is available in the \u201coltc_target_type_20_ku\u201d parameter), or the information is not available. For further references, please visit: https://www.altimetry-hydro.eu"
+                    "flag_meanings": "0: nadir target, 1: off-nadir target, fill-value: closed loop or unavailable information"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4576,10 +4569,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "OLTC parameter : 20 Hz Ku band",
+                    "long_name": "OLTC target type for 20Hz Ku band; this flag indicates if the open loop tracking command is finely tuned; if \u00ab0\u00bb the OLTC is not finely tuned; for other flag values, an open loop tracking command was specified to optimise the on-board tracking process (Le Gac et al., 2019); the target type can be \u201criver\u201d or \u201clake\u201d or \u201creservoir\u201d or \u201cice\u201d or \u201cunknown\u201d, as indicated by the flag value; additionally, there is an option for fill value in case information is not available or when the tracker is in closed loop mode, https://www.altimetry-hydro.eu",
                     "flag_values": "[0 1 2 3 4 5]",
-                    "flag_meanings": "0: OLTC not finely tuned, 1: rivers, 2: lake, 3: reservoir, 4: ice, 5: unkown target type, NaN: closed loop tracking mode or information not available",
-                    "comment": "The 6-states flag indicates if the Open Loop Tracking Command (OLTC) is finely tuned. If \u00ab0\u00bb the OLTC is not finely tuned. For other flag values, an open loop tracking command was specifically specified to optimise the on-board tracking (Le Gac et al., 2019). The target type can be \u201criver\u201d or \u201clake\u201d or \u201creservoir\u201d or \u201cice\u201d or \u201cunknown\u201d, as indicated by the flag value. Additionally, there is an option for \"not evaluated\" in case information is not available or when the satellite is in closed loop. For further information related to the Sentinel-3 OLTC definition and geographical coverage, please visit: https://www.altimetry-hydro.eu"
+                    "flag_meanings": "0: OLTC not finely tuned, 1: river, 2: lake, 3: reservoir, 4: ice, 5: unkown target type, fill-value: closed loop tracking mode or unavailable information"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4604,10 +4596,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Open sea-ice flag : 1 Hz Ku band",
+                    "long_name": "open sea-ice flag for 1Hz Ku band, indicating open water or sea-ice type (i.e. first-year ice, multi-year ice, wet ice, ambiguous type) along with an additional \u201cnot evaluated\u201d state in case of failure; Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275",
                     "flag_values": "[0 1 2 3 4 5]",
-                    "flag_meanings": "ocean first_year_sea_ice wet_ice multi_year_sea_ice ambiguous_mixture_of_type not_evaluated",
-                    "comment": "6-states ocean/sea-ice flag indicating open water or sea-ice type (i.e. first-year ice, multiyear ice, wet ice, ambiguous / mixture of type) along with an additional \u201cnot evaluated\u201d state in case of failure. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "flag_meanings": "ocean first_year_sea_ice wet_ice multi_year_sea_ice ambiguous_type not_evaluated"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4631,11 +4622,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
-                    "long_name": "Open sea-ice flag : 1 Hz Plrm Ku band",
+                    "dtype": "|u1",
+                    "long_name": "open sea-ice flag for 1Hz PLRM Ku band, indicating open water or sea-ice type (i.e. first-year ice, multi-year ice, wet ice, ambiguous type) along with an additional \u201cnot evaluated\u201d state in case of failure; Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275",
                     "flag_values": "[0 1 2 3 4 5]",
-                    "flag_meanings": "ocean first_year_sea_ice wet_ice multi_year_sea_ice ambiguous_mixture_of_type not_evaluated",
-                    "comment": "6-states ocean/sea-ice flag indicating open water or sea-ice type (i.e. first-year ice, multiyear ice, wet ice, ambiguous / mixture of type) along with an additional \u201cnot evaluated\u201d state in case of failure. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "flag_meanings": "ocean first_year_sea_ice wet_ice multi_year_sea_ice ambiguous_mixture_of_type not_evaluated"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4659,7 +4649,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Open water class membership : 1 Hz Ku band",
                     "units": "count",
                     "comment": "Membership values for open water class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
@@ -4688,7 +4678,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Open water class membership : 1 Hz Plrm Ku band",
                     "units": "count",
                     "comment": "Membership values for open water class.Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
@@ -4717,11 +4707,11 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "operating instrument : 20 Hz C band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "A B",
-                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL Nominal and instrument B stands for SRAL Redundant"
+                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL nominal and instrument B stands for SRAL Redundant"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4745,11 +4735,11 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "operating instrument : 20 Hz Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "A B",
-                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL Nominal and instrument B stands for SRAL Redundant"
+                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL nominal and instrument B stands for SRAL Redundant"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4831,7 +4821,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Orbit type flag : 1 Hz Ku band",
                     "flag_values": "[0 1 2 3 4 5 6 7 8]",
                     "flag_meanings": "osf fos navatt doris_nav gnss_roe pod_moe salp_moe pod_poe salp_poe"
@@ -5035,7 +5025,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Radiometer along-track averaging flag : 1 Hz",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "good extrapolated degraded fail"
@@ -5094,7 +5084,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "radiometer derived surface type : 1 Hz",
                     "flag_values": "[0 1]",
                     "flag_meanings": "ocean land",
@@ -5334,7 +5324,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Altimeter rain flag : 1 Hz Ku band",
                     "flag_values": "[0 1 2 3 4 5]",
                     "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_not_possible",
@@ -5362,7 +5352,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Altimeter rain flag: 1 Hz Plrm Ku band",
                     "flag_values": "[0 1 2 3 4 5]",
                     "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_not_possible",
@@ -5595,7 +5585,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz C band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
@@ -5622,7 +5612,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
@@ -5649,7 +5639,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz Plrm Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
@@ -5676,10 +5666,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the 'ocean' altimeter range : 20 Hz C band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5704,10 +5694,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the altimeter range derived from SAMOSA ocean retracker: 20 Hz Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5732,10 +5722,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the altimeter range derived from the  MLE4 Brown retracker: 20 Hz Plrm Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6502,7 +6492,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz C band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -6529,7 +6519,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -6556,7 +6546,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz Plrm Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -6583,10 +6573,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz C band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Good Bad",
+                    "flag_meanings": "good bad",
                     "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6611,10 +6601,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean/coastal retracker: 1 Hz Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Good Bad",
+                    "flag_meanings": "good bad",
                     "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6639,10 +6629,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz Plrm Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Good Bad",
+                    "flag_meanings": "good bad",
                     "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6667,10 +6657,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz C band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6695,10 +6685,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean/coastal retracker: 20 Hz Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6723,10 +6713,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz Plrm Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "Pseudo-LRM only:  MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -7069,7 +7059,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "surface classification : 01 Hz ",
                     "flag_values": "[0 1 2 3 4 5 6]",
                     "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
@@ -7097,7 +7087,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "surface classification : 20 Hz C band ",
                     "flag_values": "[0 1 2 3 4 5 6]",
                     "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
@@ -7125,7 +7115,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "surface classification : 20 Hz ku band ",
                     "flag_values": "[0 1 2 3 4 5 6]",
                     "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
@@ -7153,7 +7143,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "surface type : 20 Hz C band",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "ocean_or_semi_enclosed_sea enclosed_sea_or_lake continental_ice land"
@@ -7180,7 +7170,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "surface type : 20 Hz Ku band",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "ocean_or_semi_enclosed_sea enclosed_sea_or_lake continental_ice land"
@@ -7207,7 +7197,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Altimeter derived surface type classification ",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "open_ocean sea_ice lead unclassified",
@@ -7328,7 +7318,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz C band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -7355,7 +7345,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -7382,7 +7372,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz Plrm Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
@@ -7409,10 +7399,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the 'ocean' significant waveheight: 20 Hz C band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -7437,10 +7427,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the significant waveheight from SAMOSA ocean retracker: 20 Hz Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -7465,10 +7455,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "quality flag for the significant waveheight from MLE4 Brown retracker: 20 Hz Plrm Ku band",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "Yes No",
+                    "flag_meanings": "yes no",
                     "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -7611,7 +7601,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Quality flag of 23.8 GHz main beam brightness temperature based on mean and standard deviation thresholds: 01 Hz ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "good bad"
@@ -7697,7 +7687,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Quality flag of 36.5 GHz main beam brightness temperature based on mean and standard deviation thresholds: 01 Hz ",
                     "flag_values": "[0 1]",
                     "flag_meanings": "good bad"
@@ -8917,7 +8907,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Validity flag for the square of the off nadir angle derived from waveforms: 1 Hz Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "Valid Invalid"
@@ -8944,7 +8934,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Validity flag for the square of the off nadir angle derived from waveforms: 1 Hz Plrm Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "Valid Invalid"
@@ -9064,7 +9054,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Ice waveform quality check status : 20 Hz ku band",
                     "flag_mask": "[0 1 2 4 8 16 32]",
                     "flag_meanings": "waveform_ok total_power_test_failed noise_power_test_failed variance_test_failed leading_edge_test_failed low_peakiness_test_failed high_peakiness_test_failed"
@@ -9091,7 +9081,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "altimeter configuration - weighting function : 20 Hz C band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "enabled disabled",
@@ -9119,7 +9109,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "altimeter configuration - weighting function : 20 Hz Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "enabled disabled",
@@ -9147,7 +9137,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Wet ice ice class membership : 1 Hz Ku band",
                     "units": "count",
                     "comment": "Membership values for 'wet year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
@@ -9176,7 +9166,7 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|i1",
+                    "dtype": "|u1",
                     "long_name": "Wet ice ice class membership : 1 Hz Plrm Ku band",
                     "units": "count",
                     "comment": "Membership values for 'wet year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"

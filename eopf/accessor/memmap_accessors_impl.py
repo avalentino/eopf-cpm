@@ -255,7 +255,7 @@ class MultipleFileMemMap:
 
     def save_buffer(self) -> None:
         """
-        Save the bufer to file
+        Save the buffer to file
         Returns
         -------
 
@@ -270,118 +270,58 @@ class MultipleFileMemMap:
 
     def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
         """
-        Parse a key data packets
+        Parse a key data packets.
+
+        output type has special trigger:
+        - var_bytearray : will get all the data as bits type starting from offset to the end of each packet
+        - bytearray : same as var_bytearray but this time don't extract all but to the given lenght
+        - s_'type' : extract a single element formatted as 'type' from each packet using the params
+        - Any other type : extract the data using the params given
 
         Parameters
         ----------
-        offset_in_bits : start of the data
-        length_in_bits : lenght of the data
+        offset_in_bits : start of the data in the packet(s)
+        length_in_bits : length of the data to extract in packet(s)
         output_type : type to fit the data to
 
         Returns
         -------
-        Depending on the output_type, a buffer filed with data
+        Dask array containing the data requested
         """
         if not self._loaded:
             self.load_buffer_infos()
-        chunks: List[Any] = []
-        chunk_delayed_loader = dask.delayed(_load_chunk)
-        nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
+
         if output_type == "var_bytearray":
-            start_byte = int(offset_in_bits // 8)
-            # compute max packet size for output size
-            max_packet_length = 0
-            for pl in self._packet_length_per_file_bytes.values():
-                max_packet_length = max(np.max(pl), max_packet_length)
-            shape = (self._n_packets, int(max_packet_length - start_byte))
-            dtype = np.uint8
-            k_global: int = 0
-            for url in self.urls:
-                k = 0
-                output_packets = int(self._n_packets_per_file[url])
-                while k < output_packets:
-                    nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                    scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
-                    chunk = da.from_delayed(
-                        chunk_delayed_loader(
-                            url,
-                            length_to_load_bytes=int(
-                                np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
-                            ),
-                            offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
-                            start_byte=start_byte,
-                            count_byte=-1,
-                            sl=slice(k, k + nb_packet_loaded),
-                            shape=shape,
-                            output_type=dtype,
-                            packet_length_bytes=scattered_length,
-                            mask=None,
-                            shift=None,
-                            dtype=np.dtype("B"),
-                        ),
-                        shape=(nb_packet_loaded,) + shape[1:],
-                        dtype=dtype,
-                    )
-                    chunks.append(chunk)
-                    k += nb_packet_loaded
-                k_global += int(self._n_packets_per_file[url])
-            return da.concatenate(chunks)
+            return self._parse_var_bytearray(offset_in_bits)
 
         if output_type == "bytearray":
-            start_byte = offset_in_bits // 8
-            end_byte = length_in_bits // 8 + start_byte
-            count_byte = end_byte - start_byte
-            shape = (self._n_packets, length_in_bits // 8)
-            dtype = np.uint8
-            k_global = 0
-            for url in self.urls:
-                k = 0
-                output_packets = int(self._n_packets_per_file[url])
-                while k < output_packets:
-                    nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                    scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
-                    chunk = da.from_delayed(
-                        chunk_delayed_loader(
-                            url,
-                            length_to_load_bytes=int(
-                                np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
-                            ),
-                            offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
-                            start_byte=start_byte,
-                            count_byte=count_byte,
-                            sl=slice(k, k + nb_packet_loaded),
-                            shape=shape,
-                            output_type=dtype,
-                            packet_length_bytes=scattered_length,
-                            mask=None,
-                            shift=None,
-                            dtype=np.dtype("B"),
-                        ),
-                        shape=(nb_packet_loaded,) + shape[1:],
-                        dtype=dtype,
-                    )
-                    chunks.append(chunk)
-                    k += nb_packet_loaded
-                k_global += self._n_packets_per_file[url]
-            return da.concatenate(chunks, axis=0)
+            return self._parse_bytearray(offset_in_bits, length_in_bits)
 
         # Special case when we want a single value, we take the first file
         if output_type[:2] == "s_":
-            output_type = output_type[2:]
-            parameter = np.zeros(1, dtype=output_type)
-            start_byte = offset_in_bits // 8
-            end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
-            shift = end_byte * 8 - (offset_in_bits + length_in_bits)
-            mask = np.sum(2 ** np.arange(length_in_bits))
-            offset = start_byte
-            count_byte = end_byte - start_byte
+            return self._parse_single_value(offset_in_bits, length_in_bits, output_type[2:])
 
-            with self.urls[0].open("rb") as f:
-                data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
-                parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
-            return da.from_array(parameter)
+        # General purpose call
+        return self._parse_array(offset_in_bits, length_in_bits, output_type)
 
+    def _parse_array(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+        """
+        Parse an array in the output type in each packets using the parameters
+
+        Parameters
+        ----------
+        offset_in_bits : start of the data in the packet(s)
+        length_in_bits : length of the data to extract in packet(s)
+        output_type : type to fit the data to
+
+        Returns
+        -------
+        Dask array containing the data requested
+        """
         # General case
+        nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
+        chunk_delayed_loader = dask.delayed(_load_chunk)
+        chunks: List[Any] = []
         output_packets = self._n_packets
         shape_one = (output_packets,)
         start_byte = offset_in_bits // 8
@@ -389,40 +329,171 @@ class MultipleFileMemMap:
         shift = end_byte * 8 - (offset_in_bits + length_in_bits)
         mask = np.sum(2 ** np.arange(length_in_bits))
         count_byte = end_byte - start_byte
-
         k_global = 0
         for url in self.urls:
-            offset = start_byte
-            with url.open("rb") as f:
-                k = 0
-                output_packets = int(self._n_packets_per_file[url])
-                while k < output_packets:
-                    nb_packet_loaded = min(nb_packet_cache, output_packets - k)
-                    scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
-                    chunk = da.from_delayed(
-                        chunk_delayed_loader(
-                            url,
-                            length_to_load_bytes=int(
-                                np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
-                            ),
-                            offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
-                            start_byte=start_byte,
-                            count_byte=count_byte,
-                            sl=slice(k, k + nb_packet_loaded),
-                            shape=shape_one,
-                            output_type=output_type,
-                            packet_length_bytes=scattered_length,
-                            mask=mask,
-                            shift=shift,
-                            dtype=np.dtype("B"),
+            k = 0
+            output_packets = int(self._n_packets_per_file[url])
+            while k < output_packets:
+                nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                chunk = da.from_delayed(
+                    chunk_delayed_loader(
+                        url,
+                        length_to_load_bytes=int(
+                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
                         ),
-                        shape=(nb_packet_loaded,),
-                        dtype=output_type,
-                    )
-                    chunks.append(chunk)
-                    k += nb_packet_loaded
-                k_global += self._n_packets_per_file[url]
+                        offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
+                        start_byte=start_byte,
+                        count_byte=count_byte,
+                        sl=slice(k, k + nb_packet_loaded),
+                        shape=shape_one,
+                        output_type=output_type,
+                        packet_length_bytes=scattered_length,
+                        mask=mask,
+                        shift=shift,
+                        dtype=np.dtype("B"),
+                    ),
+                    shape=(nb_packet_loaded,),
+                    dtype=output_type,
+                )
+                chunks.append(chunk)
+                k += nb_packet_loaded
+            k_global += self._n_packets_per_file[url]
         return da.concatenate(chunks, axis=0)
+
+    def _parse_single_value(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Any:
+        """
+        Parse a single element in the output type in each packet using the parameters
+
+        Parameters
+        ----------
+        offset_in_bits : start of the data in the packet(s)
+        length_in_bits : length of the data to extract in packet(s)
+        output_type : type to fit the data to
+
+        Returns
+        -------
+        Dask array containing the data requested
+        """
+        parameter = np.zeros(1, dtype=output_type)
+        start_byte = offset_in_bits // 8
+        end_byte = (offset_in_bits + length_in_bits - 1) // 8 + 1
+        shift = end_byte * 8 - (offset_in_bits + length_in_bits)
+        mask = np.sum(2 ** np.arange(length_in_bits))
+        offset = start_byte
+        count_byte = end_byte - start_byte
+        with self.urls[0].open("rb") as f:
+            data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
+            parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
+        return da.from_array(parameter)
+
+    def _parse_bytearray(self, offset_in_bits: int, length_in_bits: int) -> Any:
+        """
+        Parse an array in Byte type in each packet using the parameters
+
+        Parameters
+        ----------
+        offset_in_bits : start of the data in the packet(s)
+        length_in_bits : length of the data to extract in packet(s)
+
+
+        Returns
+        -------
+        Dask array containing the data requested
+        """
+        nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
+        chunk_delayed_loader = dask.delayed(_load_chunk)
+        chunks: List[Any] = []
+        start_byte = offset_in_bits // 8
+        end_byte = length_in_bits // 8 + start_byte
+        count_byte = end_byte - start_byte
+        shape = (self._n_packets, length_in_bits // 8)
+        dtype = np.uint8
+        k_global = 0
+        for url in self.urls:
+            k = 0
+            output_packets = int(self._n_packets_per_file[url])
+            while k < output_packets:
+                nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                chunk = da.from_delayed(
+                    chunk_delayed_loader(
+                        url,
+                        length_to_load_bytes=int(
+                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
+                        ),
+                        offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
+                        start_byte=start_byte,
+                        count_byte=count_byte,
+                        sl=slice(k, k + nb_packet_loaded),
+                        shape=shape,
+                        output_type=dtype,
+                        packet_length_bytes=scattered_length,
+                        mask=None,
+                        shift=None,
+                        dtype=np.dtype("B"),
+                    ),
+                    shape=(nb_packet_loaded,) + shape[1:],
+                    dtype=dtype,
+                )
+                chunks.append(chunk)
+                k += nb_packet_loaded
+            k_global += self._n_packets_per_file[url]
+        return da.concatenate(chunks, axis=0)
+
+    def _parse_var_bytearray(self, offset_in_bits: int) -> Any:
+        """
+        Parse a bytearray starting at offset to the end of the packet to Byte type
+
+        Parameters
+        ----------
+        offset_in_bits : start of the data in the packet(s)
+
+        Returns
+        -------
+
+        """
+        nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
+        chunk_delayed_loader = dask.delayed(_load_chunk)
+        chunks: List[Any] = []
+        start_byte = int(offset_in_bits // 8)
+        # compute max packet size for output size
+        max_packet_length = 0
+        for pl in self._packet_length_per_file_bytes.values():
+            max_packet_length = max(np.max(pl), max_packet_length)
+        shape = (self._n_packets, int(max_packet_length - start_byte))
+        dtype = np.uint8
+        k_global: int = 0
+        for url in self.urls:
+            k = 0
+            output_packets = int(self._n_packets_per_file[url])
+            while k < output_packets:
+                nb_packet_loaded = min(nb_packet_cache, output_packets - k)
+                scattered_length = scatter(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded])
+                chunk = da.from_delayed(
+                    chunk_delayed_loader(
+                        url,
+                        length_to_load_bytes=int(
+                            np.sum(self._packet_length_per_file_bytes[url][k : k + nb_packet_loaded]),
+                        ),
+                        offset_in_file_bytes=self._packet_offset_per_file_bytes[url][k],
+                        start_byte=start_byte,
+                        count_byte=-1,
+                        sl=slice(k, k + nb_packet_loaded),
+                        shape=shape,
+                        output_type=dtype,
+                        packet_length_bytes=scattered_length,
+                        mask=None,
+                        shift=None,
+                        dtype=np.dtype("B"),
+                    ),
+                    shape=(nb_packet_loaded,) + shape[1:],
+                    dtype=dtype,
+                )
+                chunks.append(chunk)
+                k += nb_packet_loaded
+            k_global += int(self._n_packets_per_file[url])
+        return da.concatenate(chunks)
 
     def write_key(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any], output_type: Any) -> None:
         """

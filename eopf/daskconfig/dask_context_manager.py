@@ -19,6 +19,7 @@ Dask context manager implementation
 
 """
 import importlib
+import warnings
 from pathlib import Path
 from time import sleep
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
@@ -118,15 +119,7 @@ class DaskContext:
         )
 
         # detect any other client, this might cause conflict on the cluster
-        try:
-            client = get_client()
-            # if a client exist log its infos
-            if client is not None:
-                self._logger.warning(
-                    f"A Dask client is already active: {id(client)} : {client}" f", can't create a new one here",
-                )
-        except ValueError:
-            self._logger.debug("No Dask client active, proceeding")
+        self._detect_existing_client()
 
         # need to setup dask config before instance clusters and so on
         if len(self._dask_config) != 0:
@@ -135,6 +128,9 @@ class DaskContext:
             self._dask_config_set.__enter__()
 
         if address is not None and "address" not in self._client_config:
+            warnings.warn(
+                "Address on dask context is deprecated, use clusterType.ADDRESS with address in client_config",
+            )
             self._client_config["address"] = address
 
         setup_dict: dict[ClusterType | None, Callable[[], None]] = {
@@ -147,7 +143,7 @@ class DaskContext:
             ClusterType.SLURM: self._setup_slurm_cluster,
             ClusterType.YARN: self._setup_yarn_cluster,
             ClusterType.GATEWAY: self._setup_gateway_cluster,
-            ClusterType.ADDRESS: self._setup_adress_cluster,
+            ClusterType.ADDRESS: self._setup_address_cluster,
             ClusterType.CUSTOM: self._setup_custom_cluster,
             None: self._setup_none_cluster,
         }
@@ -160,12 +156,34 @@ class DaskContext:
 
         self._logger.info(f"DASK Cluster : {str(self._cluster)}")
 
+    def _detect_existing_client(self) -> None:
+        """
+        Detect any other client as this might cause conflict on the cluster
+
+        For we keep going with a warning
+
+        Returns
+        -------
+
+        """
+        try:
+            client = get_client()
+            # if a client exist log its infos
+            if client is not None:
+                self._logger.warning(
+                    f"A Dask client is already active: {id(client)} : {client}"
+                    f", creating a new one can result in"
+                    f"strange behaviour",
+                )
+        except ValueError:
+            self._logger.debug("No Dask client active, proceeding")
+
     def _setup_none_cluster(self) -> None:
         # No cluster type provided try address
         self._cluster_type = ClusterType.ADDRESS
-        self._setup_adress_cluster()
+        self._setup_address_cluster()
 
-    def _setup_adress_cluster(self) -> None:
+    def _setup_address_cluster(self) -> None:
         if "address" not in self._client_config:
             raise TriggeringConfigurationError(
                 "address parameter or in client config is mandatory for STR cluster connexion",

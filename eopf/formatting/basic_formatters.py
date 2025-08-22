@@ -284,35 +284,9 @@ class ToNumber(EOAbstractSingleValueFormatter):
                 numpy.complex128,
             ]
             for num_type in num_types:
-                try:
-                    # check the current dtype that is floating or not
-                    if numpy.issubdtype(num_type, numpy.floating):
-                        type_info: Any = numpy.finfo(num_type)  # type: ignore
-                        # get the maximum possible value of the number
-                        potential_number = float(xpath_input)
-                        # check in case we have overflow
-                        if type_info.min <= potential_number <= type_info.max and xpath_input == str(
-                            num_type(xpath_input),
-                        ):
-                            data = num_type(xpath_input)
-                        else:
-                            continue
-                    else:
-                        type_info = numpy.iinfo(num_type)
-                        # get the maximum possible value of the number
-                        potential_number = float(xpath_input)
-                        # check in case we have overflow
-                        if type_info.min <= potential_number <= type_info.max and xpath_input == str(
-                            num_type(xpath_input),
-                        ):
-                            data = num_type(xpath_input)
-                        else:
-                            continue
-                    data = num_type(xpath_input)
-                    data + data, data - data, data * data, data**2, data / data  # type: ignore
+                data = ToNumber._try_type(num_type, xpath_input)
+                if data is not None:
                     break
-                except Exception as _:  # nosec # noqa: F841
-                    continue
             if data is None:
                 data = literal_eval(xpath_input)
                 data + data, data - data, data * data, data**2, data / data
@@ -322,6 +296,33 @@ class ToNumber(EOAbstractSingleValueFormatter):
             raise FormattingError(f"{e}") from e
         else:
             return data
+
+    @staticmethod
+    def _try_type(tested_type: Any, xpath_input: str) -> Any:
+
+        try:
+            # check the current dtype that is floating or not
+            if numpy.issubdtype(tested_type, numpy.floating):
+                type_info: Any = numpy.finfo(tested_type)
+                # get the maximum possible value of the number
+                potential_number = float(xpath_input)
+                # check in case we have overflow
+                if type_info.min <= potential_number <= type_info.max and xpath_input == str(
+                    tested_type(xpath_input),
+                ):
+                    return tested_type(xpath_input)
+                return None
+            type_info = numpy.iinfo(tested_type)
+            # get the maximum possible value of the number
+            potential_number = float(xpath_input)
+            # check in case we have overflow
+            if type_info.min <= potential_number <= type_info.max and xpath_input == str(
+                tested_type(xpath_input),
+            ):
+                return tested_type(xpath_input)
+            return None
+        except Exception as _:  # nosec # noqa: F841
+            return None
 
 
 class ToAuto(EOAbstractSingleValueFormatter):

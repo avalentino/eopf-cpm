@@ -262,6 +262,8 @@ class EOProduct(EOGroup):
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
+        if self.product_type is None:
+            raise InvalidProductError("Product Type is mandatory to request the default filename")
         return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
@@ -325,7 +327,11 @@ class EOProduct(EOGroup):
         try:
             return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
-            return None
+            try:
+                # TMP FIX for sentineltoolbox
+                return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            except KeyError:
+                return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:

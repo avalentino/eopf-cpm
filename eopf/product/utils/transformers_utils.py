@@ -231,12 +231,23 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         eopf_config = EOConfiguration()
         mask_and_scale_apply = bool(eopf_config.get("product__mask_and_scale"))
 
+    eo_obj = _transformation_mask(eo_obj, mask_and_scale_apply, parameter)
+    return _transformation_scale(eo_obj, mask_and_scale_apply, parameter)
+
+
+def _transformation_mask(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Mask are applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
     # masking
     # retrieve masking parameters and update EOV attrs
     valid_min = parameter.get(VALID_MIN, None)
     valid_max = parameter.get(VALID_MAX, None)
     fill_value = parameter.get(FILL_VALUE, None)
-
     if mask_and_scale_apply:
         # apply masking
         eo_obj.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_and_scale_apply)
@@ -251,6 +262,17 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         if fill_value is not None:
             eo_obj.data.attrs[XARRAY_FILL_VALUE] = fill_value
             eo_obj.attrs[FILL_VALUE] = fill_value
+
+    return eo_obj
+
+
+def _transformation_scale(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Scale is applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
 
     # scaling
     # retrieve scaling parameters and update EOV attrs

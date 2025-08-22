@@ -417,110 +417,91 @@ class L0Writers:
         -------
 
         """
-        packet_data_length = source[f"/conditions/{polarisation}/packet_data_length_{polarisation}"]
-        if not isinstance(packet_data_length, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_days = source[f"/coordinates/sensing_time_days_{polarisation}"]
-        if not isinstance(sensing_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_millisec = source[f"/coordinates/sensing_time_millisec_{polarisation}"]
-        if not isinstance(sensing_time_millisec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_microsec = source[f"/coordinates/sensing_time_microsec_{polarisation}"]
-        if not isinstance(sensing_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        sensing_time_microsec = source[f"/coordinates/sensing_time_microsec_{polarisation}"]
-        if not isinstance(sensing_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_days = source[f"/coordinates/downlink_time_days_{polarisation}"]
-        if not isinstance(downlink_time_days, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_millisec = source[f"/coordinates/downlink_time_millisec_{polarisation}"]
-        if not isinstance(downlink_time_millisec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        downlink_time_microsec = source[f"/coordinates/downlink_time_microsec_{polarisation}"]
-        if not isinstance(downlink_time_microsec, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        frames = source[f"/conditions/{polarisation}/frames"]
-        if not isinstance(frames, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        missing_frames = source[f"/conditions/{polarisation}/missing_frames"]
-        if not isinstance(missing_frames, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        crc_flag = source[f"/quality/crc_flag_{polarisation}"]
-        if not isinstance(crc_flag, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        vcid_present_flag = source[f"/conditions/{polarisation}/vcid_present_flag"]
-        if not isinstance(vcid_present_flag, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        vcid = source[f"/conditions/{polarisation}/vcid"]
-        if not isinstance(vcid, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
-        channel = source[f"/conditions/{polarisation}/channel"]
-        if not isinstance(channel, EOVariable):
-            raise EOProductError("missing variable for l0 writer")
+        variable_paths: dict[str, str] = {
+            "packet_data_length": f"/conditions/{polarisation}/packet_data_length_{polarisation}",
+            "sensing_time_days": f"/coordinates/sensing_time_days_{polarisation}",
+            "sensing_time_millisec": f"/coordinates/sensing_time_millisec_{polarisation}",
+            "sensing_time_microsec": f"/coordinates/sensing_time_microsec_{polarisation}",
+            "downlink_time_days": f"/coordinates/downlink_time_days_{polarisation}",
+            "downlink_time_millisec": f"/coordinates/downlink_time_millisec_{polarisation}",
+            "downlink_time_microsec": f"/coordinates/downlink_time_microsec_{polarisation}",
+            "frames": f"/conditions/{polarisation}/frames",
+            "missing_frames": f"/conditions/{polarisation}/missing_frames",
+            "crc_flag": f"/quality/crc_flag_{polarisation}",
+            "vcid_present_flag": f"/conditions/{polarisation}/vcid_present_flag",
+            "vcid": f"/conditions/{polarisation}/vcid",
+            "channel": f"/conditions/{polarisation}/channel",
+        }
+
+        variables: dict[str, EOVariable] = {}
+
+        for name, path in variable_paths.items():
+            var = source[path]
+            if not isinstance(var, EOVariable):
+                raise EOProductError(f"missing variable for l0 writer: {name}")
+            variables[name] = var
 
         file_name = file_name_pattern.replace("{polarisation}", polarisation) + "-annot.dat"
         ispann = FixedMemMap(out_dir / file_name, fixed_packet_length_bytes=26)
-        ispann.build_buffer(np.asarray(packet_data_length.data).size)
+        ispann.build_buffer(np.asarray(variables["packet_data_length"].data).size)
         ispann.write_key(
             0,
             16,
-            np.asarray(sensing_time_days.data),
+            np.asarray(variables["sensing_time_days"].data),
             "uint16",
         )
         ispann.write_key(
             16,
             32,
-            np.asarray(sensing_time_millisec.data),
+            np.asarray(variables["sensing_time_millisec"].data),
             "uint32",
         )
         ispann.write_key(
             48,
             16,
-            np.asarray(sensing_time_microsec.data),
+            np.asarray(variables["sensing_time_microsec"].data),
             "uint16",
         )
         ispann.write_key(
             64,
             16,
-            np.asarray(downlink_time_days.data),
+            np.asarray(variables["downlink_time_days"].data),
             "uint16",
         )
         ispann.write_key(
             80,
             32,
-            np.asarray(downlink_time_millisec.data),
+            np.asarray(variables["downlink_time_millisec"].data),
             "uint32",
         )
         ispann.write_key(
             112,
             16,
-            np.asarray(downlink_time_microsec.data),
+            np.asarray(variables["downlink_time_microsec"].data),
             "uint16",
         )
         ispann.write_key(
             128,
             16,
-            np.asarray(packet_data_length.data),
+            np.asarray(variables["packet_data_length"].data),
             "uint16",
         )
-        ispann.write_key(144, 16, np.asarray(frames.data), "uint16")
+        ispann.write_key(144, 16, np.asarray(variables["frames"].data), "uint16")
         ispann.write_key(
             160,
             16,
-            np.asarray(missing_frames.data),
+            np.asarray(variables["missing_frames"].data),
             "uint16",
         )
-        ispann.write_key(176, 8, np.asarray(crc_flag.data), "bool")
+        ispann.write_key(176, 8, np.asarray(variables["crc_flag"].data), "bool")
         ispann.write_key(
             184,
             1,
-            np.asarray(vcid_present_flag.data),
+            np.asarray(variables["vcid_present_flag"].data),
             "bool",
         )
-        ispann.write_key(186, 6, np.asarray(vcid.data), "uint8")
-        ispann.write_key(192, 2, np.asarray(channel.data), "s_uint8")
+        ispann.write_key(186, 6, np.asarray(variables["vcid"].data), "uint8")
+        ispann.write_key(192, 2, np.asarray(variables["channel"].data), "s_uint8")
         ispann.save_buffer()
         ispann.reset()
 

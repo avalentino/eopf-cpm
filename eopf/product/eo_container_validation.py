@@ -20,7 +20,7 @@ EOContainer validation implementation
 """
 import re
 from logging import Logger
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel
 
@@ -29,7 +29,6 @@ from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
-    EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
     check_product_model_validity,
@@ -38,16 +37,19 @@ from eopf.product.eo_product_validation import (
     validate_product_against_model,
 )
 from eopf.product.eo_validation import (
-    MANDATORY_TOP_ATTR_CATEGORY,
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
     ValidationMode,
     append_to_anomalies,
+    check_attributes_top_category,
     check_stac_validity,
     validate_attrs_list,
     validate_attrs_schema,
 )
+
+if TYPE_CHECKING:
+    from eopf.product.eo_product_validation import EOProductModel
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -125,13 +127,7 @@ def check_eocontainer_validity(container: EOContainer, out_anomalies: List[Anoma
     """
     # ----------------- Generic checks
     # Check mandatory attribute categories exist in the EOProduct
-    if any(key not in container.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Missing container top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
-            logger,
-        )
+    check_attributes_top_category(container, out_anomalies, logger)
 
     for _, element in container.items():
         if isinstance(element, EOProduct):

@@ -121,20 +121,8 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
     dict[str, dict[str, slice]]
         Mapping from tile path to spatial slicing bounds.
     """
-    tiles = []
-    for path in paths:
-        # Open the geometry group of the dataset to get spatial bounds
-        ds = xr.open_dataset(path, group=GEOMETRY_GROUP, **OPEN_DATASET_KWARGS)
-        coords = _get_spatial_coords(ds)
-        # Select endpoints and sort by coordinates for bounds calculation
-        ds = ds[coords].isel({coord: [0, -1] for coord in coords}).sortby(coords)
-        variables = {}
-        for coord in coords:
-            variables[coord] = ds[coord].mean(coord, keepdims=True)
-            variables[f"{coord}_bounds"] = xr.DataArray(ds[coord].values, dims="bounds")
-        ds = xr.Dataset(variables)
-        tiles.append(ds.expand_dims(tile=[path]))
-    # Stack all tiles into one dataset for global comparison
+    # Concat the tiles into a single dataset
+    tiles = _open_tiles(paths)
     ds = xr.concat(tiles, "tile")
     slicers = {}
     for ds_tile in tiles:
@@ -162,6 +150,34 @@ def _find_slicers(paths: list[str]) -> dict[str, dict[str, slice]]:
             slicer[coord[0]] = slice(*bounds)
         slicers[path] = slicer
     return slicers
+
+
+def _open_tiles(paths: list[str]) -> list[Dataset]:
+    """
+    Open the tiles and sort data by coordinates
+    Parameters
+    ----------
+    paths : path to tiles
+
+    Returns
+    -------
+    (combined_dataset, list(tile datasets))
+
+    """
+    tiles = []
+    for path in paths:
+        # Open the geometry group of the dataset to get spatial bounds
+        ds = xr.open_dataset(path, group=GEOMETRY_GROUP, **OPEN_DATASET_KWARGS)
+        coords = _get_spatial_coords(ds)
+        # Select endpoints and sort by coordinates for bounds calculation
+        ds = ds[coords].isel({coord: [0, -1] for coord in coords}).sortby(coords)
+        variables = {}
+        for coord in coords:
+            variables[coord] = ds[coord].mean(coord, keepdims=True)
+            variables[f"{coord}_bounds"] = xr.DataArray(ds[coord].values, dims="bounds")
+        ds = xr.Dataset(variables)
+        tiles.append(ds.expand_dims(tile=[path]))
+    return tiles
 
 
 def _preprocess(ds: Dataset, slicers: dict[str, dict[str, slice]]) -> Dataset:
@@ -235,7 +251,6 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
             )
             for path in paths
         ]
-
         # Define merge options
         merge_kwargs: MergeKwargs = {
             "compat": "identical",
@@ -249,35 +264,54 @@ def open_and_combine_tiles(input_dir: str, allow_missing_tiles: bool = False, up
             ),
             "combine_attrs": lambda tiles, context: fun_combine_attrs(tiles, {}),
         }
-
-        # Process each resolution separately
-        # Merge scalar variables (non-spatial)
-        spatial_coords = _get_spatial_coords(ds)
-        datasets = [xr.merge([tile.drop_dims(spatial_coords, errors="ignore") for tile in tiles], **merge_kwargs)]
-        # Merge spatial variables, grouped by resolution
-        for suffix in {coord[1:] for coord in spatial_coords}:
-            dims_to_drop = [coord for coord in spatial_coords if not coord[1:] == suffix]
-            ds_combined = xr.combine_by_coords(
-                [tile.drop_dims(dims_to_drop, errors="ignore") for tile in tiles],
-                **merge_kwargs,
-                data_vars="minimal",
-                coords="minimal",
-            )
-            if not isinstance(ds_combined, Dataset):
-                raise MergingError("Combined data is not an Xarray dataset")
-            datasets.append(ds_combined)
-        ds = xr.merge(datasets, **merge_kwargs)
-
+        ds = _merge_group(ds, tiles, merge_kwargs)
         # Apply chunking for efficient storage
         chunks = {}
         for da in ds.data_vars.values():
             chunks.update(da.encoding["preferred_chunks"])
-        output_dict[group] = ds.chunk(chunks)
+        output_group = ds.chunk(chunks)
+        output_dict[group] = output_group
 
     dt = DataTree.from_dict(output_dict)
     dt = recompute_attributes(dt, heavy_compute=update_mode)
 
     return dt
+
+
+def _merge_group(ds: Dataset, tiles: list[Dataset], merge_kwargs: MergeKwargs) -> Dataset:
+    """
+    Merge the tiles together in a single dataset
+
+    Parameters
+    ----------
+    ds
+    tiles
+    allow_missing_tiles
+
+    Returns
+    -------
+
+    """
+
+    # Process each resolution separately
+    # Merge scalar variables (non-spatial)
+    spatial_coords = _get_spatial_coords(ds)
+    datasets = [xr.merge([tile.drop_dims(spatial_coords, errors="ignore") for tile in tiles], **merge_kwargs)]
+    # Merge spatial variables, grouped by resolution
+    for suffix in {coord[1:] for coord in spatial_coords}:
+        dims_to_drop = [coord for coord in spatial_coords if not coord[1:] == suffix]
+        ds_combined = xr.combine_by_coords(
+            [tile.drop_dims(dims_to_drop, errors="ignore") for tile in tiles],
+            **merge_kwargs,
+            data_vars="minimal",
+            coords="minimal",
+        )
+        if not isinstance(ds_combined, Dataset):
+            raise MergingError("Combined data is not an Xarray dataset")
+        datasets.append(ds_combined)
+    ds = xr.merge(datasets, **merge_kwargs)
+
+    return ds
 
 
 def _merge_non_spatial_groups(
@@ -344,10 +378,14 @@ def _sanity_check(path: Path, dt: DataTree) -> None:
             raise MergingError("Data vars are not aligned")
 
         # Resolution
-        _sanity_check_resolution(ds, group)
+        if group != GEOMETRY_GROUP:
+            _sanity_check_resolution(ds, group)
 
         # Attributes
         _sanity_check_attributes(ds, ds_tile)
+
+        # Variables
+        _sanity_check_variables(ds, ds_tile)
 
 
 def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
@@ -355,6 +393,9 @@ def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
     to_compare = {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}
     if not ds_attrs_attrs_cons == {k: v for k, v in ds_tile.attrs.items() if k not in INCONSISTENT_ATTRS}:
         raise MergingError(f"{ds_attrs_attrs_cons} != {to_compare} ")
+
+
+def _sanity_check_variables(ds: "DatasetView", ds_tile: Dataset) -> None:
     for var, da in ds.variables.items():
         da_tile = ds_tile[var]
         if not da.dtype == da_tile.dtype:
@@ -365,14 +406,13 @@ def _sanity_check_attributes(ds: "DatasetView", ds_tile: Dataset) -> None:
 
 
 def _sanity_check_resolution(ds: "DatasetView", group: str) -> None:
-    if group != GEOMETRY_GROUP:
-        for dim in ds.dims:
-            if not isinstance(dim, str) or dim[0] not in ("x", "y"):
-                continue
-            (delta,) = set(ds[dim].diff(dim).values)
-            digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
-            if not delta == int(digits):
-                raise MergingError("Resolution doesn't match")
+    for dim in ds.dims:
+        if not isinstance(dim, str) or dim[0] not in ("x", "y"):
+            continue
+        (delta,) = set(ds[dim].diff(dim).values)
+        digits = "".join([s for s in dim if s.isdigit()] or [s for s in group.rsplit("/")[-1] if s.isdigit()])
+        if not delta == int(digits):
+            raise MergingError("Resolution doesn't match")
 
 
 def sanity_check(input_dir: str, dt: DataTree | None = None) -> None:

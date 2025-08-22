@@ -34,7 +34,7 @@ from eopf import EOConfiguration, EOContainer, EOProduct, EOZarrStore, OpeningMo
 from eopf.common import dtree_utils
 from eopf.common.dtree_utils import open_datatree
 from eopf.common.file_utils import AnyPath
-from eopf.common.functions_utils import parse_flag_expr
+from eopf.common.functions_utils import parse_flag_expr, verify_multiplicity
 from eopf.common.temp_utils import EOTemporaryFolder
 from eopf.computing import EOProcessingUnit
 from eopf.computing.abstract import (
@@ -51,6 +51,7 @@ from eopf.exceptions.errors import (
     EOStoreInvalidPathError,
     MissingConfigurationParameterError,
     StoreLoadFailure,
+    TriggeringConfigurationError,
     TriggerInvalidWorkflow,
 )
 from eopf.logging import EOLogging
@@ -244,47 +245,32 @@ class EOProcessorWorkFlow:
         if len(set(processing_units_names)) != len(processing_units_names):
             raise TriggerInvalidWorkflow("Twice the same unit identifier in the workflow !!!!")
 
-        punits_indices, indexed_unit_workflow, output_of_units_dict = self._preprocess_mandatory(workflow_units)
-        self._punits_indices = punits_indices
-        self._processing_units_graph = Graph(len(self._punits_indices))
-        self._processing_units_weak_graph = Graph(len(self._punits_indices))
+        # Build the internal graphs
+        self._build_graphs(processing_units_names, workflow_units)
+        # Build the internal list of requested ios
+        self._build_requested_ios(workflow_units)
+
+        # Error policy
+        self._init_error_policy()
+        # Dask monitor
+        if EOConfiguration().triggering__dask_monitor__enabled:
+            self._dask_monitor: Optional[DaskClusterMonitor] = DaskClusterMonitor()
+        else:
+            self._dask_monitor = None
+
+    def _init_error_policy(self) -> None:
+        try:
+            self._error_policy_handler: ErrorPolicy = ERROR_POLICY_MAPPING[EOConfiguration().triggering__error_policy]()
+        except KeyError as exc:
+            raise TriggerInvalidWorkflow(
+                f"Error policy {EOConfiguration().triggering__error_policy} is not valid",
+            ) from exc
+
+    def _build_requested_ios(self, workflow_units: Sequence[WorkFlowUnitDescription]) -> None:
         # create vertices of the processing_units_graph
         for workflow_unit in workflow_units:
             if not workflow_unit.active:
                 break
-
-            # create the input/output dependency graph
-            for unit_input_name, input_product_id in workflow_unit.inputs.items():
-                # input id is either an I/O Id or <source_process_uni>.<outputid>
-                pu_id = input_product_id.split(".")[0]
-                if pu_id in processing_units_names:
-                    self._processing_units_graph.add_edge(
-                        self._punits_indices[workflow_unit.identifier],
-                        self._punits_indices[pu_id],
-                    )
-                    self._processing_units_weak_graph.add_edge(
-                        self._punits_indices[workflow_unit.identifier],
-                        self._punits_indices[pu_id],
-                    )
-                elif input_product_id in output_of_units_dict:
-                    for unit_id in output_of_units_dict[input_product_id]:
-                        if unit_id != workflow_unit.identifier:
-                            self._processing_units_graph.add_edge(
-                                self._punits_indices[workflow_unit.identifier],
-                                self._punits_indices[unit_id],
-                            )
-                else:
-                    # create the list of products that will be requested in io section
-                    if unit_input_name in workflow_unit.processing_unit.get_mandatory_input_list(
-                        **workflow_unit.parameters,
-                    ):
-                        self._requested_io_inputs[input_product_id] = self._requested_io_inputs.get(
-                            input_product_id,
-                            [],
-                        )
-                        self._requested_io_inputs.get(input_product_id, []).append(
-                            f"{workflow_unit.identifier}.{unit_input_name}",
-                        )
             # create the list of adfs that will be requested in io section
             for adf_name, adf_id in workflow_unit.adfs.items():
                 if adf_name in workflow_unit.processing_unit.get_mandatory_adf_list(**workflow_unit.parameters):
@@ -297,11 +283,74 @@ class EOProcessorWorkFlow:
                 self._requested_io_outputs[output_id] = self._requested_io_outputs.get(output_id, [])
                 self._requested_io_outputs[output_id].append(f"{workflow_unit.identifier}.{output_name}")
 
+    def _build_graphs(
+        self,
+        processing_units_names: list[str],
+        workflow_units: Sequence[WorkFlowUnitDescription],
+    ) -> None:
+        punits_indices, indexed_unit_workflow, output_of_units_dict = self._preprocess_mandatory(workflow_units)
+        self._punits_indices = punits_indices
+        self._processing_units_graph = Graph(len(self._punits_indices))
+        self._processing_units_weak_graph = Graph(len(self._punits_indices))
+        # create vertices of the processing_units_graph
+        for workflow_unit in workflow_units:
+            if not workflow_unit.active:
+                continue
+
+            # create the input/output dependency graph
+            for unit_input_name, input_product_id in workflow_unit.inputs.items():
+                self._add_unit_input_to_graph(
+                    input_product_id,
+                    output_of_units_dict,
+                    processing_units_names,
+                    unit_input_name,
+                    workflow_unit,
+                )
         if self._processing_units_graph.has_cyclic_dependency():
             raise TriggerInvalidWorkflow("Workflow has cyclic dependencies, only acyclic allowed")
         order = self._processing_units_graph.topological_sort()
         self._logger.debug(f"Dependency graph : {self._processing_units_graph.graph}")
         self._workflow = [indexed_unit_workflow[o] for o in order]
+
+    def _add_unit_input_to_graph(
+        self,
+        input_product_id: str,
+        output_of_units_dict: dict[str, list[str]],
+        processing_units_names: list[str],
+        unit_input_name: str,
+        workflow_unit: WorkFlowUnitDescription,
+    ) -> None:
+        # input id is either an I/O Id or <source_process_uni>.<outputid>
+        pu_id = input_product_id.split(".")[0]
+        if pu_id in processing_units_names:
+            self._processing_units_graph.add_edge(
+                self._punits_indices[workflow_unit.identifier],
+                self._punits_indices[pu_id],
+            )
+            self._processing_units_weak_graph.add_edge(
+                self._punits_indices[workflow_unit.identifier],
+                self._punits_indices[pu_id],
+            )
+            return
+        if input_product_id in output_of_units_dict:
+            for unit_id in output_of_units_dict[input_product_id]:
+                if unit_id != workflow_unit.identifier:
+                    self._processing_units_graph.add_edge(
+                        self._punits_indices[workflow_unit.identifier],
+                        self._punits_indices[unit_id],
+                    )
+            return
+        # create the list of products that will be requested in io section
+        if unit_input_name in workflow_unit.processing_unit.get_mandatory_input_list(
+            **workflow_unit.parameters,
+        ):
+            self._requested_io_inputs[input_product_id] = self._requested_io_inputs.get(
+                input_product_id,
+                [],
+            )
+            self._requested_io_inputs.get(input_product_id, []).append(
+                f"{workflow_unit.identifier}.{unit_input_name}",
+            )
 
     def _preprocess_mandatory(
         self,
@@ -344,6 +393,8 @@ class EOProcessorWorkFlow:
         eoqc: Optional[EOQCTriggeringConf],
     ) -> None:
 
+        # Reset error policy
+        self._init_error_policy()
         # If datatree option then deactivate validation
         if bool(EOConfiguration().triggering__use_datatree):
             self._logger.info("Datatree mode activated, deactivating validation")
@@ -381,9 +432,10 @@ class EOProcessorWorkFlow:
         io_interpreted_adf = self.list_input_adfs(inputs_io_adfs)
 
         self._logger.info("Starting workflow run")
+
         self._run(
             inputs=io_opened_products,
-            adfs=io_interpreted_adf,
+            available_adfs=io_interpreted_adf,
             output_io_products=output_io_products,
             eoqc_processor=_eoqc_processor,
             dask_context=dask_context,
@@ -401,8 +453,8 @@ class EOProcessorWorkFlow:
         eoqc_processor: EOQCProcessor,
         validate: bool,
         validation_mode: ValidationMode,
+        available_adfs: MappingAuxiliary,
         dask_context: DaskContext | None,
-        adfs: Optional[MappingAuxiliary] = None,
         **kwargs: Any,
     ) -> None:
         """
@@ -411,7 +463,7 @@ class EOProcessorWorkFlow:
         ----------
         inputs : MappingDataType
             Input dictionary
-        adfs : Optional[MappingAuxiliary]
+        available_adfs : MappingAuxiliary
             Input ADF dictionary
         kwargs :
             Any other parameters
@@ -423,45 +475,19 @@ class EOProcessorWorkFlow:
             {unit_description.identifier}.{processing_unit_output_name}.{output_payload_io_id}
 
         """
-        # Error policy
-        try:
-            error_policy_handler: ErrorPolicy = ERROR_POLICY_MAPPING[EOConfiguration().triggering__error_policy]()
-        except KeyError as exc:
-            raise TriggerInvalidWorkflow(
-                f"Error policy {EOConfiguration().triggering__error_policy} is not valid",
-            ) from exc
-
-        if EOConfiguration().triggering__dask_monitor__enabled:
-            dask_monitor = DaskClusterMonitor()
-        else:
-            dask_monitor = None
 
         store_instances: dict[str, List[OutputStoreStatus]] = {}
         available_products: dict[str, DataType | Iterable[DataType]] = dict(inputs)
         available_store_instances: dict[str, List[OutputStoreStatus]] = {}
-        if adfs is not None:
-            available_adfs: dict[str, AuxiliaryDataFile] = {adf.name: adf for adf in adfs.values()}
-        else:
-            available_adfs = {}
 
         try:
             for unit_description in self._workflow:
                 if not unit_description.active:
                     self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
-                    break
+                    continue
                 try:
                     # check cluster health
-                    if dask_monitor is not None:
-                        cluster_state = dask_monitor.check()
-                        if (
-                            EOConfiguration().triggering__dask_monitor__cancel
-                            and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
-                            == cluster_state
-                        ):
-                            self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
-                            raise DaskMonitorCriticalError(
-                                f"Cluster is in error state ! {[s.name for s in cluster_state]}",
-                            )
+                    self._check_cluster_health()
 
                     self._logger.info(f"Available product {available_products.keys()}")
                     unit_outputs: MappingDataType = self.run_processing_unit(
@@ -484,7 +510,7 @@ class EOProcessorWorkFlow:
                     del unit_outputs
                     gc.collect()
                 except Exception as e:
-                    error_policy_handler.handle(e)
+                    self._error_policy_handler.handle(e)
         finally:
             # No longer needed at this point
             self._logger.info("Exited the loop")
@@ -492,10 +518,29 @@ class EOProcessorWorkFlow:
             available_store_instances.clear()
             try:
                 # Close the store, cancel if failures detected
-                self._close_store_instances(store_instances, cancel_flush=len(error_policy_handler.errors) != 0)
+                self._close_store_instances(store_instances, cancel_flush=len(self._error_policy_handler.errors) != 0)
             except Exception as e:
-                error_policy_handler.handle(e)
-            error_policy_handler.finalize()
+                self._error_policy_handler.handle(e)
+            self._error_policy_handler.finalize()
+
+    def _check_cluster_health(self) -> None:
+        """
+        Check cluster health is dask monitor is activated in configuration
+        Returns
+        -------
+
+        """
+        if self._dask_monitor is not None:
+            cluster_state = self._dask_monitor.check()
+            if (
+                EOConfiguration().triggering__dask_monitor__cancel
+                and parse_flag_expr(EOConfiguration().triggering__dask_monitor__cancel_state, ClusterState)
+                == cluster_state
+            ):
+                self._logger.error(f"Cluster is in error state ! {[s.name for s in cluster_state]}")
+                raise DaskMonitorCriticalError(
+                    f"Cluster is in error state ! {[s.name for s in cluster_state]}",
+                )
 
     def _handle_unit_outputs(
         self,
@@ -528,86 +573,33 @@ class EOProcessorWorkFlow:
             matched: bool = False
             for output_name in unit_outputs.keys():
                 if re.match(output_payload_regex, output_name):
+                    matched = True
                     self._logger.info(
                         f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                     )
-                    matched = True
+                    # Handle Cache case
                     if output_payload_id == EOProcessorWorkFlow.CACHE_OUTPUT:
-                        if EOConfiguration().get("triggering__create_temporary", True):
-                            output_payload_id = f"{unit_description.identifier}.{output_name}"
-                            # special cache mode
-                            output_io_param = EOOutputProductParserResult(
-                                store_class=EOZarrStore,
-                                store_params={},
-                                id=output_payload_id,
-                                type=PathType.Folder,
-                                store_type="zarr",
-                                path=EOTemporaryFolder().get_uuid_subfolder(),
-                                opening_mode=OpeningMode.CREATE,
-                                apply_eoqc=False,
-                            )
-                        else:
-                            self._logger.warning(
-                                "Requested CACHE writing but triggering__create_temporary==False, discarded",
-                            )
-                            break
+                        output_io_param, output_payload_id = self._cache_output_io_param(output_name, unit_description)
                     else:
                         output_io_param = output_io_products[output_payload_id]
 
+                    # This output might already have unit providing output to it
                     available_store_instances[f"outputs.{output_payload_id}"] = available_store_instances.get(
                         f"outputs.{output_payload_id}",
                         [],
                     )
-                    current_output = unit_outputs[output_name]
-                    if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
-                        current_output,
-                        Iterable,
-                    ):
-                        self._logger.debug(f"Iterable found in {output_name}")
 
-                        store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
-                        for eo_data in current_output:
-                            if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
-                                store_instance = self._write_single_output(
-                                    eo_data,
-                                    eoqc_processor,
-                                    output_io_param.store_class,
-                                    output_io_param.store_params,
-                                    output_io_param.id,
-                                    output_io_param.type,
-                                    output_io_param.path,
-                                    output_io_param.opening_mode,
-                                    output_io_param.apply_eoqc,
-                                )
-                                store_instances[
-                                    f"{unit_description.identifier}.{output_name}.{output_payload_id}"
-                                ].append(store_instance)
-                                available_store_instances[f"outputs.{output_payload_id}"].append(
-                                    store_instance,
-                                )
-                            else:
-                                raise TriggerInvalidWorkflow(
-                                    f"Output {output_name} contains invalid data : "
-                                    f"{type(eo_data)} {type(current_output)}",
-                                )
-                    elif isinstance(current_output, (EOProduct, EOContainer, DataTree)):
-                        store_instance = self._write_single_output(
-                            current_output,
-                            eoqc_processor,
-                            output_io_param.store_class,
-                            output_io_param.store_params,
-                            output_io_param.id,
-                            output_io_param.type,
-                            output_io_param.path,
-                            output_io_param.opening_mode,
-                            output_io_param.apply_eoqc,
-                        )
-                        store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
-                            store_instance,
-                        ]
-                        available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
-                    else:
-                        raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+                    current_output = unit_outputs[output_name]
+                    self._handle_unit_output(
+                        current_output,
+                        output_name,
+                        output_io_param,
+                        output_payload_id,
+                        unit_description,
+                        available_store_instances,
+                        eoqc_processor,
+                        store_instances,
+                    )
             if not matched:
                 self._logger.warning(
                     f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
@@ -616,6 +608,102 @@ class EOProcessorWorkFlow:
         if not self._processing_units_weak_graph.is_leaf(self._punits_indices[unit_description.identifier]):
             for unit_output in unit_outputs.items():
                 available_products[f"{unit_description.identifier}.{unit_output[0]}"] = unit_output[1]
+
+    def _handle_unit_output(
+        self,
+        current_output: DataType | Iterable[DataType],
+        output_name: str,
+        output_io_param: EOOutputProductParserResult,
+        output_payload_id: str,
+        unit_description: WorkFlowUnitDescription,
+        available_store_instances: dict[str, List[OutputStoreStatus]],
+        eoqc_processor: EOQCProcessor,
+        store_instances: dict[str, List[OutputStoreStatus]],
+    ) -> None:
+        if not isinstance(current_output, (EOProduct, EOContainer, DataTree)) and isinstance(
+            current_output,
+            Iterable,
+        ):
+            self._logger.debug(f"Iterable found in {output_name}")
+
+            store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
+            for eo_data in current_output:
+                if isinstance(eo_data, (EOProduct, EOContainer, DataTree)):
+                    store_instance = self._write_single_output(
+                        eo_data,
+                        eoqc_processor,
+                        output_io_param.store_class,
+                        output_io_param.store_params,
+                        output_io_param.id,
+                        output_io_param.type,
+                        output_io_param.path,
+                        output_io_param.opening_mode,
+                        output_io_param.apply_eoqc,
+                    )
+                    store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"].append(
+                        store_instance,
+                    )
+                    available_store_instances[f"outputs.{output_payload_id}"].append(
+                        store_instance,
+                    )
+                else:
+                    raise TriggerInvalidWorkflow(
+                        f"Output {output_name} contains invalid data : " f"{type(eo_data)} {type(current_output)}",
+                    )
+            return
+        if isinstance(current_output, (EOProduct, EOContainer, DataTree)):
+            store_instance = self._write_single_output(
+                current_output,
+                eoqc_processor,
+                output_io_param.store_class,
+                output_io_param.store_params,
+                output_io_param.id,
+                output_io_param.type,
+                output_io_param.path,
+                output_io_param.opening_mode,
+                output_io_param.apply_eoqc,
+            )
+            store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = [
+                store_instance,
+            ]
+            available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
+            return
+        raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+
+    @staticmethod
+    def _cache_output_io_param(
+        output_name: str,
+        unit_description: WorkFlowUnitDescription,
+    ) -> Tuple[EOOutputProductParserResult, str]:
+        """
+        Handles the cache case by generating a new io param for product writing along with a new payload_id for next
+        processing unit to be able to use it
+
+        Parameters
+        ----------
+        output_name
+        unit_description
+
+        Returns
+        -------
+        io_param, payloadèid
+        """
+        if EOConfiguration().get("triggering__create_temporary", True):
+            output_payload_id = f"{unit_description.identifier}.{output_name}"
+            # special cache mode
+            output_io_param = EOOutputProductParserResult(
+                store_class=EOZarrStore,
+                store_params={},
+                id=output_payload_id,
+                type=PathType.Folder,
+                store_type="zarr",
+                path=EOTemporaryFolder().get_uuid_subfolder(),
+                opening_mode=OpeningMode.CREATE,
+                apply_eoqc=False,
+            )
+        else:
+            raise TriggeringConfigurationError("Requested CACHE writing but triggering__create_temporary==False")
+        return output_io_param, output_payload_id
 
     def _close_store_instances(
         self,
@@ -648,7 +736,7 @@ class EOProcessorWorkFlow:
 
     def run_processing_unit(
         self,
-        available_adfs: dict[str, AuxiliaryDataFile],
+        available_adfs: MappingAuxiliary,
         available_products: dict[str, DataType | Iterable[DataType]],
         available_store_instances: dict[str, List[OutputStoreStatus]],
         unit_description: WorkFlowUnitDescription,
@@ -671,65 +759,12 @@ class EOProcessorWorkFlow:
         -------
 
         """
-        unit_inputs: dict[str, Any] = {}
-        for prod_name, prod_id in unit_description.inputs.items():
-            self._logger.debug(f"Requesting : {prod_id} in {available_store_instances}")
-            try:
-                if f"outputs.{prod_id}" in available_store_instances:
-                    output_product_statuses = available_store_instances[f"outputs.{prod_id}"]
-                    self._logger.info(f"Reusing previous outputs : {output_product_statuses}")
-                    if len(output_product_statuses) > 1:
-                        unit_inputs[prod_name] = []
-                        for prod_tuple in available_store_instances[f"outputs.{prod_id}"]:
-                            if isinstance(prod_tuple, OutputStoreStatus):
-                                if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
-                                    self._logger.info(
-                                        f"Previous store {prod_tuple.store_instance} is not closed, closing it",
-                                    )
-                                    prod_tuple.store_instance.close()
-                                    prod_tuple.store_instance = None
-                                unit_inputs[prod_name].append(
-                                    self._open_product(
-                                        store_params=prod_tuple.store_params,
-                                        store_class=prod_tuple.store_class,
-                                        product_anypath=prod_tuple.dirpath,
-                                        product_id=prod_tuple.product_name,
-                                    ),
-                                )
-                            else:
-                                raise TriggerInvalidWorkflow("Not a tuple found un output product dict")
-                    else:
-                        prod_tuple = available_store_instances[f"outputs.{prod_id}"][0]
-                        if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
-                            self._logger.info(f"Previous store {prod_tuple.store_instance} is not closed, closing it")
-                            prod_tuple.store_instance.close()
-                            prod_tuple.store_instance = None
-
-                        unit_inputs[prod_name] = self._open_product(
-                            store_params=prod_tuple.store_params,
-                            store_class=prod_tuple.store_class,
-                            product_anypath=prod_tuple.dirpath,
-                            product_id=prod_tuple.product_name,
-                        )
-
-                else:
-                    unit_inputs[prod_name] = available_products[prod_id]
-            except KeyError as e:
-                if prod_name in unit_description.processing_unit.get_mandatory_input_list(
-                    **unit_description.parameters,
-                ):
-                    raise TriggerInvalidWorkflow(
-                        f"Missing input in pointers list : {e} for ProcessingUnit {unit_description.identifier}",
-                    ) from e
-        unit_adfs = {}
-        for adf_name, adf_id in unit_description.adfs.items():
-            try:
-                unit_adfs[adf_name] = available_adfs[adf_id]
-            except KeyError as e:
-                if adf_id in unit_description.processing_unit.get_mandatory_adf_list(**unit_description.parameters):
-                    raise TriggerInvalidWorkflow(
-                        f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
-                    ) from e
+        unit_adfs, unit_inputs = self._get_processing_unit_inputs(
+            available_adfs,
+            available_products,
+            available_store_instances,
+            unit_description,
+        )
         self._logger.debug(
             f"RUN {unit_description.processing_unit.identifier} with input {unit_inputs.keys()}, "
             f"adf {unit_adfs.keys()} and parameters {unit_description.parameters}",
@@ -751,6 +786,89 @@ class EOProcessorWorkFlow:
         if not isinstance(unit_outputs, dict):
             raise TriggerInvalidWorkflow(f"ProcessingUnit {unit_description.identifier} has not output a dict")
         return unit_outputs
+
+    def _get_processing_unit_inputs(
+        self,
+        available_adfs: MappingAuxiliary,
+        available_products: dict[str, DataType | Iterable[DataType]],
+        available_store_instances: dict[str, List[OutputStoreStatus]],
+        unit_description: WorkFlowUnitDescription,
+    ) -> Tuple[MappingAuxiliary, MappingDataType]:
+        unit_inputs: dict[str, Any] = {}
+        for prod_name, prod_id in unit_description.inputs.items():
+            self._logger.debug(f"Requesting : {prod_id} in {available_store_instances}")
+            try:
+                if f"outputs.{prod_id}" in available_store_instances:
+                    unit_inputs[prod_name] = self._get_input_from_stores(prod_id, available_store_instances)
+                else:
+                    unit_inputs[prod_name] = available_products[prod_id]
+            except KeyError as e:
+                if prod_name in unit_description.processing_unit.get_mandatory_input_list(
+                    **unit_description.parameters,
+                ):
+                    raise TriggerInvalidWorkflow(
+                        f"Missing input in pointers list : {e} for ProcessingUnit {unit_description.identifier}",
+                    ) from e
+        unit_adfs = {}
+        for adf_name, adf_id in unit_description.adfs.items():
+            try:
+                unit_adfs[adf_name] = available_adfs[adf_id]
+            except KeyError as e:
+                if adf_id in unit_description.processing_unit.get_mandatory_adf_list(**unit_description.parameters):
+                    raise TriggerInvalidWorkflow(
+                        f"Missing input adf in payload : {e} for ProcessingUnit {unit_description.identifier}",
+                    ) from e
+        return unit_adfs, unit_inputs
+
+    def _get_input_from_stores(
+        self,
+        prod_id: str,
+        available_store_instances: dict[str, List[OutputStoreStatus]],
+    ) -> DataType | Iterable[DataType]:
+        """
+        Get the input from store
+        Parameters
+        ----------
+        prod_id
+        available_store_instances
+
+        Returns
+        -------
+
+        """
+        output_product_statuses = available_store_instances[f"outputs.{prod_id}"]
+        self._logger.info(f"Reusing previous outputs : {output_product_statuses}")
+        if len(output_product_statuses) > 1:
+            input_products = []
+            for prod_tuple in available_store_instances[f"outputs.{prod_id}"]:
+                if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
+                    self._logger.info(
+                        f"Previous store {prod_tuple.store_instance} is not closed, closing it",
+                    )
+                    prod_tuple.store_instance.close()
+                    prod_tuple.store_instance = None
+                input_products.append(
+                    self._open_product(
+                        store_params=prod_tuple.store_params,
+                        store_class=prod_tuple.store_class,
+                        product_anypath=prod_tuple.dirpath,
+                        product_id=prod_tuple.product_name,
+                    ),
+                )
+            return input_products
+
+        prod_tuple = available_store_instances[f"outputs.{prod_id}"][0]
+        if prod_tuple.store_instance is not None and prod_tuple.store_instance.is_open():
+            self._logger.info(f"Previous store {prod_tuple.store_instance} is not closed, closing it")
+            prod_tuple.store_instance.close()
+            prod_tuple.store_instance = None
+
+        return self._open_product(
+            store_params=prod_tuple.store_params,
+            store_class=prod_tuple.store_class,
+            product_anypath=prod_tuple.dirpath,
+            product_id=prod_tuple.product_name,
+        )
 
     def list_input_adfs(
         self,
@@ -804,39 +922,14 @@ class EOProcessorWorkFlow:
             store_params = input_product.store_params
             store_class = input_product.store_class
 
-            product_path_list = [input_product_anypath]
-            if input_type == PathType.Regex:
-                if "regex" not in store_params:
-                    raise KeyError("missing regex param in store_params for regex selection")
-                product_path_list = input_product_anypath.glob(store_params["regex"])
-                if "multiplicity" in store_params:
-                    if store_params["multiplicity"] == "exactly_one":
-                        if len(product_path_list) != 1:
-                            raise TriggerInvalidWorkflow(
-                                f"Requested a single product for {product_id}, found {len(product_path_list)}",
-                            )
-                    elif store_params["multiplicity"] == "at_least_one":
-                        if len(product_path_list) == 0:
-                            raise TriggerInvalidWorkflow(f"Requested at least one product for {product_id}, found 0")
-                    elif store_params["multiplicity"] == "more_than_one":
-                        if len(product_path_list) < 2:
-                            raise TriggerInvalidWorkflow(
-                                f"Requested more than one product for {product_id}, found {len(product_path_list)}",
-                            )
-                    elif store_params["multiplicity"].isdigit():
-                        number_of_res = int(store_params["multiplicity"])
-                        if len(product_path_list) < number_of_res:
-                            raise TriggerInvalidWorkflow(
-                                f"Requested at least {number_of_res} product for {product_id},"
-                                f" found {len(product_path_list)}",
-                            )
-                    else:
-                        raise TriggerInvalidWorkflow(
-                            "Unknown multiplicity value : exactly_one, at_least_one,"
-                            " more_than_one or a digit requested",
-                        )
-            elif input_type == PathType.Folder:
-                product_path_list = input_product_anypath.ls()
+            # list product to read for this product_id
+            product_path_list = self._get_input_product_path_list(
+                input_product_anypath,
+                input_type,
+                product_id,
+                store_params,
+            )
+
             try:
                 if len(product_path_list) == 0:
                     raise TriggerInvalidWorkflow(f"No product found for : {input_product} !!!!")
@@ -866,6 +959,41 @@ class EOProcessorWorkFlow:
                         f" but we are not able to open it",
                     ) from err
         return MappingProxyType(io_opened_products)
+
+    @staticmethod
+    def _get_input_product_path_list(
+        input_product_anypath: AnyPath,
+        input_type: PathType,
+        product_id: str,
+        store_params: dict[str, Any],
+    ) -> list[AnyPath]:
+        """
+        List the input product to read depending on the type and configuration
+        Parameters
+        ----------
+        input_product_anypath
+        input_type
+        product_id
+        store_params
+
+        Returns
+        -------
+
+        """
+        product_path_list = [input_product_anypath]
+        if input_type == PathType.Regex:
+            if "regex" not in store_params:
+                raise KeyError("missing regex param in store_params for regex selection")
+            product_path_list = input_product_anypath.glob(store_params["regex"])
+            if "multiplicity" in store_params:
+                if store_params["multiplicity"].isdigit():
+                    verify_multiplicity(product_path_list, int(store_params["multiplicity"]))
+                else:
+                    verify_multiplicity(product_path_list, store_params["multiplicity"])
+            return product_path_list
+        if input_type == PathType.Folder:
+            return input_product_anypath.ls()
+        return product_path_list
 
     def _open_product(
         self,
@@ -985,34 +1113,13 @@ class EOProcessorWorkFlow:
         if bool(EOConfiguration().triggering__use_datatree):
             if isinstance(eo_data, DataTree):
                 if store_class == EOZarrStore:
-                    if output_type == PathType.Folder:
-                        if EOConfiguration().triggering__use_default_filename:
-                            product_name = dtree_utils.get_default_file_name_datatree(eo_data)
-                        else:
-                            product_name = eo_data.name + ".zarr" if eo_data.name is not None else ""
-                        dirpath_anypath: AnyPath = output_path
-                    else:
-                        dirpath_anypath = output_path.dirname()
-                        product_name = output_path.basename
-                    if not dirpath_anypath.exists():
-                        dirpath_anypath.mkdir()
-
-                    self._logger.info(
-                        f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} "
-                        f"with params {store_params}",
-                    )
-                    dtree_utils.write_datatree(
+                    return self._write_single_datatree(
                         eo_data,
-                        dirpath_anypath / product_name,
-                        mode=opening_mode.value.file_opening_mode,
-                        **store_params,
-                    )
-                    return OutputStoreStatus(
-                        None,
-                        store_params,
+                        opening_mode,
+                        output_path,
+                        output_type,
                         store_class,
-                        dirpath_anypath / product_name,
-                        product_name,
+                        store_params,
                     )
                 eo_product = EOProduct.from_datatree(eo_data)
             else:
@@ -1025,17 +1132,14 @@ class EOProcessorWorkFlow:
                 eo_product = cast(EOProduct, eo_data)
         else:
             eo_product = cast(EOProduct, eo_data)
-        if output_type == PathType.Folder:
-            if EOConfiguration().triggering__use_default_filename:
-                product_name = eo_product.get_default_file_name_no_extension()
-            else:
-                product_name = eo_product.name if eo_product.name is not None else ""
-            dirpath_anypath = output_path
-        else:
-            dirpath_anypath = output_path.dirname()
-            product_name = output_path.basename
-        if not dirpath_anypath.exists():
-            dirpath_anypath.mkdir()
+
+        # Resolve the name and path base on parameters
+        dirpath_anypath, product_name = EOProcessorWorkFlow._resolve_output_product_name_and_path(
+            eo_product,
+            output_path,
+            output_type,
+        )
+
         if store_class == EOZarrStore:
             store_params.setdefault("delayed_writing", True)
             store_params.setdefault("delayed_consolidate", True)
@@ -1062,4 +1166,60 @@ class EOProcessorWorkFlow:
             store_class,
             dirpath_anypath / (os.path.splitext(product_name)[0] + output_store.EXTENSION),
             output_id,
+        )
+
+    @staticmethod
+    def _resolve_output_product_name_and_path(
+        eo_product: DataType,
+        output_path: AnyPath,
+        output_type: PathType,
+    ) -> Tuple[AnyPath, str]:
+        if output_type == PathType.Folder:
+            if EOConfiguration().triggering__use_default_filename:
+                product_name = eo_product.get_default_file_name_no_extension()
+            else:
+                product_name = eo_product.name if eo_product.name is not None else ""
+            dirpath_anypath = output_path
+        else:
+            dirpath_anypath = output_path.dirname()
+            product_name = output_path.basename
+        if not dirpath_anypath.exists():
+            dirpath_anypath.mkdir()
+        return dirpath_anypath, product_name
+
+    def _write_single_datatree(
+        self,
+        eo_data: DataTree,
+        opening_mode: OpeningMode,
+        output_path: AnyPath,
+        output_type: PathType,
+        store_class: type[EOProductStore],
+        store_params: dict[str, Any],
+    ) -> OutputStoreStatus:
+        if output_type == PathType.Folder:
+            if EOConfiguration().triggering__use_default_filename:
+                product_name = dtree_utils.get_default_file_name_datatree(eo_data)
+            else:
+                product_name = eo_data.name + ".zarr" if eo_data.name is not None else ""
+            dirpath_anypath: AnyPath = output_path
+        else:
+            dirpath_anypath = output_path.dirname()
+            product_name = output_path.basename
+        if not dirpath_anypath.exists():
+            dirpath_anypath.mkdir()
+        self._logger.info(
+            f"Writing Datatree {product_name} to {dirpath_anypath}/{product_name} " f"with params {store_params}",
+        )
+        dtree_utils.write_datatree(
+            eo_data,
+            dirpath_anypath / product_name,
+            mode=opening_mode.value.file_opening_mode,
+            **store_params,
+        )
+        return OutputStoreStatus(
+            None,
+            store_params,
+            store_class,
+            dirpath_anypath / product_name,
+            product_name,
         )

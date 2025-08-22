@@ -34,7 +34,6 @@ class EODaskContextParser(EOTriggeringKeyParser):
     OPTIONAL = True
     OPTIONAL_KEYS = (
         "cluster_type",
-        "address",
         "cluster_config",
         "client_config",
         "dask_config",
@@ -57,7 +56,6 @@ class EODaskContextParser(EOTriggeringKeyParser):
         return (
             DaskContext(
                 cluster_type=get_enum_from_value(str(data_to_parse.get("cluster_type", "address"))),
-                address=data_to_parse.get("address", None),
                 cluster_config=data_to_parse.get("cluster_config", None),
                 client_config=data_to_parse.get("client_config", None),
                 dask_config=data_to_parse.get("dask_config", None),

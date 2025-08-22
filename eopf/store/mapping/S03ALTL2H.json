@@ -4649,10 +4649,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "Open water class membership : 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "Membership values for open water class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "dtype": "|i1",
+                    "long_name": "open water class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4678,10 +4676,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "Open water class membership : 1 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "Membership values for open water class.Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "dtype": "|i1",
+                    "long_name": "open water class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4707,11 +4703,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "operating instrument : 20 Hz C band",
+                    "dtype": "|i1",
+                    "long_name": "operating instrument for 20Hz C band; instrument A stands for SRAL nominal and instrument B stands for SRAL redundant; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "A B",
-                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL nominal and instrument B stands for SRAL Redundant"
+                    "flag_meanings": "A B"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4736,10 +4731,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "operating instrument : 20 Hz Ku band",
+                    "long_name": "operating instrument for 20Hz Ku band; instrument A stands for SRAL nominal and instrument B stands for SRAL redundant; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "A B",
-                    "comment": "SAR mode: value the closest in time to the reference measurement - Instrument A stands for SRAL nominal and instrument B stands for SRAL Redundant"
+                    "flag_meanings": "A B"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4764,9 +4758,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "orbital altitude rate : 20 Hz C band",
-                    "units": "m/s",
-                    "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range"
+                    "long_name": "orbital altitude rate for 20Hz C band; the reference surface for the orbital altitude rate is the combined mean sea surface and geoid surface, it is used to compute the doppler correction on the altimeter range",
+                    "units": "m/s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4793,9 +4786,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "orbital altitude rate : 20 Hz Ku band",
-                    "units": "m/s",
-                    "comment": "The reference surface for the orbital altitude rate is the combined mean_sea_surface/geoid surface. It is used to compute the Doppler correction on the altimeter range"
+                    "long_name": "orbital altitude rate for 20Hz Ku band; the reference surface for the orbital altitude rate is the combined mean sea surface and geoid surface, it is used to compute the doppler correction on the altimeter range",
+                    "units": "m/s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4821,8 +4813,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "Orbit type flag : 1 Hz Ku band",
+                    "dtype": "|i1",
+                    "long_name": "orbit type flag at 1Hz",
                     "flag_values": "[0 1 2 3 4 5 6 7 8]",
                     "flag_meanings": "osf fos navatt doris_nav gnss_roe pod_moe salp_moe pod_poe salp_poe"
                 },
@@ -4849,9 +4841,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Peakiness 1: 20 Hz C band",
-                    "units": "count",
-                    "comment": "Peakiness, calculated as the ratio of maximum to mean return power of the waveform"
+                    "long_name": "peakiness 1 for 20Hz C band, calculated as the ratio of maximum to mean return power of the waveform"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4878,9 +4868,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Peakiness 1: 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "Peakiness, calculated as the ratio of maximum to mean return power of the waveform"
+                    "long_name": "peakiness 1 for 20Hz Ku band, calculated as the ratio of maximum to mean return power of the waveform"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4907,9 +4895,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Peakiness 1: 20 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "Peakiness, calculated as the ratio of maximum to mean return power of the waveform"
+                    "long_name": "peakiness 1 for 20Hz PLRM Ku band, calculated as the ratio of maximum to mean return power of the waveform"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4936,9 +4922,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Peakiness 2: 20 Hz C band",
-                    "units": "count",
-                    "comment": "Computation from Peacock and Laxon (2004), DOI: 10.1029/2001JC001026"
+                    "long_name": "peakiness 2 for 20Hz C band, calculated as Peacock and Laxon (2004) DOI: 10.1029/2001JC001026"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4965,9 +4949,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Peakiness 2: 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "Computation from Peacock and Laxon (2004), DOI: 10.1029/2001JC001026"
+                    "long_name": "peakiness 2 for 20Hz Ku band, calculated as Peacock and Laxon (2004) DOI: 10.1029/2001JC001026"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -4994,12 +4976,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Geocentric tide height : 1 Hz",
+                    "long_name": "geocentric tide height at 1Hz; the pole tide correction accounts for the variations of the earth crust deformations caused by perturbations in the earth rotation axis, Desai et al. 2015 DOI: https://doi.org/10.1007/s00190-015-0848-7",
                     "units": "m",
                     "standard_name": "sea_surface_height_amplitude_due_to_pole_tide",
-                    "comment": "The Pole Tide correction accounts for the variations of the Earth's crust deformations caused by perturbations in the Earth's rotation axis",
-                    "source": "Desai et al., 2015. DOI: https://doi.org/10.1007/s00190-015-0848-7",
-                    "institution": "Jet Propolsion Laboratory"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5025,10 +5004,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "Radiometer along-track averaging flag : 1 Hz",
+                    "dtype": "|i1",
+                    "long_name": "radiometer along-track averaging flag at 1Hz",
                     "flag_values": "[0 1 2 3]",
-                    "flag_meanings": "good extrapolated degraded fail"
+                    "flag_meanings": "good extrapolated degraded failed"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5053,12 +5032,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Radiometer liquid water content : 1 Hz Ku band",
+                    "long_name": "radiometer liquid water content for 1Hz Ku band; this should not be used over land",
                     "units": "kg/m^2",
                     "standard_name": "atmosphere_cloud_liquid_water_content",
-                    "comment": "Should not be used over land",
-                    "source": "MWR",
-                    "institution": "CASA"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5084,11 +5060,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "radiometer derived surface type : 1 Hz",
+                    "dtype": "|i1",
+                    "long_name": "radiometer derived surface type at 1Hz; Ruf C.S. 1999 land contamination of path delay retrieval",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "ocean land",
-                    "comment": "References: Ruf, C.S., 1999a : Jason Microwave Radiometer \u2013 Land Contamination of Path Delay Retrieval. 22 February 1999"
+                    "flag_meanings": "ocean land"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5113,12 +5088,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Radiometer water vapor content : 1 Hz Ku band",
+                    "long_name": "radiometer water vapor content for 1Hz Ku band; this should not be used over land",
                     "units": "kg/m^2",
                     "standard_name": "atmosphere_water_vapor_content",
-                    "comment": "Should not be used over land",
-                    "source": "MWR",
-                    "institution": "CASA"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5145,12 +5117,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "radiometer wet tropospheric correction: 1 Hz Ku band",
+                    "long_name": "radiometer wet tropospheric correction for 1Hz Ku band; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5177,12 +5146,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "radiometer wet tropospheric correction: 1 Hz Plrm Ku band",
+                    "long_name": "radiometer wet tropospheric correction for 1Hz PLRM Ku band; this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse; this correction is valid over ocean surface only",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse. This correction is valid over ocean surfaces only",
-                    "source": "MWR",
-                    "institution": "CASA"
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5209,10 +5175,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "radiometer wet tropospheric correction: 1 Hz Ku band",
+                    "long_name": "radiometer wet tropospheric correction for 1Hz Ku band, computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude); this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse "
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5239,10 +5204,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "radiometer wet tropospheric correction: 1 Hz Plrm Ku band",
+                    "long_name": "radiometer wet tropospheric correction for 1Hz PLRM Ku band, computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude); this correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse",
                     "units": "m",
-                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere",
-                    "comment": "Computed at the altimeter time-tag from the radiometer brightness temperatures, the Ku-band backscatter coefficient, the sea surface temperature and the lapse rate (decreasing rate of the atmosphere temperature with altitude). A wet tropospheric correction must be added (negative value) to the instrument range to correct this range measurement for wet tropospheric range delays of the radar pulse "
+                    "standard_name": "altimeter_range_correction_due_to_wet_troposphere"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5269,7 +5233,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Rain attenuation : 1 Hz Ku band",
+                    "long_name": "rain attenuation for 1Hz Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5297,7 +5261,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Rain attenuation : 1 Hz Plrm Ku band",
+                    "long_name": "rain attenuation for 1Hz PLRM Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5324,11 +5288,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "Altimeter rain flag : 1 Hz Ku band",
+                    "dtype": "|i1",
+                    "long_name": "altimeter rain flag for 1Hz Ku band, based on sigma naught estimation in Ku band (SAR mode, SAMOSA retracker) and C band",
                     "flag_values": "[0 1 2 3 4 5]",
-                    "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_not_possible",
-                    "comment": "6-states rain flag based on Sigma naught estimations in Ku band (SAR mode, SAMOSA retracker) and C bands"
+                    "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_impossible"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5353,10 +5316,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "Altimeter rain flag: 1 Hz Plrm Ku band",
+                    "long_name": "altimeter rain flag for 1Hz PLRM Ku band, based on sigma naught estimation in Ku band (PLRM, MLE4 Brown retracker) and C band",
                     "flag_values": "[0 1 2 3 4 5]",
-                    "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_not_possible",
-                    "comment": "6-states rain flag based on Sigma naught estimations in Ku band (P-LRM, MLE4 Brown retracker) and C bands"
+                    "flag_meanings": "no_rain rain high_rain_probability_from_altimeter high_probability_of_no_rain_from_altimeter ambiguous_situation_possibility_of_ice evaluation_impossible"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5381,7 +5343,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Rain rate : 1 Hz",
+                    "long_name": "rain rate at 1Hz",
                     "units": "mm/h"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5409,9 +5371,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from OCOG/ICE-1 retracker: 20 Hz C band",
-                    "units": "m",
-                    "comment": "OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125). Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG"
+                    "long_name": "corrected altimeter range from OCOG/ICE-1 retracker for 20Hz C band (Bamber, 1994, DOI: 10.1080/01431169408954125); instrumental corrections included: USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5438,9 +5399,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from OCOG/ICE-1 retracker: 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125).  Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG"
+                    "long_name": "corrected altimeter range from OCOG/ICE-1 retracker for 20Hz Ku band (Bamber, 1994, DOI: 10.1080/01431169408954125); instrumental corrections included: USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5467,9 +5427,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from retrackers dedicated to sea ice: 20 Hz Ku band",
-                    "units": "m",
-                    "comment": "SAR mode, altimeter range from sea ice retrackers.Over leads: Giles retracking method. Over floes and open ocean: a threshold first maximum retracker. More information about these sea ice retrackers is available in Tilling et al. (2018), DOI: 10.1016/j.asr.2017.10.051 . Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku) and distance antenna-COG"
+                    "long_name": "corrected altimeter range from retrackers dedicated to sea ice for 20Hz Ku band; SAR mode; over leads: Giles retracking method; over floes and open ocean: first maximum retracker; Tilling et al. (2018) DOI: 10.1016/j.asr.2017.10.051; instrumental corrections included: USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku) and distance antenna-COG",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5496,10 +5455,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from MLE4 Brown retracker: 20 Hz C band",
-                    "units": "m",
-                    "quality_flag": "range_water_qual_20_c",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias"
+                    "long_name": "corrected altimeter range from MLE4 Brown retracker for 20Hz C band; LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_c), distance antenna-COG (cog_cor_01), doppler correction (dop_cor_20_c), modeled instrumental errors correction (mod_instr_cor_range_01_c) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

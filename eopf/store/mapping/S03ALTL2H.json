@@ -3398,9 +3398,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Mean Quadratic Error (MQE) between waveform andretracking model: 20 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210"
+                    "long_name": "mean quadratic error between waveform and retracking model for 20Hz PLRM Ku band; for pseudo-LRM only, MLE4 Brown retracker from Amarouche et al. (2004) DOI: 10.1080/01490410490465210"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5483,10 +5481,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from SAMOSA ocean retracker: 20 Hz Ku band",
-                    "units": "m",
-                    "quality_flag": "range_water_qual_20_ku",
-                    "comment": "SAR mode:  SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Instrumental corrections included : USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
+                    "long_name": "corrected altimeter range from SAMOSA ocean retracker for 20Hz Ku band; SAR mode; SAMOSA retracker (Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036); instrumental corrections included: USO drift correction (uso_cor_20_ku), internal path correction (int_path_cor_20_ku), distance antenna-COG (cog_cor_01), doppler correction (dop_cor_20_ku), modeled instrumental errors correction (mod_instr_cor_range_01_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5513,10 +5509,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "corrected altimeter range from MLE4 Brown retracker: 20 Hz Plrm Ku band",
-                    "units": "m",
-                    "quality_flag": "range_water_qual_20_plrm_ku",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm_ku), distance antenna-COG (cog_cor_01), Doppler correction (dop_cor_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_range_01_plrm_ku) and system bias"
+                    "long_name": "corrected altimeter range from MLE4 Brown retracker for 20Hz PLRM Ku band;pseudo-LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: USO drift correction (uso_cor_20_c), internal path correction (int_path_cor_20_plrm_ku), distance antenna-COG (cog_cor_01), doppler correction (dop_cor_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_range_01_plrm_ku) and system bias",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5542,10 +5536,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the altimeter range for 1Hz C band; LRM: ocean retracker, SAR: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5569,10 +5561,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the altimeter range for 1Hz Ku band; LRM: ocean retracker, SAR: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5596,10 +5586,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' altimeter range : 1 Hz Plrm Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the altimeter range for 1Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker",
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5623,11 +5611,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the 'ocean' altimeter range : 20 Hz C band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the altimeter range for 20Hz C band, indicating the use of the 20Hz estimate of the ocean altimeter range in the computation of 1Hz estimate; LRM: ocean retracker, SAR: coastal retracker",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5651,11 +5638,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the altimeter range derived from SAMOSA ocean retracker: 20 Hz Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the altimeter range derived from SAMOSA retracker for 20 Hz Ku band, indicating the use of the 20Hz estimate of the ocean altimeter range in the computation of 1Hz estimate; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5679,11 +5665,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the altimeter range derived from the  MLE4 Brown retracker: 20 Hz Plrm Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the altimeter range derived from the MLE4 Brown retracker for 20Hz PLRM Ku band, indicating the use of the 20Hz estimate of the ocean altimeter range in the computation of 1Hz estimate; pseudo-LRM only; Amarouche et al. (2004) DOI: 10.1080/01490410490465210",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the ocean altimeter range in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5708,9 +5693,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' altimeter range : 1 Hz C band",
-                    "units": "m",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the altimeter range for 1Hz C band; LRM: ocean retracker, SAR: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5737,9 +5721,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' altimeter range : 1 Hz Ku band",
-                    "units": "m",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the altimeter range for 1Hz Ku band; LRM: ocean retracker, SAR: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5766,9 +5749,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' altimeter range : 1 Hz Plrm Ku band",
-                    "units": "m",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the altimeter range for 1Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5795,8 +5777,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "RIP, Range Integrated Power: l1b_echo_sar_ku mode",
-                    "comment": "the useful values of the table are the first nb_stack_l1b_echo_sar_ku values, one value of power for each individual echoe",
+                    "long_name": "range integrated power from l1b_echo_sar_ku mode; the useful values of the table are the first nb_stack_l1b_echo_sar_ku values, one value of power for each individual echo",
                     "units": "FFT power unit"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -5824,9 +5805,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "scaling factor for backscatter coefficient evaluation : 20 Hz C band",
-                    "units": "dB",
-                    "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_c) and internal calibration (sig0_cal_20_c)"
+                    "long_name": "scaling factor for backscatter coefficient evaluation for 20Hz C band; it represents the backscatter coefficient for a waveform amplitude equal to 1; it is corrected for AGC instrumental errors (agc_cor_20_c) and internal calibration (sig0_cal_20_c)",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5853,9 +5833,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "scaling factor for backscatter coefficient evaluation : 20 Hz Ku band",
-                    "units": "dB",
-                    "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_ku) and internal calibration (sig0_cal_20_ku)"
+                    "long_name": "scaling factor for backscatter coefficient evaluation for 20Hz Ku band; it represents the backscatter coefficient for a waveform amplitude equal to 1; it is corrected for AGC instrumental errors (agc_cor_20_ku) and internal calibration (sig0_cal_20_ku)",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5882,9 +5861,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "scaling factor for backscatter coefficient evaluation : 20 Hz Plrm Ku band",
-                    "units": "dB",
-                    "comment": "This scaling factor represents the backscatter coefficient for a waveform amplitude equal to 1. It is corrected for AGC instrumental errors (agc_cor_20_plrm_ku) and internal calibration (sig0_cal_20_plrm_ku)"
+                    "long_name": "scaling factor for backscatter coefficient evaluation for 20Hz PLRM Ku band; it represents the backscatter coefficient for a waveform amplitude equal to 1; it is corrected for AGC instrumental errors (agc_cor_20_plrm_ku) and internal calibration (sig0_cal_20_plrm_ku)",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5911,9 +5889,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "sea-ice concentration: 20 Hz Ku band",
-                    "units": "percent",
-                    "comment": "Derived from the Global Sea Ice Concentration interim climate data record, release 3, produced and delivered by OSI SAF (product identifier = OSI-430-a)"
+                    "long_name": "sea-ice concentration for 20Hz Ku band, derived from the global sea ice concentration interim climate data record, release 3, produced and delivered by OSI SAF (product identifier = OSI-430-a)",
+                    "units": "percent"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5940,12 +5917,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Sea state bias correction : 1 Hz C band",
+                    "long_name": "sea state bias correction for 1Hz C band; it is the empirical solution for Sentinel-3 LRM from CNES/CLS; this correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse; this correction must be applied for oceanic measurements, not for rivers and lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
-                    "source": "Empirical solution fitted on Sentinel-3 data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5972,12 +5946,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Sea state bias correction : 1 Hz Ku band",
+                    "long_name": "sea state bias correction for 1Hz Ku band; it is the empirical solution for Sentinel-3 SAR mode from CNES/CLS; this correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse; this correction must be applied for oceanic measurements, not for rivers and lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
-                    "source": "Empirical solution fitted on Sentinel-3 SAR mode data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6004,12 +5975,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Sea state bias correction : 1 Hz Plrm Ku band",
+                    "long_name": "sea state bias correction for 1Hz PLRM Ku band; it is the empirical solution for Sentinel-3 PLRM from CNES/CLS; this correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse; this correction must be applied for oceanic measurements, not for rivers and lakes",
                     "units": "m",
-                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness",
-                    "comment": "A sea state bias correction must be added (negative value) to the instrument range to correct this range measurement for sea state delays of the radar pulse. This correction must be applied for oceanic measurements, not for rivers and small lakes",
-                    "source": "Empirical solution fitted on Sentinel-3 Pseudo-LRM data",
-                    "institution": "CNES/CLS"
+                    "standard_name": "sea_surface_height_bias_due_to_sea_surface_roughness"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6036,9 +6004,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u2",
-                    "long_name": "sequence count : 20 Hz C band",
-                    "units": "count",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "sequence count for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6063,9 +6030,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u2",
-                    "long_name": "sequence count : 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "long_name": "sequence count for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6090,7 +6056,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "internal calibration correction on the backscatter coefficient : 20 Hz C band",
+                    "long_name": "internal calibration correction on the backscatter coefficient for 20Hz C band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6118,7 +6084,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "internal calibration correction on the backscatter coefficient : 20 Hz Ku band",
+                    "long_name": "internal calibration correction on the backscatter coefficient for 20Hz Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6146,7 +6112,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "internal calibration correction on the backscatter coefficient : 20 Hz Plrm Ku band",
+                    "long_name": "internal calibration correction on the backscatter coefficient for 20Hz PLRM Ku band",
                     "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6174,7 +6140,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected ocog backscatter coefficient from OCOG/ICE-1 retracker: 20 Hz C band",
+                    "long_name": "corrected backscatter coefficient from OCOG/ICE-1 retracker for 20Hz C band",
                     "units": "dB",
                     "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
                     "comment": "OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125).. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)"
@@ -6326,7 +6292,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker: 1 Hz Plrm Ku band",
+                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker: 1 Hz PLRM Ku band",
                     "units": "dB",
                     "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
                     "quality_flag": "sig0_water_qual_01_plrm_ku",
@@ -6419,7 +6385,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker: 20 Hz Plrm Ku band",
+                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker: 20 Hz PLRM Ku band",
                     "units": "dB",
                     "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
                     "quality_flag": "sig0_water_qual_20_plrm_ku",
@@ -6504,7 +6470,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz Plrm Ku band",
+                    "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz PLRM Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
                 },
@@ -6587,7 +6553,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz Plrm Ku band",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz PLRM Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "good bad",
                     "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
@@ -6671,7 +6637,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz Plrm Ku band",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz PLRM Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "yes no",
                     "comment": "Pseudo-LRM only:  MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
@@ -6757,7 +6723,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' backscatter coefficient: 1 Hz Plrm Ku band",
+                    "long_name": "RMS of the 'ocean' backscatter coefficient: 1 Hz PLRM Ku band",
                     "units": "dB",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
                 },
@@ -6844,7 +6810,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Composite Sigma / 'ocean' retracking : 20 Hz Plrm Ku band",
+                    "long_name": "Composite Sigma / 'ocean' retracking : 20 Hz PLRM Ku band",
                     "units": "s",
                     "comment": "LRM mode : ocean retracking, SAR mode : N.A."
                 },
@@ -7245,7 +7211,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected significant waveheight derived from MLE4 Brown retracker: 20 Hz Plrm Ku band",
+                    "long_name": "corrected significant waveheight derived from MLE4 Brown retracker: 20 Hz PLRM Ku band",
                     "units": "m",
                     "standard_name": "sea_surface_wave_significant_height",
                     "quality_flag": "swh_water_qual_20_plrm_ku",
@@ -7330,7 +7296,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz Plrm Ku band",
+                    "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz PLRM Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
                 },
@@ -7413,7 +7379,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "quality flag for the significant waveheight from MLE4 Brown retracker: 20 Hz Plrm Ku band",
+                    "long_name": "quality flag for the significant waveheight from MLE4 Brown retracker: 20 Hz PLRM Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "yes no",
                     "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
@@ -7499,7 +7465,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' significant waveheight: 1 Hz Plrm Ku band",
+                    "long_name": "RMS of the 'ocean' significant waveheight: 1 Hz PLRM Ku band",
                     "units": "m",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
                 },
@@ -7758,7 +7724,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Thermal noise / 'ocean' retracking (FFT power unit): 20 Hz Plrm Ku band",
+                    "long_name": "Thermal noise / 'ocean' retracking (FFT power unit): 20 Hz PLRM Ku band",
                     "units": "count",
                     "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking"
                 },
@@ -8892,7 +8858,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "Validity flag for the square of the off nadir angle derived from waveforms: 1 Hz Plrm Ku band",
+                    "long_name": "Validity flag for the square of the off nadir angle derived from waveforms: 1 Hz PLRM Ku band",
                     "flag_values": "[0 1]",
                     "flag_meanings": "Valid Invalid"
                 },
@@ -8981,9 +8947,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "Waveform samples (I2+Q2) : 20 Hz Plrm Ku band",
+                    "long_name": "Waveform samples (I2+Q2) : 20 Hz PLRM Ku band",
                     "units": "count",
-                    "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Plrm Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect"
+                    "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9124,7 +9090,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "Wet ice ice class membership : 1 Hz Plrm Ku band",
+                    "long_name": "Wet ice ice class membership : 1 Hz PLRM Ku band",
                     "units": "count",
                     "comment": "Membership values for 'wet year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
                 },
@@ -9200,7 +9166,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Altimeter wind speed : 1 Hz Plrm Ku band",
+                    "long_name": "Altimeter wind speed : 1 Hz PLRM Ku band",
                     "units": "m/s",
                     "standard_name": "wind_speed",
                     "comment": "Should not be used over land"

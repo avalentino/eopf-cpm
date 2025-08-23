@@ -205,7 +205,7 @@ class EOProduct(EOGroup):
             return False
 
         # Check if the EOProduct has the same EOGroup structure
-        if list(self.keys()) != list(other.keys()):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare each EOGroup

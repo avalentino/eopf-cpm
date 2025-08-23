@@ -29,7 +29,7 @@ from numpy._typing import NDArray
 
 from eopf.common.file_utils import AnyPath
 from eopf.config.config import EOConfiguration
-from eopf.daskconfig.dask_utils import scatter
+from eopf.dask_utils.dask_helpers import scatter
 from eopf.exceptions.errors import AccessorInvalidRequestError
 from eopf.logging import EOLogging
 

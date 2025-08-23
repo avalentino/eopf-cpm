@@ -22,13 +22,13 @@ EOProduct format conversion function
 import contextlib
 from shutil import rmtree
 from tempfile import mkdtemp
-from typing import TYPE_CHECKING, Any, Optional, Tuple, Type, Union
+from typing import Any, Optional, Tuple, Type, Union
 
 from distributed import get_client
 
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
-from eopf.daskconfig import init_from_eo_configuration
+from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreFactoryNoRegisteredStoreError,
     ProductRetrievalError,
@@ -45,9 +45,6 @@ EOConfiguration().register_requested_parameter(
     True,
     description="Activate Dask LocalCluster if no Dask client detected",
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 def convert(

@@ -11,7 +11,7 @@ the execution. It can also be checked if this folder is reachable from the dask 
 
     from eopf import EOConfiguration
     from eopf.common.temp_utils import EOTemporaryFolder
-    from eopf.daskconfig import dask_utils
+    from eopf.dask_utils import dask_helpers
 
     # Setup the parameters
     EOConfiguration()["temporary__folder"] = "/tmp"
@@ -24,7 +24,7 @@ the execution. It can also be checked if this folder is reachable from the dask 
     temp_dir = EOTemporaryFolder().get()
     # Test if the folder is reachable from worker,
     # in case no distributed client is set just test if exist locally
-    if not dask_utils.is_worker_reachable(temp_dir):
+    if not dask_helpers.is_worker_reachable(temp_dir):
       raise KeyError(f"Folder {temp_dir} is not reachable from the workers")
     # Do some stuff on the temp_dir
     new_file = temp_dir / "testfile.txt"

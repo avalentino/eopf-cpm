@@ -22,6 +22,7 @@ Workflow executor for the triggering
 import gc
 import os.path
 import re
+import time
 from collections import defaultdict
 from dataclasses import dataclass
 from types import MappingProxyType
@@ -43,8 +44,8 @@ from eopf.computing.abstract import (
     MappingAuxiliary,
     MappingDataType,
 )
-from eopf.daskconfig import DaskContext
-from eopf.daskconfig.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils import DaskContext
+from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 from eopf.exceptions.error_handling import ERROR_POLICY_MAPPING, ErrorPolicy
 from eopf.exceptions.errors import (
     DaskMonitorCriticalError,
@@ -397,7 +398,7 @@ class EOProcessorWorkFlow:
         self._init_error_policy()
         # If datatree option then deactivate validation
         if bool(EOConfiguration().triggering__use_datatree):
-            self._logger.info("Datatree mode activated, deactivating validation")
+            self._logger.debug("Datatree mode activated, deactivating validation")
             EOConfiguration()["triggering.validate_run"] = False
 
         # i/o config
@@ -424,10 +425,17 @@ class EOProcessorWorkFlow:
         else:
             _eoqc_processor = EOQCProcessor()
 
+        # Start timing
+        self._logger.info("Opening input products")
+        start_time = time.time()
         # Open input products
         io_opened_products: Mapping[str, DataType | Iterable[DataType]] = self.open_input_products(
             inputs_io_products,
         )
+        elapsed = time.time() - start_time
+        minutes, seconds = divmod(elapsed, 60)
+        self._logger.info(f"Opened input products in {int(minutes)}m {seconds:.2f}s")
+
         # List ADFs
         io_interpreted_adf = self.list_input_adfs(inputs_io_adfs)
 
@@ -442,9 +450,11 @@ class EOProcessorWorkFlow:
             validate=EOConfiguration().triggering__validate_run,
             validation_mode=parse_flag_expr(EOConfiguration().triggering__validate_mode, ValidationMode),
         )
+        elapsed = time.time() - start_time
+        minutes, seconds = divmod(elapsed, 60)
 
         # End of computation part
-        self._logger.info("Computation finished and output products written !")
+        self._logger.info(f"Computation finished and output products written in {int(minutes)}m {seconds:.2f}s")
 
     def _run(
         self,
@@ -483,13 +493,13 @@ class EOProcessorWorkFlow:
         try:
             for unit_description in self._workflow:
                 if not unit_description.active:
-                    self._logger.info(f"{unit_description.processing_unit.identifier} is not activated")
+                    self._logger.debug(f"{unit_description.processing_unit.identifier} is not activated")
                     continue
                 try:
                     # check cluster health
                     self._check_cluster_health()
 
-                    self._logger.info(f"Available product {available_products.keys()}")
+                    self._logger.debug(f"Available product {available_products.keys()}")
                     unit_outputs: MappingDataType = self.run_processing_unit(
                         available_adfs,
                         available_products,
@@ -513,7 +523,6 @@ class EOProcessorWorkFlow:
                     self._error_policy_handler.handle(e)
         finally:
             # No longer needed at this point
-            self._logger.info("Exited the loop")
             available_products.clear()
             available_store_instances.clear()
             try:
@@ -574,7 +583,7 @@ class EOProcessorWorkFlow:
             for output_name in unit_outputs.keys():
                 if re.match(output_payload_regex, output_name):
                     matched = True
-                    self._logger.info(
+                    self._logger.debug(
                         f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                     )
                     # Handle Cache case
@@ -723,7 +732,7 @@ class EOProcessorWorkFlow:
 
         """
         for output_unit_id, store_results in store_instances.items():
-            self._logger.info(f"Closing id : {output_unit_id}")
+            self._logger.debug(f"Closing id : {output_unit_id}")
             self._logger.debug(f"Closing Stores: {store_results}")
             for store_result in store_results:
                 if store_result.store_instance is not None and store_result.store_instance.is_open():
@@ -894,7 +903,7 @@ class EOProcessorWorkFlow:
                     f"{adf_id} adf is requested for {self._requested_io_adfs[adf_id]}" f" but is not able to open it",
                 )
             io_interpreted_adf[adf_id] = new_adf
-            self._logger.info(f"Adding ADF : {new_adf}")
+            self._logger.debug(f"Adding ADF : {new_adf} to the available list")
         return io_interpreted_adf
 
     def open_input_products(
@@ -914,7 +923,7 @@ class EOProcessorWorkFlow:
         """
         io_opened_products: dict[str, DataType | Iterable[DataType]] = {}
         for input_product in inputs_io_products.values():
-            self._logger.info(f"Opening product : {input_product}")
+            self._logger.debug(f"Opening product : {input_product}")
             input_product_anypath: AnyPath = input_product.path
             self._logger.debug(f"{repr(input_product_anypath)}")
             product_id = input_product.id
@@ -940,7 +949,6 @@ class EOProcessorWorkFlow:
                         # Ignore type as it seems mypy doesn't detect that it is a list
                         io_opened_products[product_id].append(product)  # type: ignore
                 else:
-                    self._logger.info(f"Opening {product_path_list}")
                     io_opened_products[product_id] = self._open_product(
                         store_params,
                         store_class,
@@ -1017,7 +1025,7 @@ class EOProcessorWorkFlow:
 
         """
         # DataTree prevails in case of zarr store and datatree activated
-        self._logger.info(f"Input read : {product_anypath} with params {store_params}")
+        self._logger.debug(f"Input read : {product_anypath} with params {store_params}")
         self._logger.debug(f"Datatree flag : {bool(EOConfiguration().triggering__use_datatree)}")
         if bool(EOConfiguration().triggering__use_datatree):
             if store_class == EOZarrStore:
@@ -1105,7 +1113,7 @@ class EOProcessorWorkFlow:
         Write an output product
         """
 
-        self._logger.info(
+        self._logger.debug(
             f"In single product write {output_id} of type {output_type} in {output_path} "
             f"with param {store_params}: {eo_data.name}",
         )
@@ -1146,16 +1154,19 @@ class EOProcessorWorkFlow:
         output_store = store_class(url=dirpath_anypath).open(mode=opening_mode, **store_params)
         # This will write the product
         self._logger.info(
-            f"Writing eoproduct {product_name} to {dirpath_anypath}/{(product_name + output_store.EXTENSION)} "
+            f"Writing EOProduct {product_name} to {dirpath_anypath}/{(product_name + output_store.EXTENSION)} "
             f"with params {store_params}",
         )
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = AnyPath.cast(EOConfiguration().dask__export_graphs)
-            self._logger.info(f"EOVariables Dask graphs export requested in {folder}")
+            self._logger.debug(f"EOVariables Dask graphs export requested in {folder}")
             folder.mkdir(exist_ok=True)
             eo_product.export_dask_graph(folder)
         # Apply qualitycontrol if requested
         if apply_eoqc and isinstance(eo_product, EOProduct):
+            self._logger.info(
+                f"Applying EOQC to EOProduct '{eo_product.name}'",
+            )
             eoqc_processor.check(eo_product)
         # Effectively write it down
         output_store[product_name] = eo_product

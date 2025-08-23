@@ -20,7 +20,7 @@ EOContainer validation implementation
 """
 import re
 from logging import Logger
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel
 
@@ -29,6 +29,7 @@ from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_product_validation import (
+    EOProductModel,
     check_coherent_dimension_product,
     check_eoproduct_validity,
     check_product_model_validity,
@@ -47,9 +48,6 @@ from eopf.product.eo_validation import (
     validate_attrs_list,
     validate_attrs_schema,
 )
-
-if TYPE_CHECKING:
-    from eopf.product.eo_product_validation import EOProductModel
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -147,7 +145,7 @@ class EOContainerModel(BaseModel):
     """
 
     container_type_regex: str = ".*"
-    sub_products: Optional[Dict[str, "EOProductModel"]] = None
+    sub_products: Optional[Dict[str, EOProductModel]] = None
     sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema

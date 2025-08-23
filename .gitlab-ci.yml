@@ -56,7 +56,7 @@ linter:
     - pip install .[linter]
   script:
     - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
-    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.0
+    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -286,8 +286,8 @@ complexity:
   before_script:
     - pip install .[complexity]
   script:
-    - python -m xenon --max-average A --max-modules B --max-absolute C ${SOURCES}
-  allow_failure: true
+    - python -m xenon --max-average A --max-modules B --max-absolute D ${SOURCES}
+  allow_failure: false
 
 # This job checks the documentation for spelling warnings.
 spell-check:

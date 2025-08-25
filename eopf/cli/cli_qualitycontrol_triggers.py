@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_qualitycontrol_triggers.py
+
+QualityControl CLI command implementation
+
+
+"""
 from typing import Any, List, Optional
 
 import click
@@ -61,6 +68,8 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
         output_report: None | str,
         config_folder: None | str,
         add_config_folder: None | str,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """
 

@@ -15,7 +15,7 @@ catalogue collections, like the sensor status information.
 The “global” attributes section is implemented using an extension to the
 STAC standard that suits the data model of the legacy XFDU
 implementation. The additional metadata follows a format closely related
-to STAC (aiming at being considered as official extension to the
+to STAC (aiming at being considered as an official extension to the
 standard in the future). Both metadata sections are formatted in JSON
 notation. The section further shows how the metadata for an example EO
 product looks like.
@@ -49,47 +49,41 @@ descriptions and attributes in JSON formatted ASCII files.
 
 The STAC core standard defines four loosely connected components that
 when used together build up to a fully functional geospatial catalogue
-system. These are
+system. These are:
 
-· STAC Item: basic metadata definition for a geospatial data
-entity
-
-·STAC Catalogue: JSON based catalogue structure definition
-
-·STAC Collection: extension of the STAC Catalogue covering
-additional information
-
-·STAC API: definition of a RESTful API for data search
+* STAC Item: basic metadata definition for a geospatial data entity
+* STAC Catalogue: JSON based catalogue structure definition
+* STAC Collection: extension of the STAC Catalogue covering additional information
+* STAC API: definition of a RESTful API for data search
 
 For product-level metadata, the definition of a STAC Item is of primary
 interest. This definition is very short and defines a small number of
 mandatory elements. The use of a STAC Item as container for the
-product-level metadata serves two purposes
+product-level metadata serves two purposes:
 
 1. It defines a formalism to store product-level metadata that
-formerly have been stored in the XFDU manifest.
-
+   formerly have been stored in the XFDU manifest.
 2. It defines a ready-to-use catalogue entry for the dataset in any
-STAC compliant catalogue service without further conversion.
+   STAC compliant catalogue service without further conversion.
 
 STAC Item elements with the additional EOPF extension elements form the
-“discovery metadata" that give a general product overview and serve
+“discovery metadata" top attribute that gives a general product overview and serve
 as searchable metadata. These are described in section 7.1.2.
 
 All additional meta information not directly related to discovery
-purposes follows a similar structure as defined for STAC/EOPF extension
+purposes follows a similar structure as defined for STAC/EOPF extension,
 but is not part of the STAC standard.
 
 
 7.1.1 Discovery Metadata Attributes
-***************************************
+***********************************
 
 The set of discovery metadata fields comprises two types of entities,
 the core STAC specifications for the STAC Item and the set of fields
 listed in the item properties section.
 
 7.1.1.1 STAC Item
-=======================
+=================
 
 A STAC Item is derived from a GeoJSON Feature element and therefore is
 always a GeoJSON feature with additional information. The additional
@@ -115,7 +109,7 @@ Table 7‑1-1-1: STAC Item elements
      - STAC version
      - Mandatory
    * - stac_extensions
-     - https://stac-extensions.github.io/eopf/v1.2.0/schema.json
+     - EOPF extension TBD (draft version available at https://github.com/CS-SI/eopf-stac-extension)
      - links to extensions used in the item, including eopf extension
      - Mandatory
    * - id
@@ -214,7 +208,7 @@ The two mandatory fields **links** and **assets** are related to
 catalogue-functionality and can be left empty for EOPF purposes.
 
 7.1.1.2 STAC Item Properties
-==================================
+============================
 
 Strictly following the GeoJSON specification, all additional information
 stored in the metadata record has to be added to the object properties.
@@ -314,7 +308,7 @@ resolutions in the product).
 
 
 7.1.1.3 EOPF STAC Extension
-=================================
+===========================
 
 Following the standard and recommendations of the STAC specification, an
 extension for the standard suitable for Sentinel data has been
@@ -325,7 +319,7 @@ field name, separated by a colon. This matches the STAC specifications.
 
 
 7.1.1.4 Other STAC Extensions
-===================================
+=============================
 
 Other existing STAC extensions are used as much as possible:
 
@@ -355,7 +349,7 @@ The mandatory elements are:
 
 
 7.1.2 Product type-specific and non-discovery metadata
-**********************************************************
+******************************************************
 
 This chapter lists metadata elements not used for product discovery.
 Most of the elements allow detailed descriptions of e.g. sensor state,
@@ -369,10 +363,12 @@ If missing and needed, other fields can be added.
 The storage format in this section is not restricted to the STAC
 standard, nevertheless a similar structure and a JSON based storage
 format is used to implement a homogeneous data structure.
-These metadata are grouped inside **other_metadata** structure at the same
+These metadata are grouped inside the **other_metadata** structure at the same
 level as **discovery_metadata** in the EOPF product.
+Both the **other_metadata** and the **discovery_metadata** are stored
+as ZARR attributes in JSON format.
 
-The other metadata element **eopf_category** is recommanded to differentiate
+The other_metadata element **eopf_category** is recommanded to differentiate
 EOProduct and EOContainer. Its value can be "eoproduct" or "eocontainer".
 If it is not provided, the EOPF-CPM considers an EOProduct by default.
 

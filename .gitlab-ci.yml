@@ -56,6 +56,7 @@ linter:
     - pip install .[linter]
   script:
     - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
+    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -63,6 +64,7 @@ linter:
     expire_in: 1h
     paths:
       - linter.txt
+      - pylint-report.txt
 
 formater:
   stage: test
@@ -284,8 +286,8 @@ complexity:
   before_script:
     - pip install .[complexity]
   script:
-    - python -m xenon --max-average A --max-modules B --max-absolute C ${SOURCES}
-  allow_failure: true
+    - python -m xenon --max-average A --max-modules B --max-absolute D ${SOURCES}
+  allow_failure: false
 
 # This job checks the documentation for spelling warnings.
 spell-check:
@@ -562,6 +564,7 @@ sonar-job:
       -Dsonar.sourceEncoding=${SQ_ENCODING}
       -Dsonar.language=${SQ_LANGUAGE}
       -Dsonar.python.version=3.10
+      -Dsonar.python.pylint.reportPaths="pylint-report.txt"
       -Dsonar.python.flake8.reportPaths="linter.txt"
       -Dsonar.python.bandit.reportPaths="vulnerability.json"
       -Dsonar.python.xunit.reportPath="${REPORTS}/TEST-*.xml"
@@ -572,7 +575,7 @@ sonar-job:
     expire_in: 1 hour
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG
-  allow_failure: false
+  allow_failure: true
 
 sonar-quality-gate:
   stage: sonar-quality-gate

@@ -45,8 +45,8 @@ dependencies = [
     "h5py ==3.13.0",
     "s3fs ==2024.5.0",
     "click ==8.1.7",
-    "starlette[full] ==0.40.0",
-    "fastapi ==0.115.5",
+    "starlette[full] ==0.47.2",
+    "fastapi ==0.116.1",
     "uvicorn[standard] ==0.34.0",
     "requests ==2.32.4",
     "aiokafka ==0.12.0",
@@ -84,7 +84,8 @@ tests = [
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==7.3.0"
+    "flake8 ==7.3.0",
+    "pylint ==3.3.7"
 ]
 typing = [
     "mypy ==1.16.1",

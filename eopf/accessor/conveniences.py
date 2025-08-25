@@ -12,6 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+
+conveniences.py
+
+Convenience utility function
+
+"""
+
 import contextlib
 from typing import Any, Iterator
 

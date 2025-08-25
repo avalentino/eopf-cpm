@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+store_factory.py
+
+EOProductStore yet an other factory pattern
+
+"""
 from typing import Any, Callable, Optional, Type
 
 from eopf.common.file_utils import AnyPath
@@ -20,13 +26,28 @@ from eopf.store import EOProductStore
 
 
 class EOStoreFactory:
-    product_formats: dict[str, Type[EOProductStore]] = dict()
+    """ "
+    The EOProductStore factory impl
+    """
+
+    product_formats: dict[str, Type[EOProductStore]] = {}
 
     def __new__(cls, *args: Any, **kwargs: Any) -> None:
         raise TypeError("EOStoreFactory can not be instantiated : static class !!")
 
     @classmethod
     def register_store(cls, product_format: str) -> Callable[[Type[EOProductStore]], Type[EOProductStore]]:
+        """
+        Register a store
+        Parameters
+        ----------
+        product_format
+
+        Returns
+        -------
+
+        """
+
         def inner_register(wrapped: Type[EOProductStore]) -> Type[EOProductStore]:
             cls.product_formats[product_format] = wrapped
             return wrapped
@@ -73,17 +94,43 @@ class EOStoreFactory:
 
     @classmethod
     def get_product_store_by_format(cls, item_format: str) -> Type[EOProductStore]:
-        if item_format in cls.product_formats.keys():
+        """
+        Get the product store by asking with a specific format ( zarr etc)
+        Parameters
+        ----------
+        item_format
+
+        Returns
+        -------
+
+        """
+        if item_format in cls.product_formats:
             return cls.product_formats[item_format]
         raise EOStoreFactoryNoRegisteredStoreError(f"No registered store with format : {item_format}")
 
     @classmethod
     def get_product_stores_available(cls) -> dict[str, Type[EOProductStore]]:
+        """
+        Get the available product store dict
+        Returns
+        -------
+
+        """
         out_dict = {}
-        for mapping in cls.product_formats.keys():
-            out_dict[f"{mapping}"] = cls.product_formats[mapping]
+        for mapping, store in cls.product_formats.items():
+            out_dict[f"{mapping}"] = store
         return out_dict
 
     @classmethod
     def check_product_store_available(cls, item_format: str) -> bool:
-        return item_format in cls.product_formats.keys()
+        """
+        Test if a product store is available to handle this format
+        Parameters
+        ----------
+        item_format
+
+        Returns
+        -------
+
+        """
+        return item_format in cls.product_formats

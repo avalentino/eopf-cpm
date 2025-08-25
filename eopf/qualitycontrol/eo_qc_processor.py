@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+eo_qc_processor.py
+
+EOQC Processor implementation
+
+"""
+
 import json
 import time
 from dataclasses import asdict
@@ -109,9 +117,21 @@ class EOQCProcessor:
 
     @property
     def qc_config_builder(self) -> EOQCConfigBuilder:
+        """
+        Get the config builder instance
+        Returns
+        -------
+        The builder instance
+        """
         return self._qc_config_builder
 
     def __repr__(self) -> str:
+        """
+
+        Returns
+        -------
+        str repr
+        """
         return f"[{id(self)}]{str(self)}"
 
     def check(self, eo_object: EOProduct | EOContainer, sub_path: str = "") -> EOProduct | EOContainer:
@@ -128,11 +148,11 @@ class EOQCProcessor:
         EOProduct| EOContainer
             The controlled products. If update_attrs then the reports will be in the attrs
         """
-        self._logger.info(f"Checking {id(eo_object)}:{eo_object.name}")
+        self._logger.debug(f"Checking {eo_object.name}")
         self._check_eo_object(eo_object)
         sub_path = sub_path + "_" if len(sub_path) != 0 else ""
         if isinstance(eo_object, EOContainer):
-            for p, v in eo_object.items():
+            for v in eo_object.values():
                 if isinstance(v, EOProduct):
                     self._check_eo_object(v, sub_path + eo_object.name + "_")
                 else:
@@ -140,7 +160,17 @@ class EOQCProcessor:
         return eo_object
 
     def _check_eo_object(self, eo_object: EOProduct | EOContainer, sub_path: str = "") -> EOProduct | EOContainer:
+        """
+        Internal check on eo object
+        Parameters
+        ----------
+        eo_object : the object to check
+        sub_path : sub path to have the hierachy in the report
 
+        Returns
+        -------
+        The analysed eo_object
+        """
         data_type = eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type
         if not data_type:
             raise InvalidProductError(f"Missing product/container type in product {eo_object.name}")
@@ -152,17 +182,17 @@ class EOQCProcessor:
         # Run check(s) of the configuration
         for qc_id, qc in qc_config.inspection_dict.items():
             start_time = time.perf_counter()
-            self._logger.debug(f"Running inspection {qc_id}")
+            self._logger.debug(f"Running inspection : {qc_id}")
             try:
                 qc_result: EOQCCheckResult = qc.check(eo_object)
                 qc_results_dict[qc_id] = qc_result
                 qc_global_status = qc_global_status and qc_result.status
             except Exception as e:
-                self._logger.exception(f"An error occured in {qc_id} : {e}")
-                raise e
+                self._logger.exception(f"An error occurred in {qc_id} : {e}")
+                raise
             elapsed_time = time.perf_counter() - start_time
-            self._logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
-        self._logger.info(f"{eo_object.name} has EOQC status : {qc_global_status}")
+            self._logger.debug(f"Duration for {qc_id}: {elapsed_time} seconds")
+        self._logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
         report: Mapping[str, Any] = self._gen_report(eo_object, qc_results_dict, qc_global_status, qc_config)
         # If true it update the quality attribute of the product.
@@ -178,7 +208,9 @@ class EOQCProcessor:
 
     @staticmethod
     def _update_attributes(eo_object: EOProduct | EOContainer, report: Mapping[str, Any]) -> None:
-        """This method update the EOProduct quality group attributes with the results of quality control.
+        """
+        This method update the EOProduct quality group attributes with the results of quality control.
+
         Parameters
         ----------
         eoproduct (EOProduct) :
@@ -194,7 +226,9 @@ class EOQCProcessor:
             eo_object.quality.attrs["qc"] = report
 
     def _write_report_to_file(self, eoproduct_name: str, report: Mapping[str, Any], sub_path: str = "") -> None:
-        """This method write the quality control report in json in given location.
+        """
+
+        This method write the quality control report in json in given location.
 
         Parameters
         ----------
@@ -216,7 +250,7 @@ class EOQCProcessor:
             with report_path.open("w") as outfile:
                 json.dump(report, outfile, indent=4)
         except IOError as e:
-            self._logger.error(f"An error is occured while trying to write the QC Report : {e}")
+            self._logger.error("An error is occured while trying to write the QC Report : %s", e)
             raise e
 
     def _gen_report(
@@ -226,11 +260,25 @@ class EOQCProcessor:
         qc_global_status: bool,
         qc_config: EOQCConfig,
     ) -> Mapping[str, Any]:
+        """
+        Generate the quality report
+
+        Parameters
+        ----------
+        eo_object : analysed eo_object
+        qc_results_dict :  dict of results
+        qc_global_status : global status
+        qc_config : The config used
+
+        Returns
+        -------
+        the report dict
+        """
         report: dict[str, Any] = {
             "product_name": eo_object.name,
             "product_type": eo_object.product_type if isinstance(eo_object, EOProduct) else eo_object.container_type,
             "qc_config_version": qc_config.version,
-            "qc_config_identifier": qc_config.id,
+            "qc_config_identifier": qc_config.identifier,
             "inspection_date": date_utils.get_utc_str_now(),
             "global_status": "PASSED" if qc_global_status else "FAILED",
             "inspections": {},
@@ -246,8 +294,8 @@ class EOQCProcessor:
                 },
             )
         except KeyError as e:
-            self._logger.error(f"Missing attributes in product {e}")
-            raise Exception(f"Missing attributes in product {e}") from e
+            self._logger.error(f"Missing attributes in product : {e}")
+            raise InvalidProductError(f"Missing attributes in product {e}") from e
 
         for qc_id, qc_result in qc_results_dict.items():
             report["inspections"][qc_id] = asdict(qc_result)

@@ -35,7 +35,6 @@ from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
-    StoreMissingAttr,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
@@ -270,7 +269,7 @@ def test_get_default_file_name_no_extension(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension_error_case(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs).pop("stac_discovery"))
-    with pytest.raises(StoreMissingAttr):
+    with pytest.raises(InvalidProductError):
         new_prod.get_default_file_name_no_extension()
 
 

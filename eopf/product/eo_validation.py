@@ -1,3 +1,23 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+eo_validation.py
+
+EO validation implementation
+
+"""
 import os
 from dataclasses import dataclass
 from enum import Flag, auto
@@ -73,6 +93,20 @@ def append_to_anomalies(
     reason: str,
     logger: Optional[Logger],
 ) -> None:
+    """
+    Append to the anomaly list
+
+    Parameters
+    ----------
+    out_anomalies
+    category
+    reason
+    logger
+
+    Returns
+    -------
+
+    """
     out_anomalies.append(
         AnomalyDescriptor(
             category,
@@ -87,13 +121,13 @@ def append_to_anomalies(
 #   Contract validation part
 ############################################
 
-"""
-ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
--> EXACT : must exactly match the model, no extra variable
--> AT_LEAST: must contains and validate at least the model, extra elements authorized
--> ANY: Will validate the model constraints on existing elements. an have more or less elements than the model
+# -------------------------------------------------------------------------------------------------------------
+# ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
+# -> EXACT : must exactly match the model, no extra variable
+# -> AT_LEAST: must contains and validate at least the model, extra elements authorized
+# -> ANY: Will validate the model constraints on existing elements. an have more or less elements than the model
+# -------------------------------------------------------------------------------------------------------------
 
-"""
 ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
 
 
@@ -108,6 +142,21 @@ def validate_attrs_schema(
     out_anomalies: list[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Validate attrs against the schema
+
+    Parameters
+    ----------
+    eo_object
+    attrs_jsonschema
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if attrs_jsonschema:
         try:
             jsonschema.validate(eo_object.attrs, schema=attrs_jsonschema)
@@ -122,12 +171,27 @@ def validate_attrs_list(
     out_anomalies: list[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    validate attrs when its a list
+
+    Parameters
+    ----------
+    eo_object
+    attrs_constraints
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if attrs_constraints is not None:
         for attr_name, constraint in attrs_constraints.items():
             try:
                 resolve_path_in_dict(eo_object.attrs, attr_name)
             except KeyError:
-                if constraint.required and (mode == "EXACT" or mode == "AT_LEAST"):
+                if constraint.required and mode in ("EXACT", "AT_LEAST"):
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
@@ -222,6 +286,19 @@ def check_stac_mandatory_list(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Chack that list of mandatory stac extension is in the attrs
+
+    Parameters
+    ----------
+    product_stac_dict
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     for p in MANDATORY_STAC_ATTR:
         try:
             resolve_path_in_dict(product_stac_dict, p)
@@ -240,6 +317,21 @@ def check_stac_extensions_list(
     out_anomalies: List[AnomalyDescriptor],
     logger: Optional[Logger],
 ) -> None:
+    """
+    Validate that used extension are in the stac list,
+    validates that stac extension for used attr are here also
+
+    Parameters
+    ----------
+    product_stac_dict
+    extensions
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     for ext in MANDATORY_STAC_EXTENSIONS:
         if ext not in extensions:
             append_to_anomalies(
@@ -248,19 +340,40 @@ def check_stac_extensions_list(
                 f"Mandatory extension {ext} not listed in stac_extensions",
                 logger,
             )
+    check_stac_extension_usage(product_stac_dict, extensions, out_anomalies, logger)
+
+
+def check_stac_extension_usage(
+    product_stac_dict: dict[str, Any],
+    extensions: Dict[str, Tuple[str, str, str]],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    product_stac_dict
+    extensions
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     # For each attribute, check if the latter is linked to a STAC extension, if yes
     # load the associated json schema of the extension and validate the STAC attribute according
     # to this schema
     used_extension_list = []
-    for key, val in product_stac_dict.items():
+    for key, _ in product_stac_dict.items():
         # STAC extension validation
         if key == "properties":
-            for prop_key, prop_val in product_stac_dict[key].items():
+            for prop_key, _ in product_stac_dict[key].items():
                 if ":" in prop_key:
                     extension = prop_key.split(":")[0]
                     extension = KEYWORD_TO_EXTENSION.get(extension, extension)
                     used_extension_list.append(extension)
-
     ext_to_search = list(sorted(set(used_extension_list)))
     for ext in ext_to_search:
         if ext not in extensions:
@@ -270,7 +383,6 @@ def check_stac_extensions_list(
                 f"Extension {ext} used in properties but not listed in stac_extensions",
                 logger,
             )
-
     for ext in extensions:
         if ext not in ext_to_search:
             append_to_anomalies(
@@ -279,8 +391,6 @@ def check_stac_extensions_list(
                 f"Extension {ext} listed in stac_extensions but not used",
                 logger,
             )
-
-    return
 
 
 def check_stac_schemas_validity(
@@ -339,5 +449,25 @@ def validate_against_jsonschema_file(
             out_anomalies,
             "STAC",
             f"Error validating STAC metadata with extension {extension_file_to_validate.path}: {e}",
+            logger,
+        )
+
+
+###############################
+# COMMON CHECKS
+###############################
+
+
+def check_attributes_top_category(
+    product: EOProduct | EOContainer,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    # Check mandatory attribute categories exist in the EOProduct
+    if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
             logger,
         )

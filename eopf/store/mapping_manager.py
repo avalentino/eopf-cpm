@@ -665,44 +665,45 @@ class EOPFMappingManager(EOPFAbstractMappingManager):
 
         return parsed_data_map
 
-    def _parse_map_values(self, mapping: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+    def _parse_map_values(self, mapping: dict[str, Any] | list[Any], **kwargs: Any) -> dict[str, Any] | list[Any]:
         if isinstance(mapping, dict):
-            for k, v in mapping.items():
-                # apply formmater for the values
-                if isinstance(v, str):
-                    match = re.match(self.FORMATTER_PATTERN, v)
-                    if match:
-                        formmater_name: str = match[1]
-                        formatter: Optional[type[AbstractMappingFormatter]] = (
-                            self._mapping_formatter_factory.get_formmater(
-                                formmater_name,
-                            )
-                        )
-                        # In case of short names we skip the find formatter not to need a real product file
-                        if formatter is FindFormatter and "shortnames_mode" in kwargs:
-                            mapping[k] = match[2]
-                            break
+            return self._parse_map_dict_values(mapping, **kwargs)
 
-                        raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
-                        parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
-
-                        if formatter is not None:
-                            mapping[k] = formatter().format(**parsed_formmatter_parameters)
-                elif isinstance(v, dict):
-                    mapping[k] = self._parse_map_values(v, **kwargs)
-                elif isinstance(v, list):
-                    mapping[k] = self._parse_map_values(v, **kwargs)  # type: ignore
-                else:
-                    mapping[k] = v
-
-        elif isinstance(mapping, list):
+        if isinstance(mapping, list):
             for idx, val in enumerate(mapping):
                 mapping[idx] = self._parse_map_values(val, **kwargs)
+        return mapping
 
+    def _parse_map_dict_values(self, mapping: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        for k, v in mapping.items():
+            # apply formmater for the values
+            if isinstance(v, str):
+                match = re.match(self.FORMATTER_PATTERN, v)
+                if match:
+                    formmater_name: str = match[1]
+                    formatter: Optional[type[AbstractMappingFormatter]] = self._mapping_formatter_factory.get_formmater(
+                        formmater_name,
+                    )
+                    # In case of short names we skip the find formatter not to need a real product file
+                    if formatter is FindFormatter and "shortnames_mode" in kwargs:
+                        mapping[k] = match[2]
+                        break
+
+                    raw_formatter_parameters: dict[str, Any] = literal_eval(match[2])
+                    parsed_formmatter_parameters = self._parse_formatter_parameters(raw_formatter_parameters, None)
+
+                    if formatter is not None:
+                        mapping[k] = formatter().format(**parsed_formmatter_parameters)
+            elif isinstance(v, dict):
+                mapping[k] = self._parse_map_values(v, **kwargs)
+            elif isinstance(v, list):
+                mapping[k] = self._parse_map_values(v, **kwargs)
+            else:
+                mapping[k] = v
         return mapping
 
     def _parse_map(self, mapping: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-        parsed_map = self._parse_map_values(mapping, **kwargs)
+        parsed_map = self._parse_map_dict_values(mapping, **kwargs)
         data_mapping = parsed_map["data_mapping"]
         parsed_data_mapping = self._parse_data_mapping(data_mapping, **kwargs)
         parsed_map["data_mapping"] = parsed_data_mapping

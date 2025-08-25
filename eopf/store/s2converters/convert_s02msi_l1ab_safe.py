@@ -1776,25 +1776,10 @@ def build_paths_excluding_root(
 
     for child in element:
         # Parse the child element's tag to extract or construct its full path.
-        uri, local_part = child.tag[1:].split("}", 1) if "}" in child.tag else ("", child.tag)
-        prefix = [k for k, v in namespaces.items() if v == uri]
-        tag_with_prefix = f"{prefix[0]}:{local_part}" if prefix else local_part
-
-        # Construct the child's path by appending it to the current path.
-        child_path = f"{current_path}/{tag_with_prefix}" if current_path else tag_with_prefix
+        child_path = _build_child_path(child, current_path, namespaces)
 
         # Filter and modify paths based on specific conditions and attributes.
-        if (
-            any(
-                keyword in child_path
-                for keyword in [
-                    "General_Info",
-                    "Image_Data_Info",
-                    "Quality_Indicators_Info",
-                ]
-            )
-            and "Granules_Information" not in child_path
-        ):
+        if _is_valid_child(child_path):
             # Append attribute conditions to the path if present.
             for attrib_key in ["detectorId", "bandId", "pos"]:
                 if attrib_key in child.attrib:
@@ -1812,6 +1797,53 @@ def build_paths_excluding_root(
                 paths.append(child_path_unit)
 
     return paths
+
+
+def _build_child_path(child: ET.Element, current_path: str, namespaces: dict[str, str]) -> str:
+    """
+    Parse the child element's tag to extract or construct its full path.
+
+    Parameters
+    ----------
+    child
+    current_path
+    namespaces
+
+    Returns
+    -------
+
+    """
+    uri, local_part = child.tag[1:].split("}", 1) if "}" in child.tag else ("", child.tag)
+    prefix = [k for k, v in namespaces.items() if v == uri]
+    tag_with_prefix = f"{prefix[0]}:{local_part}" if prefix else local_part
+    # Construct the child's path by appending it to the current path.
+    child_path = f"{current_path}/{tag_with_prefix}" if current_path else tag_with_prefix
+    return child_path
+
+
+def _is_valid_child(child_path: str) -> bool:
+    """
+    Filter and modify paths based on specific conditions and attributes.
+
+    Parameters
+    ----------
+    child_path
+
+    Returns
+    -------
+
+    """
+    return (
+        any(
+            keyword in child_path
+            for keyword in [
+                "General_Info",
+                "Image_Data_Info",
+                "Quality_Indicators_Info",
+            ]
+        )
+        and "Granules_Information" not in child_path
+    )
 
 
 def build_nested_dict(paths: list[str]) -> dict[Any, Any]:
@@ -1840,59 +1872,73 @@ def build_nested_dict(paths: list[str]) -> dict[Any, Any]:
         for i, part in enumerate(parts):
             is_last_part = i == len(parts) - 1
 
+            if "Detector_List" in part or "Band_List" in part:
+                continue
+
             # Process the part to handle special cases, e.g., attributes and namespaces.
             # This involves modifying the part based on certain conditions to properly nest it within the dictionary.
-            if not ("Detector_List" in part or "Band_List" in part):
+            part, path_alt = _modify_path_part(part, path)
 
-                if "n1:" in part:
-                    part = part[3:]
+            # If the part is not yet a key in the current level of the dictionary, create a new dictionary at this
+            # level
+            def _leaf_value(path: str, path_alt: str) -> str:
+                return path_alt if "VALUE_" in path or "UNIT_" in path else path
 
-                # to  handle cases where there are detector or band lists
-                if "detectorId" in part:
-                    part = part.split("[@")[-1][:-2].split("=")  # type: ignore
-                    part = f"{part[0][:-2]}{int(part[1][1:])}"
-
-                elif "bandId" in part:
-                    part = part.split("[@")[-1][:-2].split("=")  # type: ignore
-                    if int(part[1][1:]) == 8:
-                        part = f"{part[0][:-2]}{int(part[1][1:])}A"
-                    elif int(part[1][1:]) < 8:
-                        part = f"{part[0][:-2]}{int(part[1][1:])+1}"
-                    else:
-                        part = f"{part[0][:-2]}{int(part[1][1:])}"
-
-                elif "[@pos='" in part:
-                    part = part.split("[@pos='")  # type: ignore
-                    part = f"{part[0]}_{part[1][:-2]}"
-
-                elif "VALUE_" in part:
-                    part = part.split("_")  # type: ignore
-                    part = part[0]
-                    path_alt = "/".join(path.split("/")[:-1])
-
-                elif "UNIT_" in part:
-                    part0 = part.split("_")
-                    part = part0[0]
-                    path_alt = part0[-1]
-
-                part = part.lower()
-
-                # If the part is not yet a key in the current level of the dictionary, create a new dictionary at this
-                # level
-                if part not in current_level:
-                    if "VALUE_" in path or "UNIT_" in path:
-                        current_level[part] = path_alt if is_last_part else {}
-                    else:
-                        current_level[part] = path if is_last_part else {}
-
-                elif not is_last_part:
-                    # If the current part is not the last one and it's a string, it means we have a shorter path
-                    # previously set as a leaf node. Convert it into a dictionary.
-                    if isinstance(current_level[part], str):
-                        current_level[part] = {}
-                    current_level = current_level[part]
+            if part not in current_level:
+                current_level[part] = _leaf_value(path, path_alt) if is_last_part else {}
+            elif not is_last_part:
+                current_level[part] = {} if isinstance(current_level[part], str) else current_level[part]
+                current_level = current_level[part]
 
     return nested_dict
+
+
+def _modify_path_part(part: str, path: str) -> Tuple[str, str]:
+    """
+    Process the  path part to handle special cases, e.g., attributes and namespaces.
+    This involves modifying the part based on certain conditions to properly nest it within the dictionary.
+
+    Parameters
+    ----------
+    part
+    path
+
+    Returns
+    -------
+
+    """
+    path_alt = ""
+    if "n1:" in part:
+        part = part[3:]
+    # to  handle cases where there are detector or band lists
+    if "detectorId" in part:
+        part = part.split("[@")[-1][:-2].split("=")  # type: ignore
+        part = f"{part[0][:-2]}{int(part[1][1:])}"
+
+    elif "bandId" in part:
+        part = part.split("[@")[-1][:-2].split("=")  # type: ignore
+        if int(part[1][1:]) == 8:
+            part = f"{part[0][:-2]}{int(part[1][1:])}A"
+        elif int(part[1][1:]) < 8:
+            part = f"{part[0][:-2]}{int(part[1][1:]) + 1}"
+        else:
+            part = f"{part[0][:-2]}{int(part[1][1:])}"
+
+    elif "[@pos='" in part:
+        part = part.split("[@pos='")  # type: ignore
+        part = f"{part[0]}_{part[1][:-2]}"
+
+    elif "VALUE_" in part:
+        part = part.split("_")  # type: ignore
+        part = part[0]
+        path_alt = "/".join(path.split("/")[:-1])
+
+    elif "UNIT_" in part:
+        part0 = part.split("_")
+        part = part0[0]
+        path_alt = part0[-1]
+    part = part.lower()
+    return part, path_alt
 
 
 def replace_tags_with_values(

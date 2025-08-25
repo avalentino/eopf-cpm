@@ -38,12 +38,12 @@ from eopf.product.eo_product_validation import (
     validate_product_against_model,
 )
 from eopf.product.eo_validation import (
-    MANDATORY_TOP_ATTR_CATEGORY,
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
     ValidationMode,
     append_to_anomalies,
+    check_attributes_top_category,
     check_stac_validity,
     validate_attrs_list,
     validate_attrs_schema,
@@ -125,13 +125,7 @@ def check_eocontainer_validity(container: EOContainer, out_anomalies: List[Anoma
     """
     # ----------------- Generic checks
     # Check mandatory attribute categories exist in the EOProduct
-    if any(key not in container.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Missing container top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
-            logger,
-        )
+    check_attributes_top_category(container, out_anomalies, logger)
 
     for _, element in container.items():
         if isinstance(element, EOProduct):
@@ -151,7 +145,7 @@ class EOContainerModel(BaseModel):
     """
 
     container_type_regex: str = ".*"
-    sub_products: Optional[Dict[str, "EOProductModel"]] = None
+    sub_products: Optional[Dict[str, EOProductModel]] = None
     sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
     attrs: Optional[Dict[str, "AttributeModel"]] = None
     # Will retain a jsonschema

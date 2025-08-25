@@ -173,7 +173,11 @@ class EOContainer(EOObject):
         try:
             return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
-            return None
+            try:
+                # TMP FIX for sentineltoolbox
+                return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            except KeyError:
+                return None
 
     @container_type.setter
     def container_type(self, intype: Optional[str]) -> None:
@@ -288,51 +292,47 @@ class EOContainer(EOObject):
 
         eopath = PurePosixPath(key)
 
-        try:
-            if eopath.is_absolute():
-                # do not consider root "/" as a part
-                # as it refers to self/current container
-                eopath_parts = eopath.parts[1:]
+        if eopath.is_absolute():
+            # do not consider root "/" as a part
+            # as it refers to self/current container
+            eopath_parts = eopath.parts[1:]
+        else:
+            eopath_parts = eopath.parts
+
+        if isinstance(value, (EOContainer, EOProduct)):
+            if len(eopath_parts) > 1:
+                # recursively add the EOProduct/EOContainer
+                sub_key = "/".join(eopath_parts[1:])
+                sub_obj = self[eopath_parts[0]]
+                sub_obj[sub_key] = value
+                value.parent = self
             else:
-                eopath_parts = eopath.parts
+                # add product/container to current object
+                self._prod_dict[key] = value
+                value.parent = self
+                self._add_product_to_assets(key)
 
-            if isinstance(value, (EOContainer, EOProduct)):
-                if len(eopath_parts) > 1:
-                    # recursively add the EOProduct/EOContainer
-                    sub_key = "/".join(eopath_parts[1:])
-                    sub_obj = self[eopath_parts[0]]
-                    sub_obj[sub_key] = value
-                    value.parent = self
-                else:
-                    # add product/container to current object
-                    self._prod_dict[key] = value
-                    value.parent = self
-                    self._add_product_to_assets(key)
+        else:
+            # isinstance(value, (EOVariable, EOGroup)):
+            # EOVariables can not be attached to EOContainers
+            # hence, we need to discover a descendant EOProduct and attach the EOV to it
+            i = 0
+            sub_obj = self
+            while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
+                # recursively search for an EOProduct
+                sub_obj = sub_obj[eopath_parts[i]]
+                i += 1
 
-            else:
-                # isinstance(value, (EOVariable, EOGroup)):
-                # EOVariables can not be attached to EOContainers
-                # hence, we need to discover a descendant EOProduct and attach the EOV to it
-                i = 0
-                sub_obj = self
-                while not isinstance(sub_obj, EOProduct) and i < len(eopath_parts):
-                    # recursively search for an EOProduct
-                    sub_obj = sub_obj[eopath_parts[i]]
-                    i += 1
+            if i == len(eopath_parts):
+                # when there is no EOProduct we can not attach the EOV
+                raise EOContainerSetitemError(
+                    "EOVariables and EOGroups can only be added to an EOProduct,"
+                    "which does not exist in the given path hierarchy {key}",
+                )
 
-                if i == len(eopath_parts):
-                    # when there is no EOProduct we can not attach the EOV
-                    raise EOContainerSetitemError(
-                        "EOVariables and EOGroups can only be added to an EOProduct,"
-                        "which does not exist in the given path hierarchy {key}",
-                    )
-
-                # attach the EOV to the EOP
-                eoproduct_path = "/".join(eopath_parts[i:])
-                sub_obj[eoproduct_path] = value
-
-        except Exception as err:
-            raise EOContainerSetitemError(f"EOContainer setitem error: {err}") from err
+            # attach the EOV to the EOP
+            eoproduct_path = "/".join(eopath_parts[i:])
+            sub_obj[eoproduct_path] = value
 
     def __getitem__(self, item: str) -> Union["EOProduct", "EOContainer"]:
         return self._prod_dict[item]
@@ -458,6 +458,8 @@ class EOContainer(EOObject):
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
+        if self.container_type is None:
+            raise InvalidProductError("Container Type is mandatory to request the default filename")
         return get_default_file_name_no_extension(self.container_type, self.attrs, mission_specific=mission_specific)
 
     def export_dask_graph(self, folder: AnyPath) -> None:

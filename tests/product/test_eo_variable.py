@@ -178,8 +178,8 @@ def test_without_dims(dask_context, variable):
         "__lt__",
         "__ge__",
         "__gt__",
-        "__eq__",
-        "__ne__",
+        # "__eq__", -> Handled in EOVarEqualMixin
+        # "__ne__",-> Handled in EOVarEqualMixin
         "__pow__",
         "__rpow__",
         "__rmod__",

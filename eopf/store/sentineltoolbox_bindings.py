@@ -21,7 +21,7 @@ Allows interaction between the sentineltoolbox pypi package and the mappings
 
 import copy
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Type
 
 import xarray as xr
 from overrides import overrides
@@ -71,40 +71,46 @@ def recursive_update(
     Returns:
     - The updated dictionary `d1`.
     """
+
+    def update_dict(k: str, v: dict[Any, Any]) -> None:
+        if mode_for_dict == "merge":
+            recursive_update(d1[k], v, mode_for_dict, mode_for_list, mode_for_set)
+        elif mode_for_dict == "replace":
+            d1[k] = copy.deepcopy(v)
+        # "add" mode does nothing if key exists
+
+    def update_list(k: str, v: List[Any]) -> None:
+        if mode_for_list == "merge":
+            d1[k].extend(v)
+        elif mode_for_list == "replace":
+            d1[k] = copy.deepcopy(v)
+
+    def update_set(k: str, v: Set[Any]) -> None:
+        if mode_for_set == "merge":
+            d1[k].update(v)
+        elif mode_for_set == "replace":
+            d1[k] = copy.deepcopy(v)
+
+    def update_default(k: str, v: Any) -> None:
+        if not isinstance(d1[k], (dict, list, set)):
+            d1[k] = copy.deepcopy(v)
+        # incompatible types: do nothing
+
+    strategy: Dict[Tuple[Type[Any], Type[Any]], Callable[[Any, Any], None]] = {
+        (dict, dict): update_dict,
+        (list, list): update_list,
+        (set, set): update_set,
+    }
+
     for key, value in d2.items():
-        if key in d1:
-            if isinstance(value, dict) and isinstance(d1[key], dict):
-                if mode_for_dict == "merge":
-                    recursive_update(
-                        d1[key],
-                        copy.copy(value),
-                        mode_for_dict=mode_for_dict,
-                        mode_for_list=mode_for_list,
-                        mode_for_set=mode_for_set,
-                    )
-                elif mode_for_dict == "replace":
-                    d1[key] = value
-                elif mode_for_dict == "add":
-                    pass  # Keep existing keys, do nothing
-            elif isinstance(value, list) and isinstance(d1[key], list):
-                if mode_for_list == "merge":
-                    d1[key].extend(value)
-                elif mode_for_list == "replace":
-                    d1[key] = copy.copy(value)
-            elif isinstance(value, set) and isinstance(d1[key], set):
-                if mode_for_set == "merge":
-                    d1[key].update(value)
-                elif mode_for_set == "replace":
-                    d1[key] = copy.copy(value)
-            else:
-                if isinstance(d1[key], (list, dict, set)):
-                    # We try to update a dict, set or list with something not compatible, keep initial value
-                    # logger.warning(f"Cannot update data of type {type(d1[key])} with data of type {type(value)}")
-                    pass
-                else:
-                    d1[key] = value  # For non-iterable types, always replace
-        else:
-            d1[key] = copy.deepcopy(value)  # Add new keys from d2
+        if key not in d1:
+            d1[key] = copy.deepcopy(value)
+            continue
+
+        value_type = type(value)
+        d1_type = type(d1[key])
+        handler = strategy.get((value_type, d1_type), update_default)
+        handler(key, value)
 
 
 def decode_datasets(dtree: xr.DataTree) -> None:

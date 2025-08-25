@@ -281,6 +281,9 @@ class EOProduct(EOGroup):
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
+
+        if self.product_type is None:
+            raise InvalidProductError("Product Type is mandatory to request the default filename")
         return get_default_file_name_no_extension(self.product_type, self._attrs, mission_specific=mission_specific)
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
@@ -344,7 +347,11 @@ class EOProduct(EOGroup):
         try:
             return self._attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
-            return None
+            try:
+                # TMP FIX for sentineltoolbox
+                return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            except KeyError:
+                return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:
@@ -404,6 +411,57 @@ class EOProduct(EOGroup):
                 self._get_short_names_from_mappings(product_type=product_type, processing_version=processing_version),
             )
 
+    def _sort_processing_history_by_level(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """
+        Sort the levels from the level perspective
+        buble sort algorithm should be optimum since I expect the levels to be sorted
+        as there should be not that many levels and the should require few swappings
+        """
+        from eopf.common.history_utils import str_to_isoutc
+
+        sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
+        levels_sorted = False
+        levels = [level for level in processing_history.keys()]
+        nb_levels = len(levels)
+        max_cycles = 100
+        cycle_index = 0
+        while levels_sorted is False and cycle_index < max_cycles:
+            cur_level_index = 1
+            levels_sorted = True
+            while cur_level_index < nb_levels:
+                prev_level_index = cur_level_index - 1
+                cur_level = levels[cur_level_index]
+                prev_level = levels[prev_level_index]
+                cur_level_start_time = str_to_isoutc(
+                    processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                prev_level_end_time = str_to_isoutc(
+                    processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                # a time frame for a level should not overlap other level time frames
+                if cur_level_start_time < prev_level_end_time:
+                    # swap level index
+                    levels_sorted = False
+                    levels[prev_level_index] = cur_level
+                    levels[cur_level_index] = prev_level
+
+                cur_level_index += 1
+
+            cycle_index += 1
+
+        if cycle_index == max_cycles:
+            msg = "Can not sort the processing history, probably there is a time frame overlap between levels"
+            warn(msg, ProcessingHistoryWarning)
+            self._logger.warning(msg)
+
+        for level in levels:
+            sorted_processing_history[level] = processing_history[level]
+
+        return sorted_processing_history
+
     def _sort_processing_history(
         self,
         processing_history: Dict[str, List[Dict[str, str]]],
@@ -434,6 +492,8 @@ class EOProduct(EOGroup):
         -------
         Dict[str, List[Dict[str, str]]]
         """
+        from eopf.common.history_utils import str_to_isoutc
+
         try:
             # sort the entries in each level
             for level in sorted(processing_history.keys()):
@@ -444,8 +504,6 @@ class EOProduct(EOGroup):
                     if PROCESSING_HISTORY_TIME_FIELD not in entry:
                         entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
 
-                from eopf.common.history_utils import str_to_isoutc
-
                 # sort the entries
                 sorted_entries: list[Dict[str, Any]] = sorted(
                     processing_history[level],
@@ -453,46 +511,7 @@ class EOProduct(EOGroup):
                 )
                 processing_history[level] = sorted_entries
 
-            # sort the levels
-            # buble sort algorithm should be optimum since I expect the levels to be sorted
-            # as there should be not that many levels and the should require few swappings
-            sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
-            levels_sorted = False
-            levels = [level for level in processing_history.keys()]
-            nb_levels = len(levels)
-            max_cycles = 100
-            cycle_index = 0
-            while levels_sorted is False and cycle_index < max_cycles:
-                cur_level_index = 1
-                levels_sorted = True
-                while cur_level_index < nb_levels:
-                    prev_level_index = cur_level_index - 1
-                    cur_level = levels[cur_level_index]
-                    prev_level = levels[prev_level_index]
-                    cur_level_start_time = str_to_isoutc(
-                        processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
-                    )
-                    prev_level_end_time = str_to_isoutc(
-                        processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
-                    )
-                    # a time frame for a level should not overlap other level time frames
-                    if cur_level_start_time < prev_level_end_time:
-                        # swap level index
-                        levels_sorted = False
-                        levels[prev_level_index] = cur_level
-                        levels[cur_level_index] = prev_level
-
-                    cur_level_index += 1
-
-                cycle_index += 1
-
-            if cycle_index == max_cycles:
-                msg = "Can not sort the processing history, probably there is a time frame overlap between levels"
-                warn(msg, ProcessingHistoryWarning)
-                self._logger.warning(msg)
-
-            for level in levels:
-                sorted_processing_history[level] = processing_history[level]
+            sorted_processing_history = self._sort_processing_history_by_level(processing_history)
 
             return sorted_processing_history
         except Exception as err:

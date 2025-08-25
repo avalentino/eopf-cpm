@@ -20,7 +20,6 @@ Utility functions iteration, dict search etc
 
 """
 
-
 import ast
 import multiprocessing
 import os.path
@@ -28,20 +27,25 @@ import re
 import traceback
 import zlib
 from enum import Flag
-from multiprocessing.queues import Queue
 from typing import (
+    TYPE_CHECKING,
     Any,
     Callable,
     Generator,
     Iterable,
     Iterator,
+    Literal,
     Mapping,
     Optional,
+    Sized,
     Type,
     TypeVar,
 )
 
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
+
+if TYPE_CHECKING:
+    from multiprocessing.queues import Queue
 
 T = TypeVar("T")
 
@@ -508,3 +512,59 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
         exc, tb = payload
         raise ExceptionWithExitCode(f"Function raised exception:\n{tb}") from exc
     raise ExceptionWithExitCode("Unexpected behaviour")
+
+
+def catch_and_raise(custom_exception: Type[ExceptionWithExitCode]) -> Callable[[...], Any]:
+    """
+    Decorator to catch an exception and re-brand it
+    Parameters
+    ----------
+    custom_exception : Type of the exception to raise
+
+    Returns
+    -------
+
+    """
+
+    def decorator(func: Callable[[...], Any]) -> Callable[[...], Any]:
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
+            try:
+                return func(*args, **kwargs)
+            except Exception as e:
+                raise custom_exception(f"An error occurred in {func.__name__}: {e}") from e
+
+        return wrapper
+
+    return decorator
+
+
+AllowedMultiplicity = Literal["exactly_one", "at_least_one", "more_than_one"]
+
+
+def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int) -> None:
+    if multiplicity == "exactly_one":
+        if len(in_list) != 1:
+            raise ValueError(
+                "List should have exactly one element",
+            )
+        return
+    elif multiplicity == "at_least_one":
+        if len(in_list) == 0:
+            raise ValueError("List should have at least one element, found 0")
+        return
+    elif multiplicity == "more_than_one":
+        if len(in_list) < 2:
+            raise ValueError(
+                "List should have more than one element",
+            )
+        return
+    elif isinstance(multiplicity, int):
+        number_of_res = int(multiplicity)
+        if len(in_list) < number_of_res:
+            raise ValueError(
+                f"List should at least {number_of_res} while only {len(in_list)}",
+            )
+    else:
+        raise ValueError(
+            "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
+        )

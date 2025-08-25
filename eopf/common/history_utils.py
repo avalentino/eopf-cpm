@@ -338,6 +338,37 @@ def add_eopf_cpm_entry_to_history(
     extend_history(root_eoobj, cpm_history_entry)
 
 
+def _get_eop_history_entry(
+    eop: EOProduct,
+    level_id: str | int,
+    entry_id: str | int,
+    level_entries: list[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    entry: Dict[str, Any]
+    if isinstance(entry_id, str):
+        for entry in level_entries:
+            # we suppose the processors are unique, thus we retrieve only the first occurrence
+            if entry[PROCESSING_HISTORY_PROCESSOR_FIELD] == entry_id:
+                return entry
+        msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name} processing history level: {level_id}"  # noqa: E501
+        warn(msg, ProcessingHistoryWarning)
+        _logger.warning(msg)
+        return None
+    else:
+        return level_entries[entry_id]
+
+
+def _get_eop_history_level(eop: EOProduct, level_id: str | int) -> list[Dict[str, Any]]:
+    level_entries: list[Dict[str, Any]]
+    if isinstance(level_id, int):
+        existing_levels = [level for level in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
+        level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][existing_levels[level_id]]
+    else:
+        level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][level_id]
+
+    return level_entries
+
+
 def _get_eop_history(
     eop: EOProduct,
     level_id: Optional[str | int] = None,
@@ -377,12 +408,7 @@ def _get_eop_history(
         return eop.attrs[PROCESSING_HISTORY_ATTR]
 
     try:
-        level_entries: list[Dict[str, Any]]
-        if isinstance(level_id, int):
-            existing_levels = [level for level in eop.attrs[PROCESSING_HISTORY_ATTR].keys()]
-            level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][existing_levels[level_id]]
-        else:
-            level_entries = eop.attrs[PROCESSING_HISTORY_ATTR][level_id]
+        level_entries = _get_eop_history_level(eop, level_id)
     except Exception as err:
         msg = f"Level: {str(level_id)} not present under EOProduct: {eop.name}, see error: {err}"  # noqa: E501
 
@@ -394,29 +420,32 @@ def _get_eop_history(
         return level_entries
 
     try:
-        entry: Dict[str, Any]
-        if isinstance(entry_id, str):
-            for entry in level_entries:
-                # we suppose the processors are unique, thus we retrieve only the first occurence
-                if entry[PROCESSING_HISTORY_PROCESSOR_FIELD] == entry_id:
-                    return entry
-            msg = f"Entry: {entry_id} is not present under EOProduct: {eop.name} processing history level: {level_id}"  # noqa: E501
-            warn(msg, ProcessingHistoryWarning)
-            _logger.warning(msg)
-            return None
-        else:
-            return level_entries[entry_id]
-
+        return _get_eop_history_entry(eop, level_id, entry_id, level_entries)
     except Exception as err:
         msg = f"No processor with id: {str(entry_id)} is present under EOProduct: {eop.name} processing history level: {str(level_id)}, see error: {err}"  # noqa: E501
         warn(msg, ProcessingHistoryWarning)
         _logger.warning(msg)
         return None
 
-    msg = f"Something whent wrong in finding processing history for EOProduct: {eop.name} processing history level: {str(level_id)} entry_id: {str(entry_id)}"  # noqa: E501
-    warn(msg, ProcessingHistoryWarning)
-    _logger.warning(msg)
-    return None
+
+def _filter_history_result(
+    result: Dict[str, Any],
+    eop_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    # remove None results
+    none_filtered_product: Dict[str, Any] = dict()
+    for k, v in result.items():
+        if v is not None:
+            none_filtered_product[k] = v
+
+    # remove results according to eop_id
+    product_filtered_result: Dict[str, Any] = deepcopy(none_filtered_product)
+    if eop_id is not None:
+        for k, v in result.items():
+            if eop_id not in k:
+                product_filtered_result.pop(k)
+
+    return product_filtered_result
 
 
 def get_history(
@@ -460,18 +489,7 @@ def get_history(
                     abs_path = child_eoobj_path + "/" + root_eoobj.name
                     result[abs_path] = v
 
-    # remove None results
-    none_filtered_product: Dict[str, Any] = dict()
-    for k, v in result.items():
-        if v is not None:
-            none_filtered_product[k] = v
-
-    # remove results according to eop_id
-    product_filtered_result: Dict[str, Any] = deepcopy(none_filtered_product)
-    if eop_id is not None:
-        for k, v in result.items():
-            if eop_id not in k:
-                product_filtered_result.pop(k)
+    product_filtered_result = _filter_history_result(result, eop_id)
 
     if len(product_filtered_result) == 0:
         return None

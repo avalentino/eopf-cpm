@@ -141,41 +141,10 @@ class AnyPath:
             self._fs = s3fs.S3FileSystem(**kwargs)
 
         elif protocol == "reference":
-            if self._parent is None:
-                source_fs = fsspec.filesystem("file")
-                source_url = make_path_posix(path)
-                path = ""
-            else:
-                source_fs = self._parent.filesystem
-                source_url = self._parent.path
-            if "fo" in kwargs:
-                fo = kwargs.pop("fo")
-            else:
-                fo = source_fs.open(source_url, mode="rb")
-            self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **kwargs)
+            path = self._init_reference_fs(path, **kwargs)
 
         elif protocol == "zip":
-            if self._parent is None:
-                source_fs = fsspec.filesystem("file")
-                source_url = make_path_posix(path)
-            else:
-                source_fs = self._parent.filesystem
-                source_url = self._parent.path
-
-            if source_fs.isfile(source_url):
-                # Open archive
-                self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url))
-                path = ""
-                if self._trim_archive_component:
-                    path = self._get_archive_component()
-            else:
-                # missing file coming from source filesystem: we expose source filesystem
-                path = source_url
-                self._fs = source_fs
-                if self._parent is not None:
-                    # collapse one level
-                    next_parent = self._parent.parent
-                    self._parent = next_parent
+            path = self._init_zip_fs(path)
 
         elif protocol == "local":
             path = make_path_posix(path)
@@ -190,6 +159,44 @@ class AnyPath:
 
         # remove trailing / etc
         self._path: str = self._clean_path(path)
+
+    def _init_zip_fs(self, path: str) -> str:
+        if self._parent is None:
+            source_fs = fsspec.filesystem("file")
+            source_url = make_path_posix(path)
+        else:
+            source_fs = self._parent.filesystem
+            source_url = self._parent.path
+        if source_fs.isfile(source_url):
+            # Open archive
+            self._fs = fsspec.filesystem("zip", fo=source_fs.open(source_url))
+            path = ""
+            if self._trim_archive_component:
+                path = self._get_archive_component()
+        else:
+            # missing file coming from source filesystem: we expose source filesystem
+            path = source_url
+            self._fs = source_fs
+            if self._parent is not None:
+                # collapse one level
+                next_parent = self._parent.parent
+                self._parent = next_parent
+        return path
+
+    def _init_reference_fs(self, path: str, **kwargs: dict[str, Any]) -> str:
+        if self._parent is None:
+            source_fs = fsspec.filesystem("file")
+            source_url = make_path_posix(path)
+            path = ""
+        else:
+            source_fs = self._parent.filesystem
+            source_url = self._parent.path
+        if "fo" in kwargs:
+            fo = kwargs.pop("fo")
+        else:
+            fo = source_fs.open(source_url, mode="rb")
+        self._fs = ReferenceFileSystem(fo=fo, fs=source_fs, **kwargs)
+        return path
 
     def _clean_path(self, path: str) -> str:
         """

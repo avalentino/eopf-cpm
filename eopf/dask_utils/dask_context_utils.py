@@ -73,11 +73,7 @@ def init_from_eo_configuration() -> DaskContext:
             cluster_config[c.replace("dask_context__cluster_config__", "")] = getattr(conf, c)
         elif c.startswith("dask_context__client_config__"):
             client_config[c.replace("dask_context__client_config__", "")] = getattr(conf, c)
-
-    for c in conf.param_list_available:
-        if c.startswith("dask_context__client_config__"):
-            client_config[c.replace("dask_context__client_config__", "")] = getattr(conf, c)
-        if c == "dask_context__performance_report_file":
+        elif c == "dask_context__performance_report_file":
             performance_report_file = getattr(conf, c)
 
     if len(auth_config) > 0:

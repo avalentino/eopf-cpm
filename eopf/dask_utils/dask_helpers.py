@@ -121,50 +121,77 @@ def wait_and_get_results(
     FutureLike objects are accepted
 
     """
-    logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
+
     indexed_futures = dict(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
     real_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, Future)}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, FutureLike)}
-    has_failure = False
-
-    # Process real Dask Futures as they complete
+    # No real found
     if len(real_futures) != 0:
-        timeout = kwargs.pop("timeout", EOConfiguration()["dask_utils__timeout"])
         client = get_distributed_client()
-        if client is not None:
-            for future in as_completed(real_futures.values(), timeout=timeout):
-                index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
-                if isinstance(index, int) and int is not None:
-                    try:
-                        results[index] = future.result()
-                        del real_futures[index]
-                    except CancelledError as e:
-                        logger.warning(f"Task {future} has been cancelled : {e}")
-                        has_failure = True
-                    except TimeoutError as e:
-                        logger.warning(f"Task {future} is in timeout : {e}")
-                        has_failure = True
-                    except Exception as e:
-                        logger.warning(f"Task {future} is in error : {e}")
-                        if cancel_at_first_error:
-                            client.cancel(real_futures)
-                        has_failure = True
-            gc.collect()
-        else:
+        if client is None:
             raise DaskComputingError("Dask future computation requested but no Client available !!!!")
+        _wait_and_get_results_dask(client, real_futures, results, cancel_at_first_error, **kwargs)
 
-    if has_failure:
-        raise DaskComputingError(f"Error occurred during dask computation on {futures}")
-
-    # Process FakeFutures (already done)
+    # Process FakeFutures (already done in essence)
     for index, future in fake_futures.items():
         results[index] = future.result()
         gc.collect()
 
     return results  # Returns results in correct order
+
+
+def _wait_and_get_results_dask(
+    client: Client,
+    real_futures: dict[int, Future],
+    results: list[Any],
+    cancel_at_first_error: Optional[bool] = True,
+    **kwargs: Any,
+) -> None:
+    """
+    Wait and get result on real dask futures
+
+    Parameters
+    ----------
+    real_futures : dict[idx, futures] index is kept to return results in the same order as input
+    results : results to fill
+    cancel_at_first_error : Cancel everything at first error
+    kwargs : Any kwars ( timeout etc)
+
+    Returns
+    -------
+    None as results is filled
+    """
+    logger = EOLogging().get_logger("eopf.daskconfig.dask_utils.wait_and_get")
+    has_failure = False
+
+    # Process real Dask Futures as they complete
+    timeout = kwargs.pop("timeout", EOConfiguration()["dask_utils__timeout"])
+
+    for future in as_completed(real_futures.values(), timeout=timeout):
+        try:
+            index = next(i for i, f in real_futures.items() if f == future)  # Find correct index
+            try:
+                results[index] = future.result()
+                del real_futures[index]
+            except CancelledError as e:
+                logger.warning(f"Task {future} has been cancelled : {e}")
+                has_failure = True
+            except TimeoutError as e:
+                logger.warning(f"Task {future} is in timeout : {e}")
+                has_failure = True
+            except Exception as e:
+                logger.warning(f"Task {future} is in error : {e}")
+                if cancel_at_first_error:
+                    client.cancel(real_futures)
+                has_failure = True
+        except StopIteration as e:
+            raise DaskComputingError(f"Can't find {future} in the list of real_futures") from e
+    gc.collect()
+    if has_failure:
+        raise DaskComputingError(f"Error occurred during dask computation on {real_futures}")
 
 
 def cancel_futures(

@@ -285,13 +285,13 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         level: int,
         detailed: bool,
     ) -> None:
-        style = Style()
+
         if isinstance(group, tuple):
             group = group[1]
         if not isinstance(group, EOGroup):
             return
 
-        fill, pre = EOObject._compute_tree_indents(continues)
+        _, pre = EOObject._compute_tree_indents(continues)
 
         if group.is_root:
             buffer.append(f"{pre}{group.name}")
@@ -300,16 +300,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         # Do we print the attributes in case of detailed ?
         if detailed:
-            if len(group.attrs) != 0:
-                if len(group._variables) != 0 or len(group._groups) != 0:
-                    buffer.append(f"{fill}{style.cont}Attributes:")
-                else:
-                    buffer.append(f"{fill}{style.end}Attributes:")
-                pretty_attrs = pprint.pformat(group.attrs)
-                if len(group._variables) != 0 or len(group._groups) != 0:
-                    buffer.extend([f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()])
-                else:
-                    buffer.extend([f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()])
+            EOGroup._print_details(buffer, group, continues)
         level += 1
 
         for var, last in is_last(group._variables.values()):
@@ -317,6 +308,24 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
         for grp, last in is_last(group._groups.values()):
             self._print_tree_structure(buffer, grp, continues + (not last,), level, detailed)
+
+    @staticmethod
+    def _print_details(buffer: List[str], group: "EOGroup", continues: tuple[bool, ...]) -> None:
+        # No attrs -> don't add anything
+        if len(group.attrs) == 0:
+            return
+
+        style = Style()
+        fill, _ = EOObject._compute_tree_indents(continues)
+        if len(group._variables) != 0 or len(group._groups) != 0:
+            buffer.append(f"{fill}{style.cont}Attributes:")
+        else:
+            buffer.append(f"{fill}{style.end}Attributes:")
+        pretty_attrs = pprint.pformat(group.attrs)
+        if len(group._variables) != 0 or len(group._groups) != 0:
+            buffer.extend([f"{fill}{style.vertical}{line}" for line in pretty_attrs.splitlines()])
+        else:
+            buffer.extend([f"{fill}{style.empty}{line}" for line in pretty_attrs.splitlines()])
 
     def to_product(self) -> "EOProduct":
         """Convert this group to a product

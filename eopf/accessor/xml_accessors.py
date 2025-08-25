@@ -1587,6 +1587,9 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
         if self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
 
+        if self._target_type["name"] == "float64":
+            return lambda x: np.float64(x.text)
+
         if self._target_type["name"] == "int32":
             return lambda x: np.int32(x.text)  # type: ignore
 
@@ -1774,6 +1777,9 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
         if self._target_type["name"] == "float32":
             return lambda x: np.float32(x.text)
+
+        if self._target_type["name"] == "float64":
+            return lambda x: np.float64(x.text)
 
         if self._target_type["name"] == "int32":
             return lambda x: np.int32(x.text)  # type: ignore

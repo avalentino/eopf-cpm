@@ -5889,7 +5889,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "sea-ice concentration for 20Hz Ku band, derived from the global sea ice concentration interim climate data record, release 3, produced and delivered by OSI SAF (product identifier = OSI-430-a)",
+                    "long_name": "sea-ice concentration for 20Hz Ku band, derived from the global sea ice concentration interim climate data record, release 3, produced and delivered by OSI SAF (product identifier is OSI-430-a)",
                     "units": "percent"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6140,10 +6140,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from OCOG/ICE-1 retracker for 20Hz C band",
+                    "long_name": "corrected backscatter coefficient from OCOG/ICE-1 retracker for 20Hz C band; Bamber 1994 DOI: 10.1080/01431169408954125; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "comment": "OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125).. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)"
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6170,10 +6169,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected ocog backscatter coefficient from OCOG/ICE-1 retracker: 20 Hz Ku band",
+                    "long_name": "corrected ocog backscatter coefficient from OCOG/ICE-1 retracker for 20Hz Ku band; Bamber 1994 DOI: 10.1080/01431169408954125; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "comment": "OCOG/ICE-1 retracker (Bamber, 1994, DOI: 10.1080/01431169408954125).. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)"
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6200,10 +6198,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from retrackers dedicated to sea ice: 20 Hz Ku band",
+                    "long_name": "corrected backscatter coefficient from retrackers dedicated to sea ice for 20Hz Ku band; SAR mode; over leads: Giles retracking method; over floes and open ocean: first maximum retracker; Tilling et al. (2018) DOI: 10.1016/j.asr.2017.10.051; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "comment": "SAR mode, backscatter coefficient from sea ice retrackers. Over leads: Giles retracking method. Over floes and open ocean: a threshold first maximum retracker. More information about these sea ice retrackers is available in Tilling et al. (2018), DOI: 10.1016/j.asr.2017.10.051 . Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku) and internal calibration correction (sig0_cal_20_ku)"
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6230,11 +6227,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker: 1 Hz C band",
+                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker for 1Hz C band; LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_01_c",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6261,11 +6256,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient derived from SAMOSA ocean retracker: 1 Hz Ku band",
+                    "long_name": "corrected backscatter coefficient derived from SAMOSA ocean retracker for 1Hz Ku band; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036); instrumental corrections included: AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_01_ku",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6292,11 +6285,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker: 1 Hz PLRM Ku band",
+                    "long_name": "corrected backscatter coefficient derived from MLE4 Brown retracker for 1Hz PLRM Ku band; pseudo-LRM only; Amarouche et al. 2004 DOI:  10.1080/01490410490465210; instrumental corrections included: AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_01_plrm_ku",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : AGC instrumental errors correction, internal calibration correction, modeled instrumental errors correction, atmospheric attenuation correction and system bias."
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6323,11 +6314,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker: 20 Hz C band",
+                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker for 20Hz C band; LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c), atmospheric attenuation correction (atm_cor_sig0_01_c) and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_20_c",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_c), internal calibration correction (sig0_cal_20_c), modeled instrumental errors correction (mod_instr_cor_sig0_01_c), atmospheric attenuation correction (atm_cor_sig0_01_c) and system bias."
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6354,11 +6343,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from SAMOSA ocean retracker: 20 Hz Ku band",
+                    "long_name": "corrected backscatter coefficient from SAMOSA ocean retracker for 20Hz Ku band; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku), atmospheric attenuation correction (atm_cor_sig0_01_ku) and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_20_ku",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_ku), internal calibration correction (sig0_cal_20_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_ku), atmospheric attenuation correction (atm_cor_sig0_01_ku) and system bias (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6385,11 +6372,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker: 20 Hz PLRM Ku band",
+                    "long_name": "corrected backscatter coefficient from MLE4 Brown retracker for 20Hz PLRM Ku band; pseudo-LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: AGC instrumental errors correction (agc_cor_20_plrm_ku), internal calibration correction (sig0_cal_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm_ku), atmospheric attenuation correction (atm_cor_sig0_01_plrm_ku) and system bias",
                     "units": "dB",
-                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave",
-                    "quality_flag": "sig0_water_qual_20_plrm_ku",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : AGC instrumental errors correction (agc_cor_20_plrm_ku), internal calibration correction (sig0_cal_20_plrm_ku), modeled instrumental errors correction (mod_instr_cor_sig0_01_plrm_ku), atmospheric attenuation correction (atm_cor_sig0_01_plrm_ku) and system bias"
+                    "standard_name": "surface_backwards_scattering_coefficient_of_radar_wave"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6415,10 +6400,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the backscatter coefficient for 1Hz C band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6442,10 +6425,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the backscatter coefficient for 1Hz Ku band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6469,10 +6450,8 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' backscatter coefficient: 1 Hz PLRM Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "dtype": "|i1",
+                    "long_name": "number of valid points used to compute the backscatter coefficient for 1Hz PLRM Ku band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6496,11 +6475,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz C band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker for 1Hz C band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "good bad",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6524,11 +6502,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean/coastal retracker: 1 Hz Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean coastal retracker for 1Hz Ku band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "good bad",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6552,11 +6529,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 1 Hz PLRM Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker for 1Hz PLRM Ku band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; pseudo-LRM only; Amarouche et al. (2004) DOI: 10.1080/01490410490465210",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "good bad",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6580,11 +6556,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz C band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker for 20Hz C band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; LRM only; Amarouche et al. (2004) DOI: 10.1080/01490410490465210",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6608,11 +6583,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean/coastal retracker: 20 Hz Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from SAMOSA ocean coastal retracker for 20Hz Ku band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate (for measurements acquired in LRM during early commissioning phase, the MLE4 Brown retracker is used, Amarouche et al., 2004, DOI:  10.1080/01490410490465210)"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6636,11 +6610,10 @@
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
-                    "dtype": "|u1",
-                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker: 20 Hz PLRM Ku band",
+                    "dtype": "|i1",
+                    "long_name": "quality flag for the backscatter coefficient from MLE4 Brown retracker for 20 Hz PLRM Ku band, indicating the use of the 20Hz estimate of the backscatter coefficient in the computation of 1Hz estimate; pseudo-LRM only; Amarouche et al. (2004) DOI: 10.1080/01490410490465210",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "Pseudo-LRM only:  MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

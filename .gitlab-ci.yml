@@ -11,6 +11,7 @@ default:
 
 stages:
   - test
+  - asgard
   - sonarqube-runner
   - sonar-quality-gate
   - build
@@ -326,6 +327,22 @@ spell-check:
       - docs/build/spelling
     expire_in: 1 week
     when: always
+
+#############################################
+########## TEST INSTALL ASGARD   ############
+#############################################
+
+install-asgard:
+  stage: asgard
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .
+    - pip install asgard-eopf
+    - pip check
+
+
+
+
 
 #############################################
 ############# BUILD SECTION #################

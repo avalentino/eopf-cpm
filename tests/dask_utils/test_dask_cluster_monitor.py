@@ -3,8 +3,8 @@ import time
 import dask.array as da
 import pytest
 
-from eopf.daskconfig import ClusterType, DaskContext, dask_utils
-from eopf.daskconfig.dask_cluster_monitor import ClusterState, DaskClusterMonitor
+from eopf.dask_utils import ClusterType, DaskContext, dask_helpers
+from eopf.dask_utils.dask_cluster_monitor import ClusterState, DaskClusterMonitor
 
 
 @pytest.fixture
@@ -27,9 +27,9 @@ def dask_local():
 def test_nominal(dask_local):
     monitor = DaskClusterMonitor()
     monitor.check()
-    fufut = dask_utils.compute(da.random.randint(0, 100, size=(500, 500), chunks=(125, 125)))
+    fufut = dask_helpers.compute(da.random.randint(0, 100, size=(500, 500), chunks=(125, 125)))
     assert monitor.check() == ClusterState.RUNNING
-    dask_utils.wait_and_get_results(fufut)
+    dask_helpers.wait_and_get_results(fufut)
     assert monitor.check() == ClusterState.RUNNING
 
 
@@ -37,7 +37,7 @@ def test_nominal(dask_local):
 def test_failures(dask_local):
     monitor = DaskClusterMonitor(grace_period=15)
     monitor.check()
-    fufut = dask_utils.compute(da.random.randint(0, 100, size=(500000, 500000), chunks=(125000, 125000)))
+    fufut = dask_helpers.compute(da.random.randint(0, 100, size=(500000, 500000), chunks=(125000, 125000)))
     assert monitor.check() == ClusterState.RUNNING
     found = False
     for i in range(600):
@@ -46,5 +46,5 @@ def test_failures(dask_local):
             found = True
             break
         time.sleep(1)
-    dask_utils.cancel_futures(fufut)
+    dask_helpers.cancel_futures(fufut)
     assert found

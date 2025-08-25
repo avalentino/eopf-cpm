@@ -1,13 +1,37 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+dask_cluster_monitor.py
+
+cluster state monitor
+
+"""
 import time
 from enum import Flag, auto
 from typing import Any, Dict, Mapping
 
 from eopf import EOLogging
 from eopf.common.type_utils import format_bytes
-from eopf.daskconfig import dask_utils
+from eopf.dask_utils import dask_helpers
 
 
 class ClusterState(Flag):
+    """
+    State flag enum
+    """
+
     RUNNING = auto()
     PAUSED = auto()
     STUCK_SPILL = auto()
@@ -19,6 +43,9 @@ class ClusterState(Flag):
 
 
 class DaskClusterMonitor:
+    """
+    Cluster monitor implementation
+    """
 
     def __init__(
         self,
@@ -27,8 +54,17 @@ class DaskClusterMonitor:
         max_cpu_threshold: int = 95,
         idle_threshold: int = 5,
     ) -> None:
-        self._logger = EOLogging().get_logger("eopf.daskconfig.dask_cluster_monitor")
-        dask_client = dask_utils.get_distributed_client()
+        """
+        constructor
+        Parameters
+        ----------
+        grace_period : period to ignore state before reporting it to active
+        memory_threshold : threshold to consider over ram usage
+        max_cpu_threshold : max cpu to consider over cpu usage
+        idle_threshold : threshold to declare worker idle stuck
+        """
+        self._logger = EOLogging().get_logger("eopf.dask_utils.dask_cluster_monitor")
+        dask_client = dask_helpers.get_distributed_client()
         if dask_client is None:
             self._logger.info("No distributed client found, nothing to monitor")
         self._dask_client = dask_client
@@ -39,7 +75,13 @@ class DaskClusterMonitor:
         self._cluster_state_log: Dict[ClusterState, float] = {}
 
     def check(self) -> ClusterState:
+        """
+        Check the current status of the cluster
+        Returns
+        -------
+        The current status
 
+        """
         # if client is none, we are not in a dask env
         if self._dask_client is None:
             return self._update_cluster_state(ClusterState.OFFLINE, 0)
@@ -49,7 +91,7 @@ class DaskClusterMonitor:
             self._logger.warning("Dask client is not in a running state !!!!")
 
         # Check failures on scheduler
-        failures = self._get_failures()
+        failures = self.get_failures()
         if len(failures) != 0:
             self._logger.warning(f"Found error in tasks : {failures}")
             return self._update_cluster_state(ClusterState.FAILURES, 0)
@@ -77,7 +119,18 @@ class DaskClusterMonitor:
         return self._update_cluster_state(status, self._grace_period)
 
     def _update_cluster_state(self, new_state: ClusterState, grace_period: int) -> ClusterState:
+        """
+        Internal routine to update the state
 
+        Parameters
+        ----------
+        new_state
+        grace_period
+
+        Returns
+        -------
+
+        """
         # Add new states with current time
         for state in ClusterState:
             if state in new_state and state not in self._cluster_state_log:
@@ -94,7 +147,7 @@ class DaskClusterMonitor:
             final_state &= ~ClusterState.RUNNING
         return final_state
 
-    def _get_failures(self) -> list[Any]:
+    def get_failures(self) -> list[Any]:
         """
         Get the list of failed tasks from the scheduler
 
@@ -109,6 +162,13 @@ class DaskClusterMonitor:
         return []
 
     def _get_worker_snapshot(self) -> Mapping[str, Any]:
+        """
+        Dask worker infos adapter pattern
+
+        Returns
+        -------
+        The worker infos concatenated
+        """
         snapshot = {}
 
         if self._dask_client is not None:
@@ -132,6 +192,19 @@ class DaskClusterMonitor:
         return snapshot
 
     def _check_stuck_spilling_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        """
+        Detect stuck workers in spill
+
+        Parameters
+        ----------
+        snapshot : workers info
+        prev_status : previous state
+
+        Returns
+        -------
+        New state
+
+        """
         stucks = []
 
         for addr, stats in snapshot.items():
@@ -149,6 +222,18 @@ class DaskClusterMonitor:
         return prev_status
 
     def _check_high_cpu_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        """
+        Detect high cpu workers
+
+        Parameters
+        ----------
+        snapshot: workers  info
+        prev_status: previous state
+
+        Returns
+        -------
+        New state
+        """
         highs = []
 
         for addr, stats in snapshot.items():
@@ -162,6 +247,18 @@ class DaskClusterMonitor:
         return prev_status
 
     def _check_paused_workers(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        """
+        Detect paused workers
+
+        Parameters
+        ----------
+        snapshot: workers  info
+        prev_status: previous state
+
+        Returns
+        -------
+        New state
+        """
         paused = []
         for addr, stats in snapshot.items():
             if stats["status"] == "paused":
@@ -172,6 +269,18 @@ class DaskClusterMonitor:
         return prev_status
 
     def _check_high_memory_usage(self, snapshot: Mapping[str, Any], prev_status: ClusterState) -> ClusterState:
+        """
+        Detect high memory usage on workers
+
+        Parameters
+        ----------
+        snapshot
+        prev_status
+
+        Returns
+        -------
+
+        """
         high_mem_workers = []
         for addr, stats in snapshot.items():
             mem_pct = stats.get("memory_ratio", 0)

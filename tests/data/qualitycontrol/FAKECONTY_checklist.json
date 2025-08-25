@@ -1,6 +1,6 @@
 {
-    "id": "FAKECONTY",
-    "version": "01.00.00",
-    "product_type": "FAKECONTY",
-    "inspection_list": []
+  "identifier": "FAKECONTY",
+  "version": "01.00.00",
+  "product_type": "FAKECONTY",
+  "inspection_list": []
 }

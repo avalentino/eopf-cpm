@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+json_utils.py
+
+json format utilities to centralize calls
+
+"""
+from json import JSONDecodeError, dumps, loads
 from numbers import Number
 from typing import Any, Mapping
 
@@ -53,8 +60,6 @@ def decode_attr(attr: Any) -> Any:
     Any
         the attribute
     """
-    from json import JSONDecodeError, loads
-
     try:
         new_attrs = loads(attr)
     except (JSONDecodeError, TypeError):
@@ -76,7 +81,7 @@ def encode_all_attrs(attrs_map: Mapping[str, Any]) -> dict[str, Any]:
     Any
         either the attributes as json or the attributes as received
     """
-    conv_attr = dict()
+    conv_attr = {}
     for attr, attr_value in attrs_map.items():
         attr_value = encode_attr(attr_value)
         if attr not in RESTRICTED_ATTRS:
@@ -98,10 +103,8 @@ def encode_attr(attr: Any) -> Any:
     Any
         either the attributes as json or the attributes as received
     """
-    from json import dumps
-
     attr = convert_to_native_python_type(attr)
-    if isinstance(attr, str) or isinstance(attr, Number):
+    if isinstance(attr, (str, Number)):
         return attr
     if isinstance(attr, xarray.DataArray):
         return attr.to_numpy()

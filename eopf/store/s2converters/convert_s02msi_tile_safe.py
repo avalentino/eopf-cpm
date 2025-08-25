@@ -1,3 +1,17 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 """
 Convert a S2 MSI SAFE Tile to Zarr.
 
@@ -37,9 +51,9 @@ DEFAULT_CHUNK_SIZE: dict[ResolutionType | int, int] = {
     60: 305,
 }
 
-to_geojson = ToGeoJson()._format
-to_bbox = ToBbox()._format
-to_list_str = ToListStr()._format
+to_geojson = ToGeoJson().format
+to_bbox = ToBbox().format
+to_list_str = ToListStr().format
 
 
 ProductLevelType = Literal["L1C", "L2A"]
@@ -458,8 +472,7 @@ class AccessorXML:
         allfound = self.findall(path)
         if allfound is None or len(allfound) == 0:
             return "N/A"
-        else:
-            return allfound[0].text
+        return allfound[0].text
 
     def findoneattr(self, path: str) -> Any:
         """
@@ -626,13 +639,12 @@ def guess_product_level(safe_path: Path) -> Literal["L1C", "L2A"]:
     """
     if "MSIL1C" in safe_path.stem:
         return "L1C"
-    elif "MSIL2A" in safe_path.stem:
+    if "MSIL2A" in safe_path.stem:
         return "L2A"
-    else:
-        raise ValueError(
-            "Cannot guess product level from SAFE path (neither L1C nor L2A). "
-            "Try to provide an argument for the 'product_level parameter",
-        )
+    raise ValueError(
+        "Cannot guess product level from SAFE path (neither L1C nor L2A). "
+        "Try to provide an argument for the 'product_level parameter",
+    )
 
 
 def read_product_granule_metadata(safe_path: Path, *, band_dim_name: str = "band") -> xr.Dataset:
@@ -700,7 +712,7 @@ def load_meteo_data(safe_path: Path, filename: str) -> xr.Dataset:
     # Assumes that the glob will return only one subfolder
     glob = f"GRANULE/*/AUX_DATA/{filename}"
     path = glob_unique_result(safe_path, glob)
-    xds = xr.load_dataset(path, engine="cfgrib", backend_kwargs=dict(indexpath="", errors="ignore"))
+    xds = xr.load_dataset(path, engine="cfgrib", backend_kwargs={"indexpath": "", "errors": "ignore"})
 
     # Cleanup created idx (should not be needed if the ifx file is not persisted in the first place.)
     glob_idx = f"GRANULE/*/AUX_DATA/{filename}*.idx"
@@ -857,7 +869,7 @@ def read_product_raster_data(
     product_level: str,
     eo_band_metadata: list[dict[str, Any]],
     perform_bitpacking: bool = True,
-    default_chunks: Any = DEFAULT_CHUNKS,
+    default_chunks: Any = None,
 ) -> DataTree:
     """
     Read Product Raster Data
@@ -870,6 +882,7 @@ def read_product_raster_data(
 
     Parameters
     ----------
+    default_chunks
     safe_path
         Path to a S2MSI SAFE folder, L1C or L2A
     product_level
@@ -889,6 +902,8 @@ def read_product_raster_data(
     NotImplementedError
         If a band name is not supported, when iterating over the found ``.jp2`` files.
     """
+    if default_chunks is None:
+        default_chunks = DEFAULT_CHUNKS
     root_xdt = DataTree()
     resolution: ResolutionType | int
     band_name_to_wavelength = {v["name"]: v["center_wavelength"] for v in eo_band_metadata}
@@ -1094,7 +1109,7 @@ def _read_product_raster_data_l2a(
                     resolution=resolution,
                     default_chunks=default_chunks,
                 ).isel(band=0, drop=True)
-                raster.attrs.update(dict(long_name=long_name))
+                raster.attrs.update({"long_name": long_name})
                 root_xdt[str(pr.vim)] = raster
             elif band_name in ("lcm", "wbi", "snc"):
                 code_to_long_name = {
@@ -1119,7 +1134,7 @@ def _read_product_raster_data_l2a(
                     .isel(band=0, drop=True)
                     .astype(np.uint8)
                 )
-                raster.attrs.update(dict(long_name=long_name))
+                raster.attrs.update({"long_name": long_name})
                 root_xdt[code_to_path[band_name]] = raster
             else:
                 message = f"Band name not supported ({band_name}) ({product_level=})"
@@ -1156,7 +1171,7 @@ def _read_product_raster_data_l1c(
                 band_name=band_name,
                 default_chunks=default_chunks,
             ).astype(np.uint8)
-            raster.attrs.update(dict(long_name=long_name))
+            raster.attrs.update({"long_name": long_name})
             root_xdt[
                 str(S02MSITileZarrPathRenderer(resolution=get_band_name_to_resolution_mapping(band_name)).tci_l1c)
             ] = raster
@@ -1232,6 +1247,7 @@ def open_raster(
 
     Parameters
     ----------
+    default_chunks
     band_file_path
         Band File Path
     remove_encoding, optional
@@ -1358,11 +1374,11 @@ def read_product_metadata(safe_path: Path, *, band_dim_name: str = "band") -> S2
     band_info_dict = {
         el.attrs["bandId"]: {
             "resolution": int(el.RESOLUTION.string),
-            "wavelength_min": dict(value=int(el.MIN.string), units=el.MIN.attrs["unit"]),
-            "wavelength_max": dict(value=int(el.MAX.string), units=el.MAX.attrs["unit"]),
-            "wavelength_central": dict(value=float(el.CENTRAL.string), units=el.CENTRAL.attrs["unit"]),
-            "spectral_response_step": dict(value=int(el.STEP.string), units=el.STEP.attrs["unit"]),
-            "spectral_response_values": (el.VALUES.string),
+            "wavelength_min": {"value": int(el.MIN.string), "units": el.MIN.attrs["unit"]},
+            "wavelength_max": {"value": int(el.MAX.string), "units": el.MAX.attrs["unit"]},
+            "wavelength_central": {"value": float(el.CENTRAL.string), "units": el.CENTRAL.attrs["unit"]},
+            "spectral_response_step": {"value": int(el.STEP.string), "units": el.STEP.attrs["unit"]},
+            "spectral_response_values": el.VALUES.string,
             "physical_band": el.attrs["physicalBand"],
             "band_id": el.attrs["bandId"],
         }
@@ -1404,21 +1420,21 @@ def read_product_metadata(safe_path: Path, *, band_dim_name: str = "band") -> S2
 
     gri_filename_list = [str(el.string) for el in soup.GRI_List.findAll("GRI_FILENAME")]
 
-    dictionary = dict(
-        quantification_value=quantification_value,
-        sensing_start_time=sensing_start_time,
-        sensing_stop_time=sensing_stop_time,
-        orbit_direction=orbit_direction,
-        orbit_number=orbit_number,
-        generation_time=generation_time,
-        processing_baseline=processing_baseline,
-        gipp_filename_abca=gipp_filename_abca,
-        gipp_filename_abca_version=gipp_filename_abca_version,
-        gri_filename_list=gri_filename_list,
-        product_uri=str(product_uri),
-        datatake_type=datatake_type,
-        bands=bands,
-    )
+    dictionary = {
+        "quantification_value": quantification_value,
+        "sensing_start_time": sensing_start_time,
+        "sensing_stop_time": sensing_stop_time,
+        "orbit_direction": orbit_direction,
+        "orbit_number": orbit_number,
+        "generation_time": generation_time,
+        "processing_baseline": processing_baseline,
+        "gipp_filename_abca": gipp_filename_abca,
+        "gipp_filename_abca_version": gipp_filename_abca_version,
+        "gri_filename_list": gri_filename_list,
+        "product_uri": str(product_uri),
+        "datatake_type": datatake_type,
+        "bands": bands,
+    }
     return dictionary
 
 
@@ -1478,13 +1494,13 @@ def read_product_datastrip_metadata(safe_path: Path) -> dict[str, Any]:
     datastrip_sensing_start = soup.DATASTRIP_SENSING_START.string
     datastrip_sensing_stop = soup.DATASTRIP_SENSING_STOP.string
 
-    return dict(
-        gri_refined_product=gri_refined_product,
-        ecmwf_data_ref=ecmwf_data_ref,
-        cams_data_ref=cams_data_ref,
-        datastrip_sensing_start=datastrip_sensing_start,
-        datastrip_sensing_stop=datastrip_sensing_stop,
-    )
+    return {
+        "gri_refined_product": gri_refined_product,
+        "ecmwf_data_ref": ecmwf_data_ref,
+        "cams_data_ref": cams_data_ref,
+        "datastrip_sensing_start": datastrip_sensing_start,
+        "datastrip_sensing_stop": datastrip_sensing_stop,
+    }
 
 
 def load_granule_metadata(safe_path: Path) -> BeautifulSoup:
@@ -1771,13 +1787,13 @@ def enrich_metadata(soup: BeautifulSoup) -> xr.Dataset:
         ],
         dim="band",
     )
-    mean_inc_ang_xda = mean_inc_ang_xds.to_array(dim="angle").assign_coords(dict(angle=["zenith", "azimuth"]))
+    mean_inc_ang_xda = mean_inc_ang_xds.to_array(dim="angle").assign_coords({"angle": ["zenith", "azimuth"]})
     # Same for zenith and azimuth, one dict with unit: deg
     mean_inc_ang_xda.attrs.update(soup.Mean_Viewing_Incidence_Angle.AZIMUTH_ANGLE.attrs)
 
     # Mean Sun Angles
     mean_sun_ang_xds = xr.Dataset({k.lower(): float(soup.Mean_Sun_Angle.find(k).string) for k in angles_names})
-    mean_sun_ang_xda = mean_sun_ang_xds.to_array(dim="angle").assign_coords(dict(angle=["zenith", "azimuth"]))
+    mean_sun_ang_xda = mean_sun_ang_xds.to_array(dim="angle").assign_coords({"angle": ["zenith", "azimuth"]})
     # Same for zenith and azimuth, one dict with unit: deg
     mean_sun_ang_xda.attrs.update(soup.Mean_Sun_Angle.AZIMUTH_ANGLE.attrs)
 
@@ -2374,7 +2390,7 @@ def render_other_metadata(accessor_xml: AccessorXML, *, product_level: str, part
         (
             "reflectance_correction_factor_from_" "the_Sun-Earth_distance_variation_computed_using_the_acquisition_date"
         ): float(
-            findone("n1:General_Info/Product_Image_Characteristics/" "Reflectance_Conversion/U"),
+            findone("n1:General_Info/Product_Image_Characteristics/Reflectance_Conversion/U"),
         ),
         "percentage_of_degraded_MSI_data": float(
             findone("n1:Quality_Indicators_Info/Technical_Quality_Assessment/DEGRADED_MSI_DATA_PERCENTAGE"),

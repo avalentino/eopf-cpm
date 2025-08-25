@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+xml_formatters.py
+
+WML data formatters
+
+"""
 from re import match
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -70,14 +76,16 @@ class ToDatetime(EOAbstractXMLFormatter):
                     return date_utils.stac_iso8601(
                         date_utils.middle_date(date_utils.force_utc_iso8601(start), date_utils.force_utc_iso8601(stop)),
                     )
-                else:
-                    self._logger.warning("datetime: empty text, can not compute middle time")
-
+                self._logger.warning("datetime: empty text, can not compute middle time")
         self._logger.warning("datetime: tag not found, can not compute middle time")
         return None
 
 
 class ToBands(EOAbstractXMLFormatter):
+    """
+    Format to list of bands
+    """
+
     name = "to_bands"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
@@ -122,13 +130,11 @@ class ToPosList(EOAbstractXMLFormatter):
                         return f"POLYGON(({match_list}))"
                     if xpath_input[0].text is not None:
                         return xpath_input[0].text
-                    else:
-                        ret = ""
-                        for val in xpath_input[0].values():
-                            ret = ret + " " + str(val)
-                        return ret[1:]
-                else:
-                    return ",".join([elt.text for elt in xpath_input])
+                    ret = ""
+                    for val in xpath_input[0].values():
+                        ret = ret + " " + str(val)
+                    return ret[1:]
+                return ",".join([elt.text for elt in xpath_input])
 
             if isinstance(xpath_input[0], lxml.etree._ElementUnicodeResult):
                 # When accessing xml attributes (with @), the object returned is a list with the attribute
@@ -139,6 +145,10 @@ class ToPosList(EOAbstractXMLFormatter):
 
 
 class ToDetectors(EOAbstractXMLFormatter):
+    """
+    Format the xml list of detectors
+    """
+
     name = "to_detectors"
 
     def _format(self, xpath_input: List[lxml.etree._Element]) -> List[str]:
@@ -154,6 +164,10 @@ class ToDetectors(EOAbstractXMLFormatter):
 
 
 class ToMean(EOAbstractListValuesFormatter):
+    """
+    Compute the mean
+    """
+
     name = "to_mean"
 
     def _format(self, xpath_input: List[str]) -> Any:
@@ -161,6 +175,10 @@ class ToMean(EOAbstractListValuesFormatter):
 
 
 class ToList(EOAbstractListValuesFormatter):
+    """
+    Format to list of values
+    """
+
     name = "to_list"
 
     def _format(self, xpath_input: List[str]) -> Any:
@@ -168,6 +186,10 @@ class ToList(EOAbstractListValuesFormatter):
 
 
 class ToListStr(EOAbstractListValuesFormatter):
+    """
+    Format to list of str values
+    """
+
     name = "to_list_str"
 
     def _format(self, xpath_input: List[str]) -> Any:
@@ -175,6 +197,10 @@ class ToListStr(EOAbstractListValuesFormatter):
 
 
 class ToListFloat(EOAbstractListValuesFormatter):
+    """
+    Format to list of float values
+    """
+
     name = "to_list_float"
 
     def _format(self, xpath_input: List[str]) -> Any:
@@ -182,6 +208,10 @@ class ToListFloat(EOAbstractListValuesFormatter):
 
 
 class ToListInt(EOAbstractListValuesFormatter):
+    """
+    Format to list of int values
+    """
+
     name = "to_list_int"
 
     def _format(self, xpath_input: List[str]) -> Any:
@@ -298,6 +328,7 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
                 time = node.attrib["stop"]
                 if time == PROCESSING_HISTORY_UNKNOWN_MARKER:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+
                 else:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = time
 
@@ -469,8 +500,7 @@ class ToProductTimeliness(EOAbstractSingleValueFormatter):
         }
         if timeliness_category in to_timeliness_map:
             return to_timeliness_map[timeliness_category]
-        else:
-            return "Null"
+        return "Null"
 
 
 class ToUTMZone(EOAbstractSingleValueFormatter):
@@ -480,7 +510,6 @@ class ToUTMZone(EOAbstractSingleValueFormatter):
     name = "to_utm_zone"
 
     def _format(self, xpath_input: str) -> str:
-
         # read https://github.com/stac-extensions/product/blob/main/README.md
         # to be modified based on what is present in xml_accessors.py workaround of this accessor: TODO
         utm_zone = xpath_input.split("/")
@@ -525,8 +554,7 @@ class ToPlatform(EOAbstractSingleValueFormatter):
         """The platform's name retrived from the resulted list from XML search"""
         if isinstance(xpath_input, str) and xpath_input is not None:
             return str(xpath_input).lower()
-        else:
-            raise FormattingError("No data about stac_discovery/properties/platform")
+        raise FormattingError("No data about stac_discovery/properties/platform")
 
 
 class ToSarPolarizations(EOAbstractListValuesFormatter):
@@ -539,5 +567,4 @@ class ToSarPolarizations(EOAbstractListValuesFormatter):
         """The input parameter from this function should be a list with all polarizations"""
         if isinstance(xpath_input, list):
             return xpath_input
-        else:
-            raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")
+        raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")

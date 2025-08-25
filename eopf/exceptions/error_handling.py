@@ -1,21 +1,49 @@
-from typing import Optional
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+error_handling.py
+
+Provide an hiogher level error handler to allow errors not to stop the processing
+
+Mostly used in triggering
+
+"""
+from abc import ABC, abstractmethod
+from typing import Optional, Type
 
 from eopf import EOLogging
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 
 
-class ErrorPolicy:
+class ErrorPolicy(ABC):
+    """
+    Error policy pattern implementation
+    """
+
     def __init__(self) -> None:
         self._errors: list[Exception] = []
         self._raised_error: Optional[Exception] = None
         self._logger = EOLogging().get_logger("eopf.error_policy")
 
+    @abstractmethod
     def handle(self, exc: Exception) -> None:
-        raise NotImplementedError
+        """handle the incoming error, re raise if the policy etc ..."""
 
     def finalize(self) -> None:
         """Optionally raise if needed at end"""
-        if self.raised:
+        if self._raised_error is not None:
             raise self._raised_error
         if len(self.errors) == 0:
             return
@@ -31,8 +59,7 @@ class ErrorPolicy:
             message += f"{str(f)};"
         if has_critical:
             raise CriticalException(message, exit_code=exit_code)
-        else:
-            raise ExceptionWithExitCode(message, exit_code=exit_code)
+        raise ExceptionWithExitCode(message, exit_code=exit_code)
 
     @property
     def errors(self) -> list[Exception]:
@@ -44,6 +71,10 @@ class ErrorPolicy:
 
 
 class FailFastPolicy(ErrorPolicy):
+    """
+    FailFastPolicy : fail at any exception
+    """
+
     def handle(self, exc: Exception) -> None:
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
@@ -56,6 +87,11 @@ class FailFastPolicy(ErrorPolicy):
 
 
 class BestEffortPolicy(ErrorPolicy):
+    """
+    BestEffort : don't fail at any CPM errors (ExceptionWithExitCode derived)
+    Fail at any other exception that are not derived from ours
+    """
+
     def handle(self, exc: Exception) -> None:
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
@@ -69,6 +105,11 @@ class BestEffortPolicy(ErrorPolicy):
 
 
 class FailOnCriticalPolicy(ErrorPolicy):
+    """
+    FailOnCritical :  Fail only at CriticalException derived and any other exceptions not derived from CPM ones.
+
+    """
+
     def handle(self, exc: Exception) -> None:
         self.errors.append(exc)
         # In case it has already raised an exception we always raise the initial one
@@ -80,7 +121,7 @@ class FailOnCriticalPolicy(ErrorPolicy):
             raise exc
 
 
-ERROR_POLICY_MAPPING = {
+ERROR_POLICY_MAPPING: dict[str, Type[FailFastPolicy] | Type[FailOnCriticalPolicy] | Type[BestEffortPolicy]] = {
     "FAIL_FAST": FailFastPolicy,
     "FAIL_ON_CRITICAL": FailOnCriticalPolicy,
     "BEST_EFFORT": BestEffortPolicy,

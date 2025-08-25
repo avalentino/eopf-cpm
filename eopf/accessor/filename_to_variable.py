@@ -12,10 +12,19 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+filename_to_variable.py
+
+Accessor to transform the filename to an attribute
+
+"""
+
 import datetime
 import re
 from typing import TYPE_CHECKING, Any, Iterator, MutableMapping, NamedTuple, Optional
 
+from eopf import EOGroup
 from eopf.accessor import EOAccessor, EOAccessorFactory
 from eopf.common.constants import OpeningMode
 from eopf.common.type_utils import Chunk
@@ -98,7 +107,7 @@ class FilenameToVariableAccessor(EOAccessor):
         if not target.isdir():
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         raise NotImplementedError()
 
 
@@ -113,19 +122,12 @@ class PathToAttrAccessor(EOAccessor):
         self,
         mode: OpeningMode | str = OpeningMode.OPEN,
         chunk_sizes: Optional[Chunk] = None,
-        storage_options: dict[str, Any] = {},
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, **kwargs)
         return self
 
-    def close(self) -> None:
-        super().close()
-        self._fsmap = None
-
     def __getitem__(self, key: str) -> "EOObject":
-        from eopf.product import EOGroup
-
         self._check_node(key)
 
         paths_found = sorted(self.url.glob(key))
@@ -171,6 +173,6 @@ class PathToAttrAccessor(EOAccessor):
         if path not in ["", self.url.sep]:
             raise AccessorInvalidRequestError(f"No {path} available in {self.url}")
 
-    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] = {}) -> None:
+    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
         # this a read-only accessor
         pass

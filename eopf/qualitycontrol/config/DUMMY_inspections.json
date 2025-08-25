@@ -1,7 +1,7 @@
 {
     "quality_inspections": [
         {
-            "id": "always_true",
+            "identifier": "always_true",
             "version": "0.0.1",
             "type": "formulas",
             "thematic": "GENERAL_QUALITY",

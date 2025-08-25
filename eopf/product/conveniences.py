@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+conveniences.py
+
+convenience functions for product module
+
+"""
+
 import warnings
 from typing import TYPE_CHECKING, Any, Optional, Union
 
@@ -138,8 +145,6 @@ def get_default_file_name_no_extension(
             product_type = attributes_dict["stac_discovery"]["properties"]["eopf:type"]
         if product_type is None:
             raise StoreMissingAttr("Missing product type and product:type attributes")
-    else:
-        product_type = product_type
     start_datetime = attributes_dict_properties["start_datetime"]
     start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
         date_utils.get_datetime_from_utc(start_datetime),

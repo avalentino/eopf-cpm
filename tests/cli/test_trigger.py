@@ -31,7 +31,7 @@ from eopf.cli.cli_triggering_triggers import EOCLITriggeringTrigger
 from eopf.cli.services.kafka_server import EOKafkaServer
 from eopf.cli.services.web_server import EOWebServer
 from eopf.common.file_utils import AnyPath
-from eopf.daskconfig.dask_logging import configure_dask_logging
+from eopf.dask_utils.dask_logging import configure_dask_logging
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.conveniences import init_product

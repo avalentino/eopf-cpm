@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""
+constants.py
+
+hold the constants and enums of the project
+"""
+
 from enum import Enum
 from typing import Any
 
@@ -23,20 +30,58 @@ from eopf.common.file_utils import AnyPath
 
 
 class OpeningInfo:
-    def __init__(self, str_mode: str):
-        self.file_opening_mode: str = str_mode
+    """
+    Opening mode retainer
+    """
+
+    def __init__(self, str_mode: str) -> None:
+        """
+        OpeningInfo enum, kind of useless if using standard r,w etc
+        Parameters
+        ----------
+        str_mode
+        """
+        self._file_opening_mode: str = str_mode
+
+    def __repr__(self) -> str:
+        """
+        Representation is the opening mode str
+        Returns
+        -------
+
+        """
+        return self.file_opening_mode
+
+    @property
+    def file_opening_mode(self) -> str:
+        return self._file_opening_mode
 
 
 class OpeningMode(Enum):
-    CREATE: OpeningInfo = OpeningInfo("w")
-    CREATE_OVERWRITE: OpeningInfo = OpeningInfo("w+")
-    CREATE_NO_OVERWRITE: OpeningInfo = OpeningInfo("w-")
-    OPEN: OpeningInfo = OpeningInfo("r")
-    UPDATE: OpeningInfo = OpeningInfo("r+")
-    APPEND: OpeningInfo = OpeningInfo("a")
+    """
+    Opening mode retainer
+    """
+
+    CREATE = OpeningInfo("w")
+    CREATE_OVERWRITE = OpeningInfo("w+")
+    CREATE_NO_OVERWRITE = OpeningInfo("w-")
+    OPEN = OpeningInfo("r")
+    UPDATE = OpeningInfo("r+")
+    APPEND = OpeningInfo("a")
 
     @classmethod
     def cast(cls, value: Any) -> "OpeningMode":
+        """
+        Cast the value to an opening mode
+        Transition to go from OpeningMode to simple rw str
+        Parameters
+        ----------
+        value
+
+        Returns
+        -------
+
+        """
         if isinstance(value, OpeningMode):
             return value
         if isinstance(value, str):
@@ -45,6 +90,16 @@ class OpeningMode(Enum):
 
     @classmethod
     def from_standard_str_mode(cls, mode: str) -> "OpeningMode":
+        """
+        Get the corresponding standard mode
+        Parameters
+        ----------
+        mode : str, r w etc
+
+        Returns
+        -------
+        The corresponding mode
+        """
         for v in OpeningMode:
             if v.value.file_opening_mode == mode:
                 return v
@@ -52,6 +107,10 @@ class OpeningMode(Enum):
 
 
 class ProductType(Enum):
+    """
+    Product Type enum
+    """
+
     S01SEWGRH = "S01SEWGRH"
     S01SEWRAW = "S01SEWRAW"
     S01SEWSLC = "S01SEWSLC"
@@ -106,7 +165,7 @@ class Style:
         self.end = "\u2514\u2500\u2500 "
         self.empty = "    "
         if len(self.cont) != len(self.vertical) != len(self.end) != len(self.empty):
-            raise Exception(
+            raise ValueError(
                 f"'{self.vertical}', '{self.cont}', '{self.empty}' and '{self.end}' need to have equal length",
             )
 

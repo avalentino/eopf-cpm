@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+
+convert.py
+
+EOProduct format conversion function
+
+"""
 import contextlib
 from shutil import rmtree
 from tempfile import mkdtemp
@@ -22,7 +29,7 @@ from distributed import get_client
 from eopf.common.file_utils import AnyPath
 from eopf.common.history_utils import add_eopf_cpm_entry_to_history
 from eopf.config import EOConfiguration
-from eopf.daskconfig import init_from_eo_configuration
+from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
     EOStoreFactoryNoRegisteredStoreError,
     ProductRetrievalError,
@@ -41,7 +48,7 @@ EOConfiguration().register_requested_parameter(
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.daskconfig.dask_context_manager import DaskContext
+    from eopf.dask_utils.dask_context_manager import DaskContext
 
 
 def convert(
@@ -49,8 +56,8 @@ def convert(
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
     mask_and_scale: Optional[bool] = None,
-    source_store_kwargs: dict[str, Any] = {},
-    target_store_kwargs: dict[str, Any] = {},
+    source_store_kwargs: Optional[dict[str, Any]] = None,
+    target_store_kwargs: Optional[dict[str, Any]] = None,
 ) -> Tuple[EOProduct | EOContainer, str]:
     """
     Converts a product from one format to another
@@ -66,9 +73,9 @@ def convert(
         format in which the source product will be converted
     mask_and_scale: Optional[bool]
         mask and scale the output product
-    source_store_kwargs: dict[str, Any] = {}
+    source_store_kwargs: dict[str, Any] = None
         kwargs of the source store
-    target_store_kwargs: dict[str, Any] = {}
+    target_store_kwargs: dict[str, Any] = None
         kwargs of the source store
 
     Raises
@@ -93,6 +100,10 @@ def convert(
     if mask_and_scale is None:
         mask_and_scale = eopf_config.get("product__mask_and_scale")
 
+    if source_store_kwargs is None:
+        source_store_kwargs = {}
+    if target_store_kwargs is None:
+        target_store_kwargs = {}
     source_fspath: AnyPath = AnyPath.cast(url=source_path, **source_store_kwargs)
     target_fspath: AnyPath = AnyPath.cast(url=target_path, **target_store_kwargs)
 
@@ -147,9 +158,9 @@ def convert(
                 output_dir.mkdir()
 
             if output_dir.isdir():
-                for format, store_class in EOStoreFactory.product_formats.items():
+                for product_format, store_class in EOStoreFactory.product_formats.items():
                     # iterate over each registered store and check if the target_format matches
-                    if target_format == format:
+                    if target_format == product_format:
                         target_store_class = store_class
 
             # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
@@ -197,16 +208,16 @@ def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
     if "zip" in source_fspath.protocol_list():
         is_zip = True
         # check zip
-        zip_ok = source_fspath._fs.zip.testzip()
+        zip_ok = source_fspath.filesystem.zip.testzip()
         if zip_ok is not None:
             raise ProductRetrievalError(f"Corrupt zip file: {zip_ok}")
         try:
             # make a safe temporary directory
             tmp_unzip_dir = mkdtemp(prefix="eopf-unzip-")
             # extract the zip inside the temporary directory
-            source_fspath._fs.zip.extractall(tmp_unzip_dir)
+            source_fspath.filesystem.zip.extractall(tmp_unzip_dir)
         except Exception as err:
-            raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}")
+            raise ProductRetrievalError(f"Can not unzip product {source_fspath.path} due to: {err}") from err
         finally:
             # source_fspath is replaced by the extracted product
             source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
@@ -227,9 +238,9 @@ def _convert_remote_handling(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str
             else:
                 tmp_download_product = AnyPath.cast(tmp_download_dir)
             # download the product in the tmp dir
-            source_fspath._fs.get(source_fspath._path, tmp_download_product.path, recursive=True)
+            source_fspath.filesystem.get(source_fspath.path, tmp_download_product.path, recursive=True)
         except Exception as err:
-            raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}")
+            raise ProductRetrievalError(f"Can not download product from {source_fspath.path} due to {err}") from err
         finally:
             # source_fspath is replaced by the downloaded product
             source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]

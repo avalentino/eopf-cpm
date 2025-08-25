@@ -12,12 +12,18 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+config.py
+
+Overall singleton configuration implementation
+
+
+"""
 import configparser
 import enum
 import json
 import logging
 import os
-import threading
 from collections.abc import MutableMapping
 from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
 
@@ -92,7 +98,6 @@ class EOConfiguration(metaclass=Singleton):
         self._secrets_file_list: Set[str] = set()
         self._secrets: dict[str, dict[Any, Any]] = {}
         self._config_internal: dict[str, Any] = {}
-        self.__config_lock = threading.Lock()
 
         self._param_file_list: Set[str] = set()
         self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
@@ -106,7 +111,7 @@ class EOConfiguration(metaclass=Singleton):
             except InvalidConfigurationError as e:
                 raise InvalidConfigurationError(
                     f"EOPF_CONFIGURATION_FOLDER env var provided has invalid eopf.toml file in it : {e}",
-                )
+                ) from e
         else:
             self.load_file(EOPF_CPM_DEFAULT_CONFIG_FILE.path)
 
@@ -192,8 +197,7 @@ class EOConfiguration(metaclass=Singleton):
                     f"Missing secret {secret_name} in secret files {self._secrets_file_list}",
                 )
             return self._secrets[secret_name]
-        else:
-            return self._secrets
+        return self._secrets
 
     @property
     def param_list_available(self) -> Set[str]:
@@ -304,7 +308,7 @@ class EOConfiguration(metaclass=Singleton):
                     raise InvalidConfigurationError(f"No loader found for {config_file}")
             self._param_file_list.add(config_file)
         except Exception as e:
-            raise InvalidConfigurationError(f"Error loading configuration file {config_file} : {e}")
+            raise InvalidConfigurationError(f"Error loading configuration file {config_file} : {e}") from e
         # Env always prevails
         self._load_environ()
 
@@ -458,9 +462,8 @@ class EOConfiguration(metaclass=Singleton):
         except MissingConfigurationParameterError:
             if throws:
                 raise
-            else:
-                self[param_name] = default
-                return default
+            self[param_name] = default
+            return default
 
     def validate_mandatory_parameters(self, prefix: str = "", throws: bool = True) -> bool:
         """
@@ -482,13 +485,12 @@ class EOConfiguration(metaclass=Singleton):
         for param in self.mandatory_list(prefix):
             try:
                 self[param]
-            except KeyError:
+            except KeyError as e:
                 if throws:
                     raise MissingConfigurationParameterError(
                         f"Missing parameter {param} in configuration files {self._param_file_list}",
-                    )
-                else:
-                    return False
+                    ) from e
+                return False
         # No one to say the contrary
         return True
 
@@ -556,7 +558,7 @@ class EOConfiguration(metaclass=Singleton):
     def _load_environ(self) -> None:
         for env_var, value in os.environ.items():
             if env_var.startswith(ENVIRON_PREFIX):
-                self.__setitem__(env_var[len(ENVIRON_PREFIX) :].lower(), value)
+                self[env_var[len(ENVIRON_PREFIX) :].lower()] = value
 
     def _load_ini(self, filename: str, prefix: str = "") -> None:
         base_config_data = configparser.ConfigParser()
@@ -567,17 +569,17 @@ class EOConfiguration(metaclass=Singleton):
         )
 
     def _load_toml(self, filename: str, prefix: str = "") -> None:
-        with open(filename) as f:
+        with open(filename, encoding="utf-8") as f:
             base_config_data = toml.load(f)
         self.load_dict(base_config_data, prefix)
 
     def _load_json(self, filename: str, prefix: str = "") -> None:
-        with open(filename) as f:
+        with open(filename, encoding="utf-8") as f:
             base_config_data = json.load(f)
         self.load_dict(base_config_data, prefix)
 
     def _load_yaml(self, filename: str, prefix: str = "") -> None:
-        with open(filename) as f:
+        with open(filename, encoding="utf-8") as f:
             base_config_data = yaml.safe_load(f)
         self.load_dict(base_config_data, prefix)
 

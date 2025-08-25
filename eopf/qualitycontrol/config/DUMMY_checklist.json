@@ -1,5 +1,5 @@
 {
-    "id": "DUMMY",
+    "identifier": "DUMMY",
     "version": "01.00.00",
     "product_type": "DUMMY_PRODUCT_TYPE",
     "inspection_list": [

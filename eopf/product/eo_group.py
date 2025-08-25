@@ -12,12 +12,19 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_group.py
+
+EOGroup implementation
+
+"""
 import copy
 import pprint
 from collections.abc import MutableMapping
 from typing import TYPE_CHECKING, Any, Hashable, Iterator, List, Optional, Union, cast
 
 from deepdiff import DeepDiff
+from xarray import Dataset
 
 from eopf.common.constants import (
     DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
@@ -59,6 +66,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         self,
         name: str = "",
         parent: Optional["EOObject"] = None,
+        *,
         variables: Optional[MutableMapping[str, "EOVariable"]] = None,
         attrs: Optional[MutableMapping[str, Any]] = None,
         dims: tuple[str, ...] = tuple(),
@@ -87,7 +95,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             return False
 
         # Check if the two EOGroup have the same structure
-        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare the two EOGroup attributes
@@ -121,7 +129,13 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOGroup":
         eo_vars = dict(self.variables)
-        new_instance = EOGroup(self.name, None, eo_vars, copy.deepcopy(self.attrs), copy.deepcopy(self.dims))
+        new_instance = EOGroup(
+            self.name,
+            None,
+            variables=eo_vars,
+            attrs=copy.deepcopy(self.attrs),
+            dims=copy.deepcopy(self.dims),
+        )
         root_char = self.path
         self.copy_tree(new_instance, root_char)
         memo[id(self)] = new_instance
@@ -157,9 +171,9 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                 EOGroup(
                     elem.name,
                     None,
-                    None,
-                    copy.deepcopy(elem.attrs),
-                    copy.deepcopy(elem.dims),
+                    variables=None,
+                    attrs=copy.deepcopy(elem.attrs),
+                    dims=copy.deepcopy(elem.dims),
                 )
                 if isinstance(elem, EOGroup)
                 else copy.deepcopy(elem)
@@ -194,14 +208,11 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             if not isinstance(item, EOGroup):
                 raise KeyError(f"Item {key}/{subkey} is not a Group")
             return item[subkey]
-        else:
-            return item
+        return item
 
     def __setitem__(self, key: str, value: "EOObject") -> None:
         if key == "":
             raise KeyError("Invalid key")
-        # register_requested_parameter as dirty to overwrite output when writing
-        self._dirty = True
         if is_absolute_eo_path(key):
             self.product[product_relative_path(self.path, key)] = value
             return
@@ -229,15 +240,11 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             raise KeyError("__delitem__ can't take an absolute path as argument")
         if key in self._variables:
             del self._variables[key]
-            # register_requested_parameter as dirty to overwrite output when writing
-            self._dirty = True
             return
         name, keys = downsplit_eo_path(key)
 
         if keys is None:
             if name in self._groups:
-                # register_requested_parameter as dirty to overwrite output when writing
-                self._dirty = True
                 del self._groups[name]
         else:
             sub_container = self[name]
@@ -247,8 +254,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
                     f"a container ( xarray.DataArray )",
                 )
             del sub_container[keys]
-            # register_requested_parameter as dirty to overwrite output when writing
-            self._dirty = True
 
     def __len__(self) -> int:
         return len(set(self))
@@ -359,8 +364,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         if direct_key in self._groups:
             if subkey is None:
                 return True
-            else:
-                return subkey in self._groups[direct_key]
+            return subkey in self._groups[direct_key]
 
         return False
 
@@ -447,7 +451,6 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         InvalidProductError
             If you store a variable locally to a product.
         """
-        from eopf.product.eo_variable import EOVariable
 
         if name == "":
             name = getattr(data, "name", "")
@@ -457,7 +460,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             if not isinstance(data, EOVariable):
                 variable = EOVariable(name=name, data=data, parent=self, **kwargs)
             else:
-                variable = EOVariable(name=name, data=data, parent=self, attrs=data._attrs, dims=data.dims, **kwargs)
+                variable = EOVariable(name=name, data=data, parent=self, attrs=data.attrs, dims=data.dims, **kwargs)
         else:
             if not isinstance(data, EOVariable):
                 variable = EOVariable(name=name, data=data, parent=self, **kwargs)
@@ -477,7 +480,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         for key, va in self._variables.items():
             self[key] = va.compute()
         for key, gr in self._groups.items():
-            self._groups[key].compute()
+            gr.compute()
 
     def persist(self) -> None:
         """
@@ -487,9 +490,22 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         for key, va in self._variables.items():
             self[key] = va.persist()
         for key, gr in self._groups.items():
-            self._groups[key].persist()
+            gr.persist()
 
     def _create_structure(self, group: Union["EOGroup", tuple[str, "EOGroup"]], level: int, detailed: bool) -> None:
+        """
+        Print a display structure
+
+        Parameters
+        ----------
+        group
+        level
+        detailed
+
+        Returns
+        -------
+
+        """
         if isinstance(group, tuple):
             group = group[1]
         if level > 0:
@@ -546,15 +562,20 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
     @property
     def data(self) -> Any:
-        from xarray import Dataset
+        """
+        Access to data
+        Returns
+        -------
+        An Xarray dataset build from variables
+        """
 
-        data_vars = dict()
-        coords_vars = dict()
+        data_vars = {}
+        coords_vars = {}
         for var_name, var in self.variables:
-            data_vars[var_name] = var._data
-            for coord_name in var._data.coords:
+            data_vars[var_name] = var.data
+            for coord_name in var.data.coords:
                 if coord_name not in coords_vars:
-                    coords_vars[coord_name] = var._data.coords[coord_name]
+                    coords_vars[coord_name] = var.data.coords[coord_name]
 
         ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=self.attrs)
 
@@ -562,10 +583,16 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
 
     @property
     def datasize(self) -> int:
+        """
+        Compute the data size
+        Returns
+        -------
+        data size
+        """
         total_size = 0
-        for var_name, var in self.variables:
+        for _, var in self.variables:
             total_size += var.datasize
-        for group_name, group in self.groups:
+        for _, group in self.groups:
             total_size += group.datasize
 
         return total_size
@@ -585,7 +612,7 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
             yield key, value
 
     def _ipython_key_completions_(self) -> list[str]:  # pragma: no cover
-        return [key for key in self.keys()]
+        return list(self.keys())
 
     @property
     def is_root(self) -> "bool":
@@ -616,6 +643,19 @@ class EOGroup(EOObjectWithDims, MutableMapping[str, "EOObject"]):
         region: tuple[int, int, int, int],
         reference: Optional[str] = "",
     ) -> "EOGroup":
+        """
+        Extract a subset
+
+        Parameters
+        ----------
+        region
+        reference
+
+        Returns
+        -------
+
+        """
+
         output = self._init_similar()
         retrieved_data: EOObject
         for n, v in self.variables:

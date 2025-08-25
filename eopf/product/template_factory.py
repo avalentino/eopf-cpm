@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+template_factory.py
+
+template factory pattern
+
+"""
 import ast
 import collections.abc
 import importlib
@@ -42,6 +48,9 @@ EOConfiguration().register_requested_parameter(
 
 
 class EOPFAbstractTemplateFactory(ABC):
+    """
+    Abstract base of template factories
+    """
 
     @abstractmethod
     def get_template(self, *args: Any, **kwargs: Any) -> Any:
@@ -53,6 +62,10 @@ class EOPFAbstractTemplateFactory(ABC):
 
 
 class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
+    """
+    Template factory implementation
+    """
+
     FILENAME_RECO = "filename_pattern"
     TYPE_RECO = "product_type"
     RECO = "recognition"
@@ -87,7 +100,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         self,
         file_path: Optional[str] = None,
         product_type: Optional[str] = None,
-        context_overcharge: Dict[str, Any] = {},
+        context_overcharge: Optional[Dict[str, Any]] = None,
     ) -> Optional[Dict[str, Any]]:
         """
         :param file_path: file path if provided uses regex pattern matching to get the template
@@ -98,6 +111,10 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         :exception:
         MissingArgumentError if no file_name or product type provided
         TemplateMissingError if not template is found
+
+        Parameters
+        ----------
+        context_overcharge
         """
         if product_type:
             recognised = product_type
@@ -111,7 +128,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         for json_template_path in self.template_set:
             json_template_data = EOPFTemplateFactory.load_jinja_template(json_template_path)
             if self.guess_can_read(json_template_data, recognised, reco):
-                if len(context_overcharge) > 0:
+                if context_overcharge is not None and len(context_overcharge) > 0:
                     json_template_data = EOPFTemplateFactory.load_jinja_template(json_template_path, context_overcharge)
                 self.LOGGER.debug(f"Found {json_template_path} for file {file_path} and product type {product_type}")
                 return json_template_data
@@ -139,25 +156,22 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
                 # If 'required' is True, replace the dict with the 'value'
                 if d["required"]:
                     return d["value"]
-                else:
-                    return None
+                return None
             # If the dict does not match the specific structure, recurse into its values
-            else:
-                # Recurse into its values
-                new_dict = {}
-                for k, v in d.items():
-                    processed_value = EOPFTemplateFactory.process_dict_root_attrs(v)
-                    if processed_value is not None:
-                        new_dict[k] = processed_value
-                return new_dict
-        elif isinstance(d, list):
+            # Recurse into its values
+            new_dict = {}
+            for k, v in d.items():
+                processed_value = EOPFTemplateFactory.process_dict_root_attrs(v)
+                if processed_value is not None:
+                    new_dict[k] = processed_value
+            return new_dict
+        if isinstance(d, list):
             # If we encounter a list, apply the function to each element
             return [
                 item for item in (EOPFTemplateFactory.process_dict_root_attrs(item) for item in d) if item is not None
             ]
-        else:
-            # If the value is neither a dict nor a list, return it as is
-            return d
+        # If the value is neither a dict nor a list, return it as is
+        return d
 
     @staticmethod
     def update_dict_recursively(
@@ -187,7 +201,10 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         return original_dict
 
     @staticmethod
-    def load_jinja_template(jinja_template_path: str, context_overcharge: Dict[str, Any] = {}) -> Dict[str, Any]:
+    def load_jinja_template(
+        jinja_template_path: str,
+        context_overcharge: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
         """
         Load and render a Jinja template with a given context, then process the root attributes.
 
@@ -203,11 +220,12 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         Dict[str, Any]
             The rendered template as a dictionary.
         """
-        with open(jinja_template_path, "r") as fd:
+        with open(jinja_template_path, "r", encoding="utf-8") as fd:
             template = Template(fd.read())
 
         context = EOPFTemplateFactory.get_context_template(jinja_template_path)
-        context = EOPFTemplateFactory.update_dict_recursively(context, context_overcharge)
+        if context_overcharge is not None:
+            context = EOPFTemplateFactory.update_dict_recursively(context, context_overcharge)
         rendered = template.render(context)
         rendered_json = json.loads(rendered)
         for attr_dictionary in ["stac_discovery", "other_metadata"]:
@@ -232,7 +250,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             The context dictionary extracted from the template.
         """
         lines = []
-        with open(jinja_template_path, "r") as file:
+        with open(jinja_template_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
 
         # Detect the "context" line and its indentation
@@ -407,11 +425,12 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         """
         for group, group_data in template["data"].items():
             if group != "/":
-                for var, var_data in group_data["data_vars"].items():
+                for _, var_data in group_data["data_vars"].items():
                     if var_data["attrs"]["short_name"] == short_name:
                         return var_data["attrs"]
         return {}
 
+    @staticmethod
     def create_nd_array(shape: List[Union[str, ast.AST]], dtype: np.dtype[Any]) -> np.ndarray[Any, Any]:
         """
         Create an n-dimensional array with the specified shape and data type.

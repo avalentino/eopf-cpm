@@ -12,6 +12,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+cli_convert.py
+
+
+cli implementation for conversion tool
+
+
+"""
 from typing import Any
 
 import click
@@ -60,6 +68,8 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         target_format: str,
         mask_and_scale: None | bool,
         mapping_folder: None | str,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """
 
@@ -84,7 +94,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         if mapping_folder is not None:
             EOConfiguration()["mapping__folder"] = mapping_folder
         try:
-            product, name = convert(
+            _, name = convert(
                 source_path=source_path,
                 target_path=target_path,
                 mask_and_scale=mask_and_scale,

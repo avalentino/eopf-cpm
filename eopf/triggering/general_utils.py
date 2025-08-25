@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+general_utils.py
+
+Utilities for triggering parsing
+
+"""
 import json
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Optional, Sequence
@@ -46,7 +52,7 @@ class ParseLoader(ABC):
         json loaded object
         """
         if isinstance(data_to_parse, str) and load_json:
-            with open(data_to_parse) as f:
+            with open(data_to_parse, encoding="utf-8") as f:
                 data_to_parse = json.load(f)
         return data_to_parse
 
@@ -115,8 +121,7 @@ class EOTriggeringKeyParser(ParseLoader):
         """
         data = self.load(data_to_parse, load_json)
         if self.is_multiple(data_to_parse):
-            for d in data:
-                yield d
+            yield from data
         else:
             yield data
 
@@ -125,7 +130,7 @@ class EOTriggeringKeyParser(ParseLoader):
         data = data.get(self.KEY)
         if not data and not self.OPTIONAL:
             raise TriggeringConfigurationError(f"mandatory section {self.KEY} is misconfigured")
-        elif data:
+        if data:
             results, errors = [], []
             for data in self.get_data(data, self.LOAD_JSON):
                 step_result, step_errors = self._parse(data, **kwargs)
@@ -184,7 +189,7 @@ class EOProcessParser(ParseLoader):
         super().__init__()
         self.parsers = {parser.KEY: parser for parser in parsers}
 
-    def parse(self, data_to_parse: Any, result: dict[str, Any] = {}, **kwargs: Any) -> Any:
+    def parse(self, data_to_parse: Any, result: Optional[dict[str, Any]] = None, **kwargs: Any) -> Any:
         result = {}
         for parse_name, parser in self.parsers.items():
             if parse_name not in result:

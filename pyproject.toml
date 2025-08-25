@@ -84,7 +84,8 @@ tests = [
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==7.3.0"
+    "flake8 ==7.3.0",
+    "pylint ==3.3.7"
 ]
 typing = [
     "mypy ==1.16.1",

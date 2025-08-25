@@ -3340,7 +3340,7 @@
             {
                 "type": "Text(Level-1A Product)",
                 "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "adfs": [
                     "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
@@ -3359,7 +3359,7 @@
             {
                 "type": "Text(Level-1B Product)",
                 "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "adfs": [
                     "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
@@ -3378,7 +3378,7 @@
             {
                 "type": "Text(Level-1C Product)",
                 "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "adfs": [
                     "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",

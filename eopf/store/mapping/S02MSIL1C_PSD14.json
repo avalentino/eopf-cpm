@@ -2691,7 +2691,7 @@
             {
                 "type": "Text(Level-0 Product)",
                 "processor": "Text(L0 processor)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "inputs": "Text(Downlinked Data)",
                 "outputs": "Text(S02MSIL0__etc)",
@@ -2702,7 +2702,7 @@
             {
                 "type": "Text(Level-1A Product)",
                 "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "adfs": [
                     "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
@@ -2721,7 +2721,7 @@
             {
                 "type": "Text(Level-1B Product)",
                 "processor": "Text(Sentinel-2 IPF)",
-                "version": "Text(???)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "adfs": [
                     "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",

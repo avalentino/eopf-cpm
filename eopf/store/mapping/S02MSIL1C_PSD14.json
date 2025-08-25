@@ -2704,14 +2704,7 @@
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
-                "adfs": [
-                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
-                ],
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
                 "inputs": "Text(S02MSIL0__etc)",
                 "outputs": "Text(S02MSIL1A_etc)",
                 "time": "1970-01-01T00:00:00.000000Z"
@@ -2723,14 +2716,7 @@
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
-                "adfs": [
-                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF",
-                    "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)"
-                ],
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
                 "inputs": "Text(S02MSIL1A_etc)",
                 "outputs": "Text(S02MSIL1B_etc)",
                 "time": "1970-01-01T00:00:00.000000Z"
@@ -2743,14 +2729,7 @@
                 "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
                 "time": "n1:General_Info/Product_Info/GENERATION_TIME",
                 "facility": "Text(ESA)",
-                "adfs": [
-                    "n1:Auxiliary_Data_Info/PRODUCTION_DEM_TYPE",
-                    "n1:Auxiliary_Data_Info/IERS_BULLETIN_FILENAME",
-                    "n1:Auxiliary_Data_Info/ECMWF_DATA_REF",
-                    "n1:Auxiliary_Data_Info/CAMS_DATA_REF"
-                ],
-                "adfs2": "to_list_str(n1:Auxiliary_Data_Info/GRI_List/GRI_FILENAME)",
-                "adfs3": "to_list_str(n1:Auxiliary_Data_Info/GIPP_List/GIPP_FILENAME)",
+                "adfs": "to_s02_adfs(['PRODUCTION_DEM_TYPE', 'GRI_List/GRI_FILENAME',  'IERS_BULLETIN_FILENAME', 'ECMWF_DATA_REF', 'GIPP_List/GIPP_FILENAME'])",
                 "inputs": "Text(S02MSIL1B_etc)",
                 "outputs": "Text(S02MSIL1C_etc)"
             }

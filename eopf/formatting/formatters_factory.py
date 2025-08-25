@@ -89,6 +89,7 @@ class EOFormatterFactory:
                 ToProcessingSoftware,
                 ToProductTimeliness,
                 ToProviders,
+                ToS02Adfs,
                 ToSarPolarizations,
                 ToSatOrbitState,
                 ToSciDOI,
@@ -131,6 +132,7 @@ class EOFormatterFactory:
             self.register_formatter(ToSarPolarizations)
             self.register_formatter(ToUTMZone)
             self.register_formatter(ToPosList)
+            self.register_formatter(ToS02Adfs)
         else:
             # to implement another logic of importing formatters
             pass

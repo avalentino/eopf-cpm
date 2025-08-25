@@ -64,6 +64,7 @@ from eopf.formatting.misc_formatters import ToImageSize
 from eopf.formatting.xml_formatters import (
     ToProcessingHistoryS01,
     ToProcessingHistoryS03,
+    ToS02Adfs,
 )
 from eopf.logging.log import EOLogging
 from eopf.product.eo_variable import EOVariable
@@ -1243,15 +1244,20 @@ class XMLManifestAccessor(EOAccessor):
             if formatter_name is None or formatter is None:
                 return self._get_single_xml_data(xpath)
             elif formatter_name in [ToProcessingHistoryS03.name, ToProcessingHistoryS01.name]:
-
                 return formatter.format(
                     (
                         self._get_single_xml_raw_data(xpath),
                         self._namespaces,
                     ),
                 )
-            if formatter_name == ToImageSize.name:
+            elif formatter_name == ToImageSize.name:
                 return formatter.format(self._get_nc_data(xpath))
+            elif formatter_name == ToS02Adfs.name:
+                xml_node = self._get_single_xml_raw_data("n1:Auxiliary_Data_Info")
+                if isinstance(xml_node, lxml.etree._Element):
+                    return formatter.format((xml_node, xpath))
+                else:
+                    return list()
             if self._parsed_xml is not None:
                 return formatter.format_stac_mapper(self._parsed_xml, xpath, self._namespaces)
         except Exception as e:

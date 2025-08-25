@@ -40,6 +40,7 @@ from eopf.common.constants import (
 from eopf.exceptions import FormattingError
 
 from .abstract import (
+    EOAbstractGenericXMLFormatter,
     EOAbstractListValuesFormatter,
     EOAbstractSingleValueFormatter,
     EOAbstractXMLFormatter,
@@ -612,3 +613,31 @@ class ToSarPolarizations(EOAbstractListValuesFormatter):
         if isinstance(xpath_input, list):
             return xpath_input
         raise FormattingError("The xml path for sar:polarizations is wrong or it doesn't exist!")
+
+
+class ToS02Adfs(EOAbstractGenericXMLFormatter):
+    """Formatter for S02 processing history adfs extraction"""
+
+    # docstr-coverage: inherited
+    name = "to_s02_adfs"
+
+    def _format(self, xpath_input: Tuple[lxml.etree._Element, str]) -> Any:
+        """The input parameter from this function should be a list with all polarizations"""
+        from ast import literal_eval
+
+        adf_list = list()
+        # should get the AUXILIARY_DATA_INFO xml node from MTD_MSIL1C/L2A
+        aux_data_info_node: lxml.etree._Element = xpath_input[0]
+        # sub elements of AUXILIARY_DATA_INFO serialised as str of list
+        sub_paths_as_str: str = xpath_input[1]
+        sub_paths: List[str] = literal_eval(sub_paths_as_str)
+        for sub_path in sub_paths:
+            sub_elements = aux_data_info_node.xpath(sub_path)
+            if isinstance(sub_elements, list):
+                for sub_elem in sub_elements:
+                    if isinstance(sub_elem, lxml.etree._Element):
+                        sub_elem_text = sub_elem.text
+                        if sub_elem_text != "None":
+                            adf_list.append(sub_elem.text)
+
+        return adf_list

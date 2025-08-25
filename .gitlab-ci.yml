@@ -11,6 +11,7 @@ default:
 
 stages:
   - test
+  - asgard
   - sonarqube-runner
   - sonar-quality-gate
   - build
@@ -326,6 +327,33 @@ spell-check:
       - docs/build/spelling
     expire_in: 1 week
     when: always
+
+#############################################
+########## TEST INSTALL ASGARD   ############
+#############################################
+
+install-asgard:
+  stage: asgard
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .
+    - pip install asgard-eopf
+    - pip check
+
+install-asgard-legacy:
+  stage: asgard
+  script:
+    # Make sure to install the up-to-date dependencies
+    - pip install .
+    - pip install asgard-eopf
+    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - pip check
+
+
+
+
+
 
 #############################################
 ############# BUILD SECTION #################

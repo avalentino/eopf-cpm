@@ -538,7 +538,7 @@ class ProcessingHistoryMissingLevels(ProcessingHistoryError):
 
 
 class ProcessingHistoryInvalidEntry(ProcessingHistoryError):
-    """There are no levels defined in the Processing History"""
+    """The processing history entry is not valid"""
 
 
 ########################

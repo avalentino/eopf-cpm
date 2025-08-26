@@ -20,6 +20,7 @@ EOProduct format conversion function
 
 """
 import contextlib
+import time
 from shutil import rmtree
 from tempfile import mkdtemp
 from typing import Any, Optional, Tuple, Type, Union
@@ -105,6 +106,7 @@ def convert(
     with dask_context_manager:
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
+        start_time = time.time()
 
         # TMP FIX sentineltoolbox does not support s3 access
         is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
@@ -142,8 +144,8 @@ def convert(
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()
-
-        LOGGER.info("Conversion finished")
+        elapsed_time = time.time() - start_time
+        LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
 
         # TMP FIX sentineltoolbox does not support zip files
         if is_remote:

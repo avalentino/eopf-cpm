@@ -181,7 +181,7 @@ class EOQCProcessor:
         qc_global_status = True
         # Run check(s) of the configuration
         for qc_id, qc in qc_config.inspection_dict.items():
-            start_time = time.perf_counter()
+            start_time = time.time()
             self._logger.debug(f"Running inspection : {qc_id}")
             try:
                 qc_result: EOQCCheckResult = qc.check(eo_object)
@@ -190,8 +190,8 @@ class EOQCProcessor:
             except Exception as e:
                 self._logger.exception(f"An error occurred in {qc_id} : {e}")
                 raise
-            elapsed_time = time.perf_counter() - start_time
-            self._logger.debug(f"Duration for {qc_id}: {elapsed_time} seconds")
+            elapsed_time = time.time() - start_time
+            self._logger.debug(f"Duration for {qc_id}: {elapsed_time:.2f} seconds")
         self._logger.debug(f"{eo_object.name} has EOQC status : {qc_global_status}")
         # Gen report content
         report: Mapping[str, Any] = self._gen_report(eo_object, qc_results_dict, qc_global_status, qc_config)

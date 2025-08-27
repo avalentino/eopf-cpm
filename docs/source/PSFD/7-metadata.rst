@@ -6,11 +6,14 @@
 **********************************************
 
 This section defines how to implement metadata conventions in EOPF. In
-particular, two distinct metadata sections shall be implemented: The
-STAC convention with a limited set of "global" attributes which also
-serve as discovery metadata for catalogue searches, and a custom set of
-fields and structured data to cover the metadata not directly related to
-catalogue collections, like the sensor status information.
+particular, three distinct metadata sections shall be implemented:
+the "stac discovery", "other metadata" and "processing history". The stac
+discovery will contain a limited set of "global" attributes which also
+serve as discovery metadata for catalogue searches. The other metadata
+shall contain a custom set of fields and structured data to cover the metadata
+not directly related to catalogue collections, like the sensor status information.
+The processing history shall contain relevant information on the processing steps
+carried to result the current product.
 
 The “global” attributes section is implemented using an extension to the
 STAC standard that suits the data model of the legacy XFDU
@@ -351,7 +354,7 @@ The mandatory elements are:
 7.1.2 Product type-specific and non-discovery metadata
 ******************************************************
 
-This chapter lists metadata elements not used for product discovery.
+This chapter lists metadata elements not used for product discovery, placed under the "other metadata".
 Most of the elements allow detailed descriptions of e.g. sensor state,
 orbit parameters, etc. All data structures in this chapter are optional
 fields in the sense that not all product types have all of them. Some of
@@ -695,53 +698,199 @@ and it increases like the number of missing files for interpolation.
 
 Although the **discovery_metadata** already provide the software identification
 used to produce the EOPF data object, the list of ancillary and auxiliary input data
-data files is also necessary, therefore
+data files are also necessary, therefore
 the metadata of EOPF products must contain the complete **history** of the
 main processing steps that have been applied to the data after acquisition.
 
-The metadata part “processing_history” should include for each processing step:
+Each processing step shall describe an atomic execution of one processor/software.
+The description shall be done via an JSON object, further mentioned as processing history entry (PHE),
+with the following fields:
 
-- Processing level, processing facility, processing time
-- List of input product file names used to process
-- List of ADF file names used during the process
-- List of output product file names
-- Gitlab version of EOPF-CPM
-- Name of SW processor and its gitlab version
-- Execution parameters
+- processor [mandatory]: Name of the software/processor
+- version [mandatory]: Version of the software/processor
+- facility [mandatory]: Name of the organisation and/or facility
+- time [mandatory]: UTC time stamp
+- inputs [mandatory]: List of input files
+- outputs [mandatory]: List of output files
+- adfs [optional]: List of auxiliary data files
+- eopf_cpm_version [optional]: Gitlab version of EOPF-CPM
+- execution_parameters [optional]: Execution parameters
 
-The processing steps are represented as a flattened list, ordered by ascending processing time.
-The information provided shall be sufficient to repeat identically the processing chain.
+Execution parameters should not be confused with processing parameters. Processing parameters should be in ADF,
+while execution parameters are to be provided here and in another external file mentioned in the task table and the job order.
 
-Figure 7‑1-3 defines the json schema of the list of entries in the **processing history**.
+The optional fields shall be added if necessary. For example, eopf_cpm_version shall only
+be included when the processor relies on EOPF-CPM or when the output is to consumed by EOPF-CPM.
+Whenever necessary the user can add additional "case specific" fields, e.g., EOPF-ASGARD version.
+However, these fields should contain only information that can not be described in the
+above defined fields.
+
+To maximise compatibility with different platforms and software the JSON object should only
+have values of type string, array of strings and/or sub objects with the same restrictions.
+The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
+For the facility value, we recommend specifying the organistion name followed by a dash and the facility,
+e.g., "ESA-ESRIN".
+
+Figure 7‑1-3 defines the json schema the **processing history entry**, further mentioned as PHE_Type.
 
 .. code-block:: json
 
-   { "type": "array",
-    "items": {
+   {
     "type": "object",
-    "properties": {
-    "level": { "type": "string" },
     "processor": { "type": "string" },
     "version": { "type": "string" },
     "facility": { "type": "string" },
     "time": { "type": "string" },
-    "inputs": { "type": "object" },
-    "adfs": { "type": "object" },
-    "outputs": { "type": "object" },
+    "inputs": {
+       "type": "array",
+       "items": {
+          "type": "string"
+       }
+    },
+    "outputs": {
+       "type": "array",
+       "items": {
+          "type": "string"
+       }
+    },
+    "adfs": {
+       "type": "array",
+       "items": {
+          "type": "string"
+       }
+    },
     "eopf_cpm_version": { "type": "string" },
-    "execution_parameters": { "type": "object" }
-    }
+    "execution_parameters": { "type": "object" },
+    "case_specific": { "type": ["object", "array", "string"] }
+   }
+
+Figure 7‑1-4 depics a PHE example.
+
+.. code-block:: json
+
+   {
+    'type': "object"
+    'processor': 'IPF-OL-2',
+    'version': '06.18',
+    'facility': 'ACRI-Land Reprocessing Centre 1 [LR1]',
+    'time': '2024-11-22T06:26:03.862902Z',
+    'inputs': ['S3A_OL_1_ERR____20230512T013319_20230512T013619_20241010T102724_0179_098_345______LR1_D_NR_003.SEN3',
+    'S3IPF PDS 004.2 - i2r4 - Product Data Format Specification - OLCI Level 2 Land'],
+    'outputs': ['S3A_OL_2_LRR____20230512T013319_20230512T013619_20241122T062431_0179_098_345______LR1_D_NR_002.SEN3'],
+    'adfs': ['S3A_OL_2_PCP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_003.SEN3',
+     'S3A_OL_2_PPP_AX_20160216T000000_20991231T235959_20170609T120000___________________MPC_O_AL_005.SEN3',
+     'S3A_OL_2_WVP_AX_20160216T000000_20991231T235959_20170113T120000___________________MPC_O_AL_003.SEN3',
+     'S3A_OL_2_ACP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3',
+     'S3A_OL_2_OCP_AX_20160216T000000_20991231T235959_20191023T120000___________________MPC_O_AL_005.SEN3',
+     'S3A_OL_2_VGP_AX_20160216T000000_20991231T235959_20210628T120000___________________MPC_O_AL_005.SEN3',
+     'S3A_OL_2_CLP_AX_20160216T000000_20991231T235959_20170210T120000___________________MPC_O_AL_003.SEN3',
+     'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']}]}
+   }
+
+Each PHE shall be placed in an array of PHE specific for each processing history level (PHL). The array is to be sorted
+in asceding manner by the time field of each PHE; i.e., from the oldest to the newest processing step carried.
+
+Figure 7‑1-5 the json schema the **processing history level**, further mentioned as PHL_Type.
+
+.. code-block:: json
+
+   {
+    'type': "array",
+    'items': {
+       'type': "PHE_Type",
     }
    }
 
-Figure 7‑1-3: JSON schema for the detailed processing history
+Figure 7‑1-6 depics a PHL example.
 
-Processing parameters should not be confused with executing parameters.
+.. code-block:: json
 
-Processing parameters are in ADF, while execution parameters are provided here
-and in another external file mentioned in the task table and the job order.
+   [
+    {
+     'processor': 'IPF-0',
+     'version': '06.15',
+     'facility': 'ACRI-ST-S3A Processing Service [PS1]',
+     'time': '2023-05-12T03:17:48.044037Z',
+     'inputs': ['S3A_OL_0_EFR__G_20230512T013300_20230512T013500_20230512T031212_0120______________SVL_O_NR_OPE.ISIP',
+      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
+      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
+      'S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0'],
+     'outputs': ['S3A_OL_0_EFR____20230512T013242_20230512T013442_20230512T031740_0119_098_345______PS1_O_NR_002.SEN3'],
+     'adfs': ['S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
+      'S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
+      'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']
+    },
+    {
+     'processor': 'IPF-0',
+     'version': '06.15',
+     'facility': 'ACRI-ST-S3A Processing Service [PS1]',
+     'time': '2023-05-12T03:17:52.196146Z',
+     'inputs': ['S3A_OL_0_EFR__G_20230512T013500_20230512T013700_20230512T031214_0120______________SVL_O_NR_OPE.ISIP',
+      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
+      'S3A_TM_0_NAT____20230512T011738_20230512T030010_20230512T031543_6151_098_345______PS1_O_AL_004.SEN3',
+      'S3IPF PDS 001 - i1r8 - Product Data Format Specification - Level 0'],
+     'outputs': ['S3A_OL_0_EFR____20230512T013442_20230512T013642_20230512T031744_0119_098_345______PS1_O_NR_002.SEN3'],
+     'adfs': ['S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
+      'S3A_AX___FRO_AX_20230508T000000_20230518T000000_20230511T065234___________________EUM_O_AL_001.SEN3',
+      'S3A_AX___OSF_AX_20160216T192404_99991231T235959_20220330T090651___________________EUM_O_AL_001.SEN3']
+    }
+   ]
 
 
+The processing history levels should be defined in the top level JSON object of processing history.
+The name of each level should follow the regex schema "Level-\d.*Product". Hence, Sentinel 2 spefic level names, such as
+"Level-1B Product", are valid. Moreover, the levels should be ordered in ascending manner, i.e., from the oldest
+to the newest level, according to the PHE times.
+
+
+Figure 7‑1-7 the json schema the **processing history**.
+
+.. code-block:: json
+
+   {
+    'type': "object",
+    'Level-0... Product': {"type": PHL_Type},
+    'Level-1... Product': {"type": PHL_Type},
+    'Level-2... Product': {"type": PHL_Type},
+   }
+
+Figure 7‑1-8: JSON schema for the detailed processing history
+
+   {
+    "type": "object",
+    "Level-0... Product": {
+       "type": "array",
+       "items": {
+          "type": "object",
+          "processor": { "type": "string" },
+          "version": { "type": "string" },
+          "facility": { "type": "string" },
+          "time": { "type": "string" },
+          "inputs": {
+             "type": "array",
+               "items": {
+                  "type": "string"
+               }
+          },
+          "outputs": {
+             "type": "array",
+             "items": {
+                "type": "string"
+             }
+          },
+          "adfs": {
+             "type": "array",
+             "items": {
+                "type": "string"
+             }
+          },
+          "eopf_cpm_version": { "type": "string" },
+          "execution_parameters": { "type": "object" },
+          "case_specific": { "type": ["object", "array", "string"] }
+       }
+    },
+    ...
+   }
 
 
 7.2 Metadata attributes of Sentinel products

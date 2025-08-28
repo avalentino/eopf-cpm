@@ -13,12 +13,12 @@
             "when": "midnight",
             "backupCount": 60,
             "formatter": "file",
-            "level": "DEBUG",
+            "level": "INFO",
             "filename": "cpm.log"
         }
     },
     "root": {
-        "level": "DEBUG",
+        "level": "INFO",
         "handlers": [
             "file"
         ]

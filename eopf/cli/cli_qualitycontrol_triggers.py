@@ -23,7 +23,7 @@ from typing import Any, List, Optional
 
 import click
 
-from eopf import EOContainer, EOZarrStore, OpeningMode
+from eopf import EOContainer, EOZarrStore, OpeningMode, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath
 from eopf.logging import EOLogging
@@ -87,6 +87,7 @@ class EOCLIQualityControlCheckTrigger(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger()
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Checking product  {product_path}")
         if output_product is None and output_report is None:
             logger.error("Need at least one of output_product or output_report")

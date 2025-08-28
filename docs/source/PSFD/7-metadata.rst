@@ -8,12 +8,12 @@
 This section defines how to implement metadata conventions in EOPF. In
 particular, three distinct metadata sections shall be implemented:
 the "stac discovery", "other metadata" and "processing history". The stac
-discovery will contain a limited set of "global" attributes which also
+discovery contains a limited set of "global" attributes which also
 serve as discovery metadata for catalogue searches. The other metadata
 shall contain a custom set of fields and structured data to cover the metadata
 not directly related to catalogue collections, like the sensor status information.
 The processing history shall contain relevant information on the processing steps
-carried to result the current product.
+performed to result the current product.
 
 The “global” attributes section is implemented using an extension to the
 STAC standard that suits the data model of the legacy XFDU
@@ -697,8 +697,8 @@ and it increases like the number of missing files for interpolation.
 ****************************
 
 Although the **discovery_metadata** already provide the software identification
-used to produce the EOPF data object, the list of ancillary and auxiliary input data
-data files are also necessary, therefore
+used to produce the EOPF data object, the list of ancillary and of auxiliary input data
+are also necessary, therefore
 the metadata of EOPF products must contain the complete **history** of the
 main processing steps that have been applied to the data after acquisition.
 
@@ -714,24 +714,25 @@ with the following fields:
 - outputs [mandatory]: List of output files
 - adfs [optional]: List of auxiliary data files
 - eopf_cpm_version [optional]: Gitlab version of EOPF-CPM
+- eopf_asgard_version [optional]: Gitlab version of EOPF-ASGARD
+- eopf_python_version [optional]: Python version of EOPF
 - execution_parameters [optional]: Execution parameters
 
 Execution parameters should not be confused with processing parameters. Processing parameters should be in ADF,
 while execution parameters are to be provided here and in another external file mentioned in the task table and the job order.
 
 The optional fields shall be added if necessary. For example, eopf_cpm_version shall only
-be included when the processor relies on EOPF-CPM or when the output is to consumed by EOPF-CPM.
-Whenever necessary the user can add additional "case specific" fields, e.g., EOPF-ASGARD version.
-However, these fields should contain only information that can not be described in the
+be included when the processor relies on EOPF-CPM. Whenever necessary the user can add additional "case specific"
+fields, e.g., EOPF-ASGARD version.However, these fields should contain only information that can not be described in the
 above defined fields.
 
 To maximise compatibility with different platforms and software the JSON object should only
 have values of type string, array of strings and/or sub objects with the same restrictions.
 The time value should be the string representaton of ISO UTC with schema: "%Y-%m-%dT%H:%M:%S.%fZ".
-For the facility value, we recommend specifying the organistion name followed by a dash and the facility,
+For the facility value, it is recommend specifying the organistion name followed by a dash and the facility,
 e.g., "ESA-ESRIN".
 
-Figure 7‑1-3 defines the json schema the **processing history entry**, further mentioned as PHE_Type.
+Figure 7‑1-3 defines the JSON schema the **processing history entry**, further mentioned as PHE_Type.
 
 .. code-block:: json
 
@@ -760,6 +761,8 @@ Figure 7‑1-3 defines the json schema the **processing history entry**, further
        }
     },
     "eopf_cpm_version": { "type": "string" },
+    "eopf_asgard_version": { "type": "string" },
+    "eopf_python_version": { "type": "string" },
     "execution_parameters": { "type": "object" },
     "case_specific": { "type": ["object", "array", "string"] }
    }
@@ -788,9 +791,9 @@ Figure 7‑1-4 depics a PHE example.
    }
 
 Each PHE shall be placed in an array of PHE specific for each processing history level (PHL). The array is to be sorted
-in asceding manner by the time field of each PHE; i.e., from the oldest to the newest processing step carried.
+in ascending manner by the time field of each PHE; i.e., from the oldest to the newest processing step carried.
 
-Figure 7‑1-5 the json schema the **processing history level**, further mentioned as PHL_Type.
+Figure 7‑1-5 presents the json schema of the **processing history level**, further mentioned as PHL_Type.
 
 .. code-block:: json
 
@@ -843,7 +846,7 @@ The name of each level should follow the regex schema "Level-\d.*Product". Hence
 to the newest level, according to the PHE times.
 
 
-Figure 7‑1-7 the json schema the **processing history**.
+Figure 7‑1-7 presents the JSON schema of the **processing history**.
 
 .. code-block:: json
 
@@ -854,7 +857,7 @@ Figure 7‑1-7 the json schema the **processing history**.
     'Level-2... Product': {"type": PHL_Type},
    }
 
-Figure 7‑1-8: JSON schema for the detailed processing history
+Figure 7‑1-8: presents the JSON schema for the detailed processing history
 
    {
     "type": "object",
@@ -885,6 +888,8 @@ Figure 7‑1-8: JSON schema for the detailed processing history
              }
           },
           "eopf_cpm_version": { "type": "string" },
+          "eopf_asgard_version": { "type": "string" },
+          "eopf_python_version": { "type": "string" },
           "execution_parameters": { "type": "object" },
           "case_specific": { "type": ["object", "array", "string"] }
        }

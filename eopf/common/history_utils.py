@@ -149,7 +149,10 @@ def _extend_eop_history(
     new_entry_time = str_to_isoutc(new_entry[PROCESSING_HISTORY_TIME_FIELD])
 
     if new_entry_time >= last_entry_time:
-        eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend].append(new_entry)
+        if level_to_extend in eop.attrs[PROCESSING_HISTORY_ATTR]:
+            eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend].append(new_entry)
+        else:
+            eop.attrs[PROCESSING_HISTORY_ATTR][level_to_extend] = [new_entry]
     else:
         raise ProcessingHistoryError(
             f"New entry {new_entry_time} earlier than last entry {last_entry_time} in EOProduct {eop.name}",
@@ -172,8 +175,8 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
     """
     # check the type of values to be str or list
     for field, value in entry.items():
-        if not isinstance(value, (str, list)):
-            message = f"Field: {field}; the value must be either a list or a str"
+        if not isinstance(value, (str, list, dict)):
+            message = f"Field: {field}; the value must be either a str, list or dict"
             return False, message
 
     # check the existence of mandatory fields and their values
@@ -263,7 +266,7 @@ def extend_history(
 
     # check new level format
     if new_level is not None:
-        m = match(new_level, PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN)
+        m = match(PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN, new_level)
         if m is None:
             raise ProcessingHistoryInvalidLevel(
                 f"New level: {new_level} does not match the format: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}",
@@ -486,7 +489,7 @@ def get_history(
             eoc_res = get_history(root_eoobj[child_eoobj_path], level_id, entry_id)
             if eoc_res is not None:
                 for k, v in eoc_res.items():
-                    abs_path = child_eoobj_path + "/" + root_eoobj.name
+                    abs_path = root_eoobj.name + "/" +  child_eoobj_path
                     result[abs_path] = v
 
     product_filtered_result = _filter_history_result(result, eop_id)

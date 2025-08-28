@@ -23,7 +23,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -50,7 +50,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -76,7 +76,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -104,7 +104,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -132,7 +132,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -160,7 +160,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -188,7 +188,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -216,7 +216,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -245,7 +245,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -272,7 +272,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -299,7 +299,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -326,7 +326,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -355,7 +355,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -383,7 +383,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
                 },
@@ -411,7 +411,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
                 },
@@ -440,7 +440,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -468,7 +468,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -496,7 +496,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -524,7 +524,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -552,7 +552,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -583,7 +583,7 @@
                 "mask_and_scale": {
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -613,7 +613,7 @@
                 "mask_and_scale": {
                     "scale_factor": 0.01,
                     "add_offset": 0.0,
-                    "_FillValue": 65535
+                    "fill_value": 65535
                 },
                 "dimensions": {
                     "eopf": [
@@ -640,7 +640,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -667,7 +667,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -694,7 +694,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -721,7 +721,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -747,7 +747,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -776,7 +776,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -805,7 +805,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -834,7 +834,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -863,7 +863,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -892,7 +892,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -919,7 +919,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -945,7 +945,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -971,7 +971,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -999,7 +999,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1027,7 +1027,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1087,7 +1087,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1115,7 +1115,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -1143,7 +1143,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -1171,7 +1171,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -1198,7 +1198,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -1225,7 +1225,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -1254,7 +1254,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1281,7 +1281,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1308,7 +1308,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1335,7 +1335,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1362,7 +1362,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1389,7 +1389,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1416,7 +1416,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1444,7 +1444,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -1471,7 +1471,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1498,7 +1498,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -1523,7 +1523,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -1548,7 +1548,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -1573,7 +1573,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -1600,7 +1600,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1627,7 +1627,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1653,7 +1653,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1681,7 +1681,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1709,7 +1709,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1738,7 +1738,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1765,7 +1765,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -1791,7 +1791,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -1820,7 +1820,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1849,7 +1849,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1878,7 +1878,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1907,7 +1907,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1936,7 +1936,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1965,7 +1965,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -1994,7 +1994,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -2021,7 +2021,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -2048,7 +2048,7 @@
                 "mask_and_scale": {
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -2362,7 +2362,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2390,7 +2390,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2707,7 +2707,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -2734,7 +2734,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -2762,7 +2762,7 @@
                 "mask_and_scale": {
                     "scale_factor": 1e-06,
                     "add_offset": 1.57,
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -2818,7 +2818,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -2845,7 +2845,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -2872,7 +2872,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2901,7 +2901,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2929,7 +2929,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2957,7 +2957,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -2985,7 +2985,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3013,7 +3013,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3041,7 +3041,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3069,7 +3069,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3097,7 +3097,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3125,7 +3125,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3153,7 +3153,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3181,7 +3181,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3209,7 +3209,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3238,7 +3238,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3267,7 +3267,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3296,7 +3296,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3323,7 +3323,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3348,7 +3348,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3375,7 +3375,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3402,7 +3402,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3429,7 +3429,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3456,7 +3456,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3484,7 +3484,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -3510,7 +3510,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -3536,7 +3536,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -3562,7 +3562,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -3589,7 +3589,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3616,7 +3616,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3643,7 +3643,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3670,7 +3670,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -3695,7 +3695,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 65535
+                    "fill_value": 65535
                 },
                 "dimensions": {
                     "eopf": [
@@ -3721,7 +3721,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3749,7 +3749,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3777,7 +3777,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -3805,7 +3805,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3833,7 +3833,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3861,7 +3861,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -3889,7 +3889,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3917,7 +3917,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3945,7 +3945,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -3972,7 +3972,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -3997,7 +3997,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767
+                    "fill_value": 32767
                 },
                 "dimensions": {
                     "eopf": [
@@ -4023,7 +4023,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4049,7 +4049,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4075,7 +4075,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4102,7 +4102,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4131,7 +4131,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4160,7 +4160,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4189,7 +4189,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4217,7 +4217,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4244,7 +4244,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4269,7 +4269,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4295,7 +4295,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4323,7 +4323,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4352,7 +4352,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4379,7 +4379,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4405,7 +4405,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4433,7 +4433,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4461,7 +4461,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4489,7 +4489,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4517,7 +4517,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -4546,7 +4546,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4573,7 +4573,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4600,7 +4600,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4627,7 +4627,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4652,7 +4652,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4679,7 +4679,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4708,7 +4708,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4735,7 +4735,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4761,7 +4761,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4789,7 +4789,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4818,7 +4818,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -4843,7 +4843,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4870,7 +4870,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4897,7 +4897,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4924,7 +4924,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4951,7 +4951,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -4980,7 +4980,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5009,7 +5009,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5036,7 +5036,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5065,7 +5065,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5092,7 +5092,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.1
                 },
@@ -5121,7 +5121,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5150,7 +5150,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5179,7 +5179,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5208,7 +5208,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5236,7 +5236,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5264,7 +5264,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5293,7 +5293,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5320,7 +5320,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5346,7 +5346,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5374,7 +5374,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5402,7 +5402,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5430,7 +5430,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5458,7 +5458,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5486,7 +5486,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5514,7 +5514,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -5541,7 +5541,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5566,7 +5566,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5591,7 +5591,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5618,7 +5618,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5645,7 +5645,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5672,7 +5672,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -5698,7 +5698,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5726,7 +5726,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5754,7 +5754,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5782,7 +5782,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -5810,7 +5810,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5838,7 +5838,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5866,7 +5866,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5894,7 +5894,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -5923,7 +5923,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5952,7 +5952,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -5981,7 +5981,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -6009,7 +6009,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 65535
+                    "fill_value": 65535
                 },
                 "dimensions": {
                     "eopf": [
@@ -6035,7 +6035,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 65535
+                    "fill_value": 65535
                 },
                 "dimensions": {
                     "eopf": [
@@ -6061,7 +6061,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6089,7 +6089,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6117,7 +6117,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6146,7 +6146,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6175,7 +6175,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6204,7 +6204,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6233,7 +6233,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6262,7 +6262,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6291,7 +6291,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6320,7 +6320,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6349,7 +6349,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6378,7 +6378,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6405,7 +6405,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6430,7 +6430,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6455,7 +6455,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6482,7 +6482,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6509,7 +6509,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6536,7 +6536,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6563,7 +6563,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6590,7 +6590,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6617,7 +6617,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6644,7 +6644,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6673,7 +6673,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6702,7 +6702,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -6731,7 +6731,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -6760,7 +6760,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -6789,7 +6789,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-15
                 },
@@ -6819,7 +6819,7 @@
                 "mask_and_scale": {
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -6846,7 +6846,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647
+                    "fill_value": 2147483647
                 },
                 "dimensions": {
                     "eopf": [
@@ -6873,7 +6873,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -6905,7 +6905,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -6935,7 +6935,7 @@
                 "mask_and_scale": {
                     "scale_factor": 1e-06,
                     "add_offset": 0.0,
-                    "_FillValue": 4294967295
+                    "fill_value": 4294967295
                 },
                 "dimensions": {
                     "eopf": [
@@ -6963,7 +6963,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -6991,7 +6991,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7019,7 +7019,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7046,7 +7046,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7073,7 +7073,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7101,7 +7101,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7130,7 +7130,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7161,7 +7161,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7192,7 +7192,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7221,7 +7221,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7248,7 +7248,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7275,7 +7275,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7303,7 +7303,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7331,7 +7331,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7359,7 +7359,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7386,7 +7386,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7415,7 +7415,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7444,7 +7444,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.001
                 },
@@ -7475,7 +7475,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -7504,7 +7504,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7530,7 +7530,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -7561,7 +7561,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -7590,7 +7590,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -7616,7 +7616,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -7645,7 +7645,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
                 },
@@ -7674,7 +7674,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
                 },
@@ -7703,7 +7703,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
                 },
@@ -7993,7 +7993,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -8022,7 +8022,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -8051,7 +8051,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 700000.0,
                     "scale_factor": 0.0001
                 },
@@ -8080,7 +8080,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -8109,7 +8109,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 2147483647,
+                    "fill_value": 2147483647,
                     "add_offset": 0.0,
                     "scale_factor": 0.0001
                 },
@@ -8810,7 +8810,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -8837,7 +8837,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -8864,7 +8864,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295,
+                    "fill_value": 4294967295,
                     "scale_factor": 0.001,
                     "add_offset": 0.0
                 },
@@ -8895,7 +8895,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295,
+                    "fill_value": 4294967295,
                     "scale_factor": 0.001,
                     "add_offset": 0.0
                 },
@@ -8926,7 +8926,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 4294967295,
+                    "fill_value": 4294967295,
                     "scale_factor": 0.001,
                     "add_offset": 0.0
                 },
@@ -8957,7 +8957,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -8985,7 +8985,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -9013,7 +9013,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127
+                    "fill_value": 127
                 },
                 "dimensions": {
                     "eopf": [
@@ -9040,7 +9040,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -9069,7 +9069,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 127,
+                    "fill_value": 127,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -9116,7 +9116,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -9146,7 +9146,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -9179,7 +9179,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },
@@ -9212,7 +9212,7 @@
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
-                    "_FillValue": 32767,
+                    "fill_value": 32767,
                     "add_offset": 0.0,
                     "scale_factor": 0.01
                 },

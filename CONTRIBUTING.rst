@@ -242,7 +242,7 @@ Creating a changelog file for a new release
 ===========================================
 
 The first step when preparing a new release is updating the
-[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). If order to generate a changelog file from
+[change log](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELOG.md). In order to generate a changelog file from
 scratch, one can launch the script "docs/source/_scripts_and_notebooks/generate_changelog_markdown_file.py" which builds a new
 markdown file containing information about previous and current releases (the markdown file is generated to the path
 eopf_cpm_folder/docs/build/changelog_files/changelog.md folder). To launch this script, one needs to generate a Gitlab token so that

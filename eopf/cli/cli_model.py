@@ -24,7 +24,7 @@ from typing import Any, cast
 
 import click
 
-from eopf import EOProduct
+from eopf import EOProduct, __version__
 from eopf.cli.cli import EOPFPluginCommandCLI, EOPFPluginGroupCLI
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.logging import EOLogging
@@ -79,6 +79,7 @@ class EOCLIModelCreate(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.cli.model_create")
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Creating model for product {source_path} to {target_path}")
 
         try:

@@ -20,9 +20,10 @@ EOProduct format conversion function
 
 """
 import contextlib
+import time
 from shutil import rmtree
 from tempfile import mkdtemp
-from typing import TYPE_CHECKING, Any, Optional, Tuple, Union
+from typing import Any, Optional, Tuple, Type, Union
 
 from distributed import get_client
 
@@ -45,9 +46,6 @@ EOConfiguration().register_requested_parameter(
     True,
     description="Activate Dask LocalCluster if no Dask client detected",
 )
-
-if TYPE_CHECKING:  # pragma: no cover
-    from eopf.dask_utils.dask_context_manager import DaskContext
 
 
 def convert(
@@ -90,12 +88,6 @@ def convert(
     EOProduct | EOContainer
     """
     LOGGER = EOLogging().get_logger("eopf.store.convert")
-    source_store_class: Optional[type[EOProductStore]] = None
-    target_store_class: Optional[type[EOProductStore]] = None
-    source_store: Optional[EOProductStore] = None
-    target_store: Optional[EOProductStore] = None
-    output_dir: AnyPath
-    product_name: str
 
     eopf_config = EOConfiguration()
 
@@ -111,23 +103,13 @@ def convert(
 
     # determine the source store
     source_store_class = EOStoreFactory.get_product_store_by_file(source_fspath)
-
-    # Check if a dask client is already available, if not create default
-    dask_context_manager: Union[Any, DaskContext] = contextlib.nullcontext()
-    if eopf_config.store__convert__use_multithreading:
-        LOGGER.debug("MultiThread Convert enabled")
-        try:
-            client = get_client()
-            if client is None:
-                # default to multithread local cluster
-                dask_context_manager = init_from_eo_configuration()
-        except Exception:
-            # no client ? # default to EOConfigured one
-            dask_context_manager = init_from_eo_configuration()
+    # Setup dask
+    dask_context_manager = _setup_dask()
 
     with dask_context_manager:
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
+        start_time = time.time()
 
         if direct_read is True:
             LOGGER.warning("Direct read from s3/zip affects conversion performance")
@@ -148,29 +130,7 @@ def convert(
         source_store.close()
 
         # determine the target store
-        try:
-            # when the user specifies the name of the product
-            target_store_class = EOStoreFactory.get_product_store_by_file(target_fspath)
-            output_dir = target_fspath.dirname()
-            product_name = target_fspath.basename
-
-        except EOStoreFactoryNoRegisteredStoreError as err:
-            # when the user gives the directory where the product should be written
-            # and the name is automatically computed as per EOProduct rules
-            output_dir = target_fspath
-            if not output_dir.exists():
-                output_dir.mkdir()
-
-            if output_dir.isdir():
-                for product_format, store_class in EOStoreFactory.product_formats.items():
-                    # iterate over each registered store and check if the target_format matches
-                    if target_format == product_format:
-                        target_store_class = store_class
-
-            # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
-            if target_store_class is None:
-                raise err
-            product_name = eop.get_default_file_name_no_extension()
+        output_dir, product_name, target_store_class = _resolve_target(eop, target_format, target_fspath)
 
         LOGGER.info(
             f"EOProduct {eop.name} successfully loaded, starting to write to "
@@ -189,6 +149,8 @@ def convert(
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()
+        elapsed_time = time.time() - start_time
+        LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
 
         # remove temporary files if necessary
         if direct_read is True:
@@ -197,8 +159,58 @@ def convert(
             if is_zip:
                 rmtree(tmp_unzip_dir)
 
-        LOGGER.info("Conversion finished")
         return eop, product_name
+
+
+def _resolve_target(
+    eop: EOProduct | EOContainer,
+    target_format: str,
+    target_fspath: AnyPath,
+) -> Tuple[AnyPath, str, Type[EOProductStore]]:
+    target_store_class = None
+
+    try:
+        # when the user specifies the name of the product
+        target_store_class = EOStoreFactory.get_product_store_by_file(target_fspath)
+        output_dir = target_fspath.dirname()
+        product_name = target_fspath.basename
+
+    except EOStoreFactoryNoRegisteredStoreError as err:
+        # when the user gives the directory where the product should be written
+        # and the name is automatically computed as per EOProduct rules
+        output_dir = target_fspath
+        if not output_dir.exists():
+            output_dir.mkdir()
+
+        if output_dir.isdir():
+            for product_format, store_class in EOStoreFactory.product_formats.items():
+                # iterate over each registered store and check if the target_format matches
+                if target_format == product_format:
+                    target_store_class = store_class
+
+        # raise EOStoreFactoryNoRegisteredStoreError when no store could be retrieved
+        if target_store_class is None:
+            raise err
+        product_name = eop.get_default_file_name_no_extension()
+    return output_dir, product_name, target_store_class
+
+
+def _setup_dask() -> Union[Any]:
+    LOGGER = EOLogging().get_logger("eopf.store.convert")
+    eopf_config = EOConfiguration()
+    # Check if a dask client is already available, if not create default
+    dask_context_manager: Union[Any] = contextlib.nullcontext()
+    if eopf_config.store__convert__use_multithreading:
+        LOGGER.debug("MultiThread Convert enabled")
+        try:
+            client = get_client()
+            if client is None:
+                # default to multithread local cluster
+                dask_context_manager = init_from_eo_configuration()
+        except Exception:
+            # no client ? # default to EOConfigured one
+            dask_context_manager = init_from_eo_configuration()
+    return dask_context_manager
 
 
 def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:

@@ -247,11 +247,11 @@ def check_stac_validity(
     stac_item = AnyPath(stac_utils_folder) / STAC_ITEM_SCHEMA
     validate_against_jsonschema_file(stac_item, stac_discovery_data, out_anomalies, logger)
     extensions = extract_stac_extensions(stac_discovery_data, logger)
-
     check_stac_extensions_list(stac_discovery_data, extensions, out_anomalies, logger)
-
     # Validate STAC metadata with the stac item standard schema + possible STAC extensions
     check_stac_schemas_validity(stac_discovery_data, extensions, stac_utils_folder, out_anomalies, logger)
+    # Additional checks implicit on STAC:
+    check_stac_geometry(stac_discovery_data, out_anomalies, logger)
 
 
 def extract_stac_extensions(
@@ -340,6 +340,28 @@ def check_stac_extensions_list(
                 f"Mandatory extension {ext} not listed in stac_extensions",
                 logger,
             )
+    check_stac_extension_usage(product_stac_dict, extensions, out_anomalies, logger)
+
+
+def check_stac_extension_usage(
+    product_stac_dict: dict[str, Any],
+    extensions: Dict[str, Tuple[str, str, str]],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    product_stac_dict
+    extensions
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     # For each attribute, check if the latter is linked to a STAC extension, if yes
     # load the associated json schema of the extension and validate the STAC attribute according
     # to this schema
@@ -352,7 +374,6 @@ def check_stac_extensions_list(
                     extension = prop_key.split(":")[0]
                     extension = KEYWORD_TO_EXTENSION.get(extension, extension)
                     used_extension_list.append(extension)
-
     ext_to_search = list(sorted(set(used_extension_list)))
     for ext in ext_to_search:
         if ext not in extensions:
@@ -362,7 +383,6 @@ def check_stac_extensions_list(
                 f"Extension {ext} used in properties but not listed in stac_extensions",
                 logger,
             )
-
     for ext in extensions:
         if ext not in ext_to_search:
             append_to_anomalies(
@@ -371,6 +391,37 @@ def check_stac_extensions_list(
                 f"Extension {ext} listed in stac_extensions but not used",
                 logger,
             )
+
+
+def check_stac_geometry(
+    product_stac_dict: dict[str, Any],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    product_stac_dict
+    extensions
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
+    if "geometry" in product_stac_dict:
+        if "type" in product_stac_dict["geometry"]:
+            if product_stac_dict["geometry"]["type"] == "Polygon":
+                for idx, linear_ring in enumerate(product_stac_dict["geometry"]["coordinates"]):
+                    if not linear_ring[0] == linear_ring[-1]:
+                        append_to_anomalies(
+                            out_anomalies,
+                            "STAC",
+                            f"Linear ring {idx} in polygon is not closed",
+                            logger,
+                        )
 
 
 def check_stac_schemas_validity(
@@ -429,5 +480,25 @@ def validate_against_jsonschema_file(
             out_anomalies,
             "STAC",
             f"Error validating STAC metadata with extension {extension_file_to_validate.path}: {e}",
+            logger,
+        )
+
+
+###############################
+# COMMON CHECKS
+###############################
+
+
+def check_attributes_top_category(
+    product: EOProduct | EOContainer,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    # Check mandatory attribute categories exist in the EOProduct
+    if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
+        append_to_anomalies(
+            out_anomalies,
+            "STRUCTURE",
+            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
             logger,
         )

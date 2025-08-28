@@ -59,10 +59,10 @@ repos:
   rev: v3.1.0
 - hooks:
   - args:
-    - --max-average=C
-    - --max-modules=C
-    - --max-absolute=F
-    - --exclude=eopf/accessors/xml_accessors.py
+    - --max-average=B
+    - --max-modules=B
+    - --max-absolute=B
+    exclude: "(?x)^(tests/.*|docs/.*|scripts/.*\n)$\n"
     id: xenon
   repo: https://github.com/yunojuno/pre-commit-xenon
   rev: cc59b0431a5d072786b59430e9b342b2881064f6

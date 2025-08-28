@@ -402,49 +402,74 @@ class EONetCDFDAttrAccessor(EOAccessor):
         self.LOGGER = EOLogging().get_logger(name="eopf.accessor.netcdf_accessors")
 
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> dict[str, Any]:
+        """
+        Parse the netcdf attr dict to construct the output attribute dict
 
+        Parameters
+        ----------
+        attrs_mapping : mapping between netcdf attr and variable attribute
+
+        Returns
+        -------
+
+        """
         nc_retrieved_attrs: dict[str, Any] = {}
         # loop over the attrs defined in the mapping
 
-        for k in attrs_mapping:
+        for key, attrs_expr in attrs_mapping.items():
             # identify just the paths that should be reconverd from netcdf files
-            if isinstance(attrs_mapping[k], str) and self.NETCDF_PATH_INDETIFIER in attrs_mapping[k]:
-                # check if any formatter is applied
-                formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attrs_mapping[k])
-                # retrieve the data
-                file, var = mapping_path.split(":")
-                file_path = self.url / file
-                local_path = file_path.get()
-                try:
-                    ds = Dataset(local_path, mode="r")
-                    if var in ds.variables:
-                        # retrieve data
-                        if isinstance(ds[var][0], str):
-                            data = ds[var][0]
-                        elif isinstance(ds[var][0], np.ma.core.MaskedConstant):
-                            data = ds[var][:].fill_value
-                        else:
-                            data = ds[var][0].tolist()
-
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            nc_retrieved_attrs[k] = formatter.format(data)
-                        else:
-                            nc_retrieved_attrs[k] = data
-                    else:
-                        self.LOGGER.debug(f"Can not find {var} in {file_path}")
-                except Exception as err:
-                    raise AccessorError(f"Can not retrieve {attrs_mapping[k]} due to: {err}") from err
-                finally:
-                    ds.close()
-            elif isinstance(attrs_mapping[k], dict):
-                nc_attrs = self._parse_attr_dict(attrs_mapping[k])
-                if len(nc_attrs) > 0:
-                    nc_retrieved_attrs[k] = nc_attrs
-            else:
+            if isinstance(attrs_expr, str) and self.NETCDF_PATH_INDETIFIER in attrs_expr:
+                attr_value = self._parse_attr(attrs_expr)
+                if attr_value is not None:
+                    nc_retrieved_attrs[key] = attr_value
                 continue
+            if isinstance(attrs_expr, dict):
+                nc_attrs = self._parse_attr_dict(attrs_expr)
+                if len(nc_attrs) > 0:
+                    nc_retrieved_attrs[key] = nc_attrs
 
         return nc_retrieved_attrs
+
+    def _parse_attr(self, attr_expr: str) -> Any:
+        """
+
+        Parameters
+        ----------
+        attr_expr : contains the path to the netcdf file, the attribute name and possible formatters to the result
+        of the netcdf request
+
+        Returns
+        -------
+        formatted attribute or None if not founc
+        """
+        # check if any formatter is applied
+        formatter_name, formatter, mapping_path = EOFormatterFactory().get_formatter(attr_expr)
+        # retrieve the data
+        file, var = mapping_path.split(":")
+        file_path = self.url / file
+        local_path = file_path.get()
+        try:
+            ds = Dataset(local_path, mode="r")
+            if var in ds.variables:
+                # retrieve data
+                if isinstance(ds[var][0], str):
+                    data = ds[var][0]
+                elif isinstance(ds[var][0], np.ma.core.MaskedConstant):
+                    data = ds[var][:].fill_value
+                else:
+                    data = ds[var][0].tolist()
+
+                # apply formatter if needed
+                if formatter_name is not None and formatter is not None:
+                    return formatter.format(data)
+                return data
+            else:
+                self.LOGGER.debug(f"Can not find {var} in {file_path}")
+                return None
+        except Exception as err:
+            raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
+        finally:
+            ds.close()
 
     # docstr-coverage: inherited
     @unformatable_method()
@@ -839,46 +864,55 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
     def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
 
         self.nc_attrs = {}
+        local_path = self.url.get()
+        try:
+            ds = Dataset(local_path, mode="r")
+            # loop over the attrs defined in the mapping
+            for key, attr_expr in attrs_mapping.items():
+                # identify just the paths that should be reconverd from netcdf files
+                if not isinstance(attr_expr, str):
+                    continue
+                new_attr = self._parse_attr(attr_expr, ds, local_path)
+                if new_attr is not None:
+                    self.nc_attrs[key] = new_attr
+        finally:
+            ds.close()
 
-        # loop over the attrs defined in the mapping
-        for k in attrs_mapping:
-            # identify just the paths that should be reconverd from netcdf files
-            if isinstance(attrs_mapping[k], str):
-                # check if any formatter is applied
-                formatter_name, formatter, var = EOFormatterFactory().get_formatter(attrs_mapping[k])
-                # retrieve the data
-                local_path = self.url.get()
-                try:
-                    ds = Dataset(local_path, mode="r")
-                    if var in ds.variables:
-                        if isinstance(ds[var][0], str):
-                            data = ds[var][0]
-                        else:
-                            data = ds[var][0].tolist()
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            self.nc_attrs[k] = formatter.format(data)
-                        else:
-                            self.nc_attrs[k] = data
-                    elif var in ds.ncattrs():
-                        if isinstance(getattr(ds, var), str):
-                            data = getattr(ds, var)
-                        else:
-                            data = getattr(ds, var).tolist()
-                        # apply formatter if needed
-                        if formatter_name is not None and formatter is not None:
-                            self.nc_attrs[k] = formatter.format(data)
-                        else:
-                            self.nc_attrs[k] = data
+    def _parse_attr(self, attr_expr: str, ds: Dataset, local_path: str) -> Any:
+        # check if any formatter is applied
+        formatter_name, formatter, var = EOFormatterFactory().get_formatter(attr_expr)
+        do_format = formatter_name is not None and formatter is not None
+        # retrieve the data
+        try:
+            if var in ds.variables:
+                if isinstance(ds[var][0], str):
+                    data = ds[var][0]
+                else:
+                    data = ds[var][0].tolist()
+                # apply formatter if needed
+                if do_format:
+                    # ignore type : it doesn't understand the do_format
+                    return formatter.format(data)  # type: ignore
+                return data
+            if var in ds.ncattrs():
+                if isinstance(getattr(ds, var), str):
+                    data = getattr(ds, var)
+                else:
+                    data = getattr(ds, var).tolist()
+                # apply formatter if needed
+                if do_format:
+                    # ignore type : it doesn't understand the do_format
+                    return formatter.format(data)  # type: ignore
+                return data
 
-                    elif formatter_name is not None and formatter is not None:
-                        self.nc_attrs[k] = formatter.format(var)
-                    else:
-                        self.LOGGER.debug(f"Can not find {var} in {local_path}")
-                except Exception as err:
-                    raise AccessorError(f"Can not retrieve {attrs_mapping[k]} due to: {err}") from err
-                finally:
-                    ds.close()
+            if do_format:
+                # ignore type : it doesn't understand the do_format
+                return formatter.format(var)  # type: ignore
+
+            self.LOGGER.debug(f"Can not find {var} in {local_path}")
+            return None
+        except Exception as err:
+            raise AccessorError(f"Can not retrieve {attr_expr} due to: {err}") from err
 
     # docstr-coverage: inherited
     @unformatable_method()

@@ -35,7 +35,6 @@ from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     EOObjectMultipleParentError,
     InvalidProductError,
-    StoreMissingAttr,
 )
 from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
 from eopf.product import EOGroup, EOProduct, EOVariable
@@ -270,7 +269,7 @@ def test_get_default_file_name_no_extension(product):
 @pytest.mark.unit
 def test_get_default_file_name_no_extension_error_case(product):
     new_prod = EOProduct("test", attrs=copy(product.attrs).pop("stac_discovery"))
-    with pytest.raises(StoreMissingAttr):
+    with pytest.raises(InvalidProductError):
         new_prod.get_default_file_name_no_extension()
 
 
@@ -515,7 +514,13 @@ def test_product_must_have_mandatory_group():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },

@@ -183,7 +183,7 @@ def transformation_dimensions(eo_obj: "EOObject", parameter: Any) -> "EOObject":
         if isinstance(parameter, str):
             parameter = parameter.split(" ")
         eo_obj.assign_dims(parameter)
-        eo_obj.data.attrs[DIMENSIONS_NAME] = eo_obj.dims
+        eo_obj._data.attrs[DIMENSIONS_NAME] = eo_obj.dims
     return eo_obj
 
 
@@ -206,8 +206,8 @@ def transformation_attributes(eo_obj: "EOObject", parameter: Dict[str, Any]) -> 
             parameter.pop("dimensions")
         if isinstance(eo_obj, EOVariable):
             xarray_attrs, eovar_attrs = eo_obj._parse_attrs(parameter)
-            eo_obj.attrs = eovar_attrs
-            eo_obj.data.attrs = xarray_attrs
+            eo_obj._attrs = eovar_attrs
+            eo_obj._data.attrs = xarray_attrs
 
         if DTYPE in parameter:
             eo_obj = transformation_astype(eo_obj, parameter[DTYPE])
@@ -231,26 +231,48 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         eopf_config = EOConfiguration()
         mask_and_scale_apply = bool(eopf_config.get("product__mask_and_scale"))
 
+    eo_obj = _transformation_mask(eo_obj, mask_and_scale_apply, parameter)
+    return _transformation_scale(eo_obj, mask_and_scale_apply, parameter)
+
+
+def _transformation_mask(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Mask are applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
+
     # masking
     # retrieve masking parameters and update EOV attrs
     valid_min = parameter.get(VALID_MIN, None)
     valid_max = parameter.get(VALID_MAX, None)
     fill_value = parameter.get(FILL_VALUE, None)
-
     if mask_and_scale_apply:
         # apply masking
         eo_obj.mask(valid_min=valid_min, valid_max=valid_max, fill_value=fill_value, mask_apply=mask_and_scale_apply)
     else:
         # do not apply masking but update EOV._data.attrs
         if valid_min is not None:
-            eo_obj.data.attrs[VALID_MIN] = valid_min
-            eo_obj.attrs[VALID_MIN] = valid_min
+            eo_obj._data.attrs[VALID_MIN] = valid_min
+            eo_obj._attrs[VALID_MIN] = valid_min
         if valid_max is not None:
-            eo_obj.data.attrs[VALID_MAX] = valid_max
-            eo_obj.attrs[VALID_MAX] = valid_max
+            eo_obj._data.attrs[VALID_MAX] = valid_max
+            eo_obj._attrs[VALID_MAX] = valid_max
         if fill_value is not None:
-            eo_obj.data.attrs[XARRAY_FILL_VALUE] = fill_value
-            eo_obj.attrs[FILL_VALUE] = fill_value
+            eo_obj._data.attrs[XARRAY_FILL_VALUE] = fill_value
+            eo_obj._attrs[FILL_VALUE] = fill_value
+
+    return eo_obj
+
+
+def _transformation_scale(eo_obj: "EOObject", mask_and_scale_apply: bool, parameter: Any) -> "EOObject":
+    """
+    Scale is applied (depending on EOConfig mask_and_scale flag which is true by default).
+
+    """
+    if not isinstance(eo_obj, EOVariable):
+        return eo_obj
 
     # scaling
     # retrieve scaling parameters and update EOV attrs
@@ -264,11 +286,11 @@ def transformation_mask_and_scale(eo_obj: "EOObject", parameter: Any) -> "EOObje
         return eo_obj
     # do not apply scalling but update EOV._data.attrs and EOV._attrs to allow future scaling
     if scale_factor is not None:
-        eo_obj.data.attrs[SCALE_FACTOR] = scale_factor
-        eo_obj.attrs[SCALE_FACTOR] = scale_factor
+        eo_obj._data.attrs[SCALE_FACTOR] = scale_factor
+        eo_obj._attrs[SCALE_FACTOR] = scale_factor
     if add_offset is not None:
-        eo_obj.data.attrs[ADD_OFFSET] = add_offset
-        eo_obj.attrs[ADD_OFFSET] = add_offset
+        eo_obj._data.attrs[ADD_OFFSET] = add_offset
+        eo_obj._attrs[ADD_OFFSET] = add_offset
     if target_dtype is not None:
         eo_obj.attrs[TARGET_DTYPE] = target_dtype
 
@@ -294,7 +316,7 @@ def transformation_pack_bits(eo_obj: "EOObject", parameter: Any) -> EOVariable:
         raise TypeError("Only eovariable accepted")
     attrs = eo_obj.attrs
     dims: list[str] = []
-    for dim in eo_obj.data.dims:
+    for dim in eo_obj._data.dims:
         dims.append(str(dim))
     if isinstance(parameter, str):
         dim_key = parameter
@@ -306,7 +328,7 @@ def transformation_pack_bits(eo_obj: "EOObject", parameter: Any) -> EOVariable:
     kwargs = {"axis": dim_index, "drop_axis": dim_index, "bitorder": "little"}
     # drop_axis is used by dask to estimate the new shape.
     # axis and bitorder are packbits parameters.
-    data = _xarray_to_data_map_block(_block_pack_bit, eo_obj.data, **kwargs)
+    data = _xarray_to_data_map_block(_block_pack_bit, eo_obj._data, **kwargs)
     dims.remove(dim_key)
     return EOVariable(data=data, dims=tuple(dims), attrs=attrs)
 

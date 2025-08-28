@@ -136,7 +136,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         raise TemplateMissingError(f"No template was found for product: {file_path} and product_type {product_type}")
 
     @staticmethod
-    def process_dict_root_attrs(d: Dict[str, Any]) -> Dict[str, Any] | None:
+    def process_root_attrs(d: Dict[str, Any] | List[Dict[str, Any]]) -> List[Dict[str, Any]] | Dict[str, Any] | None:
         """
         Process a dictionary by handling 'required', 'value', and 'dtype' attributes.
 
@@ -151,27 +151,28 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
             Processed dictionary or None if the 'required' attribute is False.
         """
         if isinstance(d, dict):
-            # Check if the dict has the required structure
-            if "required" in d and "value" in d and "dtype" in d:
-                # If 'required' is True, replace the dict with the 'value'
-                if d["required"]:
-                    return d["value"]
-                return None
-            # If the dict does not match the specific structure, recurse into its values
-            # Recurse into its values
-            new_dict = {}
-            for k, v in d.items():
-                processed_value = EOPFTemplateFactory.process_dict_root_attrs(v)
-                if processed_value is not None:
-                    new_dict[k] = processed_value
-            return new_dict
+            return EOPFTemplateFactory.process_dict_root_attrs(d)
         if isinstance(d, list):
             # If we encounter a list, apply the function to each element
-            return [
-                item for item in (EOPFTemplateFactory.process_dict_root_attrs(item) for item in d) if item is not None
-            ]
-        # If the value is neither a dict nor a list, return it as is
+            return [item for item in (EOPFTemplateFactory.process_root_attrs(item) for item in d) if item is not None]
+        # If the value is neither a dict nor a list, return it as is, should not happen ;)
         return d
+
+    @staticmethod
+    def process_dict_root_attrs(d: Dict[str, Any]) -> Dict[str, Any] | None:
+        # Check if the dict has the required structure
+        if "required" in d and "value" in d and "dtype" in d:
+            # If 'required' is True, replace the dict with the 'value'
+            if d["required"]:
+                return d["value"]
+            return None
+        # If the dict does not match the specific structure, recurse into its values
+        # Recurse into its values
+        return {
+            k: processed_value
+            for k, v in d.items()
+            if (processed_value := EOPFTemplateFactory.process_root_attrs(v)) is not None
+        }
 
     @staticmethod
     def update_dict_recursively(
@@ -229,7 +230,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         rendered = template.render(context)
         rendered_json = json.loads(rendered)
         for attr_dictionary in ["stac_discovery", "other_metadata"]:
-            rendered_json["data"]["/"]["attrs"][attr_dictionary] = EOPFTemplateFactory.process_dict_root_attrs(
+            rendered_json["data"]["/"]["attrs"][attr_dictionary] = EOPFTemplateFactory.process_root_attrs(
                 rendered_json["data"]["/"]["attrs"][attr_dictionary],
             )
         return rendered_json

@@ -21,9 +21,10 @@ EOZarrStore implementation
 import copy
 import os
 from pathlib import Path, PurePosixPath
-from typing import Any, Dict, Iterator, MutableMapping, Optional
+from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
 
 import numpy as np
+from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
 from numpy import isnan
@@ -123,6 +124,7 @@ class EOZarrStore(EOProductStore):
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
         self._futures_list: list[Future | FutureLike] = []
+        self._delayed_list: list[Delayed] = []
         self._consolidate_list: list[FSStore] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}
         self._mapping: Dict[str, Any] = {}
@@ -384,6 +386,7 @@ class EOZarrStore(EOProductStore):
         if len(self._futures_list) != 0:
             dask_helpers.wait_and_get_results(self._futures_list)
             self._futures_list = []
+            self._delayed_list = []
         for fs in self._consolidate_list:
             self._logger.debug(f"Consolidating : {fs}")
             consolidate_metadata(fs)
@@ -401,6 +404,7 @@ class EOZarrStore(EOProductStore):
         if len(self._futures_list) != 0:
             dask_helpers.cancel_futures(self._futures_list)
             self._futures_list = []
+            self._delayed_list = []
         self._consolidate_list = []
 
     @staticmethod
@@ -493,53 +497,7 @@ class EOZarrStore(EOProductStore):
                 root_eoobj = EOProduct(name=name, attrs=root_attrs, **eop_kwargs)
 
             # iterate over sub-directories
-            for sub_dir in self._iter_sub_dirs(self.url):
-                # read data from directory
-                ds = open_zarr(
-                    sub_dir.to_zarr_store(),
-                    consolidated=False,
-                    decode_cf=False,
-                    **self._read_zarr_kwargs,
-                )
-                # coordinates which are not index coordinates
-                secondary_coords: list[str] = self.__extract_secondary_coords(ds)
-
-                # create current eo_obj based on type
-                is_group = False
-                node_type = EOZarrStore.__get_node_type(ds.attrs)
-                eo_obj: EOContainer | EOProduct | EOGroup
-                if node_type == EOPRODUCT_CATEGORY:
-                    eo_obj = EOProduct(name=sub_dir.basename, attrs=ds.attrs, **eop_kwargs)
-                elif node_type == EOCONTAINER_CATEGORY:
-                    eo_obj = EOContainer(name=sub_dir.basename, attrs=ds.attrs, **eoc_kwargs)
-                else:
-                    # this is an EOGroup
-                    is_group = True
-                    eo_obj = EOGroup(name=sub_dir.basename, attrs=ds.attrs)
-
-                # get relative path of the current dir compared with the root eo obj
-                root_rel_path = sub_dir.relpath(self.url)
-                # eo_path are always posix paths
-                eo_path = Path(root_rel_path).as_posix()
-                # add current eo_obj to the root
-                root_eoobj[eo_path] = eo_obj
-
-                if is_group is True:
-                    # decode inplace the xarray dataset
-                    self._decode_xarray_dataset(dataset=ds)
-
-                    for var_name in ds:
-                        if var_name not in secondary_coords:
-                            # secondary coordinates are assigned to EOVariables
-                            # hence, they should not be added directly under the EOProduct
-                            eo_var = self._get_eov(var_name=var_name, dataset=ds)
-
-                            # add var_name to the eo_path
-                            eovar_path = str(PurePosixPath(eo_path) / var_name)
-                            # add variable to the root eo_obj
-                            root_eoobj[eovar_path] = eo_var
-
-                ds.close()
+            self._load_sub_groups(root_eoobj, eoc_kwargs, eop_kwargs)
 
         except Exception as err:
             raise StoreLoadFailure(f"{self.url} can not be loaded due to: {err}") from err
@@ -548,6 +506,73 @@ class EOZarrStore(EOProductStore):
         self._cache[self.url.path] = root_eoobj
 
         return root_eoobj
+
+    def _load_sub_groups(
+        self,
+        root_eoobj: EOContainer | EOProduct,
+        eoc_kwargs: dict[Any, Any],
+        eop_kwargs: dict[Any, Any],
+    ) -> None:
+        """
+        Iterate throught sub files to populate the group in root_eoobj
+
+        Parameters
+        ----------
+        root_eoobj : product or container to populate
+        eoc_kwargs : eo container args
+        eop_kwargs : eo product args
+
+        Returns
+        -------
+        None, root_eoobj is modified inplace
+        """
+        for sub_dir in self._iter_sub_dirs(self.url):
+            # read data from directory
+            ds = open_zarr(
+                sub_dir.to_zarr_store(),
+                consolidated=False,
+                decode_cf=False,
+                **self._read_zarr_kwargs,
+            )
+            # coordinates which are not index coordinates
+            secondary_coords: list[str] = self.__extract_secondary_coords(ds)
+
+            # create current eo_obj based on type
+            is_group = False
+            node_type = EOZarrStore.__get_node_type(ds.attrs)
+            eo_obj: EOContainer | EOProduct | EOGroup
+            if node_type == EOPRODUCT_CATEGORY:
+                eo_obj = EOProduct(name=sub_dir.basename, attrs=ds.attrs, **eop_kwargs)
+            elif node_type == EOCONTAINER_CATEGORY:
+                eo_obj = EOContainer(name=sub_dir.basename, attrs=ds.attrs, **eoc_kwargs)
+            else:
+                # this is an EOGroup
+                is_group = True
+                eo_obj = EOGroup(name=sub_dir.basename, attrs=ds.attrs)
+
+            # get relative path of the current dir compared with the root eo obj
+            root_rel_path = sub_dir.relpath(self.url)
+            # eo_path are always posix paths
+            eo_path = Path(root_rel_path).as_posix()
+            # add current eo_obj to the root
+            root_eoobj[eo_path] = eo_obj
+
+            if is_group is True:
+                # decode inplace the xarray dataset
+                self._decode_xarray_dataset(dataset=ds)
+
+                for var_name in ds:
+                    if var_name not in secondary_coords:
+                        # secondary coordinates are assigned to EOVariables
+                        # hence, they should not be added directly under the EOProduct
+                        eo_var = self._get_eov(var_name=var_name, dataset=ds)
+
+                        # add var_name to the eo_path
+                        eovar_path = str(PurePosixPath(eo_path) / var_name)
+                        # add variable to the root eo_obj
+                        root_eoobj[eovar_path] = eo_var
+
+            ds.close()
 
     @staticmethod
     def __extract_secondary_coords(ds: Dataset) -> list[str]:
@@ -600,44 +625,15 @@ class EOZarrStore(EOProductStore):
         StoreWriteFailure
         """
         self.LOGGER.debug(f"Writing {group_anypath}/{sub_group_prefix} and zarr kwargs {self._write_zarr_kwargs}")
-        data_vars: dict[str, Any] = {}
-        coords_vars: dict[str, Any] = {}
-
         zmode: ZarrWriteModes | None = None
         if self._mode in [OpeningMode.UPDATE, OpeningMode.APPEND]:
             zmode = "a"
 
-        append_dim = None
-
-        # building data and coordinates dict
-        for var_name, var in eo_obj.variables:
-            # apply mask and scale when writing
-            if self._mask_and_scale is True and var.is_scaled is True:
-                var.unscale(scale_apply=self._mask_and_scale)
-            # serialise eov as xarray.dataarray
-            data_vars[var_name] = copy.deepcopy(var.data)
-            data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
-            # retrieve the coordinates
-            for coord_name in var.data.coords:
-                if coord_name not in coords_vars:
-                    coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
-
-        # create xarray dataset with data and coords
-        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
-
-        # Handle the APPEND mode
-        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
-            current_ds = open_zarr(
-                group_anypath.to_zarr_store(),
-                consolidated=False,
-                decode_cf=False,
-                **self._read_zarr_kwargs,
-            )
-            if all(name in current_ds for name in data_vars):
-                # find the dimension to append (if any): take the first dimension of the new variables added
-                append_dim = list(ds.sizes)[0]
-
-            current_ds = None
+        # Build the dataset from the eo_obj
+        append_dim, ds = self._build_dataset(
+            group_anypath,
+            eo_obj,
+        )
 
         # create writing or delayed objects
         encoding = {
@@ -685,6 +681,49 @@ class EOZarrStore(EOProductStore):
             self._consolidate_list.append(group_fsstore)
             if not self._delayed_consolidate:
                 self.dask_flush()
+
+    def _build_dataset(self, group_anypath: AnyPath, eo_obj: EOGroup | EOProduct) -> Tuple[Optional[Any], Dataset]:
+        """
+        Build an xarray dataset from the input group
+
+        Parameters
+        ----------
+        group_anypath
+        eo_obj
+
+        Returns
+        -------
+        (dims to append, dataset)
+        """
+        data_vars: dict[str, Any] = {}
+        coords_vars: dict[str, Any] = {}
+        append_dim = None
+        # building data and coordinates dict
+        for var_name, var in eo_obj.variables:
+            # apply mask and scale when writing
+            if self._mask_and_scale is True and var.is_scaled is True:
+                var.unscale(scale_apply=self._mask_and_scale)
+            # serialise eov as xarray.dataarray
+            data_vars[var_name] = copy.deepcopy(var.data)
+            data_vars[var_name].attrs[ZARR_EOV_ATTRS] = var.attrs
+            # retrieve the coordinates
+            for coord_name in var.data.coords:
+                if coord_name not in coords_vars:
+                    coords_vars[str(coord_name)] = var.data.coords[str(coord_name)]
+        # create xarray dataset with data and coords
+        ds = Dataset(data_vars=data_vars, coords=coords_vars, attrs=eo_obj.attrs)
+        # Handle the APPEND mode
+        if self._mode == OpeningMode.APPEND and (group_anypath / ".zgroup").exists():
+            current_ds = open_zarr(
+                group_anypath.to_zarr_store(),
+                consolidated=False,
+                decode_cf=False,
+                **self._read_zarr_kwargs,
+            )
+            if all(name in current_ds for name in data_vars):
+                # find the dimension to append (if any): take the first dimension of the new variables added
+                append_dim = list(ds.sizes)[0]
+        return append_dim, ds
 
     def _write_eoc(self, container_fspath: AnyPath, container: EOContainer) -> None:
         """
@@ -768,58 +807,102 @@ class EOZarrStore(EOProductStore):
         # make sure we do not modify the eo_obj when writing it
         eo_obj = copy.deepcopy(__value)
 
-        self._futures_list = []
         if isinstance(eo_obj, (EOProduct, EOContainer)):
-            if __key == "":
-                product_name = eo_obj.get_default_file_name_no_extension()
-                product_name_with_extension = product_name + self.EXTENSION
-                group_fspath: AnyPath = self.url / product_name_with_extension
-            else:
-                if not __key.endswith(self.EXTENSION):
-                    product_name_with_extension = __key + self.EXTENSION
-                else:
-                    product_name_with_extension = __key
-                group_fspath = self.url / product_name_with_extension
-            if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_NO_OVERWRITE]:
-                if group_fspath.exists():
-                    raise EOStoreProductAlreadyExistsError(
-                        f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
-                    )
-            if group_fspath.exists():
-                if self._mode in [OpeningMode.UPDATE]:
-                    # do nothing
-                    pass
-                else:
-                    group_fspath.rm(recursive=True)
-                    group_fspath.mkdir()
-            else:
-                group_fspath.mkdir()
-            if isinstance(eo_obj, EOProduct):
-                eo_obj.update_variables_short_names()
-                self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
-            else:
-                self._write_eoc(group_fspath, eo_obj)
+            self._setitem_container(__key, eo_obj)
         elif isinstance(eo_obj, EOGroup):
-            if __key != "":
-                group_fspath = self.url / __key
-            else:
-                group_fspath = self.url
-            self._write_eog(group_fspath, group_fspath.to_zarr_store(), eo_obj)
+            self._setitem_group(__key, eo_obj)
         elif isinstance(eo_obj, EOVariable):
-            if __key == "":
-                raise KeyError("Missing name for EOVariable")
-            dummy_group = EOGroup()
-            var_eopath = PurePosixPath(__key)
-            var_name = var_eopath.name
-            group_eopath = str(var_eopath.parent)
-            if group_eopath != ".":
-                group_fspath = self.url / group_eopath
-            else:
-                group_fspath = self.url
-            dummy_group[var_name] = eo_obj
-            self._write_eog(group_fspath, group_fspath.to_zarr_store(), dummy_group)
+            self._setitem_variable(__key, eo_obj)
         else:
             self.LOGGER.warning("Only EOProducts, EOContainer and EOGroup can be written")
+
+    def _setitem_variable(self, __key: str, __value: EOVariable) -> None:
+        """
+        setitem implementation for EOVariable input value
+
+        Parameters
+        ----------
+        __key
+        __value
+
+        Returns
+        -------
+
+        """
+        if __key == "":
+            raise KeyError("Missing name for EOVariable")
+        dummy_group = EOGroup()
+        var_eopath = PurePosixPath(__key)
+        var_name = var_eopath.name
+        group_eopath = str(var_eopath.parent)
+        if group_eopath != ".":
+            group_fspath = self.url / group_eopath
+        else:
+            group_fspath = self.url
+        dummy_group[var_name] = __value
+        self._write_eog(group_fspath, group_fspath.to_zarr_store(), dummy_group)
+
+    def _setitem_group(self, __key: str, __value: EOGroup) -> None:
+        """
+        setitem implementation for EOGroup input value
+
+        Parameters
+        ----------
+        __key
+        __value
+
+        Returns
+        -------
+
+        """
+        if __key != "":
+            group_fspath = self.url / __key
+        else:
+            group_fspath = self.url
+        self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+
+    def _setitem_container(self, __key: str, __value: EOProduct | EOContainer) -> None:
+        """
+        setitem implementation for EOProduct/EOContainer Variable input value
+
+        Parameters
+        ----------
+        __key
+        __value
+
+        Returns
+        -------
+
+        """
+        if __key == "":
+            product_name = __value.get_default_file_name_no_extension()
+            product_name_with_extension = product_name + self.EXTENSION
+            group_fspath: AnyPath = self.url / product_name_with_extension
+        else:
+            if not __key.endswith(self.EXTENSION):
+                product_name_with_extension = __key + self.EXTENSION
+            else:
+                product_name_with_extension = __key
+            group_fspath = self.url / product_name_with_extension
+        if self._mode in [OpeningMode.CREATE, OpeningMode.CREATE_NO_OVERWRITE]:
+            if group_fspath.exists():
+                raise EOStoreProductAlreadyExistsError(
+                    f"Product {group_fspath} already exists and {self._mode} mode doesn't allow overwriting",
+                )
+        if group_fspath.exists():
+            if self._mode in [OpeningMode.UPDATE]:
+                # do nothing
+                pass
+            else:
+                group_fspath.rm(recursive=True)
+                group_fspath.mkdir()
+        else:
+            group_fspath.mkdir()
+        if isinstance(__value, EOProduct):
+            __value.update_variables_short_names()
+            self._write_eog(group_fspath, group_fspath.to_zarr_store(), __value)
+        else:
+            self._write_eoc(group_fspath, __value)
 
     @staticmethod
     def _zgroup_exists(path: AnyPath) -> bool:

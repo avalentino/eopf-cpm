@@ -12,7 +12,7 @@
     "handlers": {
         "file": {
             "class": "logging.NullHandler",
-            "level": "DEBUG",
+            "level": "INFO",
             "formatter": "file"
         },
         "console": {

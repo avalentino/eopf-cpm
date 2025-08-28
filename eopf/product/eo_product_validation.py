@@ -34,12 +34,12 @@ from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_product import EOProduct
 from eopf.product.eo_validation import (
-    MANDATORY_TOP_ATTR_CATEGORY,
     AnomalyDescriptor,
     AttributeModel,
     ModelValidationMode,
     ValidationMode,
     append_to_anomalies,
+    check_attributes_top_category,
     check_stac_validity,
     validate_attrs_list,
     validate_attrs_schema,
@@ -176,10 +176,41 @@ def check_eoproduct_validity(
     Parameters
     ----------
         product (EOProduct): input EOProduct
-        validation_mode (str): selected validation mode: possible values
+        out_anomalies ; list of anomalies to fill
+        logger: logger to use
+
     """
     # ----------------- Generic checks
     # Check the mandatory and possible top-level groups
+    check_eoproduct_groups(product, out_anomalies, logger)
+    # Check that the top categories are allowed
+    check_attributes_top_category(product, out_anomalies, logger)
+    # Check that top-level groups are not empty
+    for _, group in product.groups:
+        if len(list(group)) == 0:
+            append_to_anomalies(out_anomalies, "STRUCTURE", f"Group {group.path} cannot be empty", logger)
+    # Generic check of the product structure
+    for group in [group_data[1] for group_data in list(product.groups)]:
+        check_group_validity(group, out_anomalies, logger)
+
+
+def check_eoproduct_groups(
+    product: EOProduct,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+    Check if the product groups contains the mandatory and allowed optionan and nothing else
+    Parameters
+    ----------
+    product
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
     if any(key not in product for key in MANDATORY_GROUPS):
         append_to_anomalies(
             out_anomalies,
@@ -194,21 +225,6 @@ def check_eoproduct_validity(
             f"Optional groups must be in the list: {OPTIONAL_GROUPS}",
             logger,
         )
-    # Check mandatory attribute categories exist in the EOProduct
-    if any(key not in product.attrs for key in MANDATORY_TOP_ATTR_CATEGORY):
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            f"Missing top-level attribute category from the mandatory list: {MANDATORY_TOP_ATTR_CATEGORY}",
-            logger,
-        )
-    # Check that top-level groups are not empty
-    for _, group in product.groups:
-        if len(list(group)) == 0:
-            append_to_anomalies(out_anomalies, "STRUCTURE", f"Group {group.path} cannot be empty", logger)
-    # Generic check of the product structure
-    for group in [group_data[1] for group_data in list(product.groups)]:
-        check_group_validity(group, out_anomalies, logger)
 
 
 def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor], logger: Optional[Logger]) -> None:
@@ -219,8 +235,6 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
     ----------
         group (EOGroup): input EOGroup
     """
-    eoproduct_elem_list = [group[0] for group in list(group.groups)] + [var[0] for var in list(group.variables)]
-
     for sub_group in [group_data[1] for group_data in list(group.groups)]:
         # Check that subgroups are not empty
         if len(list(sub_group)) == 0:
@@ -231,6 +245,8 @@ def check_group_validity(group: EOGroup, out_anomalies: List[AnomalyDescriptor],
                 f"Group {delimiter.join(list(sub_group.relative_path) + [sub_group.name], )} cannot be empty",
                 logger,
             )
+    # Check sub groups and sub variable validity
+    eoproduct_elem_list = [group[0] for group in list(group.groups)] + [var[0] for var in list(group.variables)]
     for elem_name in eoproduct_elem_list:
         # Check variable format validity
         if isinstance(group[elem_name], EOGroup):
@@ -264,9 +280,29 @@ def check_variable_validity(
             f"Data of EOVariable {variable.path} cannot be a scalar",
             logger,
         )
+    # Check the variable attributes
+    check_variable_attributes(variable, out_anomalies, logger)
+
+
+def check_variable_attributes(
+    variable: EOVariable,
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    variable : variable to check
+    out_anomalies : list of anomalies to append to
+    logger : logger to use
+
+    Returns
+    -------
+
+    """
     # Check variable attributes
     attr_list = list(variable.attrs.keys())
-
     # Check the mandatory and optional variable attributes
     for mandat_attr in MANDATORY_VARIABLE_ATTRS:
         if mandat_attr not in attr_list:
@@ -455,32 +491,83 @@ def validate_product_against_model(
                 f"doesn't match {model.product_type_regex} on product {product.name}",
                 logger,
             )
+    var_list: list[str] = validate_product_variables(product, model, mode, out_anomalies, logger)
+    check_model_required_variables(product, var_list, model, mode, out_anomalies, logger)
+    validate_attrs_schema(product, model.attrs_schema, mode, out_anomalies, logger)
+    validate_attrs_list(product, model.attrs, mode, out_anomalies, logger)
+
+
+def validate_product_variables(
+    product: EOProduct,
+    model: EOProductModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> list[str]:
+    """
+
+    Parameters
+    ----------
+    product
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
+
     var_list = []
     for var in product.walk():
-        if isinstance(var, EOVariable):
-            var_list.append(var.path)
-            if model.variables is not None and var.path in model.variables:
-                validate_variable(var, model.variables[var.path], mode, out_anomalies, logger)
+        if not isinstance(var, EOVariable):
+            continue
+        var_list.append(var.path)
+        if model.variables is not None and var.path in model.variables:
+            validate_variable(var, model.variables[var.path], mode, out_anomalies, logger)
+        elif mode == "EXACT":
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Variable {var.path} not found in model but is in {product.name}",
+                logger,
+            )
+    return var_list
 
-            elif mode == "EXACT":
+
+def check_model_required_variables(
+    product: EOProduct,
+    var_list: list[str],
+    model: EOProductModel,
+    mode: ModelValidationMode,
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    product
+    var_list
+    model
+    mode
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
+    if mode in ("EXACT", "AT_LEAST") and model.variables is not None:
+        for var_path, var_constraint in model.variables.items():
+            if var_path not in var_list and var_constraint.required:
                 append_to_anomalies(
                     out_anomalies,
                     "MODEL",
-                    f"Variable {var.path} not found in model but is in {product.name}",
+                    f"Variable {var_path} not found in product {product.name} but defined in model",
                     logger,
                 )
-    if mode in ("EXACT", "AT_LEAST"):
-        if model.variables is not None:
-            for var_path, var_constraint in model.variables.items():
-                if var_path not in var_list and var_constraint.required:
-                    append_to_anomalies(
-                        out_anomalies,
-                        "MODEL",
-                        f"Variable {var_path} not found in product {product.name} but defined in model",
-                        logger,
-                    )
-    validate_attrs_schema(product, model.attrs_schema, mode, out_anomalies, logger)
-    validate_attrs_list(product, model.attrs, mode, out_anomalies, logger)
 
 
 def validate_variable(
@@ -620,23 +707,27 @@ def model_to_product(model: EOProductModel) -> EOProduct:
         attrs=nested_dict_from_paths(list(attrs_to_use.keys())),
     )
     if model.variables is not None:
-        for gr_name, constraint in model.variables.items():
-            dims_to_use = tuple(constraint.dims) if constraint.dims is not None else tuple()
-            size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
-            chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
-            dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
-            result[gr_name] = EOVariable(
-                dims=dims_to_use,
-                data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
-            )
-            var = result[gr_name]
-            var_parent = var.parent
-            if isinstance(var, EOVariable) and isinstance(var_parent, EOGroup):
-                for dim in dims_to_use:
-                    var_parent[dim] = EOVariable(
-                        dims=(dim,),
-                        data=da.arange(50, dtype="int16", chunks=(10,)),
-                    )
-                var.assign_coords({dim: var_parent[dim] for dim in dims_to_use})
+        for var_path, constraint in model.variables.items():
+            _model_to_variable(constraint, var_path, result)
 
     return result
+
+
+def _model_to_variable(constraint: EOVariableModel, var_path: str, result: EOProduct) -> None:
+    dims_to_use = tuple(constraint.dims) if constraint.dims is not None else tuple()
+    size_to_use = [50] * (len(constraint.dims)) if constraint.dims is not None else [50]
+    chunks_to_use = [10] * (len(constraint.dims)) if constraint.dims is not None else [10]
+    dtype_to_use = constraint.dtype if constraint.dtype is not None else "float64"
+    result[var_path] = EOVariable(
+        dims=dims_to_use,
+        data=da.zeros(size_to_use, dtype=dtype_to_use, chunks=chunks_to_use),
+    )
+    var = result[var_path]
+    var_parent = var.parent
+    if isinstance(var, EOVariable) and isinstance(var_parent, EOGroup):
+        for dim in dims_to_use:
+            var_parent[dim] = EOVariable(
+                dims=(dim,),
+                data=da.arange(50, dtype="int16", chunks=(10,)),
+            )
+        var.assign_coords({dim: var_parent[dim] for dim in dims_to_use})

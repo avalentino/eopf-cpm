@@ -71,7 +71,7 @@ class EORasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._ref: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | bool] = None
+        self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
 
     def __getitem__(self, key: str) -> Any:
         """
@@ -85,7 +85,7 @@ class EORasterIOAccessor(EOAccessor):
         The EOVariable and EOGroup of the data
 
         """
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         node = self._select_node(key)
         if isinstance(node, xarray.Variable):
@@ -104,7 +104,7 @@ class EORasterIOAccessor(EOAccessor):
         return group
 
     def __len__(self) -> int:
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         return 2
 
@@ -122,7 +122,7 @@ class EORasterIOAccessor(EOAccessor):
         """
         if self._mode == "r":
             raise AccessorInvalidRequestError("This function is only available in writing mode")
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before accessing it")
 
         # only rasters should be written
@@ -138,10 +138,10 @@ class EORasterIOAccessor(EOAccessor):
 
     # do    cstr-coverage: inherited
     def close(self) -> None:
-        if self._ref is None:
+        if self._raster is None:
             raise AccessorNotOpenError("Store must be open before access to it")
         super().close()
-        self._ref = None
+        self._raster = None
 
     # docstr-coverage: inherited
     @property
@@ -194,11 +194,12 @@ class EORasterIOAccessor(EOAccessor):
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
         kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
+        # If no chunks specified only do one
         if chunk_sizes is None:
-            self._chunk_sizes = True
+            self._chunk_sizes = -1
         if self._mode == OpeningMode.OPEN:
             if self.url.islocal():
-                self._ref = rioxarray.open_rasterio(
+                self._raster = rioxarray.open_rasterio(
                     self.url.path,
                     chunks=self._chunk_sizes,  # type: ignore
                     **kwargs_args,
@@ -207,9 +208,8 @@ class EORasterIOAccessor(EOAccessor):
                 # source: https://github.com/corteva/rioxarray/issues/440
                 # TODO : not really working with dask see 1.4.0 rasterio with virtual fs or do delayed open
                 with self.url.open() as fsh:
-                    self._ref = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
-        else:
-            self._ref = True
+                    self._raster = rioxarray.open_rasterio(fsh, chunks=self._chunk_sizes, **kwargs_args)  # type: ignore
+
         return self
 
     # docstr-coverage: inherited
@@ -226,32 +226,35 @@ class EORasterIOAccessor(EOAccessor):
         return pathlib.Path(file_path).suffix in [".tiff", ".tif", ".jp2"]
 
     def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.core.coordinates.Coordinates]:
-        if self._ref is None:
-            raise AccessorNotOpenError("Store must be open before access to it")
+        self._raster_is_ok()
 
-        if isinstance(self._ref, (list, xarray.Dataset)):
-            raise NotImplementedError
+        if isinstance(self._raster, xarray.Variable) or isinstance(self._raster, xarray.DataArray):
+            if path in ["", "/"]:
+                return self._raster
 
-        if isinstance(self._ref, bool):
-            raise NotImplementedError
+            if path in [
+                "value",
+                "/value",
+            ]:
+                return self._raster.variable
 
-        if path in ["", "/"]:
-            return self._ref
-        if (isinstance(self._ref, xarray.Variable) or isinstance(self._ref, xarray.DataArray)) and path in [
-            "value",
-            "/value",
-        ]:
-            return self._ref.variable
-
-        if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
-            path = path.partition("coordinates")[-1]
-            if not path:
-                return self._ref.coords
-            if path.startswith("/"):
-                path = path[1:]
-            if path in self._ref.coords:
-                return self._ref.coords[path].variable.to_base_variable()
+            if any(path.startswith(key) for key in ["coordinates", "/coordinates"]):
+                path = path.partition("coordinates")[-1]
+                if not path:
+                    return self._raster.coords
+                if path.startswith("/"):
+                    path = path[1:]
+                if path in self._raster.coords:
+                    return self._raster.coords[path].variable.to_base_variable()
         raise AccessorInvalidRequestError(f"Not able to fullfill the {path} request on {self.url}")
+
+    def _raster_is_ok(self) -> None:
+        if self._raster is None:
+            raise AccessorNotOpenError("Store must be open before access to it")
+        if isinstance(self._raster, (list, xarray.Dataset)):
+            raise NotImplementedError
+        if isinstance(self._raster, bool):
+            raise NotImplementedError
 
 
 @EOAccessorFactory.register_accessor("multi_source_raster")

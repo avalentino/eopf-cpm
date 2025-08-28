@@ -225,7 +225,7 @@ For commits, CPM use the `Conventional Commit Specification`_
 Type
 ----
 
-Type must be one of the following list:
+Type must be one from the following list:
 
 * **build**: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)
 * **ci**: Changes to the CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)

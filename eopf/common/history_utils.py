@@ -480,21 +480,28 @@ def get_history(
     Optional[Dict[str, Any]]
     """
 
-    result: Dict[str, Any] = dict()
-    if isinstance(root_eoobj, EOProduct):
-        eop_res = _get_eop_history(root_eoobj, level_id, entry_id)
-        result = {"/": eop_res}
-    else:
-        for child_eoobj_path in root_eoobj:
-            eoc_res = get_history(root_eoobj[child_eoobj_path], level_id, entry_id)
-            if eoc_res is not None:
-                for k, v in eoc_res.items():
-                    abs_path = root_eoobj.name + "/" +  child_eoobj_path
-                    result[abs_path] = v
+    try:
+        result: Dict[str, Any] = dict()
+        if isinstance(root_eoobj, EOProduct):
+            eop_res = _get_eop_history(root_eoobj, level_id, entry_id)
+            result = {root_eoobj.name: eop_res}
+        else:
+            for child_path in root_eoobj:
+                eoc_res = get_history(root_eoobj[child_path], level_id, entry_id)
+                if eoc_res is not None:
+                    for k, v in eoc_res.items():
+                        abs_path = root_eoobj.name + "/" +  k
+                        result[abs_path] = v
 
-    product_filtered_result = _filter_history_result(result, eop_id)
+        product_filtered_result = _filter_history_result(result, eop_id)
 
-    if len(product_filtered_result) == 0:
+        if len(product_filtered_result) == 0:
+            return None
+        else:
+            return product_filtered_result
+
+    except Exception as err:
+        msg = f"Can not retrieve processing history due to {str(err)}"  # noqa: E501
+        warn(msg, ProcessingHistoryWarning)
+        _logger.warning(msg)
         return None
-    else:
-        return product_filtered_result

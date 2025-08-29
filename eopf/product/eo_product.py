@@ -420,7 +420,7 @@ class EOProduct(EOGroup):
         buble sort algorithm should be optimum since I expect the levels to be sorted
         as there should be not that many levels and the should require few swappings
         """
-        from eopf.common.history_utils import str_to_isoutc
+        from eopf.common.date_utils import force_utc_iso8601
 
         sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
         levels_sorted = False
@@ -435,10 +435,10 @@ class EOProduct(EOGroup):
                 prev_level_index = cur_level_index - 1
                 cur_level = levels[cur_level_index]
                 prev_level = levels[prev_level_index]
-                cur_level_start_time = str_to_isoutc(
+                cur_level_start_time = force_utc_iso8601(
                     processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
                 )
-                prev_level_end_time = str_to_isoutc(
+                prev_level_end_time = force_utc_iso8601(
                     processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
                 )
                 # a time frame for a level should not overlap other level time frames
@@ -492,7 +492,7 @@ class EOProduct(EOGroup):
         -------
         Dict[str, List[Dict[str, str]]]
         """
-        from eopf.common.history_utils import str_to_isoutc
+        from eopf.common.date_utils import force_utc_iso8601
 
         try:
             # sort the entries in each level
@@ -507,7 +507,7 @@ class EOProduct(EOGroup):
                 # sort the entries
                 sorted_entries: list[Dict[str, Any]] = sorted(
                     processing_history[level],
-                    key=lambda entry: str_to_isoutc(entry[PROCESSING_HISTORY_TIME_FIELD]),
+                    key=lambda entry: force_utc_iso8601(entry[PROCESSING_HISTORY_TIME_FIELD]),
                 )
                 processing_history[level] = sorted_entries
 

@@ -8,7 +8,10 @@ from eopf import EOContainer, EOProduct, __version__
 from eopf.common.constants import (
     PROCESSING_HISTORY_ADFS_FIELD,
     PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD,
     PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD,
+    PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD,
+    PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD,
     PROCESSING_HISTORY_FACILITY_FIELD,
     PROCESSING_HISTORY_INPUTS_FIELD,
     PROCESSING_HISTORY_MANDATORY_FIELDS,
@@ -21,6 +24,7 @@ from eopf.common.constants import (
     PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     PROCESSING_HISTORY_VERSION_FIELD,
 )
+from eopf.common.date_utils import force_utc_iso8601
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
     ProcessingHistoryError,
@@ -47,24 +51,12 @@ EOConfiguration().register_requested_parameter(
 _logger = EOLogging().get_logger("eopf.common.history_utils")
 
 
-def str_to_isoutc(time: str) -> datetime:
-    """
-    Convert string to iso datetime with utc timezone
-
-    Parameters
-    ----------
-    time: str
-
-    Returns
-    -------
-    datetime
-    """
-    return datetime.fromisoformat(time).replace(tzinfo=timezone.utc)
-
-
 def init_history_entry(
     add_adfs_field: bool = False,
     add_cpm_version_field: bool = False,
+    add_asgard_version_field: bool = False,
+    add_python_version_field: bool = False,
+    add_processing_parameters_field: bool = False,
 ) -> Dict[str, Any]:
     """
     Initialise a processing history entry with the mandatory fields; see PROCESSING_HISTORY_MANDATORY_FIELDS
@@ -74,8 +66,14 @@ def init_history_entry(
     ----------
     add_adfs_field: bool
         initialises the optional ADFS field
-    add_adfs_field: bool
+    add_cpm_version_field: bool
         initialises the optional CPM version field
+    add_asgard_version_field: bool
+        initialises the optional ASGARD version field
+    add_python_version_field: bool
+        initialises the optional Python version field
+    add_processing_parameters_field: bool
+        initialises the optional Processing Parameters version field
 
     Returns
     -------
@@ -96,6 +94,15 @@ def init_history_entry(
 
     if add_cpm_version_field is True:
         entry[PROCESSING_HISTORY_EOPF_CPM_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
+
+    if add_asgard_version_field is True:
+        entry[PROCESSING_HISTORY_EOPF_ASGARD_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
+
+    if add_python_version_field is True:
+        entry[PROCESSING_HISTORY_EOPF_PYTHON_VERSION_FIELD] = PROCESSING_HISTORY_UNKNOWN_MARKER
+
+    if add_processing_parameters_field is True:
+        entry[PROCESSING_HISTORY_EXECUTION_PARAMETERS_FIELD] = dict()
 
     return entry
 
@@ -140,13 +147,13 @@ def _extend_eop_history(
 
     if len(existing_levels) == 0:
         # in case this is the first entry in the processing history
-        last_entry_time = str_to_isoutc(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
+        last_entry_time = force_utc_iso8601(PROCESSING_HISTORY_UNKNOWN_TIME_MARKER)
     else:
         existing_last_level = existing_levels[-1]
         last_entry = eop.attrs[PROCESSING_HISTORY_ATTR][existing_last_level][-1]
-        last_entry_time = str_to_isoutc(last_entry[PROCESSING_HISTORY_TIME_FIELD])
+        last_entry_time = force_utc_iso8601(last_entry[PROCESSING_HISTORY_TIME_FIELD])
 
-    new_entry_time = str_to_isoutc(new_entry[PROCESSING_HISTORY_TIME_FIELD])
+    new_entry_time = force_utc_iso8601(new_entry[PROCESSING_HISTORY_TIME_FIELD])
 
     if new_entry_time >= last_entry_time:
         if level_to_extend in eop.attrs[PROCESSING_HISTORY_ATTR]:
@@ -157,6 +164,38 @@ def _extend_eop_history(
         raise ProcessingHistoryError(
             f"New entry {new_entry_time} earlier than last entry {last_entry_time} in EOProduct {eop.name}",
         )
+
+
+def _recursive_dict_check(val: Dict[str, Any]) -> Tuple[bool, str]:
+    for k, v in val.items():
+        if not isinstance(v, (str, list, dict)):
+            message = f"Field: {k}; the value must be either a str, list or dict"
+            return False, message
+        if isinstance(v, list):
+            ok, msg = _recursive_list_check(v)
+            if ok is False:
+                return ok, msg
+        if isinstance(v, dict):
+            ok, msg = _recursive_dict_check(v)
+            if ok is False:
+                return ok, msg
+
+    message = "Valid processing history dict"
+    return True, message
+
+
+def _recursive_list_check(val: list[Any]) -> Tuple[bool, str]:
+    for item in val:
+        if not isinstance(item, (str, list, dict)):
+            message = f"Field: {item}; the value must be either a str, list or dict"
+            return False, message
+        if isinstance(item, list):
+            return _recursive_list_check(item)
+        if isinstance(item, dict):
+            return _recursive_dict_check(item)
+
+    message = "Valid processing history list"
+    return True, message
 
 
 def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
@@ -173,26 +212,30 @@ def check_history_entry(entry: Dict[str, Any]) -> Tuple[bool, str]:
     -------
     Tuple[bool, str]
     """
-    # check the type of values to be str or list
-    for field, value in entry.items():
-        if not isinstance(value, (str, list, dict)):
-            message = f"Field: {field}; the value must be either a str, list or dict"
-            return False, message
-
-    # check the existence of mandatory fields and their values
-    for mandatory_field in PROCESSING_HISTORY_MANDATORY_FIELDS:
-        if mandatory_field not in entry.keys():
-            message = f"Missing mandatory field: {mandatory_field}"
-            return False, message
-
     try:
-        str_to_isoutc(entry[PROCESSING_HISTORY_TIME_FIELD])
-    except Exception as err:
-        message = f"{PROCESSING_HISTORY_TIME_FIELD} can not be converted to datetime due to: {err}"
-        return False, message
+        # check the type of values to be str, list or dict
+        ok, message = _recursive_dict_check(entry)
+        if ok is False:
+            return ok, message
 
-    message = "Valid processing history entry"
-    return True, message
+        # check the existence of mandatory fields and their values
+        for mandatory_field in PROCESSING_HISTORY_MANDATORY_FIELDS:
+            if mandatory_field not in entry.keys():
+                message = f"Missing mandatory field: {mandatory_field}"
+                return False, message
+
+        try:
+            force_utc_iso8601(entry[PROCESSING_HISTORY_TIME_FIELD])
+        except Exception as err:
+            message = f"{PROCESSING_HISTORY_TIME_FIELD} can not be converted to datetime due to: {err}"
+            return False, message
+
+        message = "Valid processing history entry"
+        return True, message
+
+    except Exception as err:
+        message = f"Invalid processing history due to: {err}"
+        return False, message
 
 
 def _extend_history(
@@ -490,7 +533,7 @@ def get_history(
                 eoc_res = get_history(root_eoobj[child_path], level_id, entry_id)
                 if eoc_res is not None:
                     for k, v in eoc_res.items():
-                        abs_path = root_eoobj.name + "/" +  k
+                        abs_path = root_eoobj.name + "/" + k
                         result[abs_path] = v
 
         product_filtered_result = _filter_history_result(result, eop_id)

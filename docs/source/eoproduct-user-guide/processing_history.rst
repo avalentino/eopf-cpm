@@ -12,6 +12,7 @@ You will find these functions under ``eopf/common/history_utils``:
 - ``get_history``, to retrieve and filter processing history
 - ``extend_history``, to add a new entry to the processing history
 - ``check_history_entry``, to check a history entry
+- ``init_history_entry``, to initialise a history entry
 
 First we setup an EOProduct with some example processing history. Note the processing history is not ordered on purpose.
 
@@ -189,4 +190,3 @@ One can check the processing history entry via the ``check_history_entry`` funct
     }
     entry_ok, message = check_history_entry(new_bad_l2_entry)
     print(entry_ok, message)
-

@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S3._SY_2_VGT.*SEN3|S3SYNVGT.*",
+        "filename_pattern": "S3._SY_2_VGP.*SEN3|S3SYNVGT.*",
         "product_type": "S03SYNVGT",
         "processing_version": "001"
     },

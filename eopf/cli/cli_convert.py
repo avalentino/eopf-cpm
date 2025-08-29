@@ -24,7 +24,7 @@ from typing import Any
 
 import click
 
-from eopf import EOConfiguration, convert
+from eopf import EOConfiguration, __version__, convert
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
 from eopf.store.zarr import ZARR_PRODUCT_FORMAT
@@ -87,6 +87,7 @@ class EOCLIConvert(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.cli.convert")
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Converting product {source_path} to {target_path}")
         logger.info(f"Target format {target_format}")
         if mask_and_scale is not None:

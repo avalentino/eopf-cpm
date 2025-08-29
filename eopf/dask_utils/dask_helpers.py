@@ -90,24 +90,18 @@ def compute(*args: Any, **kwargs: Any) -> list[FutureLike | Future]:
     logger = EOLogging().get_logger("eopf.dask_utils.dask_utils")
     collection = args[0] if isinstance(args[0], (list, tuple)) else [args[0]]
     client = get_distributed_client()
-    priority = kwargs.pop("priority", None)
+    priority = kwargs.pop("priority", 0)
     if client is None:
         logger.debug("Computing without client ")
         return [FutureLike(v) for v in dask.compute(collection, **kwargs)]
     logger.debug(f"Computing using client {id(client)}")
-    fu = []
-    for idx, d in enumerate(collection):
-        priority_used = 10 * idx if priority is None else priority
-        logger.debug(f"Sending {d} to the client with priority {priority_used}")
-        fu.append(
-            client.compute(
-                d,
-                priority=priority_used,
-                retries=kwargs.pop("retries", EOConfiguration()["dask_utils__retries"]),
-                **kwargs,
-            ),
-        )
-    return fu
+    logger.debug(f"Sending {collection} to the client with priority {priority}")
+    return client.compute(
+        collection,
+        priority=priority,
+        retries=kwargs.pop("retries", EOConfiguration()["dask_utils__retries"]),
+        **kwargs,
+    )
 
 
 def wait_and_get_results(

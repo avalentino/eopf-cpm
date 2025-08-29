@@ -24,6 +24,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterator, MutableMapping, Optional, Tuple
 
 import numpy as np
+from dask.delayed import Delayed
 from distributed import Future
 from numcodecs import Blosc
 from numpy import isnan
@@ -123,6 +124,7 @@ class EOZarrStore(EOProductStore):
         super().__init__(url, *args, **kwargs)
         self._chunking: Optional[Chunk] = None
         self._futures_list: list[Future | FutureLike] = []
+        self._delayed_list: list[Delayed] = []
         self._consolidate_list: list[FSStore] = []
         self._cache: dict[str, EOProduct | EOContainer] = {}
         self._mapping: Dict[str, Any] = {}
@@ -384,6 +386,7 @@ class EOZarrStore(EOProductStore):
         if len(self._futures_list) != 0:
             dask_helpers.wait_and_get_results(self._futures_list)
             self._futures_list = []
+            self._delayed_list = []
         for fs in self._consolidate_list:
             self._logger.debug(f"Consolidating : {fs}")
             consolidate_metadata(fs)
@@ -401,6 +404,7 @@ class EOZarrStore(EOProductStore):
         if len(self._futures_list) != 0:
             dask_helpers.cancel_futures(self._futures_list)
             self._futures_list = []
+            self._delayed_list = []
         self._consolidate_list = []
 
     @staticmethod

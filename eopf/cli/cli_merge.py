@@ -25,6 +25,7 @@ import click
 from zarr.errors import ContainsGroupError
 
 import eopf.computing.merge
+from eopf import __version__
 from eopf.cli.cli import EOPFPluginCommandCLI
 from eopf.logging import EOLogging
 
@@ -90,6 +91,7 @@ class EOCLIMerge(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.cli.merge")
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"Merging products in {products_path} to {output_product}")
 
         if allow_missing_tiles:

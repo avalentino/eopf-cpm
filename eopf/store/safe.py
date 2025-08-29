@@ -330,6 +330,7 @@ class EOSafeStore(EOProductStore):
         self._root: Optional[Union[EOProduct, EOContainer]] = None
         self._eov_kwargs: dict[str, Any] = {}
         self._accessors_cache: dict[int, EOAccessor] = {}
+        self._accessors_data_cache: dict[int, EOObject] = {}
         self._eo_init_function: Optional[EOSafeInit] = None
         self._eo_finalize_function: Optional[EOSafeFinalize] = None
         if mask_and_scale is None:
@@ -579,6 +580,8 @@ class EOSafeStore(EOProductStore):
         for _, accessor in self._accessors_cache.items():
             if accessor.status is AccessorStatus.OPEN:
                 accessor.close()
+        self._accessors_cache = {}
+        self._accessors_data_cache = {}
 
     def _parse_eo_obj_description_for_legacy_attributes(
         self,
@@ -659,7 +662,7 @@ class EOSafeStore(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
         # Get the accessor
         try:
-            accessor, dynamic_params = self.__get_accessor(
+            accessor, dynamic_params, _ = self.__get_accessor(
                 accessor_config,
                 eo_obj_description["accessor_id"],
                 product_file_path,
@@ -703,7 +706,7 @@ class EOSafeStore(EOProductStore):
         accessor_config: Dict[str, Any],
         accessor_id: str,
         product_file_path: AnyPath,
-    ) -> Tuple[EOAccessor, Dict[str, Any]]:
+    ) -> Tuple[EOAccessor, Dict[str, Any], bool]:
         """
         Get the accessor and the corresponding dynamic config
         Parameters
@@ -731,9 +734,10 @@ class EOSafeStore(EOProductStore):
                 raise AccessorInitError(f"{err}") from err
             accessor.open(**{**accessor_config, **dynamic_params})
             self._accessors_cache[accessor_key] = accessor
+            return accessor, dynamic_params, False
         else:
             accessor = self._accessors_cache[accessor_key]
-        return accessor, dynamic_params
+            return accessor, dynamic_params, True
 
     def __get_eo_obj_data(
         self,
@@ -758,6 +762,16 @@ class EOSafeStore(EOProductStore):
         -------
 
         """
+        data_key = hash(
+            str(accessor.__class__)
+            + str(dynamic_params.items())
+            + str(eo_obj_description.items())
+            + str(file_path)
+            + str(var_path),
+        )
+        if data_key in self._accessors_data_cache:
+            return self._accessors_data_cache[data_key]
+
         eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
         # remove attrs from accessor not retrieving attrs data
         if not eo_obj_description["target_path"].startswith("attrs:"):
@@ -769,10 +783,12 @@ class EOSafeStore(EOProductStore):
             )
             eo_obj.attrs = {}
         # remove legacy coords from data
-        if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
-            # we should drop all coordinates, however as reported
-            # in issue 555 drop does not really drop legacy coords
-            eo_obj = EOVariable("", data=eo_obj.data.data)
+        if isinstance(eo_obj, EOVariable):
+            if len(eo_obj.coords) > 0:
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
+        self._accessors_data_cache[data_key] = eo_obj
         return eo_obj
 
     def __getitem__(self, key: str) -> "EOObject":

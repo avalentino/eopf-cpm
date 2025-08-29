@@ -361,11 +361,14 @@ class ToProcessingHistory(EOAbstractXMLFormatter):
 
             # time
             if "stop" in node.keys():
-                time = node.attrib["stop"]
+                time = str(node.attrib["stop"])
                 if time == PROCESSING_HISTORY_UNKNOWN_MARKER:
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
 
                 else:
+                    # make sure the time has the UTC marker
+                    if not time.endswith("Z"):
+                        time += "Z"
                     node_data[PROCESSING_HISTORY_TIME_FIELD] = time
 
             # extract adfs and inputs

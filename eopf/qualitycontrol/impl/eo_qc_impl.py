@@ -454,10 +454,11 @@ class EOQCProductProcessingHistory(EOQC):
                     PROCESSING_HISTORY_TIME_FORMAT,
                 )
 
-                if not (prev_entry_time < cur_entry_time):
+                if prev_entry_time > cur_entry_time:
                     message = (
-                        f"Not ascending time between current entry {entry}"
-                        f" and previous entry {history_entries[index-1]}: {eo_object.name}"
+                        f"Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
+                        f" and previous entry {history_entries[index-1][PROCESSING_HISTORY_TIME_FIELD]}"
+                        f": {eo_object.name}"
                     )
                     return EOQCPartialCheckResult(status=False, message=message)
 

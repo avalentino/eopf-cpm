@@ -104,6 +104,7 @@ Retrieve the latest entry, via level index and processor name
     All the above functionalities are also available for EOContainers.
 
 Let us setup a test EOContainer first
+
 .. jupyter-execute::
 
     eoc = EOContainer("root_eoc")
@@ -178,7 +179,9 @@ Checking a processing history entry
 --------------------------------------------
 
 One can check the processing history entry via the ``check_history_entry`` function.
+
 .. jupyter-execute::
+
     new_bad_l2_entry = {
         "processor": "L2 processor",
         "version": 11.0,

@@ -102,47 +102,36 @@ Table 7‑1-1-1: STAC Item elements
    * - Name
      - Example
      - Comment
-     - Req.
    * - type
      - Feature
      - constant
-     - Mandatory
    * - stac_version
      - 1.1.0
      - STAC version
-     - Mandatory
    * - stac_extensions
      - EOPF extension TBD (draft version available at https://github.com/CS-SI/eopf-stac-extension)
      - links to extensions used in the item, including eopf extension
-     - Mandatory
    * - id
      - S03OLCEFR_2023…
      - EOPF product name without format extension
-     - Mandatory
    * - collection
      - C002
      - (re)processing collection or baseline identification
-     - Optional
    * - geometry
      - GeoJSON polygon
      - from GML representation or from lon/lat data
-     - Optional
    * - bbox
      - GeoJSON bounding box
      - from GML polygon or from lon/lat data
-     - Optional
    * - properties
      - ...
      - container for further data fields (see below)
-     - Mandatory
    * - links
      - “links” : []
      - only reference to self
-     - Mandatory
    * - assets
      - “assets” : {}
      - list of downloadable components, can be empty
-     - Mandatory
 
 
 
@@ -231,67 +220,51 @@ Table 7‑1-1-2: STAC properties and EOPF extension
    * - Name
      - Example
      - Comment
-     - Req.
    * - datetime
      - 2016-03-29T08:46:52.000000Z
      - set to the middle of the start and stop times of the acquisition
-     - Mandatory
    * - start_datetime
      - 2016-03-29T08:45:22.000000Z
      - required field to be set
-     - Mandatory
    * - end_datetime
      - 2016-03-29T08:48:22.399810Z
      - required field to be set
-     - Mandatory
    * - created
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
-     - Mandatory
    * - updated
      - 2016-03-30T14:58:46.000000Z
      - ISO 8601 date
-     - Optional
    * - platform
      - sentinel-3b
      - required field to be set
-     - Mandatory
    * - instruments
      - ["slstr","olci","synergy"]
      - required field to be set
-     - Mandatory
    * - constellation
      - sentinel-3
      - STAC constellation key
-     - Mandatory
    * - mission
      - copernicus
      - STAC mission key
-     - Mandatory
    * - providers
      - list of data providers
      - STAC providers key
-     - Optional
    * - gsd
      - 270
      - ground sample distance in m
-     - Optional
    * - eopf:datatake_id
      - 208100
      - unique acquisition identifier for Sentinel-1
-     - Optional
    * - eopf:datastrip_id
      - 208100
      - unique acquisition identifier for Sentinel-2
-     - Optional
    * - eopf:instrument_mode
      - VIC
      - instrument mode
-     - Optional
    * - eopf:origin_datetime
      - 2020-04-30T19:51:46.000000Z
      - timestamp of the availability of all CADU data on the CADIP/XBIP
-     - Optional
 
 
 A **datetime** field is required to be present by STAC specification. As for
@@ -367,8 +340,8 @@ The storage format in this section is not restricted to the STAC
 standard, nevertheless a similar structure and a JSON based storage
 format is used to implement a homogeneous data structure.
 These metadata are grouped inside the **other_metadata** structure at the same
-level as **discovery_metadata** in the EOPF product.
-Both the **other_metadata** and the **discovery_metadata** are stored
+level as **stac_discovery** in the EOPF product.
+Both the **other_metadata** and the **stac_discovery** are stored
 as ZARR attributes in JSON format.
 
 The other_metadata element **eopf_category** is recommanded to differentiate
@@ -384,55 +357,42 @@ Table 7-1-2-a: Additional metadata attributes
    * - Name
      - Example
      - Comment
-     - Req.
    * - data_information
      - see description below
      - diverse data information
-     - EO
    * - band_description
      - see description below
      - detailed band description
-     - ES
    * - orbit_ephemeris_start
      - see description below
      - start of ephemeris
-     - EO
    * - orbit_ephemeris_stop
      - see description below
      - stop of ephemeris
-     - EO
    * - product_unit
      - see description below
      - diverse product information
-     - ES
    * - meteo
      - see description below
      - meteo data information
-     - EO
    * - absolute_pass_number
      - 1186
      - absolute pass or track number
-     - ES
    * - relative_pass_number
      - 470
      - relative pass or track number
-     - ES
    * - phase_identifier
      - 1
      - phase identifier to which the oldest data of the object refer
-     - EO
    * - start_time_anx
      - 3176712.645
      - time in seconds between the ANX time and the start time
-     - EO
    * - stop_time_anx
      - 3207271.771
      - time in seconds between the ANX time and the stop time
-     - EO
    * - leap_second
      - no
      - leap second occurrence in the product
-     - EO
 
 
 The **phase_identifier** denotes the operational phases with different orbit
@@ -447,47 +407,36 @@ Table 7-1-2-b: data_information structure
    * - Name
      - Example
      - Comment
-     - Req.
    * - atm_correction_type
      - parallel
      - atmospheric correction type used
-     - EO
    * - measurement_accuracy
      - ~2% S1-S6, ~0.1K S7-S9, ~1K F1-F2
      - measurement accuracy or uncertainty
-     - EO
    * - accuracy_reference
      - PDS-SLSTR
      - reference of the accuracy or uncertainty value
-     - EO
    * - earth_sun_distance
      - 149046586977
      - distance in m between the Earth and the Sun used to normalise the radiance
-     - ES
    * - ocl_status
      - true
      - status of the offset compensation control loop (OCL)
-     - ES
    * - along_track_time
      - 44002
      - time between two successive lines of data in microseconds
-     - EO
    * - along_track_distance
      - 294
      - spatial sampling distance between two lines of data in metres
-     - EO
    * - across_track_distance
      - 270
      - spatial sampling distance between two columns of data in metres
-     - EO
    * - rows_per_tiepoint
      - 1
      - number of lines between along track tie points
-     - EO
    * - columns_per_tiepoint
      - 64
      - number of columns between across track tie points
-     - EO
 
 
 **data_information** contains various statistics, sizes, and conditions of
@@ -506,55 +455,42 @@ Table 7-1-2-c: band_description structure
    * - Name
      - Example
      - Comment
-     - Req.
    * - unit
      - nm
      - geophysical unit of bandwidth and wavelength
-     - ER
    * - central_wavelength
      - 400.0
      - spectral band central wavelength
-     - ER
    * - bandwidth
      - 15.0
      - spectral bandwidth (FWHM)
-     - EO
    * - wavelength_min
      - 382
      - minimum wavelength of band
-     - EO
    * - wavelength_max
      - 416
      - maximum wavelength of band
-     - EO
    * - spectral_response_interval
      - 2
      - spectral response function sampling interval
-     - EO
    * - spectral_response_values
      - [0.67, 0.98, …, 0.43]
      - sampling values of the spectral response function
-     - EO
    * - detector_temperature_min
      - 83.671100
      - minimal temperature in Kelvin
-     - ER
    * - detector_temperature_max
      - 84.784200
      - maximal temperature in Kelvin
-     - ER
    * - physical_gain
      - 3.841502
      - physical gain value
-     - EO
    * - onboard_compression_rate
      - 8.54
      - compression rate value in Mbits/s
-     - EO
    * - onboard_integration_time
      - 1.88
      - integration time value in ms
-     - EO
 
 
 **band_description** is a list of band characteristics. This structure is
@@ -578,27 +514,21 @@ Table 7-1-2-d: orbit_ephemeris structure
    * - Name
      - Example
      - Comment
-     - Req.
    * - TAI
      - 2016-03-29T07:48:58.408875
      - reference time in International Atomic Time
-     - EO
    * - UTC
      - 2016-03-29T07:48:22.408875Z
      - reference time in UTC
-     - ER
    * - UT1
      - 2016-03-29T07:48:22.331217
      - reference time in Universal Time
-     - EO
    * - position
      - see description below
      - orbit state vector location
-     - ER
    * - velocity
      - see description below
      - orbit state vector velocity
-     - ER
 
 
 
@@ -614,16 +544,12 @@ Table 7-1-2-e: position or velocity structure inside the orbit_ephemeris
 
    * - Name
      - Example
-     - Req.
    * - x
      - -6032627.940
-     - ER
    * - y
      - -3900412.972
-     - ER
    * - z
      - -0.001
-     - ER
 
 
 
@@ -639,23 +565,18 @@ Table 7-1-2-f: product_unit structure
    * - Name
      - Example
      - Comment
-     - Req.
    * - type
      - frame
      - type of product unit generated by the PUG
-     - ER
    * - duration
      - 103
      - duration in seconds, for frame and stripe data
-     - EO
    * - alongtrack_coordinate
      - 4140
      - along-track coordinate
-     - EO
    * - tile_identifier
      - WEST_ASIA
      - identifier of tile or zone
-     - EO
 
 
 
@@ -671,19 +592,15 @@ Table 7-1-2-g: meteo structure
    * - Name
      - Example
      - Comment
-     - Req.
    * - source
      - ECMWF
      - source identifier for meteo data
-     - ER
    * - type
      - forecast
      - quality identifier for meteo data
-     - EO
    * - missing_time
      - 0
      - number of missing time step
-     - EO
 
 
 
@@ -696,7 +613,7 @@ and it increases like the number of missing files for interpolation.
 7.1.3 Processing History
 ****************************
 
-Although the **discovery_metadata** already provide the software identification
+Although the **stac_discovery** already provide the software identification
 used to produce the EOPF data object, the list of ancillary and of auxiliary input data
 are also necessary, therefore
 the metadata of EOPF products must contain the complete **history** of the
@@ -906,7 +823,7 @@ Figure 7‑1-8: presents the JSON schema for the detailed processing history
 No discovery attribute and no processing history are really necessary
 for L0 data as these data sets are not foreseen to be distributed to
 users. However, the single-scalar variables (dimension “one”) are now
-placed into the "other_metadata" and the basic "discovery_metadata"
+placed into the "other_metadata" and the basic "stac_discovery"
 are present.
 
 **Sentinel-2**

@@ -6638,9 +6638,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' backscatter coefficient: 1 Hz C band",
-                    "units": "dB",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the backscatter coefficient for 1Hz C band; LRM: ocean retracker, SAR mode: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6667,9 +6666,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' backscatter coefficient: 1 Hz Ku band",
-                    "units": "dB",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the backscatter coefficient for 1Hz Ku band; LRM: ocean retracker, SAR mode: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6696,9 +6694,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "RMS of the 'ocean' backscatter coefficient: 1 Hz PLRM Ku band",
-                    "units": "dB",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Compression of high rate elements is preceded by a detection of outliers. Only valid high-rate values are used to compute this element"
+                    "long_name": "RMS of the backscatter coefficient for 1Hz PLRM Ku band; LRM: ocean retracker, SAR mode: coastal retracker; compression of high-rate elements is preceded by a detection of outliers; only valid high-rate values are used to compute this parameter",
+                    "units": "dB"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6725,9 +6722,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Composite Sigma / 'ocean' retracking : 20 Hz C band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "composite sigma from LRM ocean retracker for 20Hz C band; not available for SAR mode",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6754,9 +6750,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Composite Sigma / 'ocean' retracking : 20 Hz Ku band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "composite sigma from LRM ocean retracker for 20Hz Ku band; not available for SAR mode",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6783,9 +6778,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Composite Sigma / 'ocean' retracking : 20 Hz PLRM Ku band",
-                    "units": "s",
-                    "comment": "LRM mode : ocean retracking, SAR mode : N.A."
+                    "long_name": "composite sigma from LRM ocean retracker for 20Hz PLRM Ku band; not available for SAR mode",
+                    "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6812,8 +6806,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "skewness of stack : 20 Hz Ku band",
-                    "units": "count"
+                    "long_name": "skewness of stack for 20Hz Ku band"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6840,9 +6833,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Snow density: 20 Hz Ku band.",
-                    "units": "kg/m^3",
-                    "comment": "Currently snow density is set to a single value of 400 Kg/m3 for all records. The intention is to update this with a model in future"
+                    "long_name": "snow density for 20Hz Ku band; currently set to default value of 400 kg/m3",
+                    "units": "kg/m^3"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6867,9 +6859,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "Snow depth: 20 Hz Ku band.",
-                    "units": "m",
-                    "comment": "Snow depth. Currently snow depth is set to 0 for all records. The intention is to update this with a model in future"
+                    "long_name": "snow depth for 20Hz Ku band; currently set to null value",
+                    "units": "m"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6896,12 +6887,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Solid earth tide height : 1 Hz",
+                    "long_name": "solid earth tide height at 1Hz, calculated using Cartwright and Edden tables and consisting of the second and third degree constituents; Cartwright and Edden 1973 corrected tables of tidal harmonics; the permanent tide (zero frequency) is not included",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_earth_tide",
-                    "comment": "Calculated using Cartwright and Edden tables and consisting of the second and third degree constituents. The permanent tide (zero frequency) is not included",
-                    "source": "Cartwright and Edden [1973] Corrected tables of tidal harmonics - J. Geophys. J. R. Astr. Soc., 33, 253-264.",
-                    "institution": "[TBD Solid earth tide institution]"
+                    "standard_name": "sea_surface_height_amplitude_due_to_earth_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6928,7 +6916,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "standard deviation of stack : 20 Hz Ku band",
+                    "long_name": "standard deviation of stack for 20Hz Ku band",
                     "units": "rad"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
@@ -6956,10 +6944,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "surface classification : 01 Hz ",
+                    "long_name": "surface classification at 1Hz; surface type at the nadir location, computed at CLS by combining data from MODIS and GlobCover",
                     "flag_values": "[0 1 2 3 4 5 6]",
-                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
-                    "comment": "A 7-states surface type mask for the surface type at the nadir location. Computed at CLS by combining data from MODIS and GlobCover"
+                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -6984,10 +6971,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "surface classification : 20 Hz C band ",
+                    "long_name": "surface classification for 20Hz C band; surface type at the nadir location, computed at CLS by combining data from MODIS and GlobCover",
                     "flag_values": "[0 1 2 3 4 5 6]",
-                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
-                    "comment": "A 7-states surface type mask for the surface type at the nadir location. Computed at CLS by combining data from MODIS and GlobCover"
+                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7012,10 +6998,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "surface classification : 20 Hz ku band ",
+                    "long_name": "surface classification for 20Hz ku band; surface type at the nadir location, computed at CLS by combining data from MODIS and GlobCover ",
                     "flag_values": "[0 1 2 3 4 5 6]",
-                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin",
-                    "comment": "A 7-states surface type mask for the surface type at the nadir location. Computed at CLS by combining data from MODIS and GlobCover"
+                    "flag_meanings": "open_ocean land continental_water aquatic_vegetation continental_ice_snow floating_ice salted_basin"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7040,7 +7025,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "surface type : 20 Hz C band",
+                    "long_name": "surface type for 20Hz C band",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "ocean_or_semi_enclosed_sea enclosed_sea_or_lake continental_ice land"
                 },
@@ -7067,7 +7052,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "surface type : 20 Hz Ku band",
+                    "long_name": "surface type for 20Hz Ku band",
                     "flag_values": "[0 1 2 3]",
                     "flag_meanings": "ocean_or_semi_enclosed_sea enclosed_sea_or_lake continental_ice land"
                 },
@@ -7094,10 +7079,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "Altimeter derived surface type classification ",
+                    "long_name": "altimeter derived surface type classification over sea ice, based on the sea ice concentration ('sea_ice_concentration_20_ku') and SAR waveform peakiness ('peakiness_2_20_ku')",
                     "flag_values": "[0 1 2 3]",
-                    "flag_meanings": "open_ocean sea_ice lead unclassified",
-                    "comment": "Surface type classification over sea ice, based on the sea ice concentration ('sea_ice_concentration_20_ku') and SAR waveform peakiness ('peakiness_2_20_ku')"
+                    "flag_meanings": "open_ocean sea_ice lead unclassified"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7122,11 +7106,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected 'ocean' significant waveheight : 20 Hz C band",
+                    "long_name": "corrected significant waveheight for 20Hz C band; LRM: ocean retracker, SAR mode: coastal retracker; instrumental corrections included: modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias",
                     "units": "m",
-                    "standard_name": "sea_surface_wave_significant_height",
-                    "quality_flag": "swh_water_qual_20_c",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_c) and system bias."
+                    "standard_name": "sea_surface_wave_significant_height"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7153,11 +7135,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected significant waveheight derived from SAMOSA ocean retracker: 20 Hz Ku band",
+                    "long_name": "corrected significant waveheight derived from SAMOSA retracker for 20Hz Ku band; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036; instrumental corrections included: modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias",
                     "units": "m",
-                    "standard_name": "sea_surface_wave_significant_height",
-                    "quality_flag": "swh_water_qual_20_ku",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_ku) and system bias."
+                    "standard_name": "sea_surface_wave_significant_height"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7184,11 +7164,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "corrected significant waveheight derived from MLE4 Brown retracker: 20 Hz PLRM Ku band",
+                    "long_name": "corrected significant waveheight derived from MLE4 Brown retracker for 20Hz PLRM Ku band; pseudo-LRM only; Amarouche et al. (2004) DOI:  10.1080/01490410490465210; instrumental corrections included: modeled instrumental errors correction (mod_instr_cor_swh_01_plrm_ku) and system bias",
                     "units": "m",
-                    "standard_name": "sea_surface_wave_significant_height",
-                    "quality_flag": "swh_water_qual_20_plrm_ku",
-                    "comment": "Pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Instrumental corrections included : modeled instrumental errors correction (mod_instr_cor_swh_01_plrm_ku) and system bias."
+                    "standard_name": "sea_surface_wave_significant_height"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7215,9 +7193,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "number of valid points used to compute the significant waveheight for 1Hz C band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7242,9 +7218,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "number of valid points used to compute the significant waveheight for 1Hz Ku band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7269,9 +7243,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "number of valid points used to compute the 'ocean' significant waveheight: 1 Hz PLRM Ku band",
-                    "units": "count",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking."
+                    "long_name": "number of valid points used to compute the significant waveheight for 1Hz PLRM Ku band; LRM: ocean retracker, SAR mode: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7296,10 +7268,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "quality flag for the 'ocean' significant waveheight: 20 Hz C band",
+                    "long_name": "quality flag for the significant waveheight for 20Hz C band, indicating the use of the 20Hz estimate of the significant waveheight in the computation of 1Hz estimate; LRM: ocean retracker, SAR mode: coastal retracker",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7324,10 +7295,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|u1",
-                    "long_name": "quality flag for the significant waveheight from SAMOSA ocean retracker: 20 Hz Ku band",
+                    "long_name": "quality flag for the significant waveheight from SAMOSA retracker for 20Hz Ku band, indicating the use or not of the 20Hz estimate of the significant waveheight in the computation of 1Hz estimate; SAR mode; Dinardo et al. 2015 DOI: 10.1109/IGARSS.2015.7327036",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "yes no",
-                    "comment": "SAR mode: SAMOSA retracker (Dinardo et al., 2015, DOI: 10.1109/IGARSS.2015.7327036). Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate"
+                    "flag_meanings": "yes no"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {

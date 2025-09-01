@@ -25,6 +25,7 @@ dependencies = [
     "numcodecs == 0.15.1", # asgard
     "Jinja2 ==3.1.6",
     "beautifulsoup4 == 4.12.3",
+    "cloudpickle == 3.1.1",
     "future == 1.0.0",
     "dacite == 1.9.2",
     "dask[distributed] ==2024.5.2",

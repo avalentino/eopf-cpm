@@ -70,6 +70,7 @@ class AnyPath:
         """
 
         path: str = url
+        self._path: str = ""
         self._original_url = url
         self._parent: Self | None = None
         self._fs = fsspec.filesystem("file")
@@ -158,7 +159,7 @@ class AnyPath:
             self._fs = fsspec.filesystem("http")
 
         # remove trailing / etc
-        self._path: str = self._clean_path(path)
+        self._path = self._clean_path(path)
 
     def _init_zip_fs(self, path: str) -> str:
         if self._parent is None:
@@ -628,7 +629,13 @@ class AnyPath:
         """
 
         obj = self.cast(other)
-        return self._path == obj._path and self._fs == obj._fs
+
+        return (
+            self._path == obj._path
+            and self._fs == obj._fs
+            and self._original_url == obj._original_url
+            and self._parent == obj._parent
+        )
 
     def __hash__(self) -> int:
         """

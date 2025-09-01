@@ -3328,8 +3328,8 @@
     "processing_history": {
         "Level-0 Product": [
             {
-                "type": "Text(Level-0 Product)",
                 "processor": "Text(Sentinel-2 L0 processor)",
+                "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
                 "inputs": "Text(Downlinked Data)",
                 "outputs": "Text(S02MSIL0__etc)",
@@ -3338,7 +3338,6 @@
         ],
         "Level-1A Product": [
             {
-                "type": "Text(Level-1A Product)",
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
@@ -3350,7 +3349,6 @@
         ],
         "Level-1B Product": [
             {
-                "type": "Text(Level-1B Product)",
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
@@ -3362,7 +3360,6 @@
         ],
         "Level-1C Product": [
             {
-                "type": "Text(Level-1C Product)",
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "Text(Unknown)",
                 "facility": "Text(ESA)",
@@ -3374,7 +3371,6 @@
         ],
         "Level-2A Product": [
             {
-                "type": "Text(Level-2A Product)",
                 "processor": "Text(Sentinel-2 IPF)",
                 "version": "n1:General_Info/Product_Info/PROCESSING_BASELINE",
                 "time": "n1:General_Info/Product_Info/GENERATION_TIME",

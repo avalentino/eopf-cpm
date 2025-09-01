@@ -127,3 +127,19 @@ class EOAbstractXMLFormatter(EOAbstractFormatter):
             return self.format(xpath_results)
         self._logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
         return None
+
+
+class EOAbstractGenericXMLFormatter(EOAbstractFormatter):
+    """Abstract formatter representation for xml with a generic xpath_input"""
+
+    @abstractmethod
+    def _format(self, xpath_input: Any) -> Any:
+        """Function that returns the formatted input"""
+        raise NotImplementedError
+
+    def format_xpath_results(self, xpath_results: Any) -> Any:
+        """format xpath results list, not only the first element"""
+        if xpath_results:
+            return self.format(xpath_results)
+        self._logger.debug("unexpected empty xpath result in EOAbstractXMLFormatter")
+        return None

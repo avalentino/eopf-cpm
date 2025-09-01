@@ -271,7 +271,7 @@ One can also retrieve the processing history in the attributes of the SAFE produ
         mode=OpeningMode.OPEN
     ) as st:
         new_eoproduct = st.load('S3B_OL_2_LFR_product')
-        print(new_eoproduct.attrs['other_metadata']['history'])
+        print(new_eoproduct.attrs['processing_history'])
 
 Writing an EOProduct
 --------------------

@@ -28,6 +28,7 @@ from typing import Any, Optional, Tuple, Type, Union
 from distributed import get_client
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.history_utils import add_eopf_cpm_entry_to_history
 from eopf.config import EOConfiguration
 from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
@@ -142,6 +143,11 @@ def convert(
             mask_and_scale = target_store_kwargs["mask_and_scale"]
         else:
             mask_and_scale = False
+
+        # add to processing history cpm entry
+        safe_output = source_fspath.basename
+        cpm_output = f"{product_name}{target_store_class.EXTENSION}"
+        add_eopf_cpm_entry_to_history(eop, safe_output=safe_output, cpm_output=cpm_output)
 
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)

@@ -329,7 +329,7 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
 
         # open the netCDF dataset contained in the file
         local_path = self.url.get()
-        self._ds = Dataset(local_path, mode="r")
+        self._ds = Dataset(local_path.path, mode="r")
         return self
 
     # docstr-coverage: inherited
@@ -747,7 +747,7 @@ class EONetCDFAccessorNCpy(EOAccessor):
             self._root = Dataset(local_path, self._mode.value.file_opening_mode, **kwargs)  # type: ignore
         except PermissionError as err:
             if self.url.exists():
-                self._root = Dataset(local_path, mode="a", **kwargs)
+                self._root = Dataset(local_path.path, mode="a", **kwargs)
             else:
                 raise FileNotFoundError(self.url.path) from err
         self._root.set_auto_maskandscale(False)
@@ -866,7 +866,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         self.nc_attrs = {}
         local_path = self.url.get()
         try:
-            ds = Dataset(local_path, mode="r")
+            ds = Dataset(local_path.path, mode="r")
             # loop over the attrs defined in the mapping
             for key, attr_expr in attrs_mapping.items():
                 # identify just the paths that should be reconverd from netcdf files
@@ -878,7 +878,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         finally:
             ds.close()
 
-    def _parse_attr(self, attr_expr: str, ds: Dataset, local_path: str) -> Any:
+    def _parse_attr(self, attr_expr: str, ds: Dataset, local_path: AnyPath) -> Any:
         # check if any formatter is applied
         formatter_name, formatter, var = EOFormatterFactory().get_formatter(attr_expr)
         do_format = formatter_name is not None and formatter is not None

@@ -22,7 +22,6 @@ import json
 import os
 import re
 from pathlib import Path, PurePath, PurePosixPath
-from tempfile import TemporaryDirectory
 from typing import Any, MutableMapping, Self, Tuple, Union, cast
 from warnings import warn
 
@@ -76,7 +75,7 @@ class AnyPath:
         self._fs = fsspec.filesystem("file")
         self._auto_open_archives = auto_open_archives
         self._trim_archive_component = trim_archive_component
-        self._tmp_dir: TemporaryDirectory[str] | None = None
+        self._tmp_dir: Self | None = None
 
         # start by detecting protocol (default is 'local')
         prefix_size, protocol, protocol_length, protocol_list = AnyPath._resolve_protocols(path)
@@ -569,29 +568,31 @@ class AnyPath:
         """
         return os.path.relpath(self._path, start=reference.path)
 
-    def get(self, recursive: bool = False) -> str:
+    def get(self, recursive: bool = False) -> Self:
         """
-        Copy files to local storage (if needed) and return a Posix path
+        Copy files to local storage (if needed) and return a Local Anypath Posix path
         Will unzip files also
         :param recursive: Recursively copy directory content
         :return: Path to local files
         """
 
         if self.islocal():
-            return self._path
+            return self
 
         if not self.exists():
             raise FileNotFoundError(f"Can't get the file  {self._path} as it doesn't exists")
 
         if self._tmp_dir is None:
-            self._tmp_dir = TemporaryDirectory(prefix="eopf-")
+            from eopf.common.temp_utils import EOLocalTemporaryFolder
 
-        self._fs.get(self._path, self._tmp_dir.name, recursive=recursive)
+            self._tmp_dir = cast(Self, EOLocalTemporaryFolder().get())
+
+        self._fs.get(self._path, self._tmp_dir.path, recursive=recursive)
 
         if self.iscompressed():
             # If the file is compressed the get will uncompress it in this folder
-            return self._tmp_dir.name
-        return os.path.join(self._tmp_dir.name, self.basename)
+            return self._tmp_dir
+        return self._tmp_dir / self.basename
 
     def to_zarr_store(self) -> Store:
         """

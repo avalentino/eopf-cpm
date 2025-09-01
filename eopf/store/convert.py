@@ -120,6 +120,9 @@ def convert(
 
             # direct zip access has a negative impact on conversion performance
             is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
+        else:
+            is_remote = False
+            is_zip = False
 
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" in source_store_kwargs:
@@ -159,11 +162,10 @@ def convert(
         LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
 
         # remove temporary files if necessary
-        if direct_read is True:
-            if is_remote:
-                rmtree(tmp_download_dir)
-            if is_zip:
-                rmtree(tmp_unzip_dir)
+        if is_remote is True:
+            rmtree(tmp_download_dir)
+        if is_zip is True:
+            rmtree(tmp_unzip_dir)
 
         return eop, product_name
 

@@ -94,9 +94,9 @@ class EOGribAccessor(EOReadOnlyAccessor):
         # open is a class (constructor).
         if "mask_and_scale" in kwargs:
             kwargs.pop("mask_and_scale")
-        local_path = self.url.get()
+        local_path: AnyPath = self.url.get()
         kwargs_args = {key: val for key, val in kwargs.items() if key != "chunks"}
-        self._ds = xr.open_dataset(local_path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
+        self._ds = xr.open_dataset(local_path.path, engine="cfgrib", chunks=self._chunk_sizes, **kwargs_args)
         # Declare it opened when we know all ressources are allocated
         super().open(mode, chunk_sizes, **kwargs)
         return self

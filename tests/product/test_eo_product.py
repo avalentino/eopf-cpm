@@ -29,7 +29,11 @@ from lxml import etree
 from pytest_lazyfixture import lazy_fixture
 from xarray.core.datatree import DataTree
 
-from eopf.common.constants import EOPF_CPM_PATH, OpeningMode
+from eopf.common.constants import (
+    EOPF_CPM_PATH,
+    PROCESSING_HISTORY_PROCESSOR_FIELD,
+    OpeningMode,
+)
 from eopf.common.file_utils import AnyPath
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import (
@@ -1082,3 +1086,51 @@ def test_eoproduct_name(product):
     product.name = "test_product"
     assert product.name == "test_product"
     product.name = "product_name"
+
+
+@pytest.mark.unit
+def test_sort_processing_history(product):
+    attrs_with_unsorted_history = {
+        "stac_discovery": {},
+        "other_metadata": {},
+        "processing_history": {
+            "Level-1 Product": [
+                {
+                    "processor": "L1.2 processor",
+                    "version": "2.2",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:15:43.459284Z",
+                    "inputs": ["SXX_L1-1.SAFE"],
+                    "outputs": ["SXX_L1-2.SAFE"],
+                    "adfs": ["ADF_L1.SAFE"],
+                },
+                {
+                    "processor": "L1.1 processor",
+                    "version": "2.2",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:10:43.459284Z",
+                    "inputs": ["SXX_L0.SAFE"],
+                    "outputs": ["SXX_L1-1.SAFE"],
+                    "adfs": ["ADF_L1.SAFE"],
+                },
+            ],
+            "Level-0 Product": [
+                {
+                    "processor": "L0 processor",
+                    "version": "2.1",
+                    "facility": "ESA-ESRIN",
+                    "time": "2022-06-14T13:03:43.459284Z",
+                    "inputs": ["sat_data.SAFE"],
+                    "outputs": ["SXX_L0.SAFE"],
+                    "adfs": ["ADF_L0.SAFE"],
+                },
+            ],
+        },
+    }
+    prod_name = "test"
+    eop = EOProduct(prod_name, attrs=attrs_with_unsorted_history)
+    from eopf.common.history_utils import get_history
+
+    assert get_history(eop, 0, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L0 processor"
+    assert get_history(eop, 1, 0)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.1 processor"
+    assert get_history(eop, 1, 1)[prod_name][PROCESSING_HISTORY_PROCESSOR_FIELD] == "L1.2 processor"

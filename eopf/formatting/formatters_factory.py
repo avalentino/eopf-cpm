@@ -84,10 +84,12 @@ class EOFormatterFactory:
                 ToMean,
                 ToPlatform,
                 ToPosList,
-                ToProcessingHistory,
+                ToProcessingHistoryS01,
+                ToProcessingHistoryS03,
                 ToProcessingSoftware,
                 ToProductTimeliness,
                 ToProviders,
+                ToS02Adfs,
                 ToSarPolarizations,
                 ToSatOrbitState,
                 ToSciDOI,
@@ -112,7 +114,8 @@ class EOFormatterFactory:
             self.register_formatter(ToMean)
             self.register_formatter(ToDetectors)
             self.register_formatter(ToList)
-            self.register_formatter(ToProcessingHistory)
+            self.register_formatter(ToProcessingHistoryS03)
+            self.register_formatter(ToProcessingHistoryS01)
             self.register_formatter(ToListStr)
             self.register_formatter(ToListInt)
             self.register_formatter(ToListFloat)
@@ -129,6 +132,7 @@ class EOFormatterFactory:
             self.register_formatter(ToSarPolarizations)
             self.register_formatter(ToUTMZone)
             self.register_formatter(ToPosList)
+            self.register_formatter(ToS02Adfs)
         else:
             # to implement another logic of importing formatters
             pass

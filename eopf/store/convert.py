@@ -112,7 +112,7 @@ def convert(
         LOGGER.debug(f"Using dask context {dask_context_manager}")
         start_time = time.time()
 
-        if direct_read is True:
+        if direct_read is False:
             LOGGER.warning("Direct read from s3/zip affects conversion performance")
 
             # direct s3 storage access has a negative impact on conversion performance

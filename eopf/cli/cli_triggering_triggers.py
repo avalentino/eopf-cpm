@@ -23,6 +23,7 @@ import importlib
 import json
 import sys
 import urllib.parse as urlparser
+import warnings
 from pprint import pformat
 from typing import Any
 
@@ -331,6 +332,7 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
         kafka_topic: str
             target topic
         """
+        warnings.warn("Kafka call is deprecated, no guarantee to work", DeprecationWarning)
         from aiokafka import AIOKafkaProducer
 
         producer = AIOKafkaProducer(bootstrap_servers=kafka_server)

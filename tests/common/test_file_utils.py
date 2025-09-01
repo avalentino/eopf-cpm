@@ -23,6 +23,7 @@ import pytest
 import zarr
 
 from eopf.common.file_utils import AnyPath, load_json_file, load_yaml_file
+from eopf.common.functions_utils import is_serializable
 from tests.data_retrieval import (
     S3_CONFIG_REAL,
     S3_TEST_DATA_PATH,
@@ -754,3 +755,26 @@ def test_any_path_add():
 
     assert isinstance(result, AnyPath)
     assert result.path.endswith("file.txt")
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+@pytest.mark.parametrize(
+    "path, options, protocols",
+    [
+        ("foo/bar/file.txt", {}, ["local"]),
+        ("s3://bucket/data", {}, ["s3"]),
+        ("s3:bucket/data", {}, ["s3"]),
+    ],
+    ids=["file", "s3", "s3_short"],
+)
+def test_any_path_is_serializable(path, options, protocols, EMBEDED_TEST_DATA_FOLDER):
+    """
+    Unit test for AnyPath.protocol_list()
+    """
+
+    clean_path = path.replace("EMBEDED_TEST_DATA_FOLDER", EMBEDED_TEST_DATA_FOLDER)
+
+    path_obj = AnyPath(clean_path, **options)
+
+    assert is_serializable(path_obj)

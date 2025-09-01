@@ -1240,6 +1240,23 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
+@pytest.fixture(scope="module")
+def dask_context_processes(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
 @pytest.fixture(scope="function")
 def dask_gateway_context(
     setup_log_and_conf,

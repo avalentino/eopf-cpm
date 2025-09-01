@@ -26,8 +26,10 @@ import dask
 import dask.array as da
 import numpy as np
 from numpy._typing import NDArray
+from s3fs import S3File
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.numpy_utils import froms3file
 from eopf.config.config import EOConfiguration
 from eopf.dask_utils.dask_helpers import scatter
 from eopf.exceptions.errors import AccessorInvalidRequestError
@@ -383,7 +385,10 @@ class MultipleFileMemMap:
         offset = start_byte
         count_byte = end_byte - start_byte
         with self.urls[0].open("rb") as f:
-            data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
+            if isinstance(f, S3File):
+                data = froms3file(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
+            else:
+                data = np.fromfile(f, dtype=np.dtype("B"), count=count_byte, offset=offset)
             parameter[0] = (int.from_bytes(data, "big") >> shift) & mask
         return da.from_array(parameter)
 

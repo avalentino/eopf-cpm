@@ -174,7 +174,7 @@ class EOContainer(EOObject):
             return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             try:
-                # TMP FIX for sentineltoolbox
+                # support old EOPF products
                 return self.attrs["stac_discovery"]["properties"]["eopf:type"]
             except KeyError:
                 return None

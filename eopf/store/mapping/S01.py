@@ -203,7 +203,6 @@ class S01GRHSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 GRD products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01GRHSafeFinalize"
        }
     """
@@ -288,7 +287,6 @@ class S01OCNSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 OCN products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01OCNSafeFinalize"
        }
     """
@@ -330,7 +328,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 SLC products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01SLCSafeFinalize"
        }
     """
@@ -405,7 +402,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
     Finalize EOSafeStore import for Sentinel-1 SLC TOPSAR products.
 
     "finalize_function": {
-           "module" : "eopf.store.sentineltoolbox_bindings",
            "class" : "S01SXWSLCSafeFinalize"
        }
     """

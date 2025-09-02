@@ -50,7 +50,7 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     if "Z" in utcstr:
         return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
     if "+" in utcstr:
-        # TMP FIX sentineltoolbox
+        # support old EOPF products
         if "." in utcstr:
             # found on S02MSIL1C/L2A
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")

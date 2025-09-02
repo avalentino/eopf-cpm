@@ -976,13 +976,8 @@ class EOSafeStore(EOProductStore):
                 self._eov_kwargs = kwargs.pop("eov_kwargs", {})
 
             try:
-                # not all accessors are able to read from s3
-                # thus we download the product in a local tmp
-                if not self.url.islocal():
-                    self._original_url = (
-                        self.url
-                    )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                    self._url = AnyPath.cast(self.url.get(recursive=True))
+                # handle special cases where you need to do additional stuff such as s3 files handling etc
+                self._handle_special_cases(mode)
 
                 # Extract internal data structures
                 if self._mapping is not None:
@@ -1001,6 +996,25 @@ class EOSafeStore(EOProductStore):
             raise StoreInvalidMode(f"EOSafeStore does not support mode: {self._mode}")
 
         return self
+
+    def _handle_special_cases(self, mode: OpeningMode | str = OpeningMode.OPEN) -> None:
+        """
+        Handles special opening cases
+        Returns
+        -------
+
+        """
+
+        # S02 products are known not to be able to run from S3 filesystem
+        s02_pattern = r".*S2[A-D]_MSI.*"
+        if mode == OpeningMode.OPEN and match(s02_pattern, self.url.path):
+            # not all accessors are able to read from s3 storage, i.e., s02 rasterio
+            # thus we download the product in a local tmp
+            if not self.url.islocal():
+                self._original_url = (
+                    self.url
+                )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
+                self._url = AnyPath.cast(self.url.get(recursive=True))
 
     def _detect_init_function(self) -> None:
         # detect eo init function

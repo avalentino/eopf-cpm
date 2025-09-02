@@ -1,7 +1,7 @@
 {
     "recognition": {
-        "filename_pattern": "S1._EW_GR.*SAFE|S01SEWGRH.*",
-        "product_type": "S01SEWGRH",
+        "filename_pattern": "S1._EW_GR.*SAFE|S01SEWGRD.*",
+        "product_type": "S01SEWGRD",
         "processing_version": "004.00"
     },
     "chunk_sizes": {
@@ -2407,7 +2407,7 @@
     },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",
-        "title": "Text(S01SEWGRH)"
+        "title": "Text(S01SEWGRD)"
     },
     "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {

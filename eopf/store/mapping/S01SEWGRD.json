@@ -1,6 +1,6 @@
 {
     "recognition": {
-        "filename_pattern": "S1._EW_GR.*SAFE|S01SEWGRD.*",
+        "filename_pattern": "S1._EW_GR(DH|DM|2_).*SAFE|S01SEWGR(H|M).*",
         "product_type": "S01SEWGRD",
         "processing_version": "004.00"
     },

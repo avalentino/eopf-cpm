@@ -50,6 +50,10 @@ convert
 kafka-consumer
 ~~~~~~~~~~~~~~
 
+.. warning::
+
+  Deprecated. No guarantee provided on this code.
+
 .. code-block::
 
     Usage: eopf kafka-consumer [OPTIONS]
@@ -111,6 +115,11 @@ qualitycontrol
 
 trigger
 ~~~~~~~~~~~~~~
+
+.. warning::
+
+  Kafka mode is deprecated. No guarantee provided on this mode.
+
 
 .. code-block::
 

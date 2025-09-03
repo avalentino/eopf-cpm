@@ -287,7 +287,7 @@ Attribute exists
 
 This inspection allows to verify that the attribute exists
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCPathAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_attr_impl.EOQCAttrAvailable
 
 **json sample :**
 
@@ -298,7 +298,7 @@ This inspection allows to verify that the attribute exists
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Integration time exists for all bands",
-            "type": "path_exists",
+            "type": "attr_exists",
             "precondition": {},
             "attributes": ["other_metadata/integration_time/b01",
                            "other_metadata/integration_time/b02",
@@ -365,7 +365,7 @@ Group/Variable exists
 
 This inspection allows to verify that the group/variable exists in the product.
 
-.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCVarAvailable
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_var_impl.EOQCPathAvailable
 
 **json sample :**
 
@@ -376,7 +376,7 @@ This inspection allows to verify that the group/variable exists in the product.
             "version": "0.0.1",
             "thematic": "GENERAL_QUALITY",
             "description": "Band 01 exists",
-            "type": "var_exists",
+            "type": "path_exists",
             "precondition": {},
             "variables": ["measurements/radiance/oa01_radiance"],
    }

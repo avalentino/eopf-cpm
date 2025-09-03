@@ -72,15 +72,15 @@ formater:
   before_script:
     - pip install uv
   script:
-    - uv run --extra formatter --frozen python -m black --check --diff .
-    - uv run --extra formatter --frozen python -m isort ${SOURCES} ${TESTS} --check --diff
+    - uv run --extra formatter --frozen -link-mode=copy python -m black --check --diff .
+    - uv run --extra formatter --frozen -link-mode=copy python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
   stage: test
   before_script:
     - pip install uv
   script:
-    - uv run --extra typing --frozen python -m mypy ${SOURCES}
+    - uv run --extra typing --frozen -link-mode=copy python -m mypy ${SOURCES}
 
 unit-tests:
   stage: test
@@ -98,9 +98,10 @@ unit-tests:
     - >-
       echo \"S3_OUTPUT_TEST_DATA_FOLDER : ${S3_OUTPUT_TEST_DATA_FOLDER}\"
     - >-
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --junit-xml=${REPORTS}/TEST-pytests.xml
@@ -134,10 +135,10 @@ integration-tests-s1:
     - unit-tests
   script:
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S1
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -162,10 +163,10 @@ integration-tests-s2:
     - unit-tests
   script:
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S2
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -190,10 +191,10 @@ integration-tests-s3:
     - unit-tests
   script:
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python tests/data_retrieval.py S3
     - >-
-      uv run --extra tests --extra notebook --frozen
+      uv run --extra tests --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -237,7 +238,7 @@ deps-sec-safety:
     - pip install --upgrade pip
     - pip install uv
   script:
-    - uv run --extra security --link-mode=copy --frozen pip-audit
+    - uv run --extra security --link-mode=copy --frozen pip-audit --link-mode=copy
   allow_failure: true
 
 # Data processor projects rely on trivy to detect security
@@ -272,9 +273,9 @@ docs-cov:
 complexity:
   stage: test
   before_script:
-    - pip install .[complexity]
+    - pip install uv
   script:
-    - python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
+    - uv run --extra complexity --link-mode=copy --frozen python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
   allow_failure: false
 
 # This job checks the documentation for spelling warnings.

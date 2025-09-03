@@ -247,7 +247,7 @@ deps-sec-safety:
     # Use the latest version of pip to avoid security warnings
     # on pip itslef
     - pip install --upgrade pip
-    - pip install --upgrade typer[all]
+    - pip install --upgrade typer
     - pip install .[security]
   script:
     - pip install . .[dev]

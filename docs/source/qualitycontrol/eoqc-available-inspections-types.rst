@@ -134,6 +134,29 @@ Validate inspections validate the accordance of the eoproduct with the EOProduct
             "precondition": {},
     }
 
+Processing History inspection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Processing history inspection validate that the processing history part is present and valid against the PDFS.
+See :ref:`pdfs_processing_history`
+
+
+.. autoclass:: eopf.qualitycontrol.impl.eo_qc_impl.EOQCProductProcessingHistory
+
+**json sample :**
+
+.. code-block:: json
+
+    {
+            "identifier": "validate_product_history",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "Validate product processing history section",
+            "type": "product_processing_history",
+            "precondition": {},
+    }
+
+
 Dimension coherence inspection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

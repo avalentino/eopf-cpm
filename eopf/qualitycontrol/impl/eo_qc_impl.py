@@ -420,22 +420,27 @@ class EOQCProductProcessingHistory(EOQC):
 
     """
 
-    def _check_product(self, eo_object: EOProduct) -> EOQCPartialCheckResult:
+    @staticmethod
+    def _check_product_processing_history(eo_object: EOProduct) -> EOQCPartialCheckResult:
 
-        if PROCESSING_HISTORY_ATTR not in eo_object.attrs.keys():
-            message = f"{PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
+        product_status = EOQCPartialCheckResult()
+        if PROCESSING_HISTORY_ATTR not in eo_object.attrs:
+            message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
             return EOQCPartialCheckResult(status=False, message=message)
 
         if len(eo_object.attrs[PROCESSING_HISTORY_ATTR].keys()) == 0:
-            message = f"No processing history level is present in EOProduct attributes: {eo_object.name}"
+            message = f"FAILED : No processing history event is present in EOProduct attributes: {eo_object.name}"
             return EOQCPartialCheckResult(status=False, message=message)
 
         # check level names
-        history_entries = list()
-        for level in eo_object.attrs[PROCESSING_HISTORY_ATTR].keys():
+        history_entries = []
+        for level in eo_object.attrs[PROCESSING_HISTORY_ATTR]:
             if match(PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN, level) is None:
-                message = f"Level: {level} does not match the definition: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}"
-                return EOQCPartialCheckResult(status=False, message=message)
+                message = (
+                    f"FAILED : Level: {level} of {eo_object.name} history"
+                    f" does not match the definition: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}"
+                )
+                product_status += EOQCPartialCheckResult(status=False, message=message)
             history_entries.extend(eo_object.attrs[PROCESSING_HISTORY_ATTR][level])
 
         # check the processing time is ascending
@@ -443,9 +448,9 @@ class EOQCProductProcessingHistory(EOQC):
             index = index_entry[0]
             entry = index_entry[1]
             is_valid, reason = check_history_entry(entry)
-            if is_valid is False:
-                message = f"{reason} for {entry} under {eo_object.name}"
-                return EOQCPartialCheckResult(status=False, message=message)
+            if not is_valid:
+                message = f"FAILED : {reason} for {entry} under {eo_object.name}"
+                product_status += EOQCPartialCheckResult(status=False, message=message)
 
             if index > 0:
                 cur_entry_time = datetime.strptime(entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
@@ -456,23 +461,23 @@ class EOQCProductProcessingHistory(EOQC):
 
                 if prev_entry_time > cur_entry_time:
                     message = (
-                        f"Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
+                        f"FAILED : Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
                         f" and previous entry {history_entries[index-1][PROCESSING_HISTORY_TIME_FIELD]}"
-                        f": {eo_object.name}"
+                        f"in {eo_object.name} history"
                     )
-                    return EOQCPartialCheckResult(status=False, message=message)
+                    product_status += EOQCPartialCheckResult(status=False, message=message)
 
-        message = f"OK for EOProduct: {eo_object.name} "
-        return EOQCPartialCheckResult(status=True, message=message)
+        if product_status.status:
+            message = f"PASSED : Processing history is valid for EOProduct: {eo_object.name}"
+            return EOQCPartialCheckResult(status=True, message=message)
+        return product_status
 
     def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
         if isinstance(eo_object, EOProduct):
-            return self._check_product(eo_object)
+            return self._check_product_processing_history(eo_object)
         if isinstance(eo_object, EOContainer):
+            result = EOQCPartialCheckResult()
             for child_eoobj in eo_object:
-                result = self._check(eo_object[child_eoobj])
-                if result.status is False:
-                    return result
-
-            message = f"OK for EOContainer: {eo_object.name} "
-            return EOQCPartialCheckResult(status=True, message=message)
+                result += self._check(eo_object[child_eoobj])
+            return result
+        raise ValueError("Only EOProduct or EOContainer allowed")

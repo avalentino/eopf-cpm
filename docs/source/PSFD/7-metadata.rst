@@ -609,6 +609,7 @@ data contained or used in the data product.
 The **missing_time** is equal to 0 if dynamic meteo files are available nominally
 and it increases like the number of missing files for interpolation.
 
+.. _pdfs_processing_history:
 
 7.1.3 Processing History
 ****************************

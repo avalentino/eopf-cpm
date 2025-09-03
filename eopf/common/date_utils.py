@@ -100,7 +100,7 @@ def get_utc_from_datetime(datet: datetime.datetime) -> str:
     -------
     string UTC formatted
     """
-    return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
+    return datetime.datetime.strftime(datet, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_utc_str_now() -> str:
@@ -111,7 +111,7 @@ def get_utc_str_now() -> str:
     UTC formatted string of now()
     """
 
-    return datetime.datetime.strftime(datetime.datetime.now(), "UTC=%Y-%m-%dT%H:%M:%S")
+    return datetime.datetime.strftime(datetime.datetime.now(), "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_julianday_as_double(datet: datetime.datetime) -> float:

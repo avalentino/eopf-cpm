@@ -12,9 +12,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import copy
 import gc
 from time import sleep
-from typing import Any, Optional, Type
+from typing import Any, Optional, Type, cast
 from unittest import mock
 
 import dask
@@ -31,6 +32,8 @@ from scipy.ndimage import median_filter
 from xarray.core.datatree import DataTree
 
 from eopf import EOConfiguration, EOContainer, EOGroup, EOLogging
+from eopf.common import history_utils
+from eopf.common.file_utils import AnyPath
 from eopf.computing import EOProcessingStep, EOProcessingUnit
 from eopf.computing.abstract import (
     AuxiliaryDataFile,
@@ -42,6 +45,7 @@ from eopf.computing.breakpoint import eopf_breakpoint_decorator
 from eopf.exceptions.errors import CriticalException, ExceptionWithExitCode
 from eopf.product import EOProduct
 from eopf.product.conveniences import init_product
+from eopf.product.eo_validation import ValidationMode
 from eopf.product.eo_variable import EOVariable
 
 from ..utils import assert_is_subeocontainer
@@ -230,9 +234,9 @@ class TestHeavyProcessingProcessor(EOProcessingUnit):
         mode: Optional[str] = None,
         **kwargs: Any,
     ) -> dict[str, DataType]:  # pragma: no cover
-        input = inputs["in"]
+        input = cast(EOProduct, inputs["in"])
         output = init_product("output")
-        for va in input["measurements/image"].variables:
+        for va in cast(EOGroup, input["measurements/image"]).variables:
 
             if not va[0].startswith("b"):
                 continue
@@ -677,3 +681,69 @@ def test_tasktable_description():
     default = TestAbstractProcessor.get_default_mode()
     tasktable = TestAbstractProcessor.get_tasktable_description(default)
     assert len(tasktable) != 0
+
+
+class TestHistoryProcessor(EOProcessingUnit):
+    __test__ = False
+    PROCESSOR_NAME = "TestHistoryProcessor"
+    PROCESSOR_VERSION = "1.2"
+    PROCESSOR_LEVEL = "Level-2 Product"
+
+    def __init__(self, identifier: Any = "") -> None:
+        super().__init__(identifier)
+        self._update_history = True
+        self._additional_history = {"eopf_asgard_version": "2.1.0"}
+
+    def run(
+        self,
+        inputs: MappingDataType,
+        adfs: Optional[MappingAuxiliary] = None,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> MappingDataType:  # pragma: no cover
+        output = copy.deepcopy(inputs["in"])
+        output.attrs["stac_discovery"]["properties"]["created"] = "2025-06-14T13:57:37Z"
+        output.attrs["stac_discovery"]["id"] = output.get_default_file_name_no_extension()
+        output.product_type = "L2FAKEY"
+        output.name = output.get_default_file_name_no_extension()
+        return {"out": output}
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "product, kwargs, processing_unit_type",
+    [
+        (
+            lazy_fixture("fake_quality_product"),
+            {"band": "b10"},
+            TestHistoryProcessor,
+        ),
+    ],
+)
+def test_processor_history(product, kwargs, processing_unit_type: Type[EOProcessingUnit]):
+
+    EOConfiguration()["processing_facility"] = "Aperture Science"
+
+    results = processing_unit_type().run_validating(
+        inputs={"in": product},
+        adfs={"dem": AuxiliaryDataFile(name="DEM", path=AnyPath("truc"))},
+        validation_mode=ValidationMode.NONE,
+        **kwargs,
+    )
+
+    del EOConfiguration()["processing_facility"]
+
+    assert "processing_history" in cast(EOProduct, results["out"]).attrs
+    assert processing_unit_type.PROCESSOR_LEVEL in cast(EOProduct, results["out"]).attrs["processing_history"]
+    history = history_utils.get_history(cast(EOProduct, results["out"]), level_id=-1, entry_id=-1)
+    assert history is not None
+    history_entry = next(iter(history.values()))
+    print(history_entry)
+    assert history_utils.check_history_entry(history_entry)[0]
+    assert history_entry["facility"] == "Aperture Science"
+    assert len(history_entry["adfs"]) != 0
+    assert "mode" in history_entry["execution_parameters"]
+    # Added by the _additional_history
+    assert "eopf_asgard_version" in history_entry
+    print(history_entry["execution_parameters"])
+    assert kwargs.keys() <= history_entry["execution_parameters"].keys()

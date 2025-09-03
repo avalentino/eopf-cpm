@@ -72,15 +72,15 @@ formater:
   before_script:
     - pip install uv
   script:
-    - uv run --extra formatter --frozen -link-mode=copy python -m black --check --diff .
-    - uv run --extra formatter --frozen -link-mode=copy python -m isort ${SOURCES} ${TESTS} --check --diff
+    - uv run --extra formatter --frozen --link-mode=copy python -m black --check --diff .
+    - uv run --extra formatter --frozen --link-mode=copy python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
   stage: test
   before_script:
     - pip install uv
   script:
-    - uv run --extra typing --frozen -link-mode=copy python -m mypy ${SOURCES}
+    - uv run --extra typing --frozen --link-mode=copy python -m mypy ${SOURCES}
 
 unit-tests:
   stage: test
@@ -210,17 +210,27 @@ integration-tests-s3:
 security:
   stage: test
   before_script:
-    - pip install .[security]
+    - pip install uv
   script:
     # Create JSON report
     # Do not make the job fail in case of errors. The second run will do that.
-    - pip freeze > requirements.txt
-    - python -m bandit --configfile bandit.yml --exit-zero --format json --output vulnerability.json --recursive ${SOURCES}
+    - >-
+      uv run --extra security --link-mode=copy --frozen
+      python -m bandit
+      --configfile bandit.yml
+      --exit-zero
+      --format json
+      --output vulnerability.json
+      --recursive ${SOURCES}
 
     # Produce a human readable report.
     # This run will fail if any problems are reported.
     # Running bandit is quick (under 1 min), so running it twice is not penalizing.
-    - python -m bandit --configfile bandit.yml --recursive src
+    - >-
+      uv run --extra security --link-mode=copy --frozen
+      python -m bandit
+      --configfile bandit.yml
+      --recursive src
   artifacts:
     # The bandit command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -238,7 +248,7 @@ deps-sec-safety:
     - pip install --upgrade pip
     - pip install uv
   script:
-    - uv run --extra security --link-mode=copy --frozen pip-audit --link-mode=copy
+    - uv run --extra security --link-mode=copy --frozen pip-audit
   allow_failure: true
 
 # Data processor projects rely on trivy to detect security

@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+breakpoint.py
+
+Breakpoin data exporter implementation
+
+"""
 import logging
 import os
 from functools import wraps
@@ -28,11 +34,6 @@ from eopf.product import EOProduct
 from eopf.product.eo_group import EOGroup
 from eopf.product.eo_variable import EOVariable
 from eopf.store.zarr import EOZarrStore
-
-"""
- Parameter
-"""
-
 
 EOConfiguration().register_requested_parameter(
     name="breakpoints__activate_all",
@@ -51,9 +52,10 @@ EOConfiguration().register_requested_parameter(
     description="storage options in case of S3",
 )
 
-"""
- Data writing functions
-"""
+
+##########################
+# Data writing functions
+##########################
 
 
 def write_product(
@@ -81,7 +83,7 @@ def write_product(
     logger = logging.getLogger("eopf.breakpoint.write_product")
     with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         out_name = f"{filename_prefix}{product.name}" if filename_prefix is not None else product.name
-        logger.info(f"WRITE BREAKPOINT EOPRODUCT {path.basename} in {path}")
+        logger.info(f"Writing EOProduct breakpoint {path.basename} in {path}")
         st[out_name] = product
 
 
@@ -110,7 +112,7 @@ def write_container(
     logger = logging.getLogger("eopf.breakpoint.write_product")
     with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         out_name = f"{filename_prefix}{container.name}" if filename_prefix is not None else container.name
-        logger.info(f"WRITE BREAKPOINT EOContainer {path.basename} in {path}")
+        logger.info(f"Writing breakpoint EOContainer {path.basename} in {path}")
         st[out_name] = container
 
 
@@ -138,7 +140,7 @@ def write_eogroup(
     logger = logging.getLogger("eopf.breakpoint.write_group")
     with store_driver(url=path).open(mode=OpeningMode.CREATE_OVERWRITE) as st:
         out_name = f"{filename_prefix}{eogroup.name}" if filename_prefix is not None else eogroup.name
-        logger.info(f"WRITE BREAKPOINT EOGROUP {out_name} in {path}")
+        logger.info(f"Writing breakpoint EOGroup {out_name} in {path}")
         st[out_name] = eogroup
 
 
@@ -164,7 +166,7 @@ def write_eovar(
     None
     """
     logger = logging.getLogger("eopf.breakpoint.write_group")
-    logger.info(f"WRITE BREAKPOINT EOVariable {path / eovar.name}")
+    logger.info(f"Writing EOVariable breakpoint {path / eovar.name}")
     out_name = f"{filename_prefix}{eovar.name}" if filename_prefix is not None else eovar.name
     eovar.data.to_zarr((path / out_name).to_zarr_store())
 
@@ -192,7 +194,7 @@ def write_xarray_dataarray(
     """
     logger = logging.getLogger("eopf.breakpoint.write_xarray_dataarray")
     out_name = f"{filename_prefix}{da.name}" if filename_prefix is not None else da.name
-    logger.info(f"WRITE BREAKPOINT XARRAY DATAARRAY {path / out_name}")
+    logger.info(f"Writing xarray dataarray breakpoint {path / out_name}")
     da.to_zarr((path / out_name).to_zarr_store())
 
 
@@ -219,14 +221,13 @@ def write_xarray_datatree(
     """
     logger = logging.getLogger("eopf.breakpoint.write_xarray_datatree")
     out_name = f"{filename_prefix}{da.name}.zarr" if filename_prefix is not None else f"{da.name}.zarr"
-    logger.info(f"WRITE BREAKPOINT XARRAY DATATREE {path / out_name}")
+    logger.info(f"Writing xarray datatree breakpoint {path / out_name}")
     da.to_zarr((path / out_name).to_zarr_store(), mode="w")
 
 
-"""
- function writer registry
-
-"""
+############################
+# function writer registry
+############################
 
 
 class TypeFunctionWritersDispatcher:
@@ -306,9 +307,9 @@ class TypeFunctionWritersDispatcher:
             raise TypeError("No handler for this type")
 
 
-"""
- Functions
-"""
+################
+# Functions
+################
 
 
 def declare_as_breakpoint(
@@ -373,9 +374,9 @@ def get_breakpoints_config() -> dict[str, Any]:
     }
 
 
-"""
-Decorators
-"""
+###############
+# Decorators
+###############
 
 
 def eopf_breakpoint_decorator(
@@ -430,7 +431,7 @@ def eopf_breakpoint_decorator(
 
             if not bool(EOConfiguration().get("breakpoints__activate_all", default=False)):
                 if not bool(EOConfiguration().get(f"breakpoints__{identifier}", default=False)):
-                    logger.info(f"Breakpoint {identifier} is deactivated")
+                    logger.debug(f"Breakpoint {identifier} is deactivated")
                     return func_in(*args, **kwargs)
 
             if EOConfiguration().has_value("breakpoints__folder"):
@@ -443,7 +444,7 @@ def eopf_breakpoint_decorator(
             breakpoint_folder.mkdir(exist_ok=True)
             if not breakpoint_folder.islocal():
                 (breakpoint_folder / "placeholder.txt").touch()
-            logger.info(f"WRITE Breakpoint for {func_in.__name__} in {breakpoint_folder}")
+            logger.debug(f"WRITE Breakpoint for {func_in.__name__} in {breakpoint_folder}")
             obj = func_in(*args, **kwargs)
             try:
                 TypeFunctionWritersDispatcher.handle_value(obj, breakpoint_folder, filename_prefix)

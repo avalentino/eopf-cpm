@@ -4,6 +4,11 @@
         "product_type": "S01SIWGRH",
         "processing_version": "004.00"
     },
+    "chunk_sizes": {
+        "azimuth_time": 2048,
+        "degree": -1,
+        "ground_range": 4096
+    },
     "finalize_function": {
         "module": "eopf.store.mapping.S01",
         "class": "S01GRHSafeFinalize"
@@ -19,6 +24,28 @@
             }
         },
         {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "manifest.safe",
+                "target_path": "attrs:{{product_name}}:stac_discovery",
+                "accessor_id": "xmlmetadata",
+                "accessor_config": {
+                    "mapping": "@#copy{'map':'<SELF[stac_discovery_annotation_manifest]>'}#@",
+                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+                }
+            }
+        },
+        {
             "source_path": "manifest.safe",
             "target_path": "attrs:/:other_metadata",
             "accessor_id": "xmlmetadata",
@@ -29,14 +56,13 @@
             }
         },
         {
-            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
-                "source_path": "{{product_path}}",
-                "target_path": "attrs:{{product_name}}:stac_discovery",
-                "accessor_id": "xmlmetadata",
-                "accessor_config": {
-                    "mapping": "@#copy{'map':'<SELF[stac_discovery]>'}#@",
-                    "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
-                }
+            "source_path": "manifest.safe",
+            "target_path": "attrs:/:processing_history",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
         {
@@ -100,7 +126,8 @@
                     "dimensions": [
                         "azimuth_time",
                         "ground_range"
-                    ]
+                    ],
+                    "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
                 }
             }
         },
@@ -1057,21 +1084,23 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:generalAnnotation/orbitList/orbit#time",
-            "target_path": "coords:orbit:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "time stamp at which orbit state vectors apply",
-                    "dtype": "<M8[ns]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:generalAnnotation/orbitList/orbit#time",
+                "target_path": "coords:orbit_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "time stamp at which orbit state vectors apply",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
             }
         },
         {
@@ -1082,7 +1111,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "position vector",
@@ -1105,7 +1134,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "orbit",
+                "coords_namespace": "orbit_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "velocity vector",
@@ -1121,41 +1150,68 @@
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
-            "target_path": "coords:antenna_pattern:azimuth_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                    "dtype": "<M8[ns]",
-                    "dimensions": "azimuth_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#azimuthTime",
+                "target_path": "coords:antenna_pattern_{{product_name}}:azimuth_time",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/datetime]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time"
-                ]
+                "transform": {
+                    "attributes": {
+                        "long_name": "zero doppler azimuth time of antenna pattern measurement",
+                        "dtype": "<M8[ns]",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
             }
         },
         {
-            "source_path": "annotation/s1*001.xml:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
-            "target_path": "coords:antenna_pattern:slant_range_time",
-            "accessor_id": "xmlsinglefile",
-            "accessor_config": {
-                "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
-            },
-            "transform": {
-                "attributes": {
-                    "long_name": "two-way slant range time to sample",
-                    "dtype": "<f8",
-                    "units": "s",
-                    "dimensions": "azimuth_time slant_range_time"
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#swath",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/swath",
+                "accessor_id": "xmlsinglefile",
+                "is_optional": true,
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/string]>'}#@"
                 },
-                "dimensions": [
-                    "azimuth_time",
-                    "slant_range_time"
-                ]
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "Swath",
+                        "dtype": "U3",
+                        "dimensions": "azimuth_time"
+                    },
+                    "dimensions": [
+                        "azimuth_time"
+                    ]
+                }
+            }
+        },
+        {
+            "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
+                "source_path": "{{product_path}}:antennaPattern/antennaPatternList/antennaPattern#slantRangeTime",
+                "target_path": "{{product_name}}/conditions/antenna_pattern/slant_range_time_ap",
+                "accessor_id": "xmlsinglefile",
+                "accessor_config": {
+                    "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
+                },
+                "coords_namespace": "antenna_pattern_{{product_name}}",
+                "transform": {
+                    "attributes": {
+                        "long_name": "two-way slant range time to sample",
+                        "dtype": "<f8",
+                        "units": "s",
+                        "dimensions": "azimuth_time count"
+                    },
+                    "dimensions": [
+                        "azimuth_time",
+                        "count"
+                    ]
+                }
             }
         },
         {
@@ -1166,17 +1222,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "count"
                     ]
                 }
             }
@@ -1189,17 +1245,17 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
                         "units": "degrees",
                         "dtype": "<f4",
-                        "dimensions": "azimuth_time slant_range_time"
+                        "dimensions": "azimuth_time count"
                     },
                     "dimensions": [
                         "azimuth_time",
-                        "slant_range_time"
+                        "count"
                     ]
                 }
             }
@@ -1212,7 +1268,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "estimated roll angle for this antenna pattern",
@@ -1234,7 +1290,7 @@
                 "accessor_config": {
                     "target_type": "@#copy{'map':'<SELF[xml_mapping/types/float]>'}#@"
                 },
-                "coords_namespace": "antenna_pattern",
+                "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
                         "long_name": "mean terrain height in range for this antenna pattern (in metres above the ellipsoid) for the given zero-doppler azimuth time",
@@ -2266,7 +2322,7 @@
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
             "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
             "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
-            "instrument": "Text(sar)",
+            "instruments": "Text(sar)",
             "provider": [
                 {
                     "name": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
@@ -2282,30 +2338,25 @@
                 }
             ],
             "constellation": "Text(sentinel-1)",
-            "product:type": "Text(S01SIWGRH)",
-            "product:timeliness_category": "Text(NRT)",
-            "product:timeliness": "Text(MISSING)",
-            "processing:expression": "Text(systematic)",
+            "product:type": "Text(S01SIWGRD)",
+            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
             "eopf:datatake_id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:missionDataTakeID",
             "eopf:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
             "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
             "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
             "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
-            "view:off_nadir": "to_number(0)",
-            "view:incidence_angle": "to_number(0)",
+            "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
             "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
-            "view:azimuth": "to_number(0)",
             "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
-            "sar:frequency_band": "Text(MISSING)",
+            "sar:frequency_band": "Text(C)",
             "sar:polarizations": "to_sar_polarizations(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:transmitterReceiverPolarisation)",
             "sar:product_type": "metadataSection/metadataObject[14]/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productType",
-            "sar:center_frequency": "to_number(0)",
-            "sar:resolution_range": "to_number(0)",
-            "sar:resolution_azimuth": "to_number(0)",
-            "sar:pixel_spacing_range": "to_number(product/imageAnnotation/imageInformation/rangePixelSpacing)",
-            "sar:pixel_spacing_azimuth": "to_number(product/imageAnnotation/imageInformation/azimuthPixelSpacing)",
-            "sar:looks_equivalent_number": "to_number(0)"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
+            "sar:observation_direction": "",
+            "sar:bean_ids": ""
         },
         "links": [
             {
@@ -2316,11 +2367,46 @@
         ],
         "assets": {}
     },
+    "stac_discovery_annotation": {
+        "detectionPerformed": "imageAnnotation/processingInformation/detectionPerformed",
+        "thermalNoiseCorrectionPerformed": "imageAnnotation/processingInformation/thermalNoiseCorrectionPerformed",
+        "properties": {
+            "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
+            "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
+            "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
+        }
+    },
+    "stac_discovery_annotation_manifest": {
+        "properties": {
+            "datetime": "Text(None)",
+            "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
+            "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
+            "created": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/@stop)",
+            "platform": "to_str_lower(concat(metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:familyName, metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:number))",
+            "instrument": "Text(sar)",
+            "constellation": "Text(sentinel-1)",
+            "product:type": "Text(S01SIWGRD)",
+            "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
+            "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:software": {
+                "name": "Text(Sentinel-1 EOPF)",
+                "version": "Text(2.5.8)"
+            },
+            "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
+            "sat:absolute_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:orbitNumber[@type='start'])",
+            "sat:relative_orbit": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:relativeOrbitNumber[@type='start'])",
+            "sat:orbit_state": "to_sat_orbit_state(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:pass)",
+            "sat:anx_datetime": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/safe:orbitReference/safe:extension/s1:orbitProperties/s1:ascendingNodeTime",
+            "sar:instrument_mode": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:instrument/safe:extension/s1sarl1:instrumentMode/s1sarl1:mode",
+            "sar:frequency_band": "Text(C)"
+        }
+    },
     "other_metadata_manifest": {
         "eopf_category": "Text(eocontainer)",
-        "title": "Text(S01SIWGRH)",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)"
+        "title": "Text(S01SIWGRH)"
     },
+    "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",

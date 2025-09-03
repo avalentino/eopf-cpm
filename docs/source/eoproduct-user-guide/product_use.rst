@@ -271,7 +271,7 @@ One can also retrieve the processing history in the attributes of the SAFE produ
         mode=OpeningMode.OPEN
     ) as st:
         new_eoproduct = st.load('S3B_OL_2_LFR_product')
-        print(new_eoproduct.attrs['other_metadata']['history'])
+        print(new_eoproduct.attrs['processing_history'])
 
 Writing an EOProduct
 --------------------
@@ -359,7 +359,7 @@ Here is an exemple of a valid EOProduct :
         "id": "S03SLSLST_20220614T130003_0300_A238_TCRC",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]]
+                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927],[50.28376, -13.843143]]
             ],
             "type": "Polygon",
         },

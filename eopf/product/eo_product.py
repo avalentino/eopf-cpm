@@ -12,6 +12,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+eo_product.py
+
+EOProduct implementation
+
+"""
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
@@ -20,6 +26,7 @@ from typing import (
     Any,
     Dict,
     Iterable,
+    List,
     Mapping,
     MutableMapping,
     Optional,
@@ -37,23 +44,30 @@ from eopf.common.constants import (
     EOPF_CATEGORY_ATTR,
     EOPF_CPM_PATH,
     EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
 from eopf.exceptions import InvalidProductError
-from eopf.exceptions.errors import EOPathError
-from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.exceptions.errors import EOPathError, ProcessingHistoryUnsortable
+from eopf.exceptions.warnings import (
+    EOPFDeprecated,
+    NoMappingFile,
+    ProcessingHistoryWarning,
+)
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
+from eopf.product.eo_object import EOObject
 from eopf.product.eo_variable import EOVariable
 from eopf.product.rendering import renderer
 from eopf.product.utils.eopath_utils import is_absolute_eo_path, product_relative_path
-from eopf.store.mapping_manager import EOPFAbstractMappingManager, EOPFMappingManager
 
 if TYPE_CHECKING:  # pragma: no cover
-    from eopf.product.eo_object import EOObject
     from eopf.product.eo_validation import ValidationMode
+    from eopf.store.mapping_manager import EOPFAbstractMappingManager
 
 EOConfiguration().register_requested_parameter(
     "product__create_mask",
@@ -89,6 +103,19 @@ class EOProduct(EOGroup):
 
     @classmethod
     def init_product(cls, product_name: str, **kwargs: Any) -> "EOProduct":
+        """
+        Initialise a product
+
+        Parameters
+        ----------
+        product_name
+        kwargs
+
+        Returns
+        -------
+        A product
+
+        """
 
         product = EOProduct(product_name, **kwargs)
 
@@ -100,12 +127,13 @@ class EOProduct(EOGroup):
     def __init__(
         self,
         name: str,
+        parent: Optional[EOObject] = None,
+        *,
         attrs: Optional[MutableMapping[str, Any]] = None,
         product_type: Optional[str] = None,
         processing_version: Optional[str] = None,
         strict: bool = False,
-        mapping_manager: Optional[EOPFAbstractMappingManager] = None,
-        parent: Optional["EOObject"] = None,
+        mapping_manager: Optional["EOPFAbstractMappingManager"] = None,
         eo_path: Optional["str"] = None,
         short_names: Optional[dict[str, str]] = None,
         **kwargs: Any,
@@ -126,10 +154,16 @@ class EOProduct(EOGroup):
         self._logger = EOLogging().get_logger("eopf.product.eo_product")
         # Internal short_names, should not be modified by other function than the dedicated setter function,
         # that's why it's a mapping proxy
-        self.__short_names: Mapping[str, str] = MappingProxyType(dict())
+        self.__short_names: Mapping[str, str] = MappingProxyType({})
         self.eo_path: Optional[str] = eo_path
-        self._mapping_manager = mapping_manager if mapping_manager is not None else EOPFMappingManager()
+        if mapping_manager is None:
+            from eopf.store.mapping_manager import EOPFMappingManager
+
+            self._mapping_manager: "EOPFAbstractMappingManager" = EOPFMappingManager()
+        else:
+            self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
+        self._sort_attrs()
 
         # set user given short_names
         if short_names is not None:
@@ -167,20 +201,23 @@ class EOProduct(EOGroup):
 
         # Compare EOProduct attributes
         if DeepDiff(
-            self.attrs,
-            other.attrs,
+            self.attrs.copy(),
+            other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
+            exclude_paths=[
+                "root['stac_discovery']['id']",
+            ],
         ):  # True when DeepDiff returns not empty dict
             return False
 
         # Check if the EOProduct has the same EOGroup structure
-        if set([key for key in self.keys()]) != set([key for key in other.keys()]):
+        if sorted(list(self.keys())) != sorted(list(other.keys())):
             return False
 
         # Compare each EOGroup
-        for group_key in self.keys():
-            if self[group_key] != other[group_key]:
+        for group_key, group_ref in self.items():
+            if group_ref != other[group_key]:
                 return False
 
         return True
@@ -188,14 +225,26 @@ class EOProduct(EOGroup):
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
 
+    def __copy__(self) -> "EOProduct":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            attrs=copy.copy(self.attrs),
+            product_type=self.product_type if self.product_type is not None else "",
+            processing_version=self.processing_version if self.processing_version is not None else "",
+            strict=self._strict,
+            mapping_manager=self._mapping_manager,
+        )
+        new_instance.short_names = self.short_names
+        return new_instance
+
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
             self.name,
-            copy.deepcopy(self.attrs),
-            self.product_type if self.product_type is not None else "",
-            self.processing_version if self.processing_version is not None else "",
-            self._strict,
-            self._mapping_manager,
+            attrs=copy.deepcopy(self.attrs),
+            product_type=self.product_type if self.product_type is not None else "",
+            processing_version=self.processing_version if self.processing_version is not None else "",
+            strict=self._strict,
+            mapping_manager=self._mapping_manager,
         )
         self.copy_tree(new_instance)
         memo[id(self)] = new_instance
@@ -228,25 +277,14 @@ class EOProduct(EOGroup):
 
     def get_default_file_name_no_extension(self, mission_specific: Optional[str] = None) -> str:
         """
-        get the default filename using the convention :
-        - Take product:type or internal product_type (8 characters, see #97)
-        - Add "_"
-        - Take start_datetime as YYYYMMDDTHHMMSS
-        - Add "_"
-        - Take end_datetime and start_datetime and calculate the difference in seconds (between 0000 to 9999)
-        - Add "_"
-        - Take the last character of "platform"  (A or B)
-        - Take sat:relative_orbit (between 000 and 999)
-        - Add "_"
-        - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-        - Generate CRC on 3 characters
-        if mission specific provided :
-        - Add "_"
-        - Add <mission_specific>
+        See eopf.product.conveniences.get_default_file_name_no_extension
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
-        return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
+
+        if self.product_type is None:
+            raise InvalidProductError("Product Type is mandatory to request the default filename")
+        return get_default_file_name_no_extension(self.product_type, self._attrs, mission_specific=mission_specific)
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         """Check if the product is a valid eopf product
@@ -257,10 +295,14 @@ class EOProduct(EOGroup):
 
         See Also
         --------
-        EOProduct.validate"""
-        from eopf.product import eo_product_validation
+        EOProduct.validate
+        """
+        # Mandatory lazy import for circular
+        from eopf.product import (
+            eo_product_validation,  # pylint: disable=import-outside-toplevel
+        )
 
-        flag, anomalies = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
+        flag, _ = eo_product_validation.is_valid_product(self, validation_mode=validation_mode)
         return flag
 
     def validate(self, validation_mode: Optional["ValidationMode"] = None) -> None:
@@ -303,9 +345,13 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["product:type"]
+            return self._attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
-            return None
+            try:
+                # support old EOPF products
+                return self.attrs["stac_discovery"]["properties"]["eopf:type"]
+            except KeyError:
+                return None
 
     @product_type.setter
     def product_type(self, intype: str) -> None:
@@ -314,7 +360,7 @@ class EOProduct(EOGroup):
 
         Parameters
         ----------
-        inversion: str
+        intype : a product type
         """
         self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
@@ -328,7 +374,7 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["processing:version"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["processing:version"]
+            return self._attrs["stac_discovery"]["properties"]["processing:version"]
         except KeyError:
             return None
 
@@ -341,7 +387,7 @@ class EOProduct(EOGroup):
         ----------
         inversion: str
         """
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
     def set_type_and_version(self, product_type: str, processing_version: str) -> None:
         """
@@ -354,8 +400,8 @@ class EOProduct(EOGroup):
 
         """
 
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
             "processing:version"
         ] = processing_version
 
@@ -365,14 +411,144 @@ class EOProduct(EOGroup):
                 self._get_short_names_from_mappings(product_type=product_type, processing_version=processing_version),
             )
 
+    def _sort_processing_history_by_level(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """
+        Sort the levels from the level perspective
+        buble sort algorithm should be optimum since I expect the levels to be sorted
+        as there should be not that many levels and the should require few swappings
+        """
+        from eopf.common.date_utils import force_utc_iso8601
+
+        sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
+        levels_sorted = False
+        levels = [level for level in processing_history.keys()]
+        nb_levels = len(levels)
+        max_cycles = 100
+        cycle_index = 0
+        while levels_sorted is False and cycle_index < max_cycles:
+            cur_level_index = 1
+            levels_sorted = True
+            while cur_level_index < nb_levels:
+                prev_level_index = cur_level_index - 1
+                cur_level = levels[cur_level_index]
+                prev_level = levels[prev_level_index]
+                cur_level_start_time = force_utc_iso8601(
+                    processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                prev_level_end_time = force_utc_iso8601(
+                    processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                # a time frame for a level should not overlap other level time frames
+                if cur_level_start_time < prev_level_end_time:
+                    # swap level index
+                    levels_sorted = False
+                    levels[prev_level_index] = cur_level
+                    levels[cur_level_index] = prev_level
+
+                cur_level_index += 1
+
+            cycle_index += 1
+
+        if cycle_index == max_cycles:
+            msg = "Can not sort the processing history, probably there is a time frame overlap between levels"
+            warn(msg, ProcessingHistoryWarning)
+            self._logger.warning(msg)
+
+        for level in levels:
+            sorted_processing_history[level] = processing_history[level]
+
+        return sorted_processing_history
+
+    def _sort_processing_history(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, str]]]:
+        """
+        Sort a processing history based on the time of each entry
+        Sort is carried in 2 steps: first we sort the processing history entries in each level
+        second, we sort the levels
+
+
+        Note
+        This will add the new entry to all EOProducts under the EOContainer
+
+        Parameters
+        ----------
+        processing_history: Dict[str, List[Dict[str, str]]]
+
+        Note
+        ----
+        All the operations below are carried to obtain a sorted dictionary for processing history.
+        We achieve this by relying on the preserving order of keys add in a Python dictionary, since version 3.7
+
+        Raises
+        ------
+        ProcessingHistoryError
+
+        Returns
+        -------
+        Dict[str, List[Dict[str, str]]]
+        """
+        from eopf.common.date_utils import force_utc_iso8601
+
+        try:
+            # sort the entries in each level
+            for level in sorted(processing_history.keys()):
+
+                # make sure the time fieled is defined
+                # to be able to sort entries
+                for entry in processing_history[level]:
+                    if PROCESSING_HISTORY_TIME_FIELD not in entry:
+                        entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+
+                # sort the entries
+                sorted_entries: list[Dict[str, Any]] = sorted(
+                    processing_history[level],
+                    key=lambda entry: force_utc_iso8601(entry[PROCESSING_HISTORY_TIME_FIELD]),
+                )
+                processing_history[level] = sorted_entries
+
+            sorted_processing_history = self._sort_processing_history_by_level(processing_history)
+
+            return sorted_processing_history
+        except Exception as err:
+            raise ProcessingHistoryUnsortable(f" Processing History unsortable due to: {err}")
+
+    def _sort_attrs(self) -> None:
+        """
+        Makes sure the attrs of EOProduct are in the order: stac_discovery, other_metadata, processing_history, etc
+        Also it sort the processing history in asceding manner
+
+        Returns
+        -------
+
+        """
+        sorted_attrs: dict[str, Any] = dict()
+        if "stac_discovery" in self._attrs:
+            sorted_attrs["stac_discovery"] = self._attrs.pop("stac_discovery")
+        if "other_metadata" in self._attrs:
+            sorted_attrs["other_metadata"] = self._attrs.pop("other_metadata")
+        if PROCESSING_HISTORY_ATTR in self._attrs:
+            sorted_attrs[PROCESSING_HISTORY_ATTR] = self._sort_processing_history(
+                self._attrs.pop(PROCESSING_HISTORY_ATTR),
+            )
+        for remaining_attr in self._attrs:
+            sorted_attrs[remaining_attr] = self._attrs[remaining_attr]
+        self._attrs = sorted_attrs
+
     @property
     def attrs(self) -> dict[str, Any]:
         self.update_short_names()
+        self._sort_attrs()
         return self._attrs
 
     @attrs.setter
     def attrs(self, new_attrs: dict[str, Any]) -> None:
         self._attrs = new_attrs
+        self._sort_attrs()
         self.update_short_names()
 
     @property
@@ -414,7 +590,12 @@ class EOProduct(EOGroup):
         self._populate_asset_with_shortnames()
 
     def update_short_names(self) -> None:
-        # update shortnames from variables
+        """
+         update shortnames from variables
+        Returns
+        -------
+
+        """
         updated = dict(self.__short_names)
         updated.update(EOProduct._get_short_names_from_variables(self))
         self.__short_names = MappingProxyType(updated)
@@ -435,37 +616,37 @@ class EOProduct(EOGroup):
         short names dictionary dict[str, str]
         """
 
-        eop_short_names: dict[str, str] = dict()
+        eop_short_names: dict[str, str] = {}
         if product_type not in ["", " ", "\x00"]:
-
-            mapping_short_names = self._mapping_manager.parse_shortnames(
-                product_type=product_type,
-                processing_version=processing_version,
-            )
-            if mapping_short_names is None:
-                self._logger.warning(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
+            if self._mapping_manager is not None:
+                mapping_short_names = self._mapping_manager.parse_shortnames(
+                    product_type=product_type,
+                    processing_version=processing_version,
                 )
-                warn(
-                    NoMappingFile(
-                        f"No mapping for product_type: {product_type} processing_version: {processing_version}",
-                    ),
-                )
-                return eop_short_names
+                if mapping_short_names is None:
+                    self._logger.warning(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    warn(
+                        NoMappingFile(
+                            f"No mapping for product_type: {product_type} processing_version: {processing_version}",
+                        ),
+                    )
+                    return eop_short_names
 
-            if self.eo_path is None or self.eo_path == "/":
-                for short_name, abs_path in mapping_short_names:
-                    eop_short_names[short_name] = abs_path
-            else:
-                eop_path = PurePosixPath(self.eo_path)
-                for short_name, abs_path in mapping_short_names:
-                    try:
-                        rel_path = PurePosixPath(abs_path).relative_to(eop_path)
-                        eop_short_names[short_name] = str(rel_path)
-                    except ValueError:
-                        pass
+                if self.eo_path is None or self.eo_path == "/":
+                    for short_name, abs_path in mapping_short_names:
+                        eop_short_names[short_name] = abs_path
+                else:
+                    eop_path = PurePosixPath(self.eo_path)
+                    for short_name, abs_path in mapping_short_names:
+                        try:
+                            rel_path = PurePosixPath(abs_path).relative_to(eop_path)
+                            eop_short_names[short_name] = str(rel_path)
+                        except ValueError:
+                            pass
 
         return eop_short_names
 
@@ -485,7 +666,7 @@ class EOProduct(EOGroup):
 
     @staticmethod
     def _get_short_names_from_variables(group: EOGroup) -> dict[str, str]:
-        short_names = dict()
+        short_names = {}
         for _, var in group.variables:
             if SHORT_NAME in var.attrs:
                 short_names[str(var.attrs[SHORT_NAME])] = var.path
@@ -523,7 +704,7 @@ class EOProduct(EOGroup):
         # Note that this will remove any external asset !!!
         # But this should not happen
         invalid_shortnames = []
-        for asset_key, asset_value in asset_dic.items():
+        for asset_key in asset_dic:
             if asset_key not in short_names.keys():
                 invalid_shortnames.append(asset_key)
         for invalid in invalid_shortnames:
@@ -532,14 +713,13 @@ class EOProduct(EOGroup):
             asset_dic[shortname_key] = {"href": shortname_value, "title": shortname_key}
 
     def _declare_as_product(self) -> None:
-        self._attrs.setdefault("other_metadata", dict()).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
+        self._attrs.setdefault("other_metadata", {}).setdefault(EOPF_CATEGORY_ATTR, EOPRODUCT_CATEGORY)
 
     # docstr-coverage: inherited
     def _add_local_variable(self, name: str = "", data: Any = None, new_eo: bool = True, **kwargs: Any) -> "EOVariable":
         if self._strict:
             raise InvalidProductError("Products can't directly store variables.")
-        else:
-            return super()._add_local_variable(name, data, **kwargs)
+        return super()._add_local_variable(name, data, **kwargs)
 
     def _init_similar(self) -> "EOProduct":
         attrs = {k: v for (k, v) in self.attrs.items() if k != "_ARRAY_DIMENSIONS"}
@@ -593,7 +773,7 @@ class EOProduct(EOGroup):
         # Ensuring self.attrs is of type Dict[Hashable, Any]
         if not isinstance(self.attrs, dict):
             raise TypeError("self.attrs must be a dictionary")
-        dt.attrs = {k: v for k, v in self.attrs.items()}  # Creating a new dictionary of type Dict[Hashable, Any]
+        dt.attrs = dict(self.attrs.items())  # Creating a new dictionary of type Dict[Hashable, Any]
 
         for obj in self.walk():
             if isinstance(obj, EOVariable) and obj.data is not None:
@@ -604,7 +784,7 @@ class EOProduct(EOGroup):
             if not isinstance(obj.attrs, dict):
                 raise TypeError("obj.attrs must be a dictionary")
             dt[str(obj.path)].attrs.update(
-                {k: v for k, v in obj.attrs.items()},
+                dict(obj.attrs.items()),
             )  # Ensuring obj.attrs is of type Dict[Hashable, Any]
 
         # temporary fix see issue 608

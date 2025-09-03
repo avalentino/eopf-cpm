@@ -84,14 +84,7 @@ def build_gcp_variables(
     from 1D (grid_point) to 2D (azimuth_time, slant_range_time) for GRD.
     """
 
-    # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
-    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.data.sizes["grid_point"])]
-    for coord_name, coord_values in gcp.data.coords.items():
-        for idx, v in enumerate(coord_values.values):
-            geolocation_grid_points[idx].update({coord_name: v})
-    for var_name, var_values in gcp.data.items():
-        for idx, v in enumerate(var_values.values):
-            geolocation_grid_points[idx].update({var_name: v})
+    geolocation_grid_points = _generate_geolocation_grid(gcp)
 
     azimuth_time_sel = []
     range_coord_sel = []
@@ -145,6 +138,66 @@ def build_gcp_variables(
         )
 
 
+def _generate_geolocation_grid(gcp: EOGroup) -> List[Dict[str, Any]]:
+    # source: https://github.com/bopen/xarray-sentinel, xarray_sentinel/sentinel1.py#L227
+    geolocation_grid_points: List[Dict[str, Any]] = [{} for _ in range(gcp.data.sizes["grid_point"])]
+    for coord_name, coord_values in gcp.data.coords.items():
+        for idx, v in enumerate(coord_values.values):
+            geolocation_grid_points[idx].update({coord_name: v})
+    for var_name, var_values in gcp.data.items():
+        for idx, v in enumerate(var_values.values):
+            geolocation_grid_points[idx].update({var_name: v})
+    return geolocation_grid_points
+
+
+def assign_degree_coord_to_doppler_centroid_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("data_dc_polynomial", "geometry_dc_polynomial"):
+        if var in product.conditions.doppler_centroid:
+            data_var = product.conditions.doppler_centroid[var]
+            product.conditions.doppler_centroid[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    degree=("degree", list(range(data_var.data.degree.size))[::-1]),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.doppler_centroid[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs,
+            )
+            product.conditions.doppler_centroid[var].coords["degree"].attrs.update(data_var.data.degree.attrs)
+
+
+def assign_axis_coord_to_orbit_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("position", "velocity"):
+        if var in product.conditions.orbit:
+            data_var = product.conditions.orbit[var]
+            product.conditions.orbit[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    axis=("axis", ["x", "y", "z"]),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.orbit[var].coords["azimuth_time"].attrs.update(data_var.data.azimuth_time.attrs)
+
+
+def assign_range_coord_to_antena_pattern_vars(product: Union[EOProduct, EOContainer]) -> None:
+    for var in ("slant_range_time_ap", "elevation_angle", "incidence_angle"):
+        if var in product.conditions.antenna_pattern:
+            data_var = product.conditions.antenna_pattern[var]
+            product.conditions.antenna_pattern[var] = EOVariable(
+                data=data_var.data.assign_coords(
+                    azimuth_time=("azimuth_time", data_var.data.azimuth_time.data),
+                    count=("count", list(range(data_var.data["count"].size))),
+                ),
+                attrs=data_var.attrs,
+            )
+            product.conditions.antenna_pattern[var].coords["count"].attrs.update(data_var.data["count"].attrs)
+            product.conditions.antenna_pattern[var].coords["azimuth_time"].attrs.update(
+                data_var.data.azimuth_time.attrs,
+            )
+
+
 class S01GRHSafeFinalize(EOSafeFinalize):
     """
     Finalize EOSafeStore import for Sentinel-1 GRD products.
@@ -172,15 +225,17 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "processing_history": processing_history,
             }
             product_attrs["stac_discovery"]["properties"]["sar:pixel_spacing_range"] = additional_info[
                 "range_pixel_spacing"
@@ -198,18 +253,24 @@ class S01GRHSafeFinalize(EOSafeFinalize):
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
-
+            data = product.measurements.grd.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("ground_range", pixel),
+                ground_range=("ground_range", ground_range),
+            )
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["grd"] = EOVariable(
-                data=product.measurements.grd.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("ground_range", pixel),
-                    ground_range=("ground_range", ground_range),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.grd.attrs,
             )
 
             prepare_quality_noise(product, ground_range, "ground_range")
+            assign_degree_coord_to_doppler_centroid_vars(product)
+            assign_axis_coord_to_orbit_vars(product)
+            assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
             for var_name, eovar in build_gcp_variables(
@@ -249,13 +310,15 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         # duplicate and merge attributes into subproducts
         for _, category in container.items():
             for _, product in category.items():
                 product_attrs = {
-                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                     "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                    "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                    "processing_history": processing_history,
                 }
                 product.attrs = product_attrs
 
@@ -288,15 +351,17 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
+        # procesing history should only be available at the product level
+        processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
 
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
             product_attrs = {
-                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
                 "stac_discovery": container.attrs["stac_discovery"] | product.attrs.get("stac_discovery", {}),
+                "other_metadata": container.attrs["other_metadata"] | product.attrs.get("other_metadata", {}),
+                "processing_history": processing_history,
             }
             product.attrs = product_attrs
 
@@ -308,15 +373,24 @@ class S01SLCSafeFinalize(EOSafeFinalize):
             # so we have to recreate them. The EOVariable.assign_coords shortcut does not
             # operate inplace.
             # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/619
+            data = product.measurements.slc.data.assign_coords(
+                azimuth_time=("azimuth_time", azimuth_time),
+                line=("azimuth_time", line),
+                pixel=("slant_range_time", pixel),
+                slant_range_time=("slant_range_time", slant_range_time),
+            )
+            chunk_sizes = {
+                dim: chunk_size for dim, chunk_size in mapping.get("chunk_sizes", {}).items() if dim in data.coords
+            }
             product.measurements["slc"] = EOVariable(
-                data=product.measurements.slc.data.assign_coords(
-                    azimuth_time=("azimuth_time", azimuth_time),
-                    line=("azimuth_time", line),
-                    pixel=("slant_range_time", pixel),
-                    slant_range_time=("slant_range_time", slant_range_time),
-                ),
+                data=data.chunk(chunk_sizes),
                 attrs=product.measurements.slc.attrs,
             )
+
+            prepare_quality_noise(product, slant_range_time, "slant_range_time")
+            assign_degree_coord_to_doppler_centroid_vars(product)
+            assign_axis_coord_to_orbit_vars(product)
+            assign_range_coord_to_antena_pattern_vars(product)
 
             # gcp
             for var_name, eovar in build_gcp_variables(product.conditions.gcp, azimuth_time, slant_range_time):
@@ -360,17 +434,49 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             **eop_kwargs,
         )
 
+        # Extract the container data
+        container_data = S01SXWSLCSafeFinalize._extract_container_data(container)
+
+        # empty the eocontainer
+        container_keys = list(container.keys())
+        for product_name in container_keys:
+            del container[product_name]
+
+        # rebuild eocontainer
+        for product_burst_name, product_burst_data in container_data.items():
+            product = EOProduct(name=product_burst_name)
+            product.attrs = product_burst_data["attributes"]
+            for var_name, var in product_burst_data["measurements"].items():
+                product[f"measurements/{var_name}"] = var
+            for group_name, group in product_burst_data["conditions"].items():
+                for var_name, var in group.items():
+                    product[f"conditions/{group_name}/{var_name}"] = var
+            for group_name, group in product_burst_data["quality"].items():
+                for var_name, var in group.items():
+                    product[f"quality/{group_name}/{var_name}"] = var
+            container[product_burst_name] = product
+
+    @staticmethod
+    def _extract_container_data(container: EOContainer) -> Dict[str, Any]:
+        """
+        Extract the container data to further rebuild a new one
+        Parameters
+        ----------
+        container
+
+        Returns
+        -------
+
+        """
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
-
         container_data = {}
-
         for product_name, product in container.items():
 
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
-            burst_ids = burst_info["burst_id"].split(",")
-            burst_azimuth_times = burst_info["burst_azimuth_time"].split(",")
+            burst_ids = burst_info["burst_id"]
+            burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
 
@@ -395,7 +501,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                     periods=burst_info["lines_per_burst"],
                     freq=pd.Timedelta(burst_info["azimuth_time_interval"] * 10**9, unit="ns"),
                 )
-                start_date, end_date = azimuth_time_burst.values[0], azimuth_time_burst.values[-1]
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.data.isel(azimuth_time=slice(start_idx, end_idx))
@@ -405,34 +510,14 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 for group_name, group in product.conditions.items():
                     container_data[product_burst_name]["conditions"].update({group_name: {}})
                     for var_name, var in group.items():
-                        splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                        container_data[product_burst_name]["conditions"][group_name][var_name] = splitted_data_var
+                        container_data[product_burst_name]["conditions"][group_name][var_name] = var.data
 
                 for group_name, group in product.quality.items():
                     container_data[product_burst_name]["quality"].update({group_name: {}})
                     for var_name, var in group.items():
                         try:
-                            splitted_data_var = var.data.sel(azimuth_time=slice(start_date, end_date))
-                            container_data[product_burst_name]["quality"][group_name][var_name] = splitted_data_var
+                            container_data[product_burst_name]["quality"][group_name][var_name] = var.data
                         except TypeError as err:
                             # TODO
                             logger.error(f"quality/{group_name}/{var_name}\n : {err}")
-
-        # empty eocontainer
-        container_keys = list(container.keys())
-        for product_name in container_keys:
-            del container[product_name]
-
-        # rebuild eocontainer
-        for product_burst_name, product_burst_data in container_data.items():
-            product = EOProduct(name=product_burst_name)
-            product.attrs = product_burst_data["attributes"]
-            for var_name, var in product_burst_data["measurements"].items():
-                product[f"measurements/{var_name}"] = var
-            for group_name, group in product_burst_data["conditions"].items():
-                for var_name, var in group.items():
-                    product[f"conditions/{group_name}/{var_name}"] = var
-            for group_name, group in product_burst_data["quality"].items():
-                for var_name, var in group.items():
-                    product[f"quality/{group_name}/{var_name}"] = var
-            container[product_burst_name] = product
+        return container_data

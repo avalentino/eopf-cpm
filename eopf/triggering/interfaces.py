@@ -12,6 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+interfaces.py
+
+
+dataclasses interfaces between parsers and runner
+
+"""
+
+
 import enum
 from dataclasses import dataclass
 from typing import Any, List, Optional, Type
@@ -37,6 +46,10 @@ class EOBreakPointParserResult:
 
 @dataclass
 class EOExternalModuleImportParserResult:
+    """
+    External module datatclass
+    """
+
     name: str
     alias: Optional[str]
     nested: bool
@@ -45,6 +58,10 @@ class EOExternalModuleImportParserResult:
 
 @dataclass
 class EOOutputProductParserResult:
+    """
+    Output product dataclass
+    """
+
     id: str
     store_class: Type[EOProductStore]
     path: AnyPath
@@ -57,6 +74,10 @@ class EOOutputProductParserResult:
 
 @dataclass
 class EOInputProductParserResult:
+    """
+    Input product dataclass
+    """
+
     id: str
     store_class: Type[EOProductStore]
     path: AnyPath

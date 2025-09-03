@@ -12,7 +12,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+web_server.py
+
+HTTP sync service implementation
+
+"""
 import logging
+import sys
+import traceback
+from typing import Any
 
 import click
 import uvicorn
@@ -72,15 +81,13 @@ class EOWebServer(FastAPI, EOPFPluginCommandCLI):
             EORunner().run(payload_json)
         except Exception as e:
             logger.exception(e)
-            import sys
-            import traceback
 
             *_, exc_traceback = sys.exc_info()
             return JSONResponse(content={"err": "\n".join(traceback.format_tb(exc_traceback))}, status_code=200)
         return JSONResponse(content={}, status_code=200)
 
     @staticmethod
-    def callback_function(host: str, port: int, log_level: str) -> None:
+    def callback_function(host: str, port: int, log_level: str, *args: Any, **kwargs: Any) -> None:
         """Start a web services with the given information
 
         Parameters

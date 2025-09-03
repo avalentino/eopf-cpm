@@ -159,13 +159,13 @@ def test_eoqc_impl_init(name, qc_dict):
             "product_attr_size",
             check_data("passed_product_attr_size"),
             True,
-            "PASSED: The product test attr size (2168) is within range [1,1048576]",
+            "PASSED: The product test attr size (2192) is within range [1,1048576]",
         ),
         (
             "product_attr_size",
             check_data("failed_product_attr_size"),
             False,
-            "FAILED: The product test attr size (2168) is not within range [1048576,1048576]",
+            "FAILED: The product test attr size (2192) is not within range [1048576,1048576]",
         ),
         (
             "attr_in_list",
@@ -241,7 +241,7 @@ def test_eoqc_impl_check(name, qc_dict, result, message, fake_quality_product):
     res = eoqc.check(fake_quality_product)
     print(res)
     assert res.status == result
-    assert res.id == eoqc.id
+    assert res.identifier == eoqc.identifier
     assert res.version == eoqc.version
     assert res.description == eoqc.description
     assert res.message == message

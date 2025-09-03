@@ -16,31 +16,41 @@
 """
 Exception recovering mecanism
 """
+from abc import ABC, abstractmethod
 from typing import Any, Optional
 
 
-# ------------------------
+########################
 # Recovery Policy Pattern
-# ------------------------
-class BaseRecoveryPolicy:
+########################
+class BaseRecoveryPolicy(ABC):
+    """
+    abstract recovery policy
+    """
+
+    @abstractmethod
     def recover(self, context: Any) -> bool:
         """Base recovery logic to be implemented."""
-        raise NotImplementedError()
 
 
 class NoRecoveryPolicy(BaseRecoveryPolicy):
+    """
+    No recovery policy
+    """
+
     def recover(self, context: Any) -> bool:
         return False
 
 
-"""
-
-General exceptions
-
-"""
+########################
+# General exceptions
+########################
 
 
 class ExceptionWithExitCode(Exception):
+    """
+    Exception with an exit code for CLI commands to be able to return deidcated return code
+    """
 
     def __init__(self, *args: Any, exit_code: int = 1):
         super().__init__(*args)
@@ -52,14 +62,38 @@ class CriticalException(ExceptionWithExitCode):
 
 
 class RecoverableException(ExceptionWithExitCode):
+    """
+    Recoverable exceptions,
+
+    WIP : recover from an exception
+
+    """
 
     def __init__(self, *args: Any, context: Any = None, policy: Optional[BaseRecoveryPolicy] = None) -> None:
+        """
+        Constructor
+        Parameters
+        ----------
+        args
+        context
+        policy
+        """
         super().__init__(*args)
         self.context = context or {}
         self.policy = policy or NoRecoveryPolicy()
 
     def recover(self) -> bool:
+        """
+        Call the recovery function
+        Returns
+        -------
+        Flag for successfull recovery
+        """
         return self.policy.recover(self.context)
+
+
+class TimeOutError(ExceptionWithExitCode):
+    """Raised when a function call exceed the timeout"""
 
 
 class MissingArgumentError(ExceptionWithExitCode):
@@ -114,6 +148,10 @@ class DaskClusterNotFound(CriticalException):
     """When the dask gateway cluster requested is not available"""
 
 
+class DaskClusterTimeout(CriticalException):
+    """When the dask gateway cluster request has a timeout : scaling, connect ..."""
+
+
 class DaskComputingError(ExceptionWithExitCode):
     """When a dask computation has gone wrong"""
 
@@ -134,7 +172,9 @@ class ProductRetrievalError(ExceptionWithExitCode):
     """Raised when a legacy product can not be retrieved"""
 
 
+########################
 # EOProduct exceptions
+########################
 
 
 class EOProductError(Exception):
@@ -190,9 +230,22 @@ class ProductAlreadyOpened(EOProductError):
     """Raised when opening an already opened product"""
 
 
-"""
-Store Exceptions
-"""
+########################
+# Computing Exceptions
+########################
+
+
+class EOComputingError(ExceptionWithExitCode):
+    """ " Parent class for all computing errors"""
+
+
+class EOComputeMissingInputError(EOComputingError):
+    """When an input is missing to run"""
+
+
+########################
+# Store Exceptions
+########################
 
 
 class EOContainerError(ExceptionWithExitCode):
@@ -203,9 +256,9 @@ class EOContainerSetitemError(ExceptionWithExitCode):
     """Parent class of EOContainer Exception"""
 
 
-"""
-Store Exceptions
-"""
+########################
+# Store Exceptions
+########################
 
 
 class EOStoreException(ExceptionWithExitCode):
@@ -288,9 +341,9 @@ class RecognitionFunctionNotDefinedError(EOStoreException):
     """Raised when a product can not be read by Store"""
 
 
-"""
-Accessors exceptions
-"""
+########################
+# Accessors exceptions
+########################
 
 
 class AccessorError(ExceptionWithExitCode):
@@ -333,9 +386,9 @@ class AccessorOpenError(AccessorError):
     """Raised when an accessor can not be opened"""
 
 
-"""
-Logging Exceptions
-"""
+########################
+# Logging Exceptions
+########################
 
 
 class LoggingError(ExceptionWithExitCode):
@@ -362,10 +415,9 @@ class LoggingDictConfigurationInvalid(LoggingError):
     """Raised when the logging configuration given as dict is not valid"""
 
 
-"""
-QualityControl Exceptions
-
-"""
+########################
+# QualityControl Exceptions
+########################
 
 
 class EOQCError(ExceptionWithExitCode):
@@ -392,10 +444,9 @@ class EOQCInspectionMalformed(EOQCError):
     """When there is no default configuration for the given product type"""
 
 
-"""
-Triggering Exceptions
-
-"""
+########################
+# Triggering Exceptions
+########################
 
 
 class TriggeringError(ExceptionWithExitCode):
@@ -414,9 +465,9 @@ class TriggerInvalidWorkflow(TriggeringError):
     """Raised when an error occurs in the workflow"""
 
 
-"""
-Tracing Exceptions
-"""
+########################
+# Tracing Exceptions
+########################
 
 
 class TracingError(ExceptionWithExitCode):
@@ -463,3 +514,37 @@ class MappingRegistrationError(EOPFMappingFactory):
 
 class MappingMissingError(EOPFMappingFactory):
     """When no mapping is found"""
+
+
+########################
+# Processing History Exceptions
+########################
+
+
+class ProcessingHistoryError(ExceptionWithExitCode):
+    """Parent class of Processing History Exceptions"""
+
+
+class ProcessingHistoryUnsortable(ProcessingHistoryError):
+    """When the provided processing history can not be sorted"""
+
+
+class ProcessingHistoryInvalidLevel(ProcessingHistoryError):
+    """The level name must follow the defined format"""
+
+
+class ProcessingHistoryMissingLevels(ProcessingHistoryError):
+    """There are no levels defined in the Processing History"""
+
+
+class ProcessingHistoryInvalidEntry(ProcessingHistoryError):
+    """The processing history entry is not valid"""
+
+
+########################
+# Merging Exceptions
+########################
+
+
+class MergingError(ExceptionWithExitCode):
+    """Base Exception gfor all merging tool errors"""

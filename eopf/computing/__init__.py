@@ -12,8 +12,10 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""eopf.computing module provide to re-engineered processor developers a
+"""
+eopf.computing module provide to re-engineered processor developers a
 homogeneous API implementing advanced parallelism features whatever the execution context: HPC, Cloud or local.
+
 """
 
 from eopf.computing.abstract import (

@@ -24,7 +24,7 @@ from hypothesis import HealthCheck, settings
 from eopf import EOConfiguration, EOContainer, EOLogging
 from eopf.common.file_utils import AnyPath
 from eopf.common.xml_utils import parse_xml
-from eopf.daskconfig import ClusterType, DaskContext, init_from_eo_configuration
+from eopf.dask_utils import ClusterType, DaskContext, init_from_eo_configuration
 from eopf.product.conveniences import init_product
 
 from .data_retrieval import (
@@ -966,11 +966,11 @@ def FILL_YAML(
         OUTPUT_DIR,
         data["breakpoints"]["folder"],
     )
-    data["dask_context"] = {
-        "cluster_type": "local",
-        "cluster_config": {"processes": True},
-        "client_config": {},
-    }
+    # data["dask_context"] = {
+    #    "cluster_type": "local",
+    #    "cluster_config": {"processes": True},
+    #    "client_config": {},
+    # }
     data["config"][0] = os.path.join(FOLDER_WITH_CONFIGS, "eopf.toml")
     data["logging"][0] = os.path.join(FOLDER_WITH_LOGGING_CONFIGS, "eopf.json")
     data["eoqc"] = {"config_folders": [os.path.join(EMBEDED_TEST_DATA_FOLDER, "qualitycontrol")]}
@@ -1240,6 +1240,23 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
+@pytest.fixture(scope="module")
+def dask_context_processes(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
 @pytest.fixture(scope="function")
 def dask_gateway_context(
     setup_log_and_conf,
@@ -1308,7 +1325,13 @@ def fake_quality_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
@@ -1518,7 +1541,13 @@ def fake_template_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },

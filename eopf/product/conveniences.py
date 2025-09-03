@@ -12,7 +12,15 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+conveniences.py
+
+convenience functions for product module
+
+"""
+
 import warnings
+from collections import namedtuple
 from typing import TYPE_CHECKING, Any, Optional, Union
 
 from eopf.common import date_utils
@@ -90,14 +98,20 @@ def set_product_type(eo_obj: Union["EOProduct", "EOContainer"], intype: Optional
     eo_obj.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = intype
 
 
+FilenameProperties = namedtuple(
+    "FilenameProperties",
+    ["start_datetime", "end_datetime", "platform_unit", "relative_orbit", "timeliness_category"],
+)
+
+
 def get_default_file_name_no_extension(
-    product_type: Optional[str],
+    product_type: str,
     attributes_dict: dict[str, Any],
     mission_specific: Optional[str] = None,
 ) -> str:
     """
     get the default filename using the convention :
-    - Take product:type or internal product_type (8 characters, see #97)
+    - Take product:type or internal product_type (9 characters, see #97)
     - Add "_"
     - Take start_datetime as YYYYMMDDTHHMMSS
     - Add "_"
@@ -106,65 +120,43 @@ def get_default_file_name_no_extension(
     - Take the last character of "platform"  (A or B)
     - Take sat:relative_orbit (between 000 and 999)
     - Add "_"
-    - Take product:timeliness_category: if it is NRT or 24H or STC, add "T";  if it is NTC, add "S"
-    - Generate CRC on 3 characters
+    - Take product:timeline: if it is NRT add "T";  if it is STC add "_" ; if it is NTC, add "S"
+    - Generate a Hexadecimal CRC on 3 characters
     if mission specific provided :
     - Add "_"
     - Add <mission_specific>
     """
-    _req_attr_in_properties = [
-        "start_datetime",
-        "end_datetime",
-        "platform",
-        "sat:relative_orbit",
-    ]
-    filename = ""
-    if "stac_discovery" not in attributes_dict:
-        raise StoreMissingAttr("Missing [stac_discovery] in attributes")
-    if "properties" not in attributes_dict["stac_discovery"]:
-        raise StoreMissingAttr("Missing [properties] in attributes[stac_discovery]")
-    attributes_dict_properties = attributes_dict["stac_discovery"]["properties"]
-    for attrib in _req_attr_in_properties:
-        if attrib not in attributes_dict_properties:
-            raise StoreMissingAttr(
-                f"Missing one required property in product to generate default filename : {attrib}",
-            )
+
+    properties = _get_properties_for_file_name(attributes_dict)
+
     # get the product type
     if product_type is None or product_type == "":
-        product_type = attributes_dict["stac_discovery"]["properties"]["product:type"]
-        if product_type is None:
-            raise StoreMissingAttr("Missing product type and product:type attributes")
-    else:
-        product_type = product_type
-    start_datetime = attributes_dict_properties["start_datetime"]
+        raise StoreMissingAttr("Missing product type and product:type attributes")
+
     start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
-        date_utils.get_datetime_from_utc(start_datetime),
+        date_utils.get_datetime_from_utc(properties.start_datetime),
     )
-    end_datetime = attributes_dict_properties["end_datetime"]
+
     duration_in_second = int(
         (
-            date_utils.get_datetime_from_utc(end_datetime) - date_utils.get_datetime_from_utc(start_datetime)
+            date_utils.get_datetime_from_utc(properties.end_datetime)
+            - date_utils.get_datetime_from_utc(properties.start_datetime)
         ).total_seconds(),
     )
     if duration_in_second > 9999:
         warnings.warn("Maximum sensing duration exceeded, putting 9999 in name")
         duration_in_second = 9999
-    platform_unit = attributes_dict_properties["platform"][-1].upper()
-    relative_orbit = attributes_dict_properties["sat:relative_orbit"]
+
     timeline_tag = "X"
-    if "product:timeliness_category" in attributes_dict_properties:
-        timeliness_category = attributes_dict_properties["product:timeliness_category"]
-    else:
-        raise StoreMissingAttr("Missing product:timeliness / eopf:timeline attr")
-    if timeliness_category in ["NR", "NRT", "NRT-3h"]:
+    if properties.timeliness_category in ["NR", "NRT", "NRT-3h"]:
         timeline_tag = "T"
-    elif timeliness_category in ["ST", "24H", "STC", "Fast-24h", "AL"]:
+    elif properties.timeliness_category in ["ST", "24H", "STC", "Fast-24h", "AL"]:
         timeline_tag = "_"
-    elif timeliness_category in ["NTC", "NT"]:
+    elif properties.timeliness_category in ["NTC", "NT"]:
         timeline_tag = "S"
     else:
         raise StoreMissingAttr(
-            "Unrecognized product:timeliness_category / eopf:timeline attribute, should be NRT/24H/STC/NTC",
+            "Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC",
         )
     crc = compute_crc(attributes_dict, digits=3)
     if mission_specific is not None:
@@ -172,10 +164,30 @@ def get_default_file_name_no_extension(
     else:
         mission_specific = ""
     filename = (
-        f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_{platform_unit}{relative_orbit:03d}_"
+        f"{product_type}_{start_datetime_str}_{duration_in_second:04d}_"
+        f"{properties.platform_unit}{properties.relative_orbit:03d}_"
         f"{timeline_tag}{crc}{mission_specific}"
     )
     return filename
+
+
+def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenameProperties:
+    try:
+        props = attributes_dict["stac_discovery"]["properties"]
+
+        timeliness_category = props.get("product:timeliness_category")
+        if not timeliness_category:
+            raise StoreMissingAttr("Missing product:timeliness attr")
+
+        return FilenameProperties(
+            start_datetime=props["start_datetime"],
+            end_datetime=props["end_datetime"],
+            platform_unit=props["platform"][-1].upper(),
+            relative_orbit=props["sat:relative_orbit"],
+            timeliness_category=timeliness_category,
+        )
+    except KeyError as exc:
+        raise StoreMissingAttr("Missing properties in product to generate default filename") from exc
 
 
 # -----------------------------------------------

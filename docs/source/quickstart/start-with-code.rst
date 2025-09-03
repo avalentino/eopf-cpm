@@ -275,6 +275,15 @@ Open a legacy product
          # You can now read and use you product
          safe_eoproduct.tree()
 
+.. warning::
+      The EOSafeStore supports opening legacy SAFE/SEN3 from local and remote s3 storage for Sentinel-1 and Sentinel-3 products. However, for Sentinel-2
+      we only support local storage. Thus, the user will need to retrieve to local storage the Sentinel-2 products before opening them.
+
+.. warning::
+      The EOSafeStore does not support reading legacy products in zip format. Thus the user will need to ensure unziping of the products before
+      opening them with the EOSafeStore.
+
+
 - You can then write it to zarr as seen previously
 
 

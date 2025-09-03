@@ -1,3 +1,25 @@
+#
+# Copyright (C) 2025 ESA
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""
+merge_attributes_utils.py
+
+merging tool utilities to merge attributes
+
+"""
+
 from datetime import datetime
 from logging import Logger
 from typing import Any, Tuple
@@ -65,22 +87,44 @@ def general_treatment(key: str, values_key: list[Any]) -> Any | None:
     return output_value
 
 
-def merge_created(key: str, values_key: list[Any], logger: Logger) -> Any:
-    if isinstance(values_key[0], str):
-        output_value = datetime.now().isoformat() + "Z"
+def merge_created_attribute(key: str, values_key: list[Any], logger: Logger) -> Any:
+    """
+    Merge the 'created" attribute in attribute dict
+    Parameters
+    ----------
+    key
+    values_key
+    logger
 
-    return output_value
+    Returns
+    -------
+
+    """
+    if isinstance(values_key[0], str):
+        return datetime.now().isoformat() + "Z"
+    return None
 
 
 def merge_proj_transform(key: str, values_key: list[Any], logger: Logger) -> Any:
+    """
+    Merge proj transform attributes
+    Parameters
+    ----------
+    key
+    values_key
+    logger
+
+    Returns
+    -------
+
+    """
     if isinstance(values_key[0], list):
         output_value = values_key[0]
-        output_value[2] = min([values[2] for values in values_key])
-        output_value[5] = max([values[5] for values in values_key])
+        output_value[2] = min(values[2] for values in values_key)
+        output_value[5] = max(values[5] for values in values_key)
         return output_value
-    else:
-        logger.debug("proj:transform value is not a list")
-        return None
+    logger.debug("proj:transform value is not a list")
+    return None
 
 
 def merge_coordinates(key: str, values_key: list[Any], logger: Logger) -> list[Any] | None:
@@ -117,8 +161,7 @@ def merge_coordinates(key: str, values_key: list[Any], logger: Logger) -> list[A
         else:
             output_value = [np.array([*list(merged_shape.exterior.coords)]).tolist()]
         return output_value
-    else:
-        return general_treatment(key, values_key)
+    return general_treatment(key, values_key)
 
 
 def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
@@ -141,9 +184,9 @@ def merge_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
         y = values_np[:, [1, 3]].flatten()
         # compute bottom-right, upper-left
         return [max(x), min(y), min(x), max(y)]
-    else:
-        logger.debug("bbox values are not (int, float, complex)")
-        return None
+
+    logger.debug("bbox values are not (int, float, complex)")
+    return None
 
 
 def merge_proj_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
@@ -166,9 +209,9 @@ def merge_proj_bbox(key: str, values_key: list[Any], logger: Logger) -> Any:
         y = values_np[:, [1, 3]].flatten()
         # compute bottom-left, upper-right
         return [min(x), min(y), max(x), max(y)]
-    else:
-        logger.debug("proj:bbox values are not (int, float, complex)")
-        return None
+
+    logger.debug("proj:bbox values are not (int, float, complex)")
+    return None
 
 
 def merge_ignore(key: str, values_key: list[Any], logger: Logger) -> Any:

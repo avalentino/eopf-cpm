@@ -12,6 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+"""
+dask_helpers.py
+
+formatting utility functions
+
+"""
+import itertools
 from typing import List
 
 from shapely.affinity import translate
@@ -55,12 +62,11 @@ def detect_pole_or_antemeridian(coordinates: List[List[float]]) -> bool:
     bool:
         True if coordinates cross pole/antemeridian at least once, False otherwise
     """
-    import itertools
 
     longitude_threshold = 270
     crossing = 0
     # Flat coordinates in order to iterate only over longitudes
-    flatten_coords = [longitude for longitude in itertools.chain.from_iterable(coordinates)]
+    flatten_coords = list(itertools.chain.from_iterable(coordinates))
     # Compare absolute difference of longitude[i+1], longitude[i] with threshold
     for current_longitude, next_longitude in zip(flatten_coords[1::2], flatten_coords[3::2]):
         longitude_difference = abs(next_longitude - current_longitude)
@@ -71,6 +77,17 @@ def detect_pole_or_antemeridian(coordinates: List[List[float]]) -> bool:
 
 
 def split_poly(polygon: Polygon) -> MultiPolygon:
+    """
+    Split a polygon at antemeridian crossing
+
+    Parameters
+    ----------
+    polygon
+
+    Returns
+    -------
+
+    """
     the_planet = Polygon([[-180, 90], [180, 90], [180, -90], [-180, -90], [-180, 90]])
     shifted_planet = Polygon([[180, 90], [540, 90], [540, -90], [180, -90], [180, 90]])
     normalized_points = []

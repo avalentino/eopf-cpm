@@ -22,7 +22,7 @@ requires-python = "~=3.11.0"
 dependencies = [
     "setuptools >=78.1.1", # deps-sec
     "pydantic >=2, <3",
-    "numcodecs >=0, <1", # asgard
+    "numcodecs ==0.15.1", # asgard
     "Jinja2 >=3, <4",
     "beautifulsoup4 >=4, <5",
     "future >=1, <2",

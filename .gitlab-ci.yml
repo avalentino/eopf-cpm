@@ -54,10 +54,10 @@ linter:
   stage: test
   before_script:
     # Make sure all dependencies are installed
-    - pip install .[linter]
+    - pip install uv
   script:
-    - python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
-    - python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
+    - uv run --extra linter --frozen python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
+    - uv run --extra linter --frozen python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -70,43 +70,24 @@ linter:
 formater:
   stage: test
   before_script:
-    - pip install .[formatter]
+    - pip install uv
   script:
-    - python -m black --check --diff .
-    - python -m isort ${SOURCES} ${TESTS} --check --diff
+    - uv run --extra formatter --frozen python -m black --check --diff .
+    - uv run --extra formatter --frozen python -m isort ${SOURCES} ${TESTS} --check --diff
 
 typing:
   stage: test
   before_script:
-    - pip install .[typing]
+    - pip install uv
   script:
-    - python -m mypy ${SOURCES}
-
-# Generate dependency management information with pipdeptree
-freeze-environment:
-  stage: test
-  # Keep the image synchronized with the EOPF CPM Python target version
-  image: python:3.11.7-bullseye
-  before_script:
-    # Install required tools
-    - pip install --upgrade pip
-    - pip install --upgrade flit-core # Build backend
-    - pip install pip-tools==7.4.1
-  script:
-    # Generate pinned dependency list
-    # Generate to plain file to ease the use of the artifact by
-    # dependent projects, e.g. the EOPF CPM build environment project.
-    - pip-compile --verbose --strip-extras --no-build-isolation --annotate --output-file requirements.txt pyproject.toml
-  artifacts:
-    paths:
-      - requirements.txt
+    - uv run --extra typing --frozen python -m mypy ${SOURCES}
 
 unit-tests:
   stage: test
   # Empty to force the start of the job at the start of the pipeline.
   needs: [ ]
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   script:
     - >-
       export S3_TEST_DATA_FOLDER=${S3_UNIT_TEST_DATA_FOLDER}
@@ -119,6 +100,7 @@ unit-tests:
     - >-
       python tests/data_retrieval.py
     - >-
+      uv run --extra tests --extra notebook --frozen
       python -m pytest
       --cov=${SOURCES}
       --junit-xml=${REPORTS}/TEST-pytests.xml
@@ -145,15 +127,17 @@ integration-tests-s1:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen
       python tests/data_retrieval.py S1
     - >-
+      uv run --extra tests --extra notebook --frozen
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -171,15 +155,17 @@ integration-tests-s2:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen
       python tests/data_retrieval.py S2
     - >-
+      uv run --extra tests --extra notebook --frozen
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing
@@ -197,15 +183,17 @@ integration-tests-s3:
   only:
     - schedules
   before_script:
-    - pip install .[tests] .[notebook]
+    - pip install uv
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
     - >-
+      uv run --extra tests --extra notebook --frozen
       python tests/data_retrieval.py S3
     - >-
+      uv run --extra tests --extra notebook --frozen
       python -m pytest
       --cov=${SOURCES}
       --cov-report=term-missing

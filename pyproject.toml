@@ -102,7 +102,7 @@ formatter = [
 ]
 security = [
     "bandit >=1, <2",
-    "safety >=3, <4",
+    "pip-audit >=2, <3",
 ]
 notebook = [
     "IPython >=9, <10",

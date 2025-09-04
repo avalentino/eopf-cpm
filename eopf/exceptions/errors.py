@@ -244,6 +244,10 @@ class EOComputeMissingInputError(EOComputingError):
     """When an input is missing to run"""
 
 
+class EOComputeBadConfigurationError(EOComputingError):
+    """When a processor is not correctly configured"""
+
+
 ########################
 # Store Exceptions
 ########################

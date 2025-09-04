@@ -29,11 +29,16 @@ from typing import Any, Iterable, List, Mapping, Optional, TypeAlias, Union
 
 from xarray.core.datatree import DataTree
 
+import eopf
 from eopf import EOConfiguration, EOContainer, EOLogging
-from eopf.common import file_utils
+from eopf.common import date_utils, file_utils, history_utils
 from eopf.common.file_utils import AnyPath, load_json_file
 from eopf.common.functions_utils import camel_to_snake
-from eopf.exceptions.errors import EOComputeMissingInputError, MissingArgumentError
+from eopf.exceptions.errors import (
+    EOComputeBadConfigurationError,
+    EOComputeMissingInputError,
+    MissingArgumentError,
+)
 from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     EOContainerModel,
@@ -47,6 +52,12 @@ from eopf.product.eo_validation import AnomalyDescriptor, ValidationMode
 
 DataType: TypeAlias = Union[EOProduct, EOContainer, DataTree]
 MappingDataType: TypeAlias = Mapping[str, DataType | Iterable[DataType]]
+
+EOConfiguration().register_requested_parameter(
+    "processing_facility",
+    param_is_optional=True,
+    description="Processing facility to put in history",
+)
 
 
 @dataclass
@@ -155,6 +166,8 @@ class EOProcessingUnit(EOProcessingBase):
 
     # To be overloaded if needed
     PROCESSOR_NAME = ""
+    PROCESSOR_VERSION = ""
+    PROCESSOR_LEVEL = ""
     DEFAULT_MODE = "default"
     MODES = [DEFAULT_MODE]
     MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: []}
@@ -163,6 +176,11 @@ class EOProcessingUnit(EOProcessingBase):
 
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
+        # Flag to update history of output product or not
+        self._update_history = False
+        # Additional infos to add in history.
+        # See https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/PSFD/7-metadata.html#processing-history
+        self._additional_history: dict[str, Any] = {}
         # Load a default configuration is any
         self._load_default_configuration()
 
@@ -311,7 +329,13 @@ class EOProcessingUnit(EOProcessingBase):
         mode = cls._regularize_mode(mode)
         return cls.OUTPUT_PRODUCTS[mode]
 
-    def _validate_inputs_model(self, inputs: MappingDataType, mode: Optional[str] = None, **kwargs: Any) -> None:
+    def _validate_inputs_model(
+        self,
+        inputs: MappingDataType,
+        validation_mode: ValidationMode,
+        mode: Optional[str] = None,
+        **kwargs: Any,
+    ) -> None:
         """
         Validate inputs against their installed model in the processor folder
 
@@ -331,9 +355,14 @@ class EOProcessingUnit(EOProcessingBase):
                 f"Missing mandatory input in input dict, provided : {inputs.keys()}, "
                 f"requested : {self.get_mandatory_input_list(mode, **kwargs)}",
             )
-        self._validate_mapping_data_type(inputs, mode, "in")
+        self._validate_mapping_data_type(inputs, validation_mode, mode, "in")
 
-    def _validate_outputs_model(self, products: MappingDataType, mode: Optional[str] = None) -> None:
+    def _validate_outputs_model(
+        self,
+        products: MappingDataType,
+        validation_mode: ValidationMode,
+        mode: Optional[str] = None,
+    ) -> None:
         """Verify that the given products are valid.
 
         If the product is invalid, raise an exception.
@@ -343,9 +372,15 @@ class EOProcessingUnit(EOProcessingBase):
         eopf.product.EOProduct.validate
         """
         mode = self._regularize_mode(mode)
-        self._validate_mapping_data_type(products, mode, "out")
+        self._validate_mapping_data_type(products, validation_mode, mode, "out")
 
-    def _validate_mapping_data_type(self, inputs: MappingDataType, mode: str, prefix: str = "in") -> None:
+    def _validate_mapping_data_type(
+        self,
+        inputs: MappingDataType,
+        validation_mode: ValidationMode,
+        mode: str,
+        prefix: str = "in",
+    ) -> None:
         """
         Detects if the data is a mapping or a list and sub_apply validation
         Parameters
@@ -358,6 +393,9 @@ class EOProcessingUnit(EOProcessingBase):
         -------
 
         """
+        if validation_mode == ValidationMode.NONE:
+            return
+
         for input_name, input_ptr in inputs.items():
             model_file_path = AnyPath(
                 os.path.join(
@@ -420,6 +458,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
 
         """
+
         if isinstance(input, EOProduct):
             loaded = EOProductModel(**model_file_data)
             validate_product_against_model(
@@ -506,7 +545,7 @@ class EOProcessingUnit(EOProcessingBase):
         """
         mode = self._regularize_mode(mode)
         # verify that the input list is complete and valid
-        self._validate_inputs_model(inputs, mode=mode, **kwargs)
+        self._validate_inputs_model(inputs, validation_mode=validation_mode, mode=mode, **kwargs)
         # verify that the input list is complete
         if adfs is not None and not all(i in adfs.keys() for i in self.get_mandatory_adf_list(mode=mode, **kwargs)):
             raise MissingArgumentError(
@@ -514,12 +553,87 @@ class EOProcessingUnit(EOProcessingBase):
                 f"while requested {self.get_mandatory_adf_list(mode=mode, **kwargs)}",
             )
         if adfs is not None:
-            result_product = self.run(inputs, adfs, mode=mode, **kwargs)
+            result_products = self.run(inputs, adfs, mode=mode, **kwargs)
         else:
-            result_product = self.run(inputs, mode=mode, **kwargs)
-        self._validate_outputs_model(result_product, mode)
-        self._validate_outputs(result_product, validation_mode)
-        return result_product
+            result_products = self.run(inputs, mode=mode, **kwargs)
+        self._add_history_event(inputs=inputs, outputs=result_products, adfs=adfs, mode=mode, **kwargs)
+        self._validate_outputs_model(result_products, validation_mode, mode)
+        self._validate_outputs(result_products, validation_mode)
+        return result_products
+
+    def _add_history_event(
+        self,
+        inputs: MappingDataType,
+        outputs: MappingDataType,
+        mode: str,
+        adfs: Optional[MappingAuxiliary] = None,
+        **kwargs: Any,
+    ) -> None:
+        if not self._update_history:
+            return
+
+        if self.PROCESSOR_VERSION == "" or self.PROCESSOR_NAME == "" or self.PROCESSOR_LEVEL == "":
+            raise EOComputeBadConfigurationError(
+                "Processor is either missing version, name or processor level to create history",
+            )
+
+        # Build adf list
+        adf_list = None
+        if adfs is not None:
+            adf_list = []
+            for adf in adfs.values():
+                adf_list.append(adf.name)
+
+        # build input list
+        input_list = build_id_list(inputs)
+
+        # build output list
+        output_list = build_id_list(outputs)
+
+        new_history_entry = {
+            "processor": self.PROCESSOR_NAME,
+            "version": self.PROCESSOR_VERSION,
+            "facility": EOConfiguration()["processing_facility"],
+            "time": date_utils.get_utc_str_now(),
+            "inputs": input_list,
+            "outputs": output_list,
+            "eopf_cpm_version": eopf.__version__,
+            **self._additional_history,
+        }
+        if adf_list:
+            new_history_entry["adfs"] = adf_list
+        new_history_entry["execution_parameters"] = {"mode": mode, **kwargs}
+        status, message = history_utils.check_history_entry(new_history_entry)
+        if not status:
+            raise EOComputeBadConfigurationError(f"History event is not valid : {message}")
+
+        self.__add_history_event_to_outputs(new_history_entry, outputs)
+
+    def __add_history_event_to_outputs(self, new_history_entry: dict[str, Any], outputs: MappingDataType) -> None:
+        """
+        Add this history event to all the sub outputs
+
+        Parameters
+        ----------
+        new_history_entry : event to add
+        outputs : outputs to add the event to
+
+        Returns
+        -------
+        None
+        """
+        for output_ptr in outputs.values():
+            # output_ptr is a list of products
+            if isinstance(output_ptr, Iterable) and not isinstance(output_ptr, (EOProduct, EOContainer, DataTree)):
+                for sub_output in output_ptr:
+                    if isinstance(sub_output, (EOProduct, EOContainer)):
+                        history_utils.extend_history(sub_output, new_history_entry, self.PROCESSOR_LEVEL)
+                    else:
+                        raise ValueError("Can't handle history for non EOProduct/EOContainer types")
+            elif isinstance(output_ptr, (EOProduct, EOContainer)):
+                history_utils.extend_history(output_ptr, new_history_entry, self.PROCESSOR_LEVEL)
+            else:
+                raise ValueError("Can't handle history for non EOProduct/EOContainer types")
 
     def _validate_outputs(self, products: MappingDataType, validation_mode: ValidationMode) -> None:
         """Verify that the given product is valid.
@@ -538,3 +652,32 @@ class EOProcessingUnit(EOProcessingBase):
                         pp.validate(validation_mode)
             elif isinstance(p[1], (EOProduct, EOContainer)):
                 p[1].validate(validation_mode)
+
+
+def build_id_list(mapping_data: MappingDataType) -> List[str]:
+    """
+    Extract the list of ids of the given MappingDataType,
+    Goes through the iterables also
+
+    Parameters
+    ----------
+    mapping_data
+
+    Returns
+    -------
+
+    """
+    id_list = []
+    for input_ptr in mapping_data.values():
+        # input_ptr is a list of products
+        if isinstance(input_ptr, Iterable) and not isinstance(input_ptr, (EOProduct, EOContainer, DataTree)):
+            for sub_input in input_ptr:
+                if isinstance(sub_input, (EOProduct, EOContainer)):
+                    id_list.append(sub_input.attrs["stac_discovery"]["id"])
+                else:
+                    raise ValueError("Can't handle id for non EOProduct/EOContainer types")
+        elif isinstance(input_ptr, (EOProduct, EOContainer)):
+            id_list.append(input_ptr.attrs["stac_discovery"]["id"])
+        else:
+            raise ValueError("Can't handle id for non EOProduct/EOContainer types")
+    return id_list

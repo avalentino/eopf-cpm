@@ -25,7 +25,6 @@ dependencies = [
         "numcodecs ==0.15.1", # asgard
         "Jinja2 >=3, <4",
         "beautifulsoup4 >=4, <5",
-        "future >=1, <2",
         "dacite >=1, <2",
         "dask[distributed] >=2024, <2025",
         "dask[array] >=2024, <2025",

@@ -232,8 +232,6 @@ fsspec==2024.12.0
     #   dask
     #   kerchunk
     #   s3fs
-future==1.0.0
-    # via eopf (pyproject.toml)
 geopandas==1.1.1
     # via eopf (pyproject.toml)
 gitdb==4.0.12

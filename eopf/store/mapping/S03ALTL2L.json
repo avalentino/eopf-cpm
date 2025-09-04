@@ -907,7 +907,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of samples in the waveforms",
+                    "long_name": "number of samples in the waveforms; set to be compliant with the CF-1.1 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -923,7 +923,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of samples in the waveforms; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "number of samples in the waveforms; set to be compliant with the CF-1.1 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -939,7 +939,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of samples in the waveforms; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "number of samples in the waveforms; set to be compliant with the CF-1.1 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1813,7 +1813,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1837,7 +1837,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1861,7 +1861,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1885,7 +1885,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1909,7 +1909,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1933,7 +1933,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1957,7 +1957,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -1981,7 +1981,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2005,7 +2005,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2029,7 +2029,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2053,7 +2053,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2077,7 +2077,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2102,7 +2102,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2126,7 +2126,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2150,7 +2150,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2174,7 +2174,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2198,7 +2198,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2222,7 +2222,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "slope-corrected latitude for 20Hz C band; latitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2246,7 +2246,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "slope-corrected latitude for 20Hz Ku band; latitude of the relocated SAR mode measurement accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2270,7 +2270,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "slope-corrected latitude for 20Hz Ku band; latitude of the relocated SAR mode measurement accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2294,7 +2294,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected latitude for 20Hz Ku band",
+                    "long_name": "slope-corrected latitude for 20Hz Ku band; latitude of the relocated SAR mode measurement accounting for surface slope models. Positive latitude is North latitude, negative latitude is South latitude. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_north",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2377,7 +2377,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2401,7 +2401,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2425,7 +2425,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2449,7 +2449,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2473,7 +2473,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2497,7 +2497,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2521,7 +2521,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2545,7 +2545,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2569,7 +2569,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2593,7 +2593,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2617,7 +2617,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2641,7 +2641,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2666,7 +2666,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2690,7 +2690,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2714,7 +2714,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2738,7 +2738,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2762,7 +2762,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2786,7 +2786,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "slope-corrected longitude for 20Hz C band; longitude of the relocated C-band and Pseudo-LRM measurements, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed over Greenland and Antarctica surfaces only, and filled with the nadir latitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2810,7 +2810,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "slope-corrected longitude for 20Hz Ku band; longitude of the relocated SAR mode measurement, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir longitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2834,7 +2834,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "slope-corrected longitude for 20Hz Ku band; longitude of the relocated SAR mode measurement, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir longitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2858,7 +2858,7 @@
                 "attributes": {
                     "dtype": "<i4",
                     "_FillValue": 2147483647,
-                    "long_name": "slope-corrected longitude for 20Hz Ku band",
+                    "long_name": "slope-corrected longitude for 20Hz Ku band; longitude of the relocated SAR mode measurement, accounting for surface slope models. East longitude relative to Greenwich meridian. The measurement relocation is performed only over Greenland and Antarctica surfaces, and filled with the nadir longitude over other surfaces",
                     "units": "degrees_east",
                     "add_offset": 0.0,
                     "scale_factor": 1e-06
@@ -2958,7 +2958,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "maximum number of multilook beams per stack; set to be compliant with the CF-1.6 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2974,7 +2974,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "maximum number of multilook beams per stack; set to be compliant with the CF-1.6 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6267,7 +6267,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6336,7 +6336,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6359,7 +6359,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6382,7 +6382,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6405,7 +6405,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6428,7 +6428,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6451,7 +6451,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6474,7 +6474,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6497,7 +6497,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6520,7 +6520,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -6683,7 +6683,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "day UTC for 1Hz",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6746,7 +6746,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6767,7 +6767,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6809,7 +6809,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6830,7 +6830,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6851,7 +6851,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6872,7 +6872,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "day UTC for 20Hz Ku band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6893,7 +6893,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "day UTC for 20Hz Ku band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6935,7 +6935,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "second in the day UTC for 1Hz",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -6998,7 +6998,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7019,7 +7019,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7061,7 +7061,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7082,7 +7082,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7103,7 +7103,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7124,7 +7124,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "second in the day UTC for 20Hz Ku band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7145,7 +7145,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "second in the day UTC for 20Hz Ku band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -7187,7 +7187,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7209,7 +7209,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7253,7 +7253,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7275,7 +7275,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7297,7 +7297,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7319,7 +7319,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -7341,7 +7341,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },

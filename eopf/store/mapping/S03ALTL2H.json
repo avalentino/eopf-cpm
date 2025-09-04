@@ -4976,7 +4976,7 @@
                     "dtype": "<i2",
                     "long_name": "geocentric tide height at 1Hz; the pole tide correction accounts for the variations of the earth crust deformations caused by perturbations in the earth rotation axis, Desai et al. 2015 DOI: https://doi.org/10.1007/s00190-015-0848-7",
                     "units": "m",
-                    "standard_name": "sea_surface_height_amplitude_due_to_pole_tide",
+                    "standard_name": "sea_surface_height_amplitude_due_to_pole_tide"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5032,7 +5032,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer liquid water content for 1Hz Ku band; this should not be used over land",
                     "units": "kg/m^2",
-                    "standard_name": "atmosphere_cloud_liquid_water_content",
+                    "standard_name": "atmosphere_cloud_liquid_water_content"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5088,7 +5088,7 @@
                     "dtype": "<i2",
                     "long_name": "radiometer water vapor content for 1Hz Ku band; this should not be used over land",
                     "units": "kg/m^2",
-                    "standard_name": "atmosphere_water_vapor_content",
+                    "standard_name": "atmosphere_water_vapor_content"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -5587,7 +5587,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of valid points used to compute the altimeter range for 1Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker",
+                    "long_name": "number of valid points used to compute the altimeter range for 1Hz PLRM Ku band; LRM: ocean retracker, SAR: coastal retracker"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -7883,7 +7883,7 @@
                 "attributes": {
                     "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz Ku band SAR mode measurements",
-                    "standard_name": "time",
+                    "standard_name": "time"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

@@ -77,11 +77,13 @@ class EOFormatterFactory:
                 ToBoolInt,
                 ToDatetime,
                 ToDetectors,
+                ToDegradationFlags,
                 ToList,
                 ToListFloat,
                 ToListInt,
                 ToListStr,
                 ToMean,
+                TomissingElements,
                 ToPlatform,
                 ToPosList,
                 ToProcessingHistory,
@@ -129,6 +131,8 @@ class EOFormatterFactory:
             self.register_formatter(ToSarPolarizations)
             self.register_formatter(ToUTMZone)
             self.register_formatter(ToPosList)
+            self.register_formatter(TomissingElements)
+            self.register_formatter(ToDegradationFlags)
         else:
             # to implement another logic of importing formatters
             pass

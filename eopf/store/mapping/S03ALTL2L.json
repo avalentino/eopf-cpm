@@ -6266,9 +6266,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6287,9 +6289,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6308,9 +6312,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 1Hz",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6329,9 +6335,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; sar mode: value the closest in time to the reference measurement",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6350,9 +6358,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6371,9 +6381,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6392,9 +6404,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6413,9 +6427,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6434,9 +6450,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6455,9 +6473,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6476,9 +6496,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6497,9 +6519,11 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
+                    "dtype": "<f8",
                     "long_name": "utc for 20Hz Ku band",
-                    "standard_name": "time"
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "standard_name": "time",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6658,8 +6682,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6678,8 +6703,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 1Hz"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 1Hz",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6698,8 +6724,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 1Hz"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 1Hz",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6718,8 +6745,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6738,8 +6766,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6758,8 +6787,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6778,8 +6808,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6798,8 +6829,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6818,8 +6850,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6838,8 +6871,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6858,8 +6892,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz Ku band; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -6878,8 +6913,9 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "day UTC for 20Hz Ku band"
+                    "dtype": "<i2",
+                    "long_name": "day UTC for 20Hz Ku band",
+                    "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7150,8 +7186,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7170,8 +7208,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7190,8 +7230,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7210,8 +7252,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7230,8 +7274,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7250,8 +7296,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' backscatter coefficient in the computation of 1Hz estimate",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7270,8 +7318,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7290,8 +7340,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement; leading edge width from ICE-2 retracker (Legresy and Remy, 1997, DOI: 10.3189/S002214300000321X) for 20Hz Ku band",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -7310,8 +7362,10 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<M8[ns]",
-                    "long_name": "utc of the 1 Hz measurement"
+                    "dtype": "<f8",
+                    "long_name": "utc of the 1 Hz measurement",
+                    "units": "seconds since 2000-01-01 00:00:00.0",
+                    "calendar": "gregorian"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }

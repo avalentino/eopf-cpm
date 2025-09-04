@@ -268,7 +268,7 @@ deps-sec-trivy:
   allow_failure: true
 
 docs-cov:
-  stage: tests
+  stage: test
   before_script:
     - pip install uv
   script:

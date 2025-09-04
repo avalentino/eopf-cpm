@@ -57,7 +57,7 @@ dependencies = [
     "rio-cogeo ==5.4.1",
     "toml ==0.10.2",
     "configparser ==7.0.0",
-    "deepdiff == 8.0.1",
+    "deepdiff == 8.6.1",
     "jsonschema == 4.23.0",
     "shapely",
     "geopandas"

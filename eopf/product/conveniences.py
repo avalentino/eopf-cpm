@@ -156,7 +156,7 @@ def get_default_file_name_no_extension(
         timeline_tag = "S"
     else:
         raise StoreMissingAttr(
-            "Unrecognized product:timeliness_category / eopf:timeline attribute, should be NRT/24H/STC/NTC",
+            "Unrecognized product:timeliness_category attribute, should be NRT/24H/STC/NTC",
         )
     crc = compute_crc(attributes_dict, digits=3)
     if mission_specific is not None:
@@ -175,9 +175,9 @@ def _get_properties_for_file_name(attributes_dict: dict[str, Any]) -> FilenamePr
     try:
         props = attributes_dict["stac_discovery"]["properties"]
 
-        timeliness_category = props.get("product:timeliness_category") or props.get("eopf:timeline")
+        timeliness_category = props.get("product:timeliness_category")
         if not timeliness_category:
-            raise StoreMissingAttr("Missing product:timeliness / eopf:timeline attr")
+            raise StoreMissingAttr("Missing product:timeliness attr")
 
         return FilenameProperties(
             start_datetime=props["start_datetime"],

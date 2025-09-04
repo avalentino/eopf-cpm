@@ -182,6 +182,8 @@ corresponding to the sum of two input EOVariables.
         MANDATORY_INPUTS: dict[str, list[str]] = {DEFAULT_MODE: ["l1"]}
         MANDATORY_ADFS: dict[str, list[str]] = {DEFAULT_MODE: []}
         PROCESSOR_NAME = "MyNewProcessor"
+        PROCESSOR_VERSION = "1.0.0"
+        PROCESSOR_LEVEL = "Level-2 Product"
 
         def __init__(self):
             # Get a logger from your logging configuration
@@ -439,6 +441,54 @@ The file is retrieved by default in `<MyNewProcessorPyFileFolder>/config/<camel_
 
 The structure of the processor is ready: let's now launch it !
 
+
+(Optional) Setup the processing history
+-------------------------------------------
+
+In the production chain the processing history is important to understand what has been done to the product.
+After processing, if the processor is in a production chain, it should add an history event to the product metadata.
+See :ref:`pdfs_processing_history` for the history format definition.
+
+Processing units can be setup to automatically add an history event at the end of run_validating.
+
+.. note::
+
+    In order to fill the processing facility history field the parameter EOConfiguration()["processing_facility"] must be provided
+
+
+.. jupyter-execute::
+
+      # Implementation of the processor
+      class MyNewHistoryProcessor(EOProcessingUnit):
+        PROCESSOR_NAME = "TestHistoryProcessor"
+        PROCESSOR_VERSION = "1.2"
+        PROCESSOR_LEVEL = "Level-2 Product"
+
+        def __init__(self, identifier: Any = "") -> None:
+            super().__init__(identifier)
+            # This processor will trigger a new history event
+            self._update_history = True
+            # Additional history property to add, must be valid with PDFS definition
+            self._additional_history = {"eopf_asgard_version": "2.1.0"}
+
+This will generate a new history event of level "PROCESSOR_LEVEL" containing:
+
+.. code-block::
+
+    new_history_entry = {
+            "processor": PROCESSOR_NAME,
+            "version": PROCESSOR_VERSION,
+            "facility": EOConfiguration()["processing_facility"],
+            "time": date_utils.get_utc_str_now(),
+            "inputs": input_id_list,
+            "outputs": output_id_list,
+            "adfs" : adfs_name_list, # If adfs is set
+            "execution_parameters" : {"mode": mode, **run_validating_kwargs},
+            "eopf_cpm_version": eopf.__version__,
+            **self._additional_history,
+        }
+
+
 Launch the new processor
 -------------------------
 
@@ -507,16 +557,15 @@ For example for the NOMINAL mode of the L0 processor you should provide this fil
 
 
 
-Examples
+Example
 --------
 
-Please find below two examples of processors:
+Please find below an example of processor template to use to initialiaze a processor repository:
 
-* `S2 MSI L1 processor example`_
-* `S3 OLCI L2 processor example`_
+* `CPM Example processor`_
 
-.. _S2 MSI L1 processor example: https://gitlab.eopf.copernicus.eu/proc-examples/s2-msi-l1-example
-.. _S3 OLCI L2 processor example: https://proc-examples.pages.eopf.copernicus.eu/s3-olci-l2-example/
+.. _CPM Example processor: https://gitlab.eopf.copernicus.eu/cpm/processor-template
+
 
 .. |br| raw:: html
 

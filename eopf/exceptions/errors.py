@@ -243,6 +243,10 @@ class EOComputeMissingInputError(EOComputingError):
     """When an input is missing to run"""
 
 
+class EOComputeBadConfigurationError(EOComputingError):
+    """When a processor is not correctly configured"""
+
+
 ########################
 # Store Exceptions
 ########################
@@ -514,6 +518,31 @@ class MappingRegistrationError(EOPFMappingFactory):
 
 class MappingMissingError(EOPFMappingFactory):
     """When no mapping is found"""
+
+
+########################
+# Processing History Exceptions
+########################
+
+
+class ProcessingHistoryError(ExceptionWithExitCode):
+    """Parent class of Processing History Exceptions"""
+
+
+class ProcessingHistoryUnsortable(ProcessingHistoryError):
+    """When the provided processing history can not be sorted"""
+
+
+class ProcessingHistoryInvalidLevel(ProcessingHistoryError):
+    """The level name must follow the defined format"""
+
+
+class ProcessingHistoryMissingLevels(ProcessingHistoryError):
+    """There are no levels defined in the Processing History"""
+
+
+class ProcessingHistoryInvalidEntry(ProcessingHistoryError):
+    """The processing history entry is not valid"""
 
 
 ########################

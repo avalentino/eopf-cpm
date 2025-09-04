@@ -21,6 +21,7 @@ Utility functions iteration, dict search etc
 """
 
 import ast
+import json
 import multiprocessing
 import os.path
 import re
@@ -41,6 +42,8 @@ from typing import (
     Type,
     TypeVar,
 )
+
+import cloudpickle
 
 from eopf.exceptions.errors import ExceptionWithExitCode, TimeOutError
 
@@ -568,3 +571,41 @@ def verify_multiplicity(in_list: Sized, multiplicity: AllowedMultiplicity | int)
         raise ValueError(
             "Unknown multiplicity value : exactly_one, at_least_one," " more_than_one or a digit requested",
         )
+
+
+def is_serializable(obj: object, method: str = "pickle") -> bool:
+    """
+    Check if an object is serializable and preserves equality after deserialization.
+
+    Parameters
+    ----------
+    obj : any
+        The object to test.
+    method : str
+        Serialization method: "pickle" or "json".
+
+    Returns
+    -------
+    bool
+        True if object is serializable and deserialized object is equal.
+    """
+    if method == "pickle":
+        data = cloudpickle.dumps(obj)
+        obj2 = cloudpickle.loads(data)
+    elif method == "json":
+        # JSON: serialize via __dict__ or a custom method if available
+        if hasattr(obj, "to_json") and callable(obj.to_json):
+            json_str = obj.to_json()
+            if hasattr(obj.__class__, "from_json") and callable(obj.__class__.from_json):
+                obj2 = obj.__class__.from_json(json_str)
+            else:
+                return False
+        else:
+            # fallback: serialize __dict__ for normal objects
+            json_str = json.dumps(obj.__dict__)
+            obj2 = obj.__class__(**json.loads(json_str))
+    else:
+        raise ValueError(f"Unknown method: {method}")
+
+    # Compare objects
+    return obj == obj2

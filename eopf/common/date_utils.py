@@ -50,7 +50,7 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     if "Z" in utcstr:
         return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%fZ")
     if "+" in utcstr:
-        # TMP FIX sentineltoolbox
+        # support old EOPF products
         if "." in utcstr:
             # found on S02MSIL1C/L2A
             return datetime.datetime.strptime(utcstr, "%Y-%m-%dT%H:%M:%S.%f%z")
@@ -100,7 +100,7 @@ def get_utc_from_datetime(datet: datetime.datetime) -> str:
     -------
     string UTC formatted
     """
-    return datetime.datetime.strftime(datet, "UTC=%Y-%m-%dT%H:%M:%S")
+    return datetime.datetime.strftime(datet, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_utc_str_now() -> str:
@@ -111,7 +111,7 @@ def get_utc_str_now() -> str:
     UTC formatted string of now()
     """
 
-    return datetime.datetime.strftime(datetime.datetime.now(), "UTC=%Y-%m-%dT%H:%M:%S")
+    return datetime.datetime.strftime(datetime.datetime.now(), "%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_julianday_as_double(datet: datetime.datetime) -> float:

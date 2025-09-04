@@ -90,8 +90,10 @@ dask-expr==1.1.21
     # via dask
 dask-image==2024.5.3
     # via eopf (pyproject.toml)
-deepdiff==8.6.0
+deepdiff==8.6.1
     # via eopf (pyproject.toml)
+deprecated==1.2.18
+    # via numcodecs
 distributed==2024.12.1
     # via
     #   eopf (pyproject.toml)
@@ -186,7 +188,7 @@ multidict==6.6.4
     #   yarl
 netcdf4==1.7.2
     # via eopf (pyproject.toml)
-numcodecs==0.16.2
+numcodecs==0.15.1
     # via
     #   eopf (pyproject.toml)
     #   kerchunk
@@ -250,13 +252,13 @@ pyarrow==21.0.0
     # via dask-expr
 pycparser==2.22
     # via cffi
-pydantic==2.11.7
+pydantic==2.9.2
     # via
     #   eopf (pyproject.toml)
     #   fastapi
     #   morecantile
     #   rio-cogeo
-pydantic-core==2.33.2
+pydantic-core==2.23.4
     # via pydantic
 pyogrio==0.11.1
     # via geopandas
@@ -351,14 +353,10 @@ typing-extensions==4.15.0
     #   anyio
     #   beautifulsoup4
     #   fastapi
-    #   numcodecs
     #   pydantic
     #   pydantic-core
     #   referencing
     #   starlette
-    #   typing-inspection
-typing-inspection==0.4.1
-    # via pydantic
 tzdata==2025.2
     # via pandas
 ujson==5.11.0
@@ -377,14 +375,16 @@ watchfiles==1.1.0
 websockets==15.0.1
     # via uvicorn
 wrapt==1.17.3
-    # via aiobotocore
+    # via
+    #   aiobotocore
+    #   deprecated
 xarray==2025.8.0
     # via
     #   eopf (pyproject.toml)
     #   rioxarray
 yarl==1.20.1
     # via aiohttp
-zarr==2.18.6
+zarr==2.18.7
     # via
     #   eopf (pyproject.toml)
     #   kerchunk

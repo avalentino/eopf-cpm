@@ -1052,7 +1052,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of samples in the waveforms; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "number of samples in the waveforms; set to be compliant with the CF-1.1 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -1068,7 +1068,7 @@
                 ],
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "number of samples in the waveforms; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "number of samples in the waveforms; set to be compliant with the CF-1.1 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2264,7 +2264,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2288,7 +2288,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz; should not be used over land",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2312,7 +2312,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 1Hz",
+                    "long_name": "latitude for 1Hz; positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2336,7 +2336,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2360,7 +2360,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2384,7 +2384,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2408,7 +2408,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2432,7 +2432,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2456,7 +2456,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "latitude for 20Hz C band; latitude of C-band and Pseudo-LRM measurements. Positive latitude is North latitude, negative latitude is South latitude",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2480,7 +2480,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2504,7 +2504,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2528,7 +2528,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "latitude for 20Hz Ku band",
+                    "long_name": "latitude for 20Hz Ku band; latitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase). Positive latitude is North latitude, negative latitude is South latitude\"",
                     "units": "degrees_north",
                     "standard_name": "latitude",
                     "add_offset": 0.0,
@@ -2612,7 +2612,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2636,7 +2636,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz; should not be used over land",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2660,7 +2660,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 1Hz",
+                    "long_name": "longitude for 1Hz; east longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2684,7 +2684,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2708,7 +2708,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2732,7 +2732,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2756,7 +2756,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2780,7 +2780,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2804,7 +2804,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "longitude for 20Hz C band; longitude of C-band and Pseudo-LRM measurements [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2828,7 +2828,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2852,7 +2852,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2876,7 +2876,7 @@
                 },
                 "attributes": {
                     "dtype": "<i4",
-                    "long_name": "longitude for 20Hz Ku band",
+                    "long_name": "longitude for 20Hz Ku band; longitude of SAR mode measurements (or LRM measurements acquired during early commissioning phase) [0,+360]. East longitude relative to Greenwich meridian",
                     "units": "degrees_east",
                     "standard_name": "longitude",
                     "add_offset": 0.0,
@@ -2977,7 +2977,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "maximum number of multilook beams per stack; set to be compliant with the CF-1.6 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -2993,7 +2993,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "maximum number of multilook beams per stack; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "maximum number of multilook beams per stack; set to be compliant with the CF-1.6 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8283,7 +8283,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8306,7 +8306,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 1Hz; should not be used over land",
+                    "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8352,7 +8352,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8375,7 +8375,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8398,7 +8398,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8421,7 +8421,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8444,7 +8444,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8467,7 +8467,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8490,7 +8490,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8513,7 +8513,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8536,7 +8536,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc for 20Hz Ku band",
+                    "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time",
                     "calendar": "gregorian"
@@ -8699,7 +8699,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "day UTC for 1Hz",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8720,7 +8720,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 1Hz; should not be used over land",
+                    "long_name": "day UTC for 1Hz",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8762,7 +8762,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8783,7 +8783,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8804,7 +8804,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8825,7 +8825,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8846,7 +8846,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8867,7 +8867,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "day UTC for 20Hz C band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8888,7 +8888,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "day UTC for 20Hz Ku band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8909,7 +8909,7 @@
                 },
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "day UTC for 20Hz Ku band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "day UTC for 20Hz Ku band",
                     "units": "days since 2000-01-01 00:00:00.0"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8951,7 +8951,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 1Hz; computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag",
+                    "long_name": "second in the day UTC for 1Hz",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -8972,7 +8972,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 1Hz; should not be used over land",
+                    "long_name": "second in the day UTC for 1Hz",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9014,7 +9014,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9035,7 +9035,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9056,7 +9056,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9077,7 +9077,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9098,7 +9098,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9119,7 +9119,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz C band; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "second in the day UTC for 20Hz C band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9140,7 +9140,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz Ku band; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "second in the day UTC for 20Hz Ku band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9161,7 +9161,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "second in the day UTC for 20Hz Ku band; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "second in the day UTC for 20Hz Ku band",
                     "units": "s"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
@@ -9203,7 +9203,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9225,7 +9225,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; PLRM mode: tracker range corrected for USO frequency drift (uso_cor_20_c), internal path delay (int_path_cor_20_PLRM_ku) , Doppler effect (dop_cor_l1b_20_PLRM_ku) and antenna-COG distance (cog_cor_01)",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9247,7 +9247,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9269,7 +9269,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9291,7 +9291,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; LRM mode : ocean retracking, SAR mode : ocean/coastal retracking. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9313,7 +9313,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; pseudo-LRM only: MLE4 Brown retracker from Amarouche et al. (2004), DOI:  10.1080/01490410490465210. Flag indicating the use or not of the 20-Hz estimate of the 'ocean' significant waveheight in the computation of 1Hz estimate",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9335,7 +9335,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; sar mode: value the closest in time to the reference measurement",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9357,7 +9357,7 @@
                 },
                 "attributes": {
                     "dtype": "<f8",
-                    "long_name": "utc of the 1 Hz measurement; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "calendar": "gregorian"
                 },
@@ -9677,7 +9677,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "number of samples in I2+Q2 waveforms; LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect",
+                    "long_name": "number of samples in I2+Q2 waveforms; set to be compliant with the CF-1.6 convention",
                     "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"

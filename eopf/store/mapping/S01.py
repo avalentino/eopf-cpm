@@ -228,7 +228,6 @@ class S01GRHSafeFinalize(EOSafeFinalize):
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -299,7 +298,6 @@ class S01OCNSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -340,7 +338,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -354,7 +351,6 @@ class S01SLCSafeFinalize(EOSafeFinalize):
         # procesing history should only be available at the product level
         processing_history = container.attrs.pop("processing_history", dict())
         for _, product in container.items():
-
             additional_info = product.attrs.pop("additional_info")
 
             # duplicate and merge attributes into subproducts
@@ -414,7 +410,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         pass
 
     def finalize_container(
@@ -425,7 +420,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         mapping_manager: EOPFAbstractMappingManager,
         **eop_kwargs: Any,
     ) -> None:
-
         super().finalize_container(
             container=container,
             url=url,
@@ -471,7 +465,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
         logger = EOLogging().get_logger("eopf.s01.safe_finalizer")
         container_data = {}
         for product_name, product in container.items():
-
             # split into bursts
             burst_info = product.attrs["other_metadata"].pop("burst_info")
 
@@ -479,7 +472,6 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
             burst_azimuth_times = burst_info["burst_azimuth_time"]
 
             for burst_idx, (burst_id, first_azimuth_time_burst) in enumerate(zip(burst_ids, burst_azimuth_times)):
-
                 product_burst_name = f"{product_name}_{burst_id}"
 
                 product_burst_attrs = product.attrs.copy()

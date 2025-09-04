@@ -18,6 +18,7 @@ dask_context_manager.py
 Dask context manager implementation
 
 """
+
 import importlib
 import warnings
 from pathlib import Path
@@ -346,7 +347,7 @@ class DaskContext:
                     )
                 except TimeOutError as exc:
                     raise DaskClusterTimeout(
-                        f"Creating a new cluster " f"timed out after {wait_timeout} seconds.",
+                        f"Creating a new cluster timed out after {wait_timeout} seconds.",
                     ) from exc
             # scale the cluster
             if n_workers is not None:

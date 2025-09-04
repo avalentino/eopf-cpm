@@ -18,6 +18,7 @@ eopath_utils.py
 eopath ( posix path applied to eo objects)
 
 """
+
 import posixpath
 from pathlib import PurePosixPath
 from typing import Optional

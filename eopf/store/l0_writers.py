@@ -21,6 +21,7 @@ Dedicated module to manually write L0 products
 
 
 """
+
 import re
 from pathlib import Path
 from typing import cast

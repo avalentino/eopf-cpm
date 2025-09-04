@@ -19,6 +19,7 @@ QualityControl CLI command implementation
 
 
 """
+
 from typing import Any, List, Optional
 
 import click

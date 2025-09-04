@@ -18,6 +18,7 @@ template_factory.py
 template factory pattern
 
 """
+
 import ast
 import collections.abc
 import importlib

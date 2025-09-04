@@ -18,6 +18,7 @@ safe.py
 EOSafeStore implementation
 
 """
+
 import importlib
 import os
 from abc import ABC, abstractmethod
@@ -417,7 +418,7 @@ class EOSafeStore(EOProductStore):
 
         except Exception as err:
             raise EOVariableAssignCoordsError(
-                f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}',
+                f"Can not assign {coords_dict} to {eov.attrs['long_name']}: {err}",
             ) from err
 
         ret_eov = eov._init_similar(data_with_coord)
@@ -462,7 +463,6 @@ class EOSafeStore(EOProductStore):
 
     @staticmethod
     def __eov_update_attrs_coords(eov: EOVariable) -> None:
-
         for coord_name in eov.coords:
             if EOV_IS_SCALED in eov.coords[coord_name].attrs and eov.coords[coord_name].attrs[EOV_IS_SCALED] is True:
                 eov.attrs[EOV_IS_SCALED] = True
@@ -518,7 +518,7 @@ class EOSafeStore(EOProductStore):
                 return coord_description["transform"]["dimensions"]["eopf"]
             return coord_description["transform"]["dimensions"]
         self._logger.warning(
-            f'{coord_description["source_path"]} is missing dimensions.'
+            f"{coord_description['source_path']} is missing dimensions."
             f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
         )
         return None
@@ -817,8 +817,7 @@ class EOSafeStore(EOProductStore):
 
         if key.endswith("/"):
             self._logger.warning(
-                f"EOSafeStore does not support EOGroup get."
-                f"{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+                f"EOSafeStore does not support EOGroup get.{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
             )
             return NONE_EOObj
 

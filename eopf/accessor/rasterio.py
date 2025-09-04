@@ -18,6 +18,7 @@ rasterio.py
 EOAccessor implementation for rasterio data access
 
 """
+
 import logging
 import os
 import pathlib

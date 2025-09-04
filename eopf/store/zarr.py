@@ -18,6 +18,7 @@ zarr.py
 EOZarrStore implementation
 
 """
+
 import copy
 import os
 from pathlib import Path, PurePosixPath

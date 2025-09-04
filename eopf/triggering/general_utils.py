@@ -18,6 +18,7 @@ general_utils.py
 Utilities for triggering parsing
 
 """
+
 import json
 from abc import ABC, abstractmethod
 from typing import Any, Iterator, Optional, Sequence

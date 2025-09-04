@@ -19,6 +19,7 @@ parser for the eoqc section of triggering file
 
 
 """
+
 from typing import Any, Optional
 
 from eopf.triggering.general_utils import EOTriggeringKeyParser

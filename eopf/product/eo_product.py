@@ -18,6 +18,7 @@ eo_product.py
 EOProduct implementation
 
 """
+
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
@@ -401,9 +402,9 @@ class EOProduct(EOGroup):
         """
 
         self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
-        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
-            "processing:version"
-        ] = processing_version
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = (
+            processing_version
+        )
 
         if len(self.short_names) == 0:
             # shortnames where never set -> generate the shortnames
@@ -497,7 +498,6 @@ class EOProduct(EOGroup):
         try:
             # sort the entries in each level
             for level in sorted(processing_history.keys()):
-
                 # make sure the time fieled is defined
                 # to be able to sort entries
                 for entry in processing_history[level]:

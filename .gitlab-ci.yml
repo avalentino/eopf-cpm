@@ -56,8 +56,8 @@ linter:
     # Make sure all dependencies are installed
     - pip install uv
   script:
-    - uv run --extra linter --frozen python -m flake8 --count --output-file linter.txt --statistics --tee ${SOURCES} ${TESTS}
     - uv run --extra linter --frozen python -m pylint ${SOURCES} --output=pylint-report.txt --fail-under=9.5
+    - uv run --extra linter --frozen --link-mode=copy ruff check ${SOURCES}
   artifacts:
     # The flake8 command will fail if there is any errors or warnings,
     # which means that the artifact must also be uploaded for job failures.
@@ -72,8 +72,7 @@ formater:
   before_script:
     - pip install uv
   script:
-    - uv run --extra formatter --frozen --link-mode=copy python -m black --check --diff .
-    - uv run --extra formatter --frozen --link-mode=copy python -m isort ${SOURCES} ${TESTS} --check --diff
+    - uv run --extra formatter --frozen --link-mode=copy ruff format --check ${SOURCES}
 
 typing:
   stage: test
@@ -237,7 +236,6 @@ security:
     when: always
     expire_in: 1h
     paths:
-      - requirements.txt
       - vulnerability.json
 
 deps-sec-safety:
@@ -270,11 +268,13 @@ deps-sec-trivy:
   allow_failure: true
 
 docs-cov:
-  stage: test
+  stage: tests
   before_script:
-    - pip install .[doc-cov]
+    - pip install uv
   script:
-    - docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
+    - >-
+      uv run --extra doc-cov --link-mode=copy --frozen
+      docstr-coverage -f -P -m -F 30 ${SOURCES} -b docstrcov.svg
   artifacts:
     paths:
       - docstrcov.svg
@@ -285,18 +285,21 @@ complexity:
   before_script:
     - pip install uv
   script:
-    - uv run --extra complexity --link-mode=copy --frozen python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
+    - >-
+      uv run --extra complexity --link-mode=copy --frozen
+      python -m xenon --max-average A --max-modules B --max-absolute B ${SOURCES}
   allow_failure: false
 
 # This job checks the documentation for spelling warnings.
 spell-check:
   stage: test
+  before_script:
+    - pip install uv
   script:
-    # Make sure to install the up-to-date dependencies
-    - pip install .[doc]
-
     # Check for spelling warnings.
-    - sphinx-build -b spelling -d /tmp/eopf-cpm/doctrees docs/source docs/build/spelling
+    - >-
+      uv run --extra doc --link-mode=copy --frozen
+      sphinx-build -b spelling -d /tmp/eopf-cpm/doctrees docs/source docs/build/spelling
 
     # Is there any spell warnings?
     - SPELL_WARNINGS=`find docs/build/spelling -type f -name "*.spelling" -exec cat {} \; | wc -l`
@@ -332,21 +335,25 @@ spell-check:
 
 install-asgard:
   stage: asgard
+  before_script:
+    - pip install uv
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .
-    - pip install asgard-eopf
-    - pip check
+    - uv pip install --link-mode=copy .
+    - uv pip install --link-mode=copy asgard-eopf
+    - uv pip check
 
 install-asgard-legacy:
   stage: asgard
+  before_script:
+    - pip install uv
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .
-    - pip install asgard-eopf
-    - pip install sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - pip install asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
-    - pip check
+    - uv pip install --link-mode=copy .
+    - uv pip install --link-mode=copy asgard-eopf
+    - uv pip install --link-mode=copy sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - uv pip install --link-mode=copy asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - uv pip check
 
 
 
@@ -363,8 +370,10 @@ install-asgard-legacy:
 build-package:
   stage: build
   needs: [ "deps-sec-safety" ]
+  before_script:
+    - pip install uv
   script:
-    - pip wheel --wheel-dir dist --no-deps .
+    - uv build
   artifacts:
     paths:
       - dist/
@@ -377,7 +386,7 @@ build-doc:
   needs: [ "spell-check" ]
   script:
     # Make sure to install the up-to-date dependencies
-    - pip install .[doc]
+    - pip install uv
 
     # Patch the sphinx configuration file to update the release value.
     # This value is used by the version selector.
@@ -385,8 +394,9 @@ build-doc:
     # with multiple levels, so the value must be patched before the generation.
     - sed -i s+'release = __version__'+"release = \"${BRANCH_NAME}\""+ docs/source/conf.py
     - grep 'release =' docs/source/conf.py
-
-    - sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
+    - >-
+      uv run --extra doc --link-mode=copy --frozen
+      sphinx-build -d /tmp/eopf-cpm/doctrees docs/source docs/build/html
   artifacts:
     name: 'eopf-cpm-docs'
     expose_as: 'Documentation'
@@ -402,12 +412,15 @@ deploy-package:
   needs: [ build-package ]
   dependencies:
     - build-package
+  before_script:
+    - pip install uv
   script:
     - pip install twine
     - >-
-      TWINE_PASSWORD=${CI_REGISTRY_PASSWORD}
-      TWINE_USERNAME=${CI_REGISTRY_USER}
-      python -m twine upload --repository-url ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi dist/*
+      export UV_PUBLISH_USERNAME=${CI_REGISTRY_USER}
+      export UV_PUBLISH_PASSWORD=${CI_REGISTRY_PASSWORD}
+      export UV_PUBLISH_URL=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi
+      uv publish --check-url
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -416,14 +429,14 @@ deploy-package-pypi:
   needs: [ build-package ]
   dependencies:
     - build-package
+  before_script:
+    - pip install uv
   script:
-    - pip install twine
     - |
       ls dist/*
-      export TWINE_PASSWORD=${PYPI_TOKEN}
-      export TWINE_USERNAME=__token__
-      echo python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
-      python -m twine upload --verbose --repository-url "${PYPI_URL}" dist/*
+      export UV_PUBLISH_TOKEN=${PYPI_TOKEN}
+      uv publish
+
   rules:
     - if: $CI_COMMIT_TAG
 

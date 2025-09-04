@@ -18,6 +18,7 @@ abstract.py
 Abstract classes definition for the computing module
 
 """
+
 import inspect
 import os.path
 import warnings

@@ -29,7 +29,10 @@ test_data_folder = (Path(__file__).parent.parent.parent / "tests" / "data").abso
 conf = EOConfiguration()
 conf.load_file(str(test_data_folder / "config" / "eopf.toml"))
 conf.register_requested_parameter("logging_folder", str(test_data_folder / "logging"))
-conf.register_requested_parameter("qualitycontrol_folder", str(test_data_folder / "qualitycontrol"))
+conf.register_requested_parameter(
+    "qualitycontrol_folder",
+    str(test_data_folder / "qualitycontrol"),
+)
 
 # -- Path setup --------------------------------------------------------------
 # If extensions (or modules to document with autodoc) are in another directory,
@@ -51,7 +54,7 @@ author = "CS GROUP"
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
-release = __version__
+release = ""
 
 # -- General configuration ---------------------------------------------------
 
@@ -91,7 +94,11 @@ templates_path = ["_templates"]
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
 # exclude_patterns = []
-exclude_patterns = ["_scripts_and_notebooks", "cpm_project_templates", "cpm_file_templates"]
+exclude_patterns = [
+    "_scripts_and_notebooks",
+    "cpm_project_templates",
+    "cpm_file_templates",
+]
 
 # -- Options for HTML output -------------------------------------------------
 
@@ -183,7 +190,7 @@ spelling_exclude_patterns = ["PSFDjan2024.rst"]
 # Sphinx variables for .rst files
 
 version = __version__  # eop-cpm version
-release = "2.5.2"
+release = "2.6.1"
 
 # More variables
 python_supported_version = sys.version.split(" ")[0]

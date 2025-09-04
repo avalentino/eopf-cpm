@@ -18,6 +18,7 @@ breakpoint.py
 Breakpoin data exporter implementation
 
 """
+
 import logging
 import os
 from functools import wraps
@@ -294,10 +295,10 @@ class TypeFunctionWritersDispatcher:
         """
         value_type = type(value)
         real_prefix = filename_prefix if filename_prefix is not None else ""
-        if value_type == dict:
+        if isinstance(value_type, dict):
             for k, v in value.items():
                 TypeFunctionWritersDispatcher.handle_value(v, path, filename_prefix=f"{real_prefix}{k}_")
-        elif value_type == list:
+        elif isinstance(value_type, list):
             for k, v in enumerate(value):
                 TypeFunctionWritersDispatcher.handle_value(v, path, filename_prefix=f"{real_prefix}n{k}_")
         elif value_type in TypeFunctionWritersDispatcher._type_function_map:

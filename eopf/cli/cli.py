@@ -125,7 +125,7 @@ class EOPFPluginGroupCLI(click.Group):
         )
 
 
-class EOPFCLI(click.Command):
+class EOPFCLI(click.Group):
     """Command provided by the eopf cli and aggregate all sub command
 
     Sub Command are defined in the entry point 'eopf.cli' section.

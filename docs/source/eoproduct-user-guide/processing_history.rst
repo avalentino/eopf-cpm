@@ -6,6 +6,8 @@ Processing History
 Processing history is present as a top level EOProduct attribute. It describes the processing steps carried to obtain
 the current EOProduct, starting from the initial aquisition of data.
 
+The format specification can be found here : :ref:`pdfs_processing_history`
+
 Some utility functions were developed to help the user retrieve the processing history and extend it in a safe way.
 You will find these functions under ``eopf/common/history_utils``:
 

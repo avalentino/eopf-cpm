@@ -502,6 +502,10 @@ def get_history(
 ) -> Optional[Dict[str, Any]]:
     """
     Retrieve entire processing history, level or entry from an EOProduct or EOContainer
+    When retrieving history for an EOContainer there will be multiple results,
+    one for each EOProduct under the EOCOntainer hierarchy.
+    To easily identify results for each EOProduct you the top level key will display the path to the EOProduct
+    inside the root EOContainer.
 
     Note
     ----
@@ -510,9 +514,26 @@ def get_history(
     The eop id can be any part of the path (as str) to the EOProduct inside the EOContainer
     When providing an entry id it is mandatory to provide an level id
 
+    Examples
+    ----------
+    - Retrieve the entire history
+    >>> get_history(eop)
+    The EOProduct will automatically sort the processor history in asceding manner,
+    from oldest to newest level and entry
+    - Retrieve the latest processing level in a generic way, via level index
+    >>> get_history(eop, level_id=-1)
+    - Retrieve the latest processing level, via level name
+    >>> get_history(eop, level_id="Level-1 Product")
+    - Retrieve the latest entry in a generic way, via level and entry index
+    >>> get_history(eop, level_id=-1, entry_id=-1)
+    - Retrieve the latest entry, via level index and processor name
+    >>> get_history(eop, level_id=-1, entry_id="L1.2 processor")
+    - One can filter the results on EOContainer based on the EOP path by passing an eop_id
+    >>> get_history(eoc, level_id=-1, entry_id=-1, eop_id="rvl")
+
     Parameters
     ----------
-    eop: EOProduct
+    root_eoobj : EOProduct | EOContainer
     level_id: Optional[str|int]
     entry_id: Optional[str|int]
     eop_id: Optional[str] = None,
@@ -524,7 +545,7 @@ def get_history(
     """
 
     try:
-        result: Dict[str, Any] = dict()
+        result: Dict[str, Any] = {}
         if isinstance(root_eoobj, EOProduct):
             eop_res = _get_eop_history(root_eoobj, level_id, entry_id)
             result = {root_eoobj.name: eop_res}
@@ -540,8 +561,7 @@ def get_history(
 
         if len(product_filtered_result) == 0:
             return None
-        else:
-            return product_filtered_result
+        return product_filtered_result
 
     except Exception as err:
         msg = f"Can not retrieve processing history due to {str(err)}"  # noqa: E501

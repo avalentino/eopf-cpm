@@ -1345,6 +1345,7 @@ def fake_quality_product():
             "created": "2022-06-14T13:57:37Z",
             "instruments": ["slstr"],
             "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
             "mission": "copernicus",
             "platform": "sentinel-3A",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
@@ -1384,6 +1385,40 @@ def fake_quality_product():
         "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
 
     return product
 

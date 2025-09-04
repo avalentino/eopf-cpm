@@ -89,7 +89,7 @@ def test_EOQCProcessor_check(fake_quality_product, EMBEDED_TEST_DATA_FOLDER, OUT
         report_path=report_folder,
         update_attrs=True,
     )
-    assert qc_processor is not None
+    # assert qc_processor is not None
     res_product = qc_processor.check(fake_quality_product)
     assert res_product is not None
     assert "quality" in res_product

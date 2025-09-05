@@ -451,7 +451,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):
         """
         # Evaluate each element in the shape list to an integer
         evaluated_shape = [
-            int(ast.literal_eval(dim)) if isinstance(dim, str) else int(cast(ast.Constant, dim).value) for dim in shape
+            str(ast.literal_eval(dim)) if isinstance(dim, str) else str(cast(ast.Constant, dim).value) for dim in shape
         ]
 
         # Convert all elements to integers if they are not already

@@ -54,7 +54,7 @@ author = "CS GROUP"
 # The 'release' value is used by the version selector.
 # Sphinx does not seem to support overriding theme configuration parameters
 # with multiple levels, so the value must be patched before the generation.
-release = ""
+release = __version__
 
 # -- General configuration ---------------------------------------------------
 

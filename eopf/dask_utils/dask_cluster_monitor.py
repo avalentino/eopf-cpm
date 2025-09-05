@@ -157,11 +157,9 @@ class DaskClusterMonitor:
         if self._dask_client is not None and self._dask_client.status == "running":
             failed_task = self._dask_client.run_on_scheduler(
                 lambda dask_scheduler: (
-                    (
-                        dask_scheduler.plugins["failure-monitor"].failed_tasks
-                        if "failure-monitor" in dask_scheduler.plugins
-                        else []
-                    ),
+                    dask_scheduler.plugins["failure-monitor"].failed_tasks
+                    if "failure-monitor" in dask_scheduler.plugins
+                    else None
                 ),
             )
             return failed_task

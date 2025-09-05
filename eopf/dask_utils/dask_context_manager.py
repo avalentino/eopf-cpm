@@ -278,13 +278,13 @@ class DaskContext:
 
     def __compute_local_n_workers(self) -> None:
         """
-        Compute the local workers to use depending in parameters
-        Particularly if you wants a memory driven cluster size, dask doesn't provide this feature
+        Compute the local workers to use depending on parameters
+        Particularly if you want a memory driven cluster size, dask doesn't provide this feature
+        If you already provides a n_worker parameter the minimum between possible and your number will be set
 
         Warnings
         --------
-        - If you provide both n_workers and threads_per_worker no computation will be done
-        - Memory limit as per Dask documentation is worker wise. This means that sub threads shares it.
+        - Memory limit as per Dask documentation is worker wise. This means that threads_per_worker shares it.
 
 
         Returns
@@ -292,10 +292,6 @@ class DaskContext:
         None, the _cluster_config is filled instead
 
         """
-        if "n_workers" in self._cluster_config and "threads_per_worker" in self._cluster_config:
-            # Cluster size is user provided
-            return
-
         if "memory_limit" in self._cluster_config and isinstance(self._cluster_config["memory_limit"], str):
             # Compute the overall possible number of worker possible on the machine
             available_memory = round(psutil.virtual_memory().available / (1024**3))

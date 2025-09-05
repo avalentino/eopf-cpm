@@ -18,6 +18,7 @@ store_factory.py
 EOProductStore yet an other factory pattern
 
 """
+
 from typing import Any, Callable, Optional, Type
 
 from eopf.common.file_utils import AnyPath
@@ -57,7 +58,7 @@ class EOStoreFactory:
     @classmethod
     def get_product_store_by_file(
         cls,
-        file_path: AnyPath,
+        file_path: str | AnyPath,
         storage_options: Optional[dict[str, Any]] = None,
     ) -> Type[EOProductStore]:
         """
@@ -70,10 +71,12 @@ class EOStoreFactory:
         -------
 
         """
+        kwargs = {} if storage_options is None else storage_options
+        file_path_any = AnyPath.cast(file_path, **kwargs)
         for store_type in cls.product_formats.values():
-            if store_type.guess_can_read(file_path):
+            if store_type.guess_can_read(file_path_any):
                 return store_type
-        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path}")
+        raise EOStoreFactoryNoRegisteredStoreError(f"No registered store compatible with : {file_path_any}")
 
     @classmethod
     def get_product_store_by_filename(cls, file_path: str) -> Type[EOProductStore]:

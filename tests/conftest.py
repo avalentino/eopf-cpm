@@ -1240,6 +1240,23 @@ def dask_context(
     dask.config.set(scheduler=None)
 
 
+@pytest.fixture(scope="module")
+def dask_context_processes(
+    setup_log_and_conf,
+    FOLDER_WITH_CONFIGS,
+    FOLDER_WITH_LOGGING_CONFIGS,
+    EMBEDED_TEST_DATA_FOLDER,
+):
+    with DaskContext(
+        cluster_type=ClusterType.LOCAL,
+        cluster_config={"processes": True, "n_workers": 2, "threads_per_worker": 1},
+    ) as ctx:
+        print(f"DASK Context : {ctx}")
+        yield ctx
+    # Deactivate automatic 'dask.distributed' scheduler search as this one is deactivated
+    dask.config.set(scheduler=None)
+
+
 @pytest.fixture(scope="function")
 def dask_gateway_context(
     setup_log_and_conf,
@@ -1308,7 +1325,13 @@ def fake_quality_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },
@@ -1322,6 +1345,7 @@ def fake_quality_product():
             "created": "2022-06-14T13:57:37Z",
             "instruments": ["slstr"],
             "constellation": "sentinel-3",
+            "product:timeliness_category": "NR",
             "mission": "copernicus",
             "platform": "sentinel-3A",
             "sat:anx_datetime": "2022-06-14T12:40:20.457854",
@@ -1361,6 +1385,40 @@ def fake_quality_product():
         "b12",
     ):
         product.attrs["other_metadata"]["integration_time"][b] = 1.30
+
+    product.attrs["processing_history"] = {
+        "Level-1 Product": [
+            {
+                "processor": "L1.2 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:15:43.459284Z",
+                "inputs": ["SXX_L1-1.SAFE"],
+                "outputs": ["SXX_L1-2.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+            {
+                "processor": "L1.1 processor",
+                "version": "2.2",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:10:43.459284Z",
+                "inputs": ["SXX_L0.SAFE"],
+                "outputs": ["SXX_L1-1.SAFE"],
+                "adfs": ["ADF_L1.SAFE"],
+            },
+        ],
+        "Level-0 Product": [
+            {
+                "processor": "L0 processor",
+                "version": "2.1",
+                "facility": "ESA-ESRIN",
+                "time": "2022-06-14T13:03:43.459284Z",
+                "inputs": ["sat_data.SAFE"],
+                "outputs": ["SXX_L0.SAFE"],
+                "adfs": ["ADF_L0.SAFE"],
+            },
+        ],
+    }
 
     return product
 
@@ -1518,7 +1576,13 @@ def fake_template_product():
         "id": "S3A_SL_2_LST____20220614T130003_20220614T130503_20220614T135543_0299_086_238",
         "geometry": {
             "coordinates": [
-                [[50.28376, -13.843143], [47.965759, -13.308908], [48.387905, -11.565237], [50.69191, -12.0927]],
+                [
+                    [50.28376, -13.843143],
+                    [47.965759, -13.308908],
+                    [48.387905, -11.565237],
+                    [50.69191, -12.0927],
+                    [50.28376, -13.843143],
+                ],
             ],
             "type": "Polygon",
         },

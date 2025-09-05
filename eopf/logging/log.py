@@ -17,6 +17,7 @@ log.py
 
 overall logging setup management
 """
+
 import logging
 import re
 from json import load
@@ -447,7 +448,6 @@ class EOLogging:
         elif EOConfiguration().has_value("logging__level"):
             level_str: str = str(EOConfiguration().logging__level).upper()
             logger.setLevel(level_str)
-
         if EOConfiguration().logging__obfuscate and not any(isinstance(f, PasswordFilter) for f in logger.filters):
             logger.addFilter(PasswordFilter())
         return logger

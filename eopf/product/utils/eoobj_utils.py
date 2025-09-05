@@ -18,6 +18,7 @@ eobj_utils.py
 Utilitie for EOObject manipulation
 
 """
+
 import collections
 from typing import Any, Optional
 

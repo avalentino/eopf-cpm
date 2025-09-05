@@ -19,10 +19,12 @@ Triggering CLI command implementation
 
 
 """
+
 import importlib
 import json
 import sys
 import urllib.parse as urlparser
+import warnings
 from pprint import pformat
 from typing import Any
 
@@ -30,7 +32,7 @@ import click
 import requests
 import yaml
 
-from eopf import EOConfiguration
+from eopf import EOConfiguration, __version__
 from eopf.cli.cli import (
     EOPFPluginCommandCLI,
     EOPFPluginGroupCLI,
@@ -140,14 +142,15 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
         output_file
         """
 
-        logging = EOLogging().get_logger()
-        logging.info(f"Retrieving TaskTable for  {module_name}.{pu_name}")
+        logger = EOLogging().get_logger()
+        logger.info(f"CPM Version {__version__}")
+        logger.info(f"Retrieving TaskTable for  {module_name}.{pu_name}")
         try:
             module = importlib.import_module(module_name)
             try:
                 unit_class = getattr(module, pu_name)
             except AttributeError:
-                logging.error(f"Class {pu_name} not found in module {module_name} for workflow")
+                logger.error(f"Class {pu_name} not found in module {module_name} for workflow")
                 sys.exit(1)
         except (
             ImportError,
@@ -160,21 +163,21 @@ class EOTaskTableCLITrigger(EOPFPluginCommandCLI):
             OSError,
             NameError,
         ) as e:
-            logging.error(f"Error while importing module {module_name} : {type(e)} {e}")
+            logger.error(f"Error while importing module {module_name} : {type(e)} {e}")
             sys.exit(1)
         if list_mode:
             modes_str = ", ".join(unit_class.get_available_modes())
-            logging.info(f"Available modes: {modes_str}")
-            logging.info(f"Default mode: {unit_class.get_default_mode()}")
+            logger.info(f"Available modes: {modes_str}")
+            logger.info(f"Default mode: {unit_class.get_default_mode()}")
             return 0
         if list_params:
-            logging.info("\n\n" + pformat(EOConfiguration().requested_params_description()))
+            logger.info("\n\n" + pformat(EOConfiguration().requested_params_description()))
             return 0
         mode = mode if mode else unit_class.get_default_mode()
         if output_file is not None:
             with open(output_file, "w+", encoding="utf-8") as f:
                 json.dump(unit_class.get_tasktable_description(mode), f)
-        logging.info(unit_class.get_tasktable_description(mode))
+        logger.info(unit_class.get_tasktable_description(mode))
 
         return 0
 
@@ -220,6 +223,7 @@ class EOLocalCLITrigger(EOPFPluginCommandCLI):
         """
 
         logger = EOLogging().get_logger("eopf.trigger.local")
+        logger.info(f"CPM Version {__version__}")
         logger.info(f"RUN with {yaml_data_file}")
         exit_code = 0
         runner = EORunner()
@@ -329,6 +333,7 @@ class EOKafkaCLITrigger(EOPFPluginCommandCLI):
         kafka_topic: str
             target topic
         """
+        warnings.warn("Kafka call is deprecated, no guarantee to work", DeprecationWarning)
         from aiokafka import AIOKafkaProducer
 
         producer = AIOKafkaProducer(bootstrap_servers=kafka_server)

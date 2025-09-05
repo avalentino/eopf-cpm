@@ -19,7 +19,9 @@ convert.py
 EOProduct format conversion function
 
 """
+
 import contextlib
+import time
 from shutil import rmtree
 from tempfile import mkdtemp
 from typing import Any, Optional, Tuple, Type, Union
@@ -27,6 +29,7 @@ from typing import Any, Optional, Tuple, Type, Union
 from distributed import get_client
 
 from eopf.common.file_utils import AnyPath
+from eopf.common.history_utils import add_eopf_cpm_entry_to_history
 from eopf.config import EOConfiguration
 from eopf.dask_utils import init_from_eo_configuration
 from eopf.exceptions.errors import (
@@ -52,8 +55,9 @@ def convert(
     target_path: AnyPath | str,
     target_format: str = ZARR_PRODUCT_FORMAT,
     mask_and_scale: Optional[bool] = None,
-    source_store_kwargs: Optional[dict[str, Any]] = None,
-    target_store_kwargs: Optional[dict[str, Any]] = None,
+    direct_read: bool = False,
+    source_store_kwargs: dict[str, Any] = {},
+    target_store_kwargs: dict[str, Any] = {},
 ) -> Tuple[EOProduct | EOContainer, str]:
     """
     Converts a product from one format to another
@@ -69,7 +73,9 @@ def convert(
         format in which the source product will be converted
     mask_and_scale: Optional[bool]
         mask and scale the output product
-    source_store_kwargs: dict[str, Any] = None
+    direct_read: bool
+        read source product directly from s3 and/or zip
+    source_store_kwargs: dict[str, Any] = {}
         kwargs of the source store
     target_store_kwargs: dict[str, Any] = None
         kwargs of the source store
@@ -105,19 +111,24 @@ def convert(
     with dask_context_manager:
         LOGGER.info(f"Converting {source_fspath.path} to {target_fspath.path}")
         LOGGER.debug(f"Using dask context {dask_context_manager}")
+        start_time = time.time()
 
-        # TMP FIX sentineltoolbox does not support s3 access
-        is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
+        if direct_read is False:
+            # direct s3 storage access has a negative impact on conversion performance
+            is_remote, source_fspath, tmp_download_dir = _convert_remote_handling(source_fspath)
 
-        # TMP FIX sentineltoolbox does not support zip files
-        is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
+            # direct zip access has a negative impact on conversion performance
+            is_zip, source_fspath, tmp_unzip_dir = _convert_handle_zip(source_fspath)
+        else:
+            LOGGER.warning("Direct read from s3/zip affects conversion performance")
+            is_remote = False
+            is_zip = False
 
         # when creating the eop the data should be kept as on disk
         if "mask_and_scale" in source_store_kwargs:
             mask_and_scale = source_store_kwargs.pop("mask_and_scale")
-
         # load the EOProduct from source_path
-        source_store = source_store_class(source_fspath.path, mask_and_scale=mask_and_scale, **source_store_kwargs)
+        source_store = source_store_class(source_fspath, mask_and_scale=mask_and_scale, **source_store_kwargs)
         source_store.open()
         eop: EOProduct | EOContainer = source_store.load()
         source_store.close()
@@ -136,19 +147,24 @@ def convert(
         else:
             mask_and_scale = False
 
+        # add to processing history cpm entry
+        safe_output = source_fspath.basename
+        cpm_output = f"{product_name}{target_store_class.EXTENSION}"
+        add_eopf_cpm_entry_to_history(eop, safe_output=safe_output, cpm_output=cpm_output)
+
         # write the EOProduct with the target_store at the target_path
         target_store = target_store_class(output_dir, mask_and_scale=mask_and_scale, **target_store_kwargs)
         mode: str = target_store_kwargs.get("mode", "w+")
         target_store.open(mode=mode)
         target_store[product_name] = eop
         target_store.close()
+        elapsed_time = time.time() - start_time
+        LOGGER.info(f"Conversion finished in {elapsed_time:.2f} seconds")
 
-        LOGGER.info("Conversion finished")
-
-        # TMP FIX sentineltoolbox does not support zip files
-        if is_remote:
+        # remove temporary files if necessary
+        if is_remote is True:
             rmtree(tmp_download_dir)
-        if is_zip:
+        if is_zip is True:
             rmtree(tmp_unzip_dir)
 
         return eop, product_name
@@ -208,7 +224,9 @@ def _setup_dask() -> Union[Any]:
 def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
     is_zip: bool = False
     tmp_unzip_dir = ""
+    LOGGER = EOLogging().get_logger("eopf.store.convert")
     if "zip" in source_fspath.protocol_list():
+        LOGGER.debug(f"Start unzipping: {time.time()}")
         is_zip = True
         # check zip
         zip_ok = source_fspath.filesystem.zip.testzip()
@@ -224,13 +242,16 @@ def _convert_handle_zip(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
         finally:
             # source_fspath is replaced by the extracted product
             source_fspath = AnyPath.cast(tmp_unzip_dir).ls()[0]
+            LOGGER.debug(f"End unzipping:  {time.time()}")
     return is_zip, source_fspath, tmp_unzip_dir
 
 
 def _convert_remote_handling(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str]:
     is_remote: bool = False
     tmp_download_dir: str = ""
+    LOGGER = EOLogging().get_logger("eopf.store.convert")
     if not source_fspath.islocal():
+        LOGGER.debug(f"Start downloading from remote storage: {time.time()}")
         is_remote = True
         try:
             # make a safe temporary directory
@@ -247,4 +268,5 @@ def _convert_remote_handling(source_fspath: AnyPath) -> Tuple[bool, AnyPath, str
         finally:
             # source_fspath is replaced by the downloaded product
             source_fspath = AnyPath.cast(tmp_download_dir).ls()[0]
+            LOGGER.debug(f"End downloading from remote storage:  {time.time()}")
     return is_remote, source_fspath, tmp_download_dir

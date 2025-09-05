@@ -18,6 +18,7 @@ eo_container.py
 EOContainer implementation
 
 """
+
 import copy
 import warnings
 from pathlib import PurePosixPath
@@ -133,7 +134,6 @@ class EOContainer(EOObject):
 
     @property
     def attrs(self) -> dict[str, Any]:
-
         for prod in self.keys():
             self._add_product_to_assets(prod)
         return self._attrs
@@ -174,7 +174,7 @@ class EOContainer(EOObject):
             return self.attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             try:
-                # TMP FIX for sentineltoolbox
+                # support old EOPF products
                 return self.attrs["stac_discovery"]["properties"]["eopf:type"]
             except KeyError:
                 return None

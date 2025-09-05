@@ -18,6 +18,7 @@ eo_validation.py
 EO validation implementation
 
 """
+
 import os
 from dataclasses import dataclass
 from enum import Flag, auto
@@ -247,11 +248,11 @@ def check_stac_validity(
     stac_item = AnyPath(stac_utils_folder) / STAC_ITEM_SCHEMA
     validate_against_jsonschema_file(stac_item, stac_discovery_data, out_anomalies, logger)
     extensions = extract_stac_extensions(stac_discovery_data, logger)
-
     check_stac_extensions_list(stac_discovery_data, extensions, out_anomalies, logger)
-
     # Validate STAC metadata with the stac item standard schema + possible STAC extensions
     check_stac_schemas_validity(stac_discovery_data, extensions, stac_utils_folder, out_anomalies, logger)
+    # Additional checks implicit on STAC:
+    check_stac_geometry(stac_discovery_data, out_anomalies, logger)
 
 
 def extract_stac_extensions(
@@ -391,6 +392,37 @@ def check_stac_extension_usage(
                 f"Extension {ext} listed in stac_extensions but not used",
                 logger,
             )
+
+
+def check_stac_geometry(
+    product_stac_dict: dict[str, Any],
+    out_anomalies: List[AnomalyDescriptor],
+    logger: Optional[Logger],
+) -> None:
+    """
+
+    Parameters
+    ----------
+    product_stac_dict
+    extensions
+    out_anomalies
+    logger
+
+    Returns
+    -------
+
+    """
+    if "geometry" in product_stac_dict:
+        if "type" in product_stac_dict["geometry"]:
+            if product_stac_dict["geometry"]["type"] == "Polygon":
+                for idx, linear_ring in enumerate(product_stac_dict["geometry"]["coordinates"]):
+                    if not linear_ring[0] == linear_ring[-1]:
+                        append_to_anomalies(
+                            out_anomalies,
+                            "STAC",
+                            f"Linear ring {idx} in polygon is not closed",
+                            logger,
+                        )
 
 
 def check_stac_schemas_validity(

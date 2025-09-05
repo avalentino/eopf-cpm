@@ -18,6 +18,7 @@ safe.py
 EOSafeStore implementation
 
 """
+
 import importlib
 import os
 from abc import ABC, abstractmethod
@@ -330,6 +331,7 @@ class EOSafeStore(EOProductStore):
         self._root: Optional[Union[EOProduct, EOContainer]] = None
         self._eov_kwargs: dict[str, Any] = {}
         self._accessors_cache: dict[int, EOAccessor] = {}
+        self._accessors_data_cache: dict[int, EOObject] = {}
         self._eo_init_function: Optional[EOSafeInit] = None
         self._eo_finalize_function: Optional[EOSafeFinalize] = None
         if mask_and_scale is None:
@@ -416,7 +418,7 @@ class EOSafeStore(EOProductStore):
 
         except Exception as err:
             raise EOVariableAssignCoordsError(
-                f'Can not assign {coords_dict} to {eov.attrs["long_name"]}: {err}',
+                f"Can not assign {coords_dict} to {eov.attrs['long_name']}: {err}",
             ) from err
 
         ret_eov = eov._init_similar(data_with_coord)
@@ -461,7 +463,6 @@ class EOSafeStore(EOProductStore):
 
     @staticmethod
     def __eov_update_attrs_coords(eov: EOVariable) -> None:
-
         for coord_name in eov.coords:
             if EOV_IS_SCALED in eov.coords[coord_name].attrs and eov.coords[coord_name].attrs[EOV_IS_SCALED] is True:
                 eov.attrs[EOV_IS_SCALED] = True
@@ -517,7 +518,7 @@ class EOSafeStore(EOProductStore):
                 return coord_description["transform"]["dimensions"]["eopf"]
             return coord_description["transform"]["dimensions"]
         self._logger.warning(
-            f'{coord_description["source_path"]} is missing dimensions.'
+            f"{coord_description['source_path']} is missing dimensions."
             f"{MappingMissingDimensionsWarning.__name__}: {MappingMissingDimensionsWarning.__doc__}",
         )
         return None
@@ -579,6 +580,8 @@ class EOSafeStore(EOProductStore):
         for _, accessor in self._accessors_cache.items():
             if accessor.status is AccessorStatus.OPEN:
                 accessor.close()
+        self._accessors_cache = {}
+        self._accessors_data_cache = {}
 
     def _parse_eo_obj_description_for_legacy_attributes(
         self,
@@ -659,7 +662,7 @@ class EOSafeStore(EOProductStore):
             accessor_config = eo_obj_description["accessor_config"]
         # Get the accessor
         try:
-            accessor, dynamic_params = self.__get_accessor(
+            accessor, dynamic_params, _ = self.__get_accessor(
                 accessor_config,
                 eo_obj_description["accessor_id"],
                 product_file_path,
@@ -703,7 +706,7 @@ class EOSafeStore(EOProductStore):
         accessor_config: Dict[str, Any],
         accessor_id: str,
         product_file_path: AnyPath,
-    ) -> Tuple[EOAccessor, Dict[str, Any]]:
+    ) -> Tuple[EOAccessor, Dict[str, Any], bool]:
         """
         Get the accessor and the corresponding dynamic config
         Parameters
@@ -731,9 +734,10 @@ class EOSafeStore(EOProductStore):
                 raise AccessorInitError(f"{err}") from err
             accessor.open(**{**accessor_config, **dynamic_params})
             self._accessors_cache[accessor_key] = accessor
+            return accessor, dynamic_params, False
         else:
             accessor = self._accessors_cache[accessor_key]
-        return accessor, dynamic_params
+            return accessor, dynamic_params, True
 
     def __get_eo_obj_data(
         self,
@@ -758,6 +762,16 @@ class EOSafeStore(EOProductStore):
         -------
 
         """
+        data_key = hash(
+            str(accessor.__class__)
+            + str(dynamic_params.items())
+            + str(eo_obj_description.items())
+            + str(file_path)
+            + str(var_path),
+        )
+        if data_key in self._accessors_data_cache:
+            return self._accessors_data_cache[data_key]
+
         eo_obj: EOObject = accessor.get_data(var_path, **dynamic_params)
         # remove attrs from accessor not retrieving attrs data
         if not eo_obj_description["target_path"].startswith("attrs:"):
@@ -769,10 +783,12 @@ class EOSafeStore(EOProductStore):
             )
             eo_obj.attrs = {}
         # remove legacy coords from data
-        if isinstance(eo_obj, EOVariable) and len(eo_obj.coords) > 0:
-            # we should drop all coordinates, however as reported
-            # in issue 555 drop does not really drop legacy coords
-            eo_obj = EOVariable("", data=eo_obj.data.data)
+        if isinstance(eo_obj, EOVariable):
+            if len(eo_obj.coords) > 0:
+                # we should drop all coordinates, however as reported
+                # in issue 555 drop does not really drop legacy coords
+                eo_obj = EOVariable("", data=eo_obj.data.data)
+        self._accessors_data_cache[data_key] = eo_obj
         return eo_obj
 
     def __getitem__(self, key: str) -> "EOObject":
@@ -801,8 +817,7 @@ class EOSafeStore(EOProductStore):
 
         if key.endswith("/"):
             self._logger.warning(
-                f"EOSafeStore does not support EOGroup get."
-                f"{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
+                f"EOSafeStore does not support EOGroup get.{EOSafeStoreWarning.__name__}: {EOSafeStoreWarning.__doc__}",
             )
             return NONE_EOObj
 
@@ -960,13 +975,8 @@ class EOSafeStore(EOProductStore):
                 self._eov_kwargs = kwargs.pop("eov_kwargs", {})
 
             try:
-                # not all accessors are able to read from s3
-                # thus we download the product in a local tmp
-                if not self.url.islocal():
-                    self._original_url = (
-                        self.url
-                    )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
-                    self._url = AnyPath.cast(self.url.get(recursive=True))
+                # handle special cases where you need to do additional stuff such as s3 files handling etc
+                self._handle_special_cases(mode)
 
                 # Extract internal data structures
                 if self._mapping is not None:
@@ -985,6 +995,25 @@ class EOSafeStore(EOProductStore):
             raise StoreInvalidMode(f"EOSafeStore does not support mode: {self._mode}")
 
         return self
+
+    def _handle_special_cases(self, mode: OpeningMode | str = OpeningMode.OPEN) -> None:
+        """
+        Handles special opening cases
+        Returns
+        -------
+
+        """
+
+        # S02 products are known not to be able to run from S3 filesystem
+        s02_pattern = r".*S2[A-D]_MSI.*"
+        if mode == OpeningMode.OPEN and match(s02_pattern, self.url.path):
+            # not all accessors are able to read from s3 storage, i.e., s02 rasterio
+            # thus we download the product in a local tmp
+            if not self.url.islocal():
+                self._original_url = (
+                    self.url
+                )  # The tmp_dir is kept by this instance, is deleted then garbage collected ...
+                self._url = AnyPath.cast(self.url.get(recursive=True))
 
     def _detect_init_function(self) -> None:
         # detect eo init function
@@ -1463,7 +1492,7 @@ class EOSafeStore(EOProductStore):
         elif isinstance(eo_object, EOProduct):
             try:
                 stac_id = eo_object.get_default_file_name_no_extension()
-                eo_object.attrs["stac_discovery"]["id"] = stac_id
+                eo_object._attrs["stac_discovery"]["id"] = stac_id
             except StoreMissingAttr as e:
                 self._logger.warning(f"Can't compute stac Id : {e} for product {eo_object.name}")
 

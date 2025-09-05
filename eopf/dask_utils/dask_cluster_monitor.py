@@ -18,6 +18,7 @@ dask_cluster_monitor.py
 cluster state monitor
 
 """
+
 import time
 from enum import Flag, auto
 from typing import Any, Dict, Mapping
@@ -154,7 +155,7 @@ class DaskClusterMonitor:
         warning : if someone else is using the same scheduler you'll also have their errors
 
         """
-        if self._dask_client is not None:
+        if self._dask_client is not None and self._dask_client.status == "running":
             failed_task = self._dask_client.run_on_scheduler(
                 lambda dask_scheduler: dask_scheduler.plugins["failure-monitor"].failed_tasks,
             )

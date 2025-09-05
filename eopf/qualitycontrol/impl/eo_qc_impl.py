@@ -22,12 +22,21 @@ General EOQC checks implementations
 
 import importlib
 from dataclasses import dataclass
+from datetime import datetime
+from re import match
 from typing import Any, Tuple
 
 from eopf import EOContainer
 from eopf.common import date_utils
+from eopf.common.constants import (
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_TIME_FORMAT,
+)
 from eopf.common.file_utils import compute_json_size
 from eopf.common.functions_utils import resolve_path_in_dict
+from eopf.common.history_utils import check_history_entry
 from eopf.product import EOProduct
 from eopf.product.eo_container_validation import (
     check_coherent_dimension_container,
@@ -107,7 +116,6 @@ class EOQCFormula(EOQC):
 
     # docstr-coverage: inherited
     def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
-
         # Applying the formula
         result = bool(self.evaluator.evaluate(eo_object))
         if result:
@@ -335,8 +343,7 @@ class EOQCProductDataSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} datasize ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} datasize ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -379,8 +386,7 @@ class EOQCProductAttrSize(EOQC):
         result = self.min < datasize < self.max
         if result:
             message = (
-                f"PASSED: The product {eo_object.name} attr size ({datasize}) "
-                f"is within range [{self.min},{self.max}]"
+                f"PASSED: The product {eo_object.name} attr size ({datasize}) is within range [{self.min},{self.max}]"
             )
         else:
             message = (
@@ -388,3 +394,86 @@ class EOQCProductAttrSize(EOQC):
                 f"is not within range [{self.min},{self.max}]"
             )
         return EOQCPartialCheckResult(status=result, message=message)
+
+
+@dataclass
+@EOQCFactory.register_eoqc("product_processing_history")
+class EOQCProductProcessingHistory(EOQC):
+    """
+    This EOQC checks that the product attr file size in json is within range.
+
+    Parameters
+    ----------
+    id: str
+        The identifier of the quality check.
+    version: str
+        The version of the quality check in format XX.YY.ZZ .
+    thematic: str
+        Thematic of the check RADIOMETRIC_QUALITY/GEOMETRIC_QUALITY/GENERAL_QUALITY...
+    description: str
+        Simple description of the check (less than 100 chars)
+    precondition: EOQCFormulaEvaluator
+        Precondition evaluator
+
+    """
+
+    @staticmethod
+    def _check_product_processing_history(eo_object: EOProduct) -> EOQCPartialCheckResult:
+        product_status = EOQCPartialCheckResult()
+        if PROCESSING_HISTORY_ATTR not in eo_object.attrs:
+            message = f"FAILED : {PROCESSING_HISTORY_ATTR} is missing from EOProduct attributes: {eo_object.name}"
+            return EOQCPartialCheckResult(status=False, message=message)
+
+        if len(eo_object.attrs[PROCESSING_HISTORY_ATTR].keys()) == 0:
+            message = f"FAILED : No processing history event is present in EOProduct attributes: {eo_object.name}"
+            return EOQCPartialCheckResult(status=False, message=message)
+
+        # check level names
+        history_entries = []
+        for level in eo_object.attrs[PROCESSING_HISTORY_ATTR]:
+            if match(PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN, level) is None:
+                message = (
+                    f"FAILED : Level: {level} of {eo_object.name} history"
+                    f" does not match the definition: {PROCESSING_HISTORY_OUTPUT_LEVEL_PATTERN}"
+                )
+                product_status += EOQCPartialCheckResult(status=False, message=message)
+            history_entries.extend(eo_object.attrs[PROCESSING_HISTORY_ATTR][level])
+
+        # check the processing time is ascending
+        for index_entry in enumerate(history_entries):
+            index = index_entry[0]
+            entry = index_entry[1]
+            is_valid, reason = check_history_entry(entry)
+            if not is_valid:
+                message = f"FAILED : {reason} for {entry} under {eo_object.name}"
+                product_status += EOQCPartialCheckResult(status=False, message=message)
+
+            if index > 0:
+                cur_entry_time = datetime.strptime(entry[PROCESSING_HISTORY_TIME_FIELD], PROCESSING_HISTORY_TIME_FORMAT)
+                prev_entry_time = datetime.strptime(
+                    history_entries[index - 1][PROCESSING_HISTORY_TIME_FIELD],
+                    PROCESSING_HISTORY_TIME_FORMAT,
+                )
+
+                if prev_entry_time > cur_entry_time:
+                    message = (
+                        f"FAILED : Not ascending time between current entry {entry[PROCESSING_HISTORY_TIME_FIELD]}"
+                        f" and previous entry {history_entries[index - 1][PROCESSING_HISTORY_TIME_FIELD]}"
+                        f"in {eo_object.name} history"
+                    )
+                    product_status += EOQCPartialCheckResult(status=False, message=message)
+
+        if product_status.status:
+            message = f"PASSED : Processing history is valid for EOProduct: {eo_object.name}"
+            return EOQCPartialCheckResult(status=True, message=message)
+        return product_status
+
+    def _check(self, eo_object: EOProduct | EOContainer) -> EOQCPartialCheckResult:
+        if isinstance(eo_object, EOProduct):
+            return self._check_product_processing_history(eo_object)
+        if isinstance(eo_object, EOContainer):
+            result = EOQCPartialCheckResult()
+            for child_eoobj in eo_object:
+                result += self._check(eo_object[child_eoobj])
+            return result
+        raise ValueError("Only EOProduct or EOContainer allowed")

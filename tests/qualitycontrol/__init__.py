@@ -240,6 +240,13 @@ def check_data(id):
             "description": "valid product check",
             "precondition": {},
         },
+        "history": {
+            "identifier": "check_1",
+            "version": "0.0.1",
+            "thematic": "GENERAL_QUALITY",
+            "description": "valid product check",
+            "precondition": {},
+        },
         "passed_product_data_size": {
             "identifier": "check_1",
             "version": "0.0.1",

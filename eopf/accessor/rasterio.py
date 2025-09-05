@@ -18,6 +18,7 @@ rasterio.py
 EOAccessor implementation for rasterio data access
 
 """
+
 import logging
 import os
 import pathlib
@@ -194,8 +195,9 @@ class EORasterIOAccessor(EOAccessor):
         if "mask_apply" in kwargs:
             kwargs.pop("mask_apply")
         kwargs_args = {key: value for key, value in kwargs.items() if key != "chunks"}
+        # If no chunks specified only do one
         if chunk_sizes is None:
-            self._chunk_sizes = True
+            self._chunk_sizes = -1
         if self._mode == OpeningMode.OPEN:
             if self.url.islocal():
                 self._raster = rioxarray.open_rasterio(

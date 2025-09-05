@@ -240,7 +240,6 @@ class EOQCConfigBuilder:
 
     @staticmethod
     def _replace_parameters(config_dict: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:
-
         def replace_with_dict_value(text: Any) -> Any:
             if isinstance(text, str):
                 match = re.fullmatch(EOQCConfigBuilder.PATTERN_REPLACE, text)

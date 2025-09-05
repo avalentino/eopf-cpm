@@ -18,6 +18,7 @@ eo_vartiable.py
 EOVariable implementation file
 
 """
+
 import ast
 import copy
 import os
@@ -773,7 +774,6 @@ class EOVariable(
         level: int,
         detailed: bool,
     ) -> None:
-
         style = Style()
         if isinstance(obj, tuple):
             variable = obj[1]

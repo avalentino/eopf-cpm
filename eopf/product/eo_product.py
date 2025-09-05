@@ -18,6 +18,7 @@ eo_product.py
 EOProduct implementation
 
 """
+
 import copy
 from pathlib import Path, PurePosixPath
 from types import MappingProxyType
@@ -26,6 +27,7 @@ from typing import (
     Any,
     Dict,
     Iterable,
+    List,
     Mapping,
     MutableMapping,
     Optional,
@@ -43,12 +45,19 @@ from eopf.common.constants import (
     EOPF_CATEGORY_ATTR,
     EOPF_CPM_PATH,
     EOPRODUCT_CATEGORY,
+    PROCESSING_HISTORY_ATTR,
+    PROCESSING_HISTORY_TIME_FIELD,
+    PROCESSING_HISTORY_UNKNOWN_TIME_MARKER,
     ROOT_PATH_DATATREE,
     SHORT_NAME,
 )
 from eopf.exceptions import InvalidProductError
-from eopf.exceptions.errors import EOPathError
-from eopf.exceptions.warnings import EOPFDeprecated, NoMappingFile
+from eopf.exceptions.errors import EOPathError, ProcessingHistoryUnsortable
+from eopf.exceptions.warnings import (
+    EOPFDeprecated,
+    NoMappingFile,
+    ProcessingHistoryWarning,
+)
 from eopf.logging import EOLogging
 from eopf.product.conveniences import get_default_file_name_no_extension
 from eopf.product.eo_group import EOGroup
@@ -155,6 +164,7 @@ class EOProduct(EOGroup):
         else:
             self._mapping_manager = mapping_manager
         EOGroup.__init__(self, attrs=attrs, name=name, parent=parent)
+        self._sort_attrs()
 
         # set user given short_names
         if short_names is not None:
@@ -192,14 +202,12 @@ class EOProduct(EOGroup):
 
         # Compare EOProduct attributes
         if DeepDiff(
-            self.attrs,
-            other.attrs,
+            self.attrs.copy(),
+            other.attrs.copy(),
             ignore_order=True,
             ignore_type_in_groups=DEEP_DIFF_IGNORE_TYPE_IN_GROUPS,
             exclude_paths=[
                 "root['stac_discovery']['id']",
-                "root['other_metadata']['history']",
-                "root['other_metadata']['processing_history']",
             ],
         ):  # True when DeepDiff returns not empty dict
             return False
@@ -217,6 +225,18 @@ class EOProduct(EOGroup):
 
     def __ne__(self, other: Any) -> bool:
         return not self.__eq__(other)
+
+    def __copy__(self) -> "EOProduct":
+        new_instance: EOProduct = EOProduct(
+            self.name,
+            attrs=copy.copy(self.attrs),
+            product_type=self.product_type if self.product_type is not None else "",
+            processing_version=self.processing_version if self.processing_version is not None else "",
+            strict=self._strict,
+            mapping_manager=self._mapping_manager,
+        )
+        new_instance.short_names = self.short_names
+        return new_instance
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "EOProduct":
         new_instance: EOProduct = EOProduct(
@@ -262,9 +282,10 @@ class EOProduct(EOGroup):
         """
         if mission_specific is None and self.mission_specific is not None:
             mission_specific = self.mission_specific
+
         if self.product_type is None:
             raise InvalidProductError("Product Type is mandatory to request the default filename")
-        return get_default_file_name_no_extension(self.product_type, self.attrs, mission_specific=mission_specific)
+        return get_default_file_name_no_extension(self.product_type, self._attrs, mission_specific=mission_specific)
 
     def is_valid(self, validation_mode: Optional["ValidationMode"] = None) -> bool:
         """Check if the product is a valid eopf product
@@ -325,10 +346,10 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["product:type"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["product:type"]
+            return self._attrs["stac_discovery"]["properties"]["product:type"]
         except KeyError:
             try:
-                # TMP FIX for sentineltoolbox
+                # support old EOPF products
                 return self.attrs["stac_discovery"]["properties"]["eopf:type"]
             except KeyError:
                 return None
@@ -354,7 +375,7 @@ class EOProduct(EOGroup):
         from attribute ["stac_discovery"]["properties"]["processing:version"]
         """
         try:
-            return self.attrs["stac_discovery"]["properties"]["processing:version"]
+            return self._attrs["stac_discovery"]["properties"]["processing:version"]
         except KeyError:
             return None
 
@@ -367,7 +388,7 @@ class EOProduct(EOGroup):
         ----------
         inversion: str
         """
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = inversion
 
     def set_type_and_version(self, product_type: str, processing_version: str) -> None:
         """
@@ -380,10 +401,10 @@ class EOProduct(EOGroup):
 
         """
 
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
-        self.attrs.setdefault("stac_discovery", {}).setdefault("properties", {})[
-            "processing:version"
-        ] = processing_version
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["product:type"] = product_type
+        self._attrs.setdefault("stac_discovery", {}).setdefault("properties", {})["processing:version"] = (
+            processing_version
+        )
 
         if len(self.short_names) == 0:
             # shortnames where never set -> generate the shortnames
@@ -391,14 +412,143 @@ class EOProduct(EOGroup):
                 self._get_short_names_from_mappings(product_type=product_type, processing_version=processing_version),
             )
 
+    def _sort_processing_history_by_level(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, Any]]]:
+        """
+        Sort the levels from the level perspective
+        buble sort algorithm should be optimum since I expect the levels to be sorted
+        as there should be not that many levels and the should require few swappings
+        """
+        from eopf.common.date_utils import force_utc_iso8601
+
+        sorted_processing_history: Dict[str, List[Dict[str, Any]]] = dict()
+        levels_sorted = False
+        levels = [level for level in processing_history.keys()]
+        nb_levels = len(levels)
+        max_cycles = 100
+        cycle_index = 0
+        while levels_sorted is False and cycle_index < max_cycles:
+            cur_level_index = 1
+            levels_sorted = True
+            while cur_level_index < nb_levels:
+                prev_level_index = cur_level_index - 1
+                cur_level = levels[cur_level_index]
+                prev_level = levels[prev_level_index]
+                cur_level_start_time = force_utc_iso8601(
+                    processing_history[cur_level][0][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                prev_level_end_time = force_utc_iso8601(
+                    processing_history[prev_level][-1][PROCESSING_HISTORY_TIME_FIELD],
+                )
+                # a time frame for a level should not overlap other level time frames
+                if cur_level_start_time < prev_level_end_time:
+                    # swap level index
+                    levels_sorted = False
+                    levels[prev_level_index] = cur_level
+                    levels[cur_level_index] = prev_level
+
+                cur_level_index += 1
+
+            cycle_index += 1
+
+        if cycle_index == max_cycles:
+            msg = "Can not sort the processing history, probably there is a time frame overlap between levels"
+            warn(msg, ProcessingHistoryWarning)
+            self._logger.warning(msg)
+
+        for level in levels:
+            sorted_processing_history[level] = processing_history[level]
+
+        return sorted_processing_history
+
+    def _sort_processing_history(
+        self,
+        processing_history: Dict[str, List[Dict[str, str]]],
+    ) -> Dict[str, List[Dict[str, str]]]:
+        """
+        Sort a processing history based on the time of each entry
+        Sort is carried in 2 steps: first we sort the processing history entries in each level
+        second, we sort the levels
+
+
+        Note
+        This will add the new entry to all EOProducts under the EOContainer
+
+        Parameters
+        ----------
+        processing_history: Dict[str, List[Dict[str, str]]]
+
+        Note
+        ----
+        All the operations below are carried to obtain a sorted dictionary for processing history.
+        We achieve this by relying on the preserving order of keys add in a Python dictionary, since version 3.7
+
+        Raises
+        ------
+        ProcessingHistoryError
+
+        Returns
+        -------
+        Dict[str, List[Dict[str, str]]]
+        """
+        from eopf.common.date_utils import force_utc_iso8601
+
+        try:
+            # sort the entries in each level
+            for level in sorted(processing_history.keys()):
+                # make sure the time fieled is defined
+                # to be able to sort entries
+                for entry in processing_history[level]:
+                    if PROCESSING_HISTORY_TIME_FIELD not in entry:
+                        entry[PROCESSING_HISTORY_TIME_FIELD] = PROCESSING_HISTORY_UNKNOWN_TIME_MARKER
+
+                # sort the entries
+                sorted_entries: list[Dict[str, Any]] = sorted(
+                    processing_history[level],
+                    key=lambda entry: force_utc_iso8601(entry[PROCESSING_HISTORY_TIME_FIELD]),
+                )
+                processing_history[level] = sorted_entries
+
+            sorted_processing_history = self._sort_processing_history_by_level(processing_history)
+
+            return sorted_processing_history
+        except Exception as err:
+            raise ProcessingHistoryUnsortable(f" Processing History unsortable due to: {err}")
+
+    def _sort_attrs(self) -> None:
+        """
+        Makes sure the attrs of EOProduct are in the order: stac_discovery, other_metadata, processing_history, etc
+        Also it sort the processing history in asceding manner
+
+        Returns
+        -------
+
+        """
+        sorted_attrs: dict[str, Any] = dict()
+        if "stac_discovery" in self._attrs:
+            sorted_attrs["stac_discovery"] = self._attrs.pop("stac_discovery")
+        if "other_metadata" in self._attrs:
+            sorted_attrs["other_metadata"] = self._attrs.pop("other_metadata")
+        if PROCESSING_HISTORY_ATTR in self._attrs:
+            sorted_attrs[PROCESSING_HISTORY_ATTR] = self._sort_processing_history(
+                self._attrs.pop(PROCESSING_HISTORY_ATTR),
+            )
+        for remaining_attr in self._attrs:
+            sorted_attrs[remaining_attr] = self._attrs[remaining_attr]
+        self._attrs = sorted_attrs
+
     @property
     def attrs(self) -> dict[str, Any]:
         self.update_short_names()
+        self._sort_attrs()
         return self._attrs
 
     @attrs.setter
     def attrs(self, new_attrs: dict[str, Any]) -> None:
         self._attrs = new_attrs
+        self._sort_attrs()
         self.update_short_names()
 
     @property

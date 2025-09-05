@@ -40,6 +40,13 @@ EOConfiguration().register_requested_parameter(
 )
 
 EOConfiguration().register_requested_parameter(
+    "temporary__folder_local",
+    param_is_optional=True,
+    default_value=tempfile.gettempdir(),
+    description="Local folder to create the local temporary folder",
+)
+
+EOConfiguration().register_requested_parameter(
     "temporary__folder_s3_secret",
     param_is_optional=True,
     description="S3 secret to use to create temp folder",
@@ -145,7 +152,7 @@ class EOTemporaryFolder(metaclass=Singleton):
 
     """
 
-    def __init__(self) -> None:
+    def __init__(self, prefix: str = "eoptmp-") -> None:
         self._logger = EOLogging().get_logger("eopf.temporary_folder")
         self._s3_secret = (
             EOConfiguration().temporary__folder_s3_secret
@@ -166,7 +173,7 @@ class EOTemporaryFolder(metaclass=Singleton):
             self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
             self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
                 dir=self._base_anypath.path,
-                prefix="eotmp-",
+                prefix=prefix,
             )
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
         else:
@@ -174,6 +181,56 @@ class EOTemporaryFolder(metaclass=Singleton):
             self._tmp_dir = S3TemporaryDirectory(directory=self._base_anypath, prefix="eotmp-")
             self._user_anypath = AnyPath.cast(self._tmp_dir.name)
         self._logger.debug(f"Temporary folder is {self._user_anypath}")
+        self._finalizer = weakref.finalize(
+            self,
+            self._cleanup,
+            self._tmp_dir,
+            warn_message=f"Implicitly cleaning up {self}",
+        )
+
+    def get(self) -> AnyPath:
+        return self._user_anypath
+
+    def get_uuid_subfolder(self) -> AnyPath:
+        return (self._user_anypath / str(uuid.uuid4())).mkdir()
+
+    @classmethod
+    def _cleanup(cls, tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory, warn_message: str) -> None:
+        tmp_dir.cleanup()
+        warnings.warn(warn_message, ResourceWarning)
+
+    def cleanup(self) -> None:
+        if self._finalizer.detach() or self._user_anypath.exists():
+            self._tmp_dir.cleanup()
+
+
+class EOLocalTemporaryFolder(metaclass=Singleton):
+    """
+    This singleton will retain a local temporary folder during all the execution if not cleared
+
+    """
+
+    def __init__(self, prefix: str = "eoptmp-") -> None:
+        self._logger = EOLogging().get_logger("eopf.temporary__folder_local")
+        self._base_anypath = AnyPath.cast(EOConfiguration().temporary__folder_local)
+        if not self._base_anypath.isdir():
+            if not bool(EOConfiguration().temporary__folder_create_folder):
+                raise ValueError(
+                    "Temporary base folder EOConfiguration().temporary__folder : {EOConfiguration().temporary__folder}"
+                    " doesn't point to an existing folder, use EOConfiguration().temporary__folder_create_folder"
+                    " if you want to create it automatically ",
+                )
+            self._base_anypath.mkdir()
+        if self._base_anypath.islocal():
+            self._logger.debug(f"Creating local temporary folder in {self._base_anypath}")
+            self._tmp_dir: TemporaryDirectory[str] | S3TemporaryDirectory = TemporaryDirectory(
+                dir=self._base_anypath.path,
+                prefix=prefix,
+            )
+            self._user_anypath = AnyPath.cast(self._tmp_dir.name)
+        else:
+            raise ValueError("Only local folder accepted")
+        self._logger.debug(f"Temporary local folder is {self._user_anypath}")
         self._finalizer = weakref.finalize(
             self,
             self._cleanup,

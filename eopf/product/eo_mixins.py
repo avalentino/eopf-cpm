@@ -366,7 +366,6 @@ class EOVariableEqualMixin(ABC):
 
     @staticmethod
     def __compare_one_data_coord(coord_key: Hashable, coord_value: DataArray | Any, other: Any) -> bool:
-
         if hasattr(coord_value.data, "_meta") and isinstance(
             coord_value.data._meta,
             np.ma.core.MaskedArray,
@@ -453,7 +452,6 @@ class EOVariableEqualMixin(ABC):
         return True
 
     def __compare_attrs(self, other: "EOVariableEqualMixin") -> bool:
-
         # Compare EOVariables attributes
         # exclude FILL_VALUE and XARRAY_FILL_VALUE as dtype may differ
         # however, if the values are different the data check should catch it

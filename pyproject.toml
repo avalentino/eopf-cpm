@@ -18,48 +18,46 @@ classifiers = [
     "Topic :: Software Development",
     "Typing :: Typed",
 ]
-requires-python = ">=3.11"
+requires-python = "~=3.11.0"
 dependencies = [
-    "pydantic >=2.5.0",
-    "numcodecs == 0.15.1", # asgard
-    "overrides == 7.7.0", # sentineltoolbox
-    "Jinja2 ==3.1.6",
-    "sentineltoolbox >=0.4.0", # sentineltoolbox
-    "beautifulsoup4 == 4.12.3",
-    "future == 1.0.0",
-    "dacite == 1.9.2",
-    "dask[distributed] ==2024.5.2",
-    "dask[array] ==2024.5.2",
-    "dask_image ==2024.5.2",
-    "distributed ==2024.5.2",
-    "xarray ==2024.11.0",
-    "netcdf4 ==1.7.2",
-    "numpy >= 2.1.0",
-    "zarr ==2.18.4",
-    "fsspec ==2024.5.0",
-    "lxml ==4.9.4",
-    "cfgrib ==0.9.15.0",
-    "rioxarray ==0.15.5",
-    "rasterio ==1.3.10",
-    "kerchunk == 0.2.7",
-    "h5py ==3.13.0",
-    "s3fs ==2024.5.0",
-    "click ==8.1.7",
-    "starlette[full] ==0.47.2",
-    "fastapi ==0.116.1",
-    "uvicorn[standard] ==0.34.0",
-    "requests ==2.32.4",
-    "aiokafka ==0.12.0",
-    "pytz ==2024.1",
-    "Shapely ==2.0.7",
-    "importlib-metadata ==6.8.0",
-    "rio-cogeo ==5.4.1",
-    "toml ==0.10.2",
-    "configparser ==7.0.0",
-    "deepdiff == 8.0.1",
-    "jsonschema == 4.23.0",
-    "shapely",
-    "geopandas"
+        "setuptools >=78.1.1", # deps-sec
+        "pydantic >=2, <3",
+        "numcodecs ==0.15.1", # asgard
+        "Jinja2 >=3, <4",
+        "beautifulsoup4 >=4, <5",
+        "dacite >=1, <2",
+        "dask[distributed] >=2024, <2025",
+        "dask[array] >=2024, <2025",
+        "dask_image >=2024, <2025",
+        "distributed >=2024, <2025",
+        "xarray >=2024, <2026",
+        "netcdf4 >=1, <2",
+        "numpy >=2, <3",
+        "zarr >=2, <3",
+        "fsspec >=2024, <2025",
+        "lxml >=4, <5",
+        "cfgrib >=0, <1",
+        "rioxarray >=0, <1",
+        "rasterio >=1, <2",
+        "kerchunk >=0, <1",
+        "h5py >=3, <4",
+        "s3fs >=2024, <2025",
+        "click >=8, <9",
+        "starlette[full] >=0, <1",
+        "fastapi >=0, <1",
+        "uvicorn[standard] >=0, <1",
+        "requests >=2, <3",
+        "aiokafka >=0, <1",
+        "pytz >=2024, <2025",
+        "Shapely >=2, <3",
+        "importlib-metadata >=6, <7",
+        "rio-cogeo >=5, <6",
+        "toml >=0, <1",
+        "configparser >=7, <8",
+        "deepdiff >=8.6.1, <9", # dep-sec
+        "jsonschema >=4, <5",
+        "shapely >=2, <3",
+        "geopandas >=1, <2"
 ]
 license = { file = "LICENSE" }
 
@@ -72,46 +70,45 @@ Changelog = "https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/CHANGELO
 
 [project.optional-dependencies]
 cluster-plugin = [
-    "dask-jobqueue",
-    "dask-gateway",
+    "dask-jobqueue >=0, <1",
+    "dask-gateway >=2024, <2025",
 ]
 tests = [
-    "pytest ==7.4.3",
-    "pytest-cov ==4.1.0",
-    "hypothesis ==6.88.4",
-    "pytest-lazy-fixture ==0.6.3",
-    "pytest-error-for-skips ==2.0.2",
+    "pytest >=7, <8",
+    "pytest-cov >=4, <5",
+    "hypothesis >=6, <7",
+    "pytest-lazy-fixture >=0, <1",
+    "pytest-error-for-skips >=2, <3",
     "eopf[cluster-plugin]",
 ]
 linter = [
-    "flake8 ==7.3.0",
-    "pylint ==3.3.7"
+    "pylint >=3, <4",
+    "ruff <1"
 ]
 typing = [
-    "mypy ==1.16.1",
-    "types-jsonschema==4.23.0.20241208",
-    "types-python-dateutil ==2.8.19.14",
-    "types-pytz ==2023.3.1.1",
-    "types-setuptools ==68.2.0.1",
-    "types-toml ==0.10.8.7",
-    "lxml-stubs",
+    "mypy >=1, <2",
+    "types-jsonschema >=4, <5",
+    "types-python-dateutil >=2, <3",
+    "types-pytz >=2023, <2024",
+    "types-setuptools >=68, <69",
+    "types-toml >=0, <1",
+    "lxml-stubs >=0, <1",
     "eopf[cluster-plugin]",
 ]
 formatter = [
-    "black ==25.1.0",
-    "isort ==6.0.1",
+    "ruff <1"
 ]
 security = [
-    "bandit ==1.8.5",
-    "safety ==3.5.2",
+    "bandit >=1, <2",
+    "pip-audit >=2, <3",
 ]
 notebook = [
-    "IPython",
-    "fonttools >=4.43.0", # deps-sec
-    "bokeh ==3.4.1",
-    "graphviz ==0.20.3",
-    "jupyter ==1.1.1",
-    "matplotlib ==3.10.1",
+    "IPython >=9, <10",
+    "fonttools >=4, <5", # deps-sec
+    "bokeh >=3, <4",
+    "graphviz >=0, <1",
+    "jupyter >=1, <2",
+    "matplotlib >=3, <4",
 ]
 # The documentation dependencies are sorted in alphabetical
 # order to be easily compared with the dependency of the
@@ -119,43 +116,41 @@ notebook = [
 # (https://gitlab.eopf.copernicus.eu/sde/python-build-environment/)
 # Please insert new dependencies respecting the order.
 doc = [
-    "GitPython >= 3.1.41", # deps-sec
-    "breathe == 4.35.0",
+    "GitPython >= 3, <4", # deps-sec
+    "breathe >=4, <5",
     "eopf[cluster-plugin]",
     "eopf[notebook]",
-    "jupyter-sphinx == 0.4.0", # jupyter-sphinx 0.5.3 depends on sphinx >= 7
-    "jupytext == 1.16.1",
-    "linkify-it-py == 2.0.3",
-    "mdutils == 1.6.0",
-    "myst-nb == 1.1.0",
-    "nbsphinx == 0.9.3",
-    "numpydoc == 1.7.0",
-    "sphinx == 6.2.1",
-    "sphinx-autodoc-typehints == 1.23.0", # sphinx-autodoc-typehints > 1.23.0 (1.24, 1.25 and 2.1) depends on sphinx >= 7.3.5
-    "sphinx-book-theme == 1.0.1",
-    "sphinxcontrib-apidoc == 0.5.0",
-    "sphinxcontrib-spelling == 8.0.0",
-    "sphinxcontrib-plantuml == 0.29",
-    "sphinxcontrib-mermaid == 1.0.0",
-    "sphinx-copybutton == 0.5.2",
-    "sphinx-inline-tabs == 2023.4.21",
-    "sphinx-panels == 0.4.1",
-    "sphinx-togglebutton == 0.3.2",
-    "sqlalchemy >= 2.0.0b1",
-    "tomark == 0.1.4",
-    "urllib3 >= 1.26.17", # deps-sec
-    "python-gitlab == 4.4.0",
+    "jupyter-sphinx >=0, <1", # jupyter-sphinx 0.5.3 depends on sphinx >= 7
+    "jupytext >=1, <2",
+    "linkify-it-py>=2, <3",
+    "mdutils >=1, <2",
+    "myst-nb >=1, <2",
+    "nbsphinx >=0, <1",
+    "numpydoc >=1, <2",
+    "sphinx >=6, <7",
+    "sphinx-autodoc-typehints >=1, <2", # sphinx-autodoc-typehints > 1.23.0 (1.24, 1.25 and 2.1) depends on sphinx >= 7.3.5
+    "sphinx-book-theme >=1, <2",
+    "sphinxcontrib-apidoc >=0, <1",
+    "sphinxcontrib-spelling >=8, <9",
+    "sphinxcontrib-plantuml >=0, <1",
+    "sphinxcontrib-mermaid >=1, <2",
+    "sphinx-copybutton >=0, <1",
+    "sphinx-inline-tabs >=2023, <2024",
+    "sphinx-panels >=0, <1",
+    "sphinx-togglebutton >=0, <1",
+    "sqlalchemy >= 2.0.0b1, <3",
+    "tomark >=0, <1",
+    "python-gitlab >=4, <5",
 ]
 complexity = [
-    "xenon ==0.9.3",
+    "xenon >=0, <1",
 ]
 
 doc-cov = [
-    "tqdm >= 4.66.3", # deps-sec,
-    "docstr-coverage ==2.3.2",
+    "docstr-coverage >=2, <3",
 ]
 dev = [
-    "pre-commit ==3.5.0",
+    "pre-commit >=3, <4",
     "eopf[complexity,tests,doc-cov]",
     "eopf[linter,typing,formatter]",
     "eopf[security,doc,notebook]",
@@ -177,12 +172,9 @@ model = "eopf.cli.cli_model:EOCLIModel"
 [project.entry-points."eopf.store.mapping_folder"]
 default = "eopf.store.mapping"
 
-[tool.isort]
-profile = "black"
-
-[tool.black]
+[tool.ruff]
 line-length = 120
-target-version = ["py311"]
+include = ["pyproject.toml", "eopf/**/*.py"]
 
 [tool.pytest.ini_options]
 markers = [

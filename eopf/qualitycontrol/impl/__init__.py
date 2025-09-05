@@ -46,4 +46,5 @@ __all__ = [
     "EOQCPathAvailable",
     "EOQCVarInRange",
     "EOQCCountVar",
+    "EOQCProductProcessingHistory",
 ]

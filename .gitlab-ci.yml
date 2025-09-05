@@ -339,8 +339,8 @@ install-asgard:
     - pip install uv
   script:
     # Make sure to install the up-to-date dependencies
-    - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy asgard-eopf
+    - uv pip install --link-mode=copy --system .
+    - uv pip install --link-mode=copy --system asgard-eopf
     - uv pip check
 
 install-asgard-legacy:
@@ -349,10 +349,10 @@ install-asgard-legacy:
     - pip install uv
   script:
     # Make sure to install the up-to-date dependencies
-    - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy asgard-eopf
-    - uv pip install --link-mode=copy sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - uv pip install --link-mode=copy asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - uv pip install --link-mode=copy --system .
+    - uv pip install --link-mode=copy --system asgard-eopf
+    - uv pip install --link-mode=copy --system sxgeo --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
+    - uv pip install --link-mode=copy --system asgard-legacy --index-url https://eopf:LXMYBdDVhRqNqMSB1Rn8@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - uv pip check
 
 

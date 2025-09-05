@@ -415,7 +415,6 @@ deploy-package:
   before_script:
     - pip install uv
   script:
-    - pip install twine
     - >-
       export UV_PUBLISH_USERNAME=${CI_REGISTRY_USER}
       export UV_PUBLISH_PASSWORD=${CI_REGISTRY_PASSWORD}

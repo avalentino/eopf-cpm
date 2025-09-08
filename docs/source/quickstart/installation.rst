@@ -49,7 +49,7 @@ If you are using Debian type OS, type the necessary commands on a shell if neede
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
 the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
 
-In case you are planning to use eopf-cpm with Graphviz, you will have to install the Graphviz
+In case you are planning to use eopf-cpm with Graphviz, you have to install the Graphviz
 on the machine. If you are using Debian type OS, type the necessary commands on a shell if needed:
 
 .. code-block:: bash
@@ -313,24 +313,24 @@ To update eopf-cpm, type the following:
    $ pip install -U eopf
 
 
-Dependecies management
+Dependencies management
 --------------
 
-Starting with version 3.0 we considered relaxing the dependencies versions to allow more flexibility in the usage of
+Starting with eopf-cpm version 3.0, the dependencies versions' are relaxed to allow more flexibility in the usage of
 eopf-cpm. Thus, dependencies specified under `pyproject.toml` are now only restricted to major version
-changes, >=X.Y.Z and <X+1; e.g.  `zarr >=2, <3`. However, we can not guarantee that all functionalities will work.
-We recommend installing the eopf-cpm from pyproject.toml only for exploring it's functionalities and creating demos;
-we refer to this instalation option as eopf-cpm **explorer version**.
+changes, >=X.Y.Z and <X+1; e.g.  `zarr >=2, <3`. However, it can not guaranteed that all functionalities will work.
+CPM team recommends installing the eopf-cpm from pyproject.toml only for exploring it's functionalities and creating demonstrations.
+This installation option is called the eopf-cpm **explorer version**.
 
-For the users which require stability and full functionalities we have specified the precise versioning of dependencies
-under the following files:
+For the users who require stability and all functionalities, the precise versions of dependencies are specified in the following files:
 
 - **requirements.txt**, containing pinned versions of the mandatory dependecies
 - **requirements-dev.txt**, containing pinned versions of all optional dependecies; see dev tag.
 - **uv.lock**, containing pinned versions of all optional dependecies; similar to pyproject.toml
 
-Thus, depending on the package managers you are working with, you can use either requirements... or uv. We refer to this
-installation option as eopf-cpm **production version**. Some examples on how to use these files to install eopf-cpm are
+Thus, depending on the package managers you are working with, you can use either requirements... or uv.
+This installation option is called the eopf-cpm **production version**.
+Some examples on how to use these files to install eopf-cpm are
 presented below:
 
 .. code-block:: bash

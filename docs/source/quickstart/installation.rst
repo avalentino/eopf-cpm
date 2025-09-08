@@ -37,7 +37,7 @@ Necessary OS packages
 You will first need to install os packages (e.g. `libnetcdf-c++4-dev <https://packages.debian.org/bullseye/libnetcdf-c++4-dev>`_ ) to be able to install
 eopf-cpm.
 
-If you are using linux type OS, type the necessary commands on a shell if needed:
+If you are using Debian type OS, type the necessary commands on a shell if needed:
 
 .. code-block:: bash
 
@@ -48,6 +48,14 @@ If you are using linux type OS, type the necessary commands on a shell if needed
 
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
 the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
+
+In case you are planning to use eopf-cpm with Graphviz, you will have to install the Graphviz
+on the machine. If you are using Debian type OS, type the necessary commands on a shell if needed:
+
+.. code-block:: bash
+
+   $ apt-get update
+   $ apt-get -y install graphviz
 
 
 Get Docker image
@@ -253,6 +261,7 @@ Installation by cloning the eopf-cpm GitLab repository
   * **complexity**: install tool to analyse cyclomatic complexity
   * **doc-cov**: install tool to analyse documentation coverage
   * **cluster-plugin**: install packages for managed dask cluster to run test
+  * **dev**: install all optional tags listed above
 
 
   You can combine several tags, as in the example below:
@@ -302,6 +311,53 @@ To update eopf-cpm, type the following:
 .. code-block:: bash
 
    $ pip install -U eopf
+
+
+Dependecies management
+--------------
+
+Starting with version 3.0 we considered relaxing the dependencies versions to allow more flexibility in the usage of
+eopf-cpm. Thus, dependencies specified under `pyproject.toml` are now only restricted to major version
+changes, >=X.Y.Z and <X+1; e.g.  `zarr >=2, <3`. However, we can not guarantee that all functionalities will work.
+We recommend installing the eopf-cpm from pyproject.toml only for exploring it's functionalities and creating demos;
+we refer to this instalation option as eopf-cpm **explorer version**.
+
+For the users which require stability and full functionalities we have specified the precise versioning of dependencies
+under the following files:
+
+- **requirements.txt**, containing pinned versions of the mandatory dependecies
+- **requirements-dev.txt**, containing pinned versions of all optional dependecies; see dev tag.
+- **uv.lock**, containing pinned versions of all optional dependecies; similar to pyproject.toml
+
+Thus, depending on the package managers you are working with, you can use either requirements... or uv. We refer to this
+installation option as eopf-cpm **production version**. Some examples on how to use these files to install eopf-cpm are
+presented below:
+
+.. code-block:: bash
+
+    $ pip install -r requirements.txt
+
+.. code-block:: bash
+
+    $ conda install --yes --file requirements.txt
+
+.. code-block:: bash
+
+    $ cat requirements.txt | xargs poetry add
+
+.. code-block:: bash
+
+    $ pixi init --import requirements.txt
+    $ pixi install
+
+.. code-block:: bash
+
+    $ uv sync
+
+The uv.lock options exists as internally we use it for development. Nevertheless, this is just
+a justified preference and the requirements files can be used with all major package managers, as exemplified above.
+
+
 
 .. _GDAL: https://www.lfd.uci.edu/~gohlke/pythonlibs/#gdal
 .. _rasterio: https://www.lfd.uci.edu/~gohlke/pythonlibs/#rasterio

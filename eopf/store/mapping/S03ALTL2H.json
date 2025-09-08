@@ -9312,7 +9312,6 @@
                 "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
             }
         },
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "orbit_ephemeris_start": {
             "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
             "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
@@ -9351,9 +9350,7 @@
         "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
         "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)"
     },
-    "processing_history": {
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
     },
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",

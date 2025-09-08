@@ -336,6 +336,7 @@ spell-check:
 install-asgard:
   stage: asgard
   before_script:
+    - python -m pip install --upgrade pip
     - pip install uv
     - uv venv --clear
     - source .venv/bin/activate
@@ -348,6 +349,7 @@ install-asgard:
 install-asgard-legacy:
   stage: asgard
   before_script:
+    - python -m pip install --upgrade pip
     - pip install uv
     - uv venv --clear
     - source .venv/bin/activate

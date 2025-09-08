@@ -19,13 +19,17 @@ Dask context manager implementation
 
 """
 import importlib
+import math
 import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 import cloudpickle
 import dask.config
+import psutil
 from dask.distributed import Client
+from dask.system import CPU_COUNT
+from dask.utils import parse_bytes
 from dask_gateway import GatewayCluster
 from dask_gateway.client import ClusterStatus
 from distributed import LocalCluster, get_client, performance_report
@@ -268,9 +272,33 @@ class DaskContext:
         scheduler_kwargs=None, scheduler_sync_interval=1, **worker_kwargs
 
         """
-
+        self.__compute_local_n_workers()
         self._minimum_workers = self._cluster_config.get("n_workers", 0)
         self._cluster = LocalCluster(**self._cluster_config)
+
+    def __compute_local_n_workers(self) -> None:
+        """
+        Compute the local workers to use depending on parameters
+        Particularly if you want a memory driven cluster size, dask doesn't provide this feature
+        If you already provides a n_worker parameter the minimum between possible and your number will be set
+
+        Warnings
+        --------
+        - Memory limit as per Dask documentation is worker wise. This means that threads_per_worker shares it.
+
+
+        Returns
+        -------
+        None, the _cluster_config is filled instead
+
+        """
+        if "memory_limit" in self._cluster_config and isinstance(self._cluster_config["memory_limit"], str):
+            # Compute the overall possible number of worker possible on the machine
+            available_memory = round(psutil.virtual_memory().available / (1024**3))
+            memory_limit_gb = parse_bytes(self._cluster_config["memory_limit"]) / (1024**3)
+            nb_possible_workers = min(math.floor(available_memory / memory_limit_gb), CPU_COUNT)
+            n_workers = min(nb_possible_workers, self._cluster_config.get("n_workers", CPU_COUNT))
+            self._cluster_config["n_workers"] = n_workers
 
     def _setup_custom_cluster(self) -> None:
         module_name: str = "NotFound"

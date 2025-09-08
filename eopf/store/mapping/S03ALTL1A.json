@@ -2258,6 +2258,16 @@
             }
         },
         {
+            "target_path": "attrs:/:processing_history",
+            "source_path": "xfdumanifest.xml",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": "@#copy{'map':'<SELF[processing_history]>'}#@",
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@",
+                "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
+            }
+        },
+        {
             "target_path": "attrs:/:other_metadata",
             "source_path": "",
             "accessor_id": "NcToAttr",
@@ -2381,10 +2391,7 @@
             }
         }
     },
-    "processing_history": {
-        "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)"
-    },
+    "processing_history": "to_processing_history_s03(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
     "manifest_template_path": {
         "template_folder": "$EOPF_ROOT/store/templates",
         "template_name": "S03AHRL2H_manifest.xml"

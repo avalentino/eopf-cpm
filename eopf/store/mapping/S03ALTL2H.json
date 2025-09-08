@@ -8858,9 +8858,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "waveform samples (I2+Q2) for 20Hz C band",
-                    "units": "count",
-                    "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect,  SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect"
+                    "long_name": "waveform samples (I2+Q2) for 20Hz C band; LRM Ku and C bands: the echo is corrected for the GPRW effect; SAR mode C band: the echo is the so-called averaged echo corrected for the GPRW effect; SAR mode Ku band: the echo is corrected for doppler range effect, phase and power burst calibration and GPWR effect",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -8889,9 +8888,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "Waveform samples (I2+Q2) : 20 Hz Ku band",
-                    "units": "count",
-                    "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect"
+                    "long_name": "waveform samples (I2+Q2) for 20Hz Ku band; LRM Ku and C bands: the echo is corrected for the GPRW effect; SAR mode C band: the echo is the so-called averaged echo corrected for the GPRW effect; SAR mode Ku band: the echo is corrected for doppler range effect, phase and power burst calibration and GPWR effect",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -8920,9 +8918,8 @@
             "transform": {
                 "attributes": {
                     "dtype": "<u4",
-                    "long_name": "Waveform samples (I2+Q2) : 20 Hz PLRM Ku band",
-                    "units": "count",
-                    "comment": "LRM mode Ku and C bands: the echo is corrected for the GPRW effect, SAR mode C band : the echo is the so-called averaged echo corrected for the GPRW effect, SAR mode PLRM Ku band : the echo is corrected for Doppler range effect, phase/power burst calibration and GPWR effect"
+                    "long_name": "waveform samples (I2+Q2) for 20Hz PLRM Ku band; LRM Ku and C bands: the echo is corrected for the GPRW effect; SAR mode C band: the echo is the so-called averaged echo corrected for the GPRW effect; PLRM Ku band: the echo is corrected for doppler range effect, phase and power burst calibration and GPWR effect",
+                    "units": "count"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -8951,7 +8948,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Ice waveform quality check status : 20 Hz ku band",
+                    "long_name": "ice waveform quality check status for 20Hz Ku band",
                     "flag_mask": "[0 1 2 4 8 16 32]",
                     "flag_meanings": "waveform_ok total_power_test_failed noise_power_test_failed variance_test_failed leading_edge_test_failed low_peakiness_test_failed high_peakiness_test_failed"
                 },
@@ -8978,10 +8975,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "altimeter configuration - weighting function : 20 Hz C band",
+                    "long_name": "weighting function in altimeter configuration for 20Hz C band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "enabled disabled"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9006,10 +9002,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "altimeter configuration - weighting function : 20 Hz Ku band",
+                    "long_name": "weighting function in altimeter configuration for 20Hz Ku band; for SAR mode, the value is the closest in time to the reference measurement",
                     "flag_values": "[0 1]",
-                    "flag_meanings": "enabled disabled",
-                    "comment": "SAR mode: value the closest in time to the reference measurement"
+                    "flag_meanings": "enabled disabled"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9034,9 +9029,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Wet ice ice class membership : 1 Hz Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'wet year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "wet year ice class membership for 1Hz Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9063,9 +9056,7 @@
             "transform": {
                 "attributes": {
                     "dtype": "|i1",
-                    "long_name": "Wet ice ice class membership : 1 Hz PLRM Ku band",
-                    "units": "count",
-                    "comment": "Membership values for 'wet year ice' class. Value between 0 and 1. References: Tran et al. (2009), DOI: 10.1109/LGRS.2008.2005275"
+                    "long_name": "wet year ice class membership for 1Hz PLRM Ku band; value between 0 and 1; Tran et al. (2009) DOI: 10.1109/LGRS.2008.2005275"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9094,9 +9085,7 @@
                 ],
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "number of samples in I2+Q2 waveforms",
-                    "units": "count",
-                    "comment": "Set to be compliant with the CF-1.6 convention"
+                    "long_name": "number of samples in I2+Q2 waveforms"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@"
             }
@@ -9109,10 +9098,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Altimeter wind speed : 1 Hz Ku band",
+                    "long_name": "altimeter wind speed for 1Hz Ku band; this should not be used over land",
                     "units": "m/s",
-                    "standard_name": "wind_speed",
-                    "comment": "Should not be used over land"
+                    "standard_name": "wind_speed"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9139,10 +9127,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "Altimeter wind speed : 1 Hz PLRM Ku band",
+                    "long_name": "altimeter wind speed for 1Hz PLRM Ku band; this should not be used over land",
                     "units": "m/s",
-                    "standard_name": "wind_speed",
-                    "comment": "Should not be used over land"
+                    "standard_name": "wind_speed"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9169,13 +9156,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "U component of the model wind vector : 1 Hz",
+                    "long_name": "U component of the ECMWF wind vector at 1Hz; computed at the altimeter time-tag from the interpolation of the 2 meteorological fields before and after the altimeter time-tag",
                     "units": "m/s",
-                    "standard_name": "wind_speed",
-                    "quality_flag": "meteo_map_avail_01",
-                    "comment": "Computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag ",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "wind_speed"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9202,13 +9185,9 @@
             "transform": {
                 "attributes": {
                     "dtype": "<i2",
-                    "long_name": "V component of the model wind vector : 1 Hz",
+                    "long_name": "V component of the ECMWF wind vector at 1Hz; computed at the altimeter time-tag from the interpolation of the 2 meteorological fields before and after the altimeter time-tag",
                     "units": "m/s",
-                    "standard_name": "wind_speed",
-                    "quality_flag": "meteo_map_avail_01",
-                    "comment": "Computed at the altimeter time-tag from the interpolation of 2 meteorological fields that surround the altimeter time-tag ",
-                    "source": "European Center for Medium Range Weather Forecasting",
-                    "institution": "ECMWF"
+                    "standard_name": "wind_speed"
                 },
                 "rechunk": "@#copy{'map':'<SELF[chunk_sizes]>'}#@",
                 "mask_and_scale": {
@@ -9386,7 +9365,6 @@
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
         "xsi": "http://www.w3.org/2001/XMLSchema-instance",
         "sral": "http://www.esa.int/safe/sentinel/sentinel-3/sral/1.0"
     }

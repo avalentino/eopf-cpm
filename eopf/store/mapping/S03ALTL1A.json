@@ -2331,19 +2331,6 @@
             "number_of_gaps": "to_int(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:numberOfGaps)",
             "missing_elements": "to_missing_elements(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:missingElements/sral:elementMissing)"
         },
-        "band_description": {
-            "C": {
-                "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
-                "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:bandwidth)"
-            },
-            "Ku": {
-                "unit": "Hz",
-                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
-                "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
-            }
-        },
-        "history": "to_processing_history(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/sentinel-safe:processing)",
         "orbit_ephemeris_start": {
             "TAI": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='TAI']",
             "UTC": "metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:elementSet/sentinel-safe:ephemeris[1]/sentinel-safe:epoch[@type='UTC']",
@@ -2380,7 +2367,19 @@
         },
         "absolute_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:passNumber)",
         "relative_pass_number": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:relativePassNumber)",
-        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)"
+        "phase_identifier": "to_int(metadataSection/metadataObject[@ID='measurementOrbitReference']/metadataWrap/xmlData/sentinel-safe:orbitReference/sentinel-safe:phaseIdentifier)",
+        "band_description": {
+            "C": {
+                "unit": "Hz",
+                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:centralFrequency)",
+                "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='C'][1]/sentinel3:bandwidth)"
+            },
+            "Ku": {
+                "unit": "Hz",
+                "central_bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:centralFrequency)",
+                "bandwidth": "to_float(metadataSection/metadataObject[@ID='sralProductInformation']/metadataWrap/xmlData/sral:sralProductInformation/sral:bandDescriptions/sentinel3:band[@name='Ku'][1]/sentinel3:bandwidth)"
+            }
+        }
     },
     "processing_history": {
         "id": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/sentinel3:generalProductInformation/sentinel3:productName",
@@ -2396,8 +2395,6 @@
         "safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel-safe": "http://www.esa.int/safe/sentinel/1.1",
         "sentinel3": "http://www.esa.int/safe/sentinel/sentinel-3/1.0",
-        "n1": "https://psd-14.sentinel2.eo.esa.int/PSD/User_Product_Level-1C.xsd",
-        "xsi": "http://www.w3.org/2001/XMLSchema-instance",
         "sral": "http://www.esa.int/safe/sentinel/sentinel-3/sral/1.0"
     }
 }

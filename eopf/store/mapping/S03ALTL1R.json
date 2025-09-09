@@ -12,7 +12,7 @@
     "data_mapping": [
         {
             "short_name": "alt_l1b",
-            "target_path": "/conditions/acq/alt_l1b",
+            "target_path": "/conditions/acquisition/alt_l1b",
             "source_path": "acquisition.nc:alt_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -36,11 +36,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "flag_locking_phase",
-            "target_path": "/conditions/acq/flag_locking_phase",
+            "target_path": "/conditions/acquisition/flag_locking_phase",
             "source_path": "acquisition.nc:flag_locking_phase_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -63,11 +63,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "flag_positioning_phase",
-            "target_path": "/conditions/acq/flag_positioning_phase",
+            "target_path": "/conditions/acquisition/flag_positioning_phase",
             "source_path": "acquisition.nc:flag_positioning_phase_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -90,11 +90,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "flag_search_phase",
-            "target_path": "/conditions/acq/flag_search_phase",
+            "target_path": "/conditions/acquisition/flag_search_phase",
             "source_path": "acquisition.nc:flag_search_phase_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -117,11 +117,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "isp_coarse_time_l1b",
-            "target_path": "/conditions/acq/isp_coarse_time_l1b",
+            "target_path": "/conditions/acquisition/isp_coarse_time_l1b",
             "source_path": "acquisition.nc:isp_coarse_time_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -143,11 +143,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "isp_fine_time_l1b",
-            "target_path": "/conditions/acq/isp_fine_time_l1b",
+            "target_path": "/conditions/acquisition/isp_fine_time_l1b",
             "source_path": "acquisition.nc:isp_fine_time_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -169,10 +169,10 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
-            "target_path": "coords:conditions_acq:lat_l1b",
+            "target_path": "coords:conditions_acquisition:lat_l1b",
             "source_path": "acquisition.nc:lat_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -198,7 +198,7 @@
         },
         {
             "short_name": "locking_phase",
-            "target_path": "/conditions/acq/locking_phase",
+            "target_path": "/conditions/acquisition/locking_phase",
             "source_path": "acquisition.nc:locking_phase_acq_valid_cyles_ind",
             "accessor_id": "netcdf",
             "transform": {
@@ -219,10 +219,10 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
-            "target_path": "coords:conditions_acq:lon_l1b",
+            "target_path": "coords:conditions_acquisition:lon_l1b",
             "source_path": "acquisition.nc:lon_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -248,7 +248,7 @@
         },
         {
             "short_name": "orb_alt_rate_l1b",
-            "target_path": "/conditions/acq/orb_alt_rate_l1b",
+            "target_path": "/conditions/acquisition/orb_alt_rate_l1b",
             "source_path": "acquisition.nc:orb_alt_rate_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -272,11 +272,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "positioning_phase",
-            "target_path": "/conditions/acq/positioning_phase",
+            "target_path": "/conditions/acquisition/positioning_phase",
             "source_path": "acquisition.nc:positioning_phase_acq_valid_cyles_ind",
             "accessor_id": "netcdf",
             "transform": {
@@ -297,11 +297,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "sral_fine_time_l1b",
-            "target_path": "/conditions/acq/sral_fine_time_l1b",
+            "target_path": "/conditions/acquisition/sral_fine_time_l1b",
             "source_path": "acquisition.nc:sral_fine_time_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -323,11 +323,11 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
             "short_name": "surf_type_l1b",
-            "target_path": "/conditions/acq/surf_type_l1b",
+            "target_path": "/conditions/acquisition/surf_type_l1b",
             "source_path": "acquisition.nc:surf_type_l1b_acq",
             "accessor_id": "netcdf",
             "transform": {
@@ -350,10 +350,10 @@
                     ]
                 }
             },
-            "coords_namespace": "conditions_acq"
+            "coords_namespace": "conditions_acquisition"
         },
         {
-            "target_path": "coords:conditions_acq:time_l1b",
+            "target_path": "coords:conditions_acquisition:time_l1b",
             "source_path": "acquisition.nc:time_l1b_acq",
             "accessor_id": "netcdf-dimension",
             "transform": {
@@ -2312,9 +2312,14 @@
             "source_path": "measurement.nc:GPS_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "gps time : l1b_echo_LRM mode",
@@ -2330,9 +2335,14 @@
             "source_path": "measurement.nc:GPS_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "gps time : l1b_echo_PLRM mode",
@@ -2348,9 +2358,14 @@
             "source_path": "measurement.nc:GPS_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "gps time : l1b_echo_PLRM mode",
@@ -2366,9 +2381,14 @@
             "source_path": "measurement.nc:GPS_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "gps time : l1b_echo_PLRM mode",
@@ -2921,9 +2941,14 @@
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1b_echo_LRM mode",
@@ -2938,9 +2963,14 @@
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1b_echo_PLRM mode",
@@ -2955,9 +2985,14 @@
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1b_echo_PLRM mode",
@@ -2972,9 +3007,14 @@
             "source_path": "measurement.nc:isp_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp coarse time : l1b_echo_PLRM mode",
@@ -3077,9 +3117,14 @@
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1b_echo_LRM mode",
@@ -3094,9 +3139,14 @@
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1b_echo_PLRM mode",
@@ -3111,9 +3161,14 @@
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1b_echo_PLRM mode",
@@ -3128,9 +3183,14 @@
             "source_path": "measurement.nc:isp_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "isp fine time : l1b_echo_PLRM mode",
@@ -3265,9 +3325,14 @@
             "source_path": "measurement.nc:isp_time_status_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "isp time status : l1b_echo_PLRM mode",
@@ -3283,9 +3348,14 @@
             "source_path": "measurement.nc:isp_time_status_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "isp time status : l1b_echo_PLRM mode",
@@ -3301,9 +3371,14 @@
             "source_path": "measurement.nc:isp_time_status_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "|i1",
                     "long_name": "isp time status : l1b_echo_PLRM mode",
@@ -3399,9 +3474,14 @@
             "source_path": "measurement.nc:lat_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1b_echo_LRM mode",
@@ -3419,9 +3499,14 @@
             "source_path": "measurement.nc:lat_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1b_echo_PLRM mode",
@@ -3439,9 +3524,14 @@
             "source_path": "measurement.nc:lat_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1b_echo_PLRM mode",
@@ -3459,9 +3549,14 @@
             "source_path": "measurement.nc:lat_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "latitude : l1b_echo_PLRM mode",
@@ -3579,9 +3674,14 @@
             "source_path": "measurement.nc:lon_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1b_echo_LRM mode",
@@ -3599,9 +3699,14 @@
             "source_path": "measurement.nc:lon_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1b_echo_PLRM mode",
@@ -3619,9 +3724,14 @@
             "source_path": "measurement.nc:lon_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1b_echo_PLRM mode",
@@ -3639,9 +3749,14 @@
             "source_path": "measurement.nc:lon_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i4",
                     "long_name": "longitude : l1b_echo_PLRM mode",
@@ -3966,9 +4081,14 @@
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin coarse time : l1b_echo_LRM mode",
@@ -3983,9 +4103,14 @@
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin coarse time : l1b_echo_PLRM mode",
@@ -4000,9 +4125,14 @@
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin coarse time : l1b_echo_PLRM mode",
@@ -4017,9 +4147,14 @@
             "source_path": "measurement.nc:nav_bul_coarse_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin coarse time : l1b_echo_PLRM mode",
@@ -4166,9 +4301,14 @@
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin fine time : l1b_echo_LRM mode",
@@ -4183,9 +4323,14 @@
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin fine time : l1b_echo_PLRM mode",
@@ -4200,9 +4345,14 @@
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin fine time : l1b_echo_PLRM mode",
@@ -4217,9 +4367,14 @@
             "source_path": "measurement.nc:nav_bul_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "navigation bulletin fine time : l1b_echo_PLRM mode",
@@ -5528,9 +5683,14 @@
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp SRAL fine datation : l1b_echo_LRM mode",
@@ -5545,9 +5705,14 @@
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp SRAL fine datation : l1b_echo_PLRM mode",
@@ -5562,9 +5727,14 @@
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp SRAL fine datation : l1b_echo_PLRM mode",
@@ -5579,9 +5749,14 @@
             "source_path": "measurement.nc:sral_fine_time_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<u4",
                     "long_name": "isp SRAL fine datation : l1b_echo_PLRM mode",
@@ -5834,11 +6009,16 @@
         {
             "target_path": "coords:measurements_echo_lrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_lrm",
-            "accessor_id": "netcdf",
+            "accessor_id": "netcdf-dimension",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "utc : l1b_echo_LRM mode",
@@ -5852,11 +6032,16 @@
         {
             "target_path": "coords:conditions_echo_plrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf",
+            "accessor_id": "netcdf-dimension",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "utc : l1b_echo_PLRM mode",
@@ -5870,11 +6055,16 @@
         {
             "target_path": "coords:measurements_echo_plrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf",
+            "accessor_id": "netcdf-dimension",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "utc : l1b_echo_PLRM mode",
@@ -5888,11 +6078,16 @@
         {
             "target_path": "coords:quality_echo_plrm:time_l1b",
             "source_path": "measurement.nc:time_l1b_echo_plrm",
-            "accessor_id": "netcdf",
+            "accessor_id": "netcdf-dimension",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "utc : l1b_echo_PLRM mode",
@@ -6083,9 +6278,14 @@
             "source_path": "measurement.nc:UTC_day_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1b_echo_LRM mode",
@@ -6100,9 +6300,14 @@
             "source_path": "measurement.nc:UTC_day_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1b_echo_PLRM mode",
@@ -6117,9 +6322,14 @@
             "source_path": "measurement.nc:UTC_day_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1b_echo_PLRM mode",
@@ -6134,9 +6344,14 @@
             "source_path": "measurement.nc:UTC_day_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<i2",
                     "long_name": "day UTC : l1b_echo_PLRM mode",
@@ -6239,9 +6454,14 @@
             "source_path": "measurement.nc:UTC_sec_l1b_echo_lrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_plrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_lrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1b_echo_LRM mode",
@@ -6256,9 +6476,14 @@
             "source_path": "measurement.nc:UTC_sec_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1b_echo_PLRM mode",
@@ -6273,9 +6498,14 @@
             "source_path": "measurement.nc:UTC_sec_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1b_echo_PLRM mode",
@@ -6290,9 +6520,14 @@
             "source_path": "measurement.nc:UTC_sec_l1b_echo_plrm",
             "accessor_id": "netcdf",
             "transform": {
-                "dimensions": [
-                    "time_l1b_echo_lrm"
-                ],
+                "dimensions": {
+                    "eopf": [
+                        "time_l1b"
+                    ],
+                    "safe": [
+                        "time_l1b_echo_plrm"
+                    ]
+                },
                 "attributes": {
                     "dtype": "<f8",
                     "long_name": "seconds in the day UTC : l1b_echo_PLRM mode",

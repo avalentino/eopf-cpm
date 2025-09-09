@@ -4,7 +4,11 @@
         "product_type": "S03ALTL1R",
         "processing_version": "001"
     },
-    "chunk_sizes": {},
+    "chunk_sizes": {
+        "time_l1a": 8192,
+        "time_l1b": 8192,
+        "echo_sample_ind": 128
+    },
     "data_mapping": [
         {
             "short_name": "alt_l1b",

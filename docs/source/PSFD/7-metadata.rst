@@ -111,7 +111,7 @@ Table 7‑1-1-1: STAC Item elements
      - STAC version
      - Mandatory
    * - stac_extensions
-     - https://stac-extensions.github.io/eopf/v1.2.0/schema.json
+     - EOPF extension TBD (draft version available at https://github.com/CS-SI/eopf-stac-extension)
      - links to extensions used in the item, including eopf extension
      - Mandatory
    * - id

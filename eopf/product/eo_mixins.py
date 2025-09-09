@@ -343,6 +343,9 @@ class EOVariableEqualMixin(ABC):
 
         return True
 
+    def __ne__(self, other: Any) -> bool:
+        return not self.__eq__(other)
+
     def __compare_data_coords(self, other: Any) -> bool:
         if set(self.data.coords) != set(other.data.coords):
             return False  # coordinates in self not as in other

@@ -84,7 +84,7 @@ S03SYNVGK                  R W             R W            R(+) W(+)        R(+) 
 S03SYNVGP                  R W             R W            R(+) W(+)        R(+) W(+)    2
 ========================  =============  =============  ===============  ============  ============
 
-Here is a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; these products are some of the CPM test products.
+Here is a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; these products are some of the CPM test products. Units are bytes.
 
 ============== =============  ===========  =========================  ===============  =================================================================================================
 Product type   SAFE/SEN3      EOPFZarr     EOPFZarr % of SAFE/SEN3    Number of files  Product name
